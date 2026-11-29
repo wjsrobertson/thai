@@ -3089,7 +3089,8 @@ words short tab. keep the full descriptions, if the text wraps on the buttons, f
 - **The tabs:** All words known | One word short | Two words short (`PHRASE_KIND_NAMES`), the full wording
   kept: at 390 each is 118 wide and wraps to two lines within 44 tall. Its help: "Phrases you're two
   words from: the words you don't know yet are highlighted…"; empty, "None two words short."
-- **Vocabulary's row:** "129 ready · 220 one word short · 159 two words short".
+- **Vocabulary's row:** "129 ready · 379 almost" (one or two words short), as the Stories row says (the
+  user's pick, the same day: "129 ready · 220 one word short · 159 two words short" wrapped on a phone).
 - **Two lit words side by side** (สุขสันต์วันเกิด) ran into one underline: `.vp-missing` after another (or
   after the hidden `.tw-gap` between them) has a quarter-em gap, none with Word gaps on (its space is
   there).

@@ -9654,7 +9654,9 @@ function renderPhrasePanel(known) {
   // on a phone, not four). "Phrases from your known vocabulary", "16 with all words known · 107 with
   // one word short" from 2026-11-26 (the user's wording; "Phrases from your words", "all known" before).
   text.append(el('span', 'vocab-phrase-title', 'Phrases from your words'),
-    el('span', 'vocab-phrase-sub', `${fmtCount(n('known'))} ready · ${fmtCount(n('short'))} one word short · ${fmtCount(n('short2'))} two words short`));
+    // "129 ready · 379 almost", almost being one or two words short, as Stories' row (2026-11-29, the user's
+    // pick: with Two words short, "…220 one word short · 159 two words short" wrapped on a phone).
+    el('span', 'vocab-phrase-sub', `${fmtCount(n('known'))} ready · ${fmtCount(n('short') + n('short2'))} almost`));
   // With none in either (all sorted), it says so but doesn't open: no ›, disabled (the user's call,
   // 2026-11-26: "if there are 0 then this should not even be clickable").
   const none = !n('known') && !n('short') && !n('short2');
