@@ -3172,6 +3172,45 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers: the gaps filled, 103 of them (2026-11-29)
+
+The user asked "Are you sure you have the majority of classifiers anybody will ever need?"; checked
+against the subtitle list (research/freq/subs_cardwords.tsv), the answer was no: อย่าง is rank 39,
+แบบ 71, ชั้น 118, รอบ 411. Then: "yes, add them, check on the web, commit and push".
+
+- **23 more** (80 → 103 classifiers, 181 → 216 nouns), and two new categories:
+  - **Kinds & types** (after Things around the house): อย่าง, แบบ, ชนิด (formal: species, medicines,
+    sports), ประเภท (formal: categories).
+  - **Measures & money** (last): กิโล, ขีด (100 g), ลิตร, เมตร, บาท (money; a baht of gold, about 15.2 g).
+    Units go where a classifier goes: ข้าวสารสองกิโล, หมูสองขีด.
+  - Time & events: รอบ, นัด. Buildings & places: ชั้น (its phrase a description, which its English says:
+    บ้านสองชั้น "a two-storey house"; the note counts the floors), จุด. People & groups: ทีม. Things
+    around the house: ซี่, ตู้. Fruit, vegetables & flowers: กลีบ, พวง, พู, กระถาง. Food & drink: ถาด,
+    หม้อ. Shopping & packaging: มวน.
+  - Two nouns for classifiers already in: รูป's photos (รูปสามรูป) and ใบ's banknotes (ธนบัตรสองใบ).
+- **Cards:** 22 had no classifier card (ชั้น's was in Monks, Films & More): a new topic, **Classifiers:
+  Kinds, Times & Measures** (`classifiers-kinds-measures`, Grammar → Classifiers, after Monks, Films &
+  More, 22 cards; each card's note its classifier's first example). พู and มวน had no card at all.
+  Every noun had one; ทีมฟุตบอล didn't, so ทีม counts itself (ทีมสองทีม; the note has ทีมฟุตบอลสองทีม).
+- **The web check** (two agents, against the Royal Institute dictionary, reached by POSTing to
+  dictionary.orst.go.th/func_lookup.php with word, funcName=lookupWord and status=lookup, and both
+  Wiktionaries): one wrong, ส้มสามพู: an orange's segments are กลีบ (ส้มสามกลีบ, under กลีบ), พู a durian's
+  lobes ("two lobes of durian"). Moved: กีฬาสามประเภท reads as three event categories, so sports went to
+  ชนิด (กีฬาสามชนิด) and ประเภท has สินค้าสามประเภท. Notes on what's said: ทางออกสามทาง at stations, ดูบอล
+  สามนัด, ยาสองอย่าง, หนังฉายวันละสามรอบ, ตู้เสื้อผ้าสองหลัง, half a kilo ครึ่งกิโล or ห้าขีด, a quarter-baht of
+  gold สลึง, plants out of pots ต้น, milk by the กล่อง or ขวด; descriptions for ใบ (banknotes), พวง, จุด.
+- **Also fixed:** the last batch made the merged โหล card "dozen; (classifier) dozens", but a story
+  (Saving for Old Age) kept "dozen" (stories.py check: "โหล::dozen is in no topic"). `stories.py sync`
+  brought it in step.
+- Data: audit_decks (0 errors), stories.py sync and check (0 problems), spelling.mjs, gen_audio (59 new).
+  Counts by category: People & groups 9, Animals 3, Food & drink 12, Fruit, vegetables & flowers 14,
+  Shopping & packaging 11, Shapes & materials 10, Things around the house 13, Kinds & types 4, Vehicles &
+  machines 5, Buildings & places 5, Writing, music & study 6, Time & events 6, Measures & money 5;
+  Everyday 16.
+- Checked headless with the four probes at 390 × 664 and 1280 × 800: the picker's 14 rows, List,
+  Flashcards (People & groups, 9), Quiz (three photos, two teams), Read all, the Quiz's fill; no
+  sideways scroll, no script errors.
+
 ## Classifiers' Quiz fills a phone's screen (2026-11-29)
 
 The user's call: "the classifiers quiz doesn't fit the page nicely like other sections / quiz. is there

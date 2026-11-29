@@ -133,7 +133,7 @@
   {
    "thai": "ใบ",
    "translit": "bai",
-   "counts": "bags, tickets, hats, plates, glasses, leaves",
+   "counts": "bags, tickets, banknotes, hats, plates, glasses, leaves",
    "tier": 1,
    "nouns": [
     {
@@ -173,6 +173,13 @@
      "english": "leaves",
      "phrase": "ใบไม้สามใบ",
      "phrase_en": "three leaves"
+    },
+    {
+     "thai": "ธนบัตร",
+     "english": "banknotes",
+     "phrase": "ธนบัตรสองใบ",
+     "phrase_en": "two banknotes",
+     "note": "Everyday: แบงก์ (แบงก์ร้อยสองใบ = two 100-baht notes)."
     }
    ],
    "category": "things"
@@ -899,7 +906,7 @@
   },
   {
    "thai": "รูป",
-   "counts": "monks and novices",
+   "counts": "monks and novices; photos, pictures",
    "tier": 2,
    "category": "people",
    "nouns": [
@@ -916,6 +923,13 @@
      "english": "novices",
      "phrase": "เณรสองรูป",
      "phrase_en": "two novices"
+    },
+    {
+     "thai": "รูป",
+     "english": "photos",
+     "phrase": "รูปสามรูป",
+     "phrase_en": "three photos",
+     "note": "Photos and pictures count themselves: รูปสามรูป; ใบ for prints."
     }
    ]
   },
@@ -1849,6 +1863,407 @@
      "note": "ชั่วโมง is a unit of time, counted on its own too: สองชั่วโมง."
     }
    ]
+  },
+  {
+   "thai": "อย่าง",
+   "counts": "kinds, sorts; things, items",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "ผลไม้",
+     "english": "kinds of fruit",
+     "phrase": "ผลไม้สามอย่าง",
+     "phrase_en": "three kinds of fruit"
+    },
+    {
+     "thai": "อาหาร",
+     "english": "dishes",
+     "phrase": "อาหารห้าอย่าง",
+     "phrase_en": "five dishes",
+     "note": "Ordering: สั่งอาหารห้าอย่าง. Plates count with จาน: ข้าวผัดสองจาน."
+    }
+   ]
+  },
+  {
+   "thai": "แบบ",
+   "counts": "styles, designs, models",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "เสื้อ",
+     "english": "styles of shirt",
+     "phrase": "เสื้อสามแบบ",
+     "phrase_en": "three styles of shirt"
+    },
+    {
+     "thai": "ทรงผม",
+     "english": "hairstyles",
+     "phrase": "ทรงผมสองแบบ",
+     "phrase_en": "two hairstyles"
+    }
+   ]
+  },
+  {
+   "thai": "ชนิด",
+   "counts": "kinds, species (formal: species, medicines, sports)",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "นก",
+     "english": "species of bird",
+     "phrase": "นกสิบชนิด",
+     "phrase_en": "ten species of bird"
+    },
+    {
+     "thai": "ยา",
+     "english": "kinds of medicine",
+     "phrase": "ยาสองชนิด",
+     "phrase_en": "two kinds of medicine",
+     "note": "Everyday: ยาสองอย่าง."
+    },
+    {
+     "thai": "กีฬา",
+     "english": "sports",
+     "phrase": "กีฬาสามชนิด",
+     "phrase_en": "three sports",
+     "note": "Everyday: กีฬาสามอย่าง. An event within a sport is ประเภท (ชายเดี่ยว, men's singles)."
+    }
+   ]
+  },
+  {
+   "thai": "ประเภท",
+   "counts": "types, categories (formal)",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "ห้องพัก",
+     "english": "types of room",
+     "phrase": "ห้องพักสองประเภท",
+     "phrase_en": "two types of room"
+    },
+    {
+     "thai": "สินค้า",
+     "english": "categories of goods",
+     "phrase": "สินค้าสามประเภท",
+     "phrase_en": "three categories of goods"
+    }
+   ]
+  },
+  {
+   "thai": "รอบ",
+   "counts": "rounds, showings, laps",
+   "tier": 2,
+   "category": "time",
+   "nouns": [
+    {
+     "thai": "หนัง",
+     "english": "showings of a film",
+     "phrase": "หนังสามรอบ",
+     "phrase_en": "three showings of a film",
+     "note": "In use: หนังฉายวันละสามรอบ = the film shows three times a day; ดูหนังสองรอบ = watched it twice."
+    }
+   ]
+  },
+  {
+   "thai": "นัด",
+   "counts": "matches; shots; appointments",
+   "tier": 2,
+   "category": "time",
+   "nouns": [
+    {
+     "thai": "ฟุตบอล",
+     "english": "football matches",
+     "phrase": "ฟุตบอลสามนัด",
+     "phrase_en": "three football matches",
+     "note": "Everyday: ดูบอลสามนัด."
+    },
+    {
+     "thai": "กระสุน",
+     "english": "bullets",
+     "phrase": "กระสุนห้านัด",
+     "phrase_en": "five bullets",
+     "note": "Also shots fired: ยิงห้านัด."
+    }
+   ]
+  },
+  {
+   "thai": "ชั้น",
+   "counts": "floors, storeys; shelves, layers",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "บ้าน",
+     "english": "a two-storey house",
+     "phrase": "บ้านสองชั้น",
+     "phrase_en": "a two-storey house",
+     "note": "Counting the floors: บ้านมีสองชั้น = the house has two floors."
+    },
+    {
+     "thai": "ตึก",
+     "english": "a ten-storey building",
+     "phrase": "ตึกสิบชั้น",
+     "phrase_en": "a ten-storey building"
+    }
+   ]
+  },
+  {
+   "thai": "จุด",
+   "counts": "points, spots; service points, checkpoints",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "ทางออก",
+     "english": "exits",
+     "phrase": "ทางออกสามจุด",
+     "phrase_en": "three exits",
+     "note": "Also ทางออกสามทาง, as at stations."
+    }
+   ]
+  },
+  {
+   "thai": "ทีม",
+   "counts": "teams",
+   "tier": 2,
+   "category": "people",
+   "nouns": [
+    {
+     "thai": "ทีม",
+     "english": "teams",
+     "phrase": "ทีมสองทีม",
+     "phrase_en": "two teams",
+     "note": "The noun counts itself: ทีมฟุตบอลสองทีม = two football teams; casually บอลสองทีม."
+    }
+   ]
+  },
+  {
+   "thai": "ซี่",
+   "counts": "teeth; spokes, ribs",
+   "tier": 2,
+   "category": "things",
+   "nouns": [
+    {
+     "thai": "ฟัน",
+     "english": "teeth",
+     "phrase": "ฟันสองซี่",
+     "phrase_en": "two teeth"
+    }
+   ]
+  },
+  {
+   "thai": "ตู้",
+   "counts": "cabinets, wardrobes; train carriages",
+   "tier": 2,
+   "category": "things",
+   "nouns": [
+    {
+     "thai": "ตู้เสื้อผ้า",
+     "english": "wardrobes",
+     "phrase": "ตู้เสื้อผ้าสองตู้",
+     "phrase_en": "two wardrobes",
+     "note": "The noun counts itself, or หลัง as furniture: ตู้เสื้อผ้าสองหลัง. A train's carriages are ตู้ too."
+    }
+   ]
+  },
+  {
+   "thai": "กลีบ",
+   "counts": "cloves; petals; segments",
+   "tier": 2,
+   "category": "produce",
+   "nouns": [
+    {
+     "thai": "กระเทียม",
+     "english": "cloves of garlic",
+     "phrase": "กระเทียมสามกลีบ",
+     "phrase_en": "three cloves of garlic",
+     "note": "A whole head is หัว: กระเทียมสามหัว."
+    },
+    {
+     "thai": "ส้ม",
+     "english": "segments of orange",
+     "phrase": "ส้มสามกลีบ",
+     "phrase_en": "three segments of orange",
+     "note": "Orange and pomelo segments are กลีบ too."
+    }
+   ]
+  },
+  {
+   "thai": "พวง",
+   "counts": "bunches (of grapes, keys), garlands",
+   "tier": 2,
+   "category": "produce",
+   "nouns": [
+    {
+     "thai": "องุ่น",
+     "english": "bunches of grapes",
+     "phrase": "องุ่นสองพวง",
+     "phrase_en": "two bunches of grapes"
+    },
+    {
+     "thai": "มาลัย",
+     "english": "garlands",
+     "phrase": "มาลัยสามพวง",
+     "phrase_en": "three garlands"
+    }
+   ]
+  },
+  {
+   "thai": "พู",
+   "counts": "lobes (of a durian)",
+   "tier": 2,
+   "category": "produce",
+   "nouns": [
+    {
+     "thai": "ทุเรียน",
+     "english": "lobes of durian",
+     "phrase": "ทุเรียนสองพู",
+     "phrase_en": "two lobes of durian",
+     "note": "A whole durian is ลูก; each lobe holds a few seeds (เม็ด)."
+    }
+   ]
+  },
+  {
+   "thai": "กระถาง",
+   "counts": "plant pots",
+   "tier": 2,
+   "category": "produce",
+   "nouns": [
+    {
+     "thai": "ต้นไม้",
+     "english": "potted plants",
+     "phrase": "ต้นไม้สามกระถาง",
+     "phrase_en": "three potted plants",
+     "note": "Plants out of pots are ต้น."
+    }
+   ]
+  },
+  {
+   "thai": "ถาด",
+   "counts": "trays; whole pizzas",
+   "tier": 2,
+   "category": "food",
+   "nouns": [
+    {
+     "thai": "พิซซ่า",
+     "english": "pizzas",
+     "phrase": "พิซซ่าสองถาด",
+     "phrase_en": "two pizzas",
+     "note": "The boxes are กล่อง; a slice is ชิ้น."
+    }
+   ]
+  },
+  {
+   "thai": "หม้อ",
+   "counts": "pots of",
+   "tier": 2,
+   "category": "food",
+   "nouns": [
+    {
+     "thai": "แกง",
+     "english": "pots of curry",
+     "phrase": "แกงสองหม้อ",
+     "phrase_en": "two pots of curry"
+    }
+   ]
+  },
+  {
+   "thai": "มวน",
+   "counts": "cigarettes (single)",
+   "tier": 2,
+   "category": "packs",
+   "nouns": [
+    {
+     "thai": "บุหรี่",
+     "english": "cigarettes",
+     "phrase": "บุหรี่สามมวน",
+     "phrase_en": "three cigarettes",
+     "note": "A pack is ซอง: บุหรี่สองซอง."
+    }
+   ]
+  },
+  {
+   "thai": "กิโล",
+   "counts": "kilos",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ข้าวสาร",
+     "english": "kilos of rice",
+     "phrase": "ข้าวสารสองกิโล",
+     "phrase_en": "two kilos of rice"
+    },
+    {
+     "thai": "ส้ม",
+     "english": "kilos of oranges",
+     "phrase": "ส้มสามกิโล",
+     "phrase_en": "three kilos of oranges"
+    }
+   ]
+  },
+  {
+   "thai": "ขีด",
+   "counts": "100 grams",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "หมู",
+     "english": "hundred grams of pork",
+     "phrase": "หมูสองขีด",
+     "phrase_en": "two hundred grams of pork",
+     "note": "Markets weigh by the กิโล and the ขีด: สองขีด = 200 grams; half a kilo is ครึ่งกิโล or ห้าขีด."
+    }
+   ]
+  },
+  {
+   "thai": "ลิตร",
+   "counts": "litres",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "นม",
+     "english": "litres of milk",
+     "phrase": "นมสองลิตร",
+     "phrase_en": "two litres of milk",
+     "note": "Everyday milk is counted by the กล่อง or ขวด."
+    }
+   ]
+  },
+  {
+   "thai": "เมตร",
+   "counts": "metres",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ผ้า",
+     "english": "metres of cloth",
+     "phrase": "ผ้าสามเมตร",
+     "phrase_en": "three metres of cloth"
+    }
+   ]
+  },
+  {
+   "thai": "บาท",
+   "counts": "baht (money; a weight of gold)",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ทอง",
+     "english": "baht of gold",
+     "phrase": "ทองสองบาท",
+     "phrase_en": "two baht of gold",
+     "note": "A baht of gold is about 15.2 grams (15.244 for bars, 15.16 for jewellery); a quarter is สลึง. As money, ห้าบาท = five baht."
+    }
+   ]
   }
  ],
  "categories": [
@@ -1881,6 +2296,10 @@
    "label": "Things around the house"
   },
   {
+   "id": "kinds",
+   "label": "Kinds & types"
+  },
+  {
    "id": "vehicles",
    "label": "Vehicles & machines"
   },
@@ -1895,6 +2314,10 @@
   {
    "id": "time",
    "label": "Time & events"
+  },
+  {
+   "id": "measures",
+   "label": "Measures & money"
   }
  ]
 }
