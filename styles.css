@@ -2499,6 +2499,9 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vp-head-count { flex: none; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 400; font-variant-numeric: tabular-nums; }
 .vp-missing { white-space: nowrap; color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; border-radius: 6px; cursor: pointer; }
 .vp-missing:hover, .vp-missing:focus-visible { background: var(--panel-2); outline: none; }
+/* Two new words side by side (Two words short, 2026-11-29): a gap, so the underlines don't join into one. */
+.vp-missing + .vp-missing, .vp-missing + .tw-gap + .vp-missing { margin-left: 0.25em; }
+.show-spaces .vp-missing + .tw-gap + .vp-missing { margin-left: 0; } /* Word gaps on: the space is there */
 /* The word dialog's "I know this word" (knowButton), after its round buttons: a pill, green once known. */
 .pop-actions { flex-wrap: wrap; align-items: center; }
 .pop-actions .know-btn {

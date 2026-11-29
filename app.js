@@ -381,7 +381,7 @@ const state = {
   addTo: null,              // the list the picker is choosing words for (Add words), or null
   addingTo: null,           // the list the List page's 🔁 are adding to from another topic or list (renderWordlist)
   vocabRun: null,           // Vocabulary's run while one is open: { id, src, history, thai, card } (startVocabRun)
-  vocabPhrases: null,       // Phrases from your words while its list shows: 'known' | 'short' (renderVocabPhrases)
+  vocabPhrases: null,       // Phrases from your words while its list shows: 'known' | 'short' | 'short2' (renderVocabPhrases)
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
@@ -9627,14 +9627,18 @@ function vocabPhraseSets(known = knownMap()) {
       }
     }
   }
+  // Two words short too (2026-11-29, the user's call, at about 250 words known: yesterday's 69 idioms
+  // gave 1 ready and 1 one short, but 21 two short). `missing`: the words not known, lit in the row.
   const all = [];
   const short = [];
+  const short2 = [];
   for (const p of phraseCandidates) {
     const missing = p.thai.filter((t) => known[t] !== 1);
     if (!missing.length) all.push(p);
-    else if (missing.length === 1) short.push({ ...p, missing: missing[0] });
+    else if (missing.length === 1) short.push({ ...p, missing });
+    else if (missing.length === 2) short2.push({ ...p, missing });
   }
-  return { known: all, short };
+  return { known: all, short, short2 };
 }
 
 // The page's row, under the count (2026-11-22; a panel at the foot, a See for each, till then): how
@@ -9650,14 +9654,16 @@ function renderPhrasePanel(known) {
   // on a phone, not four). "Phrases from your known vocabulary", "16 with all words known · 107 with
   // one word short" from 2026-11-26 (the user's wording; "Phrases from your words", "all known" before).
   text.append(el('span', 'vocab-phrase-title', 'Phrases from your words'),
-    el('span', 'vocab-phrase-sub', `${fmtCount(n('known'))} ready · ${fmtCount(n('short'))} one word short`));
+    el('span', 'vocab-phrase-sub', `${fmtCount(n('known'))} ready · ${fmtCount(n('short'))} one word short · ${fmtCount(n('short2'))} two words short`));
   // With none in either (all sorted), it says so but doesn't open: no ›, disabled (the user's call,
   // 2026-11-26: "if there are 0 then this should not even be clickable").
-  const none = !n('known') && !n('short');
+  const none = !n('known') && !n('short') && !n('short2');
   els.vocabPhrasePanel.disabled = none;
   els.vocabPhrasePanel.replaceChildren(text, ...(none ? [] : [el('span', 'vocab-phrase-chevron', '›')]));
   els.vocabPhrasePanel.onclick = () => openVocabPhrases('known'); // always All words known, even empty (the user's call, 2026-11-26)
 }
+
+const PHRASE_KIND_NAMES = { known: 'All words known', short: 'One word short', short2: 'Two words short' };
 
 function openVocabPhrases(kind) {
   state.vocabPhrases = kind;
@@ -9697,11 +9703,14 @@ function renderVocabPhrases() {
   els.vocabPhraseKinds.forEach((b) => {
     const k = b.dataset.phraseKind;
     b.setAttribute('aria-checked', String(k === kind));
-    b.textContent = `${k === 'known' ? 'All words known' : 'One word short'} · ${fmtCount(vocabPhraseList(k, sets).length)}`; // "Every word known" wrapped on a phone (2026-11-22); this fits at 390
+    // Three halves (2026-11-29): the full wording kept, wrapping on a phone (the user's call: "if the text
+    // wraps on the buttons, fine").
+    b.textContent = `${PHRASE_KIND_NAMES[k]} · ${fmtCount(vocabPhraseList(k, sets).length)}`;
   });
   els.vocabPhraseHelp.textContent = kind === 'known'
     ? 'Phrases made only of words you know. Tap one for its words, tones and stories.'
-    : "Phrases you're one word from: the word you don't know yet is highlighted. Tap it, and if you know it, say so there.";
+    : kind === 'short' ? "Phrases you're one word from: the word you don't know yet is highlighted. Tap it, and if you know it, say so there."
+    : "Phrases you're two words from: the words you don't know yet are highlighted. Tap one, and if you know it, say so there.";
   const list = vocabPhraseList(kind, sets, { done: state.vocabPhraseShowDone });
   const byTopic = getSettings().vocabPhraseOrder !== 'shortest';
   const choices = phraseChoices();
@@ -9737,12 +9746,12 @@ function renderVocabPhrases() {
       tr.classList.add('vp-chosen');
       tr.cells[tr.cells.length - 2]?.append(Object.assign(document.createElement('span'), { className: 'vp-chosen-tag', textContent: choice ? 'Added' : 'Not added' }));
     }
-    if (p.missing) {
-      // Its Thai word by word, the one not known yet lit; that word opens its own dialog.
+    if (p.missing?.length) {
+      // Its Thai word by word, the ones not known yet lit; each opens its own dialog.
       const td = tr.querySelector('td.col-thai');
       td.textContent = '';
       appendPhraseParts(td, p.card.thai, p.words, (w, text) => {
-        if (w.thai !== p.missing) return text;
+        if (!p.missing.includes(w.thai)) return text;
         const span = Object.assign(document.createElement('span'), { className: 'vp-missing', textContent: text, tabIndex: 0 });
         span.setAttribute('role', 'button');
         span.title = `${w.thai}: ${w.english}`;
@@ -9781,7 +9790,7 @@ function renderVocabPhrases() {
   if (!list.length && !done) {
     const tr = document.createElement('tr');
     tr.innerHTML = '<td class="empty" colspan="4"></td>';
-    tr.firstChild.textContent = kind === 'known' ? 'None yet: say which words you know, and the phrases made of them come here.' : 'None one word short.';
+    tr.firstChild.textContent = kind === 'known' ? 'None yet: say which words you know, and the phrases made of them come here.' : `None ${kind === 'short' ? 'one word' : 'two words'} short.`;
     rows.push(tr);
   }
   els.vocabPhraseRows.replaceChildren(...rows);
@@ -10418,14 +10427,16 @@ function renderPhraseSort({ say = true } = {}) {
   thai.lang = 'th';
   const words = p.words || (isPhraseCard(p.card) ? phraseWords(p.card) : null);
   if (words?.length && phraseSpans(p.card.thai, words)) {
-    appendPhraseParts(thai, p.card.thai, words, (w, text) => tapWord(w, text, w.thai === p.missing ? 'ps-word vp-missing' : 'ps-word'));
+    appendPhraseParts(thai, p.card.thai, words, (w, text) => tapWord(w, text, p.missing?.includes(w.thai) ? 'ps-word vp-missing' : 'ps-word'));
   } else thai.append(tapWord(p.card, p.card.thai));
   const play = playButton(cardSay(p.card), `Play ${p.card.thai} (P)`);
   const parts = [el('p', 'ps-topic', p.deck?.name || ''), thai, el('p', 'ps-tr', p.card.translit), el('p', 'ps-en', p.card.english)];
-  if (p.missing) {
-    const w = p.words.find((x) => x.thai === p.missing);
-    const line = el('p', 'ps-missing', 'New word: ');
-    line.append(tapWord(w, w.thai), ` ${w.english}`);
+  if (p.missing?.length) { // "New word: …", or two (Two words short)
+    const line = el('p', 'ps-missing', p.missing.length === 1 ? 'New word: ' : 'New words: ');
+    p.missing.forEach((t, i) => {
+      const w = p.words.find((x) => x.thai === t);
+      line.append(...(i ? [' · '] : []), tapWord(w, w.thai), ` ${w.english}`);
+    });
     parts.push(line);
   }
   parts.push(play);

@@ -3077,6 +3077,30 @@ Words' bar and a Stories topic's: Select into list | Add all to list | Read all;
 name under its buttons on a phone, over the stories wide; both dots rgb(147, 160, 179), --muted; no
 script errors.
 
+## Phrases from your words: Two words short (2026-11-29)
+
+The user's call, at about 250 words known: yesterday's 69 idioms added only 2 to the lists (ready 1, one
+short 1), but 21 are two words short. Asked how many a third tab would show, then: "yes add the two
+words short tab. keep the full descriptions, if the text wraps on the buttons, fine".
+
+- **The set** (`vocabPhraseSets`): `short2`, the phrases with exactly two words not known. `missing` is
+  now a list (one or two words) on both short sets, and every use takes a list: the row lights each, One
+  by one lights each in the phrase and says "New words: สุขสันต์ happy (in greetings) · วันเกิด birthday".
+- **The tabs:** All words known | One word short | Two words short (`PHRASE_KIND_NAMES`), the full wording
+  kept: at 390 each is 118 wide and wraps to two lines within 44 tall. Its help: "Phrases you're two
+  words from: the words you don't know yet are highlighted…"; empty, "None two words short."
+- **Vocabulary's row:** "129 ready · 220 one word short · 159 two words short".
+- **Two lit words side by side** (สุขสันต์วันเกิด) ran into one underline: `.vp-missing` after another (or
+  after the hidden `.tw-gap` between them) has a quarter-em gap, none with Word gaps on (its space is
+  there).
+- Counts with the most-used N known (all suggested phrases, before sorting): two short 159 at 250, 111 at
+  500, 74 at 1,000.
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/phrases2_probe.py`), the most-used 250
+  known, at 390 × 664 and 1280 × 800: the row; the three tabs (44 tall); the help; สุขสันต์ วันเกิด and
+  สวัสดี ปีใหม่ with both words lit and apart; Select into list's "New words: …"; I know this word on
+  สุขสันต์ moving one from two short to one short (220 / 159 → 221 / 158); no sideways scroll, no script
+  errors.
+
 ## Stories from your words (2026-11-29)
 
 The user's request, after "stories ranked by what you know" was offered: "'Stories from your words' in
