@@ -40,7 +40,7 @@ def cards_by_thai():
 
 
 def classifier_cards():
-    """Thai -> the key of its classifier card in Words' Grammar → Classifiers topics ('(classifier)' in
+    """Thai -> the key of its classifier card in Words' Grammar → Classifiers topics ('classifier' in
     its English): Classifiers' Flashcards are those cards, sharing their progress (the user's call,
     2026-11-29: "share progress")."""
     out = {}
@@ -48,7 +48,7 @@ def classifier_cards():
         if d.get('group') != 'Classifiers' or d.get('phrases'):
             continue
         for c in d['cards']:
-            if '(classifier)' in c['english']:
+            if 'classifier' in c['english']:  # '(classifier) …', or ช่อ's and แท่ง's "classifier for …"
                 out.setdefault(c['thai'], decks_io.key(c))
     return out
 
@@ -56,7 +56,7 @@ def classifier_cards():
 def build(spec, cards):
     errors = []
     keys = classifier_cards()
-    seen = {}
+    cats = {k['id'] for k in spec.get('categories', [])}
     out = []
     for c in spec['classifiers']:
         card = cards.get(c['thai'])
@@ -70,9 +70,6 @@ def build(spec, cards):
             if not noun:
                 errors.append(f'{where}: the noun has no card')
                 continue
-            if n['thai'] in seen:
-                errors.append(f"{where}: already under {seen[n['thai']]}")
-            seen[n['thai']] = c['thai']
             num = n['phrase'][len(n['thai']):-len(c['thai'])] if n['phrase'].startswith(n['thai']) and n['phrase'].endswith(c['thai']) else None
             if num not in NUMBERS:
                 errors.append(f"{where}: the phrase {n['phrase']} isn't noun + number + classifier")
@@ -89,9 +86,11 @@ def build(spec, cards):
         if not nouns:
             errors.append(f"{c['thai']}: no nouns")
         if c['thai'] not in keys:
-            errors.append(f"{c['thai']}: no '(classifier)' card in the Grammar → Classifiers topics, for Flashcards")
+            errors.append(f"{c['thai']}: no classifier card in the Grammar → Classifiers topics, for Flashcards")
+        if c.get('category') not in cats:
+            errors.append(f"{c['thai']}: no category, or one not in the spec's categories")
         out.append({'thai': c['thai'], 'translit': card['translit'], 'counts': c['counts'], 'tier': int(c['tier']),
-                    'card': keys.get(c['thai']), 'nouns': nouns})
+                    'category': c.get('category'), 'card': keys.get(c['thai']), 'nouns': nouns})
     return out, errors
 
 
@@ -107,7 +106,7 @@ def main():
     if errors or sys.argv[1:] == ['check']:
         return 1 if errors else 0
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump({'source': os.path.relpath(SPECS[-1], ROOT), 'classifiers': data}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'source': os.path.relpath(SPECS[-1], ROOT), 'categories': spec['categories'], 'classifiers': data}, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(f'wrote {os.path.relpath(OUT, ROOT)}')
     return 0

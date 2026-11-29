@@ -2666,7 +2666,9 @@
         { "thai": "ตน", "translit": "ton", "english": "(classifier) giants, ghosts, holy beings", "note": "ยักษ์ตนหนึ่ง = a giant. Also = oneself." },
         { "thai": "อันเดียว", "translit": "an diao", "english": "just one", "note": "Classifier + เดียว = only one: คนเดียว = alone, ครั้งเดียว = just once.", "words": ["อัน::(classifier) small things, generic", "เดียว::single / alone / one"] },
         { "thai": "ทุกคน", "translit": "thúk-khon", "english": "everyone", "note": "ทุก + classifier = every: ทุกวัน, ทุกครั้ง." },
-        { "thai": "บางคน", "translit": "baang khon", "english": "some people", "note": "บาง + classifier = some: บางวัน = some days.", "words": ["บาง::some", "คน::(classifier) people"] }
+        { "thai": "บางคน", "translit": "baang khon", "english": "some people", "note": "บาง + classifier = some: บางวัน = some days.", "words": ["บาง::some", "คน::(classifier) people"] },
+        { "thai": "ฝูง", "translit": "fǔung", "english": "(classifier) flocks, herds, swarms", "note": "นกสองฝูง = two flocks of birds." },
+        { "thai": "คณะ", "translit": "khá-ná", "english": "(classifier) groups, troupes, delegations", "note": "นักท่องเที่ยวสองคณะ = two groups of tourists." }
       ]
     },
     {
@@ -2693,7 +2695,11 @@
         { "thai": "วัน", "translit": "wan", "english": "(classifier) days" },
         { "thai": "ปี", "translit": "pii", "english": "(classifier) years" },
         { "thai": "ชั่วโมง", "translit": "chûa-moong", "english": "(classifier) hours" },
-        { "thai": "คำ", "translit": "kham", "english": "(classifier) mouthfuls, bites", "note": "กินคำเดียว = one bite. Also = word." }
+        { "thai": "คำ", "translit": "kham", "english": "(classifier) mouthfuls, bites", "note": "กินคำเดียว = one bite. Also = word." },
+        { "thai": "มื้อ", "translit": "mʉ́ʉ", "english": "(classifier) meals", "note": "อาหารสามมื้อ = three meals." },
+        { "thai": "เที่ยว", "translit": "thîao", "english": "(classifier) trips, runs", "note": "รถเมล์สามเที่ยว = three bus runs." },
+        { "thai": "ฝัก", "translit": "fàk", "english": "(classifier) pods, ears of corn", "note": "ข้าวโพดสามฝัก = three ears of corn." },
+        { "thai": "เครือ", "translit": "khrʉa", "english": "(classifier) whole bunches of bananas", "note": "กล้วยสองเครือ = two bunches of bananas; a bunch holds several hands (หวี)." }
       ]
     },
     {
@@ -2743,7 +2749,7 @@
         { "thai": "แพ็ก", "translit": "phɛ́k", "english": "(classifier) packs", "note": "น้ำแพ็กนึง = a pack of bottled water. Often written แพ็ค." },
         { "thai": "ลัง", "translit": "lang", "english": "(classifier) crates, cases", "note": "เบียร์ลังนึง = a crate of beer." },
         { "thai": "แผง", "translit": "phɛ̌ɛng", "english": "(classifier) trays of eggs, strips of pills", "note": "ไข่แผงนึง = a tray of 30 eggs. ยาแผงนึง = a strip of pills. Also a market stall." },
-        { "thai": "โหล", "translit": "lǒo", "english": "dozen", "note": "ไข่โหลนึง = a dozen eggs. Also a glass jar." },
+        { "thai": "โหล", "translit": "lǒo", "english": "dozen; (classifier) dozens", "note": "ไข่โหลนึง = a dozen eggs. Also a glass jar." },
         { "thai": "หลอด", "translit": "lɔ̀ɔt", "english": "(classifier) tubes", "note": "ยาสีฟันหลอดนึง = a tube of toothpaste." },
         { "thai": "หวี", "translit": "wǐi", "english": "(classifier) hands of bananas", "note": "กล้วยหวีนึง = a hand of bananas. One banana is ลูก." },
         { "thai": "หัว", "translit": "hǔa", "english": "(classifier) heads: garlic, onions, cabbages", "note": "กระเทียมสามหัว = three heads of garlic." },
@@ -2754,7 +2760,9 @@
         { "thai": "ด้าม", "translit": "dâam", "english": "(classifier) pens, brooms, handled tools", "note": "ปากกาสองด้าม = two pens." },
         { "thai": "แผ่น", "translit": "phɛ̀n", "english": "sheet; (classifier) flat things", "note": "กระดาษสามแผ่น = three sheets of paper." },
         { "thai": "ก้อน", "translit": "gɔ̂ɔn", "english": "lump; (classifier) stones, lumps, bars of soap", "note": "สบู่ก้อนนึง = a bar of soap. น้ำแข็งสองก้อน = two ice cubes." },
-        { "thai": "แท่ง", "translit": "thɛ̂ng", "english": "bar, stick; classifier for bars", "note": "ช็อกโกแลตแท่งนึง = a bar of chocolate." }
+        { "thai": "แท่ง", "translit": "thɛ̂ng", "english": "bar, stick; classifier for bars", "note": "ช็อกโกแลตแท่งนึง = a bar of chocolate." },
+        { "thai": "ม้วน", "translit": "múan", "english": "(classifier) rolls, reels", "note": "ทิชชู่สี่ม้วน = four rolls of tissue." },
+        { "thai": "กอง", "translit": "gɔɔng", "english": "(classifier) piles, heaps", "note": "ขยะสามกอง = three piles of rubbish." }
       ]
     },
     {

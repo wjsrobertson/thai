@@ -3172,6 +3172,52 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers: 80 of them, in categories (2026-11-29)
+
+The user's request: "add a comprehensive list of classifiers, add any missing audio and organise into
+categories for the picker… make it a large list, check on the web".
+
+- **The list:** 28 → **80 classifiers, 181 nouns** (tools/specs/classifiers-2026-11-29.json; the
+  builder writes data/classifiers.json). The 52 new: the 45 classifier cards Words' Grammar →
+  Classifiers topics already had (ท่าน, นาย, ราย, รูป, องค์, ตน, เชือก, ถ้วย, ที่, คำ, ผล, หวี, หัว, กำ, ช่อ,
+  ถุง, กล่อง, กระป๋อง, ห่อ, ซอง, แพ็ก, ลัง, แผง, หลอด, ก้อน, แท่ง, ดวง, กระบอก, เรือน, บาน, วง, ข้าง, ชุด, ขบวน,
+  แห่ง, ตอน, เพลง, บท, ข้อ, ครั้ง, วัน, ปี, ชั่วโมง; not ชั้น, whose usual phrase, ตึกสิบชั้น, is "a ten-storey
+  building", a description, nor ลักษณนาม, ประการ or นึง), and nine common ones with no card: ฝูง, คณะ
+  (Classifiers: People, Animals & Objects, now 25), มื้อ, เที่ยว, ฝัก, เครือ (Food, Vehicles, Places &
+  Time, 21), ม้วน, กอง (Shops, Packs & Bunches), and โหล, whose card there ("dozen") became "dozen;
+  (classifier) dozens" rather than a second (the audit's duplicate). Every noun had a card already.
+  ช่อ's and แท่ง's cards say "classifier for…": the builder now takes any card with "classifier" in
+  its English in those topics.
+- **A noun under more than one classifier** is allowed now (the builder's check went): กล้วย is สองหวี
+  and สองเครือ, ไข่ สามฟอง, สองแผง and สองโหล, กาแฟ สองแก้ว, สองถ้วย and ห้าซอง (a list holds classifiers
+  since the day before, so nothing keys on a noun). Quiz's wrong answers leave out every classifier that
+  counts the noun anywhere in the data, as well as its alternative.
+- **Categories** (the spec's `categories`, each classifier's `category`, checked by the builder): People
+  & groups (8), Animals (3), Food & drink (10), Fruit, vegetables & flowers (10), Shopping & packaging
+  (10), Shapes & materials (10), Things around the house (11), Vehicles & machines (5), Buildings &
+  places (3), Writing, music & study (6), Time & events (4). Everyday stays (tier 1, the 16, across
+  them); "More classifiers" (tier 2) went.
+- **The picker:** Everyday, then a row a category (`clfSet` 'everyday' or 'cat:' + its id), each with a
+  noun of each of its first four classifiers ("teachers, guests, soldiers, patients…"; the start of each
+  description read "people, people (polite, …") and how many; its search as before ("bottle": Everyday
+  and Food & drink, 1 each). Quiz's wrong answers come from the question's category first (the most
+  useful near-misses: แก้ว, ถ้วย, ขวด for a drink; คัน, ลำ, เที่ยว for "two phones"), then Everyday,
+  then any; `CLF_CONTAINERS` went with it.
+- **The web check:** three agents, a third each, against Thai Wiktionary, the Royal Institute
+  dictionary (dictionary.orst.go.th, reached by one of them) and real usage. None of the 91 pairings was
+  wrong; applied: alternatives and notes on what's said day to day (คน for soldiers and clients, องค์ for
+  monks, ตัว for giants and ghosts, แก้ว for coffee, ชาม for a big bowl of soup, ลูก for cabbages, ดวง for
+  eyes, โรง for schools), contrasts worth knowing (a clove กลีบ, a whole pizza ถาด, a tray of eggs 30, one
+  egg ฟอง, pills เม็ด, a cigarette มวน, ice cubes ก้อน, an empty can ใบ, one plate ใบ, one sofa ตัว, a
+  carriage ตู้, a bus itself คัน, a whole drama เรื่อง), descriptions (นาย formal; ราย, องค์, กำ, กระบอก, ลัง),
+  น้ำดื่ม for packs and cases of water, "cases of beer", "two hours". วัน, ปี, ชั่วโมง are marked as units of
+  time. Dropped: เที่ยวบินสองเที่ยว (Thais say สองเที่ยวบิน).
+- Data: audit_decks (0 errors), stories.py check (0 problems), spelling.mjs, gen_audio (97 new clips:
+  the counted phrases, the new cards' English).
+- Checked headless with the probes (clf_lists_probe.py, fc_probe.py, ra_probe.py) at 390 × 664 and
+  1280 × 800: the picker's 12 rows, Everyday's 16 and its lists, People & groups' Flashcards (8), Quiz,
+  Read all; no sideways scroll, no script errors.
+
 ## Classifiers' Flashcards: the Flashcards page, its cards shared with Words (2026-11-29)
 
 The user's calls: "flashcards in classifiers - can you think about how it can use the same layout and

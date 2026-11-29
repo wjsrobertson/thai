@@ -9504,7 +9504,6 @@ function answerTime(i) {
 // - Quiz: "three cars", รถสาม…, four classifiers (the right one, three others from the scope, never the
 //   noun's alternative); the phrase said and shown, then the next, as Time's Quiz. A miss comes back 3
 //   questions later.
-const CLF_CONTAINERS = new Set(['แก้ว', 'ขวด', 'จาน', 'ชาม']); // food and drink counted by what they come in
 let clfData = null;  // { classifiers } once fetched (loadClf)
 let clfLoad = null;
 const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list'); // flashcards: the Flashcards page (goClfPage)
@@ -9512,15 +9511,21 @@ const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage)
 // could be one classifier ('clf:' + its Thai), each a row under its set in the picker; the user's call,
 // the same day: "People should not be a subsection in the picker as teacher etc. is not a different
 // classifier… When we add more classifiers later, maybe we can have subsections then".
-const CLF_SETS = { everyday: { label: 'Everyday', tier: 1 }, more: { label: 'More classifiers', tier: 2 } };
+// The sets (2026-11-29, the user's call, with the list grown to 80: "organise into categories for the
+// picker"): Everyday (tier 1, the 16 most used, across the categories), then a category each ('cat:' +
+// its id; data/classifiers.json's `categories`, every classifier in one). 'more' (tier 2) went with them.
+const CLF_EVERYDAY = 'everyday';
+const clfCategory = (set) => clfData?.categories.find((k) => `cat:${k.id}` === set) || null;
 const clfSet = () => {
   const set = getPreferences().clfSet;
-  if (CLF_SETS[set]) return set;
+  if (set === CLF_EVERYDAY) return set;
+  if (set?.startsWith('cat:') && (!clfData || clfCategory(set))) return set;
   if (set?.startsWith('list:') && clfListById(set.slice(5))) return set; // one of your lists
-  return 'everyday';
+  return CLF_EVERYDAY;
 };
 const clfSetLabel = (set) => {
-  if (CLF_SETS[set]) return CLF_SETS[set].label;
+  if (set === CLF_EVERYDAY) return 'Everyday';
+  if (set.startsWith('cat:')) return clfCategory(set)?.label || 'Classifiers';
   return clfListById(set.slice(5))?.name || CLF_DEFAULT_LIST;
 };
 
@@ -9537,7 +9542,7 @@ function loadClf() {
 
 // A set's classifiers (a list's newest added first), and their nouns, which Flashcards and Quiz go over.
 const clfOfSet = (set = clfSet()) => (set.startsWith('list:') ? clfListClfs(clfListById(set.slice(5)))
-  : clfData.classifiers.filter((c) => set === 'all' || c.tier === CLF_SETS[set].tier));
+  : clfData.classifiers.filter((c) => set === 'all' || (set === CLF_EVERYDAY ? c.tier === 1 : `cat:${c.category}` === set)));
 const clfNouns = (set = clfSet()) => clfOfSet(set).flatMap((c) => c.nouns);
 
 // Flashcards' scope on Classifiers (flashScope): the set's classifiers as their cards in Words' Grammar →
@@ -10094,13 +10099,16 @@ function nextClfQuestion() {
     const pool = nouns.filter((n) => n.thai !== quiz.last);
     q = pool[Math.floor(Math.random() * pool.length)];
   }
-  // Wrong answers that make you think (2026-11-29: "three pairs of socks" offered ชาม, จาน and แก้ว):
-  // a food or drink's are the other containers first, anything else's never a container.
-  // From the question's tier, not the set: a set of one classifier would have none to offer.
-  const pool = shuffled(clfData.classifiers.filter((c) => c.tier === q.clf.tier).map((c) => c.thai).filter((t) => t !== q.clf.thai && t !== q.alt));
-  const container = CLF_CONTAINERS.has(q.clf.thai);
-  const others = (container ? [...pool.filter((t) => CLF_CONTAINERS.has(t)), ...pool.filter((t) => !CLF_CONTAINERS.has(t))]
-    : pool.filter((t) => !CLF_CONTAINERS.has(t))).slice(0, 3);
+  // Wrong answers that make you think: the question's category first (a drink's other containers,
+  // แก้ว ถ้วย ขวด…; "three pairs of socks" once offered ชาม, จาน and แก้ว), then the everyday ones, then
+  // any; never the noun's alternative, nor a classifier that counts it too elsewhere in the data
+  // (กาแฟ is สองแก้ว and สองถ้วย, ไข่ สามฟอง and สองโหล).
+  const right = new Set([q.clf.thai, q.alt, ...clfData.classifiers.filter((c) => c.nouns.some((n) => n.thai === q.thai)).map((c) => c.thai)]);
+  const others = [...new Set([
+    ...shuffled(clfData.classifiers.filter((c) => c.category === q.clf.category)),
+    ...shuffled(clfData.classifiers.filter((c) => c.tier === 1)),
+    ...shuffled(clfData.classifiers),
+  ].map((c) => c.thai))].filter((t) => !right.has(t)).slice(0, 3);
   Object.assign(quiz, { q, options: shuffled([q.clf.thai, ...others]), picked: null, last: q.thai });
   renderClfQuiz();
   preloadClf([q.phrase]);
@@ -10176,17 +10184,20 @@ function renderClfPicker() {
   const q = state.pickerFilter.trim().toLowerCase();
   const set = clfSet();
   const rows = [];
-  for (const [key, s] of Object.entries(CLF_SETS)) {
-    const all = clfData.classifiers.filter((c) => c.tier === s.tier);
+  const sets = [[CLF_EVERYDAY, 'Everyday'], ...clfData.categories.map((k) => [`cat:${k.id}`, k.label])];
+  for (const [key, label] of sets) {
+    const all = clfOfSet(key);
     const hits = all.filter((c) => !q || clfMatches(c, q));
     if (!hits.length) continue;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'deck-row clf-set-row' + (!state.addTo && set === key ? ' current' : '');
     b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"></span><span class="deck-row-desc"></span></span><span class="deck-row-count"></span>';
-    b.querySelector('.deck-row-name').textContent = s.label;
+    b.querySelector('.deck-row-name').textContent = label;
     const shown = q ? hits : all;
-    b.querySelector('.deck-row-desc').textContent = `${shown.slice(0, 4).map((c) => c.counts.split(/[;:,]/)[0]).join(', ')}${shown.length > 4 ? '…' : ''}`;
+    // A noun of each of its first classifiers ("teachers, guests, soldiers, patients…"): what a set's
+    // descriptions began with read as "people, people (polite, …".
+    b.querySelector('.deck-row-desc').textContent = `${shown.slice(0, 4).map((c) => c.nouns[0].english).join(', ')}${shown.length > 4 ? '…' : ''}`;
     b.querySelector('.deck-row-count').textContent = q ? `${hits.length} of ${all.length}` : `${all.length}`;
     b.addEventListener('click', () => pickClfSet(key));
     rows.push(b);
@@ -11259,7 +11270,7 @@ function renderPhraseSort({ say = true } = {}) {
     th.lang = 'th';
     const ex = el('p', 'ps-story-th', c.nouns.slice(0, 3).map((n) => n.phrase).join(' · '));
     ex.lang = 'th';
-    els.psCard.replaceChildren(el('p', 'ps-topic', CLF_SETS[c.tier === 1 ? 'everyday' : 'more'].label), th, el('p', 'ps-tr', c.translit),
+    els.psCard.replaceChildren(el('p', 'ps-topic', clfSetLabel(`cat:${c.category}`)), th, el('p', 'ps-tr', c.translit),
       el('p', 'ps-en', c.counts), ex, playButton(c.thai, `Play ${c.thai} (P)`));
     if (say) speak(c.thai);
     return;
