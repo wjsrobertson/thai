@@ -3175,7 +3175,11 @@ and "can't you build it now while waiting for the results?"
 ## Updates that couldn't install, and a version line that didn't move (2026-11-29)
 
 The user's report: on the iPhone, after many pushes, Check for updates "always says: A new version is
-downloaded… This version is from 20 Nov at 22:23". Three faults, the first likely the cause:
+downloaded… This version is from 20 Nov at 22:23". Then, the same evening: "the app has been updating,
+I've been seeing the changes - it is just the message that seemed wrong". So installs weren't failing:
+the cause was the version line reading an old leftover cache, and the check's false "downloaded" (the
+weak/strong ETags, and "updated" said without a takeover). The install changes below are kept as a
+safety net, not the fix. Three faults:
 - **A new worker that couldn't install kept the old version for good, and the check said otherwise.**
   sw.js's install stored every file with one `addAll`; if that threw (on a phone short of room the new
   set, ~17 MB, can't sit beside the old one, the saved audio besides), the install failed and the old
@@ -3184,8 +3188,6 @@ downloaded… This version is from 20 Nov at 22:23". Three faults, the first lik
   - Now the install doesn't fail: on an error it deletes the older versions' copies and tries again,
     and failing that stores what it can one by one (a file it hasn't comes from the network,
     cacheFirst), then takes over. The error is kept in the `learnthai-meta` cache (`noteInstall`).
-  - The phone fetches sw.js itself on launch, so the stuck iPhone runs this install when the new sw.js is
-    published: no reinstall needed.
   - checkForUpdate says "updated" only on `controllerchange` (30 s), else "A new version is out, but it
     couldn't be installed on this device." A check that fetched a newer set but couldn't store it (the
     worker's `check-update`) says that too, not "Couldn't reach the server".
