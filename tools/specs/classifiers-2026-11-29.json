@@ -1,0 +1,813 @@
+{
+ "note": "Draft for the Classifiers section (2026-11-29): noun + number + classifier. tier 1 the everyday core, tier 2 the next most useful. To be checked against docs/thai-writing.md and the web before building.",
+ "classifiers": [
+  {
+   "thai": "คน",
+   "translit": "khon",
+   "counts": "people",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "ครู",
+     "english": "teachers",
+     "phrase": "ครูสามคน",
+     "phrase_en": "three teachers"
+    },
+    {
+     "thai": "นักเรียน",
+     "english": "students",
+     "phrase": "นักเรียนสิบคน",
+     "phrase_en": "ten students"
+    },
+    {
+     "thai": "หมอ",
+     "english": "doctors",
+     "phrase": "หมอสองคน",
+     "phrase_en": "two doctors"
+    },
+    {
+     "thai": "เพื่อน",
+     "english": "friends",
+     "phrase": "เพื่อนห้าคน",
+     "phrase_en": "five friends"
+    },
+    {
+     "thai": "ลูก",
+     "english": "children (your own)",
+     "phrase": "ลูกสองคน",
+     "phrase_en": "two children (your own)"
+    },
+    {
+     "thai": "ตำรวจ",
+     "english": "police officers",
+     "phrase": "ตำรวจสี่คน",
+     "phrase_en": "four police officers",
+     "alt": "นาย",
+     "note": "นาย is the formal classifier for police and soldiers, women officers too; news reports use it (ตำรวจ 4 นาย). คน is fine in speech."
+    }
+   ]
+  },
+  {
+   "thai": "ตัว",
+   "translit": "tua",
+   "counts": "animals; clothes; tables and chairs",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "หมา",
+     "english": "dogs",
+     "phrase": "หมาสองตัว",
+     "phrase_en": "two dogs"
+    },
+    {
+     "thai": "แมว",
+     "english": "cats",
+     "phrase": "แมวสามตัว",
+     "phrase_en": "three cats"
+    },
+    {
+     "thai": "ไก่",
+     "english": "chickens",
+     "phrase": "ไก่ห้าตัว",
+     "phrase_en": "five chickens"
+    },
+    {
+     "thai": "ปลา",
+     "english": "fish",
+     "phrase": "ปลาสี่ตัว",
+     "phrase_en": "four fish"
+    },
+    {
+     "thai": "เสื้อ",
+     "english": "shirts",
+     "phrase": "เสื้อสามตัว",
+     "phrase_en": "three shirts"
+    },
+    {
+     "thai": "กางเกง",
+     "english": "pairs of trousers",
+     "phrase": "กางเกงสองตัว",
+     "phrase_en": "two pairs of trousers",
+     "note": "One pair of trousers is one ตัว, not คู่."
+    },
+    {
+     "thai": "โต๊ะ",
+     "english": "tables",
+     "phrase": "โต๊ะสองตัว",
+     "phrase_en": "two tables"
+    },
+    {
+     "thai": "เก้าอี้",
+     "english": "chairs",
+     "phrase": "เก้าอี้หกตัว",
+     "phrase_en": "six chairs"
+    }
+   ]
+  },
+  {
+   "thai": "อัน",
+   "translit": "an",
+   "counts": "small things; the stand-in when unsure",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "ไม้บรรทัด",
+     "english": "rulers",
+     "phrase": "ไม้บรรทัดสองอัน",
+     "phrase_en": "two rulers",
+     "alt": "เล่ม"
+    },
+    {
+     "thai": "แปรงสีฟัน",
+     "english": "toothbrushes",
+     "phrase": "แปรงสีฟันสามอัน",
+     "phrase_en": "three toothbrushes",
+     "alt": "ด้าม",
+     "note": "ด้าม (things with a handle) is used too, especially on packs: แพ็ค 3 ด้าม."
+    }
+   ]
+  },
+  {
+   "thai": "ใบ",
+   "translit": "bai",
+   "counts": "bags, tickets, hats, plates, glasses, leaves",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "กระเป๋า",
+     "english": "bags",
+     "phrase": "กระเป๋าสองใบ",
+     "phrase_en": "two bags"
+    },
+    {
+     "thai": "ตั๋ว",
+     "english": "tickets",
+     "phrase": "ตั๋วสี่ใบ",
+     "phrase_en": "four tickets"
+    },
+    {
+     "thai": "หมวก",
+     "english": "hats",
+     "phrase": "หมวกสามใบ",
+     "phrase_en": "three hats"
+    },
+    {
+     "thai": "จาน",
+     "english": "plates",
+     "phrase": "จานหกใบ",
+     "phrase_en": "six plates",
+     "note": "The plates themselves. A plate of food counts by จาน: ข้าวผัดสองจาน."
+    },
+    {
+     "thai": "แก้ว",
+     "english": "glasses",
+     "phrase": "แก้วสี่ใบ",
+     "phrase_en": "four glasses",
+     "note": "The glasses themselves. A glass of a drink counts by แก้ว: กาแฟสองแก้ว."
+    },
+    {
+     "thai": "ใบไม้",
+     "english": "leaves",
+     "phrase": "ใบไม้สามใบ",
+     "phrase_en": "three leaves"
+    }
+   ]
+  },
+  {
+   "thai": "ลูก",
+   "translit": "lûuk",
+   "counts": "round things: fruit, balls; mountains",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "ส้ม",
+     "english": "oranges",
+     "phrase": "ส้มห้าลูก",
+     "phrase_en": "five oranges",
+     "alt": "ผล",
+     "note": "ผล is the formal classifier for fruit."
+    },
+    {
+     "thai": "มะพร้าว",
+     "english": "coconuts",
+     "phrase": "มะพร้าวสองลูก",
+     "phrase_en": "two coconuts"
+    },
+    {
+     "thai": "แตงโม",
+     "english": "watermelons",
+     "phrase": "แตงโมสองลูก",
+     "phrase_en": "two watermelons"
+    },
+    {
+     "thai": "ลูกบอล",
+     "english": "balls",
+     "phrase": "ลูกบอลสามลูก",
+     "phrase_en": "three balls"
+    },
+    {
+     "thai": "ภูเขา",
+     "english": "mountains",
+     "phrase": "ภูเขาสามลูก",
+     "phrase_en": "three mountains"
+    }
+   ]
+  },
+  {
+   "thai": "คัน",
+   "translit": "khan",
+   "counts": "vehicles; umbrellas; spoons and forks",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "รถ",
+     "english": "cars",
+     "phrase": "รถสามคัน",
+     "phrase_en": "three cars"
+    },
+    {
+     "thai": "จักรยาน",
+     "english": "bicycles",
+     "phrase": "จักรยานสองคัน",
+     "phrase_en": "two bicycles"
+    },
+    {
+     "thai": "ร่ม",
+     "english": "umbrellas",
+     "phrase": "ร่มสองคัน",
+     "phrase_en": "two umbrellas"
+    },
+    {
+     "thai": "ช้อน",
+     "english": "spoons",
+     "phrase": "ช้อนสี่คัน",
+     "phrase_en": "four spoons",
+     "alt": "อัน",
+     "note": "อัน is common in casual speech."
+    },
+    {
+     "thai": "ส้อม",
+     "english": "forks",
+     "phrase": "ส้อมสี่คัน",
+     "phrase_en": "four forks",
+     "alt": "อัน",
+     "note": "อัน is common in casual speech."
+    }
+   ]
+  },
+  {
+   "thai": "เล่ม",
+   "translit": "lêm",
+   "counts": "books; knives; candles",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "หนังสือ",
+     "english": "books",
+     "phrase": "หนังสือห้าเล่ม",
+     "phrase_en": "five books"
+    },
+    {
+     "thai": "สมุด",
+     "english": "notebooks",
+     "phrase": "สมุดสามเล่ม",
+     "phrase_en": "three notebooks"
+    },
+    {
+     "thai": "มีด",
+     "english": "knives",
+     "phrase": "มีดสองเล่ม",
+     "phrase_en": "two knives"
+    },
+    {
+     "thai": "เทียน",
+     "english": "candles",
+     "phrase": "เทียนเก้าเล่ม",
+     "phrase_en": "nine candles"
+    },
+    {
+     "thai": "กรรไกร",
+     "english": "pairs of scissors",
+     "phrase": "กรรไกรสองเล่ม",
+     "phrase_en": "two pairs of scissors",
+     "alt": "อัน",
+     "note": "อัน (or ด้าม) is common in casual speech."
+    }
+   ]
+  },
+  {
+   "thai": "เครื่อง",
+   "translit": "khrʉ̂ang",
+   "counts": "machines and appliances",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "โทรศัพท์",
+     "english": "phones",
+     "phrase": "โทรศัพท์สองเครื่อง",
+     "phrase_en": "two phones"
+    },
+    {
+     "thai": "คอมพิวเตอร์",
+     "english": "computers",
+     "phrase": "คอมพิวเตอร์สามเครื่อง",
+     "phrase_en": "three computers"
+    },
+    {
+     "thai": "ทีวี",
+     "english": "TVs",
+     "phrase": "ทีวีสองเครื่อง",
+     "phrase_en": "two TVs"
+    },
+    {
+     "thai": "แอร์",
+     "english": "air conditioners",
+     "phrase": "แอร์สี่เครื่อง",
+     "phrase_en": "four air conditioners"
+    },
+    {
+     "thai": "เครื่องซักผ้า",
+     "english": "washing machines",
+     "phrase": "เครื่องซักผ้าสองเครื่อง",
+     "phrase_en": "two washing machines"
+    }
+   ]
+  },
+  {
+   "thai": "หลัง",
+   "translit": "lǎng",
+   "counts": "houses and buildings",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "บ้าน",
+     "english": "houses",
+     "phrase": "บ้านสามหลัง",
+     "phrase_en": "three houses"
+    },
+    {
+     "thai": "ตึก",
+     "english": "buildings",
+     "phrase": "ตึกสองหลัง",
+     "phrase_en": "two buildings"
+    },
+    {
+     "thai": "ตู้",
+     "english": "cupboards",
+     "phrase": "ตู้สองหลัง",
+     "phrase_en": "two cupboards",
+     "alt": "ใบ",
+     "note": "ตู้ itself is common too: ตู้สองตู้."
+    }
+   ]
+  },
+  {
+   "thai": "ชิ้น",
+   "translit": "chín",
+   "counts": "pieces",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "เค้ก",
+     "english": "pieces of cake",
+     "phrase": "เค้กสองชิ้น",
+     "phrase_en": "two pieces of cake",
+     "note": "A whole cake is ก้อน."
+    },
+    {
+     "thai": "พิซซ่า",
+     "english": "slices of pizza",
+     "phrase": "พิซซ่าสามชิ้น",
+     "phrase_en": "three slices of pizza",
+     "note": "A whole pizza is ถาด."
+    },
+    {
+     "thai": "ไก่ทอด",
+     "english": "pieces of fried chicken",
+     "phrase": "ไก่ทอดห้าชิ้น",
+     "phrase_en": "five pieces of fried chicken"
+    }
+   ]
+  },
+  {
+   "thai": "แก้ว",
+   "translit": "gɛ̂ɛo",
+   "counts": "glasses of a drink",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "กาแฟ",
+     "english": "coffees",
+     "phrase": "กาแฟสองแก้ว",
+     "phrase_en": "two coffees",
+     "note": "Drinks are counted by what they come in: a cup is ถ้วย, a bottle ขวด."
+    },
+    {
+     "thai": "ชา",
+     "english": "teas",
+     "phrase": "ชาสามแก้ว",
+     "phrase_en": "three teas",
+     "note": "Hot tea in a cup is usually ถ้วย; แก้ว is a glass, as iced tea comes in."
+    },
+    {
+     "thai": "น้ำส้ม",
+     "english": "glasses of orange juice",
+     "phrase": "น้ำส้มสองแก้ว",
+     "phrase_en": "two glasses of orange juice"
+    }
+   ]
+  },
+  {
+   "thai": "ขวด",
+   "translit": "khùat",
+   "counts": "bottles of",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "น้ำ",
+     "english": "bottles of water",
+     "phrase": "น้ำสามขวด",
+     "phrase_en": "three bottles of water",
+     "note": "In a shop, say น้ำเปล่า (plain water): น้ำ alone is any liquid."
+    },
+    {
+     "thai": "เบียร์",
+     "english": "bottles of beer",
+     "phrase": "เบียร์หกขวด",
+     "phrase_en": "six bottles of beer",
+     "note": "Cans are กระป๋อง."
+    }
+   ]
+  },
+  {
+   "thai": "จาน",
+   "translit": "jaan",
+   "counts": "plates of food",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "ข้าวผัด",
+     "english": "plates of fried rice",
+     "phrase": "ข้าวผัดสองจาน",
+     "phrase_en": "two plates of fried rice",
+     "note": "Food is counted by what it comes in: a takeaway box is กล่อง."
+    },
+    {
+     "thai": "ส้มตำ",
+     "english": "plates of papaya salad",
+     "phrase": "ส้มตำสามจาน",
+     "phrase_en": "three plates of papaya salad"
+    }
+   ]
+  },
+  {
+   "thai": "ชาม",
+   "translit": "chaam",
+   "counts": "bowls of food",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "ก๋วยเตี๋ยว",
+     "english": "bowls of noodles",
+     "phrase": "ก๋วยเตี๋ยวสองชาม",
+     "phrase_en": "two bowls of noodles"
+    },
+    {
+     "thai": "ข้าวต้ม",
+     "english": "bowls of rice soup",
+     "phrase": "ข้าวต้มสองชาม",
+     "phrase_en": "two bowls of rice soup"
+    }
+   ]
+  },
+  {
+   "thai": "คู่",
+   "translit": "khûu",
+   "counts": "pairs",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "รองเท้า",
+     "english": "pairs of shoes",
+     "phrase": "รองเท้าสองคู่",
+     "phrase_en": "two pairs of shoes",
+     "note": "One shoe on its own is ข้าง."
+    },
+    {
+     "thai": "ถุงเท้า",
+     "english": "pairs of socks",
+     "phrase": "ถุงเท้าสามคู่",
+     "phrase_en": "three pairs of socks",
+     "note": "One sock on its own is ข้าง."
+    },
+    {
+     "thai": "ตะเกียบ",
+     "english": "pairs of chopsticks",
+     "phrase": "ตะเกียบสี่คู่",
+     "phrase_en": "four pairs of chopsticks",
+     "note": "One chopstick on its own is ข้าง."
+    }
+   ]
+  },
+  {
+   "thai": "เม็ด",
+   "translit": "mét",
+   "counts": "pills; buttons; sweets; seeds",
+   "tier": 1,
+   "nouns": [
+    {
+     "thai": "ยา",
+     "english": "pills",
+     "phrase": "ยาสองเม็ด",
+     "phrase_en": "two pills"
+    },
+    {
+     "thai": "กระดุม",
+     "english": "buttons",
+     "phrase": "กระดุมห้าเม็ด",
+     "phrase_en": "five buttons"
+    },
+    {
+     "thai": "ลูกอม",
+     "english": "sweets",
+     "phrase": "ลูกอมสามเม็ด",
+     "phrase_en": "three sweets"
+    }
+   ]
+  },
+  {
+   "thai": "ฟอง",
+   "translit": "fɔɔng",
+   "counts": "eggs",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ไข่",
+     "english": "eggs",
+     "phrase": "ไข่สามฟอง",
+     "phrase_en": "three eggs",
+     "alt": "ใบ",
+     "note": "ใบ (and sometimes ลูก) is common in casual speech."
+    }
+   ]
+  },
+  {
+   "thai": "ด้าม",
+   "translit": "dâam",
+   "counts": "pens and other things with a handle",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ปากกา",
+     "english": "pens",
+     "phrase": "ปากกาสองด้าม",
+     "phrase_en": "two pens",
+     "alt": "แท่ง",
+     "note": "ด้าม is standard, and what shops say. แท่ง is casual for pens, but the right word for pencils and chalk (ดินสอสองแท่ง)."
+    }
+   ]
+  },
+  {
+   "thai": "ห้อง",
+   "translit": "hɔ̂ng",
+   "counts": "rooms",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ห้องนอน",
+     "english": "bedrooms",
+     "phrase": "ห้องนอนสามห้อง",
+     "phrase_en": "three bedrooms"
+    },
+    {
+     "thai": "ห้องน้ำ",
+     "english": "bathrooms",
+     "phrase": "ห้องน้ำสองห้อง",
+     "phrase_en": "two bathrooms"
+    },
+    {
+     "thai": "ห้องเรียน",
+     "english": "classrooms",
+     "phrase": "ห้องเรียนสี่ห้อง",
+     "phrase_en": "four classrooms"
+    }
+   ]
+  },
+  {
+   "thai": "ต้น",
+   "translit": "tôn",
+   "counts": "trees; posts",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ต้นไม้",
+     "english": "trees",
+     "phrase": "ต้นไม้สามต้น",
+     "phrase_en": "three trees"
+    },
+    {
+     "thai": "เสา",
+     "english": "posts",
+     "phrase": "เสาสี่ต้น",
+     "phrase_en": "four posts"
+    }
+   ]
+  },
+  {
+   "thai": "ดอก",
+   "translit": "dɔ̀ɔk",
+   "counts": "flowers; keys",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ดอกไม้",
+     "english": "flowers",
+     "phrase": "ดอกไม้ห้าดอก",
+     "phrase_en": "five flowers",
+     "note": "A bunch is ช่อ: ดอกไม้หนึ่งช่อ."
+    },
+    {
+     "thai": "ดอกกุหลาบ",
+     "english": "roses",
+     "phrase": "ดอกกุหลาบสิบดอก",
+     "phrase_en": "ten roses",
+     "note": "Day to day, often just กุหลาบสิบดอก."
+    },
+    {
+     "thai": "กุญแจ",
+     "english": "keys",
+     "phrase": "กุญแจสองดอก",
+     "phrase_en": "two keys",
+     "note": "Strictly, a key is ลูกกุญแจ. A padlock (แม่กุญแจ) is counted ลูก or ตัว."
+    }
+   ]
+  },
+  {
+   "thai": "แผ่น",
+   "translit": "phɛ̀n",
+   "counts": "flat sheets",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "กระดาษ",
+     "english": "sheets of paper",
+     "phrase": "กระดาษสามแผ่น",
+     "phrase_en": "three sheets of paper"
+    },
+    {
+     "thai": "ขนมปัง",
+     "english": "slices of bread",
+     "phrase": "ขนมปังสองแผ่น",
+     "phrase_en": "two slices of bread",
+     "note": "A loaf is ก้อน."
+    }
+   ]
+  },
+  {
+   "thai": "ผืน",
+   "translit": "phʉ̌ʉn",
+   "counts": "cloths, towels, blankets, mats, flags",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ผ้าเช็ดตัว",
+     "english": "towels",
+     "phrase": "ผ้าเช็ดตัวสองผืน",
+     "phrase_en": "two towels"
+    },
+    {
+     "thai": "ผ้าห่ม",
+     "english": "blankets",
+     "phrase": "ผ้าห่มสองผืน",
+     "phrase_en": "two blankets"
+    },
+    {
+     "thai": "เสื่อ",
+     "english": "mats",
+     "phrase": "เสื่อสามผืน",
+     "phrase_en": "three mats"
+    },
+    {
+     "thai": "ธง",
+     "english": "flags",
+     "phrase": "ธงสองผืน",
+     "phrase_en": "two flags"
+    }
+   ]
+  },
+  {
+   "thai": "ลำ",
+   "translit": "lam",
+   "counts": "planes and boats",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "เครื่องบิน",
+     "english": "planes",
+     "phrase": "เครื่องบินสองลำ",
+     "phrase_en": "two planes"
+    },
+    {
+     "thai": "เรือ",
+     "english": "boats",
+     "phrase": "เรือสามลำ",
+     "phrase_en": "three boats"
+    }
+   ]
+  },
+  {
+   "thai": "เรื่อง",
+   "translit": "rʉ̂ang",
+   "counts": "films, stories, plays",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "หนัง",
+     "english": "films",
+     "phrase": "หนังสองเรื่อง",
+     "phrase_en": "two films"
+    },
+    {
+     "thai": "ละคร",
+     "english": "dramas (TV or stage)",
+     "phrase": "ละครสามเรื่อง",
+     "phrase_en": "three dramas (TV or stage)"
+    },
+    {
+     "thai": "นิทาน",
+     "english": "tales",
+     "phrase": "นิทานสองเรื่อง",
+     "phrase_en": "two tales"
+    }
+   ]
+  },
+  {
+   "thai": "ฉบับ",
+   "translit": "chà-bàp",
+   "counts": "letters, newspapers, documents",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "จดหมาย",
+     "english": "letters",
+     "phrase": "จดหมายสามฉบับ",
+     "phrase_en": "three letters"
+    },
+    {
+     "thai": "หนังสือพิมพ์",
+     "english": "newspapers",
+     "phrase": "หนังสือพิมพ์สองฉบับ",
+     "phrase_en": "two newspapers"
+    },
+    {
+     "thai": "สัญญา",
+     "english": "contracts",
+     "phrase": "สัญญาสองฉบับ",
+     "phrase_en": "two contracts"
+    }
+   ]
+  },
+  {
+   "thai": "เส้น",
+   "translit": "sên",
+   "counts": "long thin things: belts, ropes",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "เข็มขัด",
+     "english": "belts",
+     "phrase": "เข็มขัดสองเส้น",
+     "phrase_en": "two belts"
+    },
+    {
+     "thai": "เชือก",
+     "english": "ropes",
+     "phrase": "เชือกสามเส้น",
+     "phrase_en": "three ropes"
+    }
+   ]
+  },
+  {
+   "thai": "สาย",
+   "translit": "sǎai",
+   "counts": "roads, rivers",
+   "tier": 2,
+   "nouns": [
+    {
+     "thai": "ถนน",
+     "english": "roads",
+     "phrase": "ถนนสองสาย",
+     "phrase_en": "two roads",
+     "alt": "เส้น",
+     "note": "เส้น is what most people say day to day; สาย is the formal and news word."
+    },
+    {
+     "thai": "แม่น้ำ",
+     "english": "rivers",
+     "phrase": "แม่น้ำสองสาย",
+     "phrase_en": "two rivers"
+    }
+   ]
+  }
+ ]
+}

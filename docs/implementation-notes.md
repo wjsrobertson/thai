@@ -3077,6 +3077,60 @@ Words' bar and a Stories topic's: Select into list | Add all to list | Read all;
 name under its buttons on a phone, over the stories wide; both dots rgb(147, 160, 179), --muted; no
 script errors.
 
+## Classifiers, a section of its own (2026-11-29)
+
+The user's calls: a classifier section (offered among "what else could this app have"); "flashcards
+would be a good way to learn these too"; then "I would like a new classifier section for now, not
+something bolted on top of existing sections"; the everyday set first; the list checked on the web;
+and "can't you build it now while waiting for the results?"
+
+- **Where:** a page, `classifiers` (`renderClf`, `#clf-section`), in More after Dictionary (a grid
+  icon with a +). Explore | Cards | Quiz (`prefs.clfPage`), pinned on a phone as Time's row is
+  (`.clf-top`); under it, for Cards and Quiz, **Everyday | All** (`prefs.clfScope`: tier 1, or all).
+- **The data:** `data/classifiers.json`, built by **tools/classifiers.py** from
+  **tools/specs/classifiers-2026-11-29.json** (the newest spec): 28 classifiers (16 everyday, 12 more)
+  and 91 nouns. Each noun has the number it's shown with (two to ten: หนึ่ง moves after the
+  classifier, a step for later), its English as counted ("three cars"), the counted phrase (รถสามคัน,
+  its translit joined from the cards'), and any alternative and note (ช้อน: also อัน, casually). The
+  builder checks every classifier, noun and alternative has a card (each opens the word dialog, and
+  its recording is the card's), no noun is under two classifiers, and each phrase is noun + number +
+  classifier. In sw.js's SHELL (cache v24), fetched on the first visit (`loadClf`).
+- **Audio:** gen_audio records each counted phrase (`CLASSIFIERS`), keyed under 'th' as a card's Thai:
+  85 new (one, ผมสามเส้น, since unused).
+- **Explore:** the classifiers, Everyday then More classifiers, each a card (its Thai, translit, what
+  it counts, ▸) opening to its nouns (`state.clfOpen`): the noun and its English, the counted phrase
+  with ▶ and its translit, the alternative and note. A search ("umbrella", ร่ม, or a classifier) lists
+  the nouns found, each with its classifier. Every Thai word opens its dialog (`clfWord`).
+- **Cards** (`state.clfStream`, `store.clfCards`: noun Thai -> { box, due }): the front "Which
+  classifier?", the noun (said) with ▶, its translit and English; Show (or a tap on the card, Space)
+  turns it: the classifier in the accent, the counted phrase (said) with ▶, its translit and English,
+  the alternative and note. **Again** (1): box 0, back 3 cards later; **Hard** (2): due still, back 7
+  later; **Easy** (3): a box on (`CLF_DAYS` 0, 1, 3, 7, 16, 35 days), out till due. Picked as Recall
+  picks: those coming back first, then due ones (lowest box), a new one every 4th (`CLF_NEW_EVERY`),
+  new ones in the list's order. Over it "63 new · 0 due · 0 learnt"; with nothing new or due, "All done
+  for now" and Keep going (the soonest due).
+- **Quiz** (`state.clfQuiz`): "three pairs of socks", ถุงเท้าสาม___, four classifiers in two rows
+  (keys 1–4); answered, the blank filled, the phrase said with its translit (and an alternative), then
+  the next after the usual pause, as Time's Quiz. A miss comes back 3 questions later. "2 of 3 right".
+  Wrong answers: for food and drink the other containers (`CLF_CONTAINERS`: แก้ว, ขวด, จาน, ชาม), for
+  anything else never a container (the first try offered ชาม, จาน, แก้ว for socks).
+- **The web check:** three agents, a third of the list each, against the Royal Institute's
+  classifier list (legacy.orst.go.th, page 641), Thai and English Wiktionary and real usage. None of
+  the pairings was wrong. Applied: ตำรวจ's นาย note (women officers too; news uses it); แปรงสีฟัน's
+  ด้าม isn't "the formal" one (the dictionaries give อัน; packs say ด้าม); ไม้บรรทัด also เล่ม; กรรไกร
+  casually อัน or ด้าม; ตู้ also ตู้ itself; notes on ชา (hot tea is ถ้วย), น้ำ (say น้ำเปล่า), เบียร์ (cans
+  are กระป๋อง), food and drink counted by their container (a takeaway box กล่อง, a cup ถ้วย), one shoe,
+  sock or chopstick ข้าง, a whole cake ก้อน, a whole pizza ถาด. From the third: notes on ไข่ (ใบ, sometimes
+  ลูก), ปากกา (ด้าม standard; แท่ง casual, and right for pencils), กุญแจ (strictly ลูกกุญแจ; a padlock ลูก or
+  ตัว), ขนมปัง (a loaf ก้อน), ดอกไม้ (a bunch ช่อ), กุหลาบ (often without ดอก), ถนน (เส้น day to day, สาย
+  formal); ละคร "dramas (TV or stage)", นิทาน "tales". ผมสามเส้น (three hairs) dropped: out of context ผม
+  reads as "I", and ผมหงอกสามเส้น isn't noun + number + classifier. Not applied, as the agents couldn't
+  back them: แอร์ also ตัว, planes also เครื่อง, a flag on its pole คัน.
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/clf_probe.py`) at 390 × 664 and
+  1280 × 800: 28 classifiers; คัน opened (รถสามคัน…); "umbrella" found under คัน; Cards' counts, front
+  and back, Again bringing ครู back three cards later, the answers kept; Quiz's question, answer and
+  score; All; no sideways scroll, no script errors.
+
 ## Most used: compounds ranked as words (2026-11-29)
 
 The user's call, on why stories stayed out of reach: "it sounds like a frequency list problem. e.g.

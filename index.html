@@ -83,6 +83,7 @@
       <button type="button" class="more-item more-phone" role="menuitem" data-view="home"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span class="more-label">Home</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="alphabet"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6" /></svg><span class="more-label">Alphabet</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item more-phone" role="menuitem" data-action="settings"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="more-label">Settings</span><span class="more-chevron" aria-hidden="true">›</span></button>
     </div>
@@ -979,6 +980,50 @@
           <p class="time-q-reveal" id="time-q-reveal"></p>
         </div>
         <div class="learn-pills time-answers" id="time-answers"></div>
+      </div>
+    </section>
+
+    <!-- Classifiers (renderClf; 2026-11-29, the user's call: a section of its own, not bolted onto the
+         others): Explore, each classifier and the nouns it counts; Cards, a noun a card, its classifier
+         on the back, graded; Quiz, a noun and a number, which classifier. Data: data/classifiers.json. -->
+    <section class="clf clf-only" id="clf-section" hidden>
+      <div class="clf-top">
+        <div class="segmented clf-page-switch" role="radiogroup" aria-label="Classifiers page">
+          <button type="button" role="radio" class="seg-btn" data-clf-page="explore" aria-checked="true">Explore</button>
+          <button type="button" role="radio" class="seg-btn" data-clf-page="cards" aria-checked="false">Cards</button>
+          <button type="button" role="radio" class="seg-btn" data-clf-page="quiz" aria-checked="false">Quiz</button>
+        </div>
+      </div>
+      <!-- Everyday (tier 1) or All, for Cards and Quiz (prefs.clfScope). Explore shows all. -->
+      <div class="segmented clf-scope" id="clf-scope" role="radiogroup" aria-label="Which classifiers">
+        <button type="button" role="radio" class="seg-btn" data-clf-scope="everyday" aria-checked="true">Everyday</button>
+        <button type="button" role="radio" class="seg-btn" data-clf-scope="all" aria-checked="false">All</button>
+      </div>
+      <div class="clf-explore" id="clf-explore">
+        <input type="search" class="clf-search" id="clf-search" placeholder="Find a noun: car, รถ…" aria-label="Find a noun" autocomplete="off">
+        <div class="clf-list" id="clf-list"></div>
+      </div>
+      <div class="clf-cards" id="clf-cards" hidden>
+        <p class="clf-count" id="clf-count"></p>
+        <div class="clf-card" id="clf-card"></div>
+        <div class="clf-grades" id="clf-grades">
+          <button type="button" class="ghost clf-show" id="clf-show" title="Show (Space)">Show</button>
+          <button type="button" class="grade grade-again" data-clf-grade="again" title="Again (1)">Again</button>
+          <button type="button" class="grade grade-hard" data-clf-grade="hard" title="Hard (2)">Hard</button>
+          <button type="button" class="grade grade-easy" data-clf-grade="easy" title="Easy (3)">Easy</button>
+        </div>
+      </div>
+      <div class="clf-quiz" id="clf-quiz" hidden>
+        <p class="clf-count" id="clf-score"></p>
+        <div class="clf-q" id="clf-q">
+          <p class="clf-q-en" id="clf-q-en"></p>
+          <div class="clf-q-say">
+            <p class="clf-q-th" id="clf-q-th" lang="th"></p>
+            <button type="button" class="row-speak reader-play clf-q-play" id="clf-q-play" aria-label="Play" title="Play (P)" hidden></button>
+          </div>
+          <p class="clf-q-reveal" id="clf-q-reveal"></p>
+        </div>
+        <div class="learn-pills clf-answers" id="clf-answers"></div>
       </div>
     </section>
 

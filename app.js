@@ -220,6 +220,26 @@ const els = {
   vocabPhraseSort: document.getElementById('vocab-phrase-sort'), // One by one (openPhraseSort)
   vocabPhraseDoneToggle: document.getElementById('vocab-phrase-done-toggle'), // Show / Hide the ones gone through
   // Stories from your words (renderVocabStories, 2026-11-29), laid out as the phrases' list.
+  // Classifiers (renderClf, 2026-11-29).
+  clfSection: document.getElementById('clf-section'),
+  clfPageButtons: [...document.querySelectorAll('[data-clf-page]')],
+  clfScope: document.getElementById('clf-scope'),
+  clfScopeButtons: [...document.querySelectorAll('[data-clf-scope]')],
+  clfExplore: document.getElementById('clf-explore'),
+  clfSearch: document.getElementById('clf-search'),
+  clfList: document.getElementById('clf-list'),
+  clfCards: document.getElementById('clf-cards'),
+  clfCount: document.getElementById('clf-count'),
+  clfCard: document.getElementById('clf-card'),
+  clfShow: document.getElementById('clf-show'),
+  clfGradeButtons: [...document.querySelectorAll('[data-clf-grade]')],
+  clfQuiz: document.getElementById('clf-quiz'),
+  clfScore: document.getElementById('clf-score'),
+  clfQEn: document.getElementById('clf-q-en'),
+  clfQTh: document.getElementById('clf-q-th'),
+  clfQPlay: document.getElementById('clf-q-play'),
+  clfQReveal: document.getElementById('clf-q-reveal'),
+  clfAnswers: document.getElementById('clf-answers'),
   vocabStoryPanel: document.getElementById('vocab-story-panel'),
   vocabStories: document.getElementById('vocab-stories'),
   vocabStoriesDone: document.getElementById('vocab-stories-done'),
@@ -385,6 +405,9 @@ const state = {
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
+  clfOpen: new Set(),       // Classifiers' Explore: the classifiers open (their Thai)
+  clfStream: null,          // its Cards' stream (startClfCards)
+  clfQuiz: null,            // its Quiz (nextClfQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
   vocabStoryShowDone: false, // the stories already sorted shown too (store.storyChoices)
@@ -4199,6 +4222,8 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'dictionary') renderDictionary();
   els.timeSection.hidden = view !== 'time';
   if (view === 'time') renderTimeSection();
+  els.clfSection.hidden = view !== 'classifiers';
+  if (view === 'classifiers') renderClf();
   els.vocabSection.hidden = view !== 'vocab';
   if (view === 'vocab') renderVocab();
   if (view === 'home') {
@@ -7485,7 +7510,7 @@ function showWordPop(anchor, card) {
 // On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
 // leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.
 function showWordModal() {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top, .clf-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
   els.wordModal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
   els.wordModal.hidden = false;
   setModalOpen(true);
@@ -9405,6 +9430,409 @@ function answerTime(i) {
     if (state.timeQuiz?.seq !== seq || state.view !== 'time' || timePage() !== 'quiz') return; // moved on meanwhile
     nextTimeQuestion();
   }, (right ? s.learnPauseMs : s.wrongPauseMs) + (quiz.dir === 'listen' || timeSaysOnChange() ? 600 : 0));
+}
+
+// ---------- Classifiers (2026-11-29) ----------
+// The user's calls, 2026-11-29: a classifier section "of its own, not something bolted on top of
+// existing sections", with flashcards ("flashcards would be a good way to learn these too"), the
+// everyday set first. Explore | Cards | Quiz (prefs.clfPage). Its data is data/classifiers.json
+// (tools/classifiers.py, from tools/specs/classifiers-*.json): each classifier, what it counts, its
+// tier (1 everyday, 2 the next), and its nouns, each with a counted phrase (รถสามคัน, recorded) and any
+// alternative (ช้อน: คัน, casually อัน). Cards and Quiz go over Everyday (tier 1) or All (prefs.clfScope).
+// - Cards: a noun a card (its Thai, ▶, English); Show turns it to its classifier and the counted
+//   phrase, said. Again, Hard or Easy: progress per noun in store.clfCards ({ box, due }), boxes of
+//   CLF_DAYS. A stream as Recall's (state.clfStream): Again comes back 3 cards later, Hard 7 later
+//   (and stays due), Easy moves it a box on and out of the rotation till it's due. Due nouns first
+//   (lowest box), a new one every CLF_NEW_EVERY, new ones in the list's order; with none due or new,
+//   "All done for now" and Keep going (the soonest due).
+// - Quiz: "three cars", รถสาม…, four classifiers (the right one, three others from the scope, never the
+//   noun's alternative); the phrase said and shown, then the next, as Time's Quiz. A miss comes back 3
+//   questions later.
+const CLF_DAYS = [0, 1, 3, 7, 16, 35]; // a box's days till due again
+const CLF_NEW_EVERY = 4;
+const CLF_CONTAINERS = new Set(['แก้ว', 'ขวด', 'จาน', 'ชาม']); // food and drink counted by what they come in
+let clfData = null;  // { classifiers } once fetched (loadClf)
+let clfLoad = null;
+const clfPage = () => (['cards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'explore');
+const clfScope = () => (getPreferences().clfScope === 'all' ? 'all' : 'everyday');
+
+function loadClf() {
+  clfLoad ||= fetch('data/classifiers.json')
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`classifiers.json: ${res.status}`))))
+    .then((data) => {
+      clfData = data;
+      for (const c of data.classifiers) for (const n of c.nouns) n.clf = c; // each noun's classifier
+    })
+    .catch(() => { clfLoad = null; });
+  return clfLoad;
+}
+
+// The nouns Cards and Quiz go over, everyday first, in the data's order.
+function clfNouns(scope = clfScope()) {
+  return clfData.classifiers.filter((c) => scope === 'all' || c.tier === 1).flatMap((c) => c.nouns);
+}
+
+// A Thai word's card, for its dialog (every classifier and noun has one: tools/classifiers.py).
+const clfCard = (thai) => vocabIndex().get(thai)?.cards[0]?.card || null;
+
+function renderClf() {
+  if (!clfData) {
+    els.clfList.replaceChildren(Object.assign(document.createElement('p'), { className: 'clf-empty', textContent: 'Loading…' }));
+    loadClf().then(() => { if (state.view === 'classifiers' && clfData) renderClf(); });
+    return;
+  }
+  const page = clfPage();
+  els.clfPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfPage === page)));
+  els.clfScopeButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfScope === clfScope())));
+  els.clfScope.hidden = page === 'explore';
+  els.clfExplore.hidden = page !== 'explore';
+  els.clfCards.hidden = page !== 'cards';
+  els.clfQuiz.hidden = page !== 'quiz';
+  if (page === 'explore') renderClfExplore();
+  else if (page === 'cards') {
+    if (!state.clfStream || state.clfStream.scope !== clfScope()) startClfCards();
+    else renderClfCard({ say: false });
+  } else if (!state.clfQuiz || state.clfQuiz.scope !== clfScope() || state.clfQuiz.picked !== null) nextClfQuestion();
+  else renderClfQuiz();
+}
+
+const clfEl = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+const clfThai = (tag, className, text) => Object.assign(clfEl(tag, className, text), { lang: 'th' });
+
+// A word that opens its dialog (its tones, its stories…).
+function clfWord(thai, className) {
+  const w = clfThai('span', `${className} clf-tap`, thai);
+  const card = clfCard(thai);
+  if (!card) return w;
+  w.tabIndex = 0;
+  w.setAttribute('role', 'button');
+  w.title = `Open ${thai}`;
+  const open = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    showWordPop(w, card);
+  };
+  w.addEventListener('click', open);
+  w.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+  return w;
+}
+
+function clfPlay(text, label) {
+  const b = clfEl('button', 'row-speak reader-play clf-play');
+  b.type = 'button';
+  b.title = label;
+  b.setAttribute('aria-label', label);
+  b.dataset.say = text;
+  b.append(speakerIcon());
+  b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    speakerPress(b, text);
+  });
+  return b;
+}
+
+// A noun's row: its Thai (opens it) and English, then the counted phrase with ▶ and its
+// transliteration; an alternative or note under it. `withClf` (a search's): the classifier first.
+function clfNounRow(n, withClf = false) {
+  const row = clfEl('div', 'clf-noun');
+  const head = clfEl('div', 'clf-noun-head');
+  if (withClf) head.append(clfWord(n.clf.thai, 'clf-noun-clf'));
+  head.append(clfWord(n.thai, 'clf-noun-th'), clfEl('span', 'clf-noun-en', n.english));
+  const say = clfEl('div', 'clf-noun-say');
+  const ph = clfEl('div', 'clf-phrase');
+  ph.append(clfThai('span', 'clf-phrase-th', n.phrase), clfEl('span', 'clf-phrase-tr', n.phraseTranslit));
+  say.append(ph, clfPlay(n.phrase, `Play ${n.phrase}`));
+  row.append(head, say);
+  const extra = clfExtra(n);
+  if (extra) row.append(extra);
+  return row;
+}
+
+// "Also อัน: common in casual speech." and/or a note.
+function clfExtra(n) {
+  if (!n.alt && !n.note) return null;
+  const p = clfEl('p', 'clf-extra');
+  if (n.alt) {
+    p.append('Also ', clfWord(n.alt, 'clf-alt'));
+    if (!n.note) p.append('.');
+  }
+  if (n.note) p.append(n.alt ? `: ${n.note.replace(/^./, (c) => c.toLowerCase())}` : n.note);
+  return p;
+}
+
+// Explore: the classifiers, everyday first then "More classifiers", each a row that opens to its nouns
+// (state.clfOpen); with a search, the nouns found, each with its classifier.
+function renderClfExplore() {
+  const q = els.clfSearch.value.trim().toLowerCase();
+  if (q) {
+    const found = clfNouns('all').filter((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q) || n.clf.thai === q);
+    els.clfList.replaceChildren(...(found.length ? found.map((n) => clfNounRow(n, true)) : [clfEl('p', 'clf-empty', `No noun here for “${els.clfSearch.value.trim()}”.`)]));
+    return;
+  }
+  const rows = [];
+  for (const tier of [1, 2]) {
+    rows.push(clfEl('h3', 'clf-tier', tier === 1 ? 'Everyday' : 'More classifiers'));
+    for (const c of clfData.classifiers.filter((x) => x.tier === tier)) {
+      const open = state.clfOpen.has(c.thai);
+      const box = clfEl('div', 'clf-item' + (open ? ' open' : ''));
+      const b = clfEl('button', 'clf-item-head');
+      b.type = 'button';
+      b.setAttribute('aria-expanded', String(open));
+      const name = clfEl('span', 'clf-item-name');
+      name.append(clfThai('span', 'clf-item-th', c.thai), clfEl('span', 'clf-item-tr', c.translit));
+      b.append(name, clfEl('span', 'clf-item-counts', c.counts), clfEl('span', 'clf-item-caret', open ? '▾' : '▸'));
+      b.lastChild.setAttribute('aria-hidden', 'true');
+      b.addEventListener('click', () => {
+        if (state.clfOpen.has(c.thai)) state.clfOpen.delete(c.thai);
+        else state.clfOpen.add(c.thai);
+        renderClfExplore();
+      });
+      box.append(b);
+      if (open) {
+        const nouns = clfEl('div', 'clf-nouns');
+        nouns.append(...c.nouns.map((n) => clfNounRow(n)));
+        box.append(nouns);
+        queuePageAudio(c.nouns.map((n) => ({ url: sampleUrl(n.phrase, 'th'), keep: true })).filter((e) => e.url));
+      }
+      rows.push(box);
+    }
+  }
+  els.clfList.replaceChildren(...rows);
+}
+
+// ---- Cards ----
+const clfProgress = () => loadStore().clfCards || {};
+
+function startClfCards() {
+  state.clfStream = { scope: clfScope(), count: 0, returnAt: {}, sinceNew: 0, current: null, revealed: false, ahead: false, last: null };
+  pickClfCard();
+  renderClfCard();
+}
+
+function pickClfCard() {
+  const s = state.clfStream;
+  const nouns = clfNouns(s.scope);
+  const prog = clfProgress();
+  const now = Date.now();
+  const notLast = (n) => n.thai !== s.last || nouns.length === 1;
+  const back = nouns.filter((n) => s.returnAt[n.thai] !== undefined && s.returnAt[n.thai] <= s.count && notLast(n))
+    .sort((a, b) => s.returnAt[a.thai] - s.returnAt[b.thai]);
+  const due = nouns.filter((n) => prog[n.thai] && prog[n.thai].due <= now && s.returnAt[n.thai] === undefined && notLast(n))
+    .sort((a, b) => prog[a.thai].box - prog[b.thai].box || prog[a.thai].due - prog[b.thai].due);
+  const fresh = nouns.filter((n) => !prog[n.thai] && notLast(n));
+  let pick = back[0] || null;
+  if (!pick && fresh.length && (!due.length || s.sinceNew >= CLF_NEW_EVERY - 1)) pick = fresh[0];
+  pick ||= due[0] || null;
+  if (!pick && s.ahead) { // Keep going: the soonest due
+    pick = nouns.filter((n) => notLast(n) && s.returnAt[n.thai] === undefined).sort((a, b) => (prog[a.thai]?.due ?? 0) - (prog[b.thai]?.due ?? 0))[0] || null;
+  }
+  s.sinceNew = pick && !prog[pick.thai] ? 0 : s.sinceNew + 1;
+  s.current = pick;
+  s.revealed = false;
+}
+
+function clfCounts(scope) {
+  const prog = clfProgress();
+  const now = Date.now();
+  let fresh = 0;
+  let due = 0;
+  let learnt = 0;
+  for (const n of clfNouns(scope)) {
+    const p = prog[n.thai];
+    if (!p) fresh += 1;
+    else if (p.due <= now) due += 1;
+    else learnt += 1;
+  }
+  return { fresh, due, learnt };
+}
+
+function renderClfCard({ say = true } = {}) {
+  const s = state.clfStream;
+  const n = s.current;
+  const k = clfCounts(s.scope);
+  els.clfCount.textContent = `${fmtCount(k.fresh)} new · ${fmtCount(k.due)} due · ${fmtCount(k.learnt)} learnt`;
+  els.clfShow.hidden = !n || s.revealed;
+  els.clfGradeButtons.forEach((b) => { b.hidden = !n || !s.revealed; });
+  if (!n) {
+    const more = clfEl('button', 'ghost clf-more', 'Keep going');
+    more.type = 'button';
+    more.addEventListener('click', () => {
+      s.ahead = true;
+      pickClfCard();
+      renderClfCard();
+    });
+    els.clfCard.className = 'clf-card done';
+    els.clfCard.replaceChildren(clfEl('p', 'clf-card-done', 'All done for now'), clfEl('p', 'clf-card-sub', 'Nothing new or due. Come back later, or keep going with the soonest due.'), more);
+    return;
+  }
+  els.clfCard.className = 'clf-card' + (s.revealed ? ' revealed' : '');
+  const front = [clfEl('p', 'clf-card-q', 'Which classifier?')];
+  const thai = clfEl('div', 'clf-card-say');
+  thai.append(clfWord(n.thai, 'clf-card-th'), clfPlay(n.thai, `Play ${n.thai} (P)`));
+  front.push(thai, clfEl('p', 'clf-card-en', `${n.translit} · ${n.english}`));
+  if (!s.revealed) {
+    els.clfCard.replaceChildren(...front);
+    if (say) speak(n.thai);
+    preloadClf([n.thai, n.phrase]);
+    return;
+  }
+  const answer = clfEl('div', 'clf-card-answer');
+  const clf = clfEl('p', 'clf-card-clf');
+  clf.append(clfWord(n.clf.thai, 'clf-card-clf-th'), clfEl('span', 'clf-card-clf-tr', n.clf.translit));
+  const ph = clfEl('div', 'clf-card-say');
+  ph.append(clfThai('span', 'clf-card-phrase', n.phrase), clfPlay(n.phrase, `Play ${n.phrase} (P)`));
+  answer.append(clf, ph, clfEl('p', 'clf-card-en', `${n.phraseTranslit} · ${n.phraseEnglish}`));
+  const extra = clfExtra(n);
+  if (extra) answer.append(extra);
+  els.clfCard.replaceChildren(...front.slice(1), answer); // "Which classifier?" answered
+  if (say) speak(n.phrase);
+}
+
+function preloadClf(texts) {
+  if (getSettings().audioSource !== 'samples') return;
+  queuePageAudio(texts.map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
+}
+
+function revealClf() {
+  const s = state.clfStream;
+  if (!s?.current || s.revealed) return;
+  s.revealed = true;
+  renderClfCard();
+}
+
+function gradeClf(grade) {
+  const s = state.clfStream;
+  const n = s?.current;
+  if (!n || !s.revealed) return;
+  const store = loadStore();
+  const prog = (store.clfCards ||= {});
+  const was = prog[n.thai] || { box: 0, due: 0 };
+  const now = Date.now();
+  s.count += 1;
+  if (grade === 'again') {
+    prog[n.thai] = { box: 0, due: now };
+    s.returnAt[n.thai] = s.count + 3;
+  } else if (grade === 'hard') {
+    prog[n.thai] = { box: was.box, due: now };
+    s.returnAt[n.thai] = s.count + 7;
+  } else {
+    const box = Math.min(was.box + 1, CLF_DAYS.length - 1);
+    prog[n.thai] = { box, due: now + CLF_DAYS[box] * 86400000 };
+    delete s.returnAt[n.thai];
+  }
+  saveStore(store);
+  s.last = n.thai;
+  pickClfCard();
+  renderClfCard();
+}
+
+// ---- Quiz ----
+function nextClfQuestion() {
+  const scope = clfScope();
+  const quiz = state.clfQuiz?.scope === scope ? state.clfQuiz : { scope, seq: 0, comebacks: [], right: 0, asked: 0, last: null };
+  state.clfQuiz = quiz;
+  quiz.seq += 1;
+  quiz.comebacks.forEach((c) => { c.in -= 1; });
+  const back = quiz.comebacks.findIndex((c) => c.in <= 0);
+  const nouns = clfNouns(scope);
+  let q;
+  if (back >= 0) q = quiz.comebacks.splice(back, 1)[0].n;
+  else {
+    const pool = nouns.filter((n) => n.thai !== quiz.last);
+    q = pool[Math.floor(Math.random() * pool.length)];
+  }
+  // Wrong answers that make you think (2026-11-29: "three pairs of socks" offered ชาม, จาน and แก้ว):
+  // a food or drink's are the other containers first, anything else's never a container.
+  const pool = shuffled([...new Set(nouns.map((n) => n.clf.thai))].filter((t) => t !== q.clf.thai && t !== q.alt));
+  const container = CLF_CONTAINERS.has(q.clf.thai);
+  const others = (container ? [...pool.filter((t) => CLF_CONTAINERS.has(t)), ...pool.filter((t) => !CLF_CONTAINERS.has(t))]
+    : pool.filter((t) => !CLF_CONTAINERS.has(t))).slice(0, 3);
+  Object.assign(quiz, { q, options: shuffled([q.clf.thai, ...others]), picked: null, last: q.thai });
+  renderClfQuiz();
+  preloadClf([q.phrase]);
+}
+
+function renderClfQuiz() {
+  const quiz = state.clfQuiz;
+  const { q, options, picked } = quiz;
+  const answered = picked !== null;
+  els.clfScore.textContent = quiz.asked ? `${fmtCount(quiz.right)} of ${fmtCount(quiz.asked)} right` : 'Which classifier?';
+  els.clfQEn.textContent = q.phraseEnglish;
+  const num = q.phrase.slice(q.thai.length, q.phrase.length - q.clf.thai.length);
+  els.clfQTh.replaceChildren(q.thai, num, Object.assign(clfEl('span', 'clf-q-blank' + (answered ? ' filled' : ''), answered ? q.clf.thai : '___'), { lang: 'th' }));
+  els.clfQPlay.hidden = !answered;
+  els.clfQPlay.dataset.say = q.phrase;
+  els.clfQReveal.textContent = answered ? q.phraseTranslit : '';
+  els.clfQReveal.replaceChildren(...(answered ? [q.phraseTranslit, ...(q.alt ? [' · also ', Object.assign(clfEl('span', 'clf-alt', q.alt), { lang: 'th' })] : [])] : []));
+  els.clfAnswers.classList.toggle('locked', answered);
+  els.clfAnswers.replaceChildren(...options.map((t, i) => {
+    const b = clfEl('button', 'learn-pill thai-pill', t);
+    b.type = 'button';
+    b.lang = 'th';
+    b.title = `${t} (${i + 1})`;
+    if (answered) b.classList.add(t === q.clf.thai ? 'correct' : i === picked ? 'wrong' : 'dimmed');
+    b.addEventListener('click', () => answerClf(i));
+    return b;
+  }));
+}
+
+function answerClf(i) {
+  const quiz = state.clfQuiz;
+  if (!quiz || quiz.picked !== null) return;
+  quiz.picked = i;
+  const right = quiz.options[i] === quiz.q.clf.thai;
+  quiz.asked += 1;
+  if (right) quiz.right += 1;
+  else if (!quiz.comebacks.some((c) => c.n === quiz.q)) quiz.comebacks.push({ n: quiz.q, in: 3 });
+  renderClfQuiz();
+  speak(quiz.q.phrase);
+  const seq = quiz.seq;
+  const s = getSettings();
+  setTimeout(() => {
+    if (state.clfQuiz?.seq !== seq || state.view !== 'classifiers' || clfPage() !== 'quiz') return; // moved on meanwhile
+    nextClfQuestion();
+  }, (right ? s.learnPauseMs : s.wrongPauseMs) + 900);
+}
+
+function handleClfKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
+  const page = clfPage();
+  const key = e.key.toLowerCase();
+  if (page === 'cards' && state.clfStream?.current) {
+    const s = state.clfStream;
+    const act = !s.revealed ? { ' ': revealClf, enter: revealClf, p: () => speak(s.current.thai) }
+      : { 1: () => gradeClf('again'), 2: () => gradeClf('hard'), 3: () => gradeClf('easy'), p: () => speak(s.current.phrase) };
+    if (act[key]) {
+      e.preventDefault();
+      act[key]();
+    }
+  } else if (page === 'quiz' && state.clfQuiz) {
+    if (/^[1-4]$/.test(key)) answerClf(+key - 1);
+    else if (key === 'p' && state.clfQuiz.picked !== null) speak(state.clfQuiz.q.phrase);
+  }
+}
+
+function bindClf() {
+  els.clfPageButtons.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.clfPage === clfPage()) return;
+    setPreferences({ clfPage: b.dataset.clfPage });
+    stopAudio();
+    renderClf();
+  }));
+  els.clfScopeButtons.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.clfScope === clfScope()) return;
+    setPreferences({ clfScope: b.dataset.clfScope });
+    renderClf();
+  }));
+  els.clfSearch.addEventListener('input', () => { if (clfData) renderClfExplore(); });
+  els.clfShow.addEventListener('click', revealClf);
+  els.clfGradeButtons.forEach((b) => b.addEventListener('click', () => gradeClf(b.dataset.clfGrade)));
+  els.clfCard.addEventListener('click', (e) => {
+    if (e.target.closest('button, .clf-tap')) return;
+    revealClf(); // the card turns, as a flashcard does
+  });
+  els.clfQPlay.append(speakerIcon());
+  els.clfQPlay.addEventListener('click', () => speakerPress(els.clfQPlay, els.clfQPlay.dataset.say));
 }
 
 // ---------- Vocabulary (2026-11-14) ----------
@@ -11343,6 +11771,7 @@ function bindVocab() {
 
 function bindEvents() {
   bindVocab();
+  bindClf();
   els.tabs.forEach((t) => {
     t.addEventListener('click', () => {
       closeMore();
@@ -11468,7 +11897,7 @@ function bindEvents() {
   // A tap on the tab bar or the pinned row, left uncovered by the word dialog on a phone, closes it and
   // then does what it does (on pointerdown, before a tapped search box takes the focus). Time's row
   // too (2026-10-25, the user's report: Quiz tapped with Explore's time in the dialog left it open).
-  for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top')) {
+  for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top, .clf-top')) {
     bar.addEventListener('pointerdown', () => { if (wordPop) hideWordPop(); }, { capture: true });
   }
 
@@ -11832,6 +12261,10 @@ function bindEvents() {
     }
     if (state.view === 'vocab') {
       handleVocabKey(e);
+      return;
+    }
+    if (state.view === 'classifiers') {
+      handleClfKey(e);
       return;
     }
     if (state.view === 'home' || state.view === 'reading' || state.view === 'dictionary' || state.view === 'alphabet') return; // Flashcards' and Topics' keys

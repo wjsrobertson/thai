@@ -37,6 +37,7 @@ AUDIO_DIR = ROOT / 'data' / 'audio'
 MANIFEST = AUDIO_DIR / 'manifest.json'
 SPELLING_PARTS = ROOT / 'data' / 'spelling-parts.json'
 TIME_PHRASES = ROOT / 'data' / 'time-phrases.json'
+CLASSIFIERS = ROOT / 'data' / 'classifiers.json'  # the Classifiers section (tools/classifiers.py)
 
 # manifest language -> card field
 FIELDS = {'th': 'thai', 'en': 'english'}
@@ -295,6 +296,18 @@ async def main():
             name = sample_name(said, voices['th'], args.rate)
             entries[('th', text)] = name
             samples[name] = (said, voices['th'], False)
+    # The Classifiers section's counted phrases (รถสามคัน; 2026-11-29), keyed under 'th' like a card's
+    # Thai. Its classifiers and nouns are cards' Thai, so they have theirs already.
+    if CLASSIFIERS.exists():
+        for c in json.loads(CLASSIFIERS.read_text())['classifiers']:
+            for n in c['nouns']:
+                text = n['phrase']
+                if ('th', text) in entries:
+                    continue
+                said = spoken_text(text, 'th')
+                name = sample_name(said, voices['th'], args.rate)
+                entries[('th', text)] = name
+                samples[name] = (said, voices['th'], False)
     # Spelling parts, read by the Thai voice (see the module docstring).
     if SPELLING_PARTS.exists():
         for part in json.loads(SPELLING_PARTS.read_text()):
