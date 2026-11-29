@@ -3167,6 +3167,47 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## My Classifiers: lists of nouns (2026-11-29)
+
+The user's call: "We need to have a My Classifiers part in the classifiers picker - it should behave
+like Words/Phrases/Stories, with add all, select into functionality etc."
+
+- **What a list holds:** nouns (their counted pairings, รถสามคัน), the items Flashcards and Quiz go
+  over. As story lists are: `store.clfLists`, `[{ id, name, nouns: [noun Thai…] }]`, in the order
+  added (shown newest first), `CLF_LISTS` the kind (one noun, many nouns) for the shared dialogs
+  (Change's "Put … in", the list chooser, One by one's Move and Remove items). The target is
+  `prefs.clfTargetId` (the list last picked or made, or chosen with "Add new nouns there too"); with
+  none, the first add makes **My classifiers**. A list is a set: `prefs.clfSet` 'list:' + its id, its
+  name on the button and as the List's heading; Flashcards and Quiz go over its nouns.
+- **The picker:** **Classifiers | My Classifiers** (the dialog's tabs, relabelled; Words' read Topics |
+  My Words again after). My Classifiers (`renderClfListsPane`): your lists, newest first, a row each
+  with Rename and Delete (`listRowTools`, now for Classifiers' too), ＋ New list (made, picked and its
+  List shown). It opens on My Classifiers when a list is the set. Search finds a list by its name or a
+  noun in it.
+- **A noun's bookmark** (`clfSaveButton`, beside its ▶): filled in the target, a dot in another list;
+  a tap adds or takes out, the toast offering Change or Move. On the list shown, a noun taken out fades
+  (`.unsaved`) till it's next drawn.
+- **Over the List** (`#clf-actions`, `clfActions`), as a Stories topic's: a set's or a classifier's
+  **Select into list** (One by one, `openSort('clf', …, { intoTarget })`) and **Add all to list** (asks
+  first, `confirmAddAll`, with Change), or with every noun in your list **All in list**, which takes
+  them out (`confirmRemoveAll`). A list's **Add nouns** (the picker with "Add nouns to 'My
+  classifiers'": pick a set, classifier or another list, then One by one over its nouns not in it,
+  `{ listId }`), **Move items** and **Remove items**.
+- **One by one with nouns** (`p.clf`): the card is its classifier's set ("People"), the noun, its
+  translit and English, the counted phrase with its translit and English, ▶, the phrase said;
+  `sortKey` gives each kind's key, and the list helpers (`listKindsOf`, `ofTarget`, `ofCount`…) take
+  'clf'.
+- **Fixed on the way, for every section:** a toast from just before (a bookmark's "✓ Added… Change")
+  lay over One by one's No and Add on a phone, so the first taps hit it (its Change first). Opening
+  One by one now clears it. And with a classifier as the set at launch, the button said its Thai till
+  the data came: it's drawn again once it has.
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/clf_lists_probe.py`) at 390 × 664 and
+  1280 × 800: People's buttons and six bookmarks; a bookmark making My classifiers; Select into (Add,
+  No, Undo, Add); Add all, then All in list; the tabs; My Classifiers' row and ＋ New list; the list
+  picked (its heading, six nouns, Add nouns | Move items | Remove items); a noun taken out, faded;
+  Add nouns from Bottles of (two in); the list's Flashcards (7 new) and Quiz; Remove items; Delete
+  (back to Everyday); Words' tabs after; no sideways scroll, no script errors.
+
 ## Most used: compounds ranked as words (2026-11-29)
 
 The user's call, on why stories stayed out of reach: "it sounds like a frequency list problem. e.g.

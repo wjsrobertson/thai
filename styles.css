@@ -2603,6 +2603,9 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-noun:last-child { border-bottom: 0; }
 .clf-one { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; } /* one classifier's list (2026-11-29) */
 .clf-explore .wordlist-deck-name { margin: 0; }
+/* A noun taken out of the list shown: faded till it's next drawn, its bookmark as it is (clfListsChanged). */
+.clf-noun.unsaved :is(.clf-noun-head, .clf-phrase, .clf-extra) { opacity: .4; }
+#clf-actions:empty { display: none; }
 .clf-noun-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .clf-noun-th { font-size: calc(20px * var(--fs, 1)); }
 .clf-noun-en { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
@@ -2611,6 +2614,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-phrase-th { font-size: calc(18px * var(--fs, 1)); }
 .clf-phrase-tr { color: var(--accent); font-style: italic; font-size: calc(14px * var(--fs, 1)); }
 .clf-play { flex: none; }
+.clf-row-tools { display: flex; flex: none; align-items: center; gap: 4px; } /* a noun's bookmark and ▶, at the right */
 .clf-extra { margin: 2px 0 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.4; }
 .clf-alt { color: var(--ink); }
 .clf-tap { border-radius: 6px; cursor: pointer; }
