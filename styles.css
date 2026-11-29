@@ -2602,6 +2602,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* A noun: its Thai and English, then the counted phrase with ▶; a note under. */
 .clf-noun { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
 .clf-noun:last-child { border-bottom: 0; }
+.clf-one { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; } /* one classifier's list (2026-11-29) */
+.clf-explore .wordlist-deck-name { margin: 0; }
 .clf-list > .clf-noun { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; } /* a search's */
 .clf-noun-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .clf-noun-clf { color: var(--accent); font-size: calc(20px * var(--fs, 1)); font-weight: 600; }

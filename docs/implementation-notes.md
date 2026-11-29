@@ -3122,7 +3122,13 @@ and "can't you build it now while waiting for the results?"
   classifier. In sw.js's SHELL (cache v24), fetched on the first visit (`loadClf`).
 - **Audio:** gen_audio records each counted phrase (`CLASSIFIERS`), keyed under 'th' as a card's Thai:
   85 new (one, ผมสามเส้น, since unused).
-- **List:** the set's classifiers, each a card (its Thai, translit, what
+- **List's heading** (the user's call, the same day: "when I choose people - People should be a
+  heading, like in Words/Phrases/Stories. People/khon should also be a list item, like any other";
+  one classifier showed as its card, open, its head only closing it): the set's name over the page
+  (`#clf-title`, Words' `.wordlist-title`): People, Everyday. **One classifier** is a list as a topic's
+  (`.clf-one`): its own row first (`clfClassifierRow`: its Thai, which opens it, "classifier: people",
+  its translit and ▶), then its nouns' rows.
+- **List:** a set's classifiers, each a card (its Thai, translit, what
   it counts, ▸) opening to its nouns (`state.clfOpen`): the noun and its English, the counted phrase
   with ▶ and its translit, the alternative and note. A search ("umbrella", ร่ม, or a classifier) lists
   the nouns found, each with its classifier. Every Thai word opens its dialog (`clfWord`).

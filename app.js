@@ -227,6 +227,7 @@ const els = {
   clfExplore: document.getElementById('clf-explore'),
   clfSearch: document.getElementById('clf-search'),
   clfList: document.getElementById('clf-list'),
+  clfTitle: document.getElementById('clf-title'),
   clfCards: document.getElementById('clf-cards'),
   clfCount: document.getElementById('clf-count'),
   clfCard: document.getElementById('clf-card'),
@@ -9588,6 +9589,19 @@ function clfNounRow(n, withClf = false) {
   return row;
 }
 
+// The classifier's own row, as a noun's: its Thai (opens it) and what it counts; its translit and ▶.
+function clfClassifierRow(c) {
+  const row = clfEl('div', 'clf-noun clf-self');
+  const head = clfEl('div', 'clf-noun-head');
+  head.append(clfWord(c.thai, 'clf-noun-th'), clfEl('span', 'clf-noun-en', `classifier: ${c.counts}`));
+  const say = clfEl('div', 'clf-noun-say');
+  const ph = clfEl('div', 'clf-phrase');
+  ph.append(clfEl('span', 'clf-phrase-tr', c.translit));
+  say.append(ph, clfPlay(c.thai, `Play ${c.thai}`));
+  row.append(head, say);
+  return row;
+}
+
 // "Also อัน: common in casual speech." and/or a note.
 function clfExtra(n) {
   if (!n.alt && !n.note) return null;
@@ -9603,10 +9617,23 @@ function clfExtra(n) {
 // List: the set's classifiers, each a row that opens to its nouns (state.clfOpen); with a search, the
 // nouns found in any set, each with its classifier.
 function renderClfExplore() {
+  els.clfTitle.textContent = clfSetLabel(clfSet()); // "People", "Everyday" (2026-11-29, the user's call)
   const q = els.clfSearch.value.trim().toLowerCase();
   if (q) {
     const found = clfNouns('all').filter((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q) || n.clf.thai === q);
     els.clfList.replaceChildren(...(found.length ? found.map((n) => clfNounRow(n, true)) : [clfEl('p', 'clf-empty', `No noun here for “${els.clfSearch.value.trim()}”.`)]));
+    return;
+  }
+  // One classifier: a list as a topic's, the classifier its first row, then its nouns (the user's
+  // call, 2026-11-29: "People/khon should also be a list item, like any other"; it showed as its card,
+  // open, whose head only closed it).
+  const set = clfSet();
+  if (set.startsWith('clf:')) {
+    const c = clfOfSet()[0];
+    const list = clfEl('div', 'clf-one');
+    list.append(clfClassifierRow(c), ...c.nouns.map((n) => clfNounRow(n)));
+    els.clfList.replaceChildren(list);
+    queuePageAudio([c.thai, ...c.nouns.map((n) => n.phrase)].map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
     return;
   }
   const rows = [];
@@ -9920,7 +9947,6 @@ function pickClfSet(set) {
   if (set === clfSet()) return;
   setPreferences({ clfSet: set });
   state.clfOpen.clear();
-  if (set.startsWith('clf:')) state.clfOpen.add(set.slice(4)); // one classifier: its nouns shown
   renderDeckButton();
   stopAudio();
   renderClf();
