@@ -3084,8 +3084,13 @@ would be a good way to learn these too"; then "I would like a new classifier sec
 something bolted on top of existing sections"; the everyday set first; the list checked on the web;
 and "can't you build it now while waiting for the results?"
 
-- **Where:** a page, `classifiers` (`renderClf`, `#clf-section`), in More after Dictionary (a grid
-  icon with a +).
+- **Where:** a page, `classifiers` (`renderClf`, `#clf-section`), in More after the Alphabet (a grid
+  icon with a +; after Dictionary for its first hours), and a Home card (the user's call, the same
+  day: "link from home page"): "The words for counting people, animals and things, with flashcards
+  and a quiz." Home keeps the menu's order: the Alphabet and Classifiers side by side (the Alphabet's
+  card was across both columns till then), then Dictionary and Time, as before. Checked headless at
+  390 × 664 and 1280 × 800: the cards (on a wide screen 492 wide, a row each pair), the card opening
+  the page with More lit, More's order.
 - **Its bar, as the Alphabet's** (the user's call, the same day: "Rather than Explore | Cards | Quiz…
   a category picker for the section - just now Everyday and More Classifiers - with small List |
   Flashcards | Quiz next to it, more like the Words/Phrases/Stories/Alphabet sections"; for a few hours
