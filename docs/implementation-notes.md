@@ -3091,7 +3091,7 @@ and "can't you build it now while waiting for the results?"
   Flashcards | Quiz next to it, more like the Words/Phrases/Stories/Alphabet sections"; for a few hours
   it had its own Explore | Cards | Quiz row, and Everyday | All under it for Cards and Quiz): the shared
   bar (`.deck-picker-bar`) shows on the page. The topic button says the set, **Everyday** (tier 1, 16)
-  or **More classifiers** (tier 2, 12), or one classifier ("ขวด · bottles of"), with the page's icon
+  or **More classifiers** (tier 2, 12), or one classifier ("Bottles of"), with the page's icon
   (`PAGE_ICONS.classifiers`); `prefs.clfSet` ('everyday', 'more', 'clf:' + its Thai).
 - **The set, a tree in the topic dialog** (the user's call, the same day: "make the menu options a
   tree, like Words/Phrases/Stories topics - e.g. everyday has people, bottles of etc. as
@@ -3099,8 +3099,11 @@ and "can't you build it now while waiting for the results?"
   button opens the topic dialog (`openClfPicker` → `openDeckPicker({ clf: true })`, `pickerFor` 'clf',
   `renderClfPicker`), "Choose classifiers", without Topics | My Words (`#review-by` hidden). Its sets
   are categories (Everyday · 16 classifiers, More classifiers · 12), each with **All 63** / **All 28**,
-  the one chosen open (`state.clfPickerOpen`); their classifiers are topics' rows: the Thai and its
-  translit, what it counts and its first three nouns, how many nouns. A row picks that classifier
+  the one chosen open (`state.clfPickerOpen`); their classifiers are topics' rows, in English only
+  (the user's call, the same day: "no thai on the classifiers subsections - just Everyday -> people,
+  pieces, bottles of"; for an hour the Thai and its translit led): what it counts ("People", "Bottles
+  of"), its first three nouns ("teachers, students, doctors…"), how many nouns. The button says the
+  same when one is chosen. A row picks that classifier
   alone (List opens it); All the set (`pickClfSet`). The search finds a classifier by its Thai,
   translit, what it counts or a noun ("bottle": ขวด); Enter picks the first. One classifier's Quiz
   takes its wrong answers from the classifier's tier, not the set (which has none to offer). Beside it **List | Flashcards | Quiz**

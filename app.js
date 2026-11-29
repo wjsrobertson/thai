@@ -9496,7 +9496,7 @@ const clfSet = () => {
 const clfSetLabel = (set) => {
   if (CLF_SETS[set]) return CLF_SETS[set].label;
   const c = clfData?.classifiers.find((x) => x.thai === set.slice(4));
-  return c ? `${c.thai} · ${c.counts}` : set.slice(4);
+  return c ? cap(c.counts) : set.slice(4); // in English, as its row in the dialog
 };
 
 function loadClf() {
@@ -9893,10 +9893,11 @@ function renderClfPicker() {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'deck-row clf-row' + (set === `clf:${c.thai}` ? ' current' : '');
-      b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"><span class="clf-row-th" lang="th"></span> <span class="clf-row-tr"></span></span><span class="deck-row-desc"></span></span><span class="deck-row-count"></span>';
-      b.querySelector('.clf-row-th').textContent = c.thai;
-      b.querySelector('.clf-row-tr').textContent = c.translit;
-      b.querySelector('.deck-row-desc').textContent = `${c.counts}: ${c.nouns.slice(0, 3).map((n) => n.thai).join(', ')}${c.nouns.length > 3 ? '…' : ''}`;
+      // In English only (2026-11-29, the user's call: "no thai on the classifiers subsections - just
+      // Everyday -> people, pieces, bottles of"): what it counts, and its first three nouns.
+      b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"></span><span class="deck-row-desc"></span></span><span class="deck-row-count"></span>';
+      b.querySelector('.deck-row-name').textContent = cap(c.counts);
+      b.querySelector('.deck-row-desc').textContent = `${c.nouns.slice(0, 3).map((n) => n.english).join(', ')}${c.nouns.length > 3 ? '…' : ''}`;
       b.querySelector('.deck-row-count').textContent = `${c.nouns.length}`;
       b.addEventListener('click', () => pickClfSet(`clf:${c.thai}`));
       list.append(b);
