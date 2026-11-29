@@ -223,8 +223,8 @@ const els = {
   // Classifiers (renderClf, 2026-11-29).
   clfSection: document.getElementById('clf-section'),
   clfPageButtons: [...document.querySelectorAll('[data-clf-page]')],
-  clfScope: document.getElementById('clf-scope'),
-  clfScopeButtons: [...document.querySelectorAll('[data-clf-scope]')],
+  clfSetMenu: document.getElementById('clf-set-menu'), // its sets, under the topic button (toggleClfSets)
+  clfSetItems: [...document.querySelectorAll('[data-clf-set]')],
   clfExplore: document.getElementById('clf-explore'),
   clfSearch: document.getElementById('clf-search'),
   clfList: document.getElementById('clf-list'),
@@ -1767,6 +1767,11 @@ function enterReview() {
 
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
+  if (state.view === 'classifiers') { // its set (toggleClfSets)
+    els.deckButtonLabel.textContent = CLF_SETS[clfSet()].label;
+    els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.classifiers));
+    return;
+  }
   if (onAlphabet()) { // the Alphabet's set (toggleAlphaSets)
     els.deckButtonLabel.textContent = ALPHA_SETS[alphaSetNow()].label;
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.alphabet));
@@ -4224,6 +4229,7 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'time') renderTimeSection();
   els.clfSection.hidden = view !== 'classifiers';
   if (view === 'classifiers') renderClf();
+  else toggleClfSets(false);
   els.vocabSection.hidden = view !== 'vocab';
   if (view === 'vocab') renderVocab();
   if (view === 'home') {
@@ -6334,6 +6340,7 @@ const PAGE_ICONS = {
   alphabet: 'M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6',
   mylist: 'M6 3h12v18l-6-4.5L6 21z', // a bookmark: one of your lists (2026-10-20)
   phrases: 'M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5zM8.5 10h7M8.5 13.5h4.5', // a speech bubble: Phrases (2026-11-22)
+  classifiers: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6', // three boxes and a +, as More's row (2026-11-29)
 };
 // Adding to a list: a bookmark (2026-11-22, the user's call: the story bookmark "for letter/words/
 // phrases too, everything instead of the (=) icon which looks more like reload"; it was Home's 🔁 as
@@ -7510,7 +7517,7 @@ function showWordPop(anchor, card) {
 // On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
 // leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.
 function showWordModal() {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top, .clf-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
   els.wordModal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
   els.wordModal.hidden = false;
   setModalOpen(true);
@@ -9435,10 +9442,13 @@ function answerTime(i) {
 // ---------- Classifiers (2026-11-29) ----------
 // The user's calls, 2026-11-29: a classifier section "of its own, not something bolted on top of
 // existing sections", with flashcards ("flashcards would be a good way to learn these too"), the
-// everyday set first. Explore | Cards | Quiz (prefs.clfPage). Its data is data/classifiers.json
+// everyday set first. List | Flashcards | Quiz (prefs.clfPage), beside the topic button, which picks
+// the set: Everyday (tier 1) or More classifiers (tier 2) (prefs.clfSet; the user's call, the same day:
+// "a category picker… with small List | Flashcards | Quiz next to it, more like the Words/Phrases/
+// Stories/Alphabet sections"; it was Explore | Cards | Quiz over Everyday | All). Its data is data/classifiers.json
 // (tools/classifiers.py, from tools/specs/classifiers-*.json): each classifier, what it counts, its
 // tier (1 everyday, 2 the next), and its nouns, each with a counted phrase (รถสามคัน, recorded) and any
-// alternative (ช้อน: คัน, casually อัน). Cards and Quiz go over Everyday (tier 1) or All (prefs.clfScope).
+// alternative (ช้อน: คัน, casually อัน). All three pages show the set chosen; List's search finds any noun.
 // - Cards: a noun a card (its Thai, ▶, English); Show turns it to its classifier and the counted
 //   phrase, said. Again, Hard or Easy: progress per noun in store.clfCards ({ box, due }), boxes of
 //   CLF_DAYS. A stream as Recall's (state.clfStream): Again comes back 3 cards later, Hard 7 later
@@ -9453,8 +9463,9 @@ const CLF_NEW_EVERY = 4;
 const CLF_CONTAINERS = new Set(['แก้ว', 'ขวด', 'จาน', 'ชาม']); // food and drink counted by what they come in
 let clfData = null;  // { classifiers } once fetched (loadClf)
 let clfLoad = null;
-const clfPage = () => (['cards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'explore');
-const clfScope = () => (getPreferences().clfScope === 'all' ? 'all' : 'everyday');
+const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list');
+const clfSet = () => (getPreferences().clfSet === 'more' ? 'more' : 'everyday');
+const CLF_SETS = { everyday: { label: 'Everyday', tier: 1 }, more: { label: 'More classifiers', tier: 2 } };
 
 function loadClf() {
   clfLoad ||= fetch('data/classifiers.json')
@@ -9467,10 +9478,9 @@ function loadClf() {
   return clfLoad;
 }
 
-// The nouns Cards and Quiz go over, everyday first, in the data's order.
-function clfNouns(scope = clfScope()) {
-  return clfData.classifiers.filter((c) => scope === 'all' || c.tier === 1).flatMap((c) => c.nouns);
-}
+// A set's classifiers, and their nouns in the data's order ('all': every one, for a search).
+const clfOfSet = (set = clfSet()) => clfData.classifiers.filter((c) => set === 'all' || c.tier === CLF_SETS[set].tier);
+const clfNouns = (set = clfSet()) => clfOfSet(set).flatMap((c) => c.nouns);
 
 // A Thai word's card, for its dialog (every classifier and noun has one: tools/classifiers.py).
 const clfCard = (thai) => vocabIndex().get(thai)?.cards[0]?.card || null;
@@ -9483,16 +9493,14 @@ function renderClf() {
   }
   const page = clfPage();
   els.clfPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfPage === page)));
-  els.clfScopeButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfScope === clfScope())));
-  els.clfScope.hidden = page === 'explore';
-  els.clfExplore.hidden = page !== 'explore';
-  els.clfCards.hidden = page !== 'cards';
+  els.clfExplore.hidden = page !== 'list';
+  els.clfCards.hidden = page !== 'flashcards';
   els.clfQuiz.hidden = page !== 'quiz';
-  if (page === 'explore') renderClfExplore();
-  else if (page === 'cards') {
-    if (!state.clfStream || state.clfStream.scope !== clfScope()) startClfCards();
+  if (page === 'list') renderClfExplore();
+  else if (page === 'flashcards') {
+    if (!state.clfStream || state.clfStream.scope !== clfSet()) startClfCards();
     else renderClfCard({ say: false });
-  } else if (!state.clfQuiz || state.clfQuiz.scope !== clfScope() || state.clfQuiz.picked !== null) nextClfQuestion();
+  } else if (!state.clfQuiz || state.clfQuiz.scope !== clfSet() || state.clfQuiz.picked !== null) nextClfQuestion();
   else renderClfQuiz();
 }
 
@@ -9560,8 +9568,8 @@ function clfExtra(n) {
   return p;
 }
 
-// Explore: the classifiers, everyday first then "More classifiers", each a row that opens to its nouns
-// (state.clfOpen); with a search, the nouns found, each with its classifier.
+// List: the set's classifiers, each a row that opens to its nouns (state.clfOpen); with a search, the
+// nouns found in any set, each with its classifier.
 function renderClfExplore() {
   const q = els.clfSearch.value.trim().toLowerCase();
   if (q) {
@@ -9570,9 +9578,8 @@ function renderClfExplore() {
     return;
   }
   const rows = [];
-  for (const tier of [1, 2]) {
-    rows.push(clfEl('h3', 'clf-tier', tier === 1 ? 'Everyday' : 'More classifiers'));
-    for (const c of clfData.classifiers.filter((x) => x.tier === tier)) {
+  {
+    for (const c of clfOfSet()) {
       const open = state.clfOpen.has(c.thai);
       const box = clfEl('div', 'clf-item' + (open ? ' open' : ''));
       const b = clfEl('button', 'clf-item-head');
@@ -9604,7 +9611,7 @@ function renderClfExplore() {
 const clfProgress = () => loadStore().clfCards || {};
 
 function startClfCards() {
-  state.clfStream = { scope: clfScope(), count: 0, returnAt: {}, sinceNew: 0, current: null, revealed: false, ahead: false, last: null };
+  state.clfStream = { scope: clfSet(), count: 0, returnAt: {}, sinceNew: 0, current: null, revealed: false, ahead: false, last: null };
   pickClfCard();
   renderClfCard();
 }
@@ -9728,7 +9735,7 @@ function gradeClf(grade) {
 
 // ---- Quiz ----
 function nextClfQuestion() {
-  const scope = clfScope();
+  const scope = clfSet();
   const quiz = state.clfQuiz?.scope === scope ? state.clfQuiz : { scope, seq: 0, comebacks: [], right: 0, asked: 0, last: null };
   state.clfQuiz = quiz;
   quiz.seq += 1;
@@ -9798,7 +9805,7 @@ function handleClfKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
   const page = clfPage();
   const key = e.key.toLowerCase();
-  if (page === 'cards' && state.clfStream?.current) {
+  if (page === 'flashcards' && state.clfStream?.current) {
     const s = state.clfStream;
     const act = !s.revealed ? { ' ': revealClf, enter: revealClf, p: () => speak(s.current.thai) }
       : { 1: () => gradeClf('again'), 2: () => gradeClf('hard'), 3: () => gradeClf('easy'), p: () => speak(s.current.phrase) };
@@ -9812,6 +9819,30 @@ function handleClfKey(e) {
   }
 }
 
+// The set menu, under the topic button on Classifiers' page, as the Alphabet's (toggleAlphaSets).
+function toggleClfSets(open = els.clfSetMenu.hidden) {
+  if (!open && els.clfSetMenu.hidden) return;
+  els.clfSetMenu.hidden = !open;
+  els.deckButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!open) return;
+  const set = clfSet();
+  els.clfSetItems.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfSet === set)));
+  const b = els.deckButton;
+  Object.assign(els.clfSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300)}px` });
+  if (!TOUCH_SCREEN) els.clfSetItems.find((x) => x.dataset.clfSet === set)?.focus();
+}
+
+// A new set: each page shows it, Flashcards and Quiz starting afresh (renderClf sees the set change).
+function setClfSet(set) {
+  toggleClfSets(false);
+  if (set === clfSet() || !CLF_SETS[set]) return;
+  setPreferences({ clfSet: set });
+  state.clfOpen.clear();
+  renderDeckButton();
+  stopAudio();
+  renderClf();
+}
+
 function bindClf() {
   els.clfPageButtons.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.clfPage === clfPage()) return;
@@ -9819,11 +9850,10 @@ function bindClf() {
     stopAudio();
     renderClf();
   }));
-  els.clfScopeButtons.forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.clfScope === clfScope()) return;
-    setPreferences({ clfScope: b.dataset.clfScope });
-    renderClf();
-  }));
+  els.clfSetItems.forEach((b) => b.addEventListener('click', () => setClfSet(b.dataset.clfSet)));
+  document.addEventListener('click', (e) => {
+    if (!els.clfSetMenu.hidden && !e.target.closest('#clf-set-menu, #deck-button')) toggleClfSets(false);
+  });
   els.clfSearch.addEventListener('input', () => { if (clfData) renderClfExplore(); });
   els.clfShow.addEventListener('click', revealClf);
   els.clfGradeButtons.forEach((b) => b.addEventListener('click', () => gradeClf(b.dataset.clfGrade)));
@@ -11846,7 +11876,7 @@ function bindEvents() {
   // Deck picker
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
-  els.deckButton.addEventListener('click', () => (onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (state.view === 'classifiers' ? toggleClfSets() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet)));
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
@@ -11897,7 +11927,7 @@ function bindEvents() {
   // A tap on the tab bar or the pinned row, left uncovered by the word dialog on a phone, closes it and
   // then does what it does (on pointerdown, before a tapped search box takes the focus). Time's row
   // too (2026-10-25, the user's report: Quiz tapped with Explore's time in the dialog left it open).
-  for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top, .clf-top')) {
+  for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top')) {
     bar.addEventListener('pointerdown', () => { if (wordPop) hideWordPop(); }, { capture: true });
   }
 
@@ -12213,6 +12243,14 @@ function bindEvents() {
       if (e.key === 'Escape') {
         e.preventDefault();
         toggleAlphaSets(false);
+        els.deckButton.focus();
+      }
+      return;
+    }
+    if (!els.clfSetMenu.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        toggleClfSets(false);
         els.deckButton.focus();
       }
       return;

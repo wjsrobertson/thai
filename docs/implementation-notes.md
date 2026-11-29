@@ -3085,8 +3085,20 @@ something bolted on top of existing sections"; the everyday set first; the list 
 and "can't you build it now while waiting for the results?"
 
 - **Where:** a page, `classifiers` (`renderClf`, `#clf-section`), in More after Dictionary (a grid
-  icon with a +). Explore | Cards | Quiz (`prefs.clfPage`), pinned on a phone as Time's row is
-  (`.clf-top`); under it, for Cards and Quiz, **Everyday | All** (`prefs.clfScope`: tier 1, or all).
+  icon with a +).
+- **Its bar, as the Alphabet's** (the user's call, the same day: "Rather than Explore | Cards | Quiz…
+  a category picker for the section - just now Everyday and More Classifiers - with small List |
+  Flashcards | Quiz next to it, more like the Words/Phrases/Stories/Alphabet sections"; for a few hours
+  it had its own Explore | Cards | Quiz row, and Everyday | All under it for Cards and Quiz): the shared
+  bar (`.deck-picker-bar`) shows on the page. The topic button says the set, **Everyday** (tier 1, 16)
+  or **More classifiers** (tier 2, 12), with the page's icon (`PAGE_ICONS.classifiers`), and opens
+  `#clf-set-menu` (`toggleClfSets`, an `.alpha-set-menu`: each set's name and a line, ✓ on the one
+  chosen; Escape or a tap outside closes it); `prefs.clfSet`. Beside it **List | Flashcards | Quiz**
+  (`.clf-switch`, `prefs.clfPage` list / flashcards / quiz), an icon and its name, laid out with the
+  study and Alphabet switches (on a wide screen centred on its own row; on a phone beside the button,
+  50 / 73 / 50 wide). All three pages show the set; a new set closes List's open classifiers and starts
+  Flashcards and Quiz afresh. List's search still finds any noun. On a wide screen the button sits at
+  the bar's left (107) and the page at 133, as on the Alphabet's page.
 - **The data:** `data/classifiers.json`, built by **tools/classifiers.py** from
   **tools/specs/classifiers-2026-11-29.json** (the newest spec): 28 classifiers (16 everyday, 12 more)
   and 91 nouns. Each noun has the number it's shown with (two to ten: หนึ่ง moves after the
@@ -3097,11 +3109,11 @@ and "can't you build it now while waiting for the results?"
   classifier. In sw.js's SHELL (cache v24), fetched on the first visit (`loadClf`).
 - **Audio:** gen_audio records each counted phrase (`CLASSIFIERS`), keyed under 'th' as a card's Thai:
   85 new (one, ผมสามเส้น, since unused).
-- **Explore:** the classifiers, Everyday then More classifiers, each a card (its Thai, translit, what
+- **List:** the set's classifiers, each a card (its Thai, translit, what
   it counts, ▸) opening to its nouns (`state.clfOpen`): the noun and its English, the counted phrase
   with ▶ and its translit, the alternative and note. A search ("umbrella", ร่ม, or a classifier) lists
   the nouns found, each with its classifier. Every Thai word opens its dialog (`clfWord`).
-- **Cards** (`state.clfStream`, `store.clfCards`: noun Thai -> { box, due }): the front "Which
+- **Flashcards** (`state.clfStream`, `store.clfCards`: noun Thai -> { box, due }): the front "Which
   classifier?", the noun (said) with ▶, its translit and English; Show (or a tap on the card, Space)
   turns it: the classifier in the accent, the counted phrase (said) with ▶, its translit and English,
   the alternative and note. **Again** (1): box 0, back 3 cards later; **Hard** (2): due still, back 7
@@ -3127,9 +3139,11 @@ and "can't you build it now while waiting for the results?"
   reads as "I", and ผมหงอกสามเส้น isn't noun + number + classifier. Not applied, as the agents couldn't
   back them: แอร์ also ตัว, planes also เครื่อง, a flag on its pole คัน.
 - Checked headless (`~/snap/chromium/common/learnthai-shots-out/clf_probe.py`) at 390 × 664 and
-  1280 × 800: 28 classifiers; คัน opened (รถสามคัน…); "umbrella" found under คัน; Cards' counts, front
-  and back, Again bringing ครู back three cards later, the answers kept; Quiz's question, answer and
-  score; All; no sideways scroll, no script errors.
+  1280 × 800: the bar (Everyday, the three pages), the set menu, More classifiers' 12 (ฟอง … สาย);
+  Everyday's 16; คัน opened (รถสามคัน…); "umbrella" found under คัน; Flashcards' counts, front and back,
+  Again bringing ครู back three cards later, the answers kept; Quiz's question, answer and score;
+  leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
+  script errors.
 
 ## Most used: compounds ranked as words (2026-11-29)
 
