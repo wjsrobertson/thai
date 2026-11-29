@@ -3172,6 +3172,18 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers' List: a table, as Words' (2026-11-29)
+
+The user's call: "can you make the list page a table more like the words/phrases/stories sections,
+rather than separate items". List is now a `.wordtable` (`.clf-table`, drawn by renderClfExplore): its
+head (Thai, Transliteration, **Counts**, in Settings → List's "Show first" order, `wordlistColumns`),
+then a row a classifier (`clfRow`): its Thai (a tab stop), translit and what it counts, each opening
+its dialog (`showClfPop`); then its bookmark and ▶ (`.col-audio`). It takes the table's looks: on a
+phone a row stacks (Thai, translit, meaning, the buttons at the right), on a wide screen the columns;
+Read all's row is the table's `.now-playing`; a classifier taken out of the list shown is Words'
+`.row-removed`. The cards of each classifier (`.clf-row`) went. Checked headless at 390 × 664 and
+1280 × 800 with both probes (clf_lists_probe.py, ra_probe.py): every step as before; no script errors.
+
 ## Classifiers' List: Read all (2026-11-29)
 
 The user's request: "Can we add a Read All button to the list page please".

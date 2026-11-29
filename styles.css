@@ -2588,14 +2588,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-explore, .clf-cards, .clf-quiz { display: flex; flex-direction: column; gap: 12px; }
 .clf-list { display: flex; flex-direction: column; gap: 8px; }
 .clf-empty { margin: 8px 2px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
-/* A classifier's row on List (clfRow, 2026-11-29): its Thai, translit and what it counts, opening its
-   dialog (showClfPop); its bookmark and ▶ at the right. */
-.clf-row { display: flex; align-items: center; gap: 2px; padding-right: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
-.clf-row:has(.clf-row-main.on) { border-color: var(--accent); }
-.clf-row-main { display: flex; flex: 1 1 auto; align-items: center; gap: 12px; min-width: 0; min-height: 60px; padding: 8px 4px 8px 14px; background: none; border: 0; border-radius: 12px 0 0 12px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-@media (hover: hover) { .clf-row-main:hover { background: var(--panel-2); } }
-.clf-row.unsaved .clf-row-main { opacity: .4; }
-.clf-row.now-playing { border-color: var(--accent); background: var(--accent-soft); } /* the one Read all is on */ /* taken out of the list shown, till it's next drawn (clfListsChanged) */
+/* List is a table as Words' (.wordtable, clfRow, 2026-11-29): its rows' looks are the table's. */
 /* Its dialog's examples: the nouns' rows, without the list's padding. */
 .clf-pop-examples .clf-noun { padding: 10px 0; }
 .clf-item-name { display: flex; flex: none; flex-direction: column; min-width: 72px; }
@@ -2616,7 +2609,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-phrase-th { font-size: calc(18px * var(--fs, 1)); }
 .clf-phrase-tr { color: var(--accent); font-style: italic; font-size: calc(14px * var(--fs, 1)); }
 .clf-play { flex: none; }
-.clf-row-tools { display: flex; flex: none; align-items: center; gap: 4px; } /* a noun's bookmark and ▶, at the right */
 .clf-extra { margin: 2px 0 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.4; }
 .clf-alt { color: var(--ink); }
 .clf-tap { border-radius: 6px; cursor: pointer; }

@@ -9602,25 +9602,34 @@ function clfNounRow(n) {
   return row;
 }
 
-// A classifier's row on List (2026-11-29, the user's calls: only it is bookmarkable, "not teacher
-// etc."; "when clicking on a classifier item… a popup dialog, like the word dialog… the full details
-// and the examples"): its Thai, translit and what it counts, opening its dialog (showClfPop); its
-// bookmark and ▶ at the right.
-function clfRow(c) {
-  const row = clfEl('div', 'clf-row' + (state.clfReading.thai === c.thai ? ' now-playing' : ''));
-  row.dataset.thai = c.thai; // a list's: faded when taken out (clfListsChanged)
-  const main = clfEl('button', 'clf-row-main');
-  main.type = 'button';
-  main.setAttribute('aria-haspopup', 'dialog');
-  const name = clfEl('span', 'clf-item-name');
-  name.append(clfThai('span', 'clf-item-th', c.thai), clfEl('span', 'clf-item-tr', c.translit));
-  main.append(name, clfEl('span', 'clf-item-counts', c.counts), clfEl('span', 'clf-item-caret', '›'));
-  main.lastChild.setAttribute('aria-hidden', 'true');
-  main.addEventListener('click', () => showClfPop(main, c));
-  const tools = clfEl('span', 'clf-row-tools');
-  tools.append(clfSaveButton(c), clfPlay(c.thai, `Play ${c.thai}`));
-  row.append(main, tools);
-  return row;
+// A classifier's row on List, a table row as Words' (wordRow; 2026-11-29, the user's call: "make the
+// list page a table more like the words/phrases/stories sections, rather than separate items"; it was a
+// card a classifier): its Thai, translit and what it counts, in Settings' "Show first" order, each
+// opening its dialog (showClfPop; the Thai a tab stop); then its bookmark (only a classifier has one,
+// not its nouns: the user's call, the same day) and ▶.
+function clfRow(c, cols) {
+  const tr = document.createElement('tr');
+  tr.dataset.thai = c.thai; // a list's: faded when taken out (clfListsChanged)
+  if (state.clfReading.thai === c.thai) tr.classList.add('now-playing');
+  const text = { thai: c.thai, translit: c.translit, english: c.counts };
+  for (const key of cols) {
+    const td = clfEl('td', COL_META[key].cls, text[key]);
+    if (key === 'thai') {
+      td.lang = 'th';
+      td.tabIndex = 0;
+      td.setAttribute('role', 'button');
+      td.title = 'Show the classifier';
+      td.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showClfPop(td, c); } });
+    } else td.classList.add('opens-word');
+    td.addEventListener('click', () => showClfPop(td, c));
+    tr.append(td);
+  }
+  const audio = clfEl('td', 'col-audio');
+  const play = clfPlay(c.thai, `Play ${c.thai}`);
+  play.className = 'row-speak' + (sayingNow(c.thai) ? ' playing' : '');
+  audio.append(clfSaveButton(c), play);
+  tr.append(audio);
+  return tr;
 }
 
 // A classifier's dialog, in the word dialog's frame (as a story's is): its translit and what it
@@ -9700,8 +9709,24 @@ function renderClfExplore() {
   els.clfTitle.textContent = clfSetLabel(set); // "Everyday", a list's name (2026-11-29, the user's call)
   const cs = clfOfSet(set);
   els.clfActions.replaceChildren(clfActions(set, cs));
-  els.clfList.replaceChildren(...(cs.length ? cs.map(clfRow)
-    : [clfEl('p', 'clf-empty', `Nothing in '${clfSetLabel(set)}' yet. Add classifiers from a set, or with a classifier's bookmark.`)]));
+  // A table as Words' List (wordtable): its head, then a row a classifier.
+  const cols = wordlistColumns();
+  const table = clfEl('table', 'wordtable clf-table');
+  const head = document.createElement('tr');
+  for (const key of cols) head.append(clfEl('th', '', key === 'english' ? 'Counts' : COL_META[key].label));
+  const audioTh = document.createElement('th');
+  audioTh.setAttribute('aria-label', 'Audio');
+  head.append(audioTh);
+  table.createTHead().append(head);
+  const body = table.createTBody();
+  if (cs.length) body.append(...cs.map((c) => clfRow(c, cols)));
+  else {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="empty" colspan="4"></td>';
+    tr.firstChild.textContent = `Nothing in '${clfSetLabel(set)}' yet. Add classifiers from a set, or with a classifier's bookmark.`;
+    body.append(tr);
+  }
+  els.clfList.replaceChildren(table);
   preloadClf(cs.map((c) => c.thai));
 }
 
@@ -9760,7 +9785,7 @@ function clfListsChanged() {
   const set = clfSet();
   if (!set.startsWith('list:')) return;
   const list = clfListById(set.slice(5));
-  els.clfList.querySelectorAll('.clf-row[data-thai]').forEach((r) => r.classList.toggle('unsaved', !!list && !list.clfs.includes(r.dataset.thai)));
+  els.clfList.querySelectorAll('tr[data-thai]').forEach((r) => r.classList.toggle('row-removed', !!list && !list.clfs.includes(r.dataset.thai))); // as Words' (.row-removed)
 }
 
 // A classifier's bookmark, as a story's (storySaveButton): filled in the target list; a dot in another.
@@ -9934,7 +9959,7 @@ async function readAllClf(clfs) {
       if (!live()) return;
       r.thai = c.thai;
       renderClfExplore();
-      els.clfList.querySelector('.clf-row.now-playing')?.scrollIntoView({ block: 'nearest', behavior: SCROLL_BEHAVIOR() });
+      els.clfList.querySelector('tr.now-playing')?.scrollIntoView({ block: 'nearest', behavior: SCROLL_BEHAVIOR() });
       const s = getSettings();
       for (let i = 0; i < s.readRepeats; i++) {
         await speakAndWait(c.thai, 'th');
