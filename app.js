@@ -137,6 +137,7 @@ const els = {
   setWaitHard: document.getElementById('setting-wait-hard'),
   setWaitEasy: document.getElementById('setting-wait-easy'),
   setRetention: document.getElementById('setting-retention'),
+  reviewBy: document.getElementById('review-by'), // the picker's tabs and their line (hidden for Classifiers')
   pickerTabs: document.querySelectorAll('[data-picker-tab]'), // the picker's Topics | My Words (or My Phrases, My Stories)
   reviewByHelp: document.getElementById('review-by-help'),
   reviewOnlyAdd: document.getElementById('review-only-add'), // an empty list's Add words, on Cards
@@ -223,8 +224,6 @@ const els = {
   // Classifiers (renderClf, 2026-11-29).
   clfSection: document.getElementById('clf-section'),
   clfPageButtons: [...document.querySelectorAll('[data-clf-page]')],
-  clfSetMenu: document.getElementById('clf-set-menu'), // its sets, under the topic button (toggleClfSets)
-  clfSetItems: [...document.querySelectorAll('[data-clf-set]')],
   clfExplore: document.getElementById('clf-explore'),
   clfSearch: document.getElementById('clf-search'),
   clfList: document.getElementById('clf-list'),
@@ -405,7 +404,8 @@ const state = {
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
-  clfOpen: new Set(),       // Classifiers' Explore: the classifiers open (their Thai)
+  clfOpen: new Set(),       // Classifiers' List: the classifiers open (their Thai)
+  clfPickerOpen: new Set(), // its sets open in the topic dialog ('everyday', 'more')
   clfStream: null,          // its Cards' stream (startClfCards)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
@@ -1768,7 +1768,7 @@ function enterReview() {
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
   if (state.view === 'classifiers') { // its set (toggleClfSets)
-    els.deckButtonLabel.textContent = CLF_SETS[clfSet()].label;
+    els.deckButtonLabel.textContent = clfSetLabel(clfSet());
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.classifiers));
     return;
   }
@@ -1906,6 +1906,11 @@ function pickScope(id) {
 // the stories that use their words), then, searching, the cards of the kind it finds.
 const MY_TAB = { words: 'My Words', phrases: 'My Phrases', stories: 'My Stories' };
 function renderPickerHead() {
+  els.reviewBy.hidden = state.pickerFor === 'clf'; // Classifiers' has no Topics | My Words
+  if (state.pickerFor === 'clf') {
+    els.deckPickerSearch.placeholder = 'Search classifiers and nouns';
+    return;
+  }
   const of = state.pickerOf;
   const mine = state.pickerPane === 'mine';
   els.pickerTabs.forEach((b) => {
@@ -2133,6 +2138,10 @@ function pickerGroup(g, q, cat) {
 }
 
 function renderDeckPicker() {
+  if (state.pickerFor === 'clf') {
+    renderClfPicker();
+    return;
+  }
   const kind = pickerKind();
   const stories = state.pickerOf === 'stories';
   if (state.pickerPane === 'mine') {
@@ -2465,7 +2474,7 @@ function setModalOpen(open) {
 // `addTo`: a list's id, for its Add words (openAddWords); with `stories`, a story list's (Add stories,
 // 2026-11-27).
 const addToName = () => ((state.addToStories ? storyListById(state.addTo) : listById(state.addTo))?.name || '');
-function openDeckPicker({ addTo = null, vocab = false, stories = false } = {}) {
+function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false } = {}) {
   state.pickerOpen = true;
   state.lastFocus = document.activeElement;
   els.deckPicker.hidden = false;
@@ -2475,7 +2484,19 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false } = {}) {
   els.deckPickerSearch.value = '';
   state.addTo = addTo;
   state.addToStories = !!addTo && stories;
-  state.pickerFor = addTo ? 'add' : vocab ? 'vocab' : 'study';
+  state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : 'study';
+  if (clf) { // Classifiers' sets (renderClfPicker): no tabs; the set chosen open
+    els.deckPickerTitle.textContent = 'Choose classifiers';
+    state.pickerPane = 'topics';
+    renderPickerHead();
+    const set = clfSet();
+    state.clfPickerOpen.clear();
+    state.clfPickerOpen.add(CLF_SETS[set] ? set : clfData.classifiers.find((c) => c.thai === set.slice(4))?.tier === 2 ? 'more' : 'everyday');
+    renderDeckPicker();
+    els.deckPickerTree.querySelector('.deck-row.current, .scope-all.current')?.scrollIntoView({ block: 'center' });
+    if (!TOUCH_SCREEN) setTimeout(() => els.deckPickerSearch.focus(), 0);
+    return;
+  }
   // The section's kind; Add words', the list's; Vocabulary's, words. The tab of the current choice
   // (one of your lists: My Words; a topic: Topics); Add words' and Vocabulary's, Topics.
   state.pickerOf = addTo ? (stories ? 'stories' : listKind(listById(addTo))) : vocab ? 'words' : state.kind;
@@ -4229,7 +4250,6 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'time') renderTimeSection();
   els.clfSection.hidden = view !== 'classifiers';
   if (view === 'classifiers') renderClf();
-  else toggleClfSets(false);
   els.vocabSection.hidden = view !== 'vocab';
   if (view === 'vocab') renderVocab();
   if (view === 'home') {
@@ -9464,8 +9484,20 @@ const CLF_CONTAINERS = new Set(['แก้ว', 'ขวด', 'จาน', 'ช�
 let clfData = null;  // { classifiers } once fetched (loadClf)
 let clfLoad = null;
 const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list');
-const clfSet = () => (getPreferences().clfSet === 'more' ? 'more' : 'everyday');
+// The set: 'everyday' (tier 1), 'more' (tier 2), or one classifier, 'clf:' + its Thai (2026-11-29, the
+// user's call: "make the menu options a tree, like Words/Phrases/Stories topics").
 const CLF_SETS = { everyday: { label: 'Everyday', tier: 1 }, more: { label: 'More classifiers', tier: 2 } };
+const clfSet = () => {
+  const set = getPreferences().clfSet;
+  if (CLF_SETS[set]) return set;
+  if (set?.startsWith('clf:') && (!clfData || clfData.classifiers.some((c) => c.thai === set.slice(4)))) return set;
+  return 'everyday';
+};
+const clfSetLabel = (set) => {
+  if (CLF_SETS[set]) return CLF_SETS[set].label;
+  const c = clfData?.classifiers.find((x) => x.thai === set.slice(4));
+  return c ? `${c.thai} · ${c.counts}` : set.slice(4);
+};
 
 function loadClf() {
   clfLoad ||= fetch('data/classifiers.json')
@@ -9479,7 +9511,7 @@ function loadClf() {
 }
 
 // A set's classifiers, and their nouns in the data's order ('all': every one, for a search).
-const clfOfSet = (set = clfSet()) => clfData.classifiers.filter((c) => set === 'all' || c.tier === CLF_SETS[set].tier);
+const clfOfSet = (set = clfSet()) => clfData.classifiers.filter((c) => set === 'all' || (set.startsWith('clf:') ? c.thai === set.slice(4) : c.tier === CLF_SETS[set].tier));
 const clfNouns = (set = clfSet()) => clfOfSet(set).flatMap((c) => c.nouns);
 
 // A Thai word's card, for its dialog (every classifier and noun has one: tools/classifiers.py).
@@ -9750,7 +9782,8 @@ function nextClfQuestion() {
   }
   // Wrong answers that make you think (2026-11-29: "three pairs of socks" offered ชาม, จาน and แก้ว):
   // a food or drink's are the other containers first, anything else's never a container.
-  const pool = shuffled([...new Set(nouns.map((n) => n.clf.thai))].filter((t) => t !== q.clf.thai && t !== q.alt));
+  // From the question's tier, not the set: a set of one classifier would have none to offer.
+  const pool = shuffled(clfData.classifiers.filter((c) => c.tier === q.clf.tier).map((c) => c.thai).filter((t) => t !== q.clf.thai && t !== q.alt));
   const container = CLF_CONTAINERS.has(q.clf.thai);
   const others = (container ? [...pool.filter((t) => CLF_CONTAINERS.has(t)), ...pool.filter((t) => !CLF_CONTAINERS.has(t))]
     : pool.filter((t) => !CLF_CONTAINERS.has(t))).slice(0, 3);
@@ -9819,25 +9852,74 @@ function handleClfKey(e) {
   }
 }
 
-// The set menu, under the topic button on Classifiers' page, as the Alphabet's (toggleAlphaSets).
-function toggleClfSets(open = els.clfSetMenu.hidden) {
-  if (!open && els.clfSetMenu.hidden) return;
-  els.clfSetMenu.hidden = !open;
-  els.deckButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-  if (!open) return;
+// The set, chosen in the topic dialog as Words' topics are (openClfPicker; 2026-11-29, the user's call:
+// "make the menu options a tree, like Words/Phrases/Stories topics - e.g. everyday has people, bottles
+// of etc. as subcategories"; for an hour it was a small menu of the two sets, as the Alphabet's): its
+// sets as categories, each with All, its classifiers as topics (Thai and translit; what it counts and
+// a few of its nouns). Without the dialog's tabs; its search finds a classifier by its Thai, translit,
+// what it counts, or a noun.
+async function openClfPicker() {
+  if (!clfData) await loadClf();
+  if (!clfData) return;
+  openDeckPicker({ clf: true });
+}
+
+function renderClfPicker() {
+  const q = state.pickerFilter.trim().toLowerCase();
   const set = clfSet();
-  els.clfSetItems.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfSet === set)));
-  const b = els.deckButton;
-  Object.assign(els.clfSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300)}px` });
-  if (!TOUCH_SCREEN) els.clfSetItems.find((x) => x.dataset.clfSet === set)?.focus();
+  const hit = (c) => !q || c.thai.includes(q) || c.translit.toLowerCase().includes(q) || c.counts.toLowerCase().includes(q)
+    || c.nouns.some((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q));
+  const groups = [];
+  for (const [key, s] of Object.entries(CLF_SETS)) {
+    const cs = clfData.classifiers.filter((c) => c.tier === s.tier && hit(c));
+    if (!cs.length) continue;
+    const open = !!q || state.clfPickerOpen.has(key);
+    const group = document.createElement('div');
+    group.className = 'cat-group' + (open ? '' : ' collapsed');
+    const row = document.createElement('div');
+    row.className = 'cat-head';
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'scope-all' + (set === key ? ' current' : '');
+    const nouns = clfData.classifiers.filter((c) => c.tier === s.tier).reduce((n, c) => n + c.nouns.length, 0);
+    all.textContent = `All ${nouns}`;
+    all.title = `All of ${s.label}: ${nouns} nouns`;
+    all.setAttribute('aria-label', all.title);
+    all.addEventListener('click', () => pickClfSet(key));
+    row.append(pickerHeader('cat', s.label, `${cs.length} classifier${cs.length === 1 ? '' : 's'}`, group, q, state.clfPickerOpen, key), all);
+    const list = document.createElement('div');
+    list.className = 'cat-decks';
+    for (const c of cs) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'deck-row clf-row' + (set === `clf:${c.thai}` ? ' current' : '');
+      b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"><span class="clf-row-th" lang="th"></span> <span class="clf-row-tr"></span></span><span class="deck-row-desc"></span></span><span class="deck-row-count"></span>';
+      b.querySelector('.clf-row-th').textContent = c.thai;
+      b.querySelector('.clf-row-tr').textContent = c.translit;
+      b.querySelector('.deck-row-desc').textContent = `${c.counts}: ${c.nouns.slice(0, 3).map((n) => n.thai).join(', ')}${c.nouns.length > 3 ? '…' : ''}`;
+      b.querySelector('.deck-row-count').textContent = `${c.nouns.length}`;
+      b.addEventListener('click', () => pickClfSet(`clf:${c.thai}`));
+      list.append(b);
+    }
+    group.append(row, list);
+    groups.push(group);
+  }
+  if (!groups.length) {
+    const empty = document.createElement('div');
+    empty.className = 'modal-empty';
+    empty.textContent = `Nothing matches "${state.pickerFilter.trim()}".`;
+    groups.push(empty);
+  }
+  els.deckPickerTree.replaceChildren(...groups);
 }
 
 // A new set: each page shows it, Flashcards and Quiz starting afresh (renderClf sees the set change).
-function setClfSet(set) {
-  toggleClfSets(false);
-  if (set === clfSet() || !CLF_SETS[set]) return;
+function pickClfSet(set) {
+  closeDeckPicker();
+  if (set === clfSet()) return;
   setPreferences({ clfSet: set });
   state.clfOpen.clear();
+  if (set.startsWith('clf:')) state.clfOpen.add(set.slice(4)); // one classifier: its nouns shown
   renderDeckButton();
   stopAudio();
   renderClf();
@@ -9850,10 +9932,6 @@ function bindClf() {
     stopAudio();
     renderClf();
   }));
-  els.clfSetItems.forEach((b) => b.addEventListener('click', () => setClfSet(b.dataset.clfSet)));
-  document.addEventListener('click', (e) => {
-    if (!els.clfSetMenu.hidden && !e.target.closest('#clf-set-menu, #deck-button')) toggleClfSets(false);
-  });
   els.clfSearch.addEventListener('input', () => { if (clfData) renderClfExplore(); });
   els.clfShow.addEventListener('click', revealClf);
   els.clfGradeButtons.forEach((b) => b.addEventListener('click', () => gradeClf(b.dataset.clfGrade)));
@@ -11876,7 +11954,7 @@ function bindEvents() {
   // Deck picker
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
-  els.deckButton.addEventListener('click', () => (state.view === 'classifiers' ? toggleClfSets() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (state.view === 'classifiers' ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet)));
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
@@ -12243,14 +12321,6 @@ function bindEvents() {
       if (e.key === 'Escape') {
         e.preventDefault();
         toggleAlphaSets(false);
-        els.deckButton.focus();
-      }
-      return;
-    }
-    if (!els.clfSetMenu.hidden) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        toggleClfSets(false);
         els.deckButton.focus();
       }
       return;

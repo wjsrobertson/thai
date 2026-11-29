@@ -2582,8 +2582,11 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   display: none !important;
 }
 .clf { max-width: var(--page-width); margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-/* Its set and its pages are in the bar at the top, as the Alphabet's: the topic button opens
-   #clf-set-menu (an .alpha-set-menu), and .clf-switch has the study switch's looks (below). */
+/* Its set and its pages are in the bar at the top, as Words': the topic button opens the topic dialog
+   with its tree (renderClfPicker), and .clf-switch has the study switch's looks (below). */
+/* In the topic dialog (renderClfPicker): a classifier's row, its Thai then its translit. */
+.clf-row-th { font-size: 1.15em; }
+.clf-row-tr { color: var(--accent); font-style: italic; font-weight: 400; }
 .clf-explore[hidden], .clf-cards[hidden], .clf-quiz[hidden] { display: none; }
 .clf-explore, .clf-cards, .clf-quiz { display: flex; flex-direction: column; gap: 12px; }
 .clf-search { width: 100%; min-height: 44px; padding: 8px 14px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; font-size: 16px; }

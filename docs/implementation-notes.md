@@ -3091,9 +3091,19 @@ and "can't you build it now while waiting for the results?"
   Flashcards | Quiz next to it, more like the Words/Phrases/Stories/Alphabet sections"; for a few hours
   it had its own Explore | Cards | Quiz row, and Everyday | All under it for Cards and Quiz): the shared
   bar (`.deck-picker-bar`) shows on the page. The topic button says the set, **Everyday** (tier 1, 16)
-  or **More classifiers** (tier 2, 12), with the page's icon (`PAGE_ICONS.classifiers`), and opens
-  `#clf-set-menu` (`toggleClfSets`, an `.alpha-set-menu`: each set's name and a line, ✓ on the one
-  chosen; Escape or a tap outside closes it); `prefs.clfSet`. Beside it **List | Flashcards | Quiz**
+  or **More classifiers** (tier 2, 12), or one classifier ("ขวด · bottles of"), with the page's icon
+  (`PAGE_ICONS.classifiers`); `prefs.clfSet` ('everyday', 'more', 'clf:' + its Thai).
+- **The set, a tree in the topic dialog** (the user's call, the same day: "make the menu options a
+  tree, like Words/Phrases/Stories topics - e.g. everyday has people, bottles of etc. as
+  subcategories"; for an hour the button opened a small menu of the two sets, as the Alphabet's): the
+  button opens the topic dialog (`openClfPicker` → `openDeckPicker({ clf: true })`, `pickerFor` 'clf',
+  `renderClfPicker`), "Choose classifiers", without Topics | My Words (`#review-by` hidden). Its sets
+  are categories (Everyday · 16 classifiers, More classifiers · 12), each with **All 63** / **All 28**,
+  the one chosen open (`state.clfPickerOpen`); their classifiers are topics' rows: the Thai and its
+  translit, what it counts and its first three nouns, how many nouns. A row picks that classifier
+  alone (List opens it); All the set (`pickClfSet`). The search finds a classifier by its Thai,
+  translit, what it counts or a noun ("bottle": ขวด); Enter picks the first. One classifier's Quiz
+  takes its wrong answers from the classifier's tier, not the set (which has none to offer). Beside it **List | Flashcards | Quiz**
   (`.clf-switch`, `prefs.clfPage` list / flashcards / quiz), an icon and its name, laid out with the
   study and Alphabet switches (on a wide screen centred on its own row; on a phone beside the button,
   50 / 73 / 50 wide). All three pages show the set; a new set closes List's open classifiers and starts
@@ -3139,7 +3149,9 @@ and "can't you build it now while waiting for the results?"
   reads as "I", and ผมหงอกสามเส้น isn't noun + number + classifier. Not applied, as the agents couldn't
   back them: แอร์ also ตัว, planes also เครื่อง, a flag on its pole คัน.
 - Checked headless (`~/snap/chromium/common/learnthai-shots-out/clf_probe.py`) at 390 × 664 and
-  1280 × 800: the bar (Everyday, the three pages), the set menu, More classifiers' 12 (ฟอง … สาย);
+  1280 × 800: the bar (Everyday, the three pages), the dialog (its two sets, 16 rows open, no tabs),
+  "bottle" finding ขวด, ขวด picked (the button, its two nouns, a Quiz of four), All 63, Escape, Words'
+  dialog after (its tabs back), More classifiers' 12 (ฟอง … สาย);
   Everyday's 16; คัน opened (รถสามคัน…); "umbrella" found under คัน; Flashcards' counts, front and back,
   Again bringing ครู back three cards later, the answers kept; Quiz's question, answer and score;
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no

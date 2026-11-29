@@ -291,12 +291,6 @@
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="tones" aria-checked="false"><span class="alpha-set-text"><b>Tones</b><span>The five tones, the marks, and reading a syllable's tone</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
       </div>
-      <!-- Classifiers' sets (2026-11-29, the user's call: "a category picker… like the Words/Phrases/Stories/
-           Alphabet sections"): on its page the topic button opens this (toggleClfSets). -->
-      <div class="alpha-set-menu" id="clf-set-menu" role="menu" aria-label="Classifier sets" hidden>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-clf-set="everyday" aria-checked="true"><span class="alpha-set-text"><b>Everyday</b><span>The 16 you'll use most: people, animals, cars, books, drinks…</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-clf-set="more" aria-checked="false"><span class="alpha-set-text"><b>More classifiers</b><span>12 more: eggs, rooms, trees, flowers, films, letters…</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-      </div>
       <!-- The Topics section's three pages (2026-10-14, the user's calls: one section, named Topics, with
            List | Cards | Reading; it was "Study" for a day; its switch beside the topic button, as the
            Alphabet's Letters | Cards is, each page an icon with its name): the topic's words, its
@@ -998,8 +992,8 @@
     <!-- Classifiers (renderClf; 2026-11-29, the user's call: a section of its own, not bolted onto the
          others): List, each classifier and the nouns it counts; Flashcards, a noun a card, its classifier
          on the back, graded; Quiz, a noun and a number, which classifier. Its set (Everyday, More
-         classifiers) and its pages are in the bar at the top, as the Alphabet's are (#clf-set-menu,
-         .clf-switch). Data: data/classifiers.json. -->
+         classifiers, or one classifier, chosen in the topic dialog: openClfPicker) and its pages are
+         in the bar at the top, as Words' are (.clf-switch). Data: data/classifiers.json. -->
     <section class="clf clf-only" id="clf-section" hidden>
       <div class="clf-explore" id="clf-explore">
         <input type="search" class="clf-search" id="clf-search" placeholder="Find a noun: car, รถ…" aria-label="Find a noun" autocomplete="off">
