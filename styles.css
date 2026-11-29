@@ -2370,6 +2370,19 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vocab-phrase-actions > button[hidden] { display: none; }
 .vocab-phrase-done { align-self: center; }
 /* A phrase gone through, shown: Added or Not added under its meaning (or note). */
+/* Stories from your words (2026-11-29): Read's row and its new words in one card, the row's own border
+   handed to the card; a sorted one's tag at the line's end. */
+.vs-entry { margin-bottom: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.vs-entry .reading-item { margin: 0; background: none; border: 0; }
+@media (hover: hover) { .vs-entry:has(.reading-item:hover) { border-color: var(--accent); } }
+.vs-entry:has(.reading-item.on) { border-color: var(--accent); }
+.vs-new { margin: -6px 0 0; padding: 0 16px 14px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.6; }
+.vs-new .vp-missing { font-size: calc(17px * var(--fs, 1)); }
+.vs-new .vp-chosen-tag { display: inline-block; margin: 0 0 0 8px; vertical-align: middle; }
+.vocab-stories .reading-empty { padding: 8px 4px; }
+/* A story's new words, lit in its dialog when opened from there (showStoryPop's markNew), as a phrase's
+   new word is (.vp-missing). */
+.rw.rw-new { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .vp-chosen-tag { display: table; margin-top: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-style: normal; white-space: nowrap; }
 /* One by one (openPhraseSort): the word dialog's frame; the phrase in a card that a swipe moves, tinted
    green going right (Add), red going left (No); Undo; No and Add as a run's. On a phone the card takes
@@ -2388,7 +2401,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* safe, and its own scroll: with more than fits (a story with its new words at 390 × 664, 2026-11-29),
+     it starts at the top and scrolls, rather than spilling its group over its top edge. */
+  justify-content: safe center;
+  overflow-y: auto;
   gap: 6px;
   min-height: 220px; /* fits 390 × 664 between the bars; on a phone it grows to fill */
   padding: 16px;

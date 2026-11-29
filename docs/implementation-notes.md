@@ -3077,6 +3077,58 @@ Words' bar and a Stories topic's: Select into list | Add all to list | Read all;
 name under its buttons on a phone, over the stories wide; both dots rgb(147, 160, 179), --muted; no
 script errors.
 
+## Stories from your words (2026-11-29)
+
+The user's request, after "stories ranked by what you know" was offered: "'Stories from your words' in
+vocabulary - a bit like the 'Phrases from your words' feature". Their calls on the details: known is a
+Yes in Vocabulary only ("we can integrate with recall later"); Ready is 0–1 new words and Almost 2–3;
+each different word counts once ("KISS").
+
+- **Why not all known / one short, as phrases:** a story has a median of 29 different words (10 to 79),
+  a phrase two to five. Knowing the most-used 1,500, only 5 stories had every word known.
+- **A story's words** (`storyWordsOf`): the words its reader lets you tap, i.e. each token of its passage
+  (split on spaces and `|`, a label's colon off, `_` a space) that has a card of the story's own. A
+  compound card whose parts the passage splits (ต่อมา as ต่อ|มา, 2,580 such in all) isn't one. Built for
+  every story at once, with a Thai → story card map for words with no topic card shown.
+- **The lists** (`vocabStorySets`): new words are those not answered Yes; **Ready** ≤ 1
+  (`VOCAB_STORY_READY`), **Almost** 2–3 (`VOCAB_STORY_ALMOST`); fewest new first, then fewest words, then
+  title. No tree, as the phrases have: the lists are short and the story groups (Easy, Medium…) track
+  length anyway. Knowing the most-used 500 / 1,000 / 1,500 / 2,000: ready 2 / 18 / 41 / 67, almost 13 /
+  64 / 111 / 156.
+- **Vocabulary's row** (`renderStoryPanel`, `#vocab-story-panel`), under the phrases': "Stories from your
+  words", "41 ready · 111 almost"; hidden with none in either, not tappable with all sorted.
+- **The page** (`renderVocabStories`, `#vocab-stories`, in place of Vocabulary's, as the phrases' is;
+  ‹ Done or Escape back): Ready · 41 | Almost · 111, a line on it, the buttons, then the stories as
+  Read's rows, 20 at a time (`VOCAB_STORY_PAGE`). Under each row's title, in the same card
+  (`.vs-entry`), its new words lit as a phrase's (`.vp-missing`) with their meanings ("No new words · 18
+  words" when none); a tap opens the word, whose I know this word moves the story up. A story opened from
+  here lights its new words (`showStoryPop`'s `markNew`, worked out each time it's drawn, so ‹ back from
+  a word you've just said you know no longer lights it).
+- **Check new words · 27:** most of a story's new words are ones never answered (outside what you've
+  gone through), and they count as new. This is a Vocabulary run (`checkStoryWords`) over the unanswered
+  new words of the stories the tab shows, in their order, fixed as it begins (`VOCAB_STORY_WORDS`, its
+  source kept in `storyCheckSrc`), not added to the page's recent lists; Done goes back to the stories.
+  Each word is shown as Most used shows it (`storyWordShown` → `vocabWordCard`), else the story's card.
+  Its end has the usual Again and add-the-ones-you-didn't-know buttons.
+- **Select into list and Add all to list**, as the phrases': into your story list (`storyTarget`, My
+  stories made if there's none), remembered in `store.storyChoices` (id → 1 added, 0 not;
+  `SORT_CHOICES.stories`), hidden after, with Show 3 already sorted (tagged Added / Not added). One by one
+  is the stories' dialog with the new words added under the first line (`newWords`), each opening its
+  word. Add all asks first (`confirmAddAll`) and counts all as sorted.
+- **Fixed on the way:** One by one's card (`.ps-card`) centred its content even when it was taller than
+  the card, so at 390 × 664 a story with its new words pushed its group over the card's top edge. It's
+  `justify-content: safe center` with its own scroll now. (Letting it not shrink pushed No and Add off the
+  screen instead.)
+- **Not done:** Recall's progress as known (later, the user's call); a story with 4+ new words never
+  shows here, so Check new words only reaches the words of stories already within 3.
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/vstories_probe.py`) with the most-used
+  1,500 known, at 390 × 664 and 1280 × 800, and at 390 × 763 and 844 in Light: the row (41 / 111); the
+  tabs; the buttons 44 tall; a new word's dialog and I know this word; a story opened from Almost with its
+  new words lit (เสื่อ, ฝันดี); Check new words (249 words, Yes × 3, back with Ready 43 and 245 left, not in
+  the recent lists); Select into list (the new words shown; Add, No, Undo leaving one added and sorted);
+  Show 1 already sorted (Added); Add all (111 sorted, in My stories, Almost · 0); no sideways scroll, no
+  script errors.
+
 ## 70 more idioms and proverbs (2026-11-28)
 
 The user's call: "I think we should have more idioms - they are really interesting and a great

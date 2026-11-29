@@ -998,6 +998,9 @@
         <!-- Phrases from your words (renderPhrasePanel; 2026-11-22): how many use only words you know,
              and how many are one word short, opening their list. -->
         <button type="button" class="vocab-phrase-link" id="vocab-phrase-panel" hidden></button>
+        <!-- Stories from your words (renderStoryPanel; 2026-11-29): how many are ready (0 or 1 new word)
+             and almost (2 or 3), opening their list. -->
+        <button type="button" class="vocab-phrase-link" id="vocab-story-panel" hidden></button>
         <!-- A card a list (vocabSourceRow), each opening its dialog (showVocabPop). The help paragraph
              under them went on 2026-11-22 (the run's "Do you know this word?" says it). -->
         <div class="vocab-sources" id="vocab-sources"></div>
@@ -1024,6 +1027,26 @@
         <table class="wordtable vocab-phrase-table"><tbody id="vocab-phrase-rows"></tbody></table>
         <button type="button" class="ghost reading-more" id="vocab-phrase-more" hidden></button>
         <button type="button" class="ghost vocab-phrase-done" id="vocab-phrase-done-toggle" hidden></button>
+      </div>
+      <!-- A list of Stories from your words (renderVocabStories), in place of the page, as the phrases'. -->
+      <div class="vocab-phrases vocab-stories" id="vocab-stories" hidden>
+        <div class="vocab-top">
+          <button type="button" class="ghost vocab-done" id="vocab-stories-done">‹ Done</button>
+          <span class="vocab-run-name">Stories from your words</span>
+        </div>
+        <div class="segmented vocab-phrase-kinds" role="radiogroup" aria-label="Which stories">
+          <button type="button" role="radio" class="seg-btn" data-story-kind="ready" aria-checked="true"></button>
+          <button type="button" role="radio" class="seg-btn" data-story-kind="almost" aria-checked="false"></button>
+        </div>
+        <p class="vocab-phrase-help" id="vocab-story-help"></p>
+        <div class="vocab-phrase-actions">
+          <button type="button" class="ghost vocab-phrase-sort" id="vocab-story-check" hidden></button>
+          <button type="button" class="ghost vocab-phrase-sort" id="vocab-story-sort"></button>
+          <button type="button" class="ghost wordlist-add-all vocab-phrase-add" id="vocab-story-add"></button>
+        </div>
+        <div class="vocab-story-rows" id="vocab-story-rows"></div>
+        <button type="button" class="ghost reading-more" id="vocab-story-more" hidden></button>
+        <button type="button" class="ghost vocab-phrase-done" id="vocab-story-done-toggle" hidden></button>
       </div>
       <div class="vocab-run" id="vocab-run" hidden>
         <div class="vocab-top">

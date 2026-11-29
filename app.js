@@ -219,6 +219,18 @@ const els = {
   vocabPhraseMore: document.getElementById('vocab-phrase-more'),
   vocabPhraseSort: document.getElementById('vocab-phrase-sort'), // One by one (openPhraseSort)
   vocabPhraseDoneToggle: document.getElementById('vocab-phrase-done-toggle'), // Show / Hide the ones gone through
+  // Stories from your words (renderVocabStories, 2026-11-29), laid out as the phrases' list.
+  vocabStoryPanel: document.getElementById('vocab-story-panel'),
+  vocabStories: document.getElementById('vocab-stories'),
+  vocabStoriesDone: document.getElementById('vocab-stories-done'),
+  vocabStoryKinds: [...document.querySelectorAll('[data-story-kind]')],
+  vocabStoryHelp: document.getElementById('vocab-story-help'),
+  vocabStoryCheck: document.getElementById('vocab-story-check'),
+  vocabStorySort: document.getElementById('vocab-story-sort'),
+  vocabStoryAdd: document.getElementById('vocab-story-add'),
+  vocabStoryRows: document.getElementById('vocab-story-rows'),
+  vocabStoryMore: document.getElementById('vocab-story-more'),
+  vocabStoryDoneToggle: document.getElementById('vocab-story-done-toggle'),
   phraseSort: document.getElementById('phrase-sort'),
   phraseSortTitle: document.getElementById('phrase-sort-title'),
   phraseSortCount: document.getElementById('phrase-sort-count'),
@@ -373,6 +385,9 @@ const state = {
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
+  vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
+  vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
+  vocabStoryShowDone: false, // the stories already sorted shown too (store.storyChoices)
 };
 
 // ---------- storage ----------
@@ -7051,14 +7066,16 @@ function openReading(id, word = null) {
 // and its bookmark, the Show toggles, and its lines (renderReader). Closing it ends a Read, as closing
 // a story in the list did; opening another by hand ends one too. (Read all, till 2026-11-22, opened
 // each story in turn in it, in place of the last.)
-function showStoryPop(anchor, d, { word = null } = {}) {
+// markNew (2026-11-29, from Stories from your words): its words you haven't said you know are lit, worked
+// out each time it's drawn, so after a word's "I know this word" and ‹ back, that word isn't.
+function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   if (!popReturning && storyRunOn() && runStoryId() !== d.id) stopReadStories();
   popAnchor?.classList.remove('on');
   popAnchor = anchor;
   anchor?.classList.add('on');
   els.wordModalTr.textContent = '';
   els.wordModalEn.textContent = d.name;
-  popEnter(() => showStoryPop(anchor, d), { home: true });
+  popEnter(() => showStoryPop(anchor, d, { markNew }), { home: true });
   state.readingId = d.id;
   loadWordTimings();
   renderReader(d);
@@ -7075,6 +7092,10 @@ function showStoryPop(anchor, d, { word = null } = {}) {
   if (run.paused && runStoryId() === d.id) {
     if (run.paused.line >= 0) els.readerLines.querySelectorAll('.reader-line')[run.paused.line]?.classList.add('now-playing');
     else els.wordModalEn.classList.add('now-playing');
+  }
+  if (markNew) {
+    const known = knownMap();
+    els.readerLines.querySelectorAll('.rw').forEach((w) => w.classList.toggle('rw-new', known[w.textContent] !== 1));
   }
   if (word) {
     const spans = [...els.readerLines.querySelectorAll('.rw')].filter((w) => w.textContent === word);
@@ -9482,6 +9503,7 @@ function vocabWordCard(thai) {
 // Topics of phrases (`phrases: true` in decks.json: Small Talk, Sentence Patterns, Idioms…) are left
 // out, a group's or category's too (the user's call, 2026-11-14): they're sayings, not vocabulary.
 function vocabSource(id) {
+  if (id === VOCAB_STORY_WORDS) return storyCheckSrc; // Check new words (checkStoryWords): its words fixed when it began
   if (id === VOCAB_MOST_USED) {
     if (!vocabFreq) return null;
     const index = vocabIndex();
@@ -9533,15 +9555,21 @@ function renderHomeVocab() {
 function renderVocab() {
   const run = state.vocabRun;
   const phrases = !run && !!state.vocabPhrases;
-  els.vocabHome.hidden = !!run || phrases;
+  const stories = !run && !phrases && !!state.vocabStories;
+  els.vocabHome.hidden = !!run || phrases || stories;
   els.vocabRun.hidden = !run;
   els.vocabPhrases.hidden = !phrases;
+  els.vocabStories.hidden = !stories;
   if (run) {
     renderVocabRun({ say: false }); // coming back to a run: the word, not its sound again
     return;
   }
   if (phrases) {
     renderVocabPhrases();
+    return;
+  }
+  if (stories) {
+    renderVocabStories();
     return;
   }
   renderVocabHome();
@@ -9563,6 +9591,7 @@ function renderVocabHome() {
   const rows = [VOCAB_MOST_USED, ...vocabRecent()].map((id) => vocabSourceRow(id, known, at)).filter(Boolean);
   els.vocabSources.replaceChildren(...rows);
   renderPhrasePanel(known);
+  renderStoryPanel(known);
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(vocabPopId)}"] .vocab-row-main`), { refresh: true });
 }
 
@@ -9875,6 +9904,264 @@ async function addAllVocabPhrases(keys) {
   if (state.view === 'vocab') renderVocab(); // the list, its counts, Vocabulary's row
 }
 
+// ---------- Stories from your words (2026-11-29) ----------
+// The user's request, after "stories ranked by what you know" was suggested: "'Stories from your words'
+// in vocabulary - a bit like the 'Phrases from your words' feature". A story has a median of 29 words
+// against a phrase's two to five, so all known or one short would find almost nothing (knowing the
+// most-used 1,500: 5 with every word known). The lists are by how few new words instead (the user's
+// calls, 2026-11-29): **Ready**, 0 or 1 new word, and **Almost**, 2 or 3. Known is a Yes in Vocabulary
+// only (Recall's progress may count later); a word not answered is new. Each different word once,
+// however often it comes (KISS, the user's call). A story's words are the ones its reader lets you tap:
+// each token of its passage with a card of the story's own (a compound card such as ต่อมา, whose parts
+// the passage splits, isn't one). Knowing the most-used 1,500: 41 ready and 111 almost.
+// Sorted as the phrases are (store.storyChoices, story id -> 1 added, 0 not), into your story list.
+const VOCAB_STORY_PAGE = 20;
+const VOCAB_STORY_READY = 1;  // new words at most, for Ready
+const VOCAB_STORY_ALMOST = 3; // and for Almost
+let storyWordCache = null; // story id -> its words' Thai, each once, in the order they come
+let storyWordCard = null;  // Thai -> a story's card for it, for a word with no topic card shown (vocabWordCard)
+
+function storyWordsOf(d) {
+  if (!storyWordCache) { // every story's at once, so storyWordCard has every word
+    storyWordCache = new Map();
+    storyWordCard = new Map();
+    for (const x of state.decks) if (x.passage) storyWordsOf(x);
+  }
+  if (!storyWordCache.has(d.id)) {
+    const own = new Map(d.cards.map((c) => [c.thai, c]));
+    const out = new Set();
+    for (const line of d.passage) {
+      for (const chunk of line.th.split(' ')) {
+        for (const tok of chunk.split('|')) { // as renderReader reads them: a label's colon off, _ a space
+          const w = (tok.endsWith(':') ? tok.slice(0, -1) : tok).replace(/_/g, ' ');
+          if (!own.has(w)) continue;
+          out.add(w);
+          if (!storyWordCard.has(w)) storyWordCard.set(w, own.get(w));
+        }
+      }
+    }
+    storyWordCache.set(d.id, [...out]);
+  }
+  return storyWordCache.get(d.id);
+}
+
+// Every story with its new words (those not answered Yes), Ready's and Almost's, fewest new first,
+// then fewest words, then by title.
+function vocabStorySets(known = knownMap()) {
+  const ready = [];
+  const almost = [];
+  for (const d of state.decks) {
+    if (!d.passage) continue;
+    const words = storyWordsOf(d);
+    const missing = words.filter((t) => known[t] !== 1);
+    if (missing.length > VOCAB_STORY_ALMOST) continue;
+    (missing.length <= VOCAB_STORY_READY ? ready : almost).push({ story: d, words, missing });
+  }
+  const order = (a, b) => a.missing.length - b.missing.length || a.words.length - b.words.length || a.story.name.localeCompare(b.story.name);
+  return { ready: ready.sort(order), almost: almost.sort(order) };
+}
+
+const storyChoices = () => loadStore().storyChoices || {};
+function vocabStoryList(kind, sets = vocabStorySets(), { done = false } = {}) {
+  const choices = storyChoices();
+  return sets[kind].filter((s) => done || !(s.story.id in choices));
+}
+
+// The page's row, under the phrases': as theirs, hidden till a story is in either list.
+function renderStoryPanel(known) {
+  const sets = vocabStorySets(known);
+  els.vocabStoryPanel.hidden = !sets.ready.length && !sets.almost.length;
+  if (els.vocabStoryPanel.hidden) return;
+  const n = (k) => vocabStoryList(k, sets).length; // not sorted yet
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const text = el('span', 'vocab-phrase-text');
+  text.append(el('span', 'vocab-phrase-title', 'Stories from your words'),
+    el('span', 'vocab-phrase-sub', `${fmtCount(n('ready'))} ready · ${fmtCount(n('almost'))} almost`));
+  const none = !n('ready') && !n('almost');
+  els.vocabStoryPanel.disabled = none;
+  els.vocabStoryPanel.replaceChildren(text, ...(none ? [] : [el('span', 'vocab-phrase-chevron', '›')]));
+  els.vocabStoryPanel.onclick = () => openVocabStories('ready');
+}
+
+function openVocabStories(kind) {
+  state.vocabStories = kind;
+  state.vocabStoryShown = VOCAB_STORY_PAGE;
+  renderVocab();
+  window.scrollTo(0, 0);
+}
+
+function leaveVocabStories() {
+  state.vocabStories = null;
+  renderVocab();
+  window.scrollTo(0, 0);
+}
+
+// A list: Ready | Almost with their counts, what it is, Check new words, Select into list and Add all
+// to list, then the stories as Read's rows, each with its new words under it (a tap opens the word,
+// whose "I know this word" moves the story up), 20 at a time.
+function renderVocabStories() {
+  const kind = state.vocabStories;
+  const sets = vocabStorySets();
+  els.vocabStoryKinds.forEach((b) => {
+    const k = b.dataset.storyKind;
+    b.setAttribute('aria-checked', String(k === kind));
+    b.textContent = `${k === 'ready' ? 'Ready' : 'Almost'} · ${fmtCount(vocabStoryList(k, sets).length)}`;
+  });
+  els.vocabStoryHelp.textContent = kind === 'ready'
+    ? 'Stories where you know every word, or all but one. Tap a new word to see it, and if you know it, say so there.'
+    : 'Stories with two or three words you don\'t know yet. Learn those, and they\'re ready to read.';
+  const list = vocabStoryList(kind, sets, { done: state.vocabStoryShowDone });
+  const choices = storyChoices();
+  const unsorted = list.filter((s) => !(s.story.id in choices));
+  // Check new words: a Vocabulary run over the new words here you haven't answered, which count as new
+  // till you do. Most of a story's new words are these, so a minute of Yes and No moves stories up.
+  const known = knownMap();
+  const unanswered = storyUnanswered(list, known);
+  els.vocabStoryCheck.hidden = !unanswered.length;
+  els.vocabStoryCheck.textContent = `Check new words · ${fmtCount(unanswered.length)}`;
+  els.vocabStoryCheck.title = `Say whether you know the ${plural(unanswered.length, 'word')} in these stories you haven't answered yet`;
+  els.vocabStoryCheck.onclick = () => checkStoryWords(storyUnanswered(vocabStoryList(state.vocabStories), knownMap()));
+  // Select into list and Add all to list, as the phrases' (a bookmark, the list's name in the title).
+  const toSort = storySortQueue(list);
+  els.vocabStorySort.hidden = !toSort.length;
+  els.vocabStorySort.replaceChildren(reviewIcon(), 'Select into list');
+  els.vocabStorySort.title = `Go through the ${ofCount('stories', toSort.length)} not in '${ofTargetName('stories')}' one at a time, adding the ones you want`;
+  els.vocabStorySort.onclick = () => openSort('stories', storySortQueue(vocabStoryList(state.vocabStories)));
+  els.vocabStoryAdd.hidden = !unsorted.length;
+  els.vocabStoryAdd.replaceChildren(reviewIcon(), 'Add all to list');
+  els.vocabStoryAdd.title = `Add them all to '${ofTargetName('stories')}'`;
+  els.vocabStoryAdd.onclick = () => addAllVocabStories(unsorted.map((s) => s.story.id));
+  const done = sets[kind].filter((s) => s.story.id in choices).length;
+  els.vocabStoryDoneToggle.hidden = !done;
+  els.vocabStoryDoneToggle.textContent = `${state.vocabStoryShowDone ? 'Hide' : 'Show'} ${fmtCount(done)} already sorted`;
+  const rows = list.slice(0, state.vocabStoryShown).map((s) => vocabStoryEntry(s, choices));
+  if (!list.length && !done) {
+    rows.push(Object.assign(document.createElement('div'), { className: 'reading-empty',
+      textContent: kind === 'ready' ? 'None yet: say which words you know, and the stories you can read come here.' : 'None two or three words short.' }));
+  }
+  els.vocabStoryRows.replaceChildren(...rows);
+  const left = list.length - state.vocabStoryShown;
+  els.vocabStoryMore.hidden = left <= 0;
+  els.vocabStoryMore.textContent = `Show ${Math.min(left, VOCAB_STORY_PAGE)} more · ${fmtCount(left)} left`;
+}
+
+// A story's row: Read's (its title, what it's about, the bookmark, ›), its new words under it in the
+// same card, each tappable. Opened, its new words are highlighted in it (showStoryPop's markNew).
+function vocabStoryEntry(s, choices) {
+  const d = s.story;
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const entry = el('div', 'reading-entry vs-entry');
+  entry.dataset.id = d.id;
+  const head = el('div', 'reading-head');
+  const item = el('button', 'reading-item');
+  item.type = 'button';
+  item.setAttribute('aria-haspopup', 'dialog');
+  const main = el('span', 'reading-item-main');
+  const name = el('span', 'reading-item-name');
+  name.append(el('span', 'reading-item-title', d.name));
+  main.append(name, el('span', 'reading-item-desc', d.description || ''));
+  item.append(main, el('span', 'reading-item-chevron', '›'));
+  item.lastChild.setAttribute('aria-hidden', 'true');
+  item.addEventListener('click', () => showStoryPop(item, d, { markNew: true }));
+  head.append(item, storySaveButton(d));
+  const line = el('p', 'vs-new');
+  if (!s.missing.length) line.textContent = `No new words · ${plural(s.words.length, 'word')}`;
+  else {
+    line.append(s.missing.length === 1 ? 'New word: ' : 'New words: ');
+    s.missing.forEach((t, i) => {
+      if (i) line.append(' · ');
+      const card = storyWordShown(t).card;
+      const w = el('span', 'vp-missing', t);
+      w.lang = 'th';
+      w.tabIndex = 0;
+      w.setAttribute('role', 'button');
+      w.title = `${t}: ${card.english}`;
+      const open = (e) => {
+        e.preventDefault();
+        showWordPop(w, card);
+      };
+      w.addEventListener('click', open);
+      w.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+      line.append(w, ` ${card.english}`);
+    });
+  }
+  const choice = choices[d.id];
+  if (choice !== undefined) {
+    entry.classList.add('vp-chosen');
+    line.append(el('span', 'vp-chosen-tag', choice ? 'Added' : 'Not added'));
+  }
+  entry.append(head, line);
+  return entry;
+}
+
+// A word as Check new words shows it: Most used's way (vocabWordCard), else the story's own card.
+function storyWordShown(thai) {
+  const shown = vocabWordCard(thai);
+  if (shown) return shown;
+  if (!storyWordCard) { const d = state.decks.find((x) => x.passage); if (d) storyWordsOf(d); }
+  const card = storyWordCard.get(thai);
+  return { card, meanings: [card.english] };
+}
+
+// The new words of these stories not answered yet, each once, in the stories' order.
+function storyUnanswered(list, known) {
+  const seen = new Set();
+  for (const s of list) for (const t of s.missing) if (known[t] === undefined) seen.add(t);
+  return [...seen];
+}
+
+// Check new words: a run of its own, its words fixed as it begins (so the count holds as stories move
+// between the lists), not added to the page's recent lists. Done goes back to the stories.
+const VOCAB_STORY_WORDS = 'story-words';
+let storyCheckSrc = null;
+function checkStoryWords(words) {
+  if (!words.length) return;
+  storyCheckSrc = { id: VOCAB_STORY_WORDS, name: 'New words in these stories', words, shown: storyWordShown };
+  setVocabPass(VOCAB_STORY_WORDS, null); // a pass left from an earlier one is for other words
+  startVocabRun(VOCAB_STORY_WORDS);
+}
+
+function storySortQueue(list) {
+  const choices = storyChoices();
+  const have = new Set(storyTarget()?.stories || []);
+  return list.filter((s) => !(s.story.id in choices) && !have.has(s.story.id)).map((s) => ({ story: s.story, newWords: s.missing }));
+}
+
+// Add all, as the phrases' (addAllVocabPhrases): asks first, then puts in your story list those not in
+// it, and counts every one as sorted, so they leave the list.
+async function addAllVocabStories(ids) {
+  const n = ids.length;
+  const outOf = () => { const have = new Set(storyTarget()?.stories || []); return ids.filter((id) => !have.has(id)); };
+  const ok = await confirmDialog({
+    setting: 'confirmAddAll',
+    change: { kind: 'stories', text: () => {
+      const name = ofTargetName('stories');
+      const out = outOf();
+      return {
+        title: `Add all to '${name}'?`,
+        message: !out.length ? `They're all in '${name}' already. Count the ${ofCount('stories', n)} as sorted, so they leave this list?`
+          : out.length === n ? `Add ${n === 1 ? 'this story' : `these ${fmtCount(n)} stories`} to '${name}'? They then count as sorted, so they leave this list.`
+          : `Add the ${ofCount('stories', out.length)} not in '${name}' yet? All ${fmtCount(n)} then count as sorted, so they leave this list.`,
+        confirmLabel: out.length ? `Add ${fmtCount(out.length)}` : 'Count as sorted',
+      };
+    } },
+  });
+  if (!ok) return;
+  const out = outOf();
+  const store = loadStore();
+  const choices = (store.storyChoices ||= {});
+  for (const id of ids) choices[id] = 1;
+  saveStore(store);
+  if (out.length) {
+    const list = storyTarget() || createStoryList('My stories');
+    changeStoryList(list.id, (l) => { l.stories.push(...out.filter((id) => !l.stories.includes(id))); });
+    toast(`✓ ${ofCount('stories', out.length)} added to '${list.name}'`, { tone: 'good' });
+  } else {
+    toast(`✓ ${ofCount('stories', n)} counted as sorted`, { tone: 'good' });
+  }
+  if (state.view === 'vocab') renderVocab();
+}
+
 // One by one (2026-11-26, the user's request: "the option to go through a wizard to add phrases to a
 // phrase list. It should pop up like the phrase dialog, but simplified and with a yes / no button +
 // swipe left/right… The app should remember the user has chosen and not show them again on the
@@ -9890,7 +10177,7 @@ let phraseSort = null; // { of, queue, i, added, history: [{ p, prev, wasIn, lis
 // Sort into for words too (2026-11-26, the user's request: a "'sort into xxxx' option as well" beside
 // Add the 4 you didn't know to My words): `of` 'words' goes into your word list, remembered in
 // store.wordChoices (only so Sort into doesn't ask again: it hides nothing else); 'phrases' as above.
-const SORT_CHOICES = { phrases: 'phraseChoices', words: 'wordChoices' };
+const SORT_CHOICES = { phrases: 'phraseChoices', words: 'wordChoices', stories: 'storyChoices' }; // stories: Stories from your words (2026-11-29)
 const sortChoices = (of) => loadStore()[SORT_CHOICES[of]] || {};
 
 function phraseSortQueue(list) {
@@ -10085,18 +10372,6 @@ function renderPhraseSort({ say = true } = {}) {
     return;
   }
   els.psCard.classList.remove('ps-end');
-  if (p.story) { // its group, title, what it's about, and its first line, said
-    const d = p.story;
-    const line = d.passage[0];
-    const first = sentenceText(line.th);
-    const th = el('p', 'ps-story-th', first);
-    th.lang = 'th';
-    els.psCard.replaceChildren(el('p', 'ps-topic', d.group || ''), el('p', 'ps-story-title', d.name),
-      ...(d.description ? [el('p', 'ps-story-desc', d.description)] : []), th, el('p', 'ps-en', line.en),
-      playButton(first, 'Play the first line (P)'));
-    if (say) speak(first);
-    return;
-  }
   // Its words open the word dialog over this one, closing back to it (2026-11-28, the user's call: "it
   // should be possible to click/tap words and have the word dialog open"): a phrase's each word, a
   // word's the whole of it, and One word short's new word in its line too.
@@ -10115,6 +10390,28 @@ function renderPhraseSort({ say = true } = {}) {
     span.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
     return span;
   };
+  if (p.story) { // its group, title, what it's about, and its first line, said
+    const d = p.story;
+    const line = d.passage[0];
+    const first = sentenceText(line.th);
+    const th = el('p', 'ps-story-th', first);
+    th.lang = 'th';
+    // From Stories from your words, its new words too (2026-11-29), each opening its word.
+    const fresh = [];
+    if (p.newWords) {
+      const line2 = el('p', 'ps-missing', p.newWords.length ? (p.newWords.length === 1 ? 'New word: ' : 'New words: ') : 'No new words');
+      p.newWords.forEach((t, i) => {
+        const card = storyWordShown(t).card;
+        line2.append(...(i ? [' · '] : []), tapWord(card, t, 'ps-word vp-missing'), ` ${card.english}`);
+      });
+      fresh.push(line2);
+    }
+    els.psCard.replaceChildren(el('p', 'ps-topic', d.group || ''), el('p', 'ps-story-title', d.name),
+      ...(d.description ? [el('p', 'ps-story-desc', d.description)] : []), th, el('p', 'ps-en', line.en), ...fresh,
+      playButton(first, 'Play the first line (P)'));
+    if (say) speak(first);
+    return;
+  }
   const thai = el('p', 'ps-thai');
   thai.lang = 'th';
   const words = p.words || (isPhraseCard(p.card) ? phraseWords(p.card) : null);
@@ -10228,11 +10525,17 @@ function answerPhraseSort(yes) {
   }
   const store = loadStore();
   const choices = (store[SORT_CHOICES[ps.of]] ||= {});
-  const was = targetList(ps.of);
-  ps.history.push({ p, yes, prev: choices[key], wasIn: !!was?.words.includes(key) });
+  const was = ofTarget(ps.of);
+  ps.history.push({ p, yes, prev: choices[key], wasIn: !!(p.story ? was?.stories : was?.words)?.includes(key) });
   choices[key] = yes ? 1 : 0;
   saveStore(store);
-  if (yes) { // in the list now, not at the end
+  if (yes && p.story) { // Stories from your words: into your story list (My stories made if there's none)
+    const list = storyTarget() || createStoryList('My stories');
+    changeStoryList(list.id, (l) => { if (!l.stories.includes(key)) l.stories.push(key); });
+    ps.history[ps.history.length - 1].listId = list.id;
+    ps.added += 1;
+    renderPhraseSortTitle();
+  } else if (yes) { // in the list now, not at the end
     setInTarget([key], true, ps.of); // makes My phrases (or My words) if there's none
     ps.history[ps.history.length - 1].listId = targetList(ps.of).id;
     ps.added += 1;
@@ -10297,7 +10600,8 @@ function undoPhraseSort() {
   const store = loadStore();
   const choices = (store[SORT_CHOICES[ps.of]] ||= {});
   if (choices[key] && !last.wasIn) { // out of the list it went into, though another's chosen since
-    changeList(last.listId, (l) => { l.words = l.words.filter((k) => k !== key); });
+    if (last.p.story) changeStoryList(last.listId, (l) => { l.stories = l.stories.filter((k) => k !== key); });
+    else changeList(last.listId, (l) => { l.words = l.words.filter((k) => k !== key); });
     ps.added -= 1;
   }
   if (last.prev === undefined) delete choices[key];
@@ -10798,7 +11102,7 @@ async function startVocabRun(id, mode = null) {
     setVocabPass(id, pass);
   }
   state.vocabRun = { id, src, history: [], thai: null, card: null };
-  if (id !== VOCAB_MOST_USED) {
+  if (id !== VOCAB_MOST_USED && id !== VOCAB_STORY_WORDS) { // Check new words isn't a list to come back to
     const recent = (getPreferences().vocabRecent || []).filter((x) => x !== id);
     setPreferences({ vocabRecent: [id, ...recent].slice(0, VOCAB_RECENT) });
   }
@@ -10941,6 +11245,11 @@ function handleVocabKey(e) {
     leaveVocabPhrases();
     return;
   }
+  if (state.vocabStories && !state.vocabRun && e.key === 'Escape') {
+    e.preventDefault();
+    leaveVocabStories();
+    return;
+  }
   if (!state.vocabRun || e.metaKey || e.ctrlKey || e.altKey) return;
   const key = e.key.toLowerCase();
   const act = { arrowright: () => answerVocab(true), y: () => answerVocab(true), arrowleft: () => answerVocab(false), n: () => answerVocab(false),
@@ -10990,6 +11299,21 @@ function bindVocab() {
   els.vocabPhraseMore.addEventListener('click', () => {
     state.vocabPhraseShown += VOCAB_PHRASE_PAGE;
     renderVocabPhrases();
+  });
+  els.vocabStoriesDone.addEventListener('click', leaveVocabStories);
+  els.vocabStoryKinds.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.storyKind === state.vocabStories) return;
+    state.vocabStories = b.dataset.storyKind;
+    state.vocabStoryShown = VOCAB_STORY_PAGE;
+    renderVocabStories();
+  }));
+  els.vocabStoryDoneToggle.addEventListener('click', () => {
+    state.vocabStoryShowDone = !state.vocabStoryShowDone;
+    renderVocabStories();
+  });
+  els.vocabStoryMore.addEventListener('click', () => {
+    state.vocabStoryShown += VOCAB_STORY_PAGE;
+    renderVocabStories();
   });
   bindYesNoSwipe(els.vocabCard, { can: () => !!state.vocabRun?.card, answer: answerVocab });
   els.vocabNo.addEventListener('click', () => answerVocab(false));
