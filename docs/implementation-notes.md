@@ -3172,6 +3172,41 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers: classifiers as the items, a dialog each, the picker flat (2026-11-29)
+
+The user's calls, the same evening: "1. … People should not be a subsection in the picker as teacher
+etc. is not a different classifier… When we add more classifiers later, maybe we can have
+subsections then. 2. only the classifier item itself (people/khon) should be bookmarkable, not
+teacher etc. 3. when clicking on a classifier item (e.g. people) there should be a popup dialog, like
+the word dialog - it can have the full details and the examples (teachers etc.)". This replaces parts
+of the two sections below (the tree in the picker, a classifier as a set, lists of nouns).
+
+- **The picker:** Classifiers is two rows, **Everyday** and **More classifiers**, as topics' rows
+  (`renderClfPicker`): the name, the first four things they count, how many classifiers. No rows
+  under them; a classifier alone is no longer a set (`clfSet` 'everyday', 'more' or 'list:'). Its
+  search keeps a set with a classifier that matches (its Thai, translit, what it counts, a noun):
+  "bottle" shows Everyday, "1 of 16".
+- **List** is the set's classifiers (or a list's, newest first), a row each (`clfRow`): its Thai,
+  translit and what it counts, then ›, its bookmark and ▶. The accordion of nouns went.
+- **A classifier's dialog** (`showClfPop`, in the word dialog's frame as a story's is): in the head its
+  translit and "classifier: people"; the classifier large, its bookmark and ▶; **The word** (คน:
+  person / people →, the word's own dialog, ‹ back); **Examples**, each noun's row (the noun opens its
+  word, ‹ back here), its counted phrase with translit and ▶, its alternative and note. Flashcards'
+  answer (the classifier) opens it too (`clfLink`).
+- **Lists hold classifiers:** `store.clfLists[].clfs` (classifier Thai; a list of an hour before with
+  nouns reads as empty), `CLF_LISTS` one classifier, many classifiers ("Add new classifiers there
+  too"). Only a classifier's row and dialog have a bookmark; a noun's went. Select into list and Add
+  all to list go over the set's classifiers (One by one's card: its set, the classifier, translit, what
+  it counts, three counted phrases, it said); a list's **Add classifiers** picks a set or another list.
+  Flashcards and Quiz go over the nouns of the set's or list's classifiers.
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/clf_lists_probe.py`) at 390 × 664 and
+  1280 × 800: Everyday's 16 rows and bookmarks; คน's dialog (The word, six examples; ครู's word and
+  back); a bookmark (ตัว); Select into (Add, No, Undo, Add: ตัว คน อัน); Add all, then All in list; the
+  picker's two rows and "bottle"; the list picked (16 rows, Add classifiers | Move items | Remove
+  items); one taken out, faded; Add classifiers from More classifiers (two); the list's Flashcards (65
+  new) and its answer's dialog; Quiz; Remove items; Delete; Words' tabs after; no sideways scroll, no
+  script errors.
+
 ## My Classifiers: lists of nouns (2026-11-29)
 
 The user's call: "We need to have a My Classifiers part in the classifiers picker - it should behave

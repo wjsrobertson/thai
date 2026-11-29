@@ -405,8 +405,6 @@ const state = {
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
-  clfOpen: new Set(),       // Classifiers' List: the classifiers open (their Thai)
-  clfPickerOpen: new Set(), // its sets open in the topic dialog ('everyday', 'more')
   clfStream: null,          // its Cards' stream (startClfCards)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
@@ -1917,7 +1915,7 @@ function renderPickerHead() {
       if (b.dataset.pickerTab === 'mine') b.textContent = 'My Classifiers';
     });
     els.reviewByHelp.hidden = !state.addTo;
-    els.reviewByHelp.textContent = state.addTo ? `Pick a ${mine ? 'list' : 'set or classifier'}, then add its nouns to '${clfListById(state.addTo)?.name || ''}'` : '';
+    els.reviewByHelp.textContent = state.addTo ? `Pick a ${mine ? 'list' : 'set'}, then add its classifiers to '${clfListById(state.addTo)?.name || ''}'` : '';
     els.deckPickerSearch.placeholder = mine ? 'Search your lists' : 'Search classifiers and nouns';
     return;
   }
@@ -2498,11 +2496,9 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : 'study';
   if (clf) { // Classifiers' sets (renderClfPicker), or My Classifiers (renderClfListsPane); the set chosen open
     const set = clfSet();
-    els.deckPickerTitle.textContent = addTo ? `Add nouns to '${clfListById(addTo)?.name || ''}'` : 'Choose classifiers';
+    els.deckPickerTitle.textContent = addTo ? `Add classifiers to '${clfListById(addTo)?.name || ''}'` : 'Choose classifiers';
     state.pickerPane = set.startsWith('list:') && !addTo ? 'mine' : 'topics';
     renderPickerHead();
-    state.clfPickerOpen.clear();
-    state.clfPickerOpen.add(CLF_SETS[set] ? set : set.startsWith('clf:') && clfData.classifiers.find((c) => c.thai === set.slice(4))?.tier === 2 ? 'more' : 'everyday');
     renderDeckPicker();
     els.deckPickerTree.querySelector('.deck-row.current, .scope-all.current')?.scrollIntoView({ block: 'center' });
     if (!TOUCH_SCREEN) setTimeout(() => els.deckPickerSearch.focus(), 0);
@@ -9495,21 +9491,20 @@ const CLF_CONTAINERS = new Set(['แก้ว', 'ขวด', 'จาน', 'ช�
 let clfData = null;  // { classifiers } once fetched (loadClf)
 let clfLoad = null;
 const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list');
-// The set: 'everyday' (tier 1), 'more' (tier 2), or one classifier, 'clf:' + its Thai (2026-11-29, the
-// user's call: "make the menu options a tree, like Words/Phrases/Stories topics").
+// The set: 'everyday' (tier 1), 'more' (tier 2), or one of your lists, 'list:' + its id. For an hour it
+// could be one classifier ('clf:' + its Thai), each a row under its set in the picker; the user's call,
+// the same day: "People should not be a subsection in the picker as teacher etc. is not a different
+// classifier… When we add more classifiers later, maybe we can have subsections then".
 const CLF_SETS = { everyday: { label: 'Everyday', tier: 1 }, more: { label: 'More classifiers', tier: 2 } };
 const clfSet = () => {
   const set = getPreferences().clfSet;
   if (CLF_SETS[set]) return set;
-  if (set?.startsWith('clf:') && (!clfData || clfData.classifiers.some((c) => c.thai === set.slice(4)))) return set;
   if (set?.startsWith('list:') && clfListById(set.slice(5))) return set; // one of your lists
   return 'everyday';
 };
 const clfSetLabel = (set) => {
   if (CLF_SETS[set]) return CLF_SETS[set].label;
-  if (set.startsWith('list:')) return clfListById(set.slice(5))?.name || CLF_DEFAULT_LIST;
-  const c = clfData?.classifiers.find((x) => x.thai === set.slice(4));
-  return c ? cap(c.counts) : set.slice(4); // in English, as its row in the dialog
+  return clfListById(set.slice(5))?.name || CLF_DEFAULT_LIST;
 };
 
 function loadClf() {
@@ -9523,9 +9518,10 @@ function loadClf() {
   return clfLoad;
 }
 
-// A set's classifiers, and their nouns in the data's order ('all': every one, for a search).
-const clfOfSet = (set = clfSet()) => (set.startsWith('list:') ? [] : clfData.classifiers.filter((c) => set === 'all' || (set.startsWith('clf:') ? c.thai === set.slice(4) : c.tier === CLF_SETS[set].tier)));
-const clfNouns = (set = clfSet()) => (set.startsWith('list:') ? clfListNouns(clfListById(set.slice(5))) : clfOfSet(set).flatMap((c) => c.nouns));
+// A set's classifiers (a list's newest added first), and their nouns, which Flashcards and Quiz go over.
+const clfOfSet = (set = clfSet()) => (set.startsWith('list:') ? clfListClfs(clfListById(set.slice(5)))
+  : clfData.classifiers.filter((c) => set === 'all' || c.tier === CLF_SETS[set].tier));
+const clfNouns = (set = clfSet()) => clfOfSet(set).flatMap((c) => c.nouns);
 
 // A Thai word's card, for its dialog (every classifier and noun has one: tools/classifiers.py).
 const clfCard = (thai) => vocabIndex().get(thai)?.cards[0]?.card || null;
@@ -9535,7 +9531,7 @@ function renderClf() {
     els.clfList.replaceChildren(Object.assign(document.createElement('p'), { className: 'clf-empty', textContent: 'Loading…' }));
     loadClf().then(() => {
       if (state.view !== 'classifiers' || !clfData) return;
-      renderDeckButton(); // a classifier's name needs the data ("People", not คน)
+      renderDeckButton(); // a list's name, now its classifiers can be read
       renderClf();
     });
     return;
@@ -9592,32 +9588,95 @@ function clfPlay(text, label) {
 // transliteration; an alternative or note under it.
 function clfNounRow(n) {
   const row = clfEl('div', 'clf-noun');
-  row.dataset.thai = n.thai; // a list's: faded when taken out (clfListsChanged)
   const head = clfEl('div', 'clf-noun-head');
   head.append(clfWord(n.thai, 'clf-noun-th'), clfEl('span', 'clf-noun-en', n.english));
   const say = clfEl('div', 'clf-noun-say');
   const ph = clfEl('div', 'clf-phrase');
   ph.append(clfThai('span', 'clf-phrase-th', n.phrase), clfEl('span', 'clf-phrase-tr', n.phraseTranslit));
-  const tools = clfEl('span', 'clf-row-tools');
-  tools.append(clfSaveButton(n), clfPlay(n.phrase, `Play ${n.phrase}`)); // its bookmark beside ▶ (2026-11-29)
-  say.append(ph, tools);
+  say.append(ph, clfPlay(n.phrase, `Play ${n.phrase}`)); // no bookmark: a list holds classifiers (the user's call, 2026-11-29)
   row.append(head, say);
   const extra = clfExtra(n);
   if (extra) row.append(extra);
   return row;
 }
 
-// The classifier's own row, as a noun's: its Thai (opens it) and what it counts; its translit and ▶.
-function clfClassifierRow(c) {
-  const row = clfEl('div', 'clf-noun clf-self');
-  const head = clfEl('div', 'clf-noun-head');
-  head.append(clfWord(c.thai, 'clf-noun-th'), clfEl('span', 'clf-noun-en', `classifier: ${c.counts}`));
-  const say = clfEl('div', 'clf-noun-say');
-  const ph = clfEl('div', 'clf-phrase');
-  ph.append(clfEl('span', 'clf-phrase-tr', c.translit));
-  say.append(ph, clfPlay(c.thai, `Play ${c.thai}`));
-  row.append(head, say);
+// A classifier's row on List (2026-11-29, the user's calls: only it is bookmarkable, "not teacher
+// etc."; "when clicking on a classifier item… a popup dialog, like the word dialog… the full details
+// and the examples"): its Thai, translit and what it counts, opening its dialog (showClfPop); its
+// bookmark and ▶ at the right.
+function clfRow(c) {
+  const row = clfEl('div', 'clf-row');
+  row.dataset.thai = c.thai; // a list's: faded when taken out (clfListsChanged)
+  const main = clfEl('button', 'clf-row-main');
+  main.type = 'button';
+  main.setAttribute('aria-haspopup', 'dialog');
+  const name = clfEl('span', 'clf-item-name');
+  name.append(clfThai('span', 'clf-item-th', c.thai), clfEl('span', 'clf-item-tr', c.translit));
+  main.append(name, clfEl('span', 'clf-item-counts', c.counts), clfEl('span', 'clf-item-caret', '›'));
+  main.lastChild.setAttribute('aria-hidden', 'true');
+  main.addEventListener('click', () => showClfPop(main, c));
+  const tools = clfEl('span', 'clf-row-tools');
+  tools.append(clfSaveButton(c), clfPlay(c.thai, `Play ${c.thai}`));
+  row.append(main, tools);
   return row;
+}
+
+// A classifier's dialog, in the word dialog's frame (as a story's is): its translit and what it
+// counts in the head; the classifier large, its bookmark, ▶ and a link to the word itself (คน, a
+// person); then its examples, each noun's row (the noun opens its word, ‹ back here) with its
+// counted phrase, ▶, alternative and note.
+function showClfPop(anchor, c) {
+  popSay(c.thai);
+  popAnchor?.classList.remove('on');
+  popAnchor = anchor;
+  anchor?.classList.add('on');
+  els.wordModalTr.textContent = c.translit;
+  els.wordModalEn.textContent = `classifier: ${c.counts}`;
+  const big = popEl('div', 'pop-word', c.thai);
+  big.lang = 'th';
+  const box = popEl('div', 'word-box');
+  box.append(big);
+  const actions = popEl('div', 'pop-actions');
+  const play = clfPlay(c.thai, `Play ${c.thai}`);
+  play.className = 'row-speak' + (sayingNow(c.thai) ? ' playing' : '');
+  actions.append(clfSaveButton(c), play);
+  const card = clfCard(c.thai);
+  const parts = [box, actions];
+  if (card) { // the word itself (คน "person"), in its own dialog, ‹ back here
+    const word = popEl('div', 'pop-topics');
+    word.append(popEl('div', 'tones-head', 'The word'));
+    const b = popEl('button', 'ctx-from');
+    b.type = 'button';
+    b.append(`${c.thai}: ${card.english}`, lineIcon('arrow-icon', '0 0 16 16', 'M2.5 8h10.5M9 4l4 4-4 4'));
+    b.addEventListener('click', () => showWordPop(b, card));
+    word.append(b);
+    parts.push(word);
+  }
+  const ex = popEl('div', 'pop-topics clf-pop-examples');
+  ex.append(popEl('div', 'tones-head', c.nouns.length === 1 ? 'Example' : 'Examples'), ...c.nouns.map((n) => clfNounRow(n)));
+  parts.push(ex);
+  popEnter(() => showClfPop(anchor, c));
+  els.wordModalBody.replaceChildren(...parts);
+  showWordModal();
+  els.wordModalBody.scrollTop = 0;
+  fitPopWord(big);
+  preloadClf(c.nouns.map((n) => n.phrase));
+}
+
+// A classifier named on a card or in the Quiz: it opens its dialog.
+function clfLink(c, className) {
+  const w = clfThai('span', `${className} clf-tap`, c.thai);
+  w.tabIndex = 0;
+  w.setAttribute('role', 'button');
+  w.title = `Open ${c.thai}`;
+  const open = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    showClfPop(w, c);
+  };
+  w.addEventListener('click', open);
+  w.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+  return w;
 }
 
 // "Also อัน: common in casual speech." and/or a note.
@@ -9632,69 +9691,28 @@ function clfExtra(n) {
   return p;
 }
 
-// List: the set's classifiers, each a row that opens to its nouns (state.clfOpen). Its search went
-// (2026-11-29, the user's call: "keep it in the picker only"): the topic dialog's finds a noun.
+// List: the set's (or list's) classifiers, a row each (clfRow), under its name; over it, the set's or
+// list's buttons (clfActions). Its search went (2026-11-29, the user's call: "keep it in the picker only").
 function renderClfExplore() {
-  els.clfTitle.textContent = clfSetLabel(clfSet()); // "People", "Everyday" (2026-11-29, the user's call)
-  els.clfActions.replaceChildren(clfActions(clfSet(), clfNouns()));
-  // One of your lists: its nouns, newest added first, each with its classifier in its phrase.
-  if (clfSet().startsWith('list:')) {
-    const nouns = clfNouns();
-    const list = clfEl('div', 'clf-one');
-    list.append(...nouns.map((n) => clfNounRow(n)));
-    els.clfList.replaceChildren(nouns.length ? list : clfEl('p', 'clf-empty', `Nothing in '${clfSetLabel(clfSet())}' yet. Add nouns from a set or classifier, or with a noun's bookmark.`));
-    return;
-  }
-  // One classifier: a list as a topic's, the classifier its first row, then its nouns (the user's
-  // call, 2026-11-29: "People/khon should also be a list item, like any other"; it showed as its card,
-  // open, whose head only closed it).
   const set = clfSet();
-  if (set.startsWith('clf:')) {
-    const c = clfOfSet()[0];
-    const list = clfEl('div', 'clf-one');
-    list.append(clfClassifierRow(c), ...c.nouns.map((n) => clfNounRow(n)));
-    els.clfList.replaceChildren(list);
-    queuePageAudio([c.thai, ...c.nouns.map((n) => n.phrase)].map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
-    return;
-  }
-  const rows = [];
-  {
-    for (const c of clfOfSet()) {
-      const open = state.clfOpen.has(c.thai);
-      const box = clfEl('div', 'clf-item' + (open ? ' open' : ''));
-      const b = clfEl('button', 'clf-item-head');
-      b.type = 'button';
-      b.setAttribute('aria-expanded', String(open));
-      const name = clfEl('span', 'clf-item-name');
-      name.append(clfThai('span', 'clf-item-th', c.thai), clfEl('span', 'clf-item-tr', c.translit));
-      b.append(name, clfEl('span', 'clf-item-counts', c.counts), clfEl('span', 'clf-item-caret', open ? '▾' : '▸'));
-      b.lastChild.setAttribute('aria-hidden', 'true');
-      b.addEventListener('click', () => {
-        if (state.clfOpen.has(c.thai)) state.clfOpen.delete(c.thai);
-        else state.clfOpen.add(c.thai);
-        renderClfExplore();
-      });
-      box.append(b);
-      if (open) {
-        const nouns = clfEl('div', 'clf-nouns');
-        nouns.append(...c.nouns.map((n) => clfNounRow(n)));
-        box.append(nouns);
-        queuePageAudio(c.nouns.map((n) => ({ url: sampleUrl(n.phrase, 'th'), keep: true })).filter((e) => e.url));
-      }
-      rows.push(box);
-    }
-  }
-  els.clfList.replaceChildren(...rows);
+  els.clfTitle.textContent = clfSetLabel(set); // "Everyday", a list's name (2026-11-29, the user's call)
+  const cs = clfOfSet(set);
+  els.clfActions.replaceChildren(clfActions(set, cs));
+  els.clfList.replaceChildren(...(cs.length ? cs.map(clfRow)
+    : [clfEl('p', 'clf-empty', `Nothing in '${clfSetLabel(set)}' yet. Add classifiers from a set, or with a classifier's bookmark.`)]));
+  preloadClf(cs.map((c) => c.thai));
 }
 
 // ---- Your classifier lists (2026-11-29) ----
 // The user's call: "a My Classifiers part in the classifiers picker - it should behave like Words/
 // Phrases/Stories, with add all, select into functionality etc." As story lists are:
-// store.clfLists, [{ id, name, nouns: [noun Thai…] }], in the order added (shown newest first); a
-// noun's bookmark adds to the target (prefs.clfTargetId: the list last picked or made, or chosen with
-// "Add new nouns there too"), My classifiers made with none yet. A list is a set: 'list:' + its id.
+// store.clfLists, [{ id, name, clfs: [classifier Thai…] }], in the order added (shown newest first); a
+// classifier's bookmark adds to the target (prefs.clfTargetId: the list last picked or made, or chosen
+// with "Add new classifiers there too"), My classifiers made with none yet. A list is a set: 'list:' +
+// its id. It held nouns for an hour (the user's call, the same day: "only the classifier item itself…
+// should be bookmarkable, not teacher etc.").
 const CLF_DEFAULT_LIST = 'My classifiers';
-const getClfLists = () => loadStore().clfLists || [];
+const getClfLists = () => (loadStore().clfLists || []).map((l) => Object.assign(l, { clfs: l.clfs || [] })); // the noun lists of an hour before: empty
 const clfListById = (id) => getClfLists().find((l) => l.id === id) || null;
 function clfTarget() {
   const lists = getClfLists();
@@ -9704,7 +9722,7 @@ const setClfTarget = (id) => setPreferences({ clfTargetId: id });
 
 function createClfList(name, { target = true } = {}) {
   const store = loadStore();
-  const list = { id: newListId(), name, nouns: [] };
+  const list = { id: newListId(), name, clfs: [] };
   (store.clfLists ||= []).push(list);
   saveStore(store);
   if (target) setClfTarget(list.id);
@@ -9715,6 +9733,7 @@ function changeClfList(id, change) {
   const store = loadStore();
   const list = (store.clfLists ||= []).find((l) => l.id === id);
   if (!list) return null;
+  list.clfs ||= [];
   change(list);
   saveStore(store);
   clfListsChanged();
@@ -9723,19 +9742,14 @@ function changeClfList(id, change) {
 
 const CLF_LISTS = {
   lists: getClfLists, change: changeClfList, create: createClfList, setTarget: setClfTarget,
-  key: 'nouns', one: 'noun', many: 'nouns', also: 'Add new nouns there too',
+  key: 'clfs', one: 'classifier', many: 'classifiers', also: 'Add new classifiers there too',
 };
 
-// A noun by its Thai (every noun is under one classifier: tools/classifiers.py).
-let clfNounIndex = null;
-const clfNounByThai = (thai) => {
-  clfNounIndex ||= new Map(clfData.classifiers.flatMap((c) => c.nouns.map((n) => [n.thai, n])));
-  return clfNounIndex.get(thai) || null;
-};
-// A list's nouns, newest added first, those still in the data.
-const clfListNouns = (l) => [...l.nouns].reverse().map(clfNounByThai).filter(Boolean);
+// A list's classifiers, newest added first, those still in the data.
+const clfByThai = (thai) => clfData.classifiers.find((c) => c.thai === thai) || null;
+const clfListClfs = (l) => (l ? [...l.clfs].reverse().map(clfByThai).filter(Boolean) : []);
 
-// After a change: the bookmarks repainted, the button's name; on the list shown, a noun taken out
+// After a change: the bookmarks repainted, the button's name; on the list shown, a classifier taken out
 // stays, faded, to add again (as a story's does on Read).
 function clfListsChanged() {
   document.querySelectorAll('.clf-save').forEach((b) => b.paint?.());
@@ -9744,41 +9758,41 @@ function clfListsChanged() {
   const set = clfSet();
   if (!set.startsWith('list:')) return;
   const list = clfListById(set.slice(5));
-  els.clfList.querySelectorAll('.clf-noun[data-thai]').forEach((r) => r.classList.toggle('unsaved', !!list && !list.nouns.includes(r.dataset.thai)));
+  els.clfList.querySelectorAll('.clf-row[data-thai]').forEach((r) => r.classList.toggle('unsaved', !!list && !list.clfs.includes(r.dataset.thai)));
 }
 
-// A noun's bookmark, as a story's (storySaveButton): filled in the target list; a dot in another.
-function clfSaveButton(n) {
+// A classifier's bookmark, as a story's (storySaveButton): filled in the target list; a dot in another.
+function clfSaveButton(c) {
   const b = document.createElement('button');
   b.type = 'button';
   b.append(lineIcon('bookmark-icon', '0 0 24 24', PAGE_ICONS.mylist));
   b.paint = () => {
     const target = clfTarget();
-    const saved = !!target?.nouns.includes(n.thai);
-    const others = saved ? [] : getClfLists().filter((l) => l.nouns.includes(n.thai));
+    const saved = !!target?.clfs.includes(c.thai);
+    const others = saved ? [] : getClfLists().filter((l) => l.clfs.includes(c.thai));
     b.className = 'story-save clf-save' + (saved ? ' saved' : others.length ? ' elsewhere' : '');
-    b.title = saved ? `Remove ${n.thai} from '${target.name}'`
-      : `Add ${n.thai} to '${target?.name || CLF_DEFAULT_LIST}'` + (others.length ? ` (it's in ${listNames(others)})` : '');
+    b.title = saved ? `Remove ${c.thai} from '${target.name}'`
+      : `Add ${c.thai} to '${target?.name || CLF_DEFAULT_LIST}'` + (others.length ? ` (it's in ${listNames(others)})` : '');
     b.setAttribute('aria-label', b.title);
     b.setAttribute('aria-pressed', String(saved));
   };
   b.paint();
   b.addEventListener('click', (e) => {
     e.stopPropagation();
-    toggleClfSaved(n, !clfTarget()?.nouns.includes(n.thai));
+    toggleClfSaved(c, !clfTarget()?.clfs.includes(c.thai));
   });
   return b;
 }
 
-function toggleClfSaved(n, on) {
+function toggleClfSaved(c, on) {
   const list = clfTarget() || createClfList(CLF_DEFAULT_LIST);
   changeClfList(list.id, (l) => {
-    if (on && !l.nouns.includes(n.thai)) l.nouns.push(n.thai);
-    if (!on) l.nouns = l.nouns.filter((x) => x !== n.thai);
+    if (on && !l.clfs.includes(c.thai)) l.clfs.push(c.thai);
+    if (!on) l.clfs = l.clfs.filter((x) => x !== c.thai);
   });
-  if (on && clfSet() === `list:${list.id}`) toast(`✓ Re-added ${n.thai} to '${list.name}'`, { tone: 'good' });
-  else if (on) toast(`✓ Added ${n.thai} to '${list.name}'`, { tone: 'good', action: { label: 'Change', fn: () => openMoveWords([n.thai], n.thai, list.id, CLF_LISTS) } });
-  else toast(`Removed ${n.thai} from '${list.name}'`, { action: { label: 'Move', fn: () => openMoveWords([n.thai], n.thai, null, CLF_LISTS) } });
+  if (on && clfSet() === `list:${list.id}`) toast(`✓ Re-added ${c.thai} to '${list.name}'`, { tone: 'good' });
+  else if (on) toast(`✓ Added ${c.thai} to '${list.name}'`, { tone: 'good', action: { label: 'Change', fn: () => openMoveWords([c.thai], c.thai, list.id, CLF_LISTS) } });
+  else toast(`Removed ${c.thai} from '${list.name}'`, { action: { label: 'Move', fn: () => openMoveWords([c.thai], c.thai, null, CLF_LISTS) } });
 }
 
 async function renameClfList(id) {
@@ -9793,10 +9807,10 @@ async function renameClfList(id) {
 async function deleteClfList(id) {
   const list = clfListById(id);
   if (!list) return;
-  const n = list.nouns.length;
+  const n = list.clfs.length;
   const ok = await confirmDialog({
     title: `Delete '${list.name}'?`,
-    message: n ? `Its ${plural(n, 'noun')} stay under their classifiers, and your progress on them is kept.` : 'It has no nouns.',
+    message: n ? `Its ${plural(n, 'classifier')} stay in their sets, and your progress on them is kept.` : 'It has no classifiers.',
     confirmLabel: 'Delete',
     danger: true,
   });
@@ -9811,13 +9825,13 @@ async function deleteClfList(id) {
   toast(`Deleted '${list.name}'`);
 }
 
-// The picker's My Classifiers (renderDeckPicker, pane 'mine'): your lists, a row each with how many
-// nouns, Rename and Delete; ＋ New list. Adding to a list (state.addTo) leaves it out, without tools.
+// The picker's My Classifiers (renderDeckPicker, pane 'mine'): your lists, a row each with Rename and
+// Delete; ＋ New list. Adding to a list (state.addTo) leaves it out, without tools.
 function renderClfListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const adding = !!state.addTo;
   const lists = [...getClfLists()].reverse().filter((l) => (!adding || l.id !== state.addTo)
-    && (!q || l.name.toLowerCase().includes(q) || clfListNouns(l).some((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q))));
+    && (!q || l.name.toLowerCase().includes(q) || clfListClfs(l).some((c) => clfMatches(c, q))));
   const set = clfSet();
   const rows = lists.map((l) => {
     const b = document.createElement('button');
@@ -9832,7 +9846,7 @@ function renderClfListsPane() {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
     empty.textContent = q ? `No list matches "${state.pickerFilter.trim()}".` : adding ? 'No other lists yet.'
-      : 'No lists yet. Make one, then add nouns to it from any classifier, or with a noun\'s bookmark.';
+      : 'No lists yet. Make one, then add classifiers to it from a set, or with a classifier\'s bookmark.';
     rows.push(empty);
   }
   if (!adding) {
@@ -9844,7 +9858,7 @@ function renderClfListsPane() {
       const name = await askListName('New list', '', 'Make list');
       if (!name) return;
       pickClfSet(`list:${createClfList(name).id}`);
-      if (clfPage() !== 'list') { // on its List, to add nouns to it
+      if (clfPage() !== 'list') { // on its List, to add classifiers to it
         setPreferences({ clfPage: 'list' });
         renderClf();
       }
@@ -9854,10 +9868,10 @@ function renderClfListsPane() {
   els.deckPickerTree.replaceChildren(...rows);
 }
 
-// A set's (or classifier's) buttons over its List, as a Stories topic's (storyTopicActions): Select
-// into list and Add all to list, or with all of them in your list "All in list", which takes them
-// out. A list's: Add nouns (the picker, to choose a set or classifier, then One by one into it),
-// then with nouns in it Move items and Remove items.
+// A set's buttons over its List, as a Stories topic's (storyTopicActions): Select into list and Add
+// all to list, or with all of them in your list "All in list", which takes them out. A list's: Add
+// classifiers (the picker, to choose a set or another list, then One by one into it), then with
+// classifiers in it Move items and Remove items.
 function clfActions(set, nouns) {
   const box = popEl('div', 'list-actions topic-actions clf-actions');
   const button = (label, icon, title, fn, cls = '') => {
@@ -9871,44 +9885,44 @@ function clfActions(set, nouns) {
   const mark = (filled = false) => lineIcon('page-icon list-action-icon' + (filled ? ' filled' : ''), '0 0 24 24', PAGE_ICONS.mylist);
   if (set.startsWith('list:')) {
     const id = set.slice(5);
-    box.append(button('Add nouns', mark(), 'Choose a set or classifier, then add its nouns one by one', () => {
+    box.append(button('Add classifiers', mark(), 'Choose a set or list, then add its classifiers one by one', () => {
       setClfTarget(id);
       openDeckPicker({ clf: true, addTo: id });
     }));
-    if (nouns.length) box.append(button('Move items', ICON_MOVE, 'Move nouns to another list, one by one', () => openMoveItems('clf', id)),
-      button('Remove items', ICON_REMOVE, 'Take nouns out of the list, one by one', () => openRemoveItems('clf', id)));
+    if (nouns.length) box.append(button('Move items', ICON_MOVE, 'Move classifiers to another list, one by one', () => openMoveItems('clf', id)),
+      button('Remove items', ICON_REMOVE, 'Take classifiers out of the list, one by one', () => openRemoveItems('clf', id)));
     else box.classList.add('only-add');
     return box;
   }
   const target = clfTarget();
-  const have = new Set(target?.nouns || []);
+  const have = new Set(target?.clfs || []);
   const out = nouns.filter((n) => !have.has(n.thai));
   if (target && !out.length) {
     box.append(button('All in list', mark(true), `Remove them all from '${target.name}'`, () => removeAllClf(nouns)));
     return box;
   }
   box.append(button('Select into list', mark(), `Go through them one by one, adding the ones you want to '${ofTargetName('clf')}'`, () => {
-    const now = new Set(clfTarget()?.nouns || []);
+    const now = new Set(clfTarget()?.clfs || []);
     openSort('clf', nouns.filter((n) => !now.has(n.thai)).map((n) => ({ clf: n })), { intoTarget: true });
   }), button('Add all to list', mark(), `Add all to '${ofTargetName('clf')}'`, () => addAllClf(nouns)));
   return box;
 }
 
 async function addAllClf(nouns) {
-  const outOf = () => { const have = new Set(clfTarget()?.nouns || []); return nouns.filter((n) => !have.has(n.thai)); };
+  const outOf = () => { const have = new Set(clfTarget()?.clfs || []); return nouns.filter((n) => !have.has(n.thai)); };
   const ok = await confirmDialog({
     setting: 'confirmAddAll',
     change: { kind: 'clf', text: () => {
       const to = ofTargetName('clf');
       const n = outOf().length;
-      return { title: `Add all to '${to}'?`, message: n ? `Add ${n === 1 ? 'this noun' : `these ${fmtCount(n)} nouns`} to '${to}'?` : `They're all in '${to}' already.`, confirmLabel: n ? `Add ${fmtCount(n)}` : 'OK' };
+      return { title: `Add all to '${to}'?`, message: n ? `Add ${n === 1 ? 'this classifier' : `these ${fmtCount(n)} classifiers`} to '${to}'?` : `They're all in '${to}' already.`, confirmLabel: n ? `Add ${fmtCount(n)}` : 'OK' };
     } },
   });
   if (!ok) return;
   const out = outOf();
   if (!out.length) return;
   const list = clfTarget() || createClfList(CLF_DEFAULT_LIST);
-  changeClfList(list.id, (l) => { l.nouns.push(...out.map((n) => n.thai).filter((t) => !l.nouns.includes(t))); });
+  changeClfList(list.id, (l) => { l.clfs.push(...out.map((c) => c.thai).filter((t) => !l.clfs.includes(t))); });
   toast(`✓ ${ofCount('clf', out.length)} added to '${list.name}'`, { tone: 'good' });
   renderClf();
 }
@@ -9918,13 +9932,13 @@ async function removeAllClf(nouns) {
   if (!list) return;
   const ok = await confirmDialog({
     title: `Remove all from '${list.name}'?`,
-    message: `Remove ${nouns.length === 1 ? 'this noun' : `these ${fmtCount(nouns.length)} nouns`} from '${list.name}'?`,
+    message: `Remove ${nouns.length === 1 ? 'this classifier' : `these ${fmtCount(nouns.length)} classifiers`} from '${list.name}'?`,
     confirmLabel: `Remove ${fmtCount(nouns.length)}`,
     setting: 'confirmRemoveAll',
   });
   if (!ok) return;
   const out = new Set(nouns.map((n) => n.thai));
-  changeClfList(list.id, (l) => { l.nouns = l.nouns.filter((t) => !out.has(t)); });
+  changeClfList(list.id, (l) => { l.clfs = l.clfs.filter((t) => !out.has(t)); });
   toast(`Removed ${ofCount('clf', nouns.length)} from '${list.name}'`);
   renderClf();
 }
@@ -10007,7 +10021,7 @@ function renderClfCard({ say = true } = {}) {
   }
   const answer = clfEl('div', 'clf-card-answer');
   const clf = clfEl('p', 'clf-card-clf');
-  clf.append(clfWord(n.clf.thai, 'clf-card-clf-th'), clfEl('span', 'clf-card-clf-tr', n.clf.translit));
+  clf.append(clfLink(n.clf, 'clf-card-clf-th'), clfEl('span', 'clf-card-clf-tr', n.clf.translit));
   const ph = clfEl('div', 'clf-card-say');
   ph.append(clfThai('span', 'clf-card-phrase', n.phrase), clfPlay(n.phrase, `Play ${n.phrase} (P)`));
   answer.append(clf, ph, clfEl('p', 'clf-card-en', `${n.phraseTranslit} · ${n.phraseEnglish}`));
@@ -10142,76 +10156,56 @@ function handleClfKey(e) {
   }
 }
 
-// The set, chosen in the topic dialog as Words' topics are (openClfPicker; 2026-11-29, the user's call:
-// "make the menu options a tree, like Words/Phrases/Stories topics - e.g. everyday has people, bottles
-// of etc. as subcategories"; for an hour it was a small menu of the two sets, as the Alphabet's): its
-// sets as categories, each with All, its classifiers as topics (Thai and translit; what it counts and
-// a few of its nouns). Without the dialog's tabs; its search finds a classifier by its Thai, translit,
-// what it counts, or a noun.
+// The set, chosen in the topic dialog as Words' topics are (openClfPicker, 2026-11-29): Classifiers |
+// My Classifiers. Classifiers is its sets, a row each, no classifiers under them (the user's call, the
+// same day: "People should not be a subsection… When we add more classifiers later, maybe we can have
+// subsections then"; for an hour each set was a heading with All and a row a classifier). Its search
+// keeps the sets with a classifier that matches: its Thai, translit, what it counts, or a noun.
 async function openClfPicker() {
   if (!clfData) await loadClf();
   if (!clfData) return;
   openDeckPicker({ clf: true });
 }
 
+const clfMatches = (c, q) => c.thai.includes(q) || c.translit.toLowerCase().includes(q) || c.counts.toLowerCase().includes(q)
+  || c.nouns.some((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q));
+
 function renderClfPicker() {
   const q = state.pickerFilter.trim().toLowerCase();
   const set = clfSet();
-  const hit = (c) => !q || c.thai.includes(q) || c.translit.toLowerCase().includes(q) || c.counts.toLowerCase().includes(q)
-    || c.nouns.some((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q));
-  const groups = [];
+  const rows = [];
   for (const [key, s] of Object.entries(CLF_SETS)) {
-    const cs = clfData.classifiers.filter((c) => c.tier === s.tier && hit(c));
-    if (!cs.length) continue;
-    const open = !!q || state.clfPickerOpen.has(key);
-    const group = document.createElement('div');
-    group.className = 'cat-group' + (open ? '' : ' collapsed');
-    const row = document.createElement('div');
-    row.className = 'cat-head';
-    const all = document.createElement('button');
-    all.type = 'button';
-    all.className = 'scope-all' + (set === key ? ' current' : '');
-    const nouns = clfData.classifiers.filter((c) => c.tier === s.tier).reduce((n, c) => n + c.nouns.length, 0);
-    all.textContent = `All ${nouns}`;
-    all.title = `All of ${s.label}: ${nouns} nouns`;
-    all.setAttribute('aria-label', all.title);
-    all.addEventListener('click', () => pickClfSet(key));
-    row.append(pickerHeader('cat', s.label, `${cs.length} classifier${cs.length === 1 ? '' : 's'}`, group, q, state.clfPickerOpen, key), all);
-    const list = document.createElement('div');
-    list.className = 'cat-decks';
-    for (const c of cs) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'deck-row clf-row' + (set === `clf:${c.thai}` ? ' current' : '');
-      // In English only (2026-11-29, the user's call: "no thai on the classifiers subsections - just
-      // Everyday -> people, pieces, bottles of"): what it counts, and its first three nouns.
-      b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"></span><span class="deck-row-desc"></span></span><span class="deck-row-count"></span>';
-      b.querySelector('.deck-row-name').textContent = cap(c.counts);
-      b.querySelector('.deck-row-desc').textContent = `${c.nouns.slice(0, 3).map((n) => n.english).join(', ')}${c.nouns.length > 3 ? '…' : ''}`;
-      b.querySelector('.deck-row-count').textContent = `${c.nouns.length}`;
-      b.addEventListener('click', () => pickClfSet(`clf:${c.thai}`));
-      list.append(b);
-    }
-    group.append(row, list);
-    groups.push(group);
+    const all = clfData.classifiers.filter((c) => c.tier === s.tier);
+    const hits = all.filter((c) => !q || clfMatches(c, q));
+    if (!hits.length) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'deck-row clf-set-row' + (!state.addTo && set === key ? ' current' : '');
+    b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"></span><span class="deck-row-desc"></span></span><span class="deck-row-count"></span>';
+    b.querySelector('.deck-row-name').textContent = s.label;
+    const shown = q ? hits : all;
+    b.querySelector('.deck-row-desc').textContent = `${shown.slice(0, 4).map((c) => c.counts.split(/[;:,]/)[0]).join(', ')}${shown.length > 4 ? '…' : ''}`;
+    b.querySelector('.deck-row-count').textContent = q ? `${hits.length} of ${all.length}` : `${all.length}`;
+    b.addEventListener('click', () => pickClfSet(key));
+    rows.push(b);
   }
-  if (!groups.length) {
+  if (!rows.length) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
     empty.textContent = `Nothing matches "${state.pickerFilter.trim()}".`;
-    groups.push(empty);
+    rows.push(empty);
   }
-  els.deckPickerTree.replaceChildren(...groups);
+  els.deckPickerTree.replaceChildren(...rows);
 }
 
 // A new set: each page shows it, Flashcards and Quiz starting afresh (renderClf sees the set change).
 function pickClfSet(set) {
   const addTo = state.pickerFor === 'clf' ? state.addTo : null;
   closeDeckPicker();
-  if (addTo) { // a list's Add nouns: One by one over the set's nouns not in it yet
+  if (addTo) { // a list's Add classifiers: One by one over the set's classifiers not in it yet
     const list = clfListById(addTo);
-    const have = new Set(list?.nouns || []);
-    const queue = clfNouns(set).filter((n) => !have.has(n.thai)).map((n) => ({ clf: n }));
+    const have = new Set(list?.clfs || []);
+    const queue = clfOfSet(set).filter((c) => !have.has(c.thai)).map((c) => ({ clf: c }));
     if (!queue.length) toast(`All of '${clfSetLabel(set)}' is in '${list?.name}' already`);
     else openSort('clf', queue, { listId: addTo });
     return;
@@ -10219,7 +10213,6 @@ function pickClfSet(set) {
   if (set.startsWith('list:')) setClfTarget(set.slice(5)); // where a noun's bookmark adds
   if (set === clfSet()) return;
   setPreferences({ clfSet: set });
-  state.clfOpen.clear();
   renderDeckButton();
   stopAudio();
   renderClf();
@@ -11117,7 +11110,7 @@ async function openMoveItems(of, fromId) {
   const from = kind.lists().find((l) => l.id === fromId);
   if (!from) return;
   const queue = of === 'stories' ? savedStories(from).map((story) => ({ story }))
-    : of === 'clf' ? clfListNouns(from).map((n) => ({ clf: n }))
+    : of === 'clf' ? clfListClfs(from).map((c) => ({ clf: c }))
     : (resolveScope(listScopeId(fromId))?.cards || []).map((card) => ({ card, deck: resolveScope(listScopeId(fromId)).deckOf.get(cardKey(card)) }));
   if (!queue.length) return;
   const others = kind.lists().filter((l) => l.id !== fromId);
@@ -11140,7 +11133,7 @@ function openRemoveItems(of, fromId) {
   if (!from) return;
   const scope = of === 'stories' || of === 'clf' ? null : resolveScope(listScopeId(fromId));
   const queue = of === 'stories' ? savedStories(from).map((story) => ({ story }))
-    : of === 'clf' ? clfListNouns(from).map((n) => ({ clf: n }))
+    : of === 'clf' ? clfListClfs(from).map((c) => ({ clf: c }))
     : (scope?.cards || []).map((card) => ({ card, deck: scope.deckOf.get(cardKey(card)) }));
   openSort(of, queue, { remove: { kind, from: fromId } });
 }
@@ -11161,8 +11154,8 @@ function openSelectInto() {
 }
 
 // What One by one says for an item: a card's Thai, or a story's first line.
-const sortSay = (p) => (p.story ? sentenceText(p.story.passage[0].th) : p.clf ? p.clf.phrase : cardSay(p.card));
-// What an item's key is in its list: a story's id, a classifier noun's Thai, a card's key.
+const sortSay = (p) => (p.story ? sentenceText(p.story.passage[0].th) : p.clf ? p.clf.thai : cardSay(p.card));
+// What an item's key is in its list: a story's id, a classifier's Thai, a card's key.
 const sortKey = (p) => (p.story ? p.story.id : p.clf ? p.clf.thai : cardKey(p.card));
 
 function openSort(of, queue, { listId = null, move = null, remove = null, intoTarget = false } = {}) {
@@ -11250,15 +11243,15 @@ function renderPhraseSort({ say = true } = {}) {
     span.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
     return span;
   };
-  if (p.clf) { // a classifier's noun (2026-11-29): its classifier's set, the noun, its counted phrase, said
-    const n = p.clf;
-    const th = el('p', 'ps-thai', n.thai);
+  if (p.clf) { // a classifier (2026-11-29): its set, the classifier, its translit, what it counts, a few examples, said
+    const c = p.clf;
+    const th = el('p', 'ps-thai', c.thai);
     th.lang = 'th';
-    const ph = el('p', 'ps-story-th', n.phrase);
-    ph.lang = 'th';
-    els.psCard.replaceChildren(el('p', 'ps-topic', cap(n.clf.counts)), th, el('p', 'ps-tr', n.translit), el('p', 'ps-en', n.english),
-      ph, el('p', 'ps-missing', `${n.phraseTranslit} · ${n.phraseEnglish}`), playButton(n.phrase, `Play ${n.phrase} (P)`));
-    if (say) speak(n.phrase);
+    const ex = el('p', 'ps-story-th', c.nouns.slice(0, 3).map((n) => n.phrase).join(' · '));
+    ex.lang = 'th';
+    els.psCard.replaceChildren(el('p', 'ps-topic', CLF_SETS[c.tier === 1 ? 'everyday' : 'more'].label), th, el('p', 'ps-tr', c.translit),
+      el('p', 'ps-en', c.counts), ex, playButton(c.thai, `Play ${c.thai} (P)`));
+    if (say) speak(c.thai);
     return;
   }
   if (p.story) { // its group, title, what it's about, and its first line, said
@@ -11356,7 +11349,7 @@ function answerPhraseSort(yes) {
     if (yes) {
       if (p.clf) { // a classifier list: yours, or My classifiers made (2026-11-29)
         const list = clfTarget() || createClfList(CLF_DEFAULT_LIST);
-        changeClfList(list.id, (l) => { if (!l.nouns.includes(key)) l.nouns.push(key); });
+        changeClfList(list.id, (l) => { if (!l.clfs.includes(key)) l.clfs.push(key); });
         ps.history[ps.history.length - 1].listId = list.id;
       } else if (p.story) { // a story list: yours, or My stories made (2026-11-27)
         const list = storyTarget() || createStoryList('My stories');
@@ -11382,7 +11375,7 @@ function answerPhraseSort(yes) {
   if (ps.listId) { // a list's Add words: into it, no choices kept
     ps.history.push({ p, yes, wasIn: false, listId: ps.listId });
     if (yes) {
-      if (p.clf) changeClfList(ps.listId, (l) => { if (!l.nouns.includes(key)) l.nouns.push(key); });
+      if (p.clf) changeClfList(ps.listId, (l) => { if (!l.clfs.includes(key)) l.clfs.push(key); });
       else if (p.story) changeStoryList(ps.listId, (l) => { if (!l.stories.includes(key)) l.stories.push(key); });
       else changeList(ps.listId, (l) => { if (!l.words.includes(key)) l.words.push(key); });
       ps.added += 1;
@@ -11456,7 +11449,7 @@ function undoPhraseSort() {
     return;
   }
   if (ps.intoTarget) {
-    if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.nouns = l.nouns.filter((k) => k !== key); });
+    if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.clfs = l.clfs.filter((k) => k !== key); });
     else if (last.yes && last.p.story) changeStoryList(last.listId, (l) => { l.stories = l.stories.filter((k) => k !== key); });
     else if (last.yes) changeList(last.listId, (l) => { l.words = l.words.filter((k) => k !== key); });
     if (last.yes) {
@@ -11467,7 +11460,7 @@ function undoPhraseSort() {
     return;
   }
   if (ps.listId) {
-    if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.nouns = l.nouns.filter((k) => k !== key); });
+    if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.clfs = l.clfs.filter((k) => k !== key); });
     else if (last.yes && last.p.story) changeStoryList(last.listId, (l) => { l.stories = l.stories.filter((k) => k !== key); });
     else if (last.yes) changeList(last.listId, (l) => { l.words = l.words.filter((k) => k !== key); });
     if (last.yes) {
