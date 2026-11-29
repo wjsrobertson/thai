@@ -9970,13 +9970,15 @@ function vocabStoryList(kind, sets = vocabStorySets(), { done = false } = {}) {
 // The page's row, under the phrases': as theirs, hidden till a story is in either list.
 function renderStoryPanel(known) {
   const sets = vocabStorySets(known);
-  els.vocabStoryPanel.hidden = !sets.ready.length && !sets.almost.length;
-  if (els.vocabStoryPanel.hidden) return;
+  // Always shown (2026-11-29, the user couldn't find it: hidden till a story was within 3 new words,
+  // which takes about 500 words known); with none yet, it says what fills it, and doesn't open.
+  els.vocabStoryPanel.hidden = false;
   const n = (k) => vocabStoryList(k, sets).length; // not sorted yet
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   const text = el('span', 'vocab-phrase-text');
+  const empty = !sets.ready.length && !sets.almost.length;
   text.append(el('span', 'vocab-phrase-title', 'Stories from your words'),
-    el('span', 'vocab-phrase-sub', `${fmtCount(n('ready'))} ready · ${fmtCount(n('almost'))} almost`));
+    el('span', 'vocab-phrase-sub', empty ? 'None yet: mark more words you know' : `${fmtCount(n('ready'))} ready · ${fmtCount(n('almost'))} almost`));
   const none = !n('ready') && !n('almost');
   els.vocabStoryPanel.disabled = none;
   els.vocabStoryPanel.replaceChildren(text, ...(none ? [] : [el('span', 'vocab-phrase-chevron', '›')]));

@@ -3096,7 +3096,9 @@ each different word counts once ("KISS").
   length anyway. Knowing the most-used 500 / 1,000 / 1,500 / 2,000: ready 2 / 18 / 41 / 67, almost 13 /
   64 / 111 / 156.
 - **Vocabulary's row** (`renderStoryPanel`, `#vocab-story-panel`), under the phrases': "Stories from your
-  words", "41 ready · 111 almost"; hidden with none in either, not tappable with all sorted.
+  words", "41 ready · 111 almost"; not tappable with all sorted. **Always shown** (the same day: the user
+  couldn't find it, since hidden till a story is within 3 new words, which takes about 500 words known):
+  with none yet, "None yet: mark more words you know", not tappable.
 - **The page** (`renderVocabStories`, `#vocab-stories`, in place of Vocabulary's, as the phrases' is;
   ‹ Done or Escape back): Ready · 41 | Almost · 111, a line on it, the buttons, then the stories as
   Read's rows, 20 at a time (`VOCAB_STORY_PAGE`). Under each row's title, in the same card
