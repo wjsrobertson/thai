@@ -1,5 +1,5 @@
 {
- "note": "The Classifiers section (2026-11-29): noun + number + classifier. tier 1 the everyday ones (the picker's Everyday); every classifier in one of `categories` (the picker's rows). Checked on the web.",
+ "note": "The Classifiers section (2026-11-29): noun + number + classifier. tier 1 the everyday ones (the picker's Everyday); every classifier in one of `categories` (the picker's rows). Checked on the web. Categories marked `special` (royal, religious, formal, specialist) come last in the picker, under their own heading, and stay out of ordinary questions' wrong answers.",
  "classifiers": [
   {
    "thai": "คน",
@@ -2264,6 +2264,473 @@
      "note": "A baht of gold is about 15.2 grams (15.244 for bars, 15.16 for jewellery); a quarter is สลึง. As money, ห้าบาท = five baht."
     }
    ]
+  },
+  {
+   "thai": "พระองค์",
+   "counts": "kings, senior royals and the Buddha",
+   "tier": 2,
+   "category": "royal",
+   "nouns": [
+    {
+     "thai": "พระมหากษัตริย์",
+     "english": "kings",
+     "phrase": "พระมหากษัตริย์สองพระองค์",
+     "phrase_en": "two kings",
+     "note": "Royal language. องค์ is for lesser royals, Buddha images and other sacred things, and informally monks."
+    }
+   ]
+  },
+  {
+   "thai": "ช้าง",
+   "counts": "royal elephants (white elephants)",
+   "tier": 2,
+   "category": "royal",
+   "nouns": [
+    {
+     "thai": "ช้างเผือก",
+     "english": "white elephants",
+     "phrase": "ช้างเผือกสามช้าง",
+     "phrase_en": "three white elephants",
+     "note": "Royal elephants are counted ช้าง, a tame one เชือก, a wild one ตัว; the news often writes เชือก for white elephants too. The official term is ช้างสำคัญ."
+    }
+   ]
+  },
+  {
+   "thai": "กัณฑ์",
+   "counts": "sermons (by a monk)",
+   "tier": 2,
+   "category": "royal",
+   "nouns": [
+    {
+     "thai": "เทศน์",
+     "english": "sermons",
+     "phrase": "เทศน์สามกัณฑ์",
+     "phrase_en": "three sermons",
+     "note": "A long sermon such as the Mahachat comes in sections, also กัณฑ์. กัณฑ์เทศน์ is the offering to the preaching monk."
+    }
+   ]
+  },
+  {
+   "thai": "จบ",
+   "counts": "complete recitations (of a chant)",
+   "tier": 2,
+   "category": "royal",
+   "nouns": [
+    {
+     "thai": "นะโม",
+     "english": "the Namo (homage chant)",
+     "phrase": "นะโมสามจบ",
+     "phrase_en": "the Namo, recited three times",
+     "note": "Chants are said three times: ตั้งนะโมสามจบ. The verb form is สวดสามจบ."
+    }
+   ]
+  },
+  {
+   "thai": "ไตร",
+   "counts": "sets of monk's robes",
+   "tier": 2,
+   "category": "royal",
+   "nouns": [
+    {
+     "thai": "ผ้าไตร",
+     "english": "sets of monk's robes",
+     "phrase": "ผ้าไตรสองไตร",
+     "phrase_en": "two sets of monk's robes",
+     "note": "Given to monks at ordinations and กฐิน; everyday, ชุด: ผ้าไตรสองชุด."
+    }
+   ]
+  },
+  {
+   "thai": "ผูก",
+   "counts": "palm-leaf manuscripts (bound bundles)",
+   "tier": 2,
+   "category": "royal",
+   "nouns": [
+    {
+     "thai": "คัมภีร์ใบลาน",
+     "english": "bundles of palm-leaf scripture",
+     "phrase": "คัมภีร์ใบลานสามผูก",
+     "phrase_en": "three bundles of palm-leaf scripture",
+     "note": "One text often runs to several ผูก."
+    }
+   ]
+  },
+  {
+   "thai": "ประการ",
+   "counts": "points, reasons (formal writing)",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "เหตุผล",
+     "english": "reasons",
+     "phrase": "เหตุผลสามประการ",
+     "phrase_en": "three reasons",
+     "note": "Everyday: ข้อ: เหตุผลสามข้อ."
+    }
+   ]
+  },
+  {
+   "thai": "มาตรา",
+   "counts": "sections of a law",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "กฎหมาย",
+     "english": "sections of a law",
+     "phrase": "กฎหมายสามมาตรา",
+     "phrase_en": "three sections of a law",
+     "note": "In the news: แก้กฎหมายสามมาตรา = amend three sections of a law."
+    }
+   ]
+  },
+  {
+   "thai": "คดี",
+   "counts": "court cases",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "คดี",
+     "english": "cases",
+     "phrase": "คดีสองคดี",
+     "phrase_en": "two cases",
+     "note": "The noun counts itself."
+    }
+   ]
+  },
+  {
+   "thai": "ตำแหน่ง",
+   "counts": "positions, posts",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "ตำแหน่งว่าง",
+     "english": "vacancies",
+     "phrase": "ตำแหน่งว่างสามตำแหน่ง",
+     "phrase_en": "three vacancies"
+    }
+   ]
+  },
+  {
+   "thai": "อัตรา",
+   "counts": "posts to fill (in job adverts)",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "พนักงาน",
+     "english": "staff posts",
+     "phrase": "พนักงานสามอัตรา",
+     "phrase_en": "three staff posts",
+     "note": "Job adverts: รับสมัครพนักงานสามอัตรา = hiring three staff."
+    }
+   ]
+  },
+  {
+   "thai": "ประเด็น",
+   "counts": "issues, points (in a discussion)",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "ประเด็น",
+     "english": "issues",
+     "phrase": "ประเด็นสามประเด็น",
+     "phrase_en": "three issues",
+     "note": "The noun counts itself."
+    }
+   ]
+  },
+  {
+   "thai": "หน่วย",
+   "counts": "units (of electricity, water)",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "ไฟฟ้า",
+     "english": "units of electricity",
+     "phrase": "ไฟฟ้าห้าหน่วย",
+     "phrase_en": "five units of electricity",
+     "note": "The bill counts units: about four baht a unit (ค่าไฟหน่วยละสี่บาท)."
+    }
+   ]
+  },
+  {
+   "thai": "ไร่",
+   "counts": "rai (land: 1,600 m²)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ที่ดิน",
+     "english": "rai of land",
+     "phrase": "ที่ดินห้าไร่",
+     "phrase_en": "five rai of land",
+     "note": "Land is measured in ไร่, งาน and ตารางวา: one ไร่ = 4 งาน = 400 ตารางวา."
+    }
+   ]
+  },
+  {
+   "thai": "งาน",
+   "counts": "ngan (land: 400 m²)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ที่ดิน",
+     "english": "ngan of land",
+     "phrase": "ที่ดินสองงาน",
+     "phrase_en": "two ngan of land"
+    }
+   ]
+  },
+  {
+   "thai": "ตารางวา",
+   "counts": "square wah (land: 4 m²)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ที่ดิน",
+     "english": "square wah of land",
+     "phrase": "ที่ดินสิบตารางวา",
+     "phrase_en": "ten square wah of land"
+    }
+   ]
+  },
+  {
+   "thai": "เกวียน",
+   "counts": "a measure of paddy (2,000 litres; a tonne in the trade)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ข้าวเปลือก",
+     "english": "cartloads of paddy",
+     "phrase": "ข้าวเปลือกสามเกวียน",
+     "phrase_en": "three cartloads of paddy",
+     "note": "Farmers quote paddy prices per เกวียน (a tonne); the news mostly says ตันละ. The cart itself takes เล่ม."
+    }
+   ]
+  },
+  {
+   "thai": "ถัง",
+   "counts": "thang (about 20 litres of rice)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ข้าวสาร",
+     "english": "thang of rice",
+     "phrase": "ข้าวสารสองถัง",
+     "phrase_en": "two thang of rice",
+     "note": "A ถัง is 20 litres, about 15 kg of milled rice. Also a bucket or tank: ถังสองใบ."
+    }
+   ]
+  },
+  {
+   "thai": "กระสอบ",
+   "counts": "sacks",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ข้าวสาร",
+     "english": "sacks of rice",
+     "phrase": "ข้าวสารสองกระสอบ",
+     "phrase_en": "two sacks of rice"
+    }
+   ]
+  },
+  {
+   "thai": "กอ",
+   "counts": "clumps (of bamboo, lemongrass, grass)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ไผ่",
+     "english": "clumps of bamboo",
+     "phrase": "ไผ่สามกอ",
+     "phrase_en": "three clumps of bamboo"
+    }
+   ]
+  },
+  {
+   "thai": "ทะลาย",
+   "counts": "bunches of coconuts, areca nuts, oil-palm fruit",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "มะพร้าว",
+     "english": "bunches of coconuts",
+     "phrase": "มะพร้าวสองทะลาย",
+     "phrase_en": "two bunches of coconuts"
+    }
+   ]
+  },
+  {
+   "thai": "หน่อ",
+   "counts": "shoots",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "หน่อไม้",
+     "english": "bamboo shoots",
+     "phrase": "หน่อไม้สามหน่อ",
+     "phrase_en": "three bamboo shoots",
+     "note": "Also banana suckers: หน่อกล้วย."
+    }
+   ]
+  },
+  {
+   "thai": "ฟ่อน",
+   "counts": "sheaves (of rice)",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ข้าว",
+     "english": "sheaves of rice",
+     "phrase": "ข้าวสามฟ่อน",
+     "phrase_en": "three sheaves of rice",
+     "note": "Harvested rice plants with the grain on; bundles of straw are ฟางสามฟ่อน."
+    }
+   ]
+  },
+  {
+   "thai": "โขลง",
+   "counts": "herds of elephants",
+   "tier": 2,
+   "category": "farming",
+   "nouns": [
+    {
+     "thai": "ช้าง",
+     "english": "herds of elephants",
+     "phrase": "ช้างสองโขลง",
+     "phrase_en": "two herds of elephants",
+     "note": "Only for elephants; other herds and flocks are ฝูง."
+    }
+   ]
+  },
+  {
+   "thai": "เถา",
+   "counts": "sets: tiffin carriers; graded sets of pots",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ปิ่นโต",
+     "english": "tiffin carriers",
+     "phrase": "ปิ่นโตสองเถา",
+     "phrase_en": "two tiffin carriers"
+    }
+   ]
+  },
+  {
+   "thai": "พับ",
+   "counts": "bolts of cloth",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ผ้าไหม",
+     "english": "bolts of silk",
+     "phrase": "ผ้าไหมสองพับ",
+     "phrase_en": "two bolts of silk"
+    }
+   ]
+  },
+  {
+   "thai": "สำรับ",
+   "counts": "decks, sets; trays of food",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ไพ่",
+     "english": "decks of cards",
+     "phrase": "ไพ่สองสำรับ",
+     "phrase_en": "two decks of cards"
+    }
+   ]
+  },
+  {
+   "thai": "ปึก",
+   "counts": "wads, blocks (banknotes, palm sugar)",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ธนบัตร",
+     "english": "wads of banknotes",
+     "phrase": "ธนบัตรสองปึก",
+     "phrase_en": "two wads of banknotes",
+     "note": "In speech, แบงก์สองปึก."
+    }
+   ]
+  },
+  {
+   "thai": "ตั้ง",
+   "counts": "stacks, piles",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "จาน",
+     "english": "stacks of plates",
+     "phrase": "จานสองตั้ง",
+     "phrase_en": "two stacks of plates"
+    }
+   ]
+  },
+  {
+   "thai": "มัด",
+   "counts": "bundles",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ฟืน",
+     "english": "bundles of firewood",
+     "phrase": "ฟืนสองมัด",
+     "phrase_en": "two bundles of firewood"
+    }
+   ]
+  },
+  {
+   "thai": "ราง",
+   "counts": "Thai xylophones; abacuses; rails",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ระนาดเอก",
+     "english": "lead xylophones",
+     "phrase": "ระนาดเอกสองราง",
+     "phrase_en": "two lead xylophones"
+    }
+   ]
+  },
+  {
+   "thai": "เลา",
+   "counts": "flutes, pipes",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ขลุ่ย",
+     "english": "flutes",
+     "phrase": "ขลุ่ยสองเลา",
+     "phrase_en": "two flutes"
+    }
+   ]
   }
  ],
  "categories": [
@@ -2318,6 +2785,26 @@
   {
    "id": "measures",
    "label": "Measures & money"
+  },
+  {
+   "id": "royal",
+   "label": "Royal & religious",
+   "special": true
+  },
+  {
+   "id": "formal",
+   "label": "Formal & official",
+   "special": true
+  },
+  {
+   "id": "farming",
+   "label": "Farming & land",
+   "special": true
+  },
+  {
+   "id": "crafts",
+   "label": "Crafts, music & sets",
+   "special": true
   }
  ]
 }

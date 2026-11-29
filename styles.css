@@ -2589,6 +2589,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-list { display: flex; flex-direction: column; gap: 8px; }
 .clf-empty { margin: 8px 2px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
 /* List is a table as Words' (.wordtable, clfRow, 2026-11-29): its rows' looks are the table's. */
+/* The picker's heading over the specialist categories (renderClfPicker, 2026-11-29). */
+.clf-picker-head { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding: 14px 16px 6px; border-top: 1px solid var(--border); }
+.clf-picker-head-name { color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.clf-picker-head-line { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 /* Its dialog's examples: the nouns' rows, without the list's padding. */
 .clf-pop-examples .clf-noun { padding: 10px 0; }
 .clf-item-name { display: flex; flex: none; flex-direction: column; min-width: 72px; }

@@ -2825,6 +2825,58 @@
       ]
     },
     {
+      "id": "classifiers-royal-formal",
+      "category": "Grammar",
+      "group": "Classifiers",
+      "name": "Classifiers: Royal, Religious & Formal",
+      "description": "Kings and white elephants, sermons, chants, robes and palm-leaf scriptures; reasons, sections of law, court cases, posts and units in formal writing.",
+      "about": "You read and hear these more than you say them: the royal and temple ones in ceremonies and the news, the formal ones in documents, adverts and bills. In everyday speech most give way to a common one: เหตุผลสามข้อ for สามประการ.",
+      "cards": [
+        { "thai": "พระองค์", "translit": "phrá-ong", "english": "(classifier) kings, senior royals and the Buddha", "note": "พระมหากษัตริย์สองพระองค์ = two kings." },
+        { "thai": "ช้าง", "translit": "cháang", "english": "(classifier) royal elephants (white elephants)", "note": "ช้างเผือกสามช้าง = three white elephants." },
+        { "thai": "กัณฑ์", "translit": "gan", "english": "(classifier) sermons (by a monk)", "note": "เทศน์สามกัณฑ์ = three sermons." },
+        { "thai": "จบ", "translit": "jòp", "english": "(classifier) complete recitations (of a chant)", "note": "นะโมสามจบ = the Namo, recited three times." },
+        { "thai": "ไตร", "translit": "trai", "english": "(classifier) sets of monk's robes", "note": "ผ้าไตรสองไตร = two sets of monk's robes." },
+        { "thai": "ผูก", "translit": "phùuk", "english": "(classifier) palm-leaf manuscripts (bound bundles)", "note": "คัมภีร์ใบลานสามผูก = three bundles of palm-leaf scripture." },
+        { "thai": "ประการ", "translit": "prà-gaan", "english": "(classifier) points, reasons (formal writing)", "note": "เหตุผลสามประการ = three reasons." },
+        { "thai": "มาตรา", "translit": "maa-traa", "english": "(classifier) sections of a law", "note": "กฎหมายสามมาตรา = three sections of a law." },
+        { "thai": "คดี", "translit": "khá-dii", "english": "(classifier) court cases", "note": "คดีสองคดี = two cases." },
+        { "thai": "ตำแหน่ง", "translit": "tam-nɛ̀ng", "english": "(classifier) positions, posts", "note": "ตำแหน่งว่างสามตำแหน่ง = three vacancies." },
+        { "thai": "อัตรา", "translit": "àt-traa", "english": "(classifier) posts to fill (in job adverts)", "note": "พนักงานสามอัตรา = three staff posts." },
+        { "thai": "ประเด็น", "translit": "prà-den", "english": "(classifier) issues, points (in a discussion)", "note": "ประเด็นสามประเด็น = three issues." },
+        { "thai": "หน่วย", "translit": "nùai", "english": "(classifier) units (of electricity, water)", "note": "ไฟฟ้าห้าหน่วย = five units of electricity." }
+      ]
+    },
+    {
+      "id": "classifiers-farming-crafts",
+      "category": "Grammar",
+      "group": "Classifiers",
+      "name": "Classifiers: Farming, Crafts & Old Measures",
+      "description": "Rai, ngan and square wah of land; cartloads, thang and sacks of rice; clumps, shoots and sheaves; tiffin carriers, bolts of silk, decks of cards, bundles, xylophones and flutes.",
+      "about": "Land is still measured the old way: one ไร่ is four งาน, and one งาน 100 ตารางวา (one ไร่ = 1,600 m²). Rice is sold by the กระสอบ, the ถัง and, as paddy, the เกวียน.",
+      "cards": [
+        { "thai": "ไร่", "translit": "râi", "english": "(classifier) rai (land: 1,600 m²)", "note": "ที่ดินห้าไร่ = five rai of land." },
+        { "thai": "งาน", "translit": "ngaan", "english": "(classifier) ngan (land: 400 m²)", "note": "ที่ดินสองงาน = two ngan of land." },
+        { "thai": "ตารางวา", "translit": "taa-raang-waa", "english": "(classifier) square wah (land: 4 m²)", "note": "ที่ดินสิบตารางวา = ten square wah of land." },
+        { "thai": "เกวียน", "translit": "gwian", "english": "(classifier) a measure of paddy (2,000 litres; a tonne in the trade)", "note": "ข้าวเปลือกสามเกวียน = three cartloads of paddy." },
+        { "thai": "ถัง", "translit": "thǎng", "english": "(classifier) thang (about 20 litres of rice)", "note": "ข้าวสารสองถัง = two thang of rice." },
+        { "thai": "กระสอบ", "translit": "grà-sɔ̀ɔp", "english": "(classifier) sacks", "note": "ข้าวสารสองกระสอบ = two sacks of rice." },
+        { "thai": "กอ", "translit": "gɔɔ", "english": "(classifier) clumps (of bamboo, lemongrass, grass)", "note": "ไผ่สามกอ = three clumps of bamboo." },
+        { "thai": "ทะลาย", "translit": "thá-laai", "english": "(classifier) bunches of coconuts, areca nuts, oil-palm fruit", "note": "มะพร้าวสองทะลาย = two bunches of coconuts." },
+        { "thai": "หน่อ", "translit": "nɔ̀ɔ", "english": "(classifier) shoots", "note": "หน่อไม้สามหน่อ = three bamboo shoots." },
+        { "thai": "ฟ่อน", "translit": "fɔ̂ɔn", "english": "(classifier) sheaves (of rice)", "note": "ข้าวสามฟ่อน = three sheaves of rice." },
+        { "thai": "โขลง", "translit": "khlǒong", "english": "(classifier) herds of elephants", "note": "ช้างสองโขลง = two herds of elephants." },
+        { "thai": "เถา", "translit": "thǎo", "english": "(classifier) sets: tiffin carriers; graded sets of pots", "note": "ปิ่นโตสองเถา = two tiffin carriers." },
+        { "thai": "พับ", "translit": "pháp", "english": "(classifier) bolts of cloth", "note": "ผ้าไหมสองพับ = two bolts of silk." },
+        { "thai": "สำรับ", "translit": "sǎm-ráp", "english": "(classifier) decks, sets; trays of food", "note": "ไพ่สองสำรับ = two decks of cards." },
+        { "thai": "ปึก", "translit": "pʉ̀k", "english": "(classifier) wads, blocks (banknotes, palm sugar)", "note": "ธนบัตรสองปึก = two wads of banknotes." },
+        { "thai": "ตั้ง", "translit": "tâng", "english": "(classifier) stacks, piles", "note": "จานสองตั้ง = two stacks of plates." },
+        { "thai": "มัด", "translit": "mát", "english": "(classifier) bundles", "note": "ฟืนสองมัด = two bundles of firewood." },
+        { "thai": "ราง", "translit": "raang", "english": "(classifier) Thai xylophones; abacuses; rails", "note": "ระนาดเอกสองราง = two lead xylophones." },
+        { "thai": "เลา", "translit": "lao", "english": "(classifier) flutes, pipes", "note": "ขลุ่ยสองเลา = two flutes." }
+      ]
+    },
+    {
       "id": "time-markers",
       "category": "Grammar",
       "name": "Time Markers & Tense",
@@ -77548,7 +77600,9 @@
         { "thai": "คุณ", "translit": "khun", "english": "goodness, a kindness (owed back)" },
         { "thai": "ปิด", "translit": "pìt", "english": "to stick on (gold leaf, a plaster)" },
         { "thai": "ไถ่โทษ", "translit": "thài-thôot", "english": "to atone / make amends", "note": "ทำความดีเพื่อไถ่โทษ = to do good to make up for a wrong." },
-        { "thai": "ฌาน", "translit": "chaan", "english": "deep meditation (jhana)", "note": "Buddhist: the absorbed states of deep meditation. เข้าฌาน = to enter it." }
+        { "thai": "ฌาน", "translit": "chaan", "english": "deep meditation (jhana)", "note": "Buddhist: the absorbed states of deep meditation. เข้าฌาน = to enter it." },
+        { "thai": "เทศน์", "translit": "thêet", "english": "a sermon; to preach (of a monk)", "note": "พระเทศน์ = a monk gives a sermon; counted กัณฑ์." },
+        { "thai": "นะโม", "translit": "ná-moo", "english": "the Namo (homage chant)", "note": "Said three times before chanting: ตั้งนะโมสามจบ." }
       ]
     },
     {
@@ -77694,7 +77748,8 @@
         { "thai": "ปิศาจ", "translit": "pì-sàat", "english": "demon" },
         { "thai": "เงือก", "translit": "ngʉ̂ak", "english": "mermaid", "note": "Also นางเงือก." },
         { "thai": "หมอผี", "translit": "mɔ̌ɔ-phǐi", "english": "shaman, witch doctor" },
-        { "thai": "งิ้ว", "translit": "ngíu", "english": "Chinese opera" }
+        { "thai": "งิ้ว", "translit": "ngíu", "english": "Chinese opera" },
+        { "thai": "คัมภีร์ใบลาน", "translit": "kham-phii-bai-laan", "english": "palm-leaf scriptures", "note": "Buddhist texts on dried palm leaves, bound in bundles (ผูก)." }
       ]
     },
     {
@@ -77750,7 +77805,8 @@
         { "thai": "งานบวช", "translit": "ngaan-bùat", "english": "ordination ceremony" },
         { "thai": "นาค", "translit": "nâak", "english": "ordination candidate" },
         { "thai": "สวด", "translit": "sùat", "english": "to chant, pray" },
-        { "thai": "อภิธรรม", "translit": "à-phí-tham", "english": "Abhidhamma (funeral chants)" }
+        { "thai": "อภิธรรม", "translit": "à-phí-tham", "english": "Abhidhamma (funeral chants)" },
+        { "thai": "ผ้าไตร", "translit": "phâa-trai", "english": "a set of monk's robes", "note": "The three robes given at an ordination; counted ไตร." }
       ]
     },
     {
@@ -77806,7 +77862,8 @@
         { "thai": "น้อมเกล้า", "translit": "nɔ́ɔm-glâo", "english": "humbly (to royalty)" },
         { "thai": "สรรเสริญพระบารมี", "translit": "sǎn-sə̌ən-phrá-baa-rá-mii", "english": "praising the King (the royal anthem)" },
         { "thai": "พระราชสำนัก", "translit": "phrá-râat-chá-sǎm-nák", "english": "the royal court" },
-        { "thai": "พระราชดำริ", "translit": "phrá-râat-chá-dam-rì", "english": "the King's idea, royal initiative" }
+        { "thai": "พระราชดำริ", "translit": "phrá-râat-chá-dam-rì", "english": "the King's idea, royal initiative" },
+        { "thai": "ช้างเผือก", "translit": "cháang-phʉ̀ak", "english": "white elephant", "note": "A royal symbol; counted ช้าง: ช้างเผือกสามช้าง." }
       ]
     },
     {
@@ -78906,7 +78963,9 @@
         { "thai": "ที่เปิดขวด", "translit": "thîi-pə̀ət-khùat", "english": "bottle opener" },
         { "thai": "แก้วน้ำ", "translit": "gɛ̂ɛo-náam", "english": "drinking glass" },
         { "thai": "ครัว", "translit": "khrua", "english": "kitchen" },
-        { "thai": "หม้อทอด", "translit": "mɔ̂ɔ-thɔ̂ɔt", "english": "fryer" }
+        { "thai": "หม้อทอด", "translit": "mɔ̂ɔ-thɔ̂ɔt", "english": "fryer" },
+        { "thai": "ปิ่นโต", "translit": "pìn-too", "english": "tiffin carrier", "note": "Stacked food tins with a handle; counted เถา." },
+        { "thai": "ฟืน", "translit": "fʉʉn", "english": "firewood", "note": "Tied in bundles: ฟืนสองมัด." }
       ]
     },
     {

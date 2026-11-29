@@ -10104,10 +10104,14 @@ function nextClfQuestion() {
   // any; never the noun's alternative, nor a classifier that counts it too elsewhere in the data
   // (กาแฟ is สองแก้ว and สองถ้วย, ไข่ สามฟอง and สองโหล).
   const right = new Set([q.clf.thai, q.alt, ...clfData.classifiers.filter((c) => c.nouns.some((n) => n.thai === q.thai)).map((c) => c.thai)]);
+  // A specialist one (royal, formal, farming…: a category marked `special`) is never a wrong answer to
+  // an ordinary question (2026-11-29: "user does not need to use them if he/she doesn't want to").
+  const special = (c) => !!clfData.categories.find((k) => k.id === c.category)?.special;
+  const any = special(q.clf) ? clfData.classifiers : clfData.classifiers.filter((c) => !special(c));
   const others = [...new Set([
     ...shuffled(clfData.classifiers.filter((c) => c.category === q.clf.category)),
     ...shuffled(clfData.classifiers.filter((c) => c.tier === 1)),
-    ...shuffled(clfData.classifiers),
+    ...shuffled(any),
   ].map((c) => c.thai))].filter((t) => !right.has(t)).slice(0, 3);
   Object.assign(quiz, { q, options: shuffled([q.clf.thai, ...others]), picked: null, last: q.thai });
   renderClfQuiz();
@@ -10184,11 +10188,23 @@ function renderClfPicker() {
   const q = state.pickerFilter.trim().toLowerCase();
   const set = clfSet();
   const rows = [];
-  const sets = [[CLF_EVERYDAY, 'Everyday'], ...clfData.categories.map((k) => [`cat:${k.id}`, k.label])];
-  for (const [key, label] of sets) {
+  // The specialist categories (royal, religious, formal, farming and crafts; `special` in the data)
+  // last, under a heading of their own (2026-11-29, the user's call: "they can be separated out in
+  // categories. user does not need to use them if he/she doesn't want to").
+  const sets = [[CLF_EVERYDAY, 'Everyday'], ...clfData.categories.map((k) => [`cat:${k.id}`, k.label, k.special])];
+  let headed = false;
+  for (const [key, label, special] of sets) {
     const all = clfOfSet(key);
     const hits = all.filter((c) => !q || clfMatches(c, q));
     if (!hits.length) continue;
+    if (special && !headed) {
+      headed = true;
+      const head = document.createElement('div');
+      head.className = 'clf-picker-head';
+      head.append(Object.assign(document.createElement('span'), { className: 'clf-picker-head-name', textContent: 'Formal & specialist' }),
+        Object.assign(document.createElement('span'), { className: 'clf-picker-head-line', textContent: 'For reading, ceremonies and trades: there if you want them.' }));
+      rows.push(head);
+    }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'deck-row clf-set-row' + (!state.addTo && set === key ? ' current' : '');

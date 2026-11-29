@@ -3172,6 +3172,47 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers: formal, royal, religious and specialist, under their own heading (2026-11-29)
+
+The user's call: "add the formal, royal, religious or specialist classifiers - they can be separated
+out in categories. user does not need to use them if he/she doesn't want to".
+
+- **32 more** (103 → 135 classifiers, 216 → 248 nouns), in four categories marked `special` in the
+  spec (the builder passes `categories` through whole):
+  - **Royal & religious:** พระองค์ (kings, senior royals and the Buddha), ช้าง (royal elephants:
+    ช้างเผือกสามช้าง), กัณฑ์ (sermons), จบ (complete recitations: นะโมสามจบ), ไตร (sets of monk's robes),
+    ผูก (bundles of palm-leaf scripture).
+  - **Formal & official:** ประการ, มาตรา (sections of a law), คดี, ตำแหน่ง (ตำแหน่งว่าง), อัตรา (posts in job
+    adverts), ประเด็น, หน่วย (units of electricity).
+  - **Farming & land:** ไร่, งาน, ตารางวา (one ไร่ = 4 งาน = 400 ตารางวา = 1,600 m²), เกวียน (a measure of
+    paddy, 2,000 litres; a tonne in the trade), ถัง (20 litres), กระสอบ, กอ, ทะลาย, หน่อ, ฟ่อน, โขลง.
+  - **Crafts, music & sets:** เถา (tiffin carriers, graded sets of pots), พับ (bolts of cloth), สำรับ (decks
+    of cards), ปึก, ตั้ง, มัด, ราง (Thai xylophones), เลา (flutes, pipes).
+- **The picker:** after Measures & money, a heading, **Formal & specialist** ("For reading, ceremonies
+  and trades: there if you want them.", `.clf-picker-head`), then the four. **Quiz:** a specialist
+  classifier is never a wrong answer to an ordinary question (its fallback leaves `special` categories
+  out); a specialist question takes its own category's first, then any. Everyday is unchanged.
+- **Cards:** two new topics after Kinds, Times & Measures: **Classifiers: Royal, Religious & Formal**
+  (`classifiers-royal-formal`, 13) and **Classifiers: Farming, Crafts & Old Measures**
+  (`classifiers-farming-crafts`, 19), each card's note its first example. Twelve classifiers had no card
+  at all (กัณฑ์, ไตร, เกวียน, กอ, ทะลาย, หน่อ, ฟ่อน, โขลง, เถา, สำรับ, ปึก, เลา). Nouns that had none, as word
+  cards: เทศน์ and นะโม (Religion: Merit, Karma & Faiths), คัมภีร์ใบลาน (Temples, Beliefs & Spirits),
+  ผ้าไตร (Life Events: Death, Funerals & Ordination), ช้างเผือก (Royal Language: Ceremony & Address),
+  ปิ่นโต and ฟืน (Kitchen: Equipment); ตำแหน่งว่าง and ระนาดเอก stood in for two others. The audit's "no
+  Thai script in a card's English" caught two descriptions (เกวียน's, เลา's), now English only.
+- **The web check** (two agents, mostly the Royal Institute dictionary by POST, which gave ten of the
+  exact phrases as its own examples; Silpa magazine on elephants): one wrong, บทสวดสามจบ (จบ counts
+  complete recitations, so นะโมสามจบ, "the Namo, recited three times"; the บทสวด card became นะโม). Changed:
+  พระองค์'s description; "three bundles of palm-leaf scripture", "three sections of a law" (with
+  แก้กฎหมายสามมาตรา); descriptions for เกวียน, กอ, ทะลาย, เถา (sets, not vines), ปึก, ราง, เลา; notes on ช้าง
+  (the news also writes เชือก; the official term ช้างสำคัญ), กัณฑ์เทศน์, ผ้าไตร at กฐิน, ฟ่อน (straw is
+  ฟางสามฟ่อน), โขลง (only elephants), a ถัง of rice about 15 kg, electricity about four baht a unit.
+- Data: audit_decks (0 errors), stories.py sync and check (0 problems), spelling.mjs (new parts),
+  gen_audio (102 new).
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/sp_probe.py` and the four probes) at
+  390 × 664 and 1280 × 800: the picker's 18 rows and the heading; Royal & religious (6) and its Quiz;
+  twelve Everyday questions offering no specialist classifier; no sideways scroll, no script errors.
+
 ## Classifiers: the gaps filled, 103 of them (2026-11-29)
 
 The user asked "Are you sure you have the majority of classifiers anybody will ever need?"; checked
