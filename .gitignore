@@ -4,3 +4,6 @@ __pycache__/
 *.part
 # per-machine Claude Code permissions
 .claude/settings.local.json
+
+# The OpenSubtitles Thai list (277 MB), downloaded by research/freq/subs.py's instructions
+research/freq/th_full.*

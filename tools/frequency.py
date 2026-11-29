@@ -2,8 +2,11 @@
 run (app.js, vocab*). The user's request, 2026-11-14: go through the most used words, one by one,
 and mark the ones you know.
 
-The order is research/freq/subs_words.tsv (spoken Thai from film and TV subtitles; see the notes'
-"Frequency & slang research"). A word counts if a topic has a card with exactly that Thai: not a
+The order is research/freq/subs_cardwords.tsv (spoken Thai from film and TV subtitles; see the notes'
+"Frequency & slang research"), split with the app's word cards kept whole (subs.py --cards,
+2026-11-29), so เมื่อวาน, ทุกคน and วันเสาร์ have ranks of their own. A doubled word's ๆ is joined
+there (จริงๆ) and matched back to its card (จริง ๆ). subs_words.tsv, split as TNC splits, had them
+in parts, so 2,243 of the stories' words were never asked. A word counts if a topic has a card with exactly that Thai: not a
 story's card, an Alphabet letter or a phrase. A word with no card is skipped, as the run has nothing
 to show or say for it; so are the list's names and fragments, which have none.
 
@@ -18,7 +21,7 @@ import sys
 import decks_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SUBS = os.path.join(ROOT, 'research', 'freq', 'subs_words.tsv')
+SUBS = os.path.join(ROOT, 'research', 'freq', 'subs_cardwords.tsv')
 OUT = os.path.join(ROOT, 'data', 'frequency.json')
 
 
@@ -38,8 +41,13 @@ def card_words():
     return words
 
 
+# Ranked, and with a card, but the rank isn't the word's: รา (mould, ขิงก็รา's card since 2026-11-28) is
+# pieces of foreign names in the subtitles (ราเชล Rachel, ราพันเซล Rapunzel), which put it at 555.
+NOT_THE_WORD = {'รา'}
+
+
 def main():
-    have = card_words()
+    have = {w.replace(' ๆ', 'ๆ'): w for w in card_words() if w not in NOT_THE_WORD}  # as subs.py writes it -> the card's Thai
     words, ranks = [], []
     with open(SUBS, encoding='utf-8') as f:
         header = f.readline().rstrip('\n').split('\t')
@@ -47,10 +55,10 @@ def main():
         for line in f:
             cols = line.rstrip('\n').split('\t')
             if cols[at_word] in have:
-                words.append(cols[at_word])
+                words.append(have[cols[at_word]])
                 ranks.append(int(cols[at_rank]))
     data = {
-        'source': 'research/freq/subs_words.tsv (OpenSubtitles 2018 Thai, hermitdave/FrequencyWords)',
+        'source': 'research/freq/subs_cardwords.tsv (OpenSubtitles 2018 Thai, hermitdave/FrequencyWords; split keeping word cards whole)',
         'words': words,
         'ranks': ranks,
     }

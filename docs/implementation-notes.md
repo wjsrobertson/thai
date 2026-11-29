@@ -3077,6 +3077,35 @@ Words' bar and a Stories topic's: Select into list | Add all to list | Read all;
 name under its buttons on a phone, over the stories wide; both dots rgb(147, 160, 179), --muted; no
 script errors.
 
+## Most used: compounds ranked as words (2026-11-29)
+
+The user's call, on why stories stayed out of reach: "it sounds like a frequency list problem. e.g.
+เมื่อวาน = yesterday should be its own word in there. If it isn't then we should ensure it is."
+
+- **Why it wasn't:** research/freq/subs.py splits each subtitle chunk into words with a dictionary of
+  the Thai National Corpus's words (and slang) only, on purpose, so its spoken-vs-written comparison is
+  like for like. TNC splits เมื่อ|วาน, ทุก|คน, วัน|เสาร์, ภาษา|ไทย, so they had no rank, and 2,243 of the
+  stories' 7,290 words were never asked in Most used.
+- **`subs.py --cards`** writes **research/freq/subs_cardwords.tsv**: the app's word cards (not phrases,
+  letters or a story's own) join the dictionary. A card is raised only where its letters would otherwise
+  split into other words, to just over that split (`CARD_EDGE`, ×4), shortest first so a compound is
+  scored over its parts as they end up. Raising every card, parts too, left เมื่อ|วาน winning (the first
+  try). 2,064 of 7,378 raised. Phrases still split (ไม่มี, ทำอะไร, ขอบคุณครับ: they list their words).
+  A doubled word is joined as subtitles write it (จริงๆ), and frequency.py maps it back to the card's
+  จริง ๆ. The plain run and subs_words.tsv are as they were.
+- **tools/frequency.py** reads it: Most used has 6,828 words with a card (5,126 before; 6,606 without
+  slang). New in its top 1,000 (61): ที่นี่, จริง ๆ, อาจจะ, ทุกคน, น่าจะ, หรือเปล่า, คืนนี้, ด้วยกัน, สบายดี,
+  เมื่อคืน, ล้อเล่น… เมื่อวาน is at subtitle rank 1,296 (เมื่อวานนี้ goes to เมื่อ|วานนี้, TNC having วานนี้).
+  Their parts lose those counts (ทุก 71 → 103, วาน 756 → 1,427).
+- **รา is left out** (`NOT_THE_WORD`): its rank (555) is pieces of foreign names (ราเชล, ราพันเซล), and
+  it only came in with ขิงก็รา's card for "mould" (2026-11-28).
+- **What it did:** story words not in Most used fell from 2,243 to 603. At a fixed number known the
+  lists barely move, as compounds now take places in the top N (stories at 1,500: 41 / 111 → 44 / 122;
+  phrases much the same): the gain is that a run now asks เมื่อวาน and ทุกคน at all.
+- The raw list (th_full.txt, 277 MB, and its zip) is downloaded as subs.py's header says, and ignored
+  by git. A run with --cards takes about 4 minutes.
+- Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
+
 ## Phrases from your words: Two words short (2026-11-29)
 
 The user's call, at about 250 words known: yesterday's 69 idioms added only 2 to the lists (ready 1, one
