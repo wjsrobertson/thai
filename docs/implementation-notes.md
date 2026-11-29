@@ -3172,6 +3172,17 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers' Quiz fills a phone's screen (2026-11-29)
+
+The user's call: "the classifiers quiz doesn't fit the page nicely like other sections / quiz. is there
+anything we can do?" On a phone its card and answers stopped half way down (390 × 844: the answers'
+foot at 461, the tab bar at 788). Now as Time's Quiz (mobile.css): while Quiz shows, the page is a
+column down to the tab bar (`:has(.clf-quiz:not([hidden]))`, so List still scrolls as a page), the
+answers at its foot 18 over the bar, the question's card (`.clf-q`) taking the height between, its
+lines centred; the answers 72 tall at the least. A wide screen as it was. Checked headless at 390 ×
+664, 763 and 844, 430 × 932 (the answers' foot 18 over the bar each time, nothing scrolling) and
+1280 × 800; List's rows as before; no script errors.
+
 ## Classifiers: 80 of them, in categories (2026-11-29)
 
 The user's request: "add a comprehensive list of classifiers, add any missing audio and organise into

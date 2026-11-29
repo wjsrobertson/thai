@@ -514,6 +514,16 @@ html.modal-open body { overflow: clip; }
 .time-q-play.big .speaker-icon { width: 46px; height: 46px; }
 .time-answers .learn-pill { height: 60px; font-size: calc(18px * var(--fs, 1)); }
 .time-answers .learn-pill.thai-pill { font-size: calc(21px * var(--fs, 1)); }
+/* Classifiers' Quiz fills the screen as Time's (2026-11-29, the user's call: it "doesn't fit the page
+   nicely like other sections"; its card and answers stopped half way down, the rest empty): the page a
+   column down to the tab bar, the answers at its foot (18 over the bar, as Cards' and Time's), the
+   question's card taking the height between, its lines in the middle. Only while Quiz shows: List is
+   a page that scrolls. */
+.stage[data-view="classifiers"]:has(.clf-quiz:not([hidden])) { display: flex; flex-direction: column; padding-bottom: 18px; }
+.stage[data-view="classifiers"]:has(.clf-quiz:not([hidden])) .clf { flex: 1 0 auto; width: 100%; }
+.clf-quiz:not([hidden]), .clf-quiz .clf-q { flex: 1 0 auto; }
+.clf-quiz .clf-q { justify-content: center; }
+.clf-answers .learn-pill { min-height: 72px; }
 
 /* ---------- Vocabulary (2026-11-14) ---------- */
 /* As Time's Quiz: a run fills the screen, the card taking the height between the row and the answers,
