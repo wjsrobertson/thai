@@ -27,6 +27,12 @@ Used mostly on an iPhone (installed to the home screen, or in Safari) and in Fir
   with its bars), 763 (installed) and 844.
 - Colours come from the theme tokens on `:root` in styles.css (five themes); never hard-code one.
 - Comments say why, often with the date and whose call it was; keep to that.
+- **Where a close returns to:** whenever something opens a dialog, or opens one over another, check
+  where every way out lands: ✕, Escape, the backdrop, a swipe down and ‹. This has caused repeated bugs
+  (a word opened from a story, then from a classifier, closing to the list underneath). Pages of the
+  word dialog stack with `popEnter`. A dialog in its own right (a story, a phrase, a letter, a
+  classifier, a Vocabulary list) passes `{ home: true }`, so a word opened over it closes back to it.
+  A plain word doesn't, so ‹ walks back along a chain of words. Test each way out headless.
 
 ## Data (data/decks.json)
 

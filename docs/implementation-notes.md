@@ -3172,6 +3172,18 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Closing a word opened from a classifier goes back to the classifier (2026-11-29)
+
+The user's report: on Classifiers, a classifier's dialog → a word (an example's noun, or The word) →
+closing the word went to the classifier list, not back to the classifier's dialog. `showClfPop` entered
+the dialog without `{ home: true }`, so `closeWordPop` found no home page under the word and shut the
+lot (the story bug of 2026-11-28 again). Now it passes it, as a story's, a phrase's and a letter's do;
+so does Vocabulary's list dialog (`showVocabPop`), the one other page that didn't (nothing opens over
+it yet, but it is a dialog in its own right). At the user's request, CLAUDE.md now says to check where
+every way out of a dialog lands. Checked headless (`~/snap/chromium/common/learnthai-shots-out/
+clfclose_probe.py`) at 390 × 664 and 1280 × 800: คน's dialog → ครู → ✕, Escape and the backdrop each back
+on "classifier: people", then ✕ closed; no script errors.
+
 ## Most used: no letters, vowels or numbers (2026-11-29)
 
 The user's call: "sara oo appeared in the top 500 list - we should not have letters and vowels in here,

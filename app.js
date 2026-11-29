@@ -9714,7 +9714,7 @@ function showClfPop(anchor, c) {
   const ex = popEl('div', 'pop-topics clf-pop-examples');
   ex.append(popEl('div', 'tones-head', c.nouns.length === 1 ? 'Example' : 'Examples'), ...c.nouns.map((n) => clfNounRow(n)));
   parts.push(ex);
-  popEnter(() => showClfPop(anchor, c));
+  popEnter(() => showClfPop(anchor, c), { home: true }); // a word opened from it closes back to it (2026-11-29)
   els.wordModalBody.replaceChildren(...parts);
   showWordModal();
   els.wordModalBody.scrollTop = 0;
@@ -11828,7 +11828,7 @@ function showVocabPop(id, anchor, { refresh = false } = {}) {
     return;
   }
   const { src, p, pass, sizes, n } = info;
-  if (!refresh) popEnter(() => showVocabPop(id, anchor));
+  if (!refresh) popEnter(() => showVocabPop(id, anchor), { home: true }); // a dialog of its own: anything opened over it closes back to it
   vocabPopId = id;
   popAnchor?.classList.remove('on');
   popAnchor = anchor;
