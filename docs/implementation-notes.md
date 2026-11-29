@@ -3172,6 +3172,13 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## The quizzes' answers as wide as their card (2026-11-29)
+
+The user's screenshot of Classifiers' Quiz on a wide screen: "looks screwy on web". The four answers
+(`.learn-pills`, max-width 900) stopped 100 short of the question's card (1,000 wide). Time's Quiz had
+the same. `:is(.clf-answers, .time-answers) { max-width: none; }`: both now span their card (at 1458 ×
+750, 222–1222 each); a phone's as before (12–378). Checked headless; no script errors.
+
 ## Updates that couldn't install, and a version line that didn't move (2026-11-29)
 
 The user's report: on the iPhone, after many pushes, Check for updates "always says: A new version is

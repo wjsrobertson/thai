@@ -2628,6 +2628,9 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-q-blank { margin-left: .15em; color: var(--muted); }
 .clf-q-blank.filled { color: var(--accent); }
 .clf-q-reveal { min-height: calc(18px * 1.4 * var(--fs, 1)); color: var(--accent); font-style: italic; font-size: calc(16px * var(--fs, 1)); line-height: 1.4; }
+/* The answers as wide as the question's card (2026-11-29, the user's screenshot: "looks screwy on web";
+   .learn-pills' max-width of 900 left them 100 short of it on a wide screen). Time's Quiz had the same. */
+:is(.clf-answers, .time-answers) { max-width: none; }
 .clf-answers .learn-pill { flex: 1 1 calc(50% - 6px); min-height: 84px; padding: 12px; }
 .clf-answers.locked .learn-pill { cursor: default; }
 
