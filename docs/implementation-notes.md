@@ -3172,6 +3172,39 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers' Flashcards: the Flashcards page, its cards shared with Words (2026-11-29)
+
+The user's calls: "flashcards in classifiers - can you think about how it can use the same layout and
+features as Alphabet/Words/Phrases"; offered a card a classifier (A) or a card a noun pairing (B, a
+new direction), and shared or separate progress: "go with A, share progress".
+
+- **A section of the Flashcards page, as the Alphabet's:** `OWN_SECTIONS` (alphabet, classifiers),
+  `ownSection()`; Classifiers' switch's **Flashcards** is `setView('flashcards', { section:
+  'classifiers' })` (`goClfPage`), List and Quiz its own page. Every hook the Alphabet had takes it:
+  `flashScope` (`clfFlashScope`), `loadCards`, `reviewPool` (Recall: every card of the set, nothing to
+  add first), `distractorPool` (the set's, or with fewer than four every classifier's), `pageNow`
+  (More lit), `setView`'s section rules, its own mode and direction (`SECTION_PREFS`: `clfOrderMode`,
+  `clfDirection`), the topic button (its set, `openClfPicker`; a new set reloads the cards), the bar
+  (`.clf-switch` beside the button; the study switch hidden, as for the Alphabet). Browse, Recognition,
+  Recall and Type, Thai → English, English → Thai and Listen, swipes, spelling: all of them.
+- **The cards are Words' Grammar → Classifiers cards** (`(classifier)` in their English; each
+  classifier's `card` in data/classifiers.json, written by tools/classifiers.py, which errors on one
+  missing), so their progress is theirs: grading คน on Classifiers moves `คน::(classifier) people` on
+  Words' topic too. สาย had none: **"(classifier) roads, rivers, lines"** went into Classifiers: Monks,
+  Films & More (17 cards; its note ถนนสองสาย, แม่น้ำสองสาย). แผ่น's is "sheet; (classifier) flat things".
+- **A card's back** (Flashcards' and Recall's, `cardNote`): its first three examples, "ครูสามคน three
+  teachers · นักเรียนสิบคน ten students · หมอสองคน two doctors", in place of the card's note.
+- **Gone:** Classifiers' own card page (a noun a card, Again / Hard / Easy, `store.clfCards`,
+  `#clf-cards`). The Quiz stays for the noun → classifier skill.
+- Data: audit_decks (0 errors), stories.py check (0 problems), spelling.mjs, gen_audio (สาย's new
+  English).
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/fc_probe.py`) at 390 × 664 and
+  1280 × 800: the bar (Everyday; List | Flashcards* | Quiz; the directions and modes); คน, 1 / 16, More
+  lit; its back and examples; Recognition's meanings; English → Thai's classifiers; Recall's back; Easy
+  saving `คน::(classifier) people##en-th`; More classifiers (12, ฟอง first); Words' Flashcards with its
+  own switch and mode; back to Classifiers on its Flashcards, then List (12 rows) and Quiz; no
+  sideways scroll, no script errors.
+
 ## Classifiers' List: a table, as Words' (2026-11-29)
 
 The user's call: "can you make the list page a table more like the words/phrases/stories sections,

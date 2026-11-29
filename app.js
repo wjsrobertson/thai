@@ -228,11 +228,6 @@ const els = {
   clfList: document.getElementById('clf-list'),
   clfTitle: document.getElementById('clf-title'),
   clfActions: document.getElementById('clf-actions'),
-  clfCards: document.getElementById('clf-cards'),
-  clfCount: document.getElementById('clf-count'),
-  clfCard: document.getElementById('clf-card'),
-  clfShow: document.getElementById('clf-show'),
-  clfGradeButtons: [...document.querySelectorAll('[data-clf-grade]')],
   clfQuiz: document.getElementById('clf-quiz'),
   clfScore: document.getElementById('clf-score'),
   clfQEn: document.getElementById('clf-q-en'),
@@ -405,7 +400,6 @@ const state = {
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
-  clfStream: null,          // its Cards' stream (startClfCards)
   clfReading: { active: false, token: 0, thai: null }, // its List's Read all (readAllClf)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
@@ -1338,7 +1332,7 @@ function renderCard() {
     els.english.textContent = c.thai;
     els.english.classList.add('back-th');
   }
-  noteText(els.note, c.note || '');
+  noteText(els.note, cardNote(c));
   showPic(els.cardPic, c);
   renderSpelling();
   setFlipped(false);
@@ -1700,6 +1694,7 @@ function resolveStoriesScope(id) {
 // so the picker is the same on all three pages.
 function flashScope() {
   if (state.section === 'alphabet') return alphaScope();
+  if (state.section === 'classifiers') return clfFlashScope();
   return currentScope();
 }
 
@@ -1708,6 +1703,10 @@ function flashScope() {
 function loadCards() {
   if (state.section === 'alphabet') { // the letters, every one (nothing to add first)
     state.cards = mergeProgressIntoCards(alphaScope().cards);
+    return;
+  }
+  if (state.section === 'classifiers') { // the set's (or list's) classifiers, every one
+    state.cards = mergeProgressIntoCards(clfFlashScope().cards);
     return;
   }
   const topic = currentScope();
@@ -1767,7 +1766,7 @@ function enterReview() {
 
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
-  if (state.view === 'classifiers') { // its set (toggleClfSets)
+  if (state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers')) { // its set (openClfPicker)
     els.deckButtonLabel.textContent = clfSetLabel(clfSet());
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.classifiers));
     return;
@@ -2608,6 +2607,12 @@ const alphaScope = () => {
   return alphaSets[set];
 };
 const onAlphabet = () => state.view === 'alphabet' || state.section === 'alphabet';
+// The sections with cards of their own on Flashcards, not a kind's (Words, Phrases, Stories): the
+// Alphabet's (2026-10-14), and Classifiers' (2026-11-29, the user's call: Flashcards "the same layout
+// and features as Alphabet/Words/Phrases", its cards Words' Grammar → Classifiers cards, progress shared).
+const OWN_SECTIONS = new Set(['alphabet', 'classifiers']);
+const ownSection = (s = state.section) => OWN_SECTIONS.has(s);
+const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'] };
 
 function buildAlphabet() {
   for (const [set, def] of Object.entries(ALPHA_SETS)) {
@@ -4058,7 +4063,7 @@ function useSection(section) {
     Object.assign(state, saved);
   } else {
     const p = getPreferences();
-    const [mode, dir] = section === 'alphabet' ? [p.alphaOrderMode, p.alphaDirection] : [p.orderMode, p.direction];
+    const [mode, dir] = (SECTION_PREFS[section] || ['orderMode', 'direction']).map((k) => p[k]);
     Object.assign(state, {
       orderMode: ORDER_MODES.includes(mode) ? mode : 'practice',
       direction: ['th-en', 'en-th', 'listen'].includes(dir) ? dir : 'th-en',
@@ -4160,11 +4165,12 @@ function goTo(view) {
   const p = getPreferences();
   if (STUDY_KINDS.includes(view)) setView(kindPage(view), { section: view });
   else if (view === 'alphabet' && p.alphaPage === 'cards') setView('flashcards', { section: 'alphabet' });
+  else if (view === 'classifiers' && p.clfPage === 'flashcards') goClfPage('flashcards'); // the page last on (2026-11-29)
   else setView(view);
 }
 
 // Which tab's page is showing: List, Cards and Read are their section's; the Alphabet's Cards page is the Alphabet's.
-const pageNow = () => (state.section === 'alphabet' ? 'alphabet' : STUDY_VIEWS.has(state.view) ? state.kind : state.view);
+const pageNow = () => (ownSection() ? state.section : STUDY_VIEWS.has(state.view) ? state.kind : state.view);
 
 // Each section's choice as the app opens: its saved one (prefs.scopes), or before 2026-11-22 the one
 // choice the sections shared (prefs.currentDeckId) if it's of that kind, or the first topic of its
@@ -4212,11 +4218,11 @@ function setView(view, { section = state.kind } = {}) {
   const leaving = state.view;
   const leavingSection = state.section;
   const leavingKind = state.kind;
-  if (view !== 'flashcards' && section === 'alphabet') section = state.kind;
-  if (section !== 'alphabet') switchKind(section); // before useSection, whose first visit loads the kind's choice
+  if (view !== 'flashcards' && ownSection(section)) section = state.kind;
+  if (!ownSection(section)) switchKind(section); // before useSection, whose first visit loads the kind's choice
   // Stories is Read only; Words and Phrases have no Read.
   if (section === 'stories' && STUDY_VIEWS.has(view)) view = 'reading';
-  else if (section !== 'alphabet' && view === 'reading') view = 'wordlist';
+  else if (!ownSection(section) && view === 'reading') view = 'wordlist';
   const kindChanged = state.kind !== leavingKind;
   const wasCards = leaving === 'flashcards';
   // Leaving a Cards page (Flashcards, or the Alphabet's): Recall's audio stops, and a Recognition
@@ -4257,6 +4263,7 @@ function setView(view, { section = state.kind } = {}) {
   els.timeSection.hidden = view !== 'time';
   if (view === 'time') renderTimeSection();
   els.clfSection.hidden = view !== 'classifiers';
+  if (clfData) paintClfSwitch();
   if (view === 'classifiers') renderClf();
   else stopReadAllClf();
   els.vocabSection.hidden = view !== 'vocab';
@@ -4287,7 +4294,7 @@ function setView(view, { section = state.kind } = {}) {
     }
     if (state.orderMode === 'type' && !TOUCH_SCREEN) els.typeBox.focus({ preventScroll: true }); // a phone's keyboard waits for a tap
   }
-  setPreferences({ view, section, kind: state.kind, ...(STUDY_VIEWS.has(view) && section !== 'alphabet' ? { pages: { ...getPreferences().pages, [state.kind]: view } } : {}) });
+  setPreferences({ view, section, kind: state.kind, ...(STUDY_VIEWS.has(view) && !ownSection(section) ? { pages: { ...getPreferences().pages, [state.kind]: view } } : {}) });
 }
 
 // ---------- settings UI ----------
@@ -4605,7 +4612,7 @@ function setOrderMode(mode) {
     b.setAttribute('aria-checked', b.dataset.order === mode ? 'true' : 'false');
   });
   state.answerSeq += 1; // cancels a pending move to the next card
-  setPreferences({ [state.section === 'alphabet' ? 'alphaOrderMode' : 'orderMode']: mode });
+  setPreferences({ [SECTION_PREFS[state.section]?.[0] || 'orderMode']: mode });
   if (leaving === 'review') stopAudio(); // Recall's stream itself stays in state.review
   if (mode === 'review') {
     enterReview();
@@ -4658,7 +4665,7 @@ function setDirection(direction) {
   els.directionButtons.forEach((b) => {
     b.setAttribute('aria-checked', b.dataset.direction === direction ? 'true' : 'false');
   });
-  setPreferences({ [state.section === 'alphabet' ? 'alphaDirection' : 'direction']: direction });
+  setPreferences({ [SECTION_PREFS[state.section]?.[1] || 'direction']: direction });
   // Each direction has its own progress, so re-read it; every mode starts afresh.
   loadCards();
   if (state.review) stopAudio();
@@ -5266,6 +5273,7 @@ function makeRng(seed) {
 // every topic's.
 function distractorPool(card) {
   if (state.section === 'alphabet') return state.cards;
+  if (state.section === 'classifiers') return state.cards.length >= 4 ? state.cards : mergeProgressIntoCards(clfFlashScope('all').cards); // a short list: every classifier's
   return state.cards.length >= 3 ? state.cards : mergeProgressIntoCards(resolveScope('all').cards);
 }
 
@@ -5671,8 +5679,8 @@ const RECENT = 5;
 function reviewPool(dir = state.direction) {
   const items = loadStore().items || {};
   // The Alphabet's Recall: every card of its set, in order.
-  if (state.section === 'alphabet') {
-    const { id, cards } = alphaScope();
+  if (ownSection()) { // the Alphabet's and Classifiers' Recall: every card of the set, in order
+    const { id, cards } = flashScope();
     return cards.map((c) => ({ key: cardKey(c), dir, deckId: id, it: items[itemKeyOf(cardKey(c), dir)] || null }));
   }
   const scope = flashScope();
@@ -6270,6 +6278,16 @@ function playableThai(run) {
 }
 
 // Fills el with text whose playable Thai runs are tap targets (.say); → is drawn as the arrow.
+// A card's note on its back; a classifier's on Classifiers' Flashcards is its first three examples
+// (ครูสามคน three teachers · …), as the Alphabet's letter has its picture.
+function cardNote(c) {
+  if (state.section === 'classifiers' && clfData) {
+    const k = clfData.classifiers.find((x) => x.card === cardKey(c));
+    if (k) return k.nouns.slice(0, 3).map((n) => `${n.phrase} ${n.phraseEnglish}`).join(' · ');
+  }
+  return c.note || '';
+}
+
 function noteText(el, text) {
   el.replaceChildren();
   appendNoteText(el, text);
@@ -6581,7 +6599,7 @@ function presentEntry() {
   els.reviewMain.textContent = thaiFirst ? card.english : card.thai;
   els.reviewMain.className = 'english' + (thaiFirst ? '' : ' back-th');
   els.reviewTranslit.textContent = card.translit;
-  noteText(els.reviewNote, card.note || '');
+  noteText(els.reviewNote, cardNote(card));
   showPic(els.reviewPic, card);
   // The spelling is only spoken (its written line on the back went on 2026-10-09, the user's call).
   const groups = spellingFor(card);
@@ -9478,21 +9496,18 @@ function answerTime(i) {
 // (tools/classifiers.py, from tools/specs/classifiers-*.json): each classifier, what it counts, its
 // tier (1 everyday, 2 the next), and its nouns, each with a counted phrase (รถสามคัน, recorded) and any
 // alternative (ช้อน: คัน, casually อัน). All three pages show the set chosen; List's search finds any noun.
-// - Cards: a noun a card (its Thai, ▶, English); Show turns it to its classifier and the counted
-//   phrase, said. Again, Hard or Easy: progress per noun in store.clfCards ({ box, due }), boxes of
-//   CLF_DAYS. A stream as Recall's (state.clfStream): Again comes back 3 cards later, Hard 7 later
-//   (and stays due), Easy moves it a box on and out of the rotation till it's due. Due nouns first
-//   (lowest box), a new one every CLF_NEW_EVERY, new ones in the list's order; with none due or new,
-//   "All done for now" and Keep going (the soonest due).
+// - Flashcards: the Flashcards page with the set's classifiers as cards (OWN_SECTIONS, clfFlashScope):
+//   Words' Grammar → Classifiers cards, their progress shared; every mode and direction; a card's back
+//   has its first three examples (cardNote). It had a page of its own for its first hours (a noun a
+//   card, graded Again / Hard / Easy, store.clfCards), gone with the user's call: "the same layout and
+//   features as Alphabet/Words/Phrases".
 // - Quiz: "three cars", รถสาม…, four classifiers (the right one, three others from the scope, never the
 //   noun's alternative); the phrase said and shown, then the next, as Time's Quiz. A miss comes back 3
 //   questions later.
-const CLF_DAYS = [0, 1, 3, 7, 16, 35]; // a box's days till due again
-const CLF_NEW_EVERY = 4;
 const CLF_CONTAINERS = new Set(['แก้ว', 'ขวด', 'จาน', 'ชาม']); // food and drink counted by what they come in
 let clfData = null;  // { classifiers } once fetched (loadClf)
 let clfLoad = null;
-const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list');
+const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list'); // flashcards: the Flashcards page (goClfPage)
 // The set: 'everyday' (tier 1), 'more' (tier 2), or one of your lists, 'list:' + its id. For an hour it
 // could be one classifier ('clf:' + its Thai), each a row under its set in the picker; the user's call,
 // the same day: "People should not be a subsection in the picker as teacher etc. is not a different
@@ -9525,6 +9540,34 @@ const clfOfSet = (set = clfSet()) => (set.startsWith('list:') ? clfListClfs(clfL
   : clfData.classifiers.filter((c) => set === 'all' || c.tier === CLF_SETS[set].tier));
 const clfNouns = (set = clfSet()) => clfOfSet(set).flatMap((c) => c.nouns);
 
+// Flashcards' scope on Classifiers (flashScope): the set's classifiers as their cards in Words' Grammar →
+// Classifiers topics (each classifier's `card`, tools/classifiers.py), so progress is theirs, shared.
+function clfFlashScope(set = clfSet()) {
+  const cards = clfData ? clfOfSet(set).map((c) => state.cardIndex.get(c.card)?.card).filter(Boolean) : [];
+  return { id: `clf:${set}`, kind: 'clf', label: clfData ? clfSetLabel(set) : 'Classifiers', cards, deckOf: new Map() };
+}
+
+// Its switch, List | Flashcards | Quiz: Flashcards is the Flashcards page with Classifiers' cards
+// (setView('flashcards', { section: 'classifiers' })), as the Alphabet's is; List and Quiz are its page.
+const clfOnCards = () => state.view === 'flashcards' && state.section === 'classifiers';
+function paintClfSwitch() {
+  const page = clfOnCards() ? 'flashcards' : clfPage() === 'flashcards' ? 'list' : clfPage();
+  els.clfPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfPage === page)));
+}
+async function goClfPage(page) {
+  setPreferences({ clfPage: page });
+  stopReadAllClf();
+  if (page === 'flashcards') {
+    if (!clfData) await loadClf();
+    if (!clfOnCards()) setView('flashcards', { section: 'classifiers' });
+  } else if (state.view !== 'classifiers') setView('classifiers');
+  else {
+    stopAudio();
+    renderClf();
+  }
+  paintClfSwitch();
+}
+
 // A Thai word's card, for its dialog (every classifier and noun has one: tools/classifiers.py).
 const clfCard = (thai) => vocabIndex().get(thai)?.cards[0]?.card || null;
 
@@ -9539,15 +9582,15 @@ function renderClf() {
     return;
   }
   const page = clfPage();
-  els.clfPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfPage === page)));
+  if (page === 'flashcards') { // its Flashcards are the Flashcards page's (from Home or More, the page last on)
+    goClfPage('flashcards');
+    return;
+  }
+  paintClfSwitch();
   els.clfExplore.hidden = page !== 'list';
-  els.clfCards.hidden = page !== 'flashcards';
   els.clfQuiz.hidden = page !== 'quiz';
   if (page === 'list') renderClfExplore();
-  else if (page === 'flashcards') {
-    if (!state.clfStream || state.clfStream.scope !== clfSet()) startClfCards();
-    else renderClfCard({ say: false });
-  } else if (!state.clfQuiz || state.clfQuiz.scope !== clfSet() || state.clfQuiz.picked !== null) nextClfQuestion();
+  else if (!state.clfQuiz || state.clfQuiz.scope !== clfSet() || state.clfQuiz.picked !== null) nextClfQuestion();
   else renderClfQuiz();
 }
 
@@ -9674,6 +9717,12 @@ function showClfPop(anchor, c) {
   preloadClf(c.nouns.map((n) => n.phrase));
 }
 
+// Clips fetched ahead (a page's audio, queuePageAudio): List's classifiers, a dialog's examples, a question.
+function preloadClf(texts) {
+  if (getSettings().audioSource !== 'samples') return;
+  queuePageAudio(texts.map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
+}
+
 // A classifier named on a card or in the Quiz: it opens its dialog.
 function clfLink(c, className) {
   const w = clfThai('span', `${className} clf-tap`, c.thai);
@@ -9780,6 +9829,7 @@ const clfListClfs = (l) => (l ? [...l.clfs].reverse().map(clfByThai).filter(Bool
 // stays, faded, to add again (as a story's does on Read).
 function clfListsChanged() {
   document.querySelectorAll('.clf-save').forEach((b) => b.paint?.());
+  if (clfSet().startsWith('list:') && state.section !== 'classifiers') delete sectionEngines.classifiers; // its cards, again
   if (state.view !== 'classifiers') return;
   renderDeckButton();
   const set = clfSet();
@@ -9846,7 +9896,7 @@ async function deleteClfList(id) {
   store.clfLists = (store.clfLists || []).filter((l) => l.id !== id);
   saveStore(store);
   if (getPreferences().clfTargetId === id) setClfTarget(store.clfLists[0]?.id || null);
-  if (clfSet() === `list:${id}`) setPreferences({ clfSet: 'everyday' }); // showing it: Everyday
+  if (getPreferences().clfSet === `list:${id}`) applyClfSet('everyday'); // showing it: Everyday
   clfListsChanged();
   if (state.view === 'classifiers') renderClf();
   toast(`Deleted '${list.name}'`);
@@ -10029,132 +10079,6 @@ async function removeAllClf(nouns) {
   renderClf();
 }
 
-// ---- Cards ----
-const clfProgress = () => loadStore().clfCards || {};
-
-function startClfCards() {
-  state.clfStream = { scope: clfSet(), count: 0, returnAt: {}, sinceNew: 0, current: null, revealed: false, ahead: false, last: null };
-  pickClfCard();
-  renderClfCard();
-}
-
-function pickClfCard() {
-  const s = state.clfStream;
-  const nouns = clfNouns(s.scope);
-  const prog = clfProgress();
-  const now = Date.now();
-  const notLast = (n) => n.thai !== s.last || nouns.length === 1;
-  const back = nouns.filter((n) => s.returnAt[n.thai] !== undefined && s.returnAt[n.thai] <= s.count && notLast(n))
-    .sort((a, b) => s.returnAt[a.thai] - s.returnAt[b.thai]);
-  const due = nouns.filter((n) => prog[n.thai] && prog[n.thai].due <= now && s.returnAt[n.thai] === undefined && notLast(n))
-    .sort((a, b) => prog[a.thai].box - prog[b.thai].box || prog[a.thai].due - prog[b.thai].due);
-  const fresh = nouns.filter((n) => !prog[n.thai] && notLast(n));
-  let pick = back[0] || null;
-  if (!pick && fresh.length && (!due.length || s.sinceNew >= CLF_NEW_EVERY - 1)) pick = fresh[0];
-  pick ||= due[0] || null;
-  if (!pick && s.ahead) { // Keep going: the soonest due
-    pick = nouns.filter((n) => notLast(n) && s.returnAt[n.thai] === undefined).sort((a, b) => (prog[a.thai]?.due ?? 0) - (prog[b.thai]?.due ?? 0))[0] || null;
-  }
-  s.sinceNew = pick && !prog[pick.thai] ? 0 : s.sinceNew + 1;
-  s.current = pick;
-  s.revealed = false;
-}
-
-function clfCounts(scope) {
-  const prog = clfProgress();
-  const now = Date.now();
-  let fresh = 0;
-  let due = 0;
-  let learnt = 0;
-  for (const n of clfNouns(scope)) {
-    const p = prog[n.thai];
-    if (!p) fresh += 1;
-    else if (p.due <= now) due += 1;
-    else learnt += 1;
-  }
-  return { fresh, due, learnt };
-}
-
-function renderClfCard({ say = true } = {}) {
-  const s = state.clfStream;
-  const n = s.current;
-  const k = clfCounts(s.scope);
-  els.clfCount.textContent = `${fmtCount(k.fresh)} new · ${fmtCount(k.due)} due · ${fmtCount(k.learnt)} learnt`;
-  els.clfShow.hidden = !n || s.revealed;
-  els.clfGradeButtons.forEach((b) => { b.hidden = !n || !s.revealed; });
-  if (!n) {
-    const more = clfEl('button', 'ghost clf-more', 'Keep going');
-    more.type = 'button';
-    more.addEventListener('click', () => {
-      s.ahead = true;
-      pickClfCard();
-      renderClfCard();
-    });
-    els.clfCard.className = 'clf-card done';
-    els.clfCard.replaceChildren(clfEl('p', 'clf-card-done', 'All done for now'), clfEl('p', 'clf-card-sub', 'Nothing new or due. Come back later, or keep going with the soonest due.'), more);
-    return;
-  }
-  els.clfCard.className = 'clf-card' + (s.revealed ? ' revealed' : '');
-  const front = [clfEl('p', 'clf-card-q', 'Which classifier?')];
-  const thai = clfEl('div', 'clf-card-say');
-  thai.append(clfWord(n.thai, 'clf-card-th'), clfPlay(n.thai, `Play ${n.thai} (P)`));
-  front.push(thai, clfEl('p', 'clf-card-en', `${n.translit} · ${n.english}`));
-  if (!s.revealed) {
-    els.clfCard.replaceChildren(...front);
-    if (say) speak(n.thai);
-    preloadClf([n.thai, n.phrase]);
-    return;
-  }
-  const answer = clfEl('div', 'clf-card-answer');
-  const clf = clfEl('p', 'clf-card-clf');
-  clf.append(clfLink(n.clf, 'clf-card-clf-th'), clfEl('span', 'clf-card-clf-tr', n.clf.translit));
-  const ph = clfEl('div', 'clf-card-say');
-  ph.append(clfThai('span', 'clf-card-phrase', n.phrase), clfPlay(n.phrase, `Play ${n.phrase} (P)`));
-  answer.append(clf, ph, clfEl('p', 'clf-card-en', `${n.phraseTranslit} · ${n.phraseEnglish}`));
-  const extra = clfExtra(n);
-  if (extra) answer.append(extra);
-  els.clfCard.replaceChildren(...front.slice(1), answer); // "Which classifier?" answered
-  if (say) speak(n.phrase);
-}
-
-function preloadClf(texts) {
-  if (getSettings().audioSource !== 'samples') return;
-  queuePageAudio(texts.map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
-}
-
-function revealClf() {
-  const s = state.clfStream;
-  if (!s?.current || s.revealed) return;
-  s.revealed = true;
-  renderClfCard();
-}
-
-function gradeClf(grade) {
-  const s = state.clfStream;
-  const n = s?.current;
-  if (!n || !s.revealed) return;
-  const store = loadStore();
-  const prog = (store.clfCards ||= {});
-  const was = prog[n.thai] || { box: 0, due: 0 };
-  const now = Date.now();
-  s.count += 1;
-  if (grade === 'again') {
-    prog[n.thai] = { box: 0, due: now };
-    s.returnAt[n.thai] = s.count + 3;
-  } else if (grade === 'hard') {
-    prog[n.thai] = { box: was.box, due: now };
-    s.returnAt[n.thai] = s.count + 7;
-  } else {
-    const box = Math.min(was.box + 1, CLF_DAYS.length - 1);
-    prog[n.thai] = { box, due: now + CLF_DAYS[box] * 86400000 };
-    delete s.returnAt[n.thai];
-  }
-  saveStore(store);
-  s.last = n.thai;
-  pickClfCard();
-  renderClfCard();
-}
-
 // ---- Quiz ----
 function nextClfQuestion() {
   const scope = clfSet();
@@ -10228,15 +10152,7 @@ function handleClfKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
   const page = clfPage();
   const key = e.key.toLowerCase();
-  if (page === 'flashcards' && state.clfStream?.current) {
-    const s = state.clfStream;
-    const act = !s.revealed ? { ' ': revealClf, enter: revealClf, p: () => speak(s.current.thai) }
-      : { 1: () => gradeClf('again'), 2: () => gradeClf('hard'), 3: () => gradeClf('easy'), p: () => speak(s.current.phrase) };
-    if (act[key]) {
-      e.preventDefault();
-      act[key]();
-    }
-  } else if (page === 'quiz' && state.clfQuiz) {
+  if (page === 'quiz' && state.clfQuiz) {
     if (/^[1-4]$/.test(key)) answerClf(+key - 1);
     else if (key === 'p' && state.clfQuiz.picked !== null) speak(state.clfQuiz.q.phrase);
   }
@@ -10285,6 +10201,26 @@ function renderClfPicker() {
 }
 
 // A new set: each page shows it, Flashcards and Quiz starting afresh (renderClf sees the set change).
+// applyClfSet does it without the dialog (a list deleted from it: Everyday, the dialog still open).
+function applyClfSet(set) {
+  if (set.startsWith('list:')) setClfTarget(set.slice(5)); // where a classifier's bookmark adds
+  if (set === clfSet()) return;
+  stopReadAllClf();
+  setPreferences({ clfSet: set });
+  // Flashcards' cards are the set's: on them, afresh; else the next visit builds them (useSection).
+  if (state.section === 'classifiers') {
+    renderDeckButton();
+    reloadFlashcards();
+    fitCardText();
+    return;
+  }
+  delete sectionEngines.classifiers;
+  setPreferences({ clfSet: set });
+  renderDeckButton();
+  stopAudio();
+  renderClf();
+}
+
 function pickClfSet(set) {
   const addTo = state.pickerFor === 'clf' ? state.addTo : null;
   closeDeckPicker();
@@ -10296,29 +10232,15 @@ function pickClfSet(set) {
     else openSort('clf', queue, { listId: addTo });
     return;
   }
-  if (set.startsWith('list:')) setClfTarget(set.slice(5)); // where a classifier's bookmark adds
-  if (set === clfSet()) return;
-  stopReadAllClf();
-  setPreferences({ clfSet: set });
-  renderDeckButton();
-  stopAudio();
-  renderClf();
+  applyClfSet(set);
 }
 
 function bindClf() {
   els.clfPageButtons.forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.clfPage === clfPage()) return;
-    setPreferences({ clfPage: b.dataset.clfPage });
-    stopReadAllClf();
-    stopAudio();
-    renderClf();
+    closeMore();
+    if (state.settingsOpen) closeSettings();
+    goClfPage(b.dataset.clfPage);
   }));
-  els.clfShow.addEventListener('click', revealClf);
-  els.clfGradeButtons.forEach((b) => b.addEventListener('click', () => gradeClf(b.dataset.clfGrade)));
-  els.clfCard.addEventListener('click', (e) => {
-    if (e.target.closest('button, .clf-tap')) return;
-    revealClf(); // the card turns, as a flashcard does
-  });
   els.clfQPlay.append(speakerIcon());
   els.clfQPlay.addEventListener('click', () => speakerPress(els.clfQPlay, els.clfQPlay.dataset.say));
 }
@@ -12307,7 +12229,7 @@ function bindEvents() {
     const page = b.dataset.studyPage;
     closeMore();
     if (state.settingsOpen) closeSettings();
-    if (page !== state.view || state.section === 'alphabet') setView(page);
+    if (page !== state.view || ownSection()) setView(page);
   }));
 
   document.getElementById('read-aloud').addEventListener('click', toggleReadAloud);
@@ -12364,7 +12286,7 @@ function bindEvents() {
   // Deck picker
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
-  els.deckButton.addEventListener('click', () => (state.view === 'classifiers' ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet)));
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);

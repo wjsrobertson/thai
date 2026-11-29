@@ -1699,14 +1699,14 @@ body { display: flex; flex-direction: column; }
 .seg-glyph { font-size: 19px; font-weight: 600; line-height: 20px; text-align: center; } /* the Dictionary's ก and A */
 :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
 .clf-switch { display: none; }
-.stage[data-view="classifiers"] .clf-switch { display: inline-flex; } /* Classifiers' List | Flashcards | Quiz (2026-11-29) */
+.stage:is([data-view="classifiers"], [data-section="classifiers"]) .clf-switch { display: inline-flex; } /* Classifiers' List | Flashcards | Quiz (2026-11-29), its Flashcards the Flashcards page */
 .study-switch { display: none; }
-.stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"]):not([data-section="alphabet"]) .study-switch { display: inline-flex; }
+.stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"]):not([data-section="alphabet"], [data-section="classifiers"]) .study-switch { display: inline-flex; }
 .alpha-switch { display: none; }
 .stage[data-view="alphabet"] .alpha-switch,
 .stage[data-section="alphabet"] .alpha-switch { display: inline-flex; }
 /* Stories has no switch: Read only (2026-11-22, the user's call; for a few hours Read | List | Cards). */
-.stage[data-kind="stories"]:not([data-section="alphabet"]) .study-switch { display: none; }
+.stage[data-kind="stories"]:not([data-section="alphabet"], [data-section="classifiers"]) .study-switch { display: none; }
 /* On a wider screen (the user's call, 2026-10-18: "they look terrible and make the app jump around"):
    each section's switch has a row of its own, centred at the top of the page, so it sits in the
    same place on every page instead of moving with the controls beside it; each page is its icon with
@@ -2584,8 +2584,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf { max-width: var(--page-width); margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 /* Its set and its pages are in the bar at the top, as Words': the topic button opens the topic dialog
    with its tree (renderClfPicker), and .clf-switch has the study switch's looks (below). */
-.clf-explore[hidden], .clf-cards[hidden], .clf-quiz[hidden] { display: none; }
-.clf-explore, .clf-cards, .clf-quiz { display: flex; flex-direction: column; gap: 12px; }
+.clf-explore[hidden], .clf-quiz[hidden] { display: none; }
+.clf-explore, .clf-quiz { display: flex; flex-direction: column; gap: 12px; }
 .clf-list { display: flex; flex-direction: column; gap: 8px; }
 .clf-empty { margin: 8px 2px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
 /* List is a table as Words' (.wordtable, clfRow, 2026-11-29): its rows' looks are the table's. */
@@ -2613,40 +2613,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-alt { color: var(--ink); }
 .clf-tap { border-radius: 6px; cursor: pointer; }
 .clf-tap:hover, .clf-tap:focus-visible { background: var(--panel-2); outline: none; }
-/* Cards: the counts, the card (a noun; turned, its classifier and the counted phrase), Show or the grades. */
-.clf-count { margin: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: center; font-variant-numeric: tabular-nums; }
-.clf-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 300px;
-  padding: 16px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  text-align: center;
-  cursor: pointer;
-}
-.clf-card.revealed, .clf-card.done { cursor: default; }
-.clf-card p { margin: 0; }
-.clf-card-q { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-.clf-card-say { display: flex; align-items: center; justify-content: center; gap: 4px; }
-.clf-card-th { font-size: calc(40px * var(--fs, 1)); line-height: 1.5; }
-.clf-card-en { color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
-.clf-card-answer { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
-.clf-card-clf { display: flex; align-items: baseline; gap: 10px; }
-.clf-card-clf-th { color: var(--accent); font-size: calc(40px * var(--fs, 1)); font-weight: 600; line-height: 1.4; }
-.clf-card-clf-tr { color: var(--accent); font-style: italic; font-size: calc(18px * var(--fs, 1)); }
-.clf-card-phrase { font-size: calc(26px * var(--fs, 1)); }
-.clf-card-done { font-size: calc(22px * var(--fs, 1)); font-weight: 600; }
-.clf-card-sub { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-.clf-more { margin-top: 12px; min-height: 44px; padding: 8px 18px; font-size: 16px; }
-.clf-grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.clf-grades .grade { min-height: 64px; }
-.clf-grades > [hidden] { display: none; }
-.clf-show { grid-column: 1 / -1; min-height: 64px; font-size: 18px; }
+.clf-count { margin: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: center; font-variant-numeric: tabular-nums; } /* Quiz's score */
 /* Quiz: the question in a card, four classifiers in two rows. */
 .clf-q { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; text-align: center; }
 .clf-q p { margin: 0; }

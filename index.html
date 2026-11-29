@@ -998,8 +998,8 @@
     </section>
 
     <!-- Classifiers (renderClf; 2026-11-29, the user's call: a section of its own, not bolted onto the
-         others): List, each classifier and the nouns it counts; Flashcards, a noun a card, its classifier
-         on the back, graded; Quiz, a noun and a number, which classifier. Its set (Everyday, More
+         others): List, each classifier, a dialog each with its examples; Quiz, a noun and a number, which
+         classifier. Its Flashcards are the Flashcards page's (section 'classifiers'). Its set (Everyday, More
          classifiers, or one classifier, chosen in the topic dialog: openClfPicker) and its pages are
          in the bar at the top, as Words' are (.clf-switch). Data: data/classifiers.json. -->
     <section class="clf clf-only" id="clf-section" hidden>
@@ -1008,16 +1008,6 @@
         <div id="clf-actions"></div> <!-- Select into list, Add all to list; a list's Add nouns, Move and Remove items (clfActions) -->
         <div class="wordlist-deck-name"><span class="wordlist-title" id="clf-title"></span></div>
         <div class="clf-list" id="clf-list"></div>
-      </div>
-      <div class="clf-cards" id="clf-cards" hidden>
-        <p class="clf-count" id="clf-count"></p>
-        <div class="clf-card" id="clf-card"></div>
-        <div class="clf-grades" id="clf-grades">
-          <button type="button" class="ghost clf-show" id="clf-show" title="Show (Space)">Show</button>
-          <button type="button" class="grade grade-again" data-clf-grade="again" title="Again (1)">Again</button>
-          <button type="button" class="grade grade-hard" data-clf-grade="hard" title="Hard (2)">Hard</button>
-          <button type="button" class="grade grade-easy" data-clf-grade="easy" title="Easy (3)">Easy</button>
-        </div>
       </div>
       <div class="clf-quiz" id="clf-quiz" hidden>
         <p class="clf-count" id="clf-score"></p>

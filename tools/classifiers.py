@@ -10,6 +10,9 @@ recording is the card's) and the counted phrase's, joined from its parts.
     python3 -u tools/classifiers.py          # writes data/classifiers.json from the newest spec
     python3 -u tools/classifiers.py check    # checks the spec, writes nothing
 
+Each classifier names its card in Words' Grammar → Classifiers topics (`card`, its key): Classifiers'
+Flashcards are those cards, so their progress is shared.
+
 Then `python3 -u tools/gen_audio.py` records the counted phrases.
 """
 import glob
@@ -36,8 +39,23 @@ def cards_by_thai():
     return out
 
 
+def classifier_cards():
+    """Thai -> the key of its classifier card in Words' Grammar → Classifiers topics ('(classifier)' in
+    its English): Classifiers' Flashcards are those cards, sharing their progress (the user's call,
+    2026-11-29: "share progress")."""
+    out = {}
+    for d in decks_io.load()['decks']:
+        if d.get('group') != 'Classifiers' or d.get('phrases'):
+            continue
+        for c in d['cards']:
+            if '(classifier)' in c['english']:
+                out.setdefault(c['thai'], decks_io.key(c))
+    return out
+
+
 def build(spec, cards):
     errors = []
+    keys = classifier_cards()
     seen = {}
     out = []
     for c in spec['classifiers']:
@@ -70,7 +88,10 @@ def build(spec, cards):
             })
         if not nouns:
             errors.append(f"{c['thai']}: no nouns")
-        out.append({'thai': c['thai'], 'translit': card['translit'], 'counts': c['counts'], 'tier': int(c['tier']), 'nouns': nouns})
+        if c['thai'] not in keys:
+            errors.append(f"{c['thai']}: no '(classifier)' card in the Grammar → Classifiers topics, for Flashcards")
+        out.append({'thai': c['thai'], 'translit': card['translit'], 'counts': c['counts'], 'tier': int(c['tier']),
+                    'card': keys.get(c['thai']), 'nouns': nouns})
     return out, errors
 
 

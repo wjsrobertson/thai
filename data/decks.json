@@ -2780,7 +2780,8 @@
         { "thai": "วง", "translit": "wong", "english": "(classifier) rings, bands, circles", "note": "แหวนสองวง = two rings." },
         { "thai": "เรือน", "translit": "rʉan", "english": "(classifier) watches, clocks", "note": "นาฬิกาเรือนนี้ = this watch." },
         { "thai": "ข้าง", "translit": "khâang", "english": "(classifier) one of a pair", "note": "รองเท้าข้างเดียว = one shoe. Both together are คู่." },
-        { "thai": "ขบวน", "translit": "khà-buan", "english": "(classifier) trains, processions", "note": "รถไฟขบวนนี้ = this train." }
+        { "thai": "ขบวน", "translit": "khà-buan", "english": "(classifier) trains, processions", "note": "รถไฟขบวนนี้ = this train." },
+        { "thai": "สาย", "translit": "sǎai", "english": "(classifier) roads, rivers, lines", "note": "ถนนสองสาย = two roads; แม่น้ำสองสาย = two rivers." }
       ]
     },
     {
