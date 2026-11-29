@@ -3172,6 +3172,39 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Updates that couldn't install, and a version line that didn't move (2026-11-29)
+
+The user's report: on the iPhone, after many pushes, Check for updates "always says: A new version is
+downloaded… This version is from 20 Nov at 22:23". Three faults, the first likely the cause:
+- **A new worker that couldn't install kept the old version for good, and the check said otherwise.**
+  sw.js's install stored every file with one `addAll`; if that threw (on a phone short of room the new
+  set, ~17 MB, can't sit beside the old one, the saved audio besides), the install failed and the old
+  worker stayed, each launch trying again. checkForUpdate waited 20 s for the new one to take over and
+  said "downloaded" whether it had or not.
+  - Now the install doesn't fail: on an error it deletes the older versions' copies and tries again,
+    and failing that stores what it can one by one (a file it hasn't comes from the network,
+    cacheFirst), then takes over. The error is kept in the `learnthai-meta` cache (`noteInstall`).
+  - The phone fetches sw.js itself on launch, so the stuck iPhone runs this install when the new sw.js is
+    published: no reinstall needed.
+  - checkForUpdate says "updated" only on `controllerchange` (30 s), else "A new version is out, but it
+    couldn't be installed on this device." A check that fetched a newer set but couldn't store it (the
+    worker's `check-update`) says that too, not "Couldn't reach the server".
+- **The version line read the wrong cache.** appVersionText took the first `learnthai-shell-` cache the
+  browser listed. It asks the worker in charge now (`version` message): its own cache's app.js
+  Last-Modified, and the last install's failure. With one, the line says "The last update couldn't be
+  saved on this device (QuotaExceededError…). Reset app files fetches it afresh; your progress, lists and
+  audio stay." and **Reset app files** shows (`resetAppFiles`: the worker unregistered, the
+  `learnthai-shell-` caches and `learnthai-meta` deleted, a reload; localStorage and the audio's IndexedDB
+  untouched).
+- **A check could report a new version when there wasn't one.** GitHub Pages' CDN sends a file's ETag
+  weak (W/"…", gzipped) from some edges and strong ("…") from others; `versionOf` drops the W/. Seen
+  headless against the live site: the third of three checks said "downloaded" with nothing pushed.
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/upd/upd_local.py`, with
+  `upd/flaky_server.py` on :8766 serving a changed sw.js and a missing file on demand): a normal check
+  ("latest", the date); a broken build's check (taken over, "couldn't be saved… (TypeError)", Reset
+  shown, still so after a reload); Reset with the file back (reinstalled, Reset hidden, "latest"); no
+  script errors. The iPhone itself can't be tested from here.
+
 ## Closing a word opened from a classifier goes back to the classifier (2026-11-29)
 
 The user's report: on Classifiers, a classifier's dialog → a word (an example's noun, or The word) →

@@ -177,6 +177,7 @@ const els = {
   updateReload: document.getElementById('update-reload'),
   updateHelp: document.getElementById('update-help'),
   updateCheck: document.getElementById('update-check'),
+  updateReset: document.getElementById('update-reset'), // shown when an update couldn't be installed
   homeLink: document.getElementById('home-link'),
   homeCards: document.querySelectorAll('.home-card'),
   review: document.getElementById('review'),
@@ -12827,6 +12828,7 @@ function registerServiceWorker() {
   });
   els.updateReload.addEventListener('click', () => location.reload());
   els.updateCheck.addEventListener('click', checkForUpdate);
+  els.updateReset.addEventListener('click', resetAppFiles);
   navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker failed:', e));
 }
 
@@ -12837,16 +12839,43 @@ function registerServiceWorker() {
 // worker compares the files and stores a new set at once (sw.js 'check-update'). Either way the
 // button then says Restart now, which reloads into it.
 let updateReady = false;
+// Which version is running (2026-11-29): asked of the worker in charge, its own cache's app.js. It read
+// the first learnthai-shell- cache the browser listed, which could be an older one's, so the date could
+// stay put while updates were reported. A failed install (sw.js notes it) is said too, with Reset.
+const fmtStamp = (t) => new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+function askWorker(message, ms = 3000) {
+  const worker = navigator.serviceWorker?.controller;
+  if (!worker) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = (e) => resolve(e.data || null);
+    worker.postMessage(message, [channel.port2]);
+    setTimeout(() => resolve(null), ms);
+  });
+}
 async function appVersionText() {
+  const v = await askWorker({ type: 'version' });
+  updateFailed = !!v?.failed;
+  els.updateReset.hidden = !updateFailed;
+  const parts = [];
+  const stamp = v?.modified && Date.parse(v.modified);
+  if (stamp) parts.push(`This version is from ${fmtStamp(stamp)}.`);
+  if (v?.failed) parts.push(`The last update couldn't be saved on this device (${v.failed.error.split(':')[0]}). Reset app files fetches it afresh; your progress, lists and audio stay.`);
+  return parts.join(' ');
+}
+let updateFailed = false;
+
+// Reset app files (2026-11-29): the worker unregistered and its saved files deleted, then a reload from
+// the network, which installs the latest afresh. Progress, lists and settings (localStorage) and the
+// saved audio (IndexedDB) aren't touched.
+async function resetAppFiles() {
+  els.updateReset.disabled = els.updateCheck.disabled = true;
+  els.updateHelp.textContent = 'Resetting…';
   try {
-    for (const key of await caches.keys()) {
-      if (!key.startsWith('learnthai-shell-')) continue;
-      const res = await (await caches.open(key)).match(new URL('app.js', location.href).href, { ignoreSearch: true });
-      const stamp = res && Date.parse(res.headers.get('last-modified') || '');
-      if (stamp) return `This version is from ${new Date(stamp).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.`;
-    }
-  } catch { /* no saved copy to read */ }
-  return '';
+    for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
+    for (const key of await caches.keys()) if (key.startsWith('learnthai-shell-') || key === 'learnthai-meta') await caches.delete(key);
+  } catch { /* reload anyway */ }
+  location.reload();
 }
 
 async function renderUpdateRow(message = '') {
@@ -12872,11 +12901,13 @@ async function checkForUpdate() {
     const swBefore = reg?.active?.scriptURL && reg.active;
     await reg?.update(); // a new sw.js: it installs, stores the new files and takes over
     if (reg?.installing || reg?.waiting) {
-      await new Promise((resolve) => {
-        navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
-        setTimeout(resolve, 20000);
+      // "Updated" only once it has taken over (2026-11-29): it said so after 20 s whether or not, and an
+      // install that failed every time left the iPhone on an old version, told it had a new one.
+      const tookOver = await new Promise((resolve) => {
+        navigator.serviceWorker.addEventListener('controllerchange', () => resolve(true), { once: true });
+        setTimeout(() => resolve(false), 30000);
       });
-      status = 'updated';
+      status = tookOver ? 'updated' : 'failed';
     } else if (navigator.serviceWorker.controller) {
       status = await new Promise((resolve) => {
         const channel = new MessageChannel();
@@ -12895,8 +12926,10 @@ async function checkForUpdate() {
   await renderUpdateRow({
     current: "You have the latest version.",
     updated: 'A new version is downloaded: restart to use it.',
+    failed: "A new version is out, but it couldn't be installed on this device.",
     offline: "Couldn't reach the server. Check the connection and try again.",
   }[status]);
+  if (status === 'failed') els.updateReset.hidden = false;
 }
 
 function isInstalled() {

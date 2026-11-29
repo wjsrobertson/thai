@@ -17,6 +17,9 @@ importScripts('audio-store.js'); // self.ClipStore
 
 const SHELL_CACHE = 'learnthai-shell-v24';  // bump if SHELL changes, so stale entries are dropped
 const OLD_AUDIO_CACHE = 'learnthai-audio'; // where clips were kept until 2026-10-07: deleted on activate
+// Not the app's files: the last install's failure, if it had one, for Settings → Updates to say
+// (2026-11-29). activate leaves it, as it doesn't start learnthai-shell-.
+const META_CACHE = 'learnthai-meta';
 const NETWORK_TIMEOUT_MS = 4000;
 // Paths relative to the service worker's scope ('' is the app's root URL).
 const SHELL = [
@@ -43,14 +46,44 @@ const shellUrl = (path) => new URL(path, self.registration.scope).href;
 // pages are told once this one has taken over.
 let replacing = false;
 
+// An install that doesn't fail (2026-11-29, the user's report: Check for updates said "A new version is
+// downloaded" every time on the iPhone, while "This version is from 20 Nov", for more than a week). If
+// storing the files fails (on a phone short of room the new set can't sit beside the old one, ~17 MB
+// each, with the saved audio besides), it drops the older versions' copies and tries again; failing
+// that, it keeps what it can store one by one: a file it hasn't comes from the network (cacheFirst). An
+// install that threw kept the old worker, and the old version, for good. What went wrong is noted in
+// META_CACHE for Settings to say.
 self.addEventListener('install', (event) => {
   replacing = !!self.registration.active;
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await cache.addAll(SHELL.map((path) => new Request(shellUrl(path), { cache: 'reload' })));
+    const requests = () => SHELL.map((path) => new Request(shellUrl(path), { cache: 'reload' }));
+    let error = null;
+    try {
+      await cache.addAll(requests());
+    } catch {
+      for (const key of await caches.keys()) {
+        if (key.startsWith('learnthai-shell-') && key !== SHELL_CACHE) await caches.delete(key);
+      }
+      try {
+        await cache.addAll(requests());
+      } catch (e) {
+        error = e;
+        await Promise.all(requests().map((r) => cache.add(r).catch(() => {})));
+      }
+    }
+    await noteInstall(error);
     await self.skipWaiting();
   })());
 });
+
+async function noteInstall(error) {
+  try {
+    const meta = await caches.open(META_CACHE);
+    if (!error) await meta.delete(shellUrl('install-error'));
+    else await meta.put(shellUrl('install-error'), new Response(JSON.stringify({ error: `${error.name || 'Error'}: ${error.message || ''}`, at: Date.now(), cache: SHELL_CACHE })));
+  } catch { /* no room even for that */ }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -86,8 +119,11 @@ async function cacheFirst(req) {
   return res;
 }
 
-// What identifies a file's version: GitHub Pages sends an ETag, simpler servers a Last-Modified.
-const versionOf = (res) => res.headers.get('etag') || res.headers.get('last-modified') || res.headers.get('content-length');
+// What identifies a file's version: GitHub Pages sends an ETag, simpler servers a Last-Modified. Its
+// CDN's edges send the same file's ETag weak (W/"…", gzipped) or strong ("…", brotli or none), so the W/
+// is dropped: the difference alone made a check report a new version (2026-11-29, headless, against the
+// live site).
+const versionOf = (res) => (res.headers.get('etag') || '').replace(/^W\//, '') || res.headers.get('last-modified') || res.headers.get('content-length');
 
 // A new version is stored only once the site has looked the same for this long. GitHub Pages takes
 // about 30 s to publish, and a check in the middle could see some files new and some old.
@@ -166,8 +202,20 @@ function sameBytes(a, b) {
 // home-screen app often resumes rather than relaunches, so refreshShell may not run, and when it does
 // it waits SETTLE_MS for the publish to finish). Asked for, it looks now and stores a new version at
 // once, without the wait: the user has just pushed and is waiting for it. Replies on the port with
-// { status: 'current' | 'updated' | 'offline' }.
+// { status: 'current' | 'updated' | 'failed' | 'offline' }.
 self.addEventListener('message', (event) => {
+  // Which version this is (Settings → Updates' line, 2026-11-29): this worker's cache, its app.js's date,
+  // and the last install's failure if any. The page read the first learnthai-shell- cache the browser
+  // listed, which could be an older one's.
+  if (event.data?.type === 'version') {
+    const port = event.ports[0];
+    event.waitUntil((async () => {
+      const res = await (await caches.open(SHELL_CACHE)).match(shellUrl('app.js'));
+      const failed = await (await caches.open(META_CACHE)).match(shellUrl('install-error')).then((r) => r?.json()).catch(() => null);
+      port?.postMessage({ cache: SHELL_CACHE, modified: res?.headers.get('last-modified') || null, failed });
+    })());
+    return;
+  }
   if (event.data?.type !== 'check-update') return;
   const port = event.ports[0];
   event.waitUntil((async () => {
@@ -184,8 +232,13 @@ self.addEventListener('message', (event) => {
         for (const f of fresh) f.res.body?.cancel().catch(() => {});
         status = 'current';
       } else {
-        await store(cache, fresh);
-        status = 'updated';
+        try {
+          await store(cache, fresh);
+          status = 'updated';
+        } catch (e) { // fetched, but not stored (no room): say so, not "offline"
+          status = 'failed';
+          await noteInstall(e);
+        }
       }
     } catch {
       // offline, or a file missing: keep the current version
