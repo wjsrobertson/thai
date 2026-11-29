@@ -2586,7 +2586,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
    with its tree (renderClfPicker), and .clf-switch has the study switch's looks (below). */
 .clf-explore[hidden], .clf-cards[hidden], .clf-quiz[hidden] { display: none; }
 .clf-explore, .clf-cards, .clf-quiz { display: flex; flex-direction: column; gap: 12px; }
-.clf-search { width: 100%; min-height: 44px; padding: 8px 14px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; font-size: 16px; }
 .clf-list { display: flex; flex-direction: column; gap: 8px; }
 .clf-empty { margin: 8px 2px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
 /* A classifier: a card, its head a button (its Thai, transliteration, what it counts, ▸) opening to its nouns. */
@@ -2604,9 +2603,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-noun:last-child { border-bottom: 0; }
 .clf-one { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; } /* one classifier's list (2026-11-29) */
 .clf-explore .wordlist-deck-name { margin: 0; }
-.clf-list > .clf-noun { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; } /* a search's */
 .clf-noun-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.clf-noun-clf { color: var(--accent); font-size: calc(20px * var(--fs, 1)); font-weight: 600; }
 .clf-noun-th { font-size: calc(20px * var(--fs, 1)); }
 .clf-noun-en { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .clf-noun-say { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

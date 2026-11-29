@@ -225,7 +225,6 @@ const els = {
   clfSection: document.getElementById('clf-section'),
   clfPageButtons: [...document.querySelectorAll('[data-clf-page]')],
   clfExplore: document.getElementById('clf-explore'),
-  clfSearch: document.getElementById('clf-search'),
   clfList: document.getElementById('clf-list'),
   clfTitle: document.getElementById('clf-title'),
   clfCards: document.getElementById('clf-cards'),
@@ -9573,11 +9572,10 @@ function clfPlay(text, label) {
 }
 
 // A noun's row: its Thai (opens it) and English, then the counted phrase with ▶ and its
-// transliteration; an alternative or note under it. `withClf` (a search's): the classifier first.
-function clfNounRow(n, withClf = false) {
+// transliteration; an alternative or note under it.
+function clfNounRow(n) {
   const row = clfEl('div', 'clf-noun');
   const head = clfEl('div', 'clf-noun-head');
-  if (withClf) head.append(clfWord(n.clf.thai, 'clf-noun-clf'));
   head.append(clfWord(n.thai, 'clf-noun-th'), clfEl('span', 'clf-noun-en', n.english));
   const say = clfEl('div', 'clf-noun-say');
   const ph = clfEl('div', 'clf-phrase');
@@ -9614,16 +9612,10 @@ function clfExtra(n) {
   return p;
 }
 
-// List: the set's classifiers, each a row that opens to its nouns (state.clfOpen); with a search, the
-// nouns found in any set, each with its classifier.
+// List: the set's classifiers, each a row that opens to its nouns (state.clfOpen). Its search went
+// (2026-11-29, the user's call: "keep it in the picker only"): the topic dialog's finds a noun.
 function renderClfExplore() {
   els.clfTitle.textContent = clfSetLabel(clfSet()); // "People", "Everyday" (2026-11-29, the user's call)
-  const q = els.clfSearch.value.trim().toLowerCase();
-  if (q) {
-    const found = clfNouns('all').filter((n) => n.thai.includes(q) || n.english.toLowerCase().includes(q) || n.clf.thai === q);
-    els.clfList.replaceChildren(...(found.length ? found.map((n) => clfNounRow(n, true)) : [clfEl('p', 'clf-empty', `No noun here for “${els.clfSearch.value.trim()}”.`)]));
-    return;
-  }
   // One classifier: a list as a topic's, the classifier its first row, then its nouns (the user's
   // call, 2026-11-29: "People/khon should also be a list item, like any other"; it showed as its card,
   // open, whose head only closed it).
@@ -9959,7 +9951,6 @@ function bindClf() {
     stopAudio();
     renderClf();
   }));
-  els.clfSearch.addEventListener('input', () => { if (clfData) renderClfExplore(); });
   els.clfShow.addEventListener('click', revealClf);
   els.clfGradeButtons.forEach((b) => b.addEventListener('click', () => gradeClf(b.dataset.clfGrade)));
   els.clfCard.addEventListener('click', (e) => {

@@ -3110,7 +3110,7 @@ and "can't you build it now while waiting for the results?"
   (`.clf-switch`, `prefs.clfPage` list / flashcards / quiz), an icon and its name, laid out with the
   study and Alphabet switches (on a wide screen centred on its own row; on a phone beside the button,
   50 / 73 / 50 wide). All three pages show the set; a new set closes List's open classifiers and starts
-  Flashcards and Quiz afresh. List's search still finds any noun. On a wide screen the button sits at
+  Flashcards and Quiz afresh. On a wide screen the button sits at
   the bar's left (107) and the page at 133, as on the Alphabet's page.
 - **The data:** `data/classifiers.json`, built by **tools/classifiers.py** from
   **tools/specs/classifiers-2026-11-29.json** (the newest spec): 28 classifiers (16 everyday, 12 more)
@@ -3130,8 +3130,9 @@ and "can't you build it now while waiting for the results?"
   its translit and ▶), then its nouns' rows.
 - **List:** a set's classifiers, each a card (its Thai, translit, what
   it counts, ▸) opening to its nouns (`state.clfOpen`): the noun and its English, the counted phrase
-  with ▶ and its translit, the alternative and note. A search ("umbrella", ร่ม, or a classifier) lists
-  the nouns found, each with its classifier. Every Thai word opens its dialog (`clfWord`).
+  with ▶ and its translit, the alternative and note. Every Thai word opens its dialog (`clfWord`). Its
+  search box went the same day (the user's call: "remove the search from the classifier item list
+  page - keep it in the picker only"); the topic dialog's finds a classifier by a noun.
 - **Flashcards** (`state.clfStream`, `store.clfCards`: noun Thai -> { box, due }): the front "Which
   classifier?", the noun (said) with ▶, its translit and English; Show (or a tap on the card, Space)
   turns it: the classifier in the accent, the counted phrase (said) with ▶, its translit and English,
