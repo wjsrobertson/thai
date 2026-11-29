@@ -3172,6 +3172,27 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Most used: no letters, vowels or numbers (2026-11-29)
+
+The user's call: "sara oo appeared in the top 500 list - we should not have letters and vowels in here,
+nor numbers if they are in there". tools/frequency.py took any Thai with a card, and Thai Script's
+topics card every letter (ก "g — chicken") and vowel (โอ "oo — long, like 'go'…"), which the subtitles
+rank (โอ at 184, ห at 269); the number cards too (หนึ่ง 144, สอง 159).
+
+- **Left out now** (`card_words`): a letter or a vowel, a Thai whose cards are all in Thai Script and
+  either one letter or glossed as a sound (`SOUND_GLOSS`, "oo — …", "g — …"); and a number, a Thai with
+  a number card (`NUMBER_GLOSS`, "2 — two", "1,000,000 — million"), whatever else it means (พัน "to wrap"
+  and ร้อย "to thread" go with them). A real word carded only in Thai Script stays: นา, คา, ทา, ไล่, ห่าง,
+  ไหว ("mid tone — stuck" is a tone and a meaning, not a sound).
+- 113 left the list (6,850 → 6,737; 6,515 without slang): the 44 consonants and the vowels, หนึ่ง to
+  เก้าสิบเก้า, ร้อย, พัน, หมื่น, แสน, ล้าน, พันล้าน, ศูนย์.
+- **A word carded both ways** (ช้า ๆ and ช้าๆ) took whichever spelling a set gave last, so it changed
+  between runs; it's the spaced one now, every time (ช้า ๆ, เบา ๆ, จริง ๆ). Vocabulary keeps answers by
+  the Thai, so an answer to เบาๆ from before reads as unanswered under เบา ๆ.
+- Answers already given to the words that left stay in store.known (they count in "You know N words" if
+  Yes); they're just not asked any more. Checked headless at 390 × 664: Most used's dialog (All 6,515),
+  no script errors.
+
 ## Classifiers: formal, royal, religious and specialist, under their own heading (2026-11-29)
 
 The user's call: "add the formal, royal, religious or specialist classifiers - they can be separated

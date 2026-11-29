@@ -16,7 +16,9 @@ Each word keeps its subtitle rank, for an estimate of the words you know beyond 
 """
 import json
 import os
+import re
 import sys
+from collections import defaultdict
 
 import decks_io
 
@@ -30,14 +32,33 @@ def is_phrase(card):
     return len(card.get('words') or []) > 1 or ' ' in card['thai'].replace(' ๆ', 'ๆ')
 
 
+# Not words to ask "do you know it?" of (2026-11-29, the user's call: "sara oo appeared in the top 500
+# list - we should not have letters and vowels in here, nor numbers"):
+# - a letter or a vowel: a Thai whose cards are all Thai Script's and either one letter (ก) or glossed
+#   as a sound ("oo — long, like 'go'…", "g — chicken"); a real word carded only there stays (นา rice
+#   field, คา stuck, ห่าง far: "mid tone — stuck" is a tone and a meaning, not a sound);
+# - a number: a Thai with a number card ("2 — two", "1,000,000 — million"), whatever else it means
+#   (พัน is also "to wrap").
+SOUND_GLOSS = re.compile(r'^[a-zəɔʉɛ][a-zəɔʉɛ-]* — ')
+NUMBER_GLOSS = re.compile(r'^[0-9][0-9,]* — ')
+
+
 def card_words():
-    words = set()
+    cards = defaultdict(list)  # Thai -> [(card, its topic's category)]
     for topic in decks_io.load()['decks']:
         if topic.get('passage'):
             continue
         for card in topic['cards']:
             if not card.get('alpha') and not is_phrase(card):
-                words.add(card['thai'])
+                cards[card['thai']].append((card, topic.get('category')))
+    words = set()
+    for thai, cs in cards.items():
+        script_only = all(cat == 'Thai Script' for _, cat in cs)
+        if script_only and (len(thai) == 1 or all(SOUND_GLOSS.match(c['english']) for c, _ in cs)):
+            continue  # a letter or a vowel
+        if any(NUMBER_GLOSS.match(c['english']) for c, _ in cs):
+            continue  # a number
+        words.add(thai)
     return words
 
 
@@ -47,7 +68,12 @@ NOT_THE_WORD = {'รา'}
 
 
 def main():
-    have = {w.replace(' ๆ', 'ๆ'): w for w in card_words() if w not in NOT_THE_WORD}  # as subs.py writes it -> the card's Thai
+    # As subs.py writes it -> the card's Thai. A word carded both ways (ช้า ๆ and ช้าๆ) takes the spaced
+    # one, as the Royal Institute writes ๆ, every time: by set order it changed between runs (2026-11-29),
+    # and Vocabulary keeps answers by the Thai.
+    have = {}
+    for w in sorted(card_words() - NOT_THE_WORD, key=lambda w: ' ๆ' in w):
+        have[w.replace(' ๆ', 'ๆ')] = w
     words, ranks = [], []
     with open(SUBS, encoding='utf-8') as f:
         header = f.readline().rstrip('\n').split('\t')
