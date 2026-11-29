@@ -530,5 +530,5 @@ html.modal-open body { overflow: clip; }
 .list-actions { grid-template-columns: 1fr 1fr; max-width: none; }
 .list-actions.only-add { grid-template-columns: 1fr; }
 /* A Stories topic's Add all and Select into in halves, Read all across under them, as Words' (2026-11-27). */
-.list-actions.topic-actions > .story-read-all { grid-column: 1 / -1; }
-.list-actions.topic-actions > .story-read-all:only-child, .list-actions.topic-actions > :first-child:nth-last-child(2) ~ .story-read-all { grid-column: auto; }
+.list-actions.topic-actions > :is(.story-read-all, .clf-read-all) { grid-column: 1 / -1; }
+.list-actions.topic-actions > :is(.story-read-all, .clf-read-all):only-child, .list-actions.topic-actions > :first-child:nth-last-child(2) ~ :is(.story-read-all, .clf-read-all) { grid-column: auto; }

@@ -406,6 +406,7 @@ const state = {
   vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
   clfStream: null,          // its Cards' stream (startClfCards)
+  clfReading: { active: false, token: 0, thai: null }, // its List's Read all (readAllClf)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
@@ -4257,6 +4258,7 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'time') renderTimeSection();
   els.clfSection.hidden = view !== 'classifiers';
   if (view === 'classifiers') renderClf();
+  else stopReadAllClf();
   els.vocabSection.hidden = view !== 'vocab';
   if (view === 'vocab') renderVocab();
   if (view === 'home') {
@@ -9605,7 +9607,7 @@ function clfNounRow(n) {
 // and the examples"): its Thai, translit and what it counts, opening its dialog (showClfPop); its
 // bookmark and ▶ at the right.
 function clfRow(c) {
-  const row = clfEl('div', 'clf-row');
+  const row = clfEl('div', 'clf-row' + (state.clfReading.thai === c.thai ? ' now-playing' : ''));
   row.dataset.thai = c.thai; // a list's: faded when taken out (clfListsChanged)
   const main = clfEl('button', 'clf-row-main');
   main.type = 'button';
@@ -9873,23 +9875,33 @@ function renderClfListsPane() {
 // classifiers (the picker, to choose a set or another list, then One by one into it), then with
 // classifiers in it Move items and Remove items.
 function clfActions(set, nouns) {
-  const box = popEl('div', 'list-actions topic-actions clf-actions');
+  // A set's buttons as a topic's (Read all across under the two adds on a phone); a list's as a story
+  // list's (Add classifiers, Read all, Move items, Remove items: two by two).
+  const box = popEl('div', set.startsWith('list:') ? 'list-actions clf-actions' : 'list-actions topic-actions clf-actions');
   const button = (label, icon, title, fn, cls = '') => {
     const b = popEl('button', `ghost ${cls}`.trim());
-    b.append(typeof icon === 'string' ? lineIcon('page-icon list-action-icon', '0 0 24 24', icon) : icon, label);
+    if (icon) b.append(typeof icon === 'string' ? lineIcon('page-icon list-action-icon', '0 0 24 24', icon) : icon);
+    b.append(label);
     b.type = 'button';
     b.title = title;
     b.addEventListener('click', fn);
     return b;
   };
   const mark = (filled = false) => lineIcon('page-icon list-action-icon' + (filled ? ' filled' : ''), '0 0 24 24', PAGE_ICONS.mylist);
+  // Read all (2026-11-29, the user's request), last, as on a word list: each classifier in turn.
+  const readAll = () => {
+    const b = button(state.clfReading.active ? '■ Stop' : 'Read all', state.clfReading.active ? null : readAllIcon(),
+      'Read every classifier here, with its examples, one after another', () => (state.clfReading.active ? stopReadAllClf() : readAllClf(nouns)), 'clf-read-all');
+    b.classList.toggle('playing', state.clfReading.active);
+    return b;
+  };
   if (set.startsWith('list:')) {
     const id = set.slice(5);
     box.append(button('Add classifiers', mark(), 'Choose a set or list, then add its classifiers one by one', () => {
       setClfTarget(id);
       openDeckPicker({ clf: true, addTo: id });
     }));
-    if (nouns.length) box.append(button('Move items', ICON_MOVE, 'Move classifiers to another list, one by one', () => openMoveItems('clf', id)),
+    if (nouns.length) box.append(readAll(), button('Move items', ICON_MOVE, 'Move classifiers to another list, one by one', () => openMoveItems('clf', id)),
       button('Remove items', ICON_REMOVE, 'Take classifiers out of the list, one by one', () => openRemoveItems('clf', id)));
     else box.classList.add('only-add');
     return box;
@@ -9898,14 +9910,63 @@ function clfActions(set, nouns) {
   const have = new Set(target?.clfs || []);
   const out = nouns.filter((n) => !have.has(n.thai));
   if (target && !out.length) {
-    box.append(button('All in list', mark(true), `Remove them all from '${target.name}'`, () => removeAllClf(nouns)));
+    box.append(button('All in list', mark(true), `Remove them all from '${target.name}'`, () => removeAllClf(nouns)), readAll());
     return box;
   }
   box.append(button('Select into list', mark(), `Go through them one by one, adding the ones you want to '${ofTargetName('clf')}'`, () => {
     const now = new Set(clfTarget()?.clfs || []);
     openSort('clf', nouns.filter((n) => !now.has(n.thai)).map((n) => ({ clf: n })), { intoTarget: true });
-  }), button('Add all to list', mark(), `Add all to '${ofTargetName('clf')}'`, () => addAllClf(nouns)));
+  }), button('Add all to list', mark(), `Add all to '${ofTargetName('clf')}'`, () => addAllClf(nouns)), readAll());
   return box;
+}
+
+// Read all, as a word list's (startReadAloud): each classifier lit and said (Settings → List's
+// repeats, its English after if that's on, its pause after), then its examples' counted phrases.
+// The button is ■ Stop meanwhile; leaving the page, its List or the set stops it.
+async function readAllClf(clfs) {
+  if (state.clfReading.active || mutedNotice() || !clfs.length) return;
+  const r = state.clfReading;
+  r.active = true;
+  const token = ++r.token;
+  const live = () => token === r.token;
+  try {
+    for (const c of clfs) {
+      if (!live()) return;
+      r.thai = c.thai;
+      renderClfExplore();
+      els.clfList.querySelector('.clf-row.now-playing')?.scrollIntoView({ block: 'nearest', behavior: SCROLL_BEHAVIOR() });
+      const s = getSettings();
+      for (let i = 0; i < s.readRepeats; i++) {
+        await speakAndWait(c.thai, 'th');
+        if (!live()) return;
+        if (s.readSpeakEnglish) {
+          await speakAndWait(c.counts, 'en');
+          if (!live()) return;
+        }
+        if (i < s.readRepeats - 1) await wait((s.readPauseSec * 1000) / 2);
+      }
+      for (const n of c.nouns) {
+        if (!live()) return;
+        await wait((s.readPauseSec * 1000) / 2);
+        if (!live()) return;
+        await speakAndWait(n.phrase, 'th');
+      }
+      if (!live()) return;
+      await wait(s.readPauseSec * 1000);
+    }
+  } finally {
+    if (live()) stopReadAllClf();
+  }
+}
+
+function stopReadAllClf() {
+  const r = state.clfReading;
+  if (!r.active) return;
+  r.active = false;
+  r.token += 1;
+  r.thai = null;
+  stopAudio();
+  if (state.view === 'classifiers' && clfPage() === 'list') renderClfExplore();
 }
 
 async function addAllClf(nouns) {
@@ -10210,8 +10271,9 @@ function pickClfSet(set) {
     else openSort('clf', queue, { listId: addTo });
     return;
   }
-  if (set.startsWith('list:')) setClfTarget(set.slice(5)); // where a noun's bookmark adds
+  if (set.startsWith('list:')) setClfTarget(set.slice(5)); // where a classifier's bookmark adds
   if (set === clfSet()) return;
+  stopReadAllClf();
   setPreferences({ clfSet: set });
   renderDeckButton();
   stopAudio();
@@ -10222,6 +10284,7 @@ function bindClf() {
   els.clfPageButtons.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.clfPage === clfPage()) return;
     setPreferences({ clfPage: b.dataset.clfPage });
+    stopReadAllClf();
     stopAudio();
     renderClf();
   }));

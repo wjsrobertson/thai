@@ -2594,7 +2594,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-row:has(.clf-row-main.on) { border-color: var(--accent); }
 .clf-row-main { display: flex; flex: 1 1 auto; align-items: center; gap: 12px; min-width: 0; min-height: 60px; padding: 8px 4px 8px 14px; background: none; border: 0; border-radius: 12px 0 0 12px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 @media (hover: hover) { .clf-row-main:hover { background: var(--panel-2); } }
-.clf-row.unsaved .clf-row-main { opacity: .4; } /* taken out of the list shown, till it's next drawn (clfListsChanged) */
+.clf-row.unsaved .clf-row-main { opacity: .4; }
+.clf-row.now-playing { border-color: var(--accent); background: var(--accent-soft); } /* the one Read all is on */ /* taken out of the list shown, till it's next drawn (clfListsChanged) */
 /* Its dialog's examples: the nouns' rows, without the list's padding. */
 .clf-pop-examples .clf-noun { padding: 10px 0; }
 .clf-item-name { display: flex; flex: none; flex-direction: column; min-width: 72px; }

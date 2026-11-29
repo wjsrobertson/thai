@@ -3172,6 +3172,23 @@ and "can't you build it now while waiting for the results?"
   leaving for Vocabulary (Words' topic back on the button, the switch hidden); no sideways scroll, no
   script errors.
 
+## Classifiers' List: Read all (2026-11-29)
+
+The user's request: "Can we add a Read All button to the list page please".
+- **The button**, last of the List's buttons (`clfActions`): a set's Select into list, Add all to list,
+  **Read all** (on a phone across under the two, as a Stories topic's); a list's Add classifiers, **Read
+  all**, Move items, Remove items (two by two on a phone, as a story list's: no `.topic-actions`).
+  ■ Stop while it reads.
+- **What it reads** (`readAllClf`, `state.clfReading`), as a word list's Read all (startReadAloud):
+  each classifier in turn, its row lit (`.now-playing`, the accent border and tint) and scrolled to;
+  its Thai said Settings → List's repeats times (its English after each, if that's on), then its
+  examples' counted phrases (ครูสามคน…), half the pause between them, the full pause after. About 20
+  seconds a classifier at the defaults (คน: two and six examples).
+- Leaving the page, switching to Flashcards or Quiz, or choosing another set stops it (`stopReadAllClf`).
+- Checked headless (`~/snap/chromium/common/learnthai-shots-out/ra_probe.py`) at 390 × 664 and 1280 ×
+  800: the buttons' places; Read all → ■ Stop and คน lit, ตัว after about 20 s (10 clips played);
+  Stop; a page switch stopping it; a list's four buttons two by two; no script errors.
+
 ## Classifiers: classifiers as the items, a dialog each, the picker flat (2026-11-29)
 
 The user's calls, the same evening: "1. … People should not be a subsection in the picker as teacher
