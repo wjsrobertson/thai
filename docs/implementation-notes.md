@@ -3614,7 +3614,7 @@ tall, the Thai about 37 px at Larger. At 390×664 and Largest three of the 60 st
 The user (a screenshot, the two buttons at their own widths on the left): "select into list and add all
 to list buttons should fill up the width". `.vocab-phrase-actions > button` is `flex: 1 1 0`, so Select
 into and Add all are halves across the row (one alone fills it), at every width; Stories' Check new words
-takes a row of its own above them. Probed at 390, 430 and 1280: the pair spans the list's width.
+takes a row of its own under them (above them till later that day; the user's call: "[select into list] [add all to list] \n [check new words]"). Probed at 390, 430 and 1280: the pair spans the list's width.
 
 ## Phrases from your words: Two words short (2026-11-29)
 

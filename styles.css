@@ -2371,7 +2371,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
    "this looks really awful"); Add all here no longer has it: its phrases count as sorted and go. */
 .vocab-phrase-actions > button[hidden] { display: none; }
 /* Select into list and Add all to list fill the row, in halves, or one across alone (2026-11-30, the
-   user's call: "should fill up the width"); Stories' Check new words across above them. */
+   user's call: "should fill up the width"); Stories' Check new words across under them (the user's
+   call, the same day). */
 .vocab-phrase-actions > button { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
 .vocab-phrase-actions > #vocab-story-check { flex-basis: 100%; }
 .vocab-phrase-done { align-self: center; }
