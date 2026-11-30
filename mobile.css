@@ -85,6 +85,9 @@ body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
    12 over the tab bar, its 64 (8 + 44 + 8 and the border), and 12. */
 .update-bar { left: 12px; right: 12px; width: auto; }
 .update-bar:not([hidden]) ~ .toast { bottom: calc(var(--tabbar-h) + 88px + env(safe-area-inset-bottom, 0px)); }
+/* Over No and Yes (or Add) it took the next tap: a word's bookmark on a run's card, Select into's
+   Change (2026-11-30). Above them while a run or One by one shows: their 18 or 16 under, 56, and 16. */
+html:has(#vocab-run:not([hidden]), #phrase-sort:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + 92px + env(safe-area-inset-bottom, 0px)); }
 /* A field's keyboard up (html.kb: app.js, syncKeyboardUp): the bar goes, as an app's does under its
    keyboard, and what kept clear of it reaches the foot. iOS leaves the bar at the foot of the page's
    full height, so results scrolled with the keyboard up showed it halfway up the screen (the

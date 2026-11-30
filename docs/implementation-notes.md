@@ -3564,6 +3564,19 @@ comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from 
 `storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
 changes what counts as in it.
 
+## A run's card: the word dialog's bookmark, spell and play (2026-11-30)
+
+The user: "can you add the bookmark, play-spelling and play buttons that the word dialog has to the
+picker wizard word card?" Vocabulary's Yes/No card (any run, Check new words' included) has the word
+dialog's row under the meaning, `#vocab-acts`: the bookmark (`reviewButton`, into your word list, a
+phrase's into your phrase list, with its toast and Change), ก)) where the word has a spelling
+(`speakSpelling`), and ▶ (`#vocab-play`, beside the word till then; P still plays). So a word can go
+into a list as you go, not only from the run's end. Probed: the bookmark adds and fills, the next word's
+is its own.
+
+The toast it brings sat over No and Yes on a phone, taking the next tap: while a run or One by one
+shows, toasts sit above the answers (mobile.css, 92 over the tab bar).
+
 ## Check new words in a dialog (2026-11-30)
 
 The user (a screenshot: the stories' list, and under it a second pinned row, "New words in these

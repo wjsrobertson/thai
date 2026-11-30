@@ -1117,10 +1117,14 @@
           <p class="vocab-q" id="vocab-q">Do you know this word?</p>
           <div class="vocab-say">
             <p class="vocab-th" id="vocab-th" lang="th" title="Tones and more"></p>
-            <button type="button" class="row-speak reader-play vocab-play" id="vocab-play" aria-label="Play" title="Play (P)"></button>
           </div>
           <p class="vocab-tr" id="vocab-tr"></p>
           <div class="vocab-en" id="vocab-en"></div>
+          <!-- The word dialog's three (2026-11-30, the user's call): into your list, spelt aloud, played.
+               ▶ was beside the word till then. The bookmark and spell are drawn per word (renderVocabRun). -->
+          <div class="pop-actions vocab-acts" id="vocab-acts">
+            <button type="button" class="row-speak vocab-play" id="vocab-play" aria-label="Play" title="Play (P)"></button>
+          </div>
           <div class="vocab-end" id="vocab-end" hidden></div> <!-- the end: New words, Again (renderVocabRun) -->
         </div>
         <div class="vocab-last" id="vocab-last">

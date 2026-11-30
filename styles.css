@@ -2549,6 +2549,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* One line, shrunk to fit (fitPopWord); a tap opens the word dialog. */
 .vocab-th { min-width: 0; margin: 0; overflow: hidden; color: var(--ink); font-size: calc(52px * var(--fs, 1)); line-height: 1.4; white-space: nowrap; cursor: pointer; }
 .vocab-play[hidden] { display: none; }
+.vocab-acts { margin-top: 10px; }
+.vocab-acts[hidden] { display: none; }
 .vocab-tr { margin: 0; color: var(--accent); font-style: italic; font-size: calc(19px * var(--fs, 1)); }
 .vocab-en { display: flex; flex-direction: column; gap: 2px; color: var(--ink); font-size: calc(18px * var(--fs, 1)); line-height: 1.35; }
 .vocab-en p { margin: 0; }

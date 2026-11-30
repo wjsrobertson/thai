@@ -98,6 +98,7 @@ const els = {
   vocabQ: document.getElementById('vocab-q'),
   vocabTh: document.getElementById('vocab-th'),
   vocabPlay: document.getElementById('vocab-play'),
+  vocabActs: document.getElementById('vocab-acts'), // the bookmark, spell and ▶ under the meaning
   vocabTr: document.getElementById('vocab-tr'),
   vocabEn: document.getElementById('vocab-en'),
   vocabEnd: document.getElementById('vocab-end'),
@@ -12154,7 +12155,7 @@ function renderVocabRun({ say = true } = {}) {
   els.vocabCard.classList.toggle('done', !run.card);
   els.vocabCard.classList.remove('ps-yes', 'ps-no', 'ps-going'); // a swiped card back in place for the next (bindYesNoSwipe)
   els.vocabCard.style.transform = '';
-  els.vocabPlay.hidden = !run.card;
+  els.vocabActs.hidden = !run.card;
   if (!run.card) { // the end of the list, or of a pass
     if (pass) {
       const yesSince = words.filter((w) => known[w] === 1 && (at[w] || 0) >= pass.since).length;
@@ -12184,6 +12185,20 @@ function renderVocabRun({ say = true } = {}) {
     if (j) line.className = 'also'; // a second meaning (ผม's "hair"), under the main one and quieter
     return line;
   }));
+  // The word dialog's bookmark and spell before ▶ (2026-11-30, the user's call), as its pop-actions;
+  // a phrase's bookmark is for your phrase list, as its row's is. Spell where the word has a spelling.
+  const extra = [reviewButton(cardKey(run.card), run.card.thai)];
+  if (spellingFor(run.card)) {
+    const sp = document.createElement('button');
+    sp.type = 'button';
+    sp.className = 'pop-spell';
+    sp.append(spellIcon());
+    sp.title = `Spell ${run.card.thai} aloud`;
+    sp.setAttribute('aria-label', sp.title);
+    sp.addEventListener('click', () => speakSpelling(run.card, [sp]));
+    extra.push(sp);
+  }
+  els.vocabActs.replaceChildren(...extra, els.vocabPlay);
   els.vocabPlay.dataset.say = cardSay(run.card);
   els.vocabPlay.title = `Play ${run.card.thai} (P)`;
   els.vocabPlay.setAttribute('aria-label', `Play ${run.card.thai}`);
