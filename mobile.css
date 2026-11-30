@@ -483,6 +483,15 @@ html.modal-open body { overflow: clip; }
 /* Reader: drop the "Show" label (screen readers keep the group's "Show under each line") so
    Transliteration, English and Word gaps fit one row at the Larger text size. */
 .reader-show { display: none; }
+/* A story's dialog at a large text size was a jumble (2026-11-30, the user's screenshot): Read short
+   with the bookmark beside it, the toggles at their own widths and Word gaps alone at the right on a
+   row of its own. Now Read takes the row, the bookmark at its end; the three toggles share their rows,
+   each growing from its own width (all three on one row when they fit; else Transliteration and
+   English, and Word gaps across under them), so every row is filled edge to edge. */
+.story-actions #reading-read { flex: 1 1 auto; justify-content: center; }
+.reader-toggles { display: contents; }
+.reader-tools { gap: 8px; }
+.reader-tools .reader-toggle { flex: 1 1 auto; margin-left: 0; }
 
 /* ---------- Time (a spike, 2026-10-21) ---------- */
 /* The page fits 390 × 664 with a one-line time: closer together, the clock to the screen's height

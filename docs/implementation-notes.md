@@ -3564,6 +3564,17 @@ comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from 
 `storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
 changes what counts as in it.
 
+## A story's dialog: Read, the bookmark and the toggles tidied on a phone (2026-11-30)
+
+The user (a screenshot at a large text size: Read short with the bookmark in a grey circle beside it,
+Transliteration and English at their own widths, Word gaps alone at the right on a row of its own):
+"the buttons and bookmark are a bit of a jumble… what can be done to clean it up?" On a phone
+(mobile.css) Read takes its row, the bookmark at the end; the three toggles grow from their own widths
+to fill their rows (`.reader-toggles` is `display: contents`, Word gaps no longer pushed right): one
+row at Larger at 390, and at Largest at 430; at Largest at 390, Transliteration and English, then Word
+gaps across. The bookmark's grey circle was its :hover, which sticks after a tap on a touch screen: now
+only where there's a pointer that hovers. Desktop unchanged.
+
 ## A run's card: the word dialog's bookmark, spell and play (2026-11-30)
 
 The user: "can you add the bookmark, play-spelling and play buttons that the word dialog has to the
