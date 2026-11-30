@@ -5790,10 +5790,17 @@ function migratePhraseLists() {
 // After a list changes: its scope is rebuilt, and whatever shows it is redrawn. The List page keeps
 // its rows (state.listCards) until it's opened afresh, so a word taken out of the list it shows stays
 // on screen with 🔁, to put back with a tap.
+// Vocabulary's Phrases or Stories from your words redrawn: one put in your list there (its bookmark)
+// counts as dealt with (phraseDone), so it leaves the list and its count (2026-11-30, the user's call).
+function vocabListsChanged() {
+  if (state.view === 'vocab' && !state.vocabRun && (state.vocabPhrases || state.vocabStories)) renderVocab();
+}
+
 function listsChanged(id) {
   scopeCache.delete(listScopeId(id));
   if (state.view === 'wordlist') renderWordlist();
   if (state.view === 'dictionary') renderDictionary();
+  vocabListsChanged();
   renderDeckButton();
   syncReviewOnly();
   document.querySelectorAll('.row-review').forEach((b) => b.paint?.()); // the word dialog's, word search's
@@ -6166,6 +6173,7 @@ const STORY_LISTS = {
 function storyListsChanged() {
   for (const id of scopeCache.keys()) if (id.startsWith('stories:')) scopeCache.delete(id);
   document.querySelectorAll('.story-save').forEach((b) => b.paint?.());
+  vocabListsChanged();
   const scope = currentScope();
   renderDeckButton();
   if (scope?.kind !== 'stories') return;
@@ -10556,9 +10564,16 @@ const phraseChoices = () => loadStore().phraseChoices || {};
 // A list as the page shows it: by default without the phrases gone through one by one (`done` keeps
 // them); shortest first, or by topic in the tree's order (vocabPhraseTree: a category's topics
 // together, as decks.json's order can come back to a category), which One by one goes in too.
+// Dealt with: sorted (Added or Not added), or already in your phrase list, which there's nothing to
+// add or sort (2026-11-30, the user's call: "it shouldn't be in the count if I can't add it or sort
+// it"; a phrase already bookmarked was counted, with Add all shown but no Select into).
+function phraseDone(choices = phraseChoices(), target = targetWords('phrases')) {
+  return (p) => cardKey(p.card) in choices || target.has(cardKey(p.card));
+}
+
 function vocabPhraseList(kind, sets = vocabPhraseSets(), { done = false } = {}) {
-  const choices = phraseChoices();
-  const list = sets[kind].filter((p) => done || !(cardKey(p.card) in choices));
+  const isDone = phraseDone();
+  const list = sets[kind].filter((p) => done || !isDone(p));
   if (getSettings().vocabPhraseOrder === 'shortest') return list.sort((a, b) => a.words.length - b.words.length || a.card.thai.length - b.card.thai.length);
   const catAt = new Map();
   for (const p of list) if (!catAt.has(p.deck.category)) catAt.set(p.deck.category, catAt.size);
@@ -10589,7 +10604,8 @@ function renderVocabPhrases() {
   // which then says "None left: you've sorted all 16." Those already in the list (a bookmark) are
   // counted too. Till then it added them and stayed, turning into a green "All in My phrases".
   const cards = mergeProgressIntoCards(list.map((p) => p.card));
-  const unsorted = list.filter((p) => !(cardKey(p.card) in choices)); // not those shown as sorted
+  const isDone = phraseDone(choices);
+  const unsorted = list.filter((p) => !isDone(p)); // not those shown as sorted or in your list
   els.vocabPhraseAdd.hidden = !unsorted.length;
   els.vocabPhraseAdd.replaceChildren(reviewIcon(), 'Add all to list'); // the list's name in the tooltip (2026-11-27, as the words')
   els.vocabPhraseAdd.title = `Add them all to ${targetName('phrases')}`;
@@ -10601,7 +10617,7 @@ function renderVocabPhrases() {
   els.vocabPhraseSort.replaceChildren(reviewIcon(), 'Select into list'); // "Sort into My phrases" till 2026-11-27 (the user's call)
   els.vocabPhraseSort.title = `Go through the ${plural(toSort, 'phrase')} not in ${targetName('phrases')} one at a time, adding the ones you want`;
   // The ones gone through: hidden, unless shown (they're then marked Added or Not added).
-  const done = sets[kind].filter((p) => cardKey(p.card) in choices).length;
+  const done = sets[kind].filter(isDone).length; // sorted, or in your list already
   els.vocabPhraseDoneToggle.hidden = !done;
   els.vocabPhraseDoneToggle.textContent = `${state.vocabPhraseShowDone ? 'Hide' : 'Show'} ${fmtCount(done)} already sorted`; // the user's pick, 2026-11-26 (was "Show the 3 gone through")
   const cols = wordlistColumns();
@@ -10610,9 +10626,9 @@ function renderVocabPhrases() {
   const phraseRow = (p, i) => {
     const tr = wordRow(cards[i], cols, words);
     const choice = choices[cardKey(p.card)];
-    if (choice !== undefined) { // shown with the ones gone through
+    if (isDone(p)) { // shown with the ones gone through; one in your list without being sorted: In list
       tr.classList.add('vp-chosen');
-      tr.cells[tr.cells.length - 2]?.append(Object.assign(document.createElement('span'), { className: 'vp-chosen-tag', textContent: choice ? 'Added' : 'Not added' }));
+      tr.cells[tr.cells.length - 2]?.append(Object.assign(document.createElement('span'), { className: 'vp-chosen-tag', textContent: choice === undefined ? 'In list' : choice ? 'Added' : 'Not added' }));
     }
     if (p.missing?.length) {
       // Its Thai word by word, the ones not known yet lit; each opens its own dialog.
@@ -10839,9 +10855,14 @@ function vocabStorySets(known = knownMap()) {
 }
 
 const storyChoices = () => loadStore().storyChoices || {};
+// Dealt with, as the phrases' (phraseDone): sorted, or in your story list already (2026-11-30).
+function storyDone(choices = storyChoices(), have = new Set(storyTarget()?.stories || [])) {
+  return (s) => s.story.id in choices || have.has(s.story.id);
+}
+
 function vocabStoryList(kind, sets = vocabStorySets(), { done = false } = {}) {
-  const choices = storyChoices();
-  return sets[kind].filter((s) => done || !(s.story.id in choices));
+  const isDone = storyDone();
+  return sets[kind].filter((s) => done || !isDone(s));
 }
 
 // The page's row, under the phrases': as theirs, hidden till a story is in either list.
@@ -10891,7 +10912,8 @@ function renderVocabStories() {
     : 'Stories with two or three words you don\'t know yet. Learn those, and they\'re ready to read.';
   const list = vocabStoryList(kind, sets, { done: state.vocabStoryShowDone });
   const choices = storyChoices();
-  const unsorted = list.filter((s) => !(s.story.id in choices));
+  const isDone = storyDone(choices);
+  const unsorted = list.filter((s) => !isDone(s)); // not sorted, nor in your list
   // Check new words: a Vocabulary run over the new words here you haven't answered, which count as new
   // till you do. Most of a story's new words are these, so a minute of Yes and No moves stories up.
   const known = knownMap();
@@ -10910,10 +10932,10 @@ function renderVocabStories() {
   els.vocabStoryAdd.replaceChildren(reviewIcon(), 'Add all to list');
   els.vocabStoryAdd.title = `Add them all to '${ofTargetName('stories')}'`;
   els.vocabStoryAdd.onclick = () => addAllVocabStories(unsorted.map((s) => s.story.id));
-  const done = sets[kind].filter((s) => s.story.id in choices).length;
+  const done = sets[kind].filter(isDone).length; // sorted, or in your list already
   els.vocabStoryDoneToggle.hidden = !done;
   els.vocabStoryDoneToggle.textContent = `${state.vocabStoryShowDone ? 'Hide' : 'Show'} ${fmtCount(done)} already sorted`;
-  const rows = list.slice(0, state.vocabStoryShown).map((s) => vocabStoryEntry(s, choices));
+  const rows = list.slice(0, state.vocabStoryShown).map((s) => vocabStoryEntry(s, choices, isDone));
   if (!list.length && !done) {
     rows.push(Object.assign(document.createElement('div'), { className: 'reading-empty',
       textContent: kind === 'ready' ? 'None yet: say which words you know, and the stories you can read come here.' : 'None two or three words short.' }));
@@ -10926,7 +10948,7 @@ function renderVocabStories() {
 
 // A story's row: Read's (its title, what it's about, the bookmark, ›), its new words under it in the
 // same card, each tappable. Opened, its new words are highlighted in it (showStoryPop's markNew).
-function vocabStoryEntry(s, choices) {
+function vocabStoryEntry(s, choices, isDone) {
   const d = s.story;
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   const entry = el('div', 'reading-entry vs-entry');
@@ -10965,9 +10987,9 @@ function vocabStoryEntry(s, choices) {
     });
   }
   const choice = choices[d.id];
-  if (choice !== undefined) {
+  if (isDone(s)) { // one in your list without being sorted: In list
     entry.classList.add('vp-chosen');
-    line.append(el('span', 'vp-chosen-tag', choice ? 'Added' : 'Not added'));
+    line.append(el('span', 'vp-chosen-tag', choice === undefined ? 'In list' : choice ? 'Added' : 'Not added'));
   }
   entry.append(head, line);
   return entry;
@@ -11001,9 +11023,8 @@ function checkStoryWords(words) {
 }
 
 function storySortQueue(list) {
-  const choices = storyChoices();
-  const have = new Set(storyTarget()?.stories || []);
-  return list.filter((s) => !(s.story.id in choices) && !have.has(s.story.id)).map((s) => ({ story: s.story, newWords: s.missing }));
+  const isDone = storyDone();
+  return list.filter((s) => !isDone(s)).map((s) => ({ story: s.story, newWords: s.missing }));
 }
 
 // Add all, as the phrases' (addAllVocabPhrases): asks first, then puts in your story list those not in
@@ -11060,9 +11081,8 @@ const SORT_CHOICES = { phrases: 'phraseChoices', words: 'wordChoices', stories: 
 const sortChoices = (of) => loadStore()[SORT_CHOICES[of]] || {};
 
 function phraseSortQueue(list) {
-  const choices = phraseChoices();
-  const target = targetWords('phrases');
-  return list.filter((p) => !(cardKey(p.card) in choices) && !target.has(cardKey(p.card)));
+  const isDone = phraseDone();
+  return list.filter((p) => !isDone(p));
 }
 
 function openPhraseSort() {

@@ -3551,6 +3551,19 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Phrases and Stories from your words: one in your list is dealt with (2026-11-30)
+
+The user (with a screenshot of All words known · 1, Add all to list shown but no Select into list): "it
+shouldn't be in the count if I can't add it or sort it". A phrase already in your phrase list (the
+target, `targetWords('phrases')`) wasn't sorted, so it was counted and shown, and Add all offered to
+"count it as sorted", but Select into skipped it, as there was nothing to add. Now `phraseDone` (and
+`storyDone` for Stories from your words, by your story list) treats sorted *or* in your list as dealt
+with: out of the tabs' counts, the page's row, the list, Add all and Select into; in "Show N already
+sorted", tagged **In list** when it was bookmarked rather than sorted. Taken out of the list again, it
+comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from `listsChanged` and
+`storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
+changes what counts as in it.
+
 ## Phrases from your words: Two words short (2026-11-29)
 
 The user's call, at about 250 words known: yesterday's 69 idioms added only 2 to the lists (ready 1, one
