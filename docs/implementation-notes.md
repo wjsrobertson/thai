@@ -3562,8 +3562,10 @@ My Classifiers, words with a vowel), the user chose ready-made groups for now; f
     under 0.05% of the consonants in the app's Thai outside the script topics (`RARE_CONSONANTS`). The
     next, ฐ and ฮ at 0.08% (รัฐบาล, ฮา), stay: 35 letters.
   - Vowels: All | The nine (18) | Diphthongs (6) | Extras (6) | Before a final (8), the grid's sections
-    (`VOWEL_SECTIONS`), and Short (21) | Long (17) by `vowelShort` (a shape before a final is its vowel's
-    length). Tones has none.
+    (`VOWEL_SECTIONS`). Short and Long were there too till the user said "remove the long and short
+    groups - won't need that" (the same day). Tones has none.
+- `sizeVowelTiles` measures the first section shown: with the nine hidden it measured an empty one and
+  drew Before a final's tiles 24 wide.
 - **The menu, a tree as the topic picker's** (chips at first; the user, the same day: "the list with the
   buttons looks weird... more like topics"). Consonants and Vowels are headings with a caret that open and
   close (`alphaSetRowTapped`). The set in use is open when the menu opens. Under each, its parts as rows
@@ -3572,14 +3574,16 @@ My Classifiers, words with a vowel), the user chose ready-made groups for now; f
   row, its text indented past the others' caret. The menu stops above a phone's tab bar and scrolls
   (`fitAlphaSetMenu`): at 390 × 664 with Vowels open it's 526 tall, with 733 to scroll.
 - **What follows the part:** Flashcards (`alphaScope`, a scope per part, its own engine) and Write
-  (`writeItems`). Letters keeps every tile and fades the ones outside the part (`markAlphaPart`,
-  `.out-of-part`, opacity .3), which can still be tapped.
+  (`writeItems`). Letters shows only the part (`markAlphaPart`, `.out-of-part`): the other tiles, and a vowel
+  group or section left empty, are taken out. They were faded at first; the user, the same day: "there is
+  no point in blanking out the other vowels... just don't show them". It's marked before `sizeVowelTiles`,
+  which measures the tiles shown.
 - **The topic button:** the set, then the part under it in the accent colour (`.has-part`). "Vowels ·
   Short" on one line was cut to "Vowels · S…" at 390. The two lines have negative margins, so the button
   stays 52 tall on a phone (42 on a desktop) and nothing under it moves.
 - Checked headless (`alpha_parts_probe.py`, `ap_cards_probe.py`, `ap_h_probe.py`, `ap_tree_probe.py`) at 390 × 664, 430 × 844
   and 1280 × 800, with Largest text too. Flashcards went over 6, 8, 35 and 38 cards (Diphthongs, Before a
-  final, Common, All), never a rare letter in Common. Short faded 17 tiles. Write followed. The button
+  final, Common, All), never a rare letter in Common. Diphthongs showed 6 tiles, Common 35. Write followed. The button
   stayed the same height. No script errors.
 
 ## Phrases and Stories from your words: one in your list is dealt with (2026-11-30)

@@ -1937,8 +1937,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .cls-high { color: var(--cls-high); }
 .cls-low { color: var(--cls-low); }
 .alpha-grid .dict-letter.obsolete { opacity: .45; }
-/* Outside the set's part (markAlphaPart): fainter than an obsolete letter, which Common leaves out anyway. */
-.letter-tile.out-of-part { opacity: .3; }
+/* Outside the set's part (markAlphaPart): not shown, nor a vowel group or section left empty. */
+.alphabet .out-of-part { display: none !important; }
 .alpha-grid .dict-letter { color: var(--ink); } /* Classes, which coloured them by class, went 2026-10-15 (the user's call) */
 /* The letter pictures (images/letters/) are transparent (2026-10-14, the user's pick of four tried):
    on the dark themes a thin edge in the theme's ink round each, as a die-cut sticker, so their dark

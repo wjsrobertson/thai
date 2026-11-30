@@ -2624,15 +2624,13 @@ const ALPHA_PARTS = {
     { id: 'all', label: 'All', desc: 'Every letter' },
     { id: 'common', label: 'Common', desc: 'Without the 9 rare and obsolete', has: (c) => !RARE_CONSONANTS.has(c.thai) },
   ],
-  // The grid's sections, then by length (a shape before a final is its vowel's: vowelShort).
+  // The grid's sections (Short and Long too for a day: the user didn't want them, 2026-11-30).
   vowels: [
     { id: 'all', label: 'All', desc: 'Every vowel and shape' },
     { id: 'nine', label: 'The nine', desc: 'Short and long', has: inVowelSection(0) },
     { id: 'diphthongs', label: 'Diphthongs', desc: 'Two vowels in one', has: inVowelSection(1) },
     { id: 'extras', label: 'Extras', desc: 'A final built in, and ฤ ฤๅ', has: inVowelSection(2) },
     { id: 'final', label: 'Before a final', desc: 'How some vowels change', has: inVowelSection(3) },
-    { id: 'short', label: 'Short', desc: 'Every short vowel', has: (c) => vowelShort(c.thai) },
-    { id: 'long', label: 'Long', desc: 'Every long vowel', has: (c) => !vowelShort(c.thai) },
   ],
 };
 const alphaPartNow = (set = alphaSetNow()) => (ALPHA_PARTS[set] || []).find((p) => p.has && p.id === getPreferences().alphaParts?.[set]) || null;
@@ -2838,6 +2836,7 @@ function renderAlphabet() {
   els.alphaTones.hidden = set !== 'tones';
   if (set === 'vowels') {
     if (!els.alphaVowels.childElementCount) renderVowelGrid();
+    markAlphaPart(set); // before sizing: the tiles shown
     sizeVowelTiles();
   }
   if (set === 'tones' && !els.alphaTones.childElementCount) renderTonesPage();
@@ -2860,12 +2859,14 @@ function renderAlphabet() {
   markAlphaPart(set);
 }
 
-// The Letters page's tiles outside the set's part, faded (still tappable).
+// The Letters page shows only the set's part: the other tiles, and a vowel group or section left
+// empty, are taken out (2026-11-30, the user's call: fading them was pointless, "just don't show them").
 function markAlphaPart(set) {
   const grid = { consonants: els.alphaGrid, vowels: els.alphaVowels }[set];
   if (!grid) return;
   const part = alphaPartNow(set);
   for (const b of grid.querySelectorAll('.letter-tile')) b.classList.toggle('out-of-part', !!part && !part.has({ thai: b.textContent }));
+  for (const g of grid.querySelectorAll('.letter-group, .vowel-section')) g.classList.toggle('out-of-part', !g.querySelector('.letter-tile:not(.out-of-part)'));
 }
 
 // Small tappable chips in a dialog's facts (other letters, a vowel's partner): each opens its own.
@@ -3814,14 +3815,14 @@ function sizeVowelTiles() {
   box.style.removeProperty('--tile-fs');
   box.classList.remove('tight', 'shrunk');
   const widest = Math.ceil(Math.max(...[...box.querySelectorAll('.letter-tile')].map((t) => t.getBoundingClientRect().width)));
-  const rows = box.querySelector('.vowel-rows');
+  const rows = [...box.querySelectorAll('.vowel-rows')].find((r) => r.offsetParent); // the first shown (a part can hide the first: markAlphaPart)
   if (!(widest > 0) || !rows) return;
   const groupGap = parseFloat(getComputedStyle(rows).columnGap) || 0;
   const pairGap = parseFloat(getComputedStyle(rows.firstElementChild).columnGap) || 0;
   const room = Math.floor((rows.clientWidth - 2 * groupGap - 3 * pairGap) / 6);
   box.style.setProperty('--tile-w', `${Math.min(widest, room)}px`);
   box.classList.toggle('tight', room < widest);
-  const tiles = [...box.querySelectorAll('.letter-tile')];
+  const tiles = [...box.querySelectorAll('.letter-tile:not(.out-of-part)')]; // those shown (markAlphaPart)
   const over = Math.max(...tiles.map((t) => t.scrollWidth / t.clientWidth));
   if (over > 1) {
     box.style.setProperty('--tile-fs', `${Math.floor(parseFloat(getComputedStyle(tiles[0]).fontSize) / over) - 1}px`);
