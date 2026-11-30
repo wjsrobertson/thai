@@ -1274,11 +1274,11 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); });
 
 function renderCard() {
   renderReviewOnly();
@@ -11259,7 +11259,31 @@ function closePhraseSort() {
   if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
 }
 
-function renderPhraseSort({ say = true } = {}) {
+function renderPhraseSort(opts) {
+  renderPhraseSortCard(opts);
+  fitSortCard();
+}
+
+// Select into's card fits its words, as Flashcards' does (fitText, fitBack): a long phrase at 40 px
+// wrapped over three lines, ran off the card's foot and took its swipe with it (2026-11-30, the user's
+// screenshot: "the text is too large and it spills off the card… other cards shrink text"). The big
+// Thai shrinks first, to 60%; then every line together, to 70%; past that the card scrolls, as before.
+function fitSortCard() {
+  const card = els.psCard;
+  const lines = [...card.children].filter((e) => e.tagName === 'P'); // not ▶'s button
+  lines.forEach((line) => { line.style.fontSize = ''; });
+  if (!card.offsetParent || card.classList.contains('ps-end')) return;
+  const over = () => card.scrollHeight > card.clientHeight + 1;
+  const thai = card.querySelector(':scope > .ps-thai');
+  if (thai) {
+    const base = parseFloat(getComputedStyle(thai).fontSize);
+    for (let k = 0.96; k > 0.59 && over(); k -= 0.04) thai.style.fontSize = `${base * k}px`;
+  }
+  const bases = lines.map((line) => parseFloat(getComputedStyle(line).fontSize));
+  for (let k = 0.94; k > 0.69 && over(); k -= 0.06) lines.forEach((line, i) => { line.style.fontSize = `${bases[i] * k}px`; });
+}
+
+function renderPhraseSortCard({ say = true } = {}) {
   const ps = phraseSort;
   const p = ps.queue[ps.i];
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });

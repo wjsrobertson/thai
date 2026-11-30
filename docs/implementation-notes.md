@@ -3564,6 +3564,17 @@ comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from 
 `storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
 changes what counts as in it.
 
+## Select into's card fits its words (2026-11-30)
+
+The user (a screenshot: ภาษาไทยพูดว่าอะไร over two lines at 40 px, the ▶ cut off at the card's foot): "the
+text is too large and it spills off the card. it makes reading and swiping hard. I think other cards
+shrink text, e.g. flashcards." `fitSortCard` (after each `renderPhraseSort`, on resize and once the Thai
+font is in) shrinks the card's big Thai first, in 4% steps down to 60%, then every line together down to
+70% (fitBack's floor); past that the card scrolls, as it did. The end card and ▶ aren't touched.
+Probed going through 60 of One word short: at 390×844 none needed it; at 430×844 at Largest one did
+(อยู่เมืองไทยนานแค่ไหนแล้ว, 52 → 48 px); at 390×664 (Safari's bars) nearly all do, the card being 293 px
+tall, the Thai about 37 px at Larger. At 390×664 and Largest three of the 60 still scroll.
+
 ## Phrases and Stories from your words: the list buttons fill the row (2026-11-30)
 
 The user (a screenshot, the two buttons at their own widths on the left): "select into list and add all
