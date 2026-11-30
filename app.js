@@ -1776,8 +1776,15 @@ function renderDeckButton() {
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.classifiers));
     return;
   }
+  els.deckButtonLabel.classList.remove('has-part');
   if (onAlphabet()) { // the Alphabet's set (toggleAlphaSets)
+    // Its part on a second line (2026-11-30): "Vowels · Short" was cut to "Vowels · S…" on a phone.
+    const part = alphaPartNow();
     els.deckButtonLabel.textContent = ALPHA_SETS[alphaSetNow()].label;
+    if (part) {
+      els.deckButtonLabel.classList.add('has-part');
+      els.deckButtonLabel.replaceChildren(...[ALPHA_SETS[alphaSetNow()].label, part.label].map((t, i) => Object.assign(document.createElement('span'), { className: i ? 'deck-button-part' : '', textContent: t })));
+    }
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.alphabet));
     return;
   }
@@ -2604,12 +2611,46 @@ const LETTER_PICS = {
   ว: 'ring', ศ: 'pavilion', ษ: 'hermit', ส: 'tiger', ห: 'chest', ฬ: 'kite', อ: 'basin', ฮ: 'owl'
 };
 const alphaSets = {}; // set -> a scope as resolveScope makes them, for the Cards engine (flashScope)
+// A set's parts (2026-11-30, the user's call: the Alphabet had no way to drill a few, as lists do
+// elsewhere; ready-made groups, not lists of your own; Consonants just All | Common). Flashcards and
+// Write go over the part; Letters keeps every tile, those outside it faded (markAlphaPart).
+// prefs.alphaParts, { set: part id }; none, or 'all', is the whole set. Tones has none.
+// The rare consonants: ฃ ฅ obsolete, the rest under 0.05% of the letters in the app's Thai (ฌ ฒ ฑ ฏ ฆ ฬ
+// ฎ, counted 2026-11-30); the next, ฐ and ฮ at 0.08% (รัฐบาล, ฮา), are kept. Common is the other 35.
+const RARE_CONSONANTS = new Set([...'ฃฅฌฒฑฏฆฬฎ']);
+const inVowelSection = (i) => (c) => VOWEL_SECTIONS[i].groups.some((g) => g.includes(c.thai));
+const ALPHA_PARTS = {
+  consonants: [
+    { id: 'all', label: 'All' },
+    { id: 'common', label: 'Common', has: (c) => !RARE_CONSONANTS.has(c.thai) },
+  ],
+  // The grid's sections, then by length (a shape before a final is its vowel's: vowelShort).
+  vowels: [
+    { id: 'all', label: 'All' },
+    { id: 'nine', label: 'The nine', has: inVowelSection(0) },
+    { id: 'diphthongs', label: 'Diphthongs', has: inVowelSection(1) },
+    { id: 'extras', label: 'Extras', has: inVowelSection(2) },
+    { id: 'final', label: 'Before a final', has: inVowelSection(3) },
+    { id: 'short', label: 'Short', has: (c) => vowelShort(c.thai) },
+    { id: 'long', label: 'Long', has: (c) => !vowelShort(c.thai) },
+  ],
+};
+const alphaPartNow = (set = alphaSetNow()) => (ALPHA_PARTS[set] || []).find((p) => p.has && p.id === getPreferences().alphaParts?.[set]) || null;
+const alphaPartCards = (set) => {
+  const part = alphaPartNow(set);
+  return part ? alphaSets[set].cards.filter(part.has) : alphaSets[set].cards;
+};
+const alphaSetLabel = (set = alphaSetNow()) => ALPHA_SETS[set].label + (alphaPartNow(set) ? ` · ${alphaPartNow(set).label}` : '');
+const alphaPartScopes = {};
 let alphaCards = [];  // the consonants: their grid, and their dialog's same-sound and look-alike letters
 const alphaSetNow = () => (ALPHA_SETS[getPreferences().alphaSet] ? getPreferences().alphaSet : 'consonants');
 const alphaScope = () => {
   const set = alphaSetNow();
   if (set === 'tones') addToneDrill();
-  return alphaSets[set];
+  const part = alphaPartNow(set);
+  if (!part) return alphaSets[set];
+  const whole = alphaSets[set];
+  return alphaPartScopes[`${set}:${part.id}`] ||= { ...whole, id: `${whole.id}:${part.id}`, name: alphaSetLabel(set), label: alphaSetLabel(set), cards: whole.cards.filter(part.has) };
 };
 const onAlphabet = () => state.view === 'alphabet' || state.section === 'alphabet';
 // The sections with cards of their own on Flashcards, not a kind's (Words, Phrases, Stories): the
@@ -2667,7 +2708,27 @@ function toneReason(s) {
   return `${cls}${how}: ${s.tone}.`;
 }
 
-// The set menu, under the topic button on the Alphabet's pages.
+// The set menu, under the topic button on the Alphabet's pages. Under a set with parts, a row of
+// chips, one a part (built once: buildAlphaParts).
+function buildAlphaParts() {
+  for (const b of els.alphaSetItems) {
+    const parts = ALPHA_PARTS[b.dataset.alphaSet];
+    if (!parts) continue;
+    const row = Object.assign(document.createElement('div'), { className: 'alpha-part-row' });
+    row.dataset.partsFor = b.dataset.alphaSet;
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', `${ALPHA_SETS[b.dataset.alphaSet].label}: which`);
+    for (const p of parts) {
+      const c = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-part', textContent: p.label });
+      c.dataset.alphaPart = p.id;
+      c.setAttribute('role', 'menuitemradio');
+      c.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet, p.id));
+      row.append(c);
+    }
+    b.after(row);
+  }
+}
+
 function toggleAlphaSets(open = els.alphaSetMenu.hidden) {
   if (!open && els.alphaSetMenu.hidden) return;
   els.alphaSetMenu.hidden = !open;
@@ -2675,16 +2736,24 @@ function toggleAlphaSets(open = els.alphaSetMenu.hidden) {
   if (!open) return;
   const set = alphaSetNow();
   els.alphaSetItems.forEach((b) => b.setAttribute('aria-checked', b.dataset.alphaSet === set ? 'true' : 'false'));
+  els.alphaSetMenu.querySelectorAll('[data-alpha-part]').forEach((b) => {
+    const s = b.closest('[data-parts-for]').dataset.partsFor;
+    b.setAttribute('aria-checked', s === set && b.dataset.alphaPart === (alphaPartNow(s)?.id || 'all') ? 'true' : 'false');
+  });
   const b = els.deckButton;
   Object.assign(els.alphaSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300)}px` });
   if (!TOUCH_SCREEN) [...els.alphaSetItems].find((x) => x.dataset.alphaSet === set)?.focus();
 }
 
 // A new set: both pages show it; its cards start afresh (as a new topic does on Cards).
-function setAlphaSet(set) {
+// A part (a chip under the set) picks the set too; the set's own row keeps its part.
+function setAlphaSet(set, part = null) {
   toggleAlphaSets(false);
-  if (set === alphaSetNow() || !ALPHA_SETS[set]) return;
-  setPreferences({ alphaSet: set });
+  if (!ALPHA_SETS[set]) return;
+  const parts = { ...getPreferences().alphaParts };
+  if (part) parts[set] = part;
+  if (set === alphaSetNow() && (alphaPartNow(set)?.id || 'all') === (parts[set] || 'all')) return;
+  setPreferences({ alphaSet: set, alphaParts: parts });
   delete sectionEngines.alphabet;
   if (state.section === 'alphabet') {
     reloadFlashcards();
@@ -2740,8 +2809,7 @@ function renderAlphabet() {
     sizeVowelTiles();
   }
   if (set === 'tones' && !els.alphaTones.childElementCount) renderTonesPage();
-  if (set !== 'consonants' || els.alphaGrid.childElementCount) return; // drawn once
-  els.alphaGrid.replaceChildren(...alphaCards.map((c) => {
+  if (set === 'consonants' && !els.alphaGrid.childElementCount) els.alphaGrid.replaceChildren(...alphaCards.map((c) => { // drawn once
     const f = letterFacts(c);
     const b = document.createElement('button');
     b.type = 'button';
@@ -2757,6 +2825,15 @@ function renderAlphabet() {
     onLongPress(b, () => showLetterPop(b, c));
     return b;
   }));
+  markAlphaPart(set);
+}
+
+// The Letters page's tiles outside the set's part, faded (still tappable).
+function markAlphaPart(set) {
+  const grid = { consonants: els.alphaGrid, vowels: els.alphaVowels }[set];
+  if (!grid) return;
+  const part = alphaPartNow(set);
+  for (const b of grid.querySelectorAll('.letter-tile')) b.classList.toggle('out-of-part', !!part && !part.has({ thai: b.textContent }));
 }
 
 // Small tappable chips in a dialog's facts (other letters, a vowel's partner): each opens its own.
@@ -2874,12 +2951,12 @@ const WRITE_CARRIER = 'อ';
 let writeToneItems = null;
 function writeItems() {
   const set = alphaSetNow();
-  if (set === 'vowels') return alphaSets.vowels.cards;
+  if (set === 'vowels') return alphaPartCards('vowels'); // the set's part (ALPHA_PARTS)
   if (set === 'tones') {
     return writeToneItems ||= (state.decks.find((d) => d.id === 'script-marks')?.cards || [])
       .filter((c) => /^◌[่้๊๋]$/.test(c.thai)).map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c })); // card: for its dialog
   }
-  return alphaCards;
+  return alphaPartCards('consonants');
 }
 const WRITE_INDEX_PREF = { consonants: 'writeIndex', vowels: 'writeVowelIndex', tones: 'writeToneIndex' };
 const writeIndexPref = () => WRITE_INDEX_PREF[alphaSetNow()] || 'writeIndex';
@@ -12476,6 +12553,7 @@ function bindEvents() {
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
   els.deckButton.addEventListener('click', () => (state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet)));
+  buildAlphaParts();
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
   });

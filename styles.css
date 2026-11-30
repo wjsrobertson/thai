@@ -365,6 +365,10 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   max-width: 400px;
   font-weight: 500;
 }
+/* The Alphabet's set with its part under it (renderDeckButton, 2026-11-30). */
+.deck-button-label.has-part { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.1; margin-block: -8px; } /* two lines in the one-line button's height, so nothing under it moves */
+.deck-button-label.has-part > span { overflow: hidden; text-overflow: ellipsis; }
+.deck-button-part { color: var(--accent); font-size: 14px; }
 .deck-button-chevron {
   color: var(--muted);
   font-size: 11px;
@@ -1766,6 +1770,19 @@ body { display: flex; flex-direction: column; }
 .alpha-set-check { color: var(--accent); font-weight: 700; visibility: hidden; }
 .alpha-set-item[aria-checked="true"] b { color: var(--accent); }
 .alpha-set-item[aria-checked="true"] .alpha-set-check { visibility: visible; }
+/* A set's parts (buildAlphaParts, 2026-11-30): chips under its row; the one in use filled. */
+.alpha-part-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.alpha-part {
+  min-height: 44px;
+  padding: 6px 14px;
+  background: var(--panel);
+  border: 1px solid var(--control-border);
+  border-radius: 22px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.alpha-part[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.alpha-part-row + .alpha-set-item { border-top: 1px solid var(--border); }
 /* Vowels: the boards' grouped tiles, a short/long pair to a group. */
 /* The vowels in three sections (renderVowelGrid): a heading as the word dialog's tone table has, then
    the pairs, three to a row (the nine), one row (the diphthongs, the extras). */
@@ -1903,6 +1920,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .cls-high { color: var(--cls-high); }
 .cls-low { color: var(--cls-low); }
 .alpha-grid .dict-letter.obsolete { opacity: .45; }
+/* Outside the set's part (markAlphaPart): fainter than an obsolete letter, which Common leaves out anyway. */
+.letter-tile.out-of-part { opacity: .3; }
 .alpha-grid .dict-letter { color: var(--ink); } /* Classes, which coloured them by class, went 2026-10-15 (the user's call) */
 /* The letter pictures (images/letters/) are transparent (2026-10-14, the user's pick of four tried):
    on the dark themes a thin edge in the theme's ink round each, as a die-cut sticker, so their dark

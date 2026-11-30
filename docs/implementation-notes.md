@@ -3551,6 +3551,32 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## The Alphabet's sets in parts: Common consonants, vowel groups (2026-11-30)
+
+The user: "The vowel section is unique amongst those with flashcards and lists because we can't create
+custom lists." Of the ideas offered (ready-made groups, ticking tiles, a Needs work group, My Vowels as
+My Classifiers, words with a vowel), the user chose ready-made groups for now; for consonants, "All/Common".
+
+- **The parts** (`ALPHA_PARTS`, `prefs.alphaParts` `{ set: part id }`; none or 'all' is the whole set):
+  - Consonants: All | Common. Common leaves out the 9 rarest: ฃ ฅ (obsolete) and ฌ ฒ ฑ ฏ ฆ ฬ ฎ, each
+    under 0.05% of the consonants in the app's Thai outside the script topics (`RARE_CONSONANTS`). The
+    next, ฐ and ฮ at 0.08% (รัฐบาล, ฮา), stay: 35 letters.
+  - Vowels: All | The nine (18) | Diphthongs (6) | Extras (6) | Before a final (8), the grid's sections
+    (`VOWEL_SECTIONS`), and Short (21) | Long (17) by `vowelShort` (a shape before a final is its vowel's
+    length). Tones has none.
+- **The menu:** chips under Consonants and Vowels (`buildAlphaParts`, `.alpha-part`, 44 tall), the one in
+  use filled. A chip picks its set as well. Tapping the set's own row keeps the part it had.
+- **What follows the part:** Flashcards (`alphaScope`, a scope per part, its own engine) and Write
+  (`writeItems`). Letters keeps every tile and fades the ones outside the part (`markAlphaPart`,
+  `.out-of-part`, opacity .3), which can still be tapped.
+- **The topic button:** the set, then the part under it in the accent colour (`.has-part`). "Vowels ·
+  Short" on one line was cut to "Vowels · S…" at 390. The two lines have negative margins, so the button
+  stays 52 tall on a phone (42 on a desktop) and nothing under it moves.
+- Checked headless (`alpha_parts_probe.py`, `ap_cards_probe.py`, `ap_h_probe.py`) at 390 × 664, 430 × 844
+  and 1280 × 800, with Largest text too. Flashcards went over 6, 8, 35 and 38 cards (Diphthongs, Before a
+  final, Common, All), never a rare letter in Common. Short faded 17 tiles. Write followed. The button
+  stayed the same height. No script errors.
+
 ## Phrases and Stories from your words: one in your list is dealt with (2026-11-30)
 
 The user (with a screenshot of All words known · 1, Add all to list shown but no Select into list): "it
