@@ -3564,6 +3564,13 @@ comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from 
 `storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
 changes what counts as in it.
 
+## Phrases and Stories from your words: the list buttons fill the row (2026-11-30)
+
+The user (a screenshot, the two buttons at their own widths on the left): "select into list and add all
+to list buttons should fill up the width". `.vocab-phrase-actions > button` is `flex: 1 1 0`, so Select
+into and Add all are halves across the row (one alone fills it), at every width; Stories' Check new words
+takes a row of its own above them. Probed at 390, 430 and 1280: the pair spans the list's width.
+
 ## Phrases from your words: Two words short (2026-11-29)
 
 The user's call, at about 250 words known: yesterday's 69 idioms added only 2 to the lists (ready 1, one

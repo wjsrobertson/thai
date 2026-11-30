@@ -2370,6 +2370,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
    phrases", stacked the bookmark over the words and beat [hidden] (the user's screenshot, 2026-11-26:
    "this looks really awful"); Add all here no longer has it: its phrases count as sorted and go. */
 .vocab-phrase-actions > button[hidden] { display: none; }
+/* Select into list and Add all to list fill the row, in halves, or one across alone (2026-11-30, the
+   user's call: "should fill up the width"); Stories' Check new words across above them. */
+.vocab-phrase-actions > button { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
+.vocab-phrase-actions > #vocab-story-check { flex-basis: 100%; }
 .vocab-phrase-done { align-self: center; }
 /* A phrase gone through, shown: Added or Not added under its meaning (or note). */
 /* Stories from your words (2026-11-29): Read's row and its new words in one card, the row's own border
