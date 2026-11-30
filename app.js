@@ -219,7 +219,10 @@ const els = {
   vocabPhraseAdd: document.getElementById('vocab-phrase-add'),
   vocabPhraseRows: document.getElementById('vocab-phrase-rows'),
   vocabPhraseMore: document.getElementById('vocab-phrase-more'),
-  vocabPhraseSort: document.getElementById('vocab-phrase-sort'), // One by one (openPhraseSort)
+  vocabPhraseSort: document.getElementById('vocab-phrase-sort'),
+  vocabCheck: document.getElementById('vocab-check'), // Check new words' dialog (openVocabCheck)
+  vocabCheckBody: document.getElementById('vocab-check-body'),
+  vocabCheckCount: document.getElementById('vocab-check-count'), // One by one (openPhraseSort)
   vocabPhraseDoneToggle: document.getElementById('vocab-phrase-done-toggle'), // Show / Hide the ones gone through
   // Stories from your words (renderVocabStories, 2026-11-29), laid out as the phrases' list.
   // Classifiers (renderClf, 2026-11-29).
@@ -4268,6 +4271,10 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'classifiers') renderClf();
   else stopReadAllClf();
   els.vocabSection.hidden = view !== 'vocab';
+  if (view !== 'vocab' && state.vocabRun?.dialog) { // Check new words' dialog doesn't outlast its page
+    state.vocabRun = null;
+    closeVocabCheck();
+  }
   if (view === 'vocab') renderVocab();
   if (view === 'home') {
     renderHomeVocab();
@@ -5793,7 +5800,7 @@ function migratePhraseLists() {
 // Vocabulary's Phrases or Stories from your words redrawn: one put in your list there (its bookmark)
 // counts as dealt with (phraseDone), so it leaves the list and its count (2026-11-30, the user's call).
 function vocabListsChanged() {
-  if (state.view === 'vocab' && !state.vocabRun && (state.vocabPhrases || state.vocabStories)) renderVocab();
+  if (state.view === 'vocab' && (!state.vocabRun || state.vocabRun.dialog) && (state.vocabPhrases || state.vocabStories)) renderVocab();
 }
 
 function listsChanged(id) {
@@ -10428,16 +10435,15 @@ function renderHomeVocab() {
 
 function renderVocab() {
   const run = state.vocabRun;
-  const phrases = !run && !!state.vocabPhrases;
-  const stories = !run && !phrases && !!state.vocabStories;
-  els.vocabHome.hidden = !!run || phrases || stories;
+  const page = run && !run.dialog; // Check new words' run is in its dialog, over the stories' list
+  const phrases = !page && !!state.vocabPhrases;
+  const stories = !page && !phrases && !!state.vocabStories;
+  els.vocabHome.hidden = !!page || phrases || stories;
   els.vocabRun.hidden = !run;
   els.vocabPhrases.hidden = !phrases;
   els.vocabStories.hidden = !stories;
-  if (run) {
-    renderVocabRun({ say: false }); // coming back to a run: the word, not its sound again
-    return;
-  }
+  if (run) renderVocabRun({ say: false }); // coming back to a run: the word, not its sound again
+  if (page) return;
   if (phrases) {
     renderVocabPhrases();
     return;
@@ -11020,6 +11026,27 @@ function checkStoryWords(words) {
   storyCheckSrc = { id: VOCAB_STORY_WORDS, name: 'New words in these stories', words, shown: storyWordShown };
   setVocabPass(VOCAB_STORY_WORDS, null); // a pass left from an earlier one is for other words
   startVocabRun(VOCAB_STORY_WORDS);
+}
+
+// Check new words in a dialog (2026-11-30, the user's call: it opened as a page under the stories'
+// list, at its foot, scrolled to and hard to scroll): the run's own parts moved into the dialog's
+// body, from under the pinned row to the tab bar on a phone, as One by one's. ✕, the backdrop and
+// Escape close it back to the list (closeVocabCheck), its counts and new words brought up to date;
+// a word opened from its card closes back to it; Select into from its end opens over it.
+function openVocabCheck() {
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  els.vocabCheck.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
+  els.vocabCheckBody.append(els.vocabRun);
+  els.vocabCheck.hidden = false;
+  setModalOpen(true);
+}
+
+function closeVocabCheck() {
+  if (els.vocabCheck.hidden) return;
+  els.vocabCheck.hidden = true;
+  els.vocabRun.hidden = true;
+  els.vocabStories.after(els.vocabRun); // back where it was, for a run of its own
+  setModalOpen(!!document.querySelector('.modal:not([hidden])'));
 }
 
 function storySortQueue(list) {
@@ -12042,7 +12069,7 @@ function vocabBand(label, { yes, answered, total }, current = false) {
 
 // mode: null carries on (a pass if one is under way, else new words); 'new' ends a pass for new words;
 // 'unknown' or 'all' begins a pass.
-async function startVocabRun(id, mode = null) {
+async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STORY_WORDS } = {}) { // Check new words' Again too
   if (vocabPopId) hideWordPop(); // from its dialog (showVocabPop)
   if (id === VOCAB_MOST_USED && !vocabFreq) await loadVocabFreq();
   const src = vocabSource(id);
@@ -12056,13 +12083,22 @@ async function startVocabRun(id, mode = null) {
     pass.total = vocabPassLeft(src.words, pass, knownMap(), knownAtMap());
     setVocabPass(id, pass);
   }
-  state.vocabRun = { id, src, history: [], thai: null, card: null };
+  if (!dialog) closeVocabCheck();
+  state.vocabRun = { id, src, history: [], thai: null, card: null, dialog };
   if (id !== VOCAB_MOST_USED && id !== VOCAB_STORY_WORDS) { // Check new words isn't a list to come back to
     const recent = (getPreferences().vocabRecent || []).filter((x) => x !== id);
     setPreferences({ vocabRecent: [id, ...recent].slice(0, VOCAB_RECENT) });
   }
   if (state.view !== 'vocab') setView('vocab'); // renders the run without its sound: say it here
-  els.vocabHome.hidden = true;
+  if (dialog) {
+    openVocabCheck();
+    els.vocabRun.hidden = false;
+    renderVocabRun();
+    els.vocabYes.focus({ preventScroll: true });
+    return;
+  }
+  // The page's other parts hidden too: a run started over the phrases' or stories' list showed under it.
+  els.vocabHome.hidden = els.vocabPhrases.hidden = els.vocabStories.hidden = true;
   els.vocabRun.hidden = false;
   window.scrollTo(0, 0);
   renderVocabRun();
@@ -12074,10 +12110,13 @@ async function startVocabRun(id, mode = null) {
 function leaveVocabRun() {
   if (!state.vocabRun) return;
   if (vocabPasses()[state.vocabRun.id]) setVocabPass(state.vocabRun.id, null);
+  const { dialog } = state.vocabRun;
   state.vocabRun = null;
   stopAudio();
+  closeVocabCheck();
   renderVocab();
-  window.scrollTo(0, 0);
+  if (dialog) (els.vocabStoryCheck.hidden ? els.vocabStoriesDone : els.vocabStoryCheck).focus({ preventScroll: true }); // the list where it was; Check new words gone once none are left
+  else window.scrollTo(0, 0);
 }
 
 // The run's word: the first in its list not answered yet (anywhere), or in a pass the first due, so
@@ -12097,6 +12136,7 @@ function renderVocabRun({ say = true } = {}) {
   els.vocabRunName.textContent = run.src.name;
   const [done, total] = pass ? [pass.total - vocabPassLeft(words, pass, known, at), pass.total] : [p.answered, p.total];
   els.vocabRunCount.textContent = `${fmtCount(Math.min(done + 1, total))} / ${fmtCount(total)}`;
+  els.vocabCheckCount.textContent = run.dialog ? `${fmtCount(Math.min(done + 1, total))} of ${fmtCount(total)}` : ''; // as One by one's "4 of 20"
   // The last answer, with Undo: the meaning was on screen, so this is for a slip of the thumb.
   const last = run.history[run.history.length - 1];
   els.vocabLastText.replaceChildren();
@@ -12237,6 +12277,7 @@ async function resetVocab() {
 function bindVocab() {
   els.vocabChoose.addEventListener('click', () => openDeckPicker({ vocab: true }));
   els.vocabDone.addEventListener('click', leaveVocabRun);
+  els.vocabCheck.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', leaveVocabRun));
   els.vocabPhrasesDone.addEventListener('click', leaveVocabPhrases);
   els.vocabPhraseKinds.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.phraseKind === state.vocabPhrases) return;
@@ -12411,6 +12452,8 @@ function bindEvents() {
   // too (2026-10-25, the user's report: Quiz tapped with Explore's time in the dialog left it open).
   for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top')) {
     bar.addEventListener('pointerdown', () => { if (wordPop) hideWordPop(); }, { capture: true });
+    // Check new words' dialog likewise (2026-11-30): the tab bar or the stories' ‹ Done under it.
+    bar.addEventListener('pointerdown', () => { if (state.vocabRun?.dialog) leaveVocabRun(); }, { capture: true });
   }
 
   bindWritePad();

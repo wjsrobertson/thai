@@ -3564,6 +3564,27 @@ comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from 
 `storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
 changes what counts as in it.
 
+## Check new words in a dialog (2026-11-30)
+
+The user (a screenshot: the stories' list, and under it a second pinned row, "New words in these
+stories", and the card): "when I click on it on mobile it opens up at the very bottom and I have to
+scroll down to see it… I also have trouble scrolling on this page… I think the word checker should be
+a dialog." `startVocabRun` hid Vocabulary's home but not the phrases' or stories' list, so the run
+came under the list, two pinned rows on one page. Now any page run hides all three, and Stories from
+your words' **Check new words** (`VOCAB_STORY_WORDS`) runs in a dialog of its own, `#vocab-check`,
+framed as Select into's (One by one's): the head "New words in these stories" / "1 of 5" with ✕, from
+under the pinned row to the tab bar on a phone. `#vocab-run` itself is moved into its body
+(`openVocabCheck`) and back after (`closeVocabCheck`), so the run's code is the same; `run.dialog`
+tells `renderVocab` to draw the list under it. Its end's Again buttons stay in it.
+
+Ways out, probed at 390×664 and 1280×800: ✕, the backdrop and Escape close it back to the list (the
+focus on Check new words, or ‹ Done once none are left); a tap on the tab bar or on the list's pinned
+row closes it, then does what it does; a word opened from its card (Escape, ✕) closes back to it;
+Select into from its end opens over it and closes back to it.
+
+Words into a list: its end already has the pair a run's end has, "N words you didn't know: Select into
+list / Add all to list" (vocabActions), for the words you said No to.
+
 ## Select into's card fits its words (2026-11-30)
 
 The user (a screenshot: ภาษาไทยพูดว่าอะไร over two lines at 40 px, the ▶ cut off at the card's foot): "the

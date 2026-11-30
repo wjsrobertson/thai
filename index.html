@@ -151,6 +151,21 @@
     </div>
   </div>
 
+  <!-- Stories from your words' Check new words, a run in a dialog over the list (2026-11-30, the user's
+       call: "the word checker should be a dialog"; it opened under the list, at the page's foot).
+       #vocab-run is moved into its body while it's open (openVocabCheck), and back after. Before One by
+       one, so Select into from its end opens over it; the word dialog is over both. -->
+  <div id="vocab-check" class="modal word-modal phrase-sort vocab-check" hidden role="dialog" aria-modal="true" aria-labelledby="vocab-check-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel word-panel ps-panel" role="document">
+      <div class="modal-head word-head">
+        <div class="pop-text"><span class="ps-title" id="vocab-check-title">New words in these stories</span><span class="ps-count" id="vocab-check-count"></span></div>
+        <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body word-body ps-body" id="vocab-check-body"></div>
+    </div>
+  </div>
+
   <!-- Vocabulary's phrases one at a time (openPhraseSort): add each to your phrase list, or not. Laid out
        as the word dialog is (a card on a wide screen, the room between the bars on a phone). -->
   <div id="phrase-sort" class="modal word-modal phrase-sort" hidden role="dialog" aria-modal="true" aria-labelledby="phrase-sort-title">
