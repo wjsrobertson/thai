@@ -10304,7 +10304,8 @@ function bindClf() {
 const VOCAB_MOST_USED = 'most-used';
 const VOCAB_BANDS = [100, 500, 1000, 2000];
 const VOCAB_PRELOAD = 8; // the next words' clips fetched ahead
-const VOCAB_RECENT = 6;  // the topics and lists gone through lately, on the page after Most used
+// The topics and lists gone through, on the page after Most used, in a tree by category: all of them
+// since 2026-11-30 (the last 6 till then, older ones falling off; vocabTree).
 
 let vocabFreq = null;    // { words, ranks } once fetched (loadVocabFreq), on the first visit
 let vocabFreqLoad = null;
@@ -10469,11 +10470,70 @@ function renderVocabHome() {
   // One line (the user's call, 2026-11-26: "this massive title is not needed… 'you know 18 words'").
   els.vocabTotal.textContent = `You know ${plural(t.words, 'word')}`; // words only, not phrases (the user's call, the same day)
   const at = knownAtMap();
-  const rows = [VOCAB_MOST_USED, ...vocabRecent()].map((id) => vocabSourceRow(id, known, at)).filter(Boolean);
-  els.vocabSources.replaceChildren(...rows);
+  els.vocabSources.replaceChildren(...[vocabSourceRow(VOCAB_MOST_USED, known, at), ...vocabTree(known, at)].filter(Boolean));
   renderPhrasePanel(known);
   renderStoryPanel(known);
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(vocabPopId)}"] .vocab-row-main`), { refresh: true });
+}
+
+// The rest of the page in a tree (2026-11-30, the user's call: "the vocabulary page gets unwieldy when
+// you have lots of topics added… keep the 'Top xxx words' row but make the rest some kind of expanding
+// tree"): a header a category (▸ or ▾, its name, how many topics, a bar of their words together), its
+// topics' rows (vocabSourceRow) under it when open; your word lists under "Your lists", last. A whole
+// category or group gone through is a row in its category, first. Categories and topics in the app's
+// order, not by when, so each stays where it was; which are open is kept (vocabOpen), and going
+// through a topic opens its category.
+const VOCAB_LISTS_CAT = 'Your lists';
+function vocabTreeCat(id) {
+  if (id.startsWith('list:')) return VOCAB_LISTS_CAT;
+  const m = /^p?(cat|group):(.*)$/.exec(id);
+  if (m) return m[1] === 'cat' ? m[2] : m[2].split('::')[0];
+  return state.decks.find((d) => d.id === id)?.category || 'Uncategorized';
+}
+
+function vocabTree(known, at) {
+  const order = new Map(); // category -> its place; a topic -> its place
+  state.decks.forEach((d, i) => {
+    const cat = d.category || 'Uncategorized';
+    if (!order.has(`c:${cat}`)) order.set(`c:${cat}`, order.size);
+    order.set(d.id, i);
+  });
+  const place = (id) => (/^p?(cat|group):/.test(id) ? -1 : order.get(id) ?? Infinity); // a whole category or group first
+  const cats = new Map();
+  for (const id of vocabRecent()) {
+    const cat = vocabTreeCat(id);
+    if (!cats.has(cat)) cats.set(cat, []);
+    cats.get(cat).push(id);
+  }
+  const catPlace = (cat) => (cat === VOCAB_LISTS_CAT ? Infinity : order.get(`c:${cat}`) ?? Infinity - 1);
+  const open = new Set(getPreferences().vocabOpen || []);
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  return [...cats].sort((a, b) => catPlace(a[0]) - catPlace(b[0])).map(([cat, ids]) => {
+    ids.sort((a, b) => place(a) - place(b) || a.localeCompare(b));
+    const srcs = ids.map((id) => vocabSource(id)).filter((src) => src?.words.length);
+    if (!srcs.length) return null; // a list since deleted or emptied
+    const isOpen = open.has(cat);
+    const box = el('div', 'vocab-cat' + (isOpen ? ' open' : ''));
+    const head = el('button', 'vocab-cat-head');
+    head.type = 'button';
+    head.setAttribute('aria-expanded', String(isOpen));
+    const top = el('span', 'vocab-row-top');
+    top.append(el('span', 'vp-caret', isOpen ? '▾' : '▸'), el('span', 'vocab-row-name', cat), el('span', 'vocab-cat-count', fmtCount(srcs.length)));
+    top.firstChild.setAttribute('aria-hidden', 'true');
+    top.lastChild.setAttribute('aria-label', plural(srcs.length, cat === VOCAB_LISTS_CAT ? 'list' : 'topic'));
+    head.append(top, vocabBar(vocabProgress([...new Set(srcs.flatMap((src) => src.words))], known)));
+    head.addEventListener('click', () => {
+      const now = new Set(getPreferences().vocabOpen || []);
+      if (now.has(cat)) now.delete(cat);
+      else now.add(cat);
+      setPreferences({ vocabOpen: [...now] });
+      renderVocabHome();
+    });
+    box.append(head);
+    if (isOpen) box.append(el('div', 'vocab-cat-rows'));
+    if (isOpen) box.lastChild.append(...ids.map((id) => vocabSourceRow(id, known, at)).filter(Boolean));
+    return box;
+  }).filter(Boolean);
 }
 
 // ---------- Phrases from your words (2026-11-22) ----------
@@ -12088,7 +12148,7 @@ async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STORY_WORD
   state.vocabRun = { id, src, history: [], thai: null, card: null, dialog };
   if (id !== VOCAB_MOST_USED && id !== VOCAB_STORY_WORDS) { // Check new words isn't a list to come back to
     const recent = (getPreferences().vocabRecent || []).filter((x) => x !== id);
-    setPreferences({ vocabRecent: [id, ...recent].slice(0, VOCAB_RECENT) });
+    setPreferences({ vocabRecent: [id, ...recent], vocabOpen: [...new Set([...(getPreferences().vocabOpen || []), vocabTreeCat(id)])] }); // its category open, to come back to
   }
   if (state.view !== 'vocab') setView('vocab'); // renders the run without its sound: say it here
   if (dialog) {

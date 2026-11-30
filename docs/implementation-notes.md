@@ -3564,6 +3564,23 @@ comes back. A bookmark tapped on the page redraws it (`vocabListsChanged`, from 
 `storyListsChanged`), so the row leaves and the counts drop at once. A different target list (Change)
 changes what counts as in it.
 
+## Vocabulary's topics in a tree (2026-11-30)
+
+The user: "the vocabulary page gets unwieldy when you have lots of topics added. I like how the page is
+laid out just now, but it doesn't work for large numbers of topics. Can we keep the 'Top xxx words'
+row but make the rest some kind of expanding tree". Most used's row stays as it was; under it
+(`vocabTree`) a card a category: ▸ or ▾, its name, how many topics, and a bar of their words
+together; open, its topics' rows (`vocabSourceRow`, unchanged: the bar, ›, Start / Continue / See)
+inside it as plain rows with a hairline between, in line with the name. Word lists under "Your
+lists", last; a whole category or group gone through, a row first in its category. Categories and
+topics in the app's order, so each stays put; which are open is kept (`prefs.vocabOpen`), and going
+through a topic opens its category.
+
+Every topic and list gone through is kept now: the page had only the last 6 (`VOCAB_RECENT`), older
+ones falling off. Remove from vocabulary still takes one off. Probed at 390×844, 390×664 at Largest
+and 1280×800 with 13 topics in four categories: opening and closing, a row's dialog, a run from a row
+and back (the categories open as left), nothing sideways.
+
 ## A story's dialog: Read, the bookmark and the toggles tidied on a phone (2026-11-30)
 
 The user (a screenshot at a large text size: Read short with the bookmark in a grey circle beside it,

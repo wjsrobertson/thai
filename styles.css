@@ -2327,6 +2327,20 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vocab-row-name { flex: 1 1 auto; min-width: 0; color: var(--ink); font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
 .vocab-row-chevron { flex: none; margin-left: -4px; color: var(--muted); font-size: 1.4em; line-height: 1; } /* a story row's › */
 .vocab-row-sub { color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
+/* The topics in a tree (vocabTree, 2026-11-30): a category a card, its header (▸ name, how many, a bar
+   of its topics' words together) opening its topics' rows inside it, indented a little. */
+.vocab-cat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.vocab-cat-head { display: flex; flex-direction: column; gap: 7px; width: 100%; min-height: 44px; padding: 14px 14px 14px 12px; background: none; border: 0; border-radius: 12px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+@media (hover: hover) { .vocab-cat:has(> .vocab-cat-head:hover) { border-color: var(--accent); } }
+.vocab-cat-head .vp-caret { align-self: center; }
+.vocab-cat-head .vocab-bar { margin-left: calc(1em + 10px); width: auto; }
+.vocab-cat-count { flex: none; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.vocab-cat-rows { display: flex; flex-direction: column; }
+/* Its topics plain rows, a hairline between, in line with the category's name (not cards in a card). */
+.vocab-cat-rows .vocab-row { padding: 10px 12px 10px calc(1em + 22px); background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.vocab-cat-rows .vocab-row:last-child { border-radius: 0 0 12px 12px; }
+.vocab-cat-rows .vocab-row:has(.vocab-row-main.on) { background: var(--panel-2); }
+@media (hover: hover) { .vocab-cat-rows .vocab-row:has(.vocab-row-main:hover) { background: var(--panel-2); } }
 /* A list's dialog (showVocabPop): its bands, Start / Continue / See across it, then the actions. */
 .vocab-pop { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; }
 .vocab-pop .vocab-go { width: 100%; margin-top: 6px; }
