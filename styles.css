@@ -1770,19 +1770,36 @@ body { display: flex; flex-direction: column; }
 .alpha-set-check { color: var(--accent); font-weight: 700; visibility: hidden; }
 .alpha-set-item[aria-checked="true"] b { color: var(--accent); }
 .alpha-set-item[aria-checked="true"] .alpha-set-check { visibility: visible; }
-/* A set's parts (buildAlphaParts, 2026-11-30): chips under its row; the one in use filled. */
-.alpha-part-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+/* A set's parts (buildAlphaParts, 2026-11-30): rows under its heading, as the topic picker's tree
+   (.sub-decks, .deck-row), the one in use outlined with ▶. The menu scrolls if it must (fitAlphaSetMenu). */
+.alpha-set-menu { overflow-y: auto; overscroll-behavior: contain; }
+.alpha-set-caret { width: 10px; color: var(--muted); font-size: 10px; transition: transform .15s; }
+.alpha-set-item[aria-expanded="false"] .alpha-set-caret { transform: rotate(-90deg); }
+.alpha-set-item.has-parts .alpha-set-check { display: none; } /* the part's row shows which */
+.alpha-set-item:not(.has-parts) .alpha-set-text { padding-left: 22px; } /* Tones: its text under the others', past the caret's place (10 and the 12 gap) */
+.alpha-part-list { display: flex; flex-direction: column; gap: 2px; margin: 0 8px 8px 26px; padding: 2px 0 2px 8px; border-left: 1px solid var(--border); }
+.alpha-part-list[hidden] { display: none; }
+.alpha-part-list + .alpha-set-item { border-top: 1px solid var(--border); }
 .alpha-part {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   min-height: 44px;
-  padding: 6px 14px;
-  background: var(--panel);
-  border: 1px solid var(--control-border);
-  border-radius: 22px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: var(--ink);
-  font-size: 15px;
+  text-align: left;
 }
-.alpha-part[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.alpha-part-row + .alpha-set-item { border-top: 1px solid var(--border); }
+@media (hover: hover) { .alpha-part:hover { background: var(--panel-2); border-color: var(--border); } }
+.alpha-part[aria-checked="true"] { background: var(--panel-2); border-color: var(--accent); }
+.alpha-part[aria-checked="true"] .alpha-part-name::before { content: "▶ "; color: var(--accent); }
+.alpha-part-main { flex: 1; min-width: 0; }
+.alpha-part-name { display: block; font-size: 16px; font-weight: 500; }
+.alpha-part-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.alpha-part-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 /* Vowels: the boards' grouped tiles, a short/long pair to a group. */
 /* The vowels in three sections (renderVowelGrid): a heading as the word dialog's tone table has, then
    the pairs, three to a row (the nine), one row (the diphthongs, the extras). */

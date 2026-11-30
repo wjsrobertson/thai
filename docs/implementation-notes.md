@@ -3564,15 +3564,20 @@ My Classifiers, words with a vowel), the user chose ready-made groups for now; f
   - Vowels: All | The nine (18) | Diphthongs (6) | Extras (6) | Before a final (8), the grid's sections
     (`VOWEL_SECTIONS`), and Short (21) | Long (17) by `vowelShort` (a shape before a final is its vowel's
     length). Tones has none.
-- **The menu:** chips under Consonants and Vowels (`buildAlphaParts`, `.alpha-part`, 44 tall), the one in
-  use filled. A chip picks its set as well. Tapping the set's own row keeps the part it had.
+- **The menu, a tree as the topic picker's** (chips at first; the user, the same day: "the list with the
+  buttons looks weird... more like topics"). Consonants and Vowels are headings with a caret that open and
+  close (`alphaSetRowTapped`). The set in use is open when the menu opens. Under each, its parts as rows
+  (`buildAlphaParts`, `.alpha-part`, as `.deck-row` in `.sub-decks`): a name, a line on what it holds, its
+  count, the one in use outlined with ▶. A part picks its set too. Tones, with no parts, is picked by its
+  row, its text indented past the others' caret. The menu stops above a phone's tab bar and scrolls
+  (`fitAlphaSetMenu`): at 390 × 664 with Vowels open it's 526 tall, with 733 to scroll.
 - **What follows the part:** Flashcards (`alphaScope`, a scope per part, its own engine) and Write
   (`writeItems`). Letters keeps every tile and fades the ones outside the part (`markAlphaPart`,
   `.out-of-part`, opacity .3), which can still be tapped.
 - **The topic button:** the set, then the part under it in the accent colour (`.has-part`). "Vowels ·
   Short" on one line was cut to "Vowels · S…" at 390. The two lines have negative margins, so the button
   stays 52 tall on a phone (42 on a desktop) and nothing under it moves.
-- Checked headless (`alpha_parts_probe.py`, `ap_cards_probe.py`, `ap_h_probe.py`) at 390 × 664, 430 × 844
+- Checked headless (`alpha_parts_probe.py`, `ap_cards_probe.py`, `ap_h_probe.py`, `ap_tree_probe.py`) at 390 × 664, 430 × 844
   and 1280 × 800, with Largest text too. Flashcards went over 6, 8, 35 and 38 cards (Diphthongs, Before a
   final, Common, All), never a rare letter in Common. Short faded 17 tiles. Write followed. The button
   stayed the same height. No script errors.

@@ -2621,18 +2621,18 @@ const RARE_CONSONANTS = new Set([...'ฃฅฌฒฑฏฆฬฎ']);
 const inVowelSection = (i) => (c) => VOWEL_SECTIONS[i].groups.some((g) => g.includes(c.thai));
 const ALPHA_PARTS = {
   consonants: [
-    { id: 'all', label: 'All' },
-    { id: 'common', label: 'Common', has: (c) => !RARE_CONSONANTS.has(c.thai) },
+    { id: 'all', label: 'All', desc: 'Every letter' },
+    { id: 'common', label: 'Common', desc: 'Without the 9 rare and obsolete', has: (c) => !RARE_CONSONANTS.has(c.thai) },
   ],
   // The grid's sections, then by length (a shape before a final is its vowel's: vowelShort).
   vowels: [
-    { id: 'all', label: 'All' },
-    { id: 'nine', label: 'The nine', has: inVowelSection(0) },
-    { id: 'diphthongs', label: 'Diphthongs', has: inVowelSection(1) },
-    { id: 'extras', label: 'Extras', has: inVowelSection(2) },
-    { id: 'final', label: 'Before a final', has: inVowelSection(3) },
-    { id: 'short', label: 'Short', has: (c) => vowelShort(c.thai) },
-    { id: 'long', label: 'Long', has: (c) => !vowelShort(c.thai) },
+    { id: 'all', label: 'All', desc: 'Every vowel and shape' },
+    { id: 'nine', label: 'The nine', desc: 'Short and long', has: inVowelSection(0) },
+    { id: 'diphthongs', label: 'Diphthongs', desc: 'Two vowels in one', has: inVowelSection(1) },
+    { id: 'extras', label: 'Extras', desc: 'A final built in, and ฤ ฤๅ', has: inVowelSection(2) },
+    { id: 'final', label: 'Before a final', desc: 'How some vowels change', has: inVowelSection(3) },
+    { id: 'short', label: 'Short', desc: 'Every short vowel', has: (c) => vowelShort(c.thai) },
+    { id: 'long', label: 'Long', desc: 'Every long vowel', has: (c) => !vowelShort(c.thai) },
   ],
 };
 const alphaPartNow = (set = alphaSetNow()) => (ALPHA_PARTS[set] || []).find((p) => p.has && p.id === getPreferences().alphaParts?.[set]) || null;
@@ -2708,25 +2708,50 @@ function toneReason(s) {
   return `${cls}${how}: ${s.tone}.`;
 }
 
-// The set menu, under the topic button on the Alphabet's pages. Under a set with parts, a row of
-// chips, one a part (built once: buildAlphaParts).
+// The set menu, under the topic button on the Alphabet's pages. A set with parts is a heading that
+// opens and closes, its parts rows under it, as the topic picker's tree (2026-11-30, the user's call:
+// chips "look weird... more like topics"); built once (buildAlphaParts). Tones, without parts, is
+// picked by its row.
 function buildAlphaParts() {
   for (const b of els.alphaSetItems) {
-    const parts = ALPHA_PARTS[b.dataset.alphaSet];
+    const set = b.dataset.alphaSet;
+    const parts = ALPHA_PARTS[set];
     if (!parts) continue;
-    const row = Object.assign(document.createElement('div'), { className: 'alpha-part-row' });
-    row.dataset.partsFor = b.dataset.alphaSet;
-    row.setAttribute('role', 'group');
-    row.setAttribute('aria-label', `${ALPHA_SETS[b.dataset.alphaSet].label}: which`);
+    b.classList.add('has-parts');
+    b.prepend(Object.assign(document.createElement('span'), { className: 'alpha-set-caret', textContent: '▾', ariaHidden: 'true' }));
+    const list = Object.assign(document.createElement('div'), { className: 'alpha-part-list', id: `alpha-parts-${set}` });
+    list.dataset.partsFor = set;
+    list.setAttribute('role', 'group');
+    b.setAttribute('aria-controls', list.id);
     for (const p of parts) {
-      const c = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-part', textContent: p.label });
-      c.dataset.alphaPart = p.id;
-      c.setAttribute('role', 'menuitemradio');
-      c.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet, p.id));
-      row.append(c);
+      const row = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-part' });
+      row.dataset.alphaPart = p.id;
+      row.setAttribute('role', 'menuitemradio');
+      const span = (className, textContent = '') => Object.assign(document.createElement('span'), { className, textContent });
+      const main = span('alpha-part-main');
+      main.append(span('alpha-part-name', p.label), span('alpha-part-desc', p.desc || ''));
+      row.append(main, span('alpha-part-count'));
+      row.addEventListener('click', () => setAlphaSet(set, p.id));
+      list.append(row);
     }
-    b.after(row);
+    b.after(list);
   }
+}
+const showAlphaParts = (b, open) => {
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+};
+// A set's row: a heading opens or closes its parts; Tones is picked.
+function alphaSetRowTapped(b) {
+  if (!b.classList.contains('has-parts')) return setAlphaSet(b.dataset.alphaSet);
+  showAlphaParts(b, b.getAttribute('aria-expanded') !== 'true');
+  fitAlphaSetMenu();
+}
+// Within the screen, above a phone's tab bar; it scrolls when the vowels' parts are open.
+function fitAlphaSetMenu() {
+  const bar = document.querySelector('.tabs');
+  const bottom = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight;
+  els.alphaSetMenu.style.maxHeight = `${Math.max(200, bottom - els.deckButton.getBoundingClientRect().bottom - 18)}px`;
 }
 
 function toggleAlphaSets(open = els.alphaSetMenu.hidden) {
@@ -2735,18 +2760,25 @@ function toggleAlphaSets(open = els.alphaSetMenu.hidden) {
   els.deckButton.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (!open) return;
   const set = alphaSetNow();
-  els.alphaSetItems.forEach((b) => b.setAttribute('aria-checked', b.dataset.alphaSet === set ? 'true' : 'false'));
-  els.alphaSetMenu.querySelectorAll('[data-alpha-part]').forEach((b) => {
-    const s = b.closest('[data-parts-for]').dataset.partsFor;
-    b.setAttribute('aria-checked', s === set && b.dataset.alphaPart === (alphaPartNow(s)?.id || 'all') ? 'true' : 'false');
+  els.alphaSetItems.forEach((b) => {
+    b.setAttribute('aria-checked', b.dataset.alphaSet === set ? 'true' : 'false');
+    if (b.classList.contains('has-parts')) showAlphaParts(b, b.dataset.alphaSet === set); // the set in use open
+  });
+  els.alphaSetMenu.querySelectorAll('[data-alpha-part]').forEach((r) => {
+    const s = r.closest('[data-parts-for]').dataset.partsFor;
+    const part = ALPHA_PARTS[s].find((p) => p.id === r.dataset.alphaPart);
+    r.querySelector('.alpha-part-count').textContent = part.has ? alphaSets[s].cards.filter(part.has).length : alphaSets[s].cards.length;
+    r.setAttribute('aria-checked', s === set && r.dataset.alphaPart === (alphaPartNow(s)?.id || 'all') ? 'true' : 'false');
   });
   const b = els.deckButton;
   Object.assign(els.alphaSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300)}px` });
-  if (!TOUCH_SCREEN) [...els.alphaSetItems].find((x) => x.dataset.alphaSet === set)?.focus();
+  fitAlphaSetMenu();
+  const on = els.alphaSetMenu.querySelector('.alpha-part[aria-checked="true"]') || [...els.alphaSetItems].find((x) => x.dataset.alphaSet === set);
+  if (!TOUCH_SCREEN) on?.focus();
 }
 
 // A new set: both pages show it; its cards start afresh (as a new topic does on Cards).
-// A part (a chip under the set) picks the set too; the set's own row keeps its part.
+// A part (a row under the set) picks the set too.
 function setAlphaSet(set, part = null) {
   toggleAlphaSets(false);
   if (!ALPHA_SETS[set]) return;
@@ -12552,7 +12584,7 @@ function bindEvents() {
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
   els.deckButton.addEventListener('click', () => (state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
-  els.alphaSetItems.forEach((b) => b.addEventListener('click', () => setAlphaSet(b.dataset.alphaSet)));
+  els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
   buildAlphaParts();
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
