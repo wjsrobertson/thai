@@ -3569,8 +3569,8 @@ changes what counts as in it.
 The user: "the vocabulary page gets unwieldy when you have lots of topics added. I like how the page is
 laid out just now, but it doesn't work for large numbers of topics. Can we keep the 'Top xxx words'
 row but make the rest some kind of expanding tree". Most used's row stays as it was; under it
-(`vocabTree`) a card a category: ▸ or ▾, its name, how many topics, and a bar of their words
-together; open, its topics' rows (`vocabSourceRow`, unchanged: the bar, ›, Start / Continue / See)
+(`vocabTree`) a card a category: ▸ or ▾, its name and a bar of their words together (how many
+topics beside the name for an hour; the user's call: "not needed"); open, its topics' rows (`vocabSourceRow`, unchanged: the bar, ›, Start / Continue / See)
 inside it as plain rows with a hairline between, in line with the name. Word lists under "Your
 lists", last; a whole category or group gone through, a row first in its category. Categories and
 topics in the app's order, so each stays put; which are open is kept (`prefs.vocabOpen`), and going

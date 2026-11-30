@@ -10478,7 +10478,7 @@ function renderVocabHome() {
 
 // The rest of the page in a tree (2026-11-30, the user's call: "the vocabulary page gets unwieldy when
 // you have lots of topics added… keep the 'Top xxx words' row but make the rest some kind of expanding
-// tree"): a header a category (▸ or ▾, its name, how many topics, a bar of their words together), its
+// tree"): a header a category (▸ or ▾, its name, a bar of their words together), its
 // topics' rows (vocabSourceRow) under it when open; your word lists under "Your lists", last. A whole
 // category or group gone through is a row in its category, first. Categories and topics in the app's
 // order, not by when, so each stays where it was; which are open is kept (vocabOpen), and going
@@ -10518,9 +10518,9 @@ function vocabTree(known, at) {
     head.type = 'button';
     head.setAttribute('aria-expanded', String(isOpen));
     const top = el('span', 'vocab-row-top');
-    top.append(el('span', 'vp-caret', isOpen ? '▾' : '▸'), el('span', 'vocab-row-name', cat), el('span', 'vocab-cat-count', fmtCount(srcs.length)));
+    // No count of its topics (2026-11-30, the user's call: "not needed").
+    top.append(el('span', 'vp-caret', isOpen ? '▾' : '▸'), el('span', 'vocab-row-name', cat));
     top.firstChild.setAttribute('aria-hidden', 'true');
-    top.lastChild.setAttribute('aria-label', plural(srcs.length, cat === VOCAB_LISTS_CAT ? 'list' : 'topic'));
     head.append(top, vocabBar(vocabProgress([...new Set(srcs.flatMap((src) => src.words))], known)));
     head.addEventListener('click', () => {
       const now = new Set(getPreferences().vocabOpen || []);
