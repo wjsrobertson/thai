@@ -32,6 +32,10 @@
   <link rel="stylesheet" href="mobile.css" media="(max-width: 600px)" />
 </head>
 <body>
+  <!-- On a phone, a bar of the page's colour across the very top (mobile.css), so iOS 26 doesn't fade the
+       page under the status bar (2026-12-01). A real element that takes taps, not body::before: it seems
+       iOS finds a top bar by what a tap there would hit. -->
+  <div class="top-strip" aria-hidden="true"></div>
   <header class="topbar">
     <!-- "Home" was "Learn Thai" until 2026-10-08: it frees the room for a third tab, Reading. Since
          2026-10-12 it's the Home icon (the user's request), as the tabs have theirs. -->

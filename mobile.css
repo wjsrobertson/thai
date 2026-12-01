@@ -153,20 +153,25 @@ html.kb .tabs { display: none; }
 body { background: var(--bg); }
 /* The page's colour at rest too, the hairline only once scrolled (2026-12-01, the user's screenshot on
    1.0.450: the top of the row faded at rest). iOS 26 fades what's at the top of the screen unless it's
-   a solid fixed or sticky bar; see body::before below. */
+   a solid fixed or sticky bar; see .top-strip below. */
 :is(.section-bar, .dict-top, .time-top, .vocab-top) { background: var(--bg); }
 html.scrolled :is(.section-bar, .dict-top, .time-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
 /* A strip of the page's colour across the very top, under the pinned rows (2026-12-01, the user's
-   report of a black fade there). iOS 26 fades the top of the screen under the status bar, unless a
-   fixed or sticky bar of one colour is at the top, whose colour it carries up instead: the pinned rows
-   are that on the pages that have one, this on the rest (Home, Vocabulary). At first only once
-   scrolled, but the fade stayed at rest in the installed app (the user, on 1.0.449: "it's there at
-   rest too"), so it's always there. The status bar's height alone (1.0.450) wasn't enough: the
-   user's screenshot showed the fade below the status bar, over the top of the page, so iOS took that
-   for page content, not a bar. Now it's 12 below the status bar too, the stage's top padding, so it
-   covers nothing at rest; the pinned rows are solid from the start as well (above). */
-body::before {
-  content: "";
+   report of a black fade there). iOS 26 fades the top of the page under the status bar unless a solid
+   fixed or sticky bar is at the top, whose colour it carries up instead: the pinned rows are that on
+   the pages that have one, this on the rest (Home, Vocabulary).
+   - 1.0.448: only once scrolled. The fade stayed at rest in the installed app.
+   - 1.0.450: always, but the status bar's height only. Still faded: the fade was just under it, over
+     the top of the page.
+   - 1.0.451: the status bar plus 12 (the stage's top padding, so it covers nothing at rest), the pinned
+     rows solid from the start. Still faded, and the user found the pattern: "if I scroll down the list
+     pages (e.g. Phrases) and back up the fading is gone. It stays gone until I browse to home page or
+     Vocabulary". So the list pages' rows count and this didn't. It was body::before with
+     pointer-events: none; iOS seems to look for the bar by what a tap at the top would hit, which skips
+     both. Now it's a real element (.top-strip, index.html) that takes taps, and goTo nudges the scroll
+     (nudgeTopEdge), since iOS only looks again on a scroll. */
+.top-strip {
+  display: block;
   position: fixed;
   top: 0;
   left: 0;
@@ -174,7 +179,6 @@ body::before {
   z-index: 8;
   height: calc(env(safe-area-inset-top, 0px) + 12px);
   background: var(--bg);
-  pointer-events: none;
 }
 /* The consonants' and vowels' line (the hint, or the one last tapped: pickAlpha) pinned under the
    section's row too (2026-10-15, the user's requests), the two one band: the hairline under the

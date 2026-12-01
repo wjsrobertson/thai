@@ -4322,7 +4322,29 @@ function goTo(view) {
   else if (view === 'alphabet' && p.alphaPage === 'cards') setView('flashcards', { section: 'alphabet' });
   else if (view === 'classifiers' && p.clfPage === 'flashcards') goClfPage('flashcards'); // the page last on (2026-11-29)
   else setView(view);
-  if (pageNow() !== from) window.scrollTo(0, 0);
+  if (pageNow() !== from) {
+    window.scrollTo(0, 0);
+    nudgeTopEdge();
+  }
+}
+
+// iOS 26 decides whether to fade the page's top under the status bar (no solid bar there) only when it
+// scrolls: Home's or Vocabulary's state stayed on the next page till then (2026-12-01, the user: "if I
+// scroll down the list pages … and back up the fading is gone. It stays gone until I browse to home
+// page or Vocabulary"). So a new page is scrolled 1px and back, which makes it look again, where the
+// page is long enough to scroll. html.scrolled isn't touched meanwhile (markScrolled).
+let nudgingTop = false;
+function nudgeTopEdge() {
+  if (!TOUCH_SCREEN || !PHONE_LAYOUT.matches) return;
+  requestAnimationFrame(() => {
+    if (window.scrollY !== 0 || document.documentElement.scrollHeight <= window.innerHeight) return;
+    nudgingTop = true;
+    window.scrollTo(0, 1);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => { nudgingTop = false; });
+    });
+  });
 }
 
 // Which tab's page is showing: List, Cards and Read are their section's; the Alphabet's Cards page is the Alphabet's.
@@ -14070,9 +14092,10 @@ function bindEvents() {
   });
   // On a phone the pinned top rows take the page's colour once it scrolls under them (mobile.css);
   // Settings scrolls in its own box, under its search.
-  const markScrolled = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 0);
+  const markScrolled = () => { if (!nudgingTop) document.documentElement.classList.toggle('scrolled', window.scrollY > 0); };
   window.addEventListener('scroll', markScrolled, { passive: true });
   markScrolled();
+  nudgeTopEdge(); // the page the app opens on (see goTo)
   els.settingsSection.addEventListener('scroll', markSettingsScrolled, { passive: true });
   // A tap on the tab bar or the pinned row, left uncovered by the word dialog on a phone, closes it and
   // then does what it does (on pointerdown, before a tapped search box takes the focus). Time's row

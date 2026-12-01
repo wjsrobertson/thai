@@ -2173,6 +2173,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .story-actions { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .story-actions #reading-read { margin: 0; }
 .story-actions #reading-read[hidden] { display: none; }
+.top-strip { display: none; } /* a phone's only (mobile.css) */
 .pop-tr:empty { display: none; } /* a story's head has its title only */
 .word-modal .reader { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
 .word-modal .reader-tools { padding-bottom: 6px; border-bottom: 1px solid var(--border); }

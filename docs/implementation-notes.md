@@ -3774,6 +3774,14 @@ shouldn't be faded black like this at any time".
   at rest too (the hairline still only once scrolled), the strip is always the status bar plus 12 (the
   stage's top padding, so it covers nothing at rest), and the page's glow (the radial gradient) is off,
   as the solid rows cut across it with a visible edge in the themes that have one (not Black).
+- **Still there on 1.0.451.** The user found the pattern: "if I scroll down the list pages (e.g. Phrases)
+  and back up the fading is gone. It stays gone until I browse to home page or Vocabulary", and "The
+  scroll has to be on a list page - not on home or vocabulary itself". So the list pages' pinned rows
+  count as a bar and the strip on Home and Vocabulary didn't, and iOS only looks again on a scroll. The
+  strip was `body::before` with `pointer-events: none`; iOS seems to find the bar by what a tap at the
+  top would hit, which skips both. Now it's a real element, `.top-strip` (index.html, first in the
+  body), that takes taps (a tap at the top of Home hits it, headless), and `goTo` scrolls a new page 1px
+  and back (`nudgeTopEdge`, phones only, where the page can scroll; html.scrolled left alone meanwhile).
 - Checked headless (`topfade_probe.py`) at 390 × 664 and 1280 × 800: Words scrolled to 400, then Home at
   0; Home scrolled shows the strip, its colour the page's; List → Flashcards → List within Words is as it
   was (goTo isn't used there); no strip on a desktop; no script errors. The fade itself is iOS's and can't be
