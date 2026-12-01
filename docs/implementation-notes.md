@@ -3551,6 +3551,60 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Progress (2026-12-01)
+
+The user: "A progress page in More... before Settings sounds good - can you have a think about what a really
+good one might look like?", then, of the mock-up (an artifact, "Progress page mock-up"): "That looks insanely
+good. please implement as-is, as best you can". Due today was left out on purpose (the user's call: it's
+wanted, but as its own feature, later).
+
+- **Where:** More → Progress, above Settings (on a desktop, the last item). `view === 'progress'`,
+  `#progress-section`, `renderProgress` drawing its panels into `#progress-body`. One column on a phone,
+  the headline across the top and two columns from 900 wide.
+- **The headline** (`progressHeadline`): the share of everyday Thai your words make up, a curve of the most
+  used words' share in order (x on a square-root scale to 3,000), you as the dot under it, the hollow dot
+  on the line what the *top* N would make up. Then words you know, this week's new ones, the share at the
+  next milestone (100, 250, 500, 1,000…), Mark more in Vocabulary, and what the next 25 of the most used
+  you don't know would add. **frequency.json** now has each word's subtitle `counts` and the `total` of
+  every word counted (tools/frequency.py; the words and ranks unchanged). The 91% the list's words make up
+  is the ceiling: names, numbers and letters aren't in it.
+- **Known** (`progressKnown`): marked known in Vocabulary (not a phrase), or a word card whose meaning is
+  solid on Flashcards (stability of 21 days or more, `PROGRESS_SOLID`). So it can be more than Home's
+  "You know N words", which counts Vocabulary's alone. Dated by knownAt, or when it became solid.
+- **The habit** (`progressHabit`): the streak and the best in the 400 days kept; 12 weeks of days (a column
+  a week, Monday at the top, today outlined), shaded in quarters of the days' scores (answers, a story read
+  10, a minute of study 3); this week (the last 7 days) against the 7 before: answers, right, days studied;
+  where the time went this week. A day counts as studied with an answer, a story read, or 2 minutes on
+  anything but browsing.
+- **Words known over time** (`progressGrowth`): the last 12 weeks (or since the first, at least 2), the
+  biggest day's jump labelled if 15 or more. Its chart grows to fill its panel beside the habit's.
+- **Flashcards** (`progressCards`): every card with a meaning item, by stability (learning under 7 days,
+  young 7–21, solid 21+), plus your lists' cards not started as New; right in 30 days, remembered after a
+  week away (gradings 7+ days after the last), minutes a day on days studied.
+- **Words that keep slipping** (`progressSlips`): word cards missed twice or more (both directions'
+  lapses), those missed most in their last 4 answers first, 6 at most, each with its last 8 answers as dots
+  (or "missed N×" before there were any). A row opens the word. **Practise these** puts them in a list
+  "Slipping words" (made the first time; it's these words each time, the target list untouched) and opens
+  it on Flashcards.
+- **The Alphabet** (`progressAlphabet`): the 44 consonants and 38 vowels, tinted by strength; a tile opens
+  its letter's or vowel's dialog. **Tones** (`progressTones`): each tone's right answers on the Alphabet's
+  Tones flashcards (its cards' reps less lapses, both directions); the heading names the weakest when it has
+  10 answers and is 5 points behind the next. **Stories and Classifiers** (`progressMore`): stories you could
+  read now (Vocabulary's Ready, by the known words above), stories read (the last 3, each opens), and
+  classifiers solid, the Everyday ones, and the quiz's last 30 days.
+- **Kept from now** (store.daily keeps 400 days, 60 before): `wa`/`wok` (gradings a week or more after the
+  last), `v` (Vocabulary answers), `qt`/`qtok`, `qc`/`qcok` (Time's and Classifiers' quizzes), `w`/`wok`
+  (Write's checks), `sr` (stories read), `t` (seconds by part: `progressPart`, counted every 15 seconds
+  the page is in view and was touched in the last 90, or a story is read aloud; written once a minute and on
+  hiding; not on Progress or Settings). An item keeps `h` (its last 8 answers) and `solidAt`.
+  `store.storiesRead` (id → when): a story read aloud to its last line, or open 30 seconds with its last
+  line seen (`watchStoryEnd`). What's new starts from today: before, the week's mix says it's counted from
+  1 December, and "after a week away" shows – until 5 are in.
+- Checked headless (`progress_probe.py`, with `progress_seed.py`'s made-up profile) at 390 × 664 (Larger and
+  Largest), 1280 × 800, empty, and in Light: eight panels, no sideways scroll, nothing over a panel's edge;
+  a slipping word's dialog and Escape back to Progress; Practise these → Flashcards on Slipping words; a
+  letter's dialog; Mark more → Vocabulary at its top; no script errors.
+
 ## The top of the page faded on an iPhone (2026-12-01)
 
 The user, with a screenshot of Home on their iPhone: "the very top of this page is faded black. It

@@ -570,3 +570,5 @@ html.modal-open body { overflow: clip; }
 /* A Stories topic's Add all and Select into in halves, Read all across under them, as Words' (2026-11-27). */
 .list-actions.topic-actions > :is(.story-read-all, .clf-read-all) { grid-column: 1 / -1; }
 .list-actions.topic-actions > :is(.story-read-all, .clf-read-all):only-child, .list-actions.topic-actions > :first-child:nth-last-child(2) ~ :is(.story-read-all, .clf-read-all) { grid-column: auto; }
+/* Progress has no pinned row: its title keeps the gap Home's cards have from the top (2026-12-01). */
+.stage[data-view="progress"] { padding-top: 20px; }

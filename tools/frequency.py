@@ -10,7 +10,9 @@ in parts, so 2,243 of the stories' words were never asked. A word counts if a to
 story's card, an Alphabet letter or a phrase. A word with no card is skipped, as the run has nothing
 to show or say for it; so are the list's names and fragments, which have none.
 
-Each word keeps its subtitle rank, for an estimate of the words you know beyond those answered.
+Each word keeps its subtitle rank, for an estimate of the words you know beyond those answered, and
+its count, with the total of every word counted (`total`), for Progress's share of everyday Thai your
+words make up (2026-12-01).
 
     python3 -u tools/frequency.py         # after cards change; writes data/frequency.json
 """
@@ -74,19 +76,23 @@ def main():
     have = {}
     for w in sorted(card_words() - NOT_THE_WORD, key=lambda w: ' ๆ' in w):
         have[w.replace(' ๆ', 'ๆ')] = w
-    words, ranks = [], []
+    words, ranks, counts, total = [], [], [], 0
     with open(SUBS, encoding='utf-8') as f:
         header = f.readline().rstrip('\n').split('\t')
-        at_rank, at_word = header.index('rank'), header.index('word')
+        at_rank, at_word, at_count = header.index('rank'), header.index('word'), header.index('count')
         for line in f:
             cols = line.rstrip('\n').split('\t')
+            total += int(cols[at_count])
             if cols[at_word] in have:
                 words.append(have[cols[at_word]])
                 ranks.append(int(cols[at_rank]))
+                counts.append(int(cols[at_count]))
     data = {
         'source': 'research/freq/subs_cardwords.tsv (OpenSubtitles 2018 Thai, hermitdave/FrequencyWords; split keeping word cards whole)',
         'words': words,
         'ranks': ranks,
+        'counts': counts,
+        'total': total,
     }
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))

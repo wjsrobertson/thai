@@ -102,6 +102,8 @@ const els = {
   vocabTr: document.getElementById('vocab-tr'),
   vocabEn: document.getElementById('vocab-en'),
   vocabEnd: document.getElementById('vocab-end'),
+  progressSection: document.getElementById('progress-section'),
+  progressBody: document.getElementById('progress-body'),
   vocabLastText: document.getElementById('vocab-last-text'),
   vocabUndo: document.getElementById('vocab-undo'),
   vocabAnswers: document.getElementById('vocab-answers'),
@@ -610,11 +612,19 @@ function gradeItem(key, dir, g, { mode = 'recall', deckId = null, now = Date.now
   }
   // A word's en-th item unlocks once its meaning has been recalled after a gap of a day or more.
   if (dir === 'th-en' && g > 1 && prev?.last && now - prev.last >= 0.9 * DAY) it.u = 1;
+  // For Progress (2026-12-01): the last 8 answers, right (1) or not (0), for Words that keep slipping;
+  // when it first became solid (PROGRESS_SOLID days), for Words known over time.
+  it.h = ((prev?.h || '') + (g > 1 ? '1' : '0')).slice(-8);
+  if (!it.solidAt && (it.s || 0) >= PROGRESS_SOLID) it.solidAt = now;
   const store = loadStore();
   (store.items ||= {})[itemKey] = it;
   const day = dayLog(store, now);
   day.g = (day.g || 0) + 1;
   if (g > 1) day.ok = (day.ok || 0) + 1;
+  if (prev?.last && now - prev.last >= 7 * DAY) { // remembered after a week away (Progress)
+    day.wa = (day.wa || 0) + 1;
+    if (g > 1) day.wok = (day.wok || 0) + 1;
+  }
   if (!prev) {
     day.n = (day.n || 0) + 1;
     if (deckId) (day.nd ||= {})[deckId] = (day.nd?.[deckId] || 0) + 1;
@@ -636,14 +646,18 @@ function endOfStudyDay(ts = Date.now()) {
 }
 
 // Today's counters in store.daily (g gradings, ok correct, n new items, nd new per deck; rv, due
-// reviews done, until Review's daily maximum went on 2026-10-08). Keeps the last 60 days.
+// reviews done, until Review's daily maximum went on 2026-10-08). Keeps the last 400 days (60 till
+// 2026-12-01, when Progress's streak and calendar came). Progress's own (bumpDay, noteStudyTime):
+// wa/wok gradings a week or more after the last and those right, v Vocabulary answers, qt/qtok and
+// qc/qcok Time's and Classifiers' quiz answers and those right, w/wok Write's checks, sr stories read,
+// t seconds by part ({ cards, vocab, stories, quiz, write, other }).
 function dayLog(store, now = Date.now()) {
   store.daily ||= {};
   const key = dayKey(now);
   if (!store.daily[key]) {
     store.daily[key] = {};
     const keys = Object.keys(store.daily);
-    for (const old of keys.slice(0, Math.max(0, keys.length - 60))) delete store.daily[old];
+    for (const old of keys.slice(0, Math.max(0, keys.length - 400))) delete store.daily[old];
   }
   return store.daily[key];
 }
@@ -3558,6 +3572,7 @@ async function checkWrite() {
       : { pass: false, text: 'Needs the handwriting model: try online' };
     els.writeFeedback.dataset.score = JSON.stringify(r.detail || {}); // for tuning
     write.result = { pass: r.pass, missed: new Uint8Array(WRITE_N * WRITE_N) };
+    bumpDay('w', r.pass); // Progress
     els.writeFeedback.className = 'write-feedback ' + (r.pass ? 'good' : 'bad');
     els.writeFeedback.textContent = r.text;
     drawWritePad();
@@ -3608,6 +3623,7 @@ async function checkWrite() {
     text = pass ? '✓ Well done' : missed && off ? 'Trace the red parts; keep to the letter' : missed ? 'Trace the red parts too' : 'Keep your line on the letter';
   }
   write.result = { pass, missed: score.missed, on: score.on, cov: score.cov, f1: score.f1 };
+  bumpDay('w', pass); // Progress
   els.writeFeedback.className = 'write-feedback ' + (pass ? 'good' : 'bad');
   els.writeFeedback.textContent = text;
   drawWritePad();
@@ -4382,6 +4398,8 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'dictionary') renderDictionary();
   els.timeSection.hidden = view !== 'time';
   if (view === 'time') renderTimeSection();
+  els.progressSection.hidden = view !== 'progress';
+  if (view === 'progress') renderProgress();
   els.clfSection.hidden = view !== 'classifiers';
   if (clfData) paintClfSwitch();
   if (view === 'classifiers') renderClf();
@@ -7290,6 +7308,7 @@ function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   state.readingId = d.id;
   loadWordTimings();
   renderReader(d);
+  watchStoryEnd(d.id);
   const actions = popEl('div', 'story-actions');
   els.readingRead.hidden = false;
   actions.append(els.readingRead, storySaveButton(d));
@@ -7458,6 +7477,7 @@ async function readStories(btn, from = null) {
           rows[i].scrollIntoView({ block: 'nearest', behavior: SCROLL_BEHAVIOR() });
           await speakAndWait(rows[i].querySelector('.reader-play').dataset.say, 'th');
           if (token !== run.token) return;
+          if (i === rows.length - 1) markStoryRead(id); // read to its end (Progress)
           await wait(STORY_LINE_PAUSE);
         }
       }
@@ -9609,6 +9629,7 @@ function answerTime(i) {
   if (!quiz || quiz.picked !== null) return;
   quiz.picked = i;
   const right = quiz.options[i].h === quiz.q.h;
+  bumpDay('qt', right); // Progress
   if (!right && !quiz.comebacks.some((c) => c.h === quiz.q.h && c.m === quiz.q.m)) quiz.comebacks.push({ ...quiz.q, in: 3 });
   renderTimeQuiz();
   if (quiz.dir !== 'listen' && timeSaysOnChange()) speak(timePhrase(quiz.q.h, quiz.q.m).th);
@@ -10281,6 +10302,7 @@ function answerClf(i) {
   if (!quiz || quiz.picked !== null) return;
   quiz.picked = i;
   const right = quiz.options[i] === quiz.q.clf.thai;
+  bumpDay('qc', right); // Progress
   quiz.asked += 1;
   if (right) quiz.right += 1;
   else if (!quiz.comebacks.some((c) => c.n === quiz.q)) quiz.comebacks.push({ n: quiz.q, in: 3 });
@@ -10542,6 +10564,597 @@ function vocabTotals() {
     else words += 1;
   }
   return { words, phrases, answered };
+}
+
+// ---------- Progress (2026-12-01) ----------
+// The user's call: "A progress page in More... before Settings", then, of the mock-up (the Progress
+// page mock-up artifact), "That looks insanely good. please implement as-is, as best you can". One page
+// of panels from what the app keeps: how much everyday Thai your words cover (the headline), the habit
+// (streak, 12 weeks of days, this week against last, where the time went), words known over time,
+// flashcards by how well they're held, the words that keep slipping, the Alphabet's letters, the
+// tones, stories and classifiers. What it needed and the app didn't keep (store.daily's own counters,
+// an item's last answers and when it became solid, stories read) is kept from 2026-12-01.
+
+const PROGRESS_SOLID = 21; // days of stability: "remembered for 3 weeks or more"
+const PROGRESS_YOUNG = 7;
+const PROGRESS_DAYS = 84;  // the calendar's and the chart's 12 weeks
+// Where the time went: the parts of the app, by what's on screen (progressPart).
+const PROGRESS_PARTS = [
+  ['cards', 'Flashcards', 'var(--accent)'], ['vocab', 'Vocabulary', 'var(--good)'], ['stories', 'Stories', 'var(--easy)'],
+  ['quiz', 'Quizzes', 'var(--tone-high)'], ['write', 'Write', 'var(--again)'], ['other', 'Lists and browsing', 'var(--muted)'],
+];
+
+// A counter in today's log, and its right ones (store.daily: dayLog).
+function bumpDay(field, ok = null) {
+  const store = loadStore();
+  const day = dayLog(store);
+  day[field] = (day[field] || 0) + 1;
+  if (ok) day[`${field}ok`] = (day[`${field}ok`] || 0) + 1;
+  saveStore(store);
+}
+
+// A story read: aloud to its last line (readStories), or open half a minute with its last line seen
+// (watchStoryEnd). Each story once a day in the log; store.storiesRead keeps when each was last read.
+function markStoryRead(id) {
+  const store = loadStore();
+  const last = store.storiesRead?.[id];
+  (store.storiesRead ||= {})[id] = Date.now();
+  if (!last || dayKey(last) !== dayKey()) {
+    const day = dayLog(store);
+    day.sr = (day.sr || 0) + 1;
+  }
+  saveStore(store);
+}
+let storyWatch = null; // { id, at, seen, io }
+function watchStoryEnd(id) {
+  storyWatch?.io.disconnect();
+  const rows = els.readerLines.querySelectorAll('.reader-line');
+  const lastRow = rows[rows.length - 1];
+  if (!lastRow) return void (storyWatch = null);
+  const w = { id, at: Date.now(), seen: false, io: null };
+  w.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) w.seen = true; });
+  w.io.observe(lastRow);
+  storyWatch = w;
+}
+function checkStoryWatch() {
+  const w = storyWatch;
+  if (!w || !w.seen || Date.now() - w.at < 30 * 1000) return;
+  if (storyShown() && state.readingId === w.id) markStoryRead(w.id);
+  w.io.disconnect();
+  storyWatch = null;
+}
+
+// Time spent, by part: every 15 seconds the page is in view and was touched in the last 90 (or a story
+// is being read aloud), 15 seconds to what's on screen. Kept in memory and written once a minute, and
+// when the page is hidden.
+const PROGRESS_TICK = 15;
+let lastTouch = 0;
+let studyPending = {};
+function progressPart() {
+  if (storyShown() || state.storyReading.active) return 'stories';
+  if (state.vocabRun || state.view === 'vocab') return 'vocab';
+  if (state.view === 'flashcards') return 'cards';
+  if (state.view === 'alphabet' && getPreferences().alphaPage === 'write') return 'write';
+  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz')) return 'quiz';
+  if (state.view === 'reading') return 'stories';
+  return 'other';
+}
+function noteStudyTime() {
+  checkStoryWatch();
+  if (document.visibilityState !== 'visible') return;
+  if (Date.now() - lastTouch > 90 * 1000 && !state.storyReading.active) return;
+  if (state.view === 'progress' || state.settingsOpen) return; // looking at the numbers isn't studying
+  const part = progressPart();
+  studyPending[part] = (studyPending[part] || 0) + PROGRESS_TICK;
+}
+function flushStudyTime() {
+  if (!Object.keys(studyPending).length) return;
+  const store = loadStore();
+  const day = dayLog(store);
+  day.t ||= {};
+  for (const [part, sec] of Object.entries(studyPending)) day.t[part] = (day.t[part] || 0) + sec;
+  studyPending = {};
+  saveStore(store);
+}
+function bindProgress() {
+  const touch = () => { lastTouch = Date.now(); };
+  for (const type of ['pointerdown', 'keydown', 'wheel', 'touchmove']) document.addEventListener(type, touch, { capture: true, passive: true });
+  setInterval(noteStudyTime, PROGRESS_TICK * 1000);
+  setInterval(flushStudyTime, 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushStudyTime(); });
+  window.addEventListener('pagehide', flushStudyTime);
+}
+
+// ----- the numbers -----
+
+// The days of the log from `n - 1` days ago to today, oldest first: { key, ts, d } (d the counters, or {}).
+function progressDays(n, daily = loadStore().daily || {}) {
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const ts = Date.now() - i * DAY;
+    const key = dayKey(ts);
+    out.push({ key, ts, d: daily[key] || {} });
+  }
+  return out;
+}
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0);
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.wok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0)];
+const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
+// A day studied: an answer, a story read, or two minutes on anything but browsing.
+const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
+// How much: answers, with a story read worth 10 and a minute of study 3.
+const dayScore = (d) => dayAnswers(d) + 10 * (d.sr || 0) + Math.round((daySeconds(d) - (d.t?.other || 0)) / 20);
+
+function progressStreaks() {
+  const days = progressDays(400);
+  let best = 0;
+  let run = 0;
+  for (const { d } of days) {
+    run = dayStudied(d) ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  // Now: up to today, or up to yesterday while today has nothing yet.
+  let now = 0;
+  for (let i = days.length - (dayStudied(days[days.length - 1].d) ? 1 : 2); i >= 0 && dayStudied(days[i].d); i--) now += 1;
+  return { now, best };
+}
+
+// The words you know: marked known in Vocabulary, or a word's card solid on Flashcards (its meaning
+// remembered for PROGRESS_SOLID days or more). Thai -> when (knownAt, or when it became solid).
+function progressKnown() {
+  const store = loadStore();
+  const index = vocabIndex();
+  const out = new Map();
+  for (const [thai, k] of Object.entries(store.known || {})) {
+    if (k === 1 && !index.get(thai)?.phrase) out.set(thai, store.knownAt?.[thai] || 0);
+  }
+  for (const [ik, it] of Object.entries(store.items || {})) {
+    if (!ik.endsWith('##th-en') || (it.s || 0) < PROGRESS_SOLID || ik.startsWith('abc:')) continue;
+    const key = ik.slice(0, -7);
+    const card = state.cardIndex.get(key)?.card;
+    if (!card || isPhraseCard(card) || out.has(card.thai)) continue;
+    out.set(card.thai, it.solidAt || it.last || 0);
+  }
+  return out;
+}
+
+// A card's strength by its meaning's item: 0 not yet, 1 learning, 2 young, 3 solid.
+const strengthOf = (it) => (!it ? 0 : (it.s || 0) >= PROGRESS_SOLID ? 3 : (it.s || 0) >= PROGRESS_YOUNG ? 2 : 1);
+
+// ----- the page -----
+
+const pEl = (tag, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const svgEsc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const progressObservers = [];
+// A chart drawn at its box's size, again when that changes.
+function progressFig(cls, label, draw) {
+  const fig = pEl('div', `pg-fig ${cls}`);
+  fig.setAttribute('role', 'img');
+  fig.setAttribute('aria-label', label);
+  const ro = new ResizeObserver(() => { if (fig.clientWidth) fig.innerHTML = draw(fig.clientWidth, fig.clientHeight); });
+  ro.observe(fig);
+  progressObservers.push(ro);
+  return fig;
+}
+function progressPanel(title, cls = '') {
+  const p = pEl('section', `pg-panel ${cls}`.trim());
+  p.append(pEl('h2', 'pg-title', title));
+  return p;
+}
+const pgFact = (big, small, extra = null) => {
+  const f = pEl('div', 'pg-fact');
+  f.append(pEl('b', '', big), pEl('span', '', small));
+  if (extra) f.append(extra);
+  return f;
+};
+// A change against last week: ↑ 38 in green, ↓ 5 in the muted grey.
+const pgChange = (n, unit = '') => (n ? pEl('span', n > 0 ? 'pg-up' : 'pg-down', `${n > 0 ? '↑' : '↓'} ${fmtCount(Math.abs(n))}${unit}`) : null);
+
+async function renderProgress() {
+  progressObservers.splice(0).forEach((ro) => ro.disconnect());
+  flushStudyTime();
+  const box = els.progressBody;
+  if (!vocabFreq) await loadVocabFreq();
+  if (!clfData) await loadClf();
+  if (state.view !== 'progress') return;
+  const known = progressKnown();
+  // Paired by height for a wide screen's two columns: the habit with the chart (which grows to fit),
+  // the flashcards with the tones, the slipping words with the Alphabet.
+  const panels = [progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressMore(known)];
+  box.replaceChildren(...panels.filter(Boolean));
+}
+
+// How much everyday Thai your words make up: each word's share of the words in the subtitles
+// (frequency.json's counts), summed over those you know; the curve is the most used words', in order.
+function progressHeadline(known) {
+  const p = pEl('section', 'pg-panel pg-wide pg-hero');
+  const f = vocabFreq;
+  const text = pEl('div', 'pg-hero-text');
+  const n = known.size;
+  const weekAgo = Date.now() - 7 * DAY;
+  const thisWeek = [...known.values()].filter((t) => t >= weekAgo).length;
+  if (!f?.counts) { // no counts (an old copy of the file): the count alone
+    text.append(pEl('div', 'pg-big', fmtCount(n)), pEl('p', 'pg-lead', `${n === 1 ? 'word' : 'words'} you know`));
+    p.append(text);
+    return p;
+  }
+  const cum = [];
+  let run = 0;
+  for (const c of f.counts) cum.push((run += c));
+  const share = (k) => (k ? cum[Math.min(k, cum.length) - 1] / f.total : 0);
+  let mine = 0;
+  f.words.forEach((w, i) => { if (known.has(w)) mine += f.counts[i]; });
+  const cover = mine / f.total;
+  const big = pEl('div', 'pg-big', `${Math.round(cover * 100)}%`);
+  big.append(pEl('small', '', 'of everyday Thai'));
+  const lead = n
+    ? `Your ${plural(n, 'word')} make up ${Math.round(cover * 100)} of every 100 words said in Thai films and TV.`
+    : 'Mark the words you know in Vocabulary, and this is how much of everyday Thai they make up.';
+  const next = [100, 250, 500, 1000, 2000, 3000, 5000].find((m) => m > n) || f.words.length;
+  const facts = pEl('div', 'pg-facts');
+  facts.append(pgFact(fmtCount(n), n === 1 ? 'word you know' : 'words you know'), pgFact(`+${fmtCount(thisWeek)}`, 'this week'),
+    pgFact(`${Math.round(share(next) * 100)}%`, `at ${fmtCount(next)} words`));
+  const go = pEl('button', 'pg-btn pg-fill', 'Mark more in Vocabulary');
+  go.type = 'button';
+  go.addEventListener('click', () => goTo('vocab'));
+  // The next 25 of the most used you don't know yet: what they'd add.
+  let add = 0;
+  let taken = 0;
+  for (let i = 0; i < f.words.length && taken < 25; i++) if (!known.has(f.words[i])) { add += f.counts[i]; taken += 1; }
+  text.append(big, pEl('p', 'pg-lead', lead), facts, go,
+    pEl('p', 'pg-note', `The next 25 of the most used add about ${(add / f.total * 100).toFixed(1)}%. Rarer words add less.`));
+  const top = Math.min(3000, f.words.length);
+  const best = share(n);
+  const fig = progressFig('pg-curve', `How much of everyday Thai the most used words make up: ${Math.round(share(100) * 100)}% at 100 words, ${Math.round(share(1000) * 100)}% at 1,000. You: ${fmtCount(n)} words, ${Math.round(cover * 100)}%.`, (W, H) => {
+    const m = { l: 42, r: 16, t: 18, b: 28 };
+    const x = (k) => m.l + Math.sqrt(Math.min(k, top) / top) * (W - m.l - m.r);
+    const y = (v) => H - m.b - v * (H - m.t - m.b);
+    let line = `M${x(0)},${y(0)}`;
+    for (let k = 10; k <= top; k += k < 200 ? 10 : 25) line += `L${x(k).toFixed(1)},${y(share(k)).toFixed(1)}`;
+    const ticks = (W < 520 ? [100, 500, 1000, 3000] : [100, 500, 1000, 2000, 3000]).filter((k) => k <= top)
+      .map((k) => `<text x="${x(k)}" y="${H - 8}" text-anchor="middle">${fmtCount(k)}</text><line x1="${x(k)}" x2="${x(k)}" y1="${y(0)}" y2="${y(0) + 4}" class="pg-axis"/>`).join('');
+    const grid = [0.25, 0.5, 0.75, 1].map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="pg-gl"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join('');
+    const ms = 1000;
+    const you = n ? `<line x1="${x(n)}" x2="${x(n)}" y1="${y(0)}" y2="${y(cover)}" class="pg-you-line"/>
+      <circle cx="${x(n)}" cy="${y(best)}" r="4" class="pg-ring"/>
+      <circle cx="${x(n)}" cy="${y(cover)}" r="8" class="pg-you"/>
+      <text x="${x(n) + (x(n) > W * 0.6 ? -12 : 12)}" y="${y(cover) + 20}" text-anchor="${x(n) > W * 0.6 ? 'end' : 'start'}" class="pg-strong">You: ${svgEsc(plural(n, 'word'))}, ${Math.round(cover * 100)}%</text>` : '';
+    const mark = n < ms && top >= ms ? `<circle cx="${x(ms)}" cy="${y(share(ms))}" r="5" class="pg-ring pg-ring-ink"/><text x="${x(ms)}" y="${y(share(ms)) - 12}" text-anchor="middle" class="pg-ink">1,000 words: ${Math.round(share(ms) * 100)}%</text>` : '';
+    return `<svg aria-hidden="true">${grid}<path d="${line}L${x(top)},${y(0)}L${x(0)},${y(0)}Z" class="pg-area"/><path d="${line}" class="pg-line"/>
+      ${you}${mark}<text x="${W - m.r}" y="${y(0.3)}" text-anchor="end">the most used words, in order</text>
+      ${ticks}<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" class="pg-axis"/></svg>`;
+  });
+  p.append(text, fig);
+  return p;
+}
+
+// The habit: the streak, 12 weeks of days, this week against last, where the time went.
+function progressHabit() {
+  const { now, best } = progressStreaks();
+  const p = progressPanel(now ? `${plural(now, 'day')} in a row` : 'Days studied');
+  const streak = pEl('div', 'pg-streak');
+  streak.append(pEl('b', '', String(now)), pEl('span', '', `${now === 1 ? 'day' : 'days'} · your best is ${fmtCount(best)}`));
+  // The calendar: 12 weeks, Monday at the top, a column a week, today outlined.
+  const days = progressDays(PROGRESS_DAYS + 6);
+  const todayDow = (new Date(Date.now() - DAY_ROLLOVER_HOURS * HOUR).getDay() + 6) % 7; // Monday 0
+  const cells = days.slice(days.length - (PROGRESS_DAYS - 7 + todayDow + 1)); // whole weeks up to today's
+  const scores = cells.map(({ d }) => dayScore(d)).filter((v) => v > 0).sort((a, b) => a - b);
+  const q = (f) => scores[Math.floor(f * (scores.length - 1))] || 1;
+  const cuts = [q(0.25), q(0.5), q(0.75)];
+  const level = (v) => (v <= 0 ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4);
+  const cal = pEl('div', 'pg-cal');
+  const dows = pEl('div', 'pg-cal-days');
+  for (const t of ['M', '', 'W', '', 'F', '', 'S']) dows.append(pEl('span', '', t));
+  const grid = pEl('div', 'pg-cal-grid');
+  cells.forEach(({ ts, d }, i) => {
+    const c = pEl('i', `pg-l${level(dayScore(d))}${i === cells.length - 1 ? ' today' : ''}`);
+    const a = dayAnswers(d);
+    const mins = Math.round(daySeconds(d) / 60);
+    c.title = `${new Date(ts - DAY_ROLLOVER_HOURS * HOUR).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}: ${a || mins || d.sr ? [a && plural(a, 'answer'), mins && `${mins} min`, d.sr && plural(d.sr, 'story')].filter(Boolean).join(', ') : 'nothing'}`;
+    grid.append(c);
+  });
+  cal.append(dows, grid);
+  const legend = pEl('div', 'pg-legend');
+  legend.append('Less', ...[0, 1, 2, 3, 4].map((l) => pEl('i', `pg-l${l}`)), 'More');
+  // This week (the last 7 days) against the 7 before.
+  const two = progressDays(14);
+  const sum = (arr, fn) => arr.reduce((a, { d }) => a + fn(d), 0);
+  const [prev, cur] = [two.slice(0, 7), two.slice(7)];
+  const answers = sum(cur, dayAnswers);
+  const rightOf = (arr) => { const r = arr.map(({ d }) => dayRight(d)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]); return r[1] ? pctOf(r[0], r[1]) : null; };
+  const [rNow, rPrev] = [rightOf(cur), rightOf(prev)];
+  const week = pEl('div', 'pg-week');
+  week.append(pgFact(fmtCount(answers), 'answers this week', pgChange(answers - sum(prev, dayAnswers))),
+    pgFact(rNow == null ? '–' : `${rNow}%`, 'right', rNow != null && rPrev != null ? pgChange(rNow - rPrev, '%') : null),
+    pgFact(`${cur.filter(({ d }) => dayStudied(d)).length} of 7`, 'days studied'));
+  // Where the time went this week.
+  const secs = PROGRESS_PARTS.map(([k]) => sum(cur, (d) => d.t?.[k] || 0));
+  const all = secs.reduce((a, b) => a + b, 0);
+  const mixNodes = [];
+  if (all >= 60) {
+    const mix = pEl('div', 'pg-mix');
+    const keys = pEl('div', 'pg-keys');
+    PROGRESS_PARTS.forEach(([, label, colour], i) => {
+      if (!secs[i]) return;
+      const seg = pEl('i');
+      seg.style.width = `${(secs[i] / all) * 100}%`;
+      seg.style.background = colour;
+      mix.append(seg);
+      const k = pEl('span', '', `${label} ${Math.max(1, Math.round(secs[i] / 60))} min`);
+      const dot = pEl('i');
+      dot.style.background = colour;
+      k.prepend(dot);
+      keys.append(k);
+    });
+    mixNodes.push(mix, keys);
+  } else mixNodes.push(pEl('p', 'pg-note', 'Where your time goes is counted from 1 December 2026: it shows here once there are a few minutes.'));
+  p.append(streak, cal, legend, week, ...mixNodes);
+  return p;
+}
+
+// Words known over time: the last 12 weeks (or since the first), each word on the day it became known.
+function progressGrowth(known) {
+  const times = [...known.values()].filter(Boolean).sort((a, b) => a - b);
+  const p = progressPanel('Words known');
+  if (!known.size) {
+    p.append(pEl('p', 'pg-note', 'Mark words you know in Vocabulary, or learn them on Flashcards, and they climb here.'));
+    return p;
+  }
+  const start = Math.max(Date.now() - (PROGRESS_DAYS - 1) * DAY, Math.min(times[0] || Date.now(), Date.now() - 13 * DAY));
+  const days = Math.round((Date.now() - start) / DAY) + 1;
+  const counts = [];
+  let at = 0;
+  const undated = known.size - times.length;
+  for (let i = 0; i < days; i++) {
+    const end = endOfStudyDay(start + i * DAY);
+    while (at < times.length && times[at] < end) at += 1;
+    counts.push(undated + at);
+  }
+  const gain = counts[counts.length - 1] - counts[0];
+  p.querySelector('h2').textContent = gain > 0 ? `Words known: up ${fmtCount(gain)} in ${days >= PROGRESS_DAYS ? '12 weeks' : plural(Math.ceil(days / 7), 'week')}` : 'Words known';
+  let jump = 0;
+  for (let i = 1; i < counts.length; i++) if (counts[i] - counts[i - 1] > counts[jump] - (counts[jump - 1] ?? counts[jump])) jump = i;
+  const jumpBy = jump ? counts[jump] - counts[jump - 1] : 0;
+  const dayName = (i) => new Date(start + i * DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const top = Math.max(10, counts[counts.length - 1]);
+  const step = [10, 25, 50, 100, 250, 500, 1000, 2500].find((s) => top / s <= 5) || 5000;
+  p.append(progressFig('pg-growth', `Words known, from ${fmtCount(counts[0])} on ${dayName(0)} to ${fmtCount(counts[counts.length - 1])} today.`, (W, H) => {
+    const m = { l: 42, r: 46, t: 22, b: 26 };
+    const x = (i) => m.l + (i / Math.max(1, days - 1)) * (W - m.l - m.r);
+    const y = (v) => H - m.b - (v / (top * 1.1)) * (H - m.t - m.b);
+    const line = counts.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    const grid = [];
+    for (let v = step; v <= top * 1.1; v += step) grid.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="pg-gl"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmtCount(v)}</text>`);
+    const mid = Math.round((days - 1) / 2);
+    const xs = [[0, dayName(0), 'start'], [mid, dayName(mid), 'middle'], [days - 1, 'Today', 'end']].map(([i, t, a]) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${a}">${t}</text>`).join('');
+    const last = counts[counts.length - 1];
+    const note = jumpBy >= 15 && jump < days - 2 ? `<text x="${x(jump) - 6}" y="${y(counts[jump]) - 10}" text-anchor="end" class="pg-ink">+${fmtCount(jumpBy)} on ${dayName(jump)}</text>` : '';
+    return `<svg aria-hidden="true">${grid.join('')}<path d="${line}L${x(days - 1)},${y(0)}L${x(0)},${y(0)}Z" class="pg-area pg-good"/><path d="${line}" class="pg-line pg-good"/>
+      <circle cx="${x(days - 1)}" cy="${y(last)}" r="5" class="pg-dot-good"/><text x="${x(days - 1) + 8}" y="${y(last) + 4}" class="pg-strong">${fmtCount(last)}</text>
+      ${note}<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" class="pg-axis"/>${xs}</svg>`;
+  }), pEl('p', 'pg-note', 'Words you’ve marked known in Vocabulary, and flashcards you’ve remembered for 3 weeks or more.'));
+  return p;
+}
+
+// Flashcards by how well they're held (the meaning's item): new (in your lists, not started), learning
+// (under a week), young (1–3 weeks), solid (3 weeks or more); and how they've gone.
+function progressCards() {
+  const store = loadStore();
+  const items = store.items || {};
+  const n = [0, 0, 0, 0];
+  for (const [ik, it] of Object.entries(items)) if (ik.endsWith('##th-en')) n[strengthOf(it)] += 1;
+  const listed = new Set((store.lists || []).flatMap((l) => l.words || []));
+  for (const k of listed) if (!items[itemKeyOf(k, 'th-en')]) n[0] += 1;
+  const total = n.reduce((a, b) => a + b, 0);
+  const p = progressPanel(total ? `Flashcards: ${fmtCount(n[3])} solid of ${fmtCount(total)}` : 'Flashcards');
+  if (!total) {
+    p.append(pEl('p', 'pg-note', 'Cards you go through on Flashcards show here, by how well you remember them.'));
+    return p;
+  }
+  const names = [['New', 'pg-s0', ''], ['Learning', 'pg-s1', ' (under a week)'], ['Young', 'pg-s2', ' (1–3 weeks)'], ['Solid', 'pg-s3', ' (3 weeks +)']];
+  const bar = pEl('div', 'pg-stack');
+  const keys = pEl('div', 'pg-keys');
+  names.forEach(([label, cls, more], i) => {
+    if (!n[i]) return;
+    const seg = pEl('div', cls, n[i] / total > 0.07 ? fmtCount(n[i]) : '');
+    seg.style.width = `${(n[i] / total) * 100}%`;
+    seg.title = `${label}: ${fmtCount(n[i])}`;
+    bar.append(seg);
+    const k = pEl('span', '', `${label}${more}`);
+    k.prepend(pEl('i', cls));
+    keys.append(k);
+  });
+  const month = progressDays(30);
+  const s = (f) => month.reduce((a, { d }) => a + (d[f] || 0), 0);
+  const studied = month.filter(({ d }) => daySeconds(d)).length;
+  const mins = studied ? Math.round(month.reduce((a, { d }) => a + daySeconds(d), 0) / 60 / studied) : null;
+  const week = pEl('div', 'pg-week');
+  week.append(pgFact(s('g') ? `${pctOf(s('ok'), s('g'))}%` : '–', 'right, 30 days'),
+    pgFact(s('wa') >= 5 ? `${pctOf(s('wok'), s('wa'))}%` : '–', 'remembered after a week away'),
+    pgFact(mins == null ? '–' : `${mins} min`, 'a day, on average'));
+  p.append(bar, keys, week);
+  return p;
+}
+
+// The words you've missed most (both directions' lapses), those still slipping first; their last 8
+// answers as dots. Practise these: them in a list of their own, on Flashcards.
+const SLIP_LIST = 'Slipping words';
+function progressSlips() {
+  const items = loadStore().items || {};
+  const byKey = new Map();
+  for (const [ik, it] of Object.entries(items)) {
+    const [key, dir] = ik.split('##');
+    if (key.startsWith('abc:') || !(it.lapses > 0)) continue;
+    const card = state.cardIndex.get(key)?.card;
+    if (!card || isPhraseCard(card)) continue;
+    const e = byKey.get(key) || { key, card, lapses: 0, h: '', last: 0 };
+    e.lapses += it.lapses;
+    if ((it.last || 0) > e.last || dir === 'th-en') { e.h = it.h || e.h; e.last = Math.max(e.last, it.last || 0); }
+    byKey.set(key, e);
+  }
+  const slipping = (e) => (e.h ? (e.h.slice(-4).match(/0/g) || []).length : 1);
+  const list = [...byKey.values()].filter((e) => e.lapses >= 2)
+    .sort((a, b) => slipping(b) - slipping(a) || b.lapses - a.lapses || b.last - a.last).slice(0, 6);
+  const p = progressPanel('Words that keep slipping');
+  if (!list.length) {
+    p.append(pEl('p', 'pg-note', 'None yet: words you miss on Flashcards more than once show here.'));
+    return p;
+  }
+  for (const e of list) {
+    const row = pEl('button', 'pg-slip');
+    row.type = 'button';
+    const th = pEl('span', 'pg-slip-th', e.card.thai);
+    th.lang = 'th';
+    const en = pEl('span', 'pg-slip-en'); // its transliteration over its meaning
+    en.append(pEl('em', '', e.card.translit || ''), pEl('span', '', e.card.english));
+    const dots = pEl('span', 'pg-dots');
+    if (e.h) for (const ch of e.h) dots.append(pEl('i', ch === '1' ? '' : 'x'));
+    else dots.append(pEl('span', 'pg-missed', `missed ${e.lapses}×`));
+    row.append(th, en, dots);
+    row.title = `${e.card.thai}: missed ${plural(e.lapses, 'time')}`;
+    row.addEventListener('click', () => showWordPop(row, e.card));
+    p.append(row);
+  }
+  const go = pEl('button', 'pg-btn', `Practise these ${list.length}`);
+  go.type = 'button';
+  go.addEventListener('click', () => practiseSlips(list.map((e) => e.key)));
+  p.append(pEl('p', 'pg-note', list.some((e) => e.h) ? 'The last answers for each, oldest first: green right, red missed.' : 'How often each was missed on Flashcards.'), go);
+  return p;
+}
+// Into the list "Slipping words" (made the first time, emptied first after: it's these words), shown on
+// Flashcards. Your target list stays as it was.
+function practiseSlips(keys) {
+  const store = loadStore();
+  let list = (store.lists || []).find((l) => l.name === SLIP_LIST && l.kind !== 'phrases');
+  if (!list) {
+    list = { id: newListId(), name: SLIP_LIST, words: [] };
+    (store.lists ||= []).push(list);
+  }
+  list.words = [...keys];
+  saveStore(store);
+  setView('flashcards', { section: 'words' });
+  selectDeck(listScopeId(list.id));
+  window.scrollTo(0, 0);
+  toast(`In your list “${SLIP_LIST}”`);
+}
+
+// The Alphabet's letters, each tinted by how well it's held (its meaning's item).
+function progressAlphabet() {
+  const items = loadStore().items || {};
+  const tint = (c) => strengthOf(items[itemKeyOf(cardKey(c), 'th-en')]);
+  const cons = alphaSets.consonants?.cards || [];
+  const solid = cons.filter((c) => tint(c) === 3).length;
+  const p = progressPanel(`Alphabet: ${fmtCount(solid)} of ${cons.length} consonants solid`);
+  const grid = (cards, cls) => {
+    const g = pEl('div', `pg-tiles ${cls}`);
+    for (const c of cards) {
+      const t = pEl('button', `pg-s${tint(c)}`, c.thai);
+      t.type = 'button';
+      t.lang = 'th';
+      t.title = `${c.thai}: ${['not started', 'learning', 'young', 'solid'][tint(c)]}`;
+      t.addEventListener('click', () => (cls === 'pg-vowels' ? showVowelPop(t, c) : showLetterPop(t, c)));
+      g.append(t);
+    }
+    return g;
+  };
+  const keys = pEl('div', 'pg-keys');
+  ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
+  p.append(grid(cons, 'pg-cons'), grid(alphaSets.vowels?.cards || [], 'pg-vowels'), keys);
+  return p;
+}
+
+// Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways).
+function progressTones() {
+  addToneDrill();
+  const items = loadStore().items || {};
+  const TONES = [['mid', 'Mid'], ['low', 'Low'], ['falling', 'Falling'], ['high', 'High'], ['rising', 'Rising']];
+  const by = Object.fromEntries(TONES.map(([t]) => [t, { reps: 0, miss: 0 }]));
+  for (const c of alphaSets.tones?.cards || []) {
+    const t = by[toneOfTranslit(c.translit)];
+    if (!t) continue;
+    for (const dir of ['th-en', 'en-th']) {
+      const it = items[itemKeyOf(cardKey(c), dir)];
+      if (!it) continue;
+      t.reps += it.reps || 0;
+      t.miss += it.lapses || 0;
+    }
+  }
+  const rate = (t) => (t.reps ? Math.max(0, 1 - t.miss / t.reps) : null);
+  const rated = TONES.filter(([t]) => by[t].reps >= 10);
+  const weakest = rated.sort((a, b) => rate(by[a[0]]) - rate(by[b[0]]))[0];
+  const gap = weakest && rated.length > 1 ? rate(by[rated[1][0]]) - rate(by[weakest[0]]) : 0;
+  const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
+  if (!TONES.some(([t]) => by[t].reps)) {
+    p.append(pEl('p', 'pg-note', 'Go through the Alphabet’s Tones on Flashcards, and how well you know each tone shows here.'));
+    return p;
+  }
+  for (const [t, label] of TONES) {
+    const r = rate(by[t]);
+    const row = pEl('div', 'pg-tone');
+    const name = pEl('span', 'pg-tone-name', label);
+    name.style.color = `var(--tone-${t})`;
+    const bar = pEl('span', 'pg-bar');
+    const fill = pEl('i');
+    fill.style.width = `${r == null ? 0 : Math.round(r * 100)}%`;
+    fill.style.background = `var(--tone-${t})`;
+    bar.append(fill);
+    row.append(name, bar, pEl('b', '', r == null ? '–' : `${Math.round(r * 100)}%`));
+    p.append(row);
+  }
+  p.append(pEl('p', 'pg-note', 'How often you got each tone right on the Alphabet’s Tones flashcards.'));
+  return p;
+}
+
+// Stories you could read now (every word known, or all but one: Vocabulary's Ready), stories read, and
+// classifiers solid on Flashcards.
+function progressMore(known) {
+  const p = pEl('section', 'pg-panel pg-wide pg-three');
+  const col = (title, big, sub, rows) => {
+    const c = pEl('div', 'pg-mini');
+    const b = pEl('b', '', big);
+    c.append(pEl('h2', 'pg-title', title), b, pEl('span', 'pg-note', sub));
+    if (rows.length) {
+      const ul = pEl('ul');
+      for (const [a, z, onClick] of rows) {
+        const li = pEl('li');
+        const btn = pEl('button', '', a);
+        btn.type = 'button';
+        if (onClick) btn.addEventListener('click', () => onClick(btn));
+        li.append(btn, pEl('span', '', z));
+        ul.append(li);
+      }
+      c.append(ul);
+    }
+    return c;
+  };
+  const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
+  const ready = vocabStorySets(knownMapNow).ready;
+  const openStory = (d) => (btn) => showStoryPop(btn, d);
+  const read = Object.entries(loadStore().storiesRead || {}).map(([id, ts]) => ({ d: storyById(id), ts })).filter((r) => r.d).sort((a, b) => b.ts - a.ts);
+  const weekAgo = Date.now() - 7 * DAY;
+  const when = (ts) => {
+    const days = Math.round((endOfStudyDay() - endOfStudyDay(ts)) / DAY);
+    return days === 0 ? 'today' : days === 1 ? 'yesterday' : days < 7 ? new Date(ts).toLocaleDateString('en-GB', { weekday: 'short' }) : new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  };
+  const items = loadStore().items || {};
+  const clfs = clfData?.classifiers || [];
+  const solidClf = (c) => strengthOf(items[itemKeyOf(c.card, 'th-en')]) === 3;
+  const everyday = clfs.filter((c) => c.tier === 1);
+  const month = progressDays(30);
+  const qc = month.reduce((a, { d }) => a + (d.qc || 0), 0);
+  const qcok = month.reduce((a, { d }) => a + (d.qcok || 0), 0);
+  p.append(
+    col('Stories you can read now', fmtCount(ready.length), 'every word known, or all but one',
+      ready.slice(0, 3).map((s) => [s.story.name, s.story.group || '', openStory(s.story)])),
+    col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : 'read one to its end, aloud or by eye',
+      read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)])),
+    col('Classifiers', `${fmtCount(clfs.filter(solidClf).length)} of ${fmtCount(clfs.length)}`, 'solid on Flashcards', clfs.length ? [
+      ['Everyday', `${everyday.filter(solidClf).length} of ${everyday.length}`, () => goTo('classifiers')],
+      ['Quiz, 30 days', qc ? `${pctOf(qcok, qc)}% right` : 'not yet', () => goTo('classifiers')],
+    ] : []),
+  );
+  return p;
 }
 
 function renderHomeVocab() {
@@ -12410,6 +13023,8 @@ function answerVocab(yes) {
   run.history.push({ thai: run.thai, prev: store.known[run.thai], prevAt: store.knownAt[run.thai] });
   store.known[run.thai] = yes ? 1 : 0;
   store.knownAt[run.thai] = Date.now();
+  const day = dayLog(store); // for Progress
+  day.v = (day.v || 0) + 1;
   saveStore(store);
   renderVocabRun();
 }
@@ -12522,6 +13137,7 @@ function bindVocab() {
 function bindEvents() {
   bindVocab();
   bindClf();
+  bindProgress();
   els.tabs.forEach((t) => {
     t.addEventListener('click', () => {
       closeMore();
