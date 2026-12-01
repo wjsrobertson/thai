@@ -149,6 +149,22 @@ html.kb .tabs { display: none; }
 /* Vocabulary's run row the same (2026-11-14). */
 .vocab-top { margin-bottom: -10px; }
 html.scrolled :is(.section-bar, .dict-top, .time-top, .vocab-top) { background: var(--bg); box-shadow: 0 1px 0 var(--border); }
+/* Scrolled, a strip of the page's colour across the very top, under the pinned rows (2026-12-01, the
+   user's report of a black fade there). iOS 26 fades whatever scrolls under the status bar, unless a
+   fixed or sticky bar of one colour is at the top, whose colour it carries up instead: the pinned rows
+   are that on the pages that have one, this on the rest (Home, Vocabulary). Not at rest, where the
+   background's glow is at the top and nothing is under the status bar to fade. */
+html.scrolled body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  height: calc(env(safe-area-inset-top, 0px) + 12px);
+  background: var(--bg);
+  pointer-events: none;
+}
 /* The consonants' and vowels' line (the hint, or the one last tapped: pickAlpha) pinned under the
    section's row too (2026-10-15, the user's requests), the two one band: the hairline under the
    line, not between them. It takes the gutters, and the 12px under it is split around its padding. */

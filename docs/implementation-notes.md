@@ -3551,6 +3551,27 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## The top of the page faded on an iPhone (2026-12-01)
+
+The user, with a screenshot of Home on their iPhone: "the very top of this page is faded black. It
+happens after I scroll on vocabulary page. It can reset and look normal if I scroll on a word list. it
+shouldn't be faded black like this at any time".
+
+- **Nothing in the app draws it.** There's no gradient at the top; it's iOS 26's scroll edge effect, which
+  fades content scrolled under the status bar. A fixed or sticky bar of one colour at the top stops it:
+  Safari carries that colour up instead (WebKit bugs 295843 and 305546 are about this behaviour). Our
+  pinned rows are such a bar once scrolled (`html.scrolled`), which is why a word list put it right.
+- **Why Home was faded:** a page opened from the tab bar, More or Home kept the scroll of the page before.
+  Home opened as far down as Vocabulary had been, its cards under the status bar. `goTo` now scrolls to
+  the top when the page changes (not between a section's own pages, such as List and Flashcards).
+- **Pages with no pinned row** (Home, Vocabulary's lists) faded whenever scrolled. On a phone, once
+  scrolled, a strip of `--bg` 12 tall (plus the safe area) is fixed across the top under the pinned rows
+  (`html.scrolled body::before`, mobile.css). At rest there's none, so the background's glow stays.
+- Checked headless (`topfade_probe.py`) at 390 × 664 and 1280 × 800: Words scrolled to 400, then Home at
+  0; Home scrolled shows the strip, its colour the page's; List → Flashcards → List within Words is as it
+  was (goTo isn't used there); no strip on a desktop; no script errors. The fade itself is iOS's and can't be
+  seen in Chromium: **to check on the iPhone.**
+
 ## The word dialog: I know this word on a row of its own (2026-12-01)
 
 The user, with a screenshot of กล้วย: "[I know this word] - on my phone this is on the same row as the icons

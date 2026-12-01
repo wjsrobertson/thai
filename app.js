@@ -4276,12 +4276,17 @@ const kindPage = (kind) => {
 
 // The page a tab, a home card or More's row names: Words, Phrases, Stories and the Alphabet open on
 // whichever of their pages you were last on.
+// Another page from the tab bar, More or Home starts at its top (2026-12-01, the user's report: Home
+// opened as far down as Vocabulary had been scrolled, so on an iPhone its cards were under the status
+// bar, which iOS 26 fades: "the very top of this page is faded black").
 function goTo(view) {
   const p = getPreferences();
+  const from = pageNow();
   if (STUDY_KINDS.includes(view)) setView(kindPage(view), { section: view });
   else if (view === 'alphabet' && p.alphaPage === 'cards') setView('flashcards', { section: 'alphabet' });
   else if (view === 'classifiers' && p.clfPage === 'flashcards') goClfPage('flashcards'); // the page last on (2026-11-29)
   else setView(view);
+  if (pageNow() !== from) window.scrollTo(0, 0);
 }
 
 // Which tab's page is showing: List, Cards and Read are their section's; the Alphabet's Cards page is the Alphabet's.
