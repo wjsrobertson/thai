@@ -7988,6 +7988,9 @@ function listenCard(run, d) {
   const asked = mode === 'meaning' || (mode === 'gap' && !gap) ? 'What did they say?' : mode === 'gap' ? 'Which word did you hear?' : 'Type what you hear';
   top.append(practicePlayButton(), popEl('p', 'sp-q', asked), slow);
   card.append(top);
+  // On a phone the card fills the screen (mobile.css): .sp-mid takes the middle of it, the answers below
+  // at its foot. Meaning's middle is the play row; Gap's the line; Type's the box (2026-12-01).
+  if (mode === 'meaning' || (mode === 'gap' && !gap)) top.classList.add('sp-mid');
   if (mode === 'meaning' || (mode === 'gap' && !gap)) {
     const opts = popEl('div', 'learn-pills sp-options' + (run.done ? ' locked' : ''));
     run.q.meaning.forEach((en, i) => {
@@ -8002,6 +8005,7 @@ function listenCard(run, d) {
     card.append(opts);
   } else if (mode === 'gap') {
     card.append(practiceThai(d, line, { gap: gap.at, fill: run.done ? gap.answer : null }));
+    card.lastChild.classList.add('sp-mid');
     const opts = popEl('div', 'learn-pills sp-options sp-gap-options' + (run.done ? ' locked' : ''));
     gap.options.forEach((w, i) => {
       if (run.done && w !== gap.answer && i !== run.picked) return;
@@ -8014,7 +8018,7 @@ function listenCard(run, d) {
     });
     card.append(opts);
   } else {
-    const row = popEl('div', 'sp-type');
+    const row = popEl('div', 'sp-type sp-mid');
     const input = popEl('input', 'sp-type-box' + (run.done ? (run.ok ? ' right' : ' wrong') : ''));
     Object.assign(input, { type: 'text', lang: 'th', value: run.typed, autocomplete: 'off', spellcheck: false, readOnly: run.done });
     input.setAttribute('autocapitalize', 'off');
@@ -8083,7 +8087,7 @@ function buildCard(run, d) {
     top.append(practicePlayButton(), popEl('p', 'sp-q', 'Build what you hear'));
     card.append(top);
   } else card.append(popEl('p', 'sp-q sp-prompt', line.en));
-  const slots = popEl('div', 'sp-slots');
+  const slots = popEl('div', 'sp-slots sp-mid'); // the line in the middle, the tiles at the foot (mobile.css)
   const label = lineTokens(line.th).find((t) => t.label);
   if (label) slots.append(Object.assign(popEl('span', 'sp-tile fixed', `${label.w}:`), { lang: 'th' }));
   run.placed.forEach((t, k) => {

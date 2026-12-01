@@ -567,6 +567,18 @@ html.modal-open body { overflow: clip; }
 .clf-quiz:not([hidden]), .clf-quiz .clf-q { flex: 1 0 auto; }
 .clf-quiz .clf-q { justify-content: center; }
 .clf-answers .learn-pill { min-height: 72px; }
+/* Stories' Listen and Build fill the screen as those quizzes (2026-12-01, the user: "make the elements
+   on the page fit full height nicely, like flashcards"): the page a column down to the tab bar, the card
+   taking the height left under the line before it, its middle (.sp-mid: Meaning's play row, Gap's line,
+   Type's box, Build's line) centred in the room, the answers, Next line and Build's tiles at its foot,
+   18 over the bar. Not while Type's box has the keyboard: the box stays under the play row then. */
+.stage[data-view="reading"]:not([data-story-page="read"]) { display: flex; flex-direction: column; padding-bottom: 18px; }
+.stage[data-view="reading"]:not([data-story-page="read"]) #reading-section { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
+.story-practice:not([hidden]) { flex: 1 0 auto; width: 100%; }
+.story-practice .sp-card { flex: 1 0 auto; }
+.story-practice .sp-card > .sp-mid { margin-block: auto; }
+.story-practice .sp-card:has(.sp-type-box:focus) > .sp-mid { margin-block: 0 auto; }
+.story-practice .sp-end { justify-content: center; }
 
 /* ---------- Vocabulary (2026-11-14) ---------- */
 /* As Time's Quiz: a run fills the screen, the card taking the height between the row and the answers,

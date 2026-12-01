@@ -3617,6 +3617,14 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   The question centred between them (the user: "can you center 'what did they say?' it looks askew").
   The play button is the app's speaker (`.row-speak`), large as Time's Quiz's, not a ▶ in an accent
   circle (the user: "usually we have a speaker icon rather than (>)"); it lights while the line plays.
+- **Full height on a phone** (the user: "make the elements on the page fit full height nicely, like
+  flashcards"), as Time's and Classifiers' Quiz (mobile.css): the stage a column down to the tab bar,
+  the card taking the height, 18 over the bar. Its middle (`.sp-mid`, set in listenCard/buildCard) is
+  centred in the room: Meaning's play row, Gap's line, Type's box, Build's line being built; the
+  answers, Next line, Build's tiles and Check sit at the foot. While Type's box has focus it goes back
+  under the play row, so the keyboard doesn't cover it. The end of a story centres its card. Checked
+  headless (`sp_full.py`) at 390 × 763 and 664, each mode fresh and answered: the card ends 18 over the
+  tab bar, nothing scrolls.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
