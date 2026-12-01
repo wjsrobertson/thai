@@ -7890,6 +7890,8 @@ function renderStoryPractice() {
     else parts.push(buildCard(run, d));
   }
   box.replaceChildren(...parts);
+  // Answered, Next line in view if the card runs under the tab bar (a long line, a large text size).
+  if (run.done && !run.ended) box.querySelector('.sp-card .sp-next')?.scrollIntoView({ block: 'nearest', behavior: SCROLL_BEHAVIOR() });
   if (!run.ended && run.autoPlay && !(kind === 'build' && getPreferences().buildMode !== 'sound')) {
     run.autoPlay = false;
     playPracticeLine(box.querySelector('.sp-play'));
@@ -7935,9 +7937,12 @@ function practicePlayButton() {
 }
 
 // The line in full once answered: its Thai (words tappable), transliteration and English, and Next.
-function practiceReveal(run, d, line, { english = true } = {}) {
+// `thai` off where the line's Thai is on the card already (Gap's, filled in); `english` off where it is
+// (Meaning's right answer, Build From English's prompt): once on a phone's screen is enough (2026-12-01).
+function practiceReveal(run, d, line, { english = true, thai = true } = {}) {
   const box = popEl('div', 'sp-reveal');
-  box.append(practiceThai(d, line), popEl('p', 'sp-tr', practiceTranslit(d, line)));
+  if (thai) box.append(practiceThai(d, line));
+  box.append(popEl('p', 'sp-tr', practiceTranslit(d, line)));
   if (english) box.append(popEl('p', 'sp-en', line.en));
   const next = popEl('button', 'sp-next', run.pos + 1 < run.lines.length ? 'Next line' : 'How it went');
   next.type = 'button';
@@ -7948,8 +7953,9 @@ function practiceReveal(run, d, line, { english = true } = {}) {
 function listenCard(run, d) {
   const line = d.passage[run.lines[run.pos]];
   const mode = getPreferences().listenMode || 'meaning';
-  // The two lines before it, as said so far: the conversation's thread.
-  const said = run.lines.slice(Math.max(0, run.pos - 2), run.pos).map((i) => {
+  // The line before it, as said: the conversation's thread. Two till 2026-12-01, when the answered card
+  // ran under a phone's tab bar (the user's screenshot: "is it possible to make it a bit more compact").
+  const said = run.lines.slice(Math.max(0, run.pos - 1), run.pos).map((i) => {
     const s = popEl('div', 'sp-said');
     const th = popEl('div', 'sp-said-th', sentenceText(d.passage[i].th));
     th.lang = 'th';
@@ -7973,6 +7979,7 @@ function listenCard(run, d) {
     card.append(popEl('p', 'sp-q', 'What did they say?'));
     const opts = popEl('div', 'learn-pills sp-options' + (run.done ? ' locked' : ''));
     run.q.meaning.forEach((en, i) => {
+      if (run.done && en !== line.en && i !== run.picked) return; // answered: only yours and the right one
       const b = popEl('button', 'learn-pill', en);
       b.type = 'button';
       b.title = `${en} (${i + 1})`;
@@ -7985,6 +7992,7 @@ function listenCard(run, d) {
     card.append(practiceThai(d, line, { gap: gap.at, fill: run.done ? gap.answer : null }), popEl('p', 'sp-q', 'Which word did you hear?'));
     const opts = popEl('div', 'learn-pills sp-options sp-gap-options' + (run.done ? ' locked' : ''));
     gap.options.forEach((w, i) => {
+      if (run.done && w !== gap.answer && i !== run.picked) return;
       const b = popEl('button', 'learn-pill thai-pill', w);
       b.type = 'button';
       b.lang = 'th';
@@ -8036,7 +8044,7 @@ function listenCard(run, d) {
     else row.append(input, popEl('span', 'sp-type-mark ' + (run.ok ? 'right' : 'wrong'), run.ok ? '✓' : '✗'));
     card.append(row);
   }
-  if (run.done) card.append(...practiceReveal(run, d, line));
+  if (run.done) card.append(...practiceReveal(run, d, line, { english: !(mode === 'meaning' || (mode === 'gap' && !gap)), thai: !(mode === 'gap' && gap) }));
   return [...said, card];
 }
 

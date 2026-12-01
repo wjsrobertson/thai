@@ -3571,7 +3571,7 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   the lines.
 - **Listen** (prefs `listenMode`): the line plays as it comes up (P plays it again), with **Slower** at
   ¾ of the Thai speed set, at least 0.5× (`speakAndWait`'s new `scale`, on a clip only; prefs
-  `listenSlow`). The two lines before it show above the card, the conversation so far.
+  `listenSlow`). The line before it shows above the card, the conversation so far (two, at first).
   - **Meaning:** its English and two others, from the run's other stories (else any), as near its
     length as can be found, a speaker's line ("Uncle: …") against speakers' lines.
   - **Gap:** the Thai with one word blank (a less common one, READING_COMMON, where there is one), and
@@ -3600,6 +3600,13 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
 - **The story dialog** has Listen and Build under Read (`.story-practise`), for just that story
   (practiseStory): the dialog closes and the page opens on it.
 - **Keys:** 1–4 answer, P plays, Enter goes on (Next line, Check, Next story).
+- **Tightened (the same day, the user's screenshot: an answered card ran under the tab bar, "is it
+  possible to make it a bit more compact or rejig so that it doesn't go below the fold"):** answered,
+  only your answer (if wrong) and the right one stay; nothing is said twice (Meaning's reveal has no
+  English, its right answer has it; Gap's no Thai, the filled-in line has it); one line before it, not
+  two; the head, the modes, the play button (60) and the card's padding smaller. Next line ends at 576
+  (Meaning), 617 (Gap) and 596 (Type) at 390 × 763, the tab bar at 707; at 664, Gap's runs 17 under it
+  and the page scrolls Next line into view by itself (scroll-padding keeps it above the tab bar).
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
