@@ -3678,7 +3678,7 @@ html.dialog-kb .modal.confirm-modal {
 .sp-said-en { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .sp-card { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
 .sp-play-row { display: flex; align-items: center; gap: 12px; }
-.sp-play-row .sp-q { flex: 1; min-width: 0; }
+.sp-play-row .sp-q { flex: 1; min-width: 0; text-align: center; } /* centred between play and Slower (2026-12-01, the user: "it looks askew as-is") */
 .sp-play { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); cursor: pointer; }
 .sp-play-icon { width: 26px; height: 26px; fill: currentColor; stroke: none; margin-left: 3px; }
 .sp-play.playing { box-shadow: 0 0 0 8px var(--accent-soft); }

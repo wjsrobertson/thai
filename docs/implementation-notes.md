@@ -3614,6 +3614,7 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   is 23 not 26, and the scroll to Next line is worked out against the tab bar (iOS's scrollIntoView
   ignored scroll-padding). A two-row line answered wrong (My Sister's Birthday, 2 of 8) ends at 728 at
   390 × 844 with the tab bar at 788; at 763 and 664 the page scrolls itself just enough.
+  The question centred between them (the user: "can you center 'what did they say?' it looks askew").
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
