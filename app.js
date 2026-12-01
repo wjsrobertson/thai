@@ -7891,7 +7891,14 @@ function renderStoryPractice() {
   }
   box.replaceChildren(...parts);
   // Answered, Next line in view if the card runs under the tab bar (a long line, a large text size).
-  if (run.done && !run.ended) box.querySelector('.sp-card .sp-next')?.scrollIntoView({ block: 'nearest', behavior: SCROLL_BEHAVIOR() });
+  // Worked out here, as iOS's scrollIntoView left it under the tab bar (scroll-padding not counted).
+  const next = run.done && !run.ended ? box.querySelector('.sp-card .sp-next') : null;
+  if (next) requestAnimationFrame(() => {
+    const bar = document.querySelector('.tabs');
+    const floor = (bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight) - 12;
+    const over = next.getBoundingClientRect().bottom - floor;
+    if (over > 0) window.scrollBy({ top: over, behavior: SCROLL_BEHAVIOR() });
+  });
   if (!run.ended && run.autoPlay && !(kind === 'build' && getPreferences().buildMode !== 'sound')) {
     run.autoPlay = false;
     playPracticeLine(box.querySelector('.sp-play'));
@@ -7972,11 +7979,14 @@ function listenCard(run, d) {
     slow.setAttribute('aria-pressed', String(!!getPreferences().listenSlow));
     playPracticeLine(card.querySelector('.sp-play'));
   });
-  top.append(practicePlayButton(), slow);
-  card.append(top);
+  // Play, the question and Slower on one row (2026-12-01, the user: "the what did they say and slower
+  // button are poorly aligned"; the question was under the two, centred, it at the left), which saves
+  // the question's row too.
   const gap = run.q.gap;
+  const asked = mode === 'meaning' || (mode === 'gap' && !gap) ? 'What did they say?' : mode === 'gap' ? 'Which word did you hear?' : 'Type what you hear';
+  top.append(practicePlayButton(), popEl('p', 'sp-q', asked), slow);
+  card.append(top);
   if (mode === 'meaning' || (mode === 'gap' && !gap)) {
-    card.append(popEl('p', 'sp-q', 'What did they say?'));
     const opts = popEl('div', 'learn-pills sp-options' + (run.done ? ' locked' : ''));
     run.q.meaning.forEach((en, i) => {
       if (run.done && en !== line.en && i !== run.picked) return; // answered: only yours and the right one
@@ -7989,7 +7999,7 @@ function listenCard(run, d) {
     });
     card.append(opts);
   } else if (mode === 'gap') {
-    card.append(practiceThai(d, line, { gap: gap.at, fill: run.done ? gap.answer : null }), popEl('p', 'sp-q', 'Which word did you hear?'));
+    card.append(practiceThai(d, line, { gap: gap.at, fill: run.done ? gap.answer : null }));
     const opts = popEl('div', 'learn-pills sp-options sp-gap-options' + (run.done ? ' locked' : ''));
     gap.options.forEach((w, i) => {
       if (run.done && w !== gap.answer && i !== run.picked) return;
@@ -8002,7 +8012,6 @@ function listenCard(run, d) {
     });
     card.append(opts);
   } else {
-    card.append(popEl('p', 'sp-q', 'Type what you hear, in Thai'));
     const row = popEl('div', 'sp-type');
     const input = popEl('input', 'sp-type-box' + (run.done ? (run.ok ? ' right' : ' wrong') : ''));
     Object.assign(input, { type: 'text', lang: 'th', value: run.typed, autocomplete: 'off', spellcheck: false, readOnly: run.done });
@@ -8069,8 +8078,8 @@ function buildCard(run, d) {
   const card = popEl('div', 'sp-card');
   if (sound) {
     const top = popEl('div', 'sp-play-row');
-    top.append(practicePlayButton());
-    card.append(top, popEl('p', 'sp-q sp-center', run.done ? '' : 'Build what you hear'));
+    top.append(practicePlayButton(), popEl('p', 'sp-q', 'Build what you hear'));
+    card.append(top);
   } else card.append(popEl('p', 'sp-q sp-prompt', line.en));
   const slots = popEl('div', 'sp-slots');
   const label = lineTokens(line.th).find((t) => t.label);

@@ -3677,21 +3677,21 @@ html.dialog-kb .modal.confirm-modal {
 .sp-said-th { color: var(--ink); opacity: .8; font-size: calc(19px * var(--fs, 1)); line-height: 1.45; }
 .sp-said-en { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .sp-card { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
-.sp-play-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.sp-play { width: 60px; height: 60px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.sp-play-row { display: flex; align-items: center; gap: 12px; }
+.sp-play-row .sp-q { flex: 1; min-width: 0; }
+.sp-play { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); cursor: pointer; }
 .sp-play-icon { width: 26px; height: 26px; fill: currentColor; stroke: none; margin-left: 3px; }
 .sp-play.playing { box-shadow: 0 0 0 8px var(--accent-soft); }
-.sp-chip { min-height: 40px; padding: 0 16px; background: transparent; border: 1px solid var(--control-border); border-radius: 999px; color: var(--button-ink); font: inherit; font-size: calc(15px * var(--fs, 1)); cursor: pointer; }
+.sp-chip { flex: none; min-height: 40px; padding: 0 14px; background: transparent; border: 1px solid var(--control-border); border-radius: 999px; color: var(--button-ink); font: inherit; font-size: calc(15px * var(--fs, 1)); cursor: pointer; }
 .sp-chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .sp-q { margin: 0; font-weight: 600; font-size: calc(17px * var(--fs, 1)); line-height: 1.35; }
 .sp-prompt { font-size: calc(19px * var(--fs, 1)); }
-.sp-center { text-align: center; color: var(--muted); font-weight: 400; }
-.sp-center:empty { display: none; }
 .sp-options { flex-direction: column; gap: 8px; max-width: none; }
 .sp-options .learn-pill { flex: none; min-height: 52px; padding: 8px 14px; font-size: calc(17px * var(--fs, 1)); line-height: 1.3; }
 .sp-gap-options { flex-direction: row; }
 .sp-gap-options .learn-pill { flex: 1 1 calc(50% - 4px); min-height: 56px; font-size: calc(26px * var(--fs, 1)); }
 .sp-th { margin: 0; color: var(--ink); font-size: calc(26px * var(--fs, 1)); line-height: 1.45; text-align: center; }
+.sp-reveal .sp-th { font-size: calc(23px * var(--fs, 1)); } /* answered: a long line on one row more often */
 .sp-gap { display: inline-block; min-width: 2.6em; margin: 0 .1em; border-bottom: 2px solid var(--accent); color: var(--accent); text-align: center; }
 .sp-gap.filled { border-bottom-color: transparent; }
 .sp-reveal { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 1px solid var(--border); text-align: center; }

@@ -3607,6 +3607,13 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   two; the head, the modes, the play button (60) and the card's padding smaller. Next line ends at 576
   (Meaning), 617 (Gap) and 596 (Type) at 390 × 763, the tab bar at 707; at 664, Gap's runs 17 under it
   and the page scrolls Next line into view by itself (scroll-padding keeps it above the tab bar).
+- **Again (the user's screenshot on 1.0.454, an iPhone 12: "better but not quite. Also, the what did they
+  say and slower button are poorly aligned"):** a line that wraps still ran under the tab bar, and the
+  question sat at the left under the centred play and Slower. Now play (56), the question and Slower share
+  one row (the question between, Build From sound's "Build what you hear" too), the answered line's Thai
+  is 23 not 26, and the scroll to Next line is worked out against the tab bar (iOS's scrollIntoView
+  ignored scroll-padding). A two-row line answered wrong (My Sister's Birthday, 2 of 8) ends at 728 at
+  390 × 844 with the tab bar at 788; at 763 and 664 the page scrolls itself just enough.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
