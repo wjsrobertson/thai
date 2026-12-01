@@ -12339,9 +12339,14 @@ function renderVocabRun({ say = true } = {}) {
     els.vocabTh.style.fontSize = '';
     els.vocabEn.replaceChildren();
     const fresh = p.total - p.answered;
+    // Done, filled, under the rest (2026-12-01, the user's call: "‹ Done" up top was out of the way when
+    // none of the actions was wanted): the way out where the eye is at the end.
+    const done = Object.assign(document.createElement('button'), { type: 'button', className: 'vocab-finish', textContent: 'Done' });
+    done.addEventListener('click', leaveVocabRun);
     els.vocabEnd.replaceChildren(
       ...(fresh ? [vocabButton(`New words · ${fmtCount(fresh)}`, `Carry on with the ${plural(fresh, 'word')} not answered yet`, () => startVocabRun(run.id, 'new'), 'play')] : []),
       ...[vocabActions(run.id, run.src, p, known)].filter(Boolean),
+      done,
     );
     return;
   }

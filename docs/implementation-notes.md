@@ -3551,6 +3551,19 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Vocabulary's run: a filled Done at the end (2026-12-01)
+
+The user, with a screenshot of a topic's end (All 19 answered; Go through again; Select into list | Add all
+to list): "this needs some kind of prominent close button - user may not want to perform any of the
+actions and the done button is out of the way / out of user focus". "‹ Done" stays in the top-left corner.
+
+- **Done** (`.vocab-finish`) is the last thing on the end card (`renderVocabRun`), under New words, Go
+  through again and the list buttons. It's as wide as they are, 48 tall, and filled in the accent as Next
+  is. It's `leaveVocabRun`, as ‹ Done is: back to the Vocabulary home at the top, or in Check new words'
+  dialog, the dialog closed and focus back on its button.
+- Checked headless (`vfinish_probe.py`) at 390 × 664 (Larger and Largest text) and 1280 × 800: Colors run
+  to its end (19 answered), Done at 375–423 of 664, the run gone and the tree shown after, no script errors.
+
 ## The Alphabet's sets in parts: Common consonants, vowel groups (2026-11-30)
 
 The user: "The vowel section is unique amongst those with flashcards and lists because we can't create

@@ -2626,6 +2626,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vocab-go .vocab-icon { width: 16px; height: 16px; }
 .vocab-end { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 14px; width: 100%; }
 .vocab-end[hidden] { display: none; }
+/* The end's way out (renderVocabRun, 2026-12-01): the width of the actions, filled as Next is. */
+.vocab-finish { width: 100%; min-height: 48px; margin-top: 8px; background: var(--accent); border: 1px solid var(--accent); border-radius: 10px; color: var(--on-accent); font-size: calc(17px * var(--fs, 1)); font-weight: 600; }
 .vocab-card.done .vocab-tr { color: var(--ink); font-style: normal; } /* the end's "You know 11 of them." */
 .vocab-last { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .vocab-last-text { min-width: 0; overflow: hidden; color: var(--muted); font-size: calc(16px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }
