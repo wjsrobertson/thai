@@ -39,6 +39,7 @@ spell.js              spelling a Thai word aloud: school method and letter names
 tones.js              each syllable's tone and the rule that gives it (see Tones)
 typing.js             Cards' Type: the Thai keyboard's layout and the typed-answer checker (see Cards: Type)
 sw.js                 service worker (see Offline & install)
+version.js            APP_VERSION, bumped by tools/hooks/pre-commit
 app.webmanifest       web app manifest; icons/ holds its icons
 data/decks.json       all vocabulary
 data/audio/           generated MP3s + manifest.json (see Audio / TTS)
@@ -3550,6 +3551,23 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
 - The raw list (th_full.txt, 277 MB, and its zip) is downloaded as subs.py's header says, and ignored
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
+
+## A version number, bumped by each commit (2026-12-01)
+
+The user: "I'd like to start versioning the app. I still have the faded top of screen bug on my iphone
+after upgrading. I don't know if the bug is still there or my app update isn't working. Can you please
+add a version increment to each commit? use a commit hook if possible".
+
+- **version.js** holds `APP_VERSION`, a whole number; app.js imports it. Settings → Updates says "This
+  is version N, from <date>." The number is the running code's own, so it's what's on screen; the date
+  is still the saved app.js's (the worker's cache). It's in sw.js's SHELL (cache v25), so each commit
+  changes a code file and an open page gets the New version bar.
+- **tools/hooks/pre-commit** sets it to HEAD's number plus one and stages it; **tools/hooks/commit-msg**
+  adds a `Version: N` trailer, so `git log` maps a phone's number to its commit. Hooks live in the repo,
+  turned on per clone with `git config core.hooksPath tools/hooks`. The first number was the commit
+  count (446). An amend bumps again; gaps don't matter. A rebase or cherry-pick doesn't run pre-commit,
+  so its commits keep the number they had.
+- Checked headless: the line reads the number once the worker is in charge; no script errors.
 
 ## Try next, at the top of Home (2026-12-01)
 

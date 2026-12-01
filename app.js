@@ -2,6 +2,7 @@ import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable,
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
+import { APP_VERSION } from './version.js';
 
 // Learn Thai — flashcard app
 // Plain JS module, no build step. Loads decks from data/decks.json, schedules reviews with FSRS
@@ -13920,9 +13921,11 @@ async function appVersionText() {
   const v = await askWorker({ type: 'version' });
   updateFailed = !!v?.failed;
   els.updateReset.hidden = !updateFailed;
+  // The number is the running code's own (version.js, bumped by each commit: 2026-12-01, the user's
+  // request), so it says what's on screen, whatever the worker holds; the date is the saved copy's.
   const parts = [];
   const stamp = v?.modified && Date.parse(v.modified);
-  if (stamp) parts.push(`This version is from ${fmtStamp(stamp)}.`);
+  parts.push(`This is version ${APP_VERSION}${stamp ? `, from ${fmtStamp(stamp)}` : ''}.`);
   if (v?.failed) parts.push(`The last update couldn't be saved on this device (${v.failed.error.split(':')[0]}). Reset app files fetches it afresh; your progress, lists and audio stay.`);
   return parts.join(' ');
 }
