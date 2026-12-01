@@ -3782,6 +3782,12 @@ shouldn't be faded black like this at any time".
   top would hit, which skips both. Now it's a real element, `.top-strip` (index.html, first in the
   body), that takes taps (a tap at the top of Home hits it, headless), and `goTo` scrolls a new page 1px
   and back (`nudgeTopEdge`, phones only, where the page can scroll; html.scrolled left alone meanwhile).
+- **1.0.452 fixed it everywhere but Vocabulary's main page** (the user: "Vocabulary page still has the
+  fade. main page. it does not persist across other pages though"). It's shorter than the screen, so it
+  couldn't scroll and the nudge didn't run (Home is long enough). It's now 1px taller than the screen
+  (`body:has(… .vocab-home:not([hidden]))`, mobile.css), so the nudge runs there too; Flashcards keeps
+  its exact fit. Checked headless with touch emulated (`vnudge.py`; the nudge is touch screens only):
+  Vocabulary and Home each scroll to 1 and back, html.scrolled stays off, Flashcards 844 of 844.
 - Checked headless (`topfade_probe.py`) at 390 × 664 and 1280 × 800: Words scrolled to 400, then Home at
   0; Home scrolled shows the strip, its colour the page's; List → Flashcards → List within Words is as it
   was (goTo isn't used there); no strip on a desktop; no script errors. The fade itself is iOS's and can't be

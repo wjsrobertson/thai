@@ -77,6 +77,11 @@ body { padding-top: env(safe-area-inset-top, 0px); }
 /* The page is the visible height, not Safari's 100vh (its height with the toolbars hidden), so a
    page that fits (Flashcards, sized by sizeCards) doesn't scroll. */
 html, body { min-height: 100dvh; }
+/* Vocabulary's main page 1px taller than the screen, so it can always scroll (2026-12-01): iOS 26 only
+   looks for a solid bar at the top (.top-strip) on a scroll, and goTo's nudge (nudgeTopEdge) needs a
+   page that scrolls. Home is long enough already; the list pages have their pinned rows. The user, on
+   1.0.452: "Vocabulary page still has the fade. main page." */
+body:has(.stage[data-view="vocab"] .vocab-home:not([hidden])) { min-height: calc(100dvh + 1px); }
 /* Room under the page for the bar, and the toasts above it. */
 body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
 .toast { bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom, 0px)); }
