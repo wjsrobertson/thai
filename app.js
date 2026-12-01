@@ -10819,7 +10819,7 @@ function trySuggestions(known) {
     let n = 0;
     for (let i = 0; i < f.words.length && n < 25; i++) if (!known.has(f.words[i]) && store.known?.[f.words[i]] !== 0) { gain += f.counts[i]; n += 1; }
     if (n >= 5) add('mark', 60 - ((today.v || 0) >= 25 ? 30 : 0), {
-      title: `Mark ${n} more common words`, why: `Those you know add about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.`,
+      title: `Mark ${n} more common words`, why: `Together they make up about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.`, // "Those you know add about…" till the user asked (2026-12-01)
       label: 'Go through them', go: () => { goTo('vocab'); loadVocabFreq().then(() => startVocabRun(VOCAB_MOST_USED)); },
     });
   }
@@ -10964,7 +10964,7 @@ function progressHeadline(known) {
   let taken = 0;
   for (let i = 0; i < f.words.length && taken < 25; i++) if (!known.has(f.words[i])) { add += f.counts[i]; taken += 1; }
   text.append(big, pEl('p', 'pg-lead', lead), facts, go,
-    pEl('p', 'pg-note', `The next 25 of the most used add about ${(add / f.total * 100).toFixed(1)}%. Rarer words add less.`));
+    pEl('p', 'pg-note', `The next 25 most used words you don\u2019t know make up about ${(add / f.total * 100).toFixed(1)}% of everyday Thai. Rarer words make up less.`));
   const top = Math.min(3000, f.words.length);
   const best = share(n);
   const fig = progressFig('pg-curve', `How much of everyday Thai the most used words make up: ${Math.round(share(100) * 100)}% at 100 words, ${Math.round(share(1000) * 100)}% at 1,000. You: ${fmtCount(n)} words, ${Math.round(cover * 100)}%.`, (W, H) => {

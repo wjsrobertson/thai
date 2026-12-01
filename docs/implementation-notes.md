@@ -3566,7 +3566,9 @@ today", then "yes build it, streak as a quiet line".
   - Read *story* (70): Vocabulary's Ready stories (every word known, or all but one), one not yet read.
   - Carry on with *topic or list* (65): Words' choice, part-way through; or, all of it started, Start
     *next topic* (45), the next in its group not begun.
-  - Mark *N* more common words (60): the next 25 of Most used not marked, with what they'd add; a Most used run.
+  - Mark *N* more common words (60): the next 25 of Most used not marked, with the share of everyday Thai they
+    make up together ("Together they make up about 5.9%…"; it said "Those you know add about…", which the
+    user questioned the same day; the headline's line under its button reworded the same way); a Most used run.
   - Work on the *low* tone (55): a tone 5 points or more behind the next; the Tones flashcards.
   - Learn *N* more consonants (50): the common ones not solid; Consonants · Common flashcards.
 - **Turn-taking:** one started today drops 40 (`store.tryDone`, a kind and when), and a part already done
