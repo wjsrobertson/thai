@@ -3767,6 +3767,13 @@ shouldn't be faded black like this at any time".
   confirmed on an iPhone. If this doesn't do it either, the next step is theirs: drop
   `apple-mobile-web-app-status-bar-style` (the status bar then takes theme-color), which iOS reads only
   when the app is added, so it needs a delete and re-add from Safari.
+- **Still there on 1.0.450, with a screenshot (Stories, at rest, Black):** the fade wasn't in the status
+  bar but just under it, over the top of the page: the top edges of the topic button and the switch
+  fainter than their bottom edges. A strip only the status bar's height wasn't taken for a bar. Now, on a
+  phone: the pinned rows (`.section-bar`, `.dict-top`, `.time-top`, `.vocab-top`) are the page's colour
+  at rest too (the hairline still only once scrolled), the strip is always the status bar plus 12 (the
+  stage's top padding, so it covers nothing at rest), and the page's glow (the radial gradient) is off,
+  as the solid rows cut across it with a visible edge in the themes that have one (not Black).
 - Checked headless (`topfade_probe.py`) at 390 × 664 and 1280 × 800: Words scrolled to 400, then Home at
   0; Home scrolled shows the strip, its colour the page's; List → Flashcards → List within Words is as it
   was (goTo isn't used there); no strip on a desktop; no script errors. The fade itself is iOS's and can't be
