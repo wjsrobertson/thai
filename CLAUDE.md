@@ -53,9 +53,9 @@ mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings ar
 ## Other parts
 
 - **Offline:** `sw.js` caches the files in its `SHELL` list; bump `SHELL_CACHE` when that list changes.
-- **Version:** `version.js`'s `APP_VERSION` goes up by one with every commit (tools/hooks/pre-commit,
-  which also adds a `Version:` trailer). On a fresh clone: `git config core.hooksPath tools/hooks`.
-  Don't edit it by hand.
+- **Version:** `version.js`'s `APP_VERSION` is MAJOR.MINOR.N; N goes up by one with every commit
+  (tools/hooks/pre-commit, which also adds a `Version:` trailer). Change MAJOR.MINOR by hand; leave N.
+  On a fresh clone: `git config core.hooksPath tools/hooks`.
 - **Handwriting model** (Write → From memory): `tools/train_writing.py` builds
   `data/write-model.bin` from Burapha-TH, which lives outside the repo
   (~/Development/datasets/burapha-th). Its terms are research and education use, not commercial,

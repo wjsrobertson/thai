@@ -3558,11 +3558,11 @@ The user: "I'd like to start versioning the app. I still have the faded top of s
 after upgrading. I don't know if the bug is still there or my app update isn't working. Can you please
 add a version increment to each commit? use a commit hook if possible".
 
-- **version.js** holds `APP_VERSION`, a whole number; app.js imports it. Settings → Updates says "This
-  is version N, from <date>." The number is the running code's own, so it's what's on screen; the date
+- **version.js** holds `APP_VERSION`, MAJOR.MINOR.N (the user: "Can you make the version 1.0.446 or
+  something"); app.js imports it. Settings → Updates says "This is version 1.0.446, from <date>." The number is the running code's own, so it's what's on screen; the date
   is still the saved app.js's (the worker's cache). It's in sw.js's SHELL (cache v25), so each commit
   changes a code file and an open page gets the New version bar.
-- **tools/hooks/pre-commit** sets it to HEAD's number plus one and stages it; **tools/hooks/commit-msg**
+- **tools/hooks/pre-commit** sets N to HEAD's plus one and stages it (MAJOR.MINOR are changed by hand, and kept); **tools/hooks/commit-msg**
   adds a `Version: N` trailer, so `git log` maps a phone's number to its commit. Hooks live in the repo,
   turned on per clone with `git config core.hooksPath tools/hooks`. The first number was the commit
   count (446). An amend bumps again; gaps don't matter. A rebase or cherry-pick doesn't run pre-commit,

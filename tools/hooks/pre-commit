@@ -1,13 +1,18 @@
 #!/bin/sh
 # Bumps version.js on every commit (2026-12-01, the user's request: a version in each commit, to see
-# whether the iPhone has an update). The number is the last commit's plus one, read from HEAD rather
-# than the working copy, so a hand edit or a retried commit doesn't skip ahead. An amend bumps again;
-# a gap in the numbers doesn't matter. Turned on with: git config core.hooksPath tools/hooks
+# whether the iPhone has an update). The version is MAJOR.MINOR.N ("1.0.446", the user's call); the hook
+# raises N to the last commit's plus one, read from HEAD rather than the working copy, so a hand edit or
+# a retried commit doesn't skip ahead. MAJOR.MINOR are changed by hand in version.js and kept. An amend
+# bumps again; a gap in the numbers doesn't matter. Turned on with: git config core.hooksPath tools/hooks
 set -e
 root=$(git rev-parse --show-toplevel)
 cd "$root"
-prev=$(git show HEAD:version.js 2>/dev/null | sed -n 's/.*APP_VERSION = \([0-9]*\).*/\1/p')
+prev=$(git show HEAD:version.js 2>/dev/null | sed -n "s/.*APP_VERSION = '\{0,1\}\([0-9.]*\).*/\1/p")
+prev=${prev##*.}
 [ -n "$prev" ] || prev=$(git rev-list --count HEAD 2>/dev/null || echo 0)
 next=$((prev + 1))
-sed -i "s/APP_VERSION = [0-9]*/APP_VERSION = $next/" version.js
+# The working copy's MAJOR.MINOR, so a hand change to them goes in with this commit.
+base=$(sed -n "s/.*APP_VERSION = '\([0-9]*\.[0-9]*\)\.[0-9]*'.*/\1/p" version.js)
+[ -n "$base" ] || base=1.0
+sed -i "s/APP_VERSION = .*;/APP_VERSION = '$base.$next';/" version.js
 git add version.js
