@@ -7934,11 +7934,13 @@ function practiceModes(kind) {
 }
 
 function practicePlayButton() {
-  const b = popEl('button', 'sp-play');
+  // The app's speaker, as everywhere a line or word plays (2026-12-01, the user: "usually we have a speaker
+  // icon rather than (>)"), large as Time's Quiz's; it was a ▶ in an accent circle.
+  const b = popEl('button', 'row-speak reader-play sp-play');
   b.type = 'button';
   b.title = 'Play the line (P)';
   b.setAttribute('aria-label', 'Play the line');
-  b.append(lineIcon('page-icon sp-play-icon', '0 0 24 24', 'M8 5v14l11-7z'));
+  b.append(speakerIcon());
   b.addEventListener('click', () => playPracticeLine(b));
   return b;
 }

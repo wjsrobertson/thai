@@ -3615,6 +3615,8 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   ignored scroll-padding). A two-row line answered wrong (My Sister's Birthday, 2 of 8) ends at 728 at
   390 × 844 with the tab bar at 788; at 763 and 664 the page scrolls itself just enough.
   The question centred between them (the user: "can you center 'what did they say?' it looks askew").
+  The play button is the app's speaker (`.row-speak`), large as Time's Quiz's, not a ▶ in an accent
+  circle (the user: "usually we have a speaker icon rather than (>)"); it lights while the line plays.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
