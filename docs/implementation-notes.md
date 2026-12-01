@@ -3759,6 +3759,14 @@ shouldn't be faded black like this at any time".
 - **Pages with no pinned row** (Home, Vocabulary's lists) faded whenever scrolled. On a phone, once
   scrolled, a strip of `--bg` 12 tall (plus the safe area) is fixed across the top under the pinned rows
   (`html.scrolled body::before`, mobile.css). At rest there's none, so the background's glow stays.
+- **Still there at rest (the user, on 1.0.449: "installed app, it's there at rest too"):** the strip
+  is now always there on a phone, the status bar's height (at least 1px) at rest and 12 more once
+  scrolled. Reports of an iOS 26.1+ fade in installed web apps ([qui #2520](https://github.com/autobrr/qui/issues/2520),
+  [github-dashboard #108](https://github.com/nvorkinn/github-dashboard/pull/108)) are all with the
+  status bar style `black-translucent`; ours has been `black` since 2026-10-04. None of their fixes was
+  confirmed on an iPhone. If this doesn't do it either, the next step is theirs: drop
+  `apple-mobile-web-app-status-bar-style` (the status bar then takes theme-color), which iOS reads only
+  when the app is added, so it needs a delete and re-add from Safari.
 - Checked headless (`topfade_probe.py`) at 390 × 664 and 1280 × 800: Words scrolled to 400, then Home at
   0; Home scrolled shows the strip, its colour the page's; List → Flashcards → List within Words is as it
   was (goTo isn't used there); no strip on a desktop; no script errors. The fade itself is iOS's and can't be
