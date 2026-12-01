@@ -272,6 +272,14 @@
         <button type="button" role="radio" class="seg-btn" data-clf-page="flashcards" aria-checked="false" aria-label="Flashcards" title="Flashcards"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Flashcards</span></button>
         <button type="button" role="radio" class="seg-btn" data-clf-page="quiz" aria-checked="false" aria-label="Quiz" title="Pick the classifier"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
       </div>
+      <!-- Stories' three pages (2026-12-01, the user's call: "'Read | Listen | Build' … in the same place as
+           'List | Flashcards'"): its list of stories, then hearing and building their lines
+           (renderStoryPractice). -->
+      <div class="segmented story-switch" role="radiogroup" aria-label="Stories page">
+        <button type="button" role="radio" class="seg-btn" data-story-page="read" aria-checked="true" aria-label="Read" title="The stories"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg><span class="seg-label">Read</span></button>
+        <button type="button" role="radio" class="seg-btn" data-story-page="listen" aria-checked="false" aria-label="Listen" title="Hear each line and show you understood it"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 15h3v6H4a1 1 0 0 1-1-1zM21 15h-3v6h2a1 1 0 0 0 1-1z" /></svg><span class="seg-label">Listen</span></button>
+        <button type="button" role="radio" class="seg-btn" data-story-page="build" aria-checked="false" aria-label="Build" title="Put each line back together"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h8v7H3zM13 14h8v7h-8zM8 3h8v7H8z" /></svg><span class="seg-label">Build</span></button>
+      </div>
       </div>
       <!-- Add words: the topic or list they come from shows, its 🔁 adding to the list (renderWordlist).
            Over Add all and Read all, and on a phone pinned under the row above (2026-10-20, the user's call). -->
@@ -317,6 +325,8 @@
         <!-- Read: moved into the story dialog (showStoryPop), beside its bookmark. -->
         <button type="button" id="reading-read" class="ghost read-aloud" title="Play the open story, line by line" hidden><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path class="wave wave1" d="M15.5 8.5a5 5 0 0 1 0 7" /><path class="wave wave2" d="M18.5 5.5a9.5 9.5 0 0 1 0 13" /><path class="mute-x" d="M16 9l6 6M22 9l-6 6" /></svg>Read</button>
       </div>
+      <!-- Listen and Build (2026-12-01): a story's lines, one at a time (renderStoryPractice). -->
+      <div class="story-practice" id="story-practice" hidden></div>
       <!-- The story's reader: moved into the story dialog (showStoryPop; 2026-11-22, it was under its title in the list). -->
       <section class="reader" id="reader" hidden>
         <div class="reader-tools">

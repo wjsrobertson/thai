@@ -3552,6 +3552,60 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Stories: Read | Listen | Build (2026-12-01)
+
+The user: "Listening to sentences and building sentences would be good to do next. It could be separate
+areas in the Stories section, with icons in the same place as 'List | Flashcards' in Words/Phrases. It
+could be 'Read | Listen | Build'… Can you have a think about how this might look, giving me your best
+possible version of it?" A mock-up (an Artifact), then: "love it, please implement".
+
+- **The switch** (`.story-switch`, `data-story-page`) sits where Words' List | Flashcards does: a book,
+  headphones and three blocks. All three are the one view, `reading`; `prefs.storyPage` picks the page
+  and `data-story-page` on the stage shows it. Read is the list as before (`#reading-library`, the
+  topic's buttons in the bar); Listen and Build draw into `#story-practice` (renderStoryPractice).
+  Both use the picker's topic or story list, the stories Read lists (`listedStories`).
+- **A run** (`state.storyPractice`, practiceRun) is a story at a time, its lines in order. It's kept
+  while the kind and scope stay, so a dialog, another page and back find it where it was. A new one
+  starts at the first story with a missed line, else the first not done, else the first. The head has
+  the story's name (it opens the story's dialog) with ‹ › to the others, "Line 3 of 6" and a bar of
+  the lines.
+- **Listen** (prefs `listenMode`): the line plays as it comes up (P plays it again), with **Slower** at
+  ¾ of the Thai speed set, at least 0.5× (`speakAndWait`'s new `scale`, on a clip only; prefs
+  `listenSlow`). The two lines before it show above the card, the conversation so far.
+  - **Meaning:** its English and two others, from the run's other stories (else any), as near its
+    length as can be found, a speaker's line ("Uncle: …") against speakers' lines.
+  - **Gap:** the Thai with one word blank (a less common one, READING_COMMON, where there is one), and
+    four to pick from: the word and three from the stories' cards, nearest its length, those starting
+    with its letter first (นาน against นาย, นี้, กับ).
+  - **Type:** dictation, checked as Flashcards' Type (`sameThai`), spaces ignored. Latin letters get
+    "That's not Thai: switch keyboards with 🌐"; a computer's keys type Thai by place (Kedmanee). An
+    empty Check shows the answer, as a miss.
+  - Answered, the answers go green and red as the quizzes' (`.learn-pill`), the line plays again, and
+    it shows in full: Thai (its words open their dialog), transliteration and English, then Next line.
+- **Build** (prefs `buildMode`): the line's words as shuffled tiles (never in order), tapped into the
+  line; a placed tile tapped goes back. **From English** shows the English, with Hear it; **From sound**
+  plays it and shows the English only once built. Check marks each tile by its word, so two the same
+  can go either way round; wrong ones go red, and the next tap sends them back to the pool. Done, the
+  line plays and shows its transliteration. A speaker's label (ลุง:) is fixed, not a tile.
+  - **Lines of 3–12 words** (BUILD_MIN, BUILD_MAX): 7,433 of the 9,404 lines are 3–9, 1,208 are 10–12,
+    581 longer and 182 shorter. The mock-up said lines over nine would be cut at their spaces; a part
+    wouldn't match the line's English, so 10–12 are kept whole and the longer 6% skipped instead.
+- **The end of a story:** "5 of 6, lines understood (built) first time", each line ✓ or ↻, then **Next
+  story: …** (filled) and **Read it**. A story opened from its dialog goes on into the page's stories.
+- **Kept:** each story's first tries (`store.storyPractice[kind][id] = { at, r }`, 1 first time, 0
+  missed); Reset all progress clears it. The day's log gets `sl`/`slok` (lines heard) and `sb`/`sbok`
+  (built), which count as answers on Progress (dayAnswers, dayRight), and Stories read says "N lines
+  heard, M built this week". Try next suggests **Listen to "…"** for a story read and not yet heard
+  (58; 25 less once you've listened today).
+- **The story dialog** has Listen and Build under Read (`.story-practise`), for just that story
+  (practiseStory): the dialog closes and the page opens on it.
+- **Keys:** 1–4 answer, P plays, Enter goes on (Next line, Check, Next story).
+- Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
+  664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
+  right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
+  over it) closed by ✕, Escape and the backdrop, each landing on Listen where it was; no script errors.
+  The sound itself, and the iPhone's keyboard, are to check on the phone.
+
 ## A version number, bumped by each commit (2026-12-01)
 
 The user: "I'd like to start versioning the app. I still have the faded top of screen bug on my iphone

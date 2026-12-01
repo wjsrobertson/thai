@@ -70,6 +70,7 @@ const els = {
   alphaGrid: document.getElementById('alpha-grid'),
   alphaPageButtons: document.querySelectorAll('[data-alpha-page]'),
   studyPageButtons: document.querySelectorAll('[data-study-page]'),
+  storyPageButtons: [...document.querySelectorAll('[data-story-page]')], // Stories' Read | Listen | Build (2026-12-01)
   cardPic: document.getElementById('card-pic'),
   reviewPic: document.getElementById('review-pic'),
   dictEmpty: document.getElementById('dict-empty'),
@@ -277,6 +278,8 @@ const els = {
   readingSection: document.getElementById('reading-section'),
   readingLibrary: document.getElementById('reading-library'),
   readingList: document.getElementById('reading-list'),
+  readingLibrary: document.getElementById('reading-library'),
+  storyPractice: document.getElementById('story-practice'), // Listen and Build (renderStoryPractice)
   readingBarRight: document.getElementById('reading-bar-right'), // a topic's buttons on a wider screen
   readingRead: document.getElementById('reading-read'),
   moveDefaultLabel: document.getElementById('move-default-label'),
@@ -385,6 +388,7 @@ const state = {
   // got to (at: { ids, idx, line }), and, while a word's dialog has it paused, where to carry on
   // (paused: { btn, ids, idx, line }).
   storyReading: { active: false, token: 0, btn: null, at: null, paused: null },
+  storyPractice: null, // Stories' Listen or Build run (practiceRun), or null
   relearn: new Map(),       // Recognition: card key -> relearning step (requeueRecognition)
   carry: [],                // Recognition: comebacks past the end of the pass, for the next one
   trail: [],                // Recognition and Type: the cards before, to swipe back to (streamBack)
@@ -4372,7 +4376,8 @@ function setView(view, { section = state.kind } = {}) {
   const leavingKind = state.kind;
   if (view !== 'flashcards' && ownSection(section)) section = state.kind;
   if (!ownSection(section)) switchKind(section); // before useSection, whose first visit loads the kind's choice
-  // Stories is Read only; Words and Phrases have no Read.
+  // Stories is one view, 'reading', its Read | Listen | Build within it (storyPage, 2026-12-01); Words and
+  // Phrases have no Read.
   if (section === 'stories' && STUDY_VIEWS.has(view)) view = 'reading';
   else if (!ownSection(section) && view === 'reading') view = 'wordlist';
   const kindChanged = state.kind !== leavingKind;
@@ -7037,7 +7042,16 @@ const isPassage = (id) => !!state.decks.find((d) => d.id === id)?.passage;
 function renderReading() {
   hideWordPop();
   loadWordTimings();
-  renderReadingList();
+  // Read | Listen | Build (2026-12-01): Read is the list; Listen and Build their run (renderStoryPractice).
+  paintStorySwitch();
+  const read = storyPage() === 'read';
+  els.readingLibrary.hidden = !read;
+  els.storyPractice.hidden = read;
+  if (read) renderReadingList();
+  else {
+    els.readingBarRight.replaceChildren();
+    renderStoryPractice();
+  }
 }
 
 // The list: the stories that use the words of the topic (Stories' choice: a topic, a group or a
@@ -7045,6 +7059,10 @@ function renderReading() {
 // list of every story, as there'd be too many (the user's call, 2026-10-08; Everything had one, a level
 // at a time, for a day in the lists spike), but a search covers them all.
 function renderReadingList() {
+  if (storyPage() !== 'read') { // on Listen or Build, a list change redraws their run (a new topic, a new one)
+    if (state.view === 'reading') renderStoryPractice();
+    return;
+  }
   const scope = currentScope();
   readingFor(scope?.id);
   const stories = listedStories(scope);
@@ -7323,8 +7341,19 @@ function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   const actions = popEl('div', 'story-actions');
   els.readingRead.hidden = false;
   actions.append(els.readingRead, storySaveButton(d));
+  // Listen and Build on just this story (2026-12-01), under Read: practiseStory.
+  const practise = popEl('div', 'story-practise');
+  for (const [kind, label, icon] of [['listen', 'Listen', STORY_ICONS.listen], ['build', 'Build', STORY_ICONS.build]]) {
+    if (!practiceLines(kind, d).length) continue;
+    const b = popEl('button', 'ghost story-practise-btn');
+    b.type = 'button';
+    b.title = kind === 'listen' ? 'Hear each line and show you understood it' : 'Put each line back together';
+    b.append(lineIcon('page-icon', '0 0 24 24', icon), label);
+    b.addEventListener('click', () => practiseStory(kind, d));
+    practise.append(b);
+  }
   els.reader.hidden = false;
-  els.wordModalBody.replaceChildren(...(d.description ? [popEl('p', 'story-desc', d.description)] : []), actions, els.reader);
+  els.wordModalBody.replaceChildren(...(d.description ? [popEl('p', 'story-desc', d.description)] : []), actions, ...(practise.children.length ? [practise] : []), els.reader);
   els.wordModal.classList.add('story');
   showWordModal();
   els.wordModalBody.scrollTop = 0;
@@ -7556,6 +7585,594 @@ function applyReaderToggles() {
   els.readerTranslit.setAttribute('aria-pressed', String(tr));
   els.readerEnglish.setAttribute('aria-pressed', String(en));
   els.readerSpaces.setAttribute('aria-pressed', String(sp));
+}
+
+// ---------- Stories: Listen and Build (2026-12-01) ----------
+// The user's call: "Listening to sentences and building sentences would be good to do next. It could be
+// separate areas in the Stories section, with icons in the same place as 'List | Flashcards' in
+// Words/Phrases. It could be 'Read | Listen | Build'", then of the mock-up: "love it, please implement".
+// Read is the stories' list, as before. Listen and Build go through the same stories (the picker's topic
+// or story list), a story at a time and its lines in order, so each line has the ones before it:
+// - Listen: a line plays with no text; you pick its meaning from three (Meaning), the word missing from
+//   it from four (Gap), or type it (Type). Then it shows in full, its words tappable.
+// - Build: the line's words as shuffled tiles, put back in order from its English (From English) or
+//   from hearing it (From sound).
+// The end of a story lists its lines, ✓ or ↻, then Next story. Each line's first try is kept
+// (store.storyPractice), and a story with a miss comes first next time. No timers, scores out of ten or
+// hearts: a wrong answer shows the right one and you move on (the mock-up, signed off).
+const STORY_PAGES = ['read', 'listen', 'build'];
+const storyPage = () => (STORY_PAGES.includes(getPreferences().storyPage) ? getPreferences().storyPage : 'read');
+const BUILD_MIN = 3;  // a line of fewer words is no puzzle: skipped
+const BUILD_MAX = 12; // nor one of more, which fills a phone with tiles (6% of lines)
+const SLOWER = 0.75;  // Listen's Slower: this much of the Thai speed (Settings), at least 0.5
+// The switch's icons (index.html has them too): headphones, and three blocks.
+const STORY_ICONS = {
+  listen: 'M3 15v-3a9 9 0 0 1 18 0v3M3 15h3v6H4a1 1 0 0 1-1-1zM21 15h-3v6h2a1 1 0 0 0 1-1z',
+  build: 'M3 14h8v7H3zM13 14h8v7h-8zM8 3h8v7H8z',
+};
+
+function paintStorySwitch() {
+  const page = storyPage();
+  els.storyPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.storyPage === page)));
+  els.stage.dataset.storyPage = page;
+}
+
+function goStoryPage(page) {
+  if (storyRunOn()) stopReadStories();
+  stopAudio();
+  setPreferences({ storyPage: page });
+  if (state.view !== 'reading') goTo('stories');
+  else renderReading();
+  window.scrollTo(0, 0);
+}
+
+// A line's words: { w, label } in order; a speaker's label ("ลุง:") is one, marked.
+function lineTokens(th) {
+  const out = [];
+  for (const chunk of th.split(' ')) {
+    chunk.split('|').forEach((tok, j) => {
+      if (!tok) return;
+      const label = tok.endsWith(':');
+      out.push({ w: (label ? tok.slice(0, -1) : tok).replace(/_/g, ' '), label, space: j === 0 && out.length > 0 });
+    });
+  }
+  return out;
+}
+
+// The lines a kind uses: Listen every line, Build those of BUILD_MIN–BUILD_MAX words.
+function practiceLines(kind, d) {
+  const idx = d.passage.map((_, i) => i).filter((i) => sentenceText(d.passage[i].th).trim());
+  if (kind !== 'build') return idx;
+  return idx.filter((i) => {
+    const n = lineTokens(d.passage[i].th).filter((t) => !t.label).length;
+    return n >= BUILD_MIN && n <= BUILD_MAX;
+  });
+}
+
+// A line's Thai, its words tappable for their dialog as in Read; `gap` (a word's index) shown as a blank,
+// or filled with `fill`.
+function practiceThai(d, line, { gap = -1, fill = null } = {}) {
+  const own = new Map(d.cards.map((c) => [c.thai, c]));
+  const p = popEl('p', 'sp-th');
+  p.lang = 'th';
+  lineTokens(line.th).forEach((t, i) => {
+    if (t.space) p.append(' ');
+    if (i === gap) {
+      p.append(popEl('span', 'sp-gap' + (fill ? ' filled' : ''), fill || '?'));
+      return;
+    }
+    const card = own.get(t.w);
+    if (card && !t.label) {
+      const s = popEl('span', 'rw', t.w);
+      s.tabIndex = 0;
+      s.setAttribute('role', 'button');
+      const pick = (e) => { e.stopPropagation(); e.preventDefault(); showWordPop(s, card); };
+      s.addEventListener('click', pick);
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pick(e); });
+      p.append(s);
+    } else p.append(t.w);
+    if (t.label) p.append(':');
+  });
+  return p;
+}
+
+// A line's transliteration from its words' cards (as Read's).
+function practiceTranslit(d, line) {
+  const own = new Map(d.cards.map((c) => [c.thai, c]));
+  const tr = [];
+  for (const t of lineTokens(line.th)) {
+    const card = own.get(t.w);
+    tr.push((t.w === 'ๆ' && tr.length ? tr[tr.length - 1] : card?.translit || t.w) + (t.label ? ':' : ''));
+  }
+  return tr.join(' ');
+}
+
+const practiceRecord = (kind) => loadStore().storyPractice?.[kind] || {};
+
+// The run for the page showing: kept while its scope and kind stay (so a word's dialog, or another
+// page and back, finds it where it was), else started afresh: the first story with a missed line, else
+// the first not yet done, else the first.
+function practiceRun(kind) {
+  const scope = currentScope();
+  const run = state.storyPractice;
+  if (run && run.kind === kind && run.scopeId === (scope?.id || null)) return run;
+  const ids = listedStories(scope).map((d) => d.id).filter((id) => practiceLines(kind, storyById(id)).length);
+  const rec = practiceRecord(kind);
+  const start = ids.find((id) => rec[id]?.r?.includes(0)) ?? ids.find((id) => !rec[id]) ?? ids[0];
+  state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: Math.max(0, ids.indexOf(start)) };
+  beginStory(state.storyPractice);
+  return state.storyPractice;
+}
+
+function beginStory(run) {
+  const d = storyById(run.ids[run.idx]);
+  Object.assign(run, { lines: d ? practiceLines(run.kind, d) : [], pos: 0, results: [], ended: false });
+  if (d) beginLine(run);
+}
+
+// A story opened from its dialog's Listen or Build: the run is the page's stories with it current, or
+// just it when it isn't one of them.
+function practiseStory(kind, d) {
+  hideWordPop();
+  setPreferences({ storyPage: kind });
+  const scope = state.kindScopes.stories ? resolveScope(state.kindScopes.stories) : null;
+  const listed = listedStories(scope).map((x) => x.id).filter((id) => practiceLines(kind, storyById(id)).length);
+  const ids = listed.includes(d.id) ? listed : [d.id];
+  state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: ids.indexOf(d.id) };
+  beginStory(state.storyPractice);
+  if (state.view === 'reading' && state.kind === 'stories') renderReading();
+  else goTo('stories');
+  window.scrollTo(0, 0);
+}
+
+// A line's question, made once (so a redraw doesn't change it).
+function beginLine(run) {
+  const d = storyById(run.ids[run.idx]);
+  const line = d.passage[run.lines[run.pos]];
+  Object.assign(run, { picked: null, done: false, ok: null, typed: '', placed: [], marks: null, msg: '', tries: 0 });
+  if (run.kind === 'listen') {
+    run.q = { meaning: meaningOptions(run, d, line), gap: gapQuestion(run, d, line) };
+  } else {
+    const words = lineTokens(line.th).filter((t) => !t.label).map((t) => t.w);
+    let order = shuffled(words.map((_, i) => i));
+    for (let n = 0; n < 5 && order.every((x, i) => words[x] === words[i]); n++) order = shuffled(order);
+    run.q = { words, tiles: order.map((i) => words[i]) };
+  }
+  run.autoPlay = true;
+}
+
+// Meaning: the line's English and two others, from the run's other stories (else any), about as long,
+// a speaker's line against speakers' lines, so its shape doesn't give it away.
+function meaningOptions(run, d, line) {
+  const speaker = (en) => /^[^":]{1,24}: /.test(en);
+  const pool = [];
+  const from = run.ids.filter((id) => id !== d.id).map(storyById);
+  for (const src of from.length >= 2 ? from : state.decks.filter((x) => x.passage && x.id !== d.id)) {
+    for (const l of src.passage) if (l.en && l.en.toLowerCase() !== line.en.toLowerCase() && speaker(l.en) === speaker(line.en)) pool.push(l.en);
+  }
+  const near = shuffled([...new Set(pool)]).slice(0, 60).sort((a, b) => Math.abs(a.length - line.en.length) - Math.abs(b.length - line.en.length));
+  const wrong = near.slice(0, 2);
+  return shuffled([line.en, ...wrong]);
+}
+
+// Gap: a word of the line (not a label; a less common one if there is one), and three others to pick
+// from, of about its length, those starting with its letter first.
+function gapQuestion(run, d, line) {
+  const toks = lineTokens(line.th);
+  const own = new Set(d.cards.map((c) => c.thai));
+  const can = toks.map((t, i) => ({ t, i })).filter(({ t }) => !t.label && own.has(t.w) && t.w.length > 1);
+  const pick = shuffled(can.filter(({ t }) => !READING_COMMON.has(t.w)))[0] || shuffled(can)[0] || toks.map((t, i) => ({ t, i })).find(({ t }) => !t.label);
+  if (!pick) return null;
+  const answer = pick.t.w;
+  const inLine = new Set(toks.map((t) => t.w));
+  const words = new Set();
+  for (const id of [d.id, ...run.ids.filter((x) => x !== d.id).slice(0, 12)]) for (const c of storyById(id).cards) words.add(c.thai);
+  const others = shuffled([...words].filter((w) => !inLine.has(w) && !w.includes(' ')))
+    .sort((a, b) => (Math.abs(a.length - answer.length) - (a[0] === answer[0])) - (Math.abs(b.length - answer.length) - (b[0] === answer[0])))
+    .slice(0, 3);
+  return { at: pick.i, answer, options: shuffled([answer, ...others]) };
+}
+
+function playPracticeLine(btn = null) {
+  const run = state.storyPractice;
+  if (!run || run.ended) return;
+  const d = storyById(run.ids[run.idx]);
+  const text = sentenceText(d.passage[run.lines[run.pos]].th);
+  const slow = run.kind === 'listen' && getPreferences().listenSlow;
+  stopAudio();
+  btn?.classList.add('playing');
+  speakAndWait(text, 'th', slow ? Math.max(0.5, getSettings().thaiSpeed * SLOWER) / getSettings().thaiSpeed : 1)
+    .finally(() => btn?.classList.remove('playing'));
+}
+
+// A line answered: its first try kept, and the day's count (Progress).
+function practiceAnswered(run, ok) {
+  run.done = true;
+  if (run.ok === null) run.ok = ok;
+  run.results[run.pos] = run.ok ? 1 : 0;
+  bumpDay(run.kind === 'listen' ? 'sl' : 'sb', run.ok);
+}
+
+function practiceNext() {
+  const run = state.storyPractice;
+  if (!run) return;
+  stopAudio();
+  if (run.pos + 1 < run.lines.length) {
+    run.pos += 1;
+    beginLine(run);
+  } else {
+    run.ended = true;
+    const store = loadStore();
+    ((store.storyPractice ||= {})[run.kind] ||= {})[run.ids[run.idx]] = { at: Date.now(), r: run.results.slice() };
+    saveStore(store);
+  }
+  renderStoryPractice();
+  window.scrollTo(0, 0);
+}
+
+function practiceStory(step) {
+  const run = state.storyPractice;
+  if (!run?.ids.length) return;
+  stopAudio();
+  // A story opened on its own (practiseStory) goes back to the page's stories after it.
+  if (run.ids.length === 1 && step > 0) {
+    const scope = currentScope();
+    const ids = listedStories(scope).map((d) => d.id).filter((id) => practiceLines(run.kind, storyById(id)).length);
+    const at = ids.indexOf(run.ids[0]);
+    if (ids.length > 1) Object.assign(run, { ids, idx: at });
+  }
+  run.idx = (run.idx + step + run.ids.length) % run.ids.length;
+  beginStory(run);
+  renderStoryPractice();
+  window.scrollTo(0, 0);
+}
+
+function renderStoryPractice() {
+  const kind = storyPage();
+  const run = practiceRun(kind);
+  const box = els.storyPractice;
+  const scope = currentScope();
+  if (!run.ids.length) {
+    const empty = popEl('div', 'reading-empty', !scope ? 'Choose a topic or a story list to start.'
+      : kind === 'build' ? `No stories with lines to build for ${scope.name} yet.` : `No stories for ${scope.name} yet.`);
+    box.replaceChildren(empty);
+    return;
+  }
+  const d = storyById(run.ids[run.idx]);
+  const head = popEl('div', 'sp-head');
+  const nav = (label, step, path) => {
+    const b = popEl('button', 'sp-nav');
+    b.type = 'button';
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    b.append(lineIcon('page-icon sp-nav-icon', '0 0 24 24', path));
+    b.addEventListener('click', () => practiceStory(step));
+    b.disabled = run.ids.length < 2;
+    return b;
+  };
+  const title = popEl('button', 'sp-title', d.name);
+  title.type = 'button';
+  title.title = 'Open the story';
+  title.addEventListener('click', () => showStoryPop(title, d));
+  const where = popEl('span', 'sp-where', run.ended ? (kind === 'listen' ? 'Listened' : 'Built') : `Line ${run.pos + 1} of ${run.lines.length}`);
+  head.append(nav('Previous story', -1, 'M15 5l-7 7 7 7'), popEl('div', 'sp-head-main'), nav('Next story', 1, 'M9 5l7 7-7 7'));
+  head.children[1].append(title, where);
+  const dots = popEl('div', 'sp-dots');
+  dots.setAttribute('aria-hidden', 'true');
+  run.lines.forEach((_, i) => dots.append(popEl('i', run.ended || i < run.pos || (i === run.pos && run.done) ? 'done' : i === run.pos ? 'now' : '')));
+  const parts = [head, dots];
+  if (run.ended) parts.push(...practiceEnd(run, d));
+  else {
+    parts.push(practiceModes(kind));
+    if (kind === 'listen') parts.push(...listenCard(run, d));
+    else parts.push(buildCard(run, d));
+  }
+  box.replaceChildren(...parts);
+  if (!run.ended && run.autoPlay && !(kind === 'build' && getPreferences().buildMode !== 'sound')) {
+    run.autoPlay = false;
+    playPracticeLine(box.querySelector('.sp-play'));
+  }
+  run.autoPlay = false;
+}
+
+// Listen's Meaning | Gap | Type, or Build's From English | From sound (prefs, as Flashcards' modes).
+function practiceModes(kind) {
+  const [key, modes] = kind === 'listen' ? ['listenMode', [['meaning', 'Meaning'], ['gap', 'Gap'], ['type', 'Type']]] : ['buildMode', [['english', 'From English'], ['sound', 'From sound']]];
+  const now = getPreferences()[key] || modes[0][0];
+  const seg = popEl('div', 'segmented sp-modes');
+  seg.setAttribute('role', 'radiogroup');
+  seg.setAttribute('aria-label', kind === 'listen' ? 'How to answer' : 'Build from');
+  for (const [k, label] of modes) {
+    const b = popEl('button', 'seg-btn', label);
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(k === now));
+    b.addEventListener('click', () => {
+      if (k === now) return;
+      setPreferences({ [key]: k });
+      const run = state.storyPractice;
+      if (run && !run.done) { // the line asked again the new way
+        beginLine(run);
+        run.autoPlay = kind === 'listen' || k === 'sound';
+      }
+      renderStoryPractice();
+    });
+    seg.append(b);
+  }
+  return seg;
+}
+
+function practicePlayButton() {
+  const b = popEl('button', 'sp-play');
+  b.type = 'button';
+  b.title = 'Play the line (P)';
+  b.setAttribute('aria-label', 'Play the line');
+  b.append(lineIcon('page-icon sp-play-icon', '0 0 24 24', 'M8 5v14l11-7z'));
+  b.addEventListener('click', () => playPracticeLine(b));
+  return b;
+}
+
+// The line in full once answered: its Thai (words tappable), transliteration and English, and Next.
+function practiceReveal(run, d, line, { english = true } = {}) {
+  const box = popEl('div', 'sp-reveal');
+  box.append(practiceThai(d, line), popEl('p', 'sp-tr', practiceTranslit(d, line)));
+  if (english) box.append(popEl('p', 'sp-en', line.en));
+  const next = popEl('button', 'sp-next', run.pos + 1 < run.lines.length ? 'Next line' : 'How it went');
+  next.type = 'button';
+  next.addEventListener('click', practiceNext);
+  return [box, next];
+}
+
+function listenCard(run, d) {
+  const line = d.passage[run.lines[run.pos]];
+  const mode = getPreferences().listenMode || 'meaning';
+  // The two lines before it, as said so far: the conversation's thread.
+  const said = run.lines.slice(Math.max(0, run.pos - 2), run.pos).map((i) => {
+    const s = popEl('div', 'sp-said');
+    const th = popEl('div', 'sp-said-th', sentenceText(d.passage[i].th));
+    th.lang = 'th';
+    s.append(th, popEl('div', 'sp-said-en', d.passage[i].en));
+    return s;
+  });
+  const card = popEl('div', 'sp-card');
+  const top = popEl('div', 'sp-play-row');
+  const slow = popEl('button', 'sp-chip', 'Slower');
+  slow.type = 'button';
+  slow.setAttribute('aria-pressed', String(!!getPreferences().listenSlow));
+  slow.addEventListener('click', () => {
+    setPreferences({ listenSlow: !getPreferences().listenSlow });
+    slow.setAttribute('aria-pressed', String(!!getPreferences().listenSlow));
+    playPracticeLine(card.querySelector('.sp-play'));
+  });
+  top.append(practicePlayButton(), slow);
+  card.append(top);
+  const gap = run.q.gap;
+  if (mode === 'meaning' || (mode === 'gap' && !gap)) {
+    card.append(popEl('p', 'sp-q', 'What did they say?'));
+    const opts = popEl('div', 'learn-pills sp-options' + (run.done ? ' locked' : ''));
+    run.q.meaning.forEach((en, i) => {
+      const b = popEl('button', 'learn-pill', en);
+      b.type = 'button';
+      b.title = `${en} (${i + 1})`;
+      if (run.done) b.classList.add(en === line.en ? 'correct' : i === run.picked ? 'wrong' : 'dimmed');
+      b.addEventListener('click', () => listenPick(i));
+      opts.append(b);
+    });
+    card.append(opts);
+  } else if (mode === 'gap') {
+    card.append(practiceThai(d, line, { gap: gap.at, fill: run.done ? gap.answer : null }), popEl('p', 'sp-q', 'Which word did you hear?'));
+    const opts = popEl('div', 'learn-pills sp-options sp-gap-options' + (run.done ? ' locked' : ''));
+    gap.options.forEach((w, i) => {
+      const b = popEl('button', 'learn-pill thai-pill', w);
+      b.type = 'button';
+      b.lang = 'th';
+      if (run.done) b.classList.add(w === gap.answer ? 'correct' : i === run.picked ? 'wrong' : 'dimmed');
+      b.addEventListener('click', () => listenPick(i));
+      opts.append(b);
+    });
+    card.append(opts);
+  } else {
+    card.append(popEl('p', 'sp-q', 'Type what you hear, in Thai'));
+    const row = popEl('div', 'sp-type');
+    const input = popEl('input', 'sp-type-box' + (run.done ? (run.ok ? ' right' : ' wrong') : ''));
+    Object.assign(input, { type: 'text', lang: 'th', value: run.typed, autocomplete: 'off', spellcheck: false, readOnly: run.done });
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('aria-label', 'What you heard, in Thai');
+    input.placeholder = 'พิมพ์ที่นี่';
+    const go = popEl('button', 'sp-type-go', 'Check');
+    go.type = 'button';
+    const check = () => {
+      if (run.done) return;
+      run.typed = input.value;
+      if (/[A-Za-z]/.test(run.typed)) { // as Flashcards' Type: a phone's keyboard not on Thai
+        toast('That’s not Thai: switch keyboards with 🌐');
+        return;
+      }
+      if (!run.typed.trim()) { // empty: shows the answer, as a miss
+        practiceAnswered(run, false);
+      } else practiceAnswered(run, sameThai(run.typed.replace(/\s/g, ''), sentenceText(line.th).replace(/\s/g, '')));
+      renderStoryPractice();
+      playPracticeLine();
+    };
+    go.addEventListener('click', check);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        check();
+        return;
+      }
+      // A computer's keys as Thai by where they are (Kedmanee), as Flashcards' Type (onTypeKey).
+      if (TOUCH_SCREEN || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      const pair = KEDMANEE[e.code];
+      if (!pair || e.key.length !== 1 || /[\u0E00-\u0E7F]/.test(e.key)) return;
+      e.preventDefault();
+      input.setRangeText(pair[e.shiftKey ? 1 : 0], input.selectionStart, input.selectionEnd, 'end');
+      run.typed = input.value;
+    });
+    input.addEventListener('input', () => { run.typed = input.value; });
+    if (!run.done) row.append(input, go);
+    else row.append(input, popEl('span', 'sp-type-mark ' + (run.ok ? 'right' : 'wrong'), run.ok ? '✓' : '✗'));
+    card.append(row);
+  }
+  if (run.done) card.append(...practiceReveal(run, d, line));
+  return [...said, card];
+}
+
+function listenPick(i) {
+  const run = state.storyPractice;
+  if (!run || run.done || run.ended) return;
+  const d = storyById(run.ids[run.idx]);
+  const line = d.passage[run.lines[run.pos]];
+  const mode = getPreferences().listenMode || 'meaning';
+  const options = mode === 'gap' && run.q.gap ? run.q.gap.options : run.q.meaning;
+  if (i >= options.length) return;
+  run.picked = i;
+  const ok = mode === 'gap' && run.q.gap ? options[i] === run.q.gap.answer : options[i] === line.en;
+  practiceAnswered(run, ok);
+  renderStoryPractice();
+  playPracticeLine(); // again, now with its words in front of you
+}
+
+function buildCard(run, d) {
+  const line = d.passage[run.lines[run.pos]];
+  const sound = getPreferences().buildMode === 'sound';
+  const card = popEl('div', 'sp-card');
+  if (sound) {
+    const top = popEl('div', 'sp-play-row');
+    top.append(practicePlayButton());
+    card.append(top, popEl('p', 'sp-q sp-center', run.done ? '' : 'Build what you hear'));
+  } else card.append(popEl('p', 'sp-q sp-prompt', line.en));
+  const slots = popEl('div', 'sp-slots');
+  const label = lineTokens(line.th).find((t) => t.label);
+  if (label) slots.append(Object.assign(popEl('span', 'sp-tile fixed', `${label.w}:`), { lang: 'th' }));
+  run.placed.forEach((t, k) => {
+    const b = popEl('button', 'sp-tile' + (run.marks ? (run.marks[k] ? ' ok' : ' bad') : run.done ? ' ok' : ''), run.q.tiles[t]);
+    b.type = 'button';
+    b.lang = 'th';
+    b.disabled = run.done;
+    b.addEventListener('click', () => buildTap('placed', k));
+    slots.append(b);
+  });
+  card.append(slots);
+  if (run.done) {
+    card.append(...practiceReveal(run, d, line, { english: sound }));
+    return card;
+  }
+  const pool = popEl('div', 'sp-pool');
+  run.q.tiles.forEach((w, t) => {
+    if (run.placed.includes(t)) return;
+    const b = popEl('button', 'sp-tile', w);
+    b.type = 'button';
+    b.lang = 'th';
+    b.addEventListener('click', () => buildTap('pool', t));
+    pool.append(b);
+  });
+  const msg = popEl('p', 'sp-msg', run.msg);
+  msg.setAttribute('role', 'status');
+  const btns = popEl('div', 'sp-btns');
+  if (!sound) {
+    const hear = popEl('button', 'ghost sp-hear', 'Hear it');
+    hear.type = 'button';
+    hear.addEventListener('click', () => playPracticeLine());
+    btns.append(hear);
+  }
+  const check = popEl('button', 'sp-next sp-check', 'Check');
+  check.type = 'button';
+  check.disabled = run.placed.length < run.q.tiles.length;
+  check.addEventListener('click', buildCheck);
+  btns.append(check);
+  card.append(pool, msg, btns);
+  return card;
+}
+
+// A tile tapped: from the pool onto the end of the line, or from the line back. After a Check, the next
+// tap first sends the wrong ones back, so you fix the order rather than start again.
+function buildTap(from, i) {
+  const run = state.storyPractice;
+  if (!run || run.done) return;
+  if (run.marks) {
+    const moving = from === 'placed' ? run.placed[i] : null;
+    run.placed = run.placed.filter((_, k) => run.marks[k]);
+    run.marks = null;
+    run.msg = '';
+    if (from === 'placed') {
+      if (run.placed.includes(moving)) run.placed.splice(run.placed.indexOf(moving), 1);
+      renderStoryPractice();
+      return;
+    }
+  }
+  if (from === 'pool') run.placed.push(i);
+  else run.placed.splice(i, 1);
+  run.msg = '';
+  renderStoryPractice();
+}
+
+function buildCheck() {
+  const run = state.storyPractice;
+  if (!run || run.done || run.placed.length < run.q.tiles.length) return;
+  // By the word, so two the same can go either way round.
+  const marks = run.placed.map((t, k) => run.q.tiles[t] === run.q.words[k]);
+  const wrong = marks.filter((m) => !m).length;
+  if (!wrong) {
+    run.marks = null;
+    practiceAnswered(run, run.ok ?? true);
+    renderStoryPractice();
+    playPracticeLine();
+    return;
+  }
+  run.ok = false;
+  run.marks = marks;
+  run.msg = `${wrong === 1 ? 'One word is' : `${fmtCount(wrong)} words are`} out of place. Tap a tile to fix it.`;
+  renderStoryPractice();
+}
+
+// The end of a story: how each line went, then Next story and Read it.
+function practiceEnd(run, d) {
+  const n = run.results.filter(Boolean).length;
+  const card = popEl('div', 'sp-card sp-end');
+  card.append(popEl('div', 'sp-end-n', `${fmtCount(n)} of ${fmtCount(run.lines.length)}`),
+    popEl('div', 'sp-end-what', run.kind === 'listen' ? 'lines understood first time' : 'lines built first time'));
+  const list = popEl('div', 'sp-end-lines');
+  run.lines.forEach((li, k) => {
+    const ok = run.results[k] === 1;
+    const row = popEl('div', 'sp-end-line');
+    const mark = popEl('span', 'sp-mark ' + (ok ? 'ok' : 'again'), ok ? '✓' : '↻');
+    mark.setAttribute('aria-label', ok ? 'first time' : 'missed');
+    const text = popEl('span', 'sp-end-text');
+    const th = popEl('span', 'sp-end-th', sentenceText(d.passage[li].th));
+    th.lang = 'th';
+    text.append(th, ' ', popEl('span', 'sp-end-en', d.passage[li].en));
+    row.append(mark, text);
+    list.append(row);
+  });
+  const missed = run.results.filter((r) => r === 0).length;
+  card.append(list, popEl('p', 'sp-end-note', missed ? `The ${missed === 1 ? 'line' : 'lines'} with ↻ ${missed === 1 ? 'comes' : 'come'} back: this story is first next time.` : 'Every line first time.'));
+  const out = [card];
+  const nextD = run.ids.length > 1 ? storyById(run.ids[(run.idx + 1) % run.ids.length]) : null;
+  const next = popEl('button', 'sp-next', nextD ? `Next story: ${nextD.name}` : 'Again');
+  next.type = 'button';
+  next.addEventListener('click', () => (nextD ? practiceStory(1) : (beginStory(run), renderStoryPractice())));
+  const read = popEl('button', 'ghost sp-read', 'Read it');
+  read.type = 'button';
+  read.addEventListener('click', () => showStoryPop(read, d));
+  out.push(next, read);
+  return out;
+}
+
+// Keys on Listen and Build: 1–4 pick an answer, P plays the line, Enter goes on (Next line, Check).
+function handleStoryPracticeKey(e) {
+  const run = state.storyPractice;
+  if (storyPage() === 'read' || !run || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.tagName === 'INPUT') return;
+  const key = e.key.toLowerCase();
+  if (key === 'p') playPracticeLine(els.storyPractice.querySelector('.sp-play'));
+  else if (/^[1-4]$/.test(key) && run.kind === 'listen' && !run.done && getPreferences().listenMode !== 'type') listenPick(+key - 1);
+  else if (key === 'enter') {
+    e.preventDefault();
+    if (run.ended) els.storyPractice.querySelector('.sp-next')?.click();
+    else if (run.done) practiceNext();
+    else if (run.kind === 'build') buildCheck();
+  }
 }
 
 // A tapped word (a story's, a Topics row's Thai, or a card back's Thai): say it, light it (`anchor`:
@@ -8602,6 +9219,8 @@ async function resetAllProgress() {
   store.items = {};
   store.daily = {};
   delete store.storiesRead; // Home's stories read (Progress, 2026-12-01)
+  delete store.storyPractice; // Stories' Listen and Build: each line's first try (2026-12-01)
+  state.storyPractice = null;
   delete store.reviewExcluded;      // from automatic adding, gone since 2026-10-07
   delete store.reviewExcludedCards;
   saveStore(store);
@@ -9196,7 +9815,8 @@ function makeUtterance(text, lang) {
 }
 
 // Speak text and wait for it to finish (or fail, or be stopped).
-async function speakAndWait(text, lang) {
+// `scale`: a slower or faster play than the Thai speed set (Listen's Slower, 2026-12-01); a clip only.
+async function speakAndWait(text, lang, scale = 1) {
   // While a word's Thai is being said, its speaker buttons animate (markSpeakers). A newer call
   // takes over; only the latest clears it when it finishes.
   const seq = ++speakSeq;
@@ -9205,7 +9825,7 @@ async function speakAndWait(text, lang) {
   markSpeakers();
   try {
     const url = sampleUrl(text, lang);
-    if (url && await playSample(url, speedFor(lang))) return;
+    if (url && await playSample(url, speedFor(lang) * scale)) return;
     // No sample for this text, or it failed to load: fall back to browser TTS.
     if (lang === 'sp') return await ttsAndWait(text, 'th');
     return await ttsAndWait(lang === 'th' ? sayText.get(text) ?? text : text, lang);
@@ -10694,8 +11314,9 @@ function progressDays(n, daily = loadStore().daily || {}) {
   }
   return out;
 }
-const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0);
-const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.wok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0)];
+// Stories' lines heard (sl) and built (sb) count too (2026-12-01).
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0);
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.wok || 0) + (d.slok || 0) + (d.sbok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0)];
 const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
 // A day studied: an answer, a story read, or two minutes on anything but browsing.
 const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
@@ -10792,6 +11413,18 @@ function trySuggestions(known) {
     title: `Read “${story.story.name}”`, why: story.missing.length ? `You know all its words but ${story.missing[0]}.` : 'You know every word in it now.',
     label: 'Read it', go: () => showStoryPop(null, story.story),
   });
+
+  // A story you've read but not listened to (2026-12-01, with Stories' Listen).
+  const heard = store.storyPractice?.listen || {};
+  const readNotHeard = Object.entries(readIds).filter(([id]) => !heard[id] && storyById(id) && practiceLines('listen', storyById(id)).length)
+    .sort((a, b) => b[1] - a[1])[0];
+  if (readNotHeard) {
+    const d = storyById(readNotHeard[0]);
+    add('listen', 58 - ((today.sl || 0) ? 25 : 0), {
+      title: `Listen to “${d.name}”`, why: 'You’ve read it. Now follow it by ear, a line at a time.',
+      label: 'Listen', go: () => practiseStory('listen', d),
+    });
+  }
 
   // Where you were on Words: a topic or list part-way through.
   const scope = resolveScope(state.kindScopes.words);
@@ -11279,6 +11912,15 @@ function progressTones() {
 
 // Stories you could read now (every word known, or all but one: Vocabulary's Ready), stories read, and
 // classifiers solid on Flashcards.
+// Stories' lines heard and built this week, for the Stories read column (2026-12-01).
+function linesThisWeek() {
+  const week = progressDays(7);
+  const heard = week.reduce((a, { d }) => a + (d.sl || 0), 0);
+  const built = week.reduce((a, { d }) => a + (d.sb || 0), 0);
+  const parts = [heard && `${fmtCount(heard)} ${heard === 1 ? 'line' : 'lines'} heard`, built && `${fmtCount(built)} built`].filter(Boolean);
+  return parts.length ? `; ${parts.join(', ')} this week` : '';
+}
+
 function progressMore(known) {
   const p = pEl('section', 'pg-panel pg-wide pg-three');
   const col = (title, big, sub, rows) => {
@@ -11318,7 +11960,7 @@ function progressMore(known) {
   p.append(
     col('Stories you can read now', fmtCount(ready.length), 'every word known, or all but one',
       ready.slice(0, 3).map((s) => [s.story.name, s.story.group || '', openStory(s.story)])),
-    col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : 'read one to its end, aloud or by eye',
+    col('Stories read', fmtCount(read.length), (read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : linesThisWeek() ? 'none to the end yet' : 'read one to its end, aloud or by eye') + linesThisWeek(),
       read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)])),
     col('Classifiers', `${fmtCount(clfs.filter(solidClf).length)} of ${fmtCount(clfs.length)}`, 'solid on Flashcards', clfs.length ? [
       ['Everyday', `${everyday.filter(solidClf).length} of ${everyday.length}`, () => goTo('classifiers')],
@@ -13322,6 +13964,13 @@ function bindEvents() {
     if (page !== state.view || ownSection()) setView(page);
   }));
 
+  // Stories' Read | Listen | Build (2026-12-01).
+  els.storyPageButtons.forEach((b) => b.addEventListener('click', () => {
+    closeMore();
+    if (state.settingsOpen) closeSettings();
+    if (b.dataset.storyPage !== storyPage() || state.view !== 'reading') goStoryPage(b.dataset.storyPage);
+  }));
+
   document.getElementById('read-aloud').addEventListener('click', toggleReadAloud);
   let dictTyping = null;
   els.dictSearch.addEventListener('input', () => {
@@ -13799,7 +14448,11 @@ function bindEvents() {
       handleClfKey(e);
       return;
     }
-    if (state.view === 'home' || state.view === 'reading' || state.view === 'dictionary' || state.view === 'alphabet') return; // Flashcards' and Topics' keys
+    if (state.view === 'reading') {
+      handleStoryPracticeKey(e);
+      return;
+    }
+    if (state.view === 'home' || state.view === 'dictionary' || state.view === 'alphabet') return; // Flashcards' and Topics' keys
     if (state.view === 'flashcards' && state.orderMode === 'review') {
       handleReviewKey(e);
       return;
