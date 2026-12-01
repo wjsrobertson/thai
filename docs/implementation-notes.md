@@ -3551,6 +3551,38 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Try next, at the top of Home (2026-12-01)
+
+The user, in place of the Due today offered: "I think 'Try next' is a better feature than 'Due today'... 1.
+user might want to do more than is just due today. 2. user should not feel pressured to do something
+today", then "yes build it, streak as a quiet line".
+
+- **The panel** (`progressTryNext`, first on Home): "Try next", one suggestion large with its reason and a
+  button, then "Or" and two more as rows. No counts of what's due, nothing about what wasn't done.
+- **The suggestions** (`trySuggestions`, from what the app keeps), each with a starting score:
+  - Practise *N* slipping words (80): Progress's slipping words (`slipList`), 3 or more.
+  - Refresh *N* fading words (75): the 20 cards, in the direction you study, you're most likely to be
+    forgetting (FSRS retrievability under 90%, lowest first), 5 or more. Not "due": there's always more.
+  - Read *story* (70): Vocabulary's Ready stories (every word known, or all but one), one not yet read.
+  - Carry on with *topic or list* (65): Words' choice, part-way through; or, all of it started, Start
+    *next topic* (45), the next in its group not begun.
+  - Mark *N* more common words (60): the next 25 of Most used not marked, with what they'd add; a Most used run.
+  - Work on the *low* tone (55): a tone 5 points or more behind the next; the Tones flashcards.
+  - Learn *N* more consonants (50): the common ones not solid; Consonants · Common flashcards.
+- **Turn-taking:** one started today drops 40 (`store.tryDone`, a kind and when), and a part already done
+  a lot today drops too (cards 10 minutes, a story read, 25 Vocabulary answers, Write 5 minutes); a little
+  day-seeded jitter breaks ties. So starting the top one brings the next up, round the kinds.
+- **The words a suggestion goes over** (fading, slipping) are a set of their own, `try:<name>` scopes
+  (`resolveTryScope`, `store.trySets`), not lists of yours: Progress's Practise these made a list "Slipping
+  words" for a few hours, which would have cluttered My lists. The topic button names the set.
+- **The habit panel** is headed by the week ("This week: 5 days, 214 answers"); the streak is a quiet line
+  under it ("18 days in a row · your best is 18"), no longer the heading and a big number. Its three
+  figures: answers (against last week), right, minutes studied.
+- Checked headless (`try_probe.py`) at 390 × 664 and 1280 × 800 with the made-up profile: each main
+  suggestion started in turn (slipping → Flashcards on Slipping words; fading → Fading words; the story's
+  dialog over Home; the low tone → Tones flashcards; Mark → a Most used run; consonants → Consonants ·
+  Common), each dropping it down the list, and an "Or" row; no script errors.
+
 ## Resetting what Home shows (2026-12-01)
 
 The user: "Is there a way to clear progress in settings? I think their should be". There was: Settings →
@@ -3613,9 +3645,8 @@ wanted, but as its own feature, later).
   week away (gradings 7+ days after the last), minutes a day on days studied.
 - **Words that keep slipping** (`progressSlips`): word cards missed twice or more (both directions'
   lapses), those missed most in their last 4 answers first, 6 at most, each with its last 8 answers as dots
-  (or "missed N×" before there were any). A row opens the word. **Practise these** puts them in a list
-  "Slipping words" (made the first time; it's these words each time, the target list untouched) and opens
-  it on Flashcards.
+  (or "missed N×" before there were any). A row opens the word. **Practise these** opens them on Flashcards as
+  a set of their own (Try next, below; a list "Slipping words" for a few hours before).
 - **The Alphabet** (`progressAlphabet`): the 44 consonants and 38 vowels, tinted by strength; a tile opens
   its letter's or vowel's dialog. **Tones** (`progressTones`): each tone's right answers on the Alphabet's
   Tones flashcards (its cards' reps less lapses, both directions); the heading names the weakest when it has

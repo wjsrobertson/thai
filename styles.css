@@ -3562,6 +3562,7 @@ html.dialog-kb .modal.confirm-modal {
 .pg-ring { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
 .pg-ring.pg-ring-ink { stroke: var(--ink); }
 /* The habit: the streak, the calendar (a column a week, Monday at the top), this week, the time's parts. */
+.pg-streak-line { margin: -6px 0 12px; } /* the streak, quiet, under the week (2026-12-01) */
 .pg-streak { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; color: var(--muted); }
 .pg-streak b { color: var(--accent); font-size: 40px; line-height: 1; }
 .pg-cal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
@@ -3625,3 +3626,18 @@ html.dialog-kb .modal.confirm-modal {
 .pg-mini li { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--border); font-size: calc(14px * var(--fs, 1)); }
 .pg-mini li button { min-height: 40px; padding: 0; overflow: hidden; background: none; border: 0; color: var(--ink); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .pg-mini li span { color: var(--muted); white-space: nowrap; }
+/* Try next (progressTryNext, 2026-12-01): the suggestion large with its reason and button, then "Or" and
+   two more as rows; an accent edge on the left, as the page's one thing to do. */
+.pg-try { border-left: 4px solid var(--accent); }
+.pg-try-head { color: var(--accent); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+.pg-try-title { margin: 4px 0 6px; font-size: calc(26px * var(--fs, 1)); line-height: 1.15; letter-spacing: -.02em; }
+.pg-try-why { margin: 0; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
+.pg-try-or { display: flex; flex-direction: column; margin-top: 16px; }
+.pg-try-or-head { margin-bottom: 4px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
+.pg-try-alt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; width: 100%; min-height: 52px; padding: 8px 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--ink); text-align: left; }
+@media (hover: hover) { .pg-try-alt:hover { background: var(--panel-2); } }
+.pg-try-alt-title { grid-column: 1; font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
+.pg-try-alt-why { grid-column: 1; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.pg-try-chev { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); font-size: 22px; }
+@media (min-width: 900px) { .pg-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; } .pg-try > :not(.pg-try-or) { grid-column: 1; } .pg-try-or { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; } }
+.pg-try .pg-btn { justify-self: start; } /* its own width in the wide screen's grid */

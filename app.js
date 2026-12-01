@@ -1596,6 +1596,7 @@ const scopeCache = new Map();
 function resolveScope(id) {
   if (!id) return null;
   if (scopeCache.has(id)) return scopeCache.get(id);
+  if (id.startsWith('try:')) return resolveTryScope(id); // Try next's words (not cached: they change)
   if (id.startsWith('list:') || id.startsWith('stories:')) {
     const scope = id.startsWith('list:') ? resolveListScope(id) : resolveStoriesScope(id);
     if (scope) scopeCache.set(id, scope);
@@ -1653,6 +1654,23 @@ const scopeKind = (scope) => (scope?.phrases ? 'phrases' : 'words');
 
 let deckById = null;
 const deckOfId = (id) => (deckById ||= new Map(state.decks.map((d) => [d.id, d]))).get(id);
+
+// Try next's sets of words (2026-12-01): the words a suggestion goes over on Flashcards (fading,
+// slipping), kept in store.trySets[name] = { label, keys } rather than as lists of yours, which they'd
+// clutter. Its own kind, so the List page has no list tools for it.
+function resolveTryScope(id) {
+  const set = loadStore().trySets?.[id.slice(4)];
+  if (!set) return null;
+  const cards = [];
+  const deckOf = new Map();
+  for (const key of set.keys) {
+    const entry = state.cardIndex.get(key);
+    if (!entry) continue;
+    cards.push(entry.card);
+    deckOf.set(key, deckOfId(entry.deckIds.find((d) => !deckOfId(d)?.passage) || entry.deckIds[0]));
+  }
+  return { id, kind: 'try', phrases: false, name: set.label, decks: [], cards, deckOf, description: `${cards.length} ${kindNoun('words', cards.length)}`, label: set.label };
+}
 
 function resolveListScope(id) {
   const list = listById(id.slice(5));
@@ -10719,6 +10737,151 @@ function progressKnown() {
 // A card's strength by its meaning's item: 0 not yet, 1 learning, 2 young, 3 solid.
 const strengthOf = (it) => (!it ? 0 : (it.s || 0) >= PROGRESS_SOLID ? 3 : (it.s || 0) >= PROGRESS_YOUNG ? 2 : 1);
 
+// ----- Try next (2026-12-01) -----
+// The user's call, in place of a "Due today" count: "'Try next' is a better feature than 'Due today'...
+// 1. user might want to do more than is just due today. 2. user should not feel pressured to do
+// something today". One suggestion with its reason, and two more under it: no counts of what's due,
+// nothing about what wasn't done. Each is from what the app keeps; the kinds take turns (one started
+// today, or that part studied today, goes down the list), and each is a few minutes' worth.
+
+// Opens Flashcards on a set of words (try:<name>), afresh.
+function openTrySet(name, label, keys) {
+  const store = loadStore();
+  (store.trySets ||= {})[name] = { label, keys: [...keys] };
+  saveStore(store);
+  setView('flashcards', { section: 'words' });
+  state.flashScopeId = null; // the same set again, with new words: started afresh
+  selectDeck(`try:${name}`);
+  window.scrollTo(0, 0);
+}
+
+// The suggestions there are now, best first: { kind, title, why, go, label, score }.
+function trySuggestions(known) {
+  const store = loadStore();
+  const items = store.items || {};
+  const today = progressDays(1)[0].d;
+  const startedToday = (kind) => store.tryDone?.[kind] && dayKey(store.tryDone[kind]) === dayKey();
+  const out = [];
+  const add = (kind, score, s) => out.push({ kind, score: score - (startedToday(kind) ? 40 : 0), ...s });
+
+  // Words you keep missing.
+  const slips = slipList();
+  if (slips.length >= 3) add('slipping', 80 - (today.t?.cards > 600 ? 15 : 0), {
+    title: `Practise ${slips.length} slipping words`, why: `You’ve missed ${slips.slice(0, 3).map((e) => e.card.thai).join(', ')} more than once.`,
+    label: 'Practise them', go: () => practiseSlips(slips.map((e) => e.key)),
+  });
+
+  // The cards you're most likely to be forgetting, in the direction you study: as many as you like
+  // (not "due": the 20 most faded).
+  const dir = ['th-en', 'en-th'].includes(state.direction) ? state.direction : 'th-en';
+  const now = Date.now();
+  const fading = Object.entries(items).filter(([ik, it]) => ik.endsWith(`##${dir}`) && !ik.startsWith('abc:') && it.s && it.last)
+    .map(([ik, it]) => ({ key: ik.slice(0, -(dir.length + 2)), r: fsrsR((now - it.last) / DAY, it.s) }))
+    .filter((e) => e.r < 0.9 && state.cardIndex.has(e.key)).sort((a, b) => a.r - b.r).slice(0, 20);
+  if (fading.length >= 5) add('fading', 75 - (today.t?.cards > 600 ? 15 : 0), {
+    title: `Refresh ${fading.length} fading words`, why: 'The words you’re most likely to be forgetting, before they go.',
+    label: 'Refresh them', go: () => openTrySet('fading', 'Fading words', fading.map((e) => e.key)),
+  });
+
+  // A story you can read now and haven't.
+  const readIds = store.storiesRead || {};
+  const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
+  const story = vocabStorySets(knownMapNow).ready.find((x) => !readIds[x.story.id]);
+  if (story) add('story', 70 - ((today.sr || 0) ? 30 : 0), {
+    title: `Read “${story.story.name}”`, why: story.missing.length ? `You know all its words but ${story.missing[0]}.` : 'You know every word in it now.',
+    label: 'Read it', go: () => showStoryPop(null, story.story),
+  });
+
+  // Where you were on Words: a topic or list part-way through.
+  const scope = resolveScope(state.kindScopes.words);
+  if (scope && scope.kind !== 'try' && scope.cards.length) {
+    const started = scope.cards.filter((c) => items[itemKeyOf(cardKey(c), 'th-en')]).length;
+    if (started && started < scope.cards.length) add('carry', 65, {
+      title: `Carry on with ${scope.label}`, why: `${fmtCount(started)} of its ${plural(scope.cards.length, 'word')} started.`,
+      label: 'Carry on', go: () => { setView('flashcards', { section: 'words' }); window.scrollTo(0, 0); },
+    });
+    // Or, all of it started: the next topic in its group not begun.
+    if (scope.kind === 'topic' && started === scope.cards.length) {
+      const d = scope.decks[0];
+      const group = state.decks.filter((x) => !x.passage && x.category === d.category && x.group === d.group && !!x.phrases === !!d.phrases);
+      const next = group.slice(group.indexOf(d) + 1).find((x) => !x.cards.some((c) => items[itemKeyOf(cardKey(c), 'th-en')]));
+      if (next) add('topic', 45, {
+        title: `Start ${next.name}`, why: `Next in ${d.group || d.category}, after ${d.name}.`,
+        label: 'Open it', go: () => { setView('wordlist', { section: 'words' }); selectDeck(next.id); window.scrollTo(0, 0); },
+      });
+    }
+  }
+
+  // The next most used words to mark in Vocabulary.
+  const f = vocabFreq;
+  if (f?.counts) {
+    let gain = 0;
+    let n = 0;
+    for (let i = 0; i < f.words.length && n < 25; i++) if (!known.has(f.words[i]) && store.known?.[f.words[i]] !== 0) { gain += f.counts[i]; n += 1; }
+    if (n >= 5) add('mark', 60 - ((today.v || 0) >= 25 ? 30 : 0), {
+      title: `Mark ${n} more common words`, why: `Those you know add about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.`,
+      label: 'Go through them', go: () => { goTo('vocab'); loadVocabFreq().then(() => startVocabRun(VOCAB_MOST_USED)); },
+    });
+  }
+
+  // A tone well behind the others.
+  const tones = toneRates(items);
+  const rated = tones.filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
+  if (rated.length > 1 && rated[1].rate - rated[0].rate >= 0.05) add('tone', 55, {
+    title: `Work on the ${rated[0].label.toLowerCase()} tone`, why: `${rated[0].label}: ${Math.round(rated[0].rate * 100)}% right; the next lowest ${Math.round(rated[1].rate * 100)}%.`,
+    label: 'Tones flashcards', go: () => openAlphaCards('tones'),
+  });
+
+  // Consonants not yet solid.
+  const cons = (alphaSets.consonants?.cards || []).filter((c) => !RARE_CONSONANTS.has(c.thai));
+  const notSolid = cons.filter((c) => strengthOf(items[itemKeyOf(cardKey(c), 'th-en')]) < 3).length;
+  if (notSolid) add('letters', 50 - ((today.t?.write || 0) > 300 ? 15 : 0), {
+    title: `Learn ${notSolid} more consonants`, why: `${fmtCount(cons.length - notSolid)} of the ${cons.length} common ones are solid.`,
+    label: 'Consonants flashcards', go: () => openAlphaCards('consonants', notSolid < cons.length ? 'common' : null),
+  });
+
+  // A little turn-taking day to day, so ties don't always fall the same way.
+  const seed = [...dayKey()].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7);
+  return out.map((s, i) => ({ ...s, score: s.score + ((seed + i * 13) % 7) })).sort((a, b) => b.score - a.score);
+}
+
+// The Alphabet's Flashcards on a set (and part).
+function openAlphaCards(set, part = null) {
+  setAlphaSet(set, part);
+  setPreferences({ alphaPage: 'cards' });
+  goTo('alphabet');
+}
+
+function progressTryNext(known) {
+  const list = trySuggestions(known);
+  if (!list.length) return null;
+  const p = pEl('section', 'pg-panel pg-wide pg-try');
+  const start = (s) => () => {
+    const store = loadStore();
+    (store.tryDone ||= {})[s.kind] = Date.now();
+    saveStore(store);
+    s.go();
+  };
+  const [main, ...rest] = list;
+  const go = pEl('button', 'pg-btn pg-fill', main.label);
+  go.type = 'button';
+  go.addEventListener('click', start(main));
+  p.append(pEl('span', 'pg-try-head', 'Try next'), pEl('h2', 'pg-try-title', main.title), pEl('p', 'pg-try-why', main.why), go);
+  if (rest.length) {
+    const or = pEl('div', 'pg-try-or');
+    or.append(pEl('span', 'pg-try-or-head', 'Or'));
+    for (const s of rest.slice(0, 2)) {
+      const b = pEl('button', 'pg-try-alt');
+      b.type = 'button';
+      b.append(pEl('span', 'pg-try-alt-title', s.title), pEl('span', 'pg-try-alt-why', s.why), pEl('span', 'pg-try-chev', '›'));
+      b.addEventListener('click', start(s));
+      or.append(b);
+    }
+    p.append(or);
+  }
+  return p;
+}
+
 // ----- the page -----
 
 const pEl = (tag, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
@@ -10759,7 +10922,7 @@ async function renderProgress() {
   const known = progressKnown();
   // Paired by height for a wide screen's two columns: the habit with the chart (which grows to fit),
   // the flashcards with the tones, the slipping words with the Alphabet.
-  const panels = [progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressMore(known)];
+  const panels = [progressTryNext(known), progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressMore(known)];
   box.replaceChildren(...panels.filter(Boolean));
 }
 
@@ -10829,10 +10992,11 @@ function progressHeadline(known) {
 
 // The habit: the streak, 12 weeks of days, this week against last, where the time went.
 function progressHabit() {
+  // The week first, the streak a quiet line under it (2026-12-01, the user's call with Try next: no
+  // pressure to keep a run going; it was the heading, "18 days in a row", and a big 18).
   const { now, best } = progressStreaks();
-  const p = progressPanel(now ? `${plural(now, 'day')} in a row` : 'Days studied');
-  const streak = pEl('div', 'pg-streak');
-  streak.append(pEl('b', '', String(now)), pEl('span', '', `${now === 1 ? 'day' : 'days'} · your best is ${fmtCount(best)}`));
+  const p = progressPanel('This week');
+  const streak = pEl('p', 'pg-note pg-streak-line', now > 1 ? `${plural(now, 'day')} in a row \u00b7 your best is ${fmtCount(best)}` : best > 1 ? `Your best run: ${plural(best, 'day')}` : '');
   // The calendar: 12 weeks, Monday at the top, a column a week, today outlined.
   const days = progressDays(PROGRESS_DAYS + 6);
   const todayDow = (new Date(Date.now() - DAY_ROLLOVER_HOURS * HOUR).getDay() + 6) % 7; // Monday 0
@@ -10862,10 +11026,13 @@ function progressHabit() {
   const answers = sum(cur, dayAnswers);
   const rightOf = (arr) => { const r = arr.map(({ d }) => dayRight(d)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]); return r[1] ? pctOf(r[0], r[1]) : null; };
   const [rNow, rPrev] = [rightOf(cur), rightOf(prev)];
+  const daysNow = cur.filter(({ d }) => dayStudied(d)).length;
+  p.querySelector('h2').textContent = daysNow ? `This week: ${plural(daysNow, 'day')}, ${plural(answers, 'answer')}` : 'This week';
+  const mins = Math.round(sum(cur, daySeconds) / 60);
   const week = pEl('div', 'pg-week');
-  week.append(pgFact(fmtCount(answers), 'answers this week', pgChange(answers - sum(prev, dayAnswers))),
+  week.append(pgFact(fmtCount(answers), 'answers', pgChange(answers - sum(prev, dayAnswers))),
     pgFact(rNow == null ? '–' : `${rNow}%`, 'right', rNow != null && rPrev != null ? pgChange(rNow - rPrev, '%') : null),
-    pgFact(`${cur.filter(({ d }) => dayStudied(d)).length} of 7`, 'days studied'));
+    pgFact(mins ? `${fmtCount(mins)} min` : '–', 'studied'));
   // Where the time went this week.
   const secs = PROGRESS_PARTS.map(([k]) => sum(cur, (d) => d.t?.[k] || 0));
   const all = secs.reduce((a, b) => a + b, 0);
@@ -10887,7 +11054,7 @@ function progressHabit() {
     });
     mixNodes.push(mix, keys);
   } else mixNodes.push(pEl('p', 'pg-note', 'Where your time goes is counted from 1 December 2026: it shows here once there are a few minutes.'));
-  p.append(streak, cal, legend, week, ...mixNodes);
+  p.append(...(streak.textContent ? [streak] : []), cal, legend, week, ...mixNodes);
   return p;
 }
 
@@ -10978,7 +11145,8 @@ function progressCards() {
 // The words you've missed most (both directions' lapses), those still slipping first; their last 8
 // answers as dots. Practise these: them in a list of their own, on Flashcards.
 const SLIP_LIST = 'Slipping words';
-function progressSlips() {
+// The words you've missed most: { key, card, lapses, h, last }, 6 at most (Progress's panel, Try next).
+function slipList() {
   const items = loadStore().items || {};
   const byKey = new Map();
   for (const [ik, it] of Object.entries(items)) {
@@ -10992,8 +11160,11 @@ function progressSlips() {
     byKey.set(key, e);
   }
   const slipping = (e) => (e.h ? (e.h.slice(-4).match(/0/g) || []).length : 1);
-  const list = [...byKey.values()].filter((e) => e.lapses >= 2)
+  return [...byKey.values()].filter((e) => e.lapses >= 2)
     .sort((a, b) => slipping(b) - slipping(a) || b.lapses - a.lapses || b.last - a.last).slice(0, 6);
+}
+function progressSlips() {
+  const list = slipList();
   const p = progressPanel('Words that keep slipping');
   if (!list.length) {
     p.append(pEl('p', 'pg-note', 'None yet: words you miss on Flashcards more than once show here.'));
@@ -11020,21 +11191,9 @@ function progressSlips() {
   p.append(pEl('p', 'pg-note', list.some((e) => e.h) ? 'The last answers for each, oldest first: green right, red missed.' : 'How often each was missed on Flashcards.'), go);
   return p;
 }
-// Into the list "Slipping words" (made the first time, emptied first after: it's these words), shown on
-// Flashcards. Your target list stays as it was.
+// Them on Flashcards, as a set of their own (try:slipping), as Try next's are.
 function practiseSlips(keys) {
-  const store = loadStore();
-  let list = (store.lists || []).find((l) => l.name === SLIP_LIST && l.kind !== 'phrases');
-  if (!list) {
-    list = { id: newListId(), name: SLIP_LIST, words: [] };
-    (store.lists ||= []).push(list);
-  }
-  list.words = [...keys];
-  saveStore(store);
-  setView('flashcards', { section: 'words' });
-  selectDeck(listScopeId(list.id));
-  window.scrollTo(0, 0);
-  toast(`In your list “${SLIP_LIST}”`);
+  openTrySet('slipping', SLIP_LIST, keys);
 }
 
 // The Alphabet's letters, each tinted by how well it's held (its meaning's item).
@@ -11063,11 +11222,11 @@ function progressAlphabet() {
 }
 
 // Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways).
-function progressTones() {
+// Each tone's answers on the Tones flashcards: [{ tone, label, reps, miss, rate }] (rate null with none).
+const TONE_LABELS = [['mid', 'Mid'], ['low', 'Low'], ['falling', 'Falling'], ['high', 'High'], ['rising', 'Rising']];
+function toneRates(items = loadStore().items || {}) {
   addToneDrill();
-  const items = loadStore().items || {};
-  const TONES = [['mid', 'Mid'], ['low', 'Low'], ['falling', 'Falling'], ['high', 'High'], ['rising', 'Rising']];
-  const by = Object.fromEntries(TONES.map(([t]) => [t, { reps: 0, miss: 0 }]));
+  const by = Object.fromEntries(TONE_LABELS.map(([t]) => [t, { reps: 0, miss: 0 }]));
   for (const c of alphaSets.tones?.cards || []) {
     const t = by[toneOfTranslit(c.translit)];
     if (!t) continue;
@@ -11078,7 +11237,13 @@ function progressTones() {
       t.miss += it.lapses || 0;
     }
   }
-  const rate = (t) => (t.reps ? Math.max(0, 1 - t.miss / t.reps) : null);
+  return TONE_LABELS.map(([tone, label]) => ({ tone, label, ...by[tone], rate: by[tone].reps ? Math.max(0, 1 - by[tone].miss / by[tone].reps) : null }));
+}
+function progressTones() {
+  const TONES = TONE_LABELS;
+  const rates = toneRates();
+  const by = Object.fromEntries(rates.map((r) => [r.tone, r]));
+  const rate = (t) => t.rate;
   const rated = TONES.filter(([t]) => by[t].reps >= 10);
   const weakest = rated.sort((a, b) => rate(by[a[0]]) - rate(by[b[0]]))[0];
   const gap = weakest && rated.length > 1 ? rate(by[rated[1][0]]) - rate(by[weakest[0]]) : 0;
