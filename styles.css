@@ -3230,48 +3230,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .setup-nav > button { min-height: 48px; } /* both, at one height */
 .setup-next { min-width: 120px; margin-left: auto; padding: 8px 32px; background: var(--accent); border: 1px solid var(--accent); border-radius: 10px; color: var(--on-accent); font-size: 17px; font-weight: 600; }
 
-/* ---------- home page ---------- */
-.home {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Topics, Flashcards (Review was a third until 2026-10-08) */
-  gap: 16px;
-  max-width: var(--page-width); /* 760 till 2026-11-28 (the user's call: as every page) */
-  margin: 24px auto 0;
-}
-.home-card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 26px 24px 22px;
-  text-align: left;
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  touch-action: manipulation;
-}
-.home-card:hover { border-color: var(--accent); }
-.home-card-wide { grid-column: 1 / -1; } /* Words', Vocabulary's and the Alphabet's, across both columns */
-/* The Dictionary and Time side by side under them (without Time, while it was behind dev features,
-   the Dictionary went across both). */
-.home-card-title { display: flex; align-items: center; gap: 12px; font-size: calc(22px * var(--fs, 1)); font-weight: 700; }
-.home-card-title .page-icon { width: 1.2em; height: 1.2em; flex: none; color: var(--accent); }
-/* A card's rows (.home-card-list, .home-card-row: a label with an accent dot, its text beside) went
-   with the Words card's, its last, on 2026-11-27 (one sentence now, as the others). */
-/* Topics: plain sentences, one per line, at the rows' size. More space between them than the rows
-   have, so the card fills out beside Flashcards' (the user's request, 2026-10-08). */
-.home-card-text {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  font-size: calc(16px * var(--fs, 1));
-  line-height: 1.45;
-  color: var(--muted);
-}
-.home-card .inline-icon { white-space: nowrap; color: var(--ink); }
-.home-card .review-icon { margin: 0 1px; vertical-align: -0.18em; }
-
 /* "A new version is ready" (sw.js found an update). Centred by its two edges: it was left: 50% and
    a transform, which left it half the screen to wrap in, three lines on a phone and the button 32
    tall (the user's screenshot, 2026-10-19: cramped, not prominent). Now one line in 16 px bold, a
@@ -3563,13 +3521,7 @@ html.dialog-kb .modal.confirm-modal {
 /* ---------- Progress (renderProgress, 2026-12-01; the user's call: the mock-up "as-is") ----------
    Panels as Home's cards: the headline across the top, then two columns on a wide screen, one on a
    phone. Charts are SVG drawn at their box's size (progressFig); colours are the theme's. */
-.stage[data-view="progress"] .card-wrap,
-.stage[data-view="progress"] .flashcards-only,
-.stage[data-view="progress"] .wordlist-only,
-.stage[data-view="progress"] .deck-picker-bar,
-.stage:not([data-view="progress"]) .progress-only {
-  display: none !important;
-}
+/* Home since the same day: its rules (.home-only) are Home's. */
 .progress { max-width: var(--page-width); margin: 0 auto; }
 .pg-h1 { margin: 0 0 16px; font-size: calc(30px * var(--fs, 1)); line-height: 1.1; letter-spacing: -.02em; }
 .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }

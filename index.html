@@ -85,8 +85,6 @@
       <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
-      <!-- Progress (2026-12-01, the user's call: "A progress page in More... before Settings"). -->
-      <button type="button" class="more-item" role="menuitem" data-view="progress"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" /></svg><span class="more-label">Progress</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item more-phone" role="menuitem" data-action="settings"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="more-label">Settings</span><span class="more-chevron" aria-hidden="true">›</span></button>
     </div>
   </div>
@@ -232,71 +230,6 @@
         <button type="button" class="ghost setup-back" id="setup-back">Back</button>
         <button type="button" class="setup-next" id="setup-next">Next</button>
       </div>
-    </section>
-    <section class="home home-only" id="home-section">
-      <!-- The three sections, as the tab bar has them (2026-10-14, the user's call: the home page went to
-           Words, Alphabet and Dictionary, not to the pages inside them). Each card opens its section where
-           you last were in it (goTo). The Alphabet first, then Words, each across both columns (the user's
-           call, 2026-10-21; Words was first, and the Alphabet and Dictionary side by side under it), then
-           the Dictionary beside Time, or across both without it (styles.css); a card is a title and its
-           text, or rows of a label and what it does (spans, since a button may only hold phrasing content). -->
-      <!-- In the app menu's order (2026-11-27, the user's call): the bar's Words, Phrases, Stories,
-           Vocabulary, then More's Alphabet, Classifiers, Dictionary and Time. Phrases and Stories side by side.
-           Each line one shape since 2026-11-28 (the user's call: "consistent and simple"): what's
-           there, then what you do with it, a full stop. -->
-      <button type="button" class="home-card home-card-wide" data-go="words">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Words</span>
-        <!-- One sentence, as the other cards (2026-11-27, the user's call; it had List and Flashcards rows). -->
-        <span class="home-card-text">
-          <span>Words by topic, with flashcards and your own lists.</span>
-        </span>
-      </button>
-      <button type="button" class="home-card" data-go="phrases">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5z" /><path d="M8.5 10h7M8.5 13.5h4.5" /></svg>Phrases</span>
-        <span class="home-card-text">
-          <span>Everyday phrases and sayings, with flashcards and your own lists.</span>
-        </span>
-      </button>
-      <button type="button" class="home-card" data-go="stories">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg>Stories</span>
-        <span class="home-card-text">
-          <span>Short stories to read and listen to, with your own lists.</span>
-        </span>
-      </button>
-      <!-- Vocabulary (2026-11-14): how many words you know (renderHomeVocab fills its line). -->
-      <button type="button" class="home-card home-card-wide" data-go="vocab">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" /><path d="m8 12.2 2.8 2.8L16.2 9" /></svg>Vocabulary</span>
-        <span class="home-card-text">
-          <span id="home-vocab-text">The most used words, to mark the ones you know.</span>
-        </span>
-      </button>
-      <!-- The Alphabet and Classifiers side by side (2026-11-29, the user's call: "link from home page"):
-           Classifiers after the Alphabet in More too, so Dictionary and Time stay a pair. -->
-      <button type="button" class="home-card" data-go="alphabet">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6" /></svg>Alphabet</span>
-        <span class="home-card-text">
-          <span>Consonants, vowels and tones, with flashcards and writing practice.</span>
-        </span>
-      </button>
-      <button type="button" class="home-card" data-go="classifiers">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6" /></svg>Classifiers</span>
-        <span class="home-card-text">
-          <span>The words for counting people, animals and things, with flashcards and a quiz.</span>
-        </span>
-      </button>
-      <button type="button" class="home-card" data-go="dictionary">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>Dictionary</span>
-        <span class="home-card-text">
-          <span>Every word and phrase, to search in Thai, English or transliteration.</span>
-        </span>
-      </button>
-      <!-- Time (2026-10-21; behind Settings → App → Dev features till 2026-10-22): beside the Dictionary. -->
-      <button type="button" class="home-card home-card-time" data-go="time">
-        <span class="home-card-title"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>Time</span>
-        <span class="home-card-text">
-          <span>Telling the time in Thai, with a quiz.</span>
-        </span>
-      </button>
     </section>
 
 
@@ -969,8 +902,10 @@
       </table>
     </section>
 
-    <!-- Progress (renderProgress, 2026-12-01): its panels drawn into #progress-body. -->
-    <section class="progress progress-only" id="progress-section" hidden>
+    <!-- Progress (renderProgress, 2026-12-01): its panels drawn into #progress-body. Home since the same day
+         (the user's call: "good enough to replace the homepage... homepage was always a bit crappy"); the
+         cards that went to each section (Words, Phrases… Time, all on the tab bar or in More) went. -->
+    <section class="progress home-only" id="progress-section" hidden>
       <h1 class="pg-h1">Progress</h1>
       <div class="pg-grid" id="progress-body"></div>
     </section>

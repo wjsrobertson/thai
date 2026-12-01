@@ -3551,6 +3551,23 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Home is Progress (2026-12-01)
+
+The user, the same day: "I think this is good enough to replace the homepage... homepage was always a bit
+crappy".
+
+- **Home** (the Home icon on a desktop, Home in More on a phone, where the app opens) shows Progress: the
+  first-time setup while it's pending (`renderSetup`), Progress after (`renderProgress` from there).
+  Progress's own `'progress'` view and its More item went: they'd have been the same page twice.
+- **The old Home's cards** (Words, Phrases, Stories, Vocabulary, Alphabet, Classifiers, Dictionary, Time,
+  each with a line of what it does) went, with `renderHomeVocab` and their styles: every one is on the tab
+  bar or in More. The section keeps the title Progress.
+- Study time isn't counted while on Home, as it wasn't on Progress. A word marked known from a dialog
+  opened on Home redraws it.
+- Checked headless (`progress_probe.py`) at 390 × 664 (Larger, Largest), 1280 × 800, empty and Light:
+  Home is the eight panels; with setup pending, the setup and no Progress; a fresh start opens on the
+  setup; no script errors.
+
 ## Progress (2026-12-01)
 
 The user: "A progress page in More... before Settings sounds good - can you have a think about what a really
@@ -3558,8 +3575,8 @@ good one might look like?", then, of the mock-up (an artifact, "Progress page mo
 good. please implement as-is, as best you can". Due today was left out on purpose (the user's call: it's
 wanted, but as its own feature, later).
 
-- **Where:** More → Progress, above Settings (on a desktop, the last item). `view === 'progress'`,
-  `#progress-section`, `renderProgress` drawing its panels into `#progress-body`. One column on a phone,
+- **Where:** More → Progress, above Settings (on a desktop, the last item), till it became Home the same
+  day (above). `#progress-section`, `renderProgress` drawing its panels into `#progress-body`. One column on a phone,
   the headline across the top and two columns from 900 wide.
 - **The headline** (`progressHeadline`): the share of everyday Thai your words make up, a curve of the most
   used words' share in order (x on a square-root scale to 3,000), you as the dot under it, the hollow dot

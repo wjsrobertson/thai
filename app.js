@@ -109,8 +109,6 @@ const els = {
   vocabAnswers: document.getElementById('vocab-answers'),
   vocabNo: document.getElementById('vocab-no'),
   vocabYes: document.getElementById('vocab-yes'),
-  homeVocabText: document.getElementById('home-vocab-text'),
-  homeSection: document.getElementById('home-section'),
   setupSection: document.getElementById('setup-section'), // the first run's steps (renderSetup)
   setupTabs: document.getElementById('setup-tabs'),
   setupTitle: document.getElementById('setup-title'),
@@ -182,7 +180,6 @@ const els = {
   updateCheck: document.getElementById('update-check'),
   updateReset: document.getElementById('update-reset'), // shown when an update couldn't be installed
   homeLink: document.getElementById('home-link'),
-  homeCards: document.querySelectorAll('.home-card'),
   review: document.getElementById('review'),
   reviewCard: document.getElementById('review-card'),
   reviewSpell: document.getElementById('review-spell'),
@@ -4398,8 +4395,6 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'dictionary') renderDictionary();
   els.timeSection.hidden = view !== 'time';
   if (view === 'time') renderTimeSection();
-  els.progressSection.hidden = view !== 'progress';
-  if (view === 'progress') renderProgress();
   els.clfSection.hidden = view !== 'classifiers';
   if (clfData) paintClfSwitch();
   if (view === 'classifiers') renderClf();
@@ -4410,10 +4405,7 @@ function setView(view, { section = state.kind } = {}) {
     closeVocabCheck();
   }
   if (view === 'vocab') renderVocab();
-  if (view === 'home') {
-    renderHomeVocab();
-    renderSetup();
-  }
+  if (view === 'home') renderSetup(); // the first-time setup, or Progress
   if (view === 'reading') renderReading();
   else hideWordPop();
   if (view !== 'wordlist' && state.reading.active) stopReadAloud();
@@ -8687,8 +8679,11 @@ function noteFirstRun() {
 function renderSetup() {
   const on = setupPending();
   els.setupSection.hidden = !on;
-  els.homeSection.hidden = on;
-  if (!on) return;
+  els.progressSection.hidden = on;
+  if (!on) {
+    if (state.view === 'home') renderProgress(); // Home is Progress (2026-12-01)
+    return;
+  }
   const i = Math.min(state.setupStep || 0, SETUP_STEPS.length - 1);
   const step = SETUP_STEPS[i];
   const s = getSettings();
@@ -10643,7 +10638,7 @@ function noteStudyTime() {
   checkStoryWatch();
   if (document.visibilityState !== 'visible') return;
   if (Date.now() - lastTouch > 90 * 1000 && !state.storyReading.active) return;
-  if (state.view === 'progress' || state.settingsOpen) return; // looking at the numbers isn't studying
+  if (state.view === 'home' || state.settingsOpen) return; // looking at the numbers isn't studying
   const part = progressPart();
   studyPending[part] = (studyPending[part] || 0) + PROGRESS_TICK;
 }
@@ -10757,7 +10752,7 @@ async function renderProgress() {
   const box = els.progressBody;
   if (!vocabFreq) await loadVocabFreq();
   if (!clfData) await loadClf();
-  if (state.view !== 'progress') return;
+  if (state.view !== 'home' || setupPending()) return; // moved on while the files came
   const known = progressKnown();
   // Paired by height for a wide screen's two columns: the habit with the chart (which grows to fit),
   // the flashcards with the tones, the slipping words with the Alphabet.
@@ -11157,13 +11152,6 @@ function progressMore(known) {
   return p;
 }
 
-function renderHomeVocab() {
-  if (!state.decks.length) return;
-  const { words } = vocabTotals();
-  els.homeVocabText.textContent = words
-    ? `You know ${plural(words, 'word')}. Mark more, most used first.`
-    : 'The most used words, to mark the ones you know.'; // as the other Home lines (2026-11-28)
-}
 
 function renderVocab() {
   const run = state.vocabRun;
@@ -12592,7 +12580,7 @@ function setKnown(thai, yes) {
   (store.knownAt ||= {})[thai] = Date.now();
   saveStore(store);
   if (state.view === 'vocab') renderVocab(); // a run's word, the counts, a phrase list
-  if (state.view === 'home') renderHomeVocab();
+  if (state.view === 'home' && !setupPending()) renderProgress(); // Home is Progress: its counts
 }
 
 // Going through a list again (2026-11-14, the user's request): the words you said No to, or every one
@@ -13082,7 +13070,6 @@ async function resetVocab() {
   setPreferences({ vocabPasses: {} });
   if (state.vocabRun) state.vocabRun.history = [];
   if (state.view === 'vocab') renderVocab();
-  renderHomeVocab();
   toast('Vocabulary cleared');
 }
 
@@ -13436,7 +13423,6 @@ function bindEvents() {
   els.homeLink.addEventListener('click', () => setView('home'));
   els.setupBack.addEventListener('click', () => stepSetup(-1));
   els.setupNext.addEventListener('click', () => stepSetup(1));
-  els.homeCards.forEach((card) => card.addEventListener('click', () => goTo(card.dataset.go))); // the Alphabet: its last page
 
   // The List page's Add all: every word shown into the target list, or, with all of them in, out of
   // it. On the target list's own page it's Add words instead (renderWordlist).
