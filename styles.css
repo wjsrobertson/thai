@@ -3607,7 +3607,11 @@ html.dialog-kb .modal.confirm-modal {
 .pg-missed { color: var(--again); font-size: 13px; white-space: nowrap; }
 /* The Alphabet: the consonants 11 to a row, the vowels 10; each tinted (a faint wash of its strength). */
 .pg-tiles { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
-.pg-tiles.pg-vowels { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin: 10px 0; } /* as many as fit: เอียะ is wide */
+.pg-tiles.pg-vowels { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
+/* A line over each grid: its name and how many are solid. */
+.pg-sub { margin: 0 0 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
+.pg-sub b { color: var(--ink); font-weight: 600; }
+.pg-tiles + .pg-sub { margin-top: 16px; } /* as many as fit: เอียะ is wide */
 .pg-tiles button { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; color: var(--ink); font-size: calc(17px * var(--fs, 1)); }
 .pg-tiles.pg-vowels button { aspect-ratio: auto; min-height: 2.6em; font-size: calc(13px * var(--fs, 1)); white-space: nowrap; }
 .pg-tiles .pg-s1 { background: color-mix(in srgb, var(--again) 40%, var(--panel)); }

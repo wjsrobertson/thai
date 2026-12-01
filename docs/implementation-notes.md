@@ -3647,7 +3647,10 @@ wanted, but as its own feature, later).
   lapses), those missed most in their last 4 answers first, 6 at most, each with its last 8 answers as dots
   (or "missed N×" before there were any). A row opens the word. **Practise these** opens them on Flashcards as
   a set of their own (Try next, below; a list "Slipping words" for a few hours before).
-- **The Alphabet** (`progressAlphabet`): the 44 consonants and 38 vowels, tinted by strength; a tile opens
+- **The Alphabet** (`progressAlphabet`): the 44 consonants and 38 vowels, tinted by strength, each grid
+  under a line with its count ("Consonants · 24 of 44 solid", "Vowels · 9 of 38 solid"; the same day, the
+  user: the vowels had "no summary text". One card still, the heading Alphabet, so it keeps its place
+  beside the slipping words on a wide screen, the two 550 tall); a tile opens
   its letter's or vowel's dialog. **Tones** (`progressTones`): each tone's right answers on the Alphabet's
   Tones flashcards (its cards' reps less lapses, both directions); the heading names the weakest when it has
   10 answers and is 5 points behind the next. **Stories and Classifiers** (`progressMore`): stories you could

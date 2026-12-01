@@ -11201,8 +11201,15 @@ function progressAlphabet() {
   const items = loadStore().items || {};
   const tint = (c) => strengthOf(items[itemKeyOf(cardKey(c), 'th-en')]);
   const cons = alphaSets.consonants?.cards || [];
-  const solid = cons.filter((c) => tint(c) === 3).length;
-  const p = progressPanel(`Alphabet: ${fmtCount(solid)} of ${cons.length} consonants solid`);
+  const vowels = alphaSets.vowels?.cards || [];
+  // One card, a line over each grid with its count (2026-12-01, the user: the vowels had "no summary
+  // text"; one card still, so it keeps its place beside the slipping words on a wide screen).
+  const p = progressPanel('Alphabet');
+  const sub = (name, cards) => {
+    const h = pEl('h3', 'pg-sub');
+    h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(cards.filter((c) => tint(c) === 3).length)} of ${cards.length} solid`);
+    return h;
+  };
   const grid = (cards, cls) => {
     const g = pEl('div', `pg-tiles ${cls}`);
     for (const c of cards) {
@@ -11217,7 +11224,7 @@ function progressAlphabet() {
   };
   const keys = pEl('div', 'pg-keys');
   ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
-  p.append(grid(cons, 'pg-cons'), grid(alphaSets.vowels?.cards || [], 'pg-vowels'), keys);
+  p.append(sub('Consonants', cons), grid(cons, 'pg-cons'), sub('Vowels', vowels), grid(vowels, 'pg-vowels'), keys);
   return p;
 }
 
