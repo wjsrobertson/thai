@@ -3551,6 +3551,19 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Resetting what Home shows (2026-12-01)
+
+The user: "Is there a way to clear progress in settings? I think their should be". There was: Settings →
+Reset all progress (flashcard history and the daily log), Clear vocabulary (Vocabulary's answers), Start
+over (everything but downloaded audio). But Reset all progress left Progress's stories read and the
+minutes not yet written, and neither redrew Home.
+
+- **Reset all progress** clears `store.storiesRead` and the unwritten minutes (`studyPending`) too, and
+  redraws Home if it's showing. Its line and its confirm say what goes ("Home's days studied and stories
+  read") and what stays (settings, lists, Vocabulary answers). **Clear vocabulary** redraws Home too.
+- Checked headless with the made-up profile: after the reset, no items, no days, no stories read, the 430
+  Vocabulary answers and the lists kept; Home redrawn ("Days studied", "Flashcards: 0 solid of 50", "Tones").
+
 ## Home is Progress (2026-12-01)
 
 The user, the same day: "I think this is good enough to replace the homepage... homepage was always a bit

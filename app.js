@@ -8574,7 +8574,7 @@ function toggleReadAloud() {
 async function resetAllProgress() {
   const ok = await confirmDialog({
     title: 'Reset all progress?',
-    message: `This wipes your study history on all ${state.decks.length} topics. Your settings are kept.\nThis can't be undone.`,
+    message: `This wipes your study history on all ${state.decks.length} topics, and Home's record of the days you studied and the stories you read. Your settings, lists and Vocabulary answers are kept.\nThis can't be undone.`,
     confirmLabel: 'Reset all progress',
     danger: true,
   });
@@ -8582,9 +8582,12 @@ async function resetAllProgress() {
   const store = loadStore();
   store.items = {};
   store.daily = {};
+  delete store.storiesRead; // Home's stories read (Progress, 2026-12-01)
   delete store.reviewExcluded;      // from automatic adding, gone since 2026-10-07
   delete store.reviewExcludedCards;
   saveStore(store);
+  studyPending = {}; // and the minutes not yet written
+  if (state.view === 'home' && !setupPending()) renderProgress();
   if (state.currentDeckId) {
     reloadFlashcards();
     renderWordlist();
@@ -13070,6 +13073,7 @@ async function resetVocab() {
   setPreferences({ vocabPasses: {} });
   if (state.vocabRun) state.vocabRun.history = [];
   if (state.view === 'vocab') renderVocab();
+  if (state.view === 'home' && !setupPending()) renderProgress(); // Home's words you know
   toast('Vocabulary cleared');
 }
 
