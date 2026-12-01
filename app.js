@@ -7673,7 +7673,9 @@ function showWordPop(anchor, card) {
   play.append(speakerIcon());
   play.addEventListener('click', () => speakerPress(play, cardSay(card)));
   actions.append(play);
-  if (!card.alpha && !card.time) actions.append(knowButton(card.thai)); // Vocabulary's answer (2026-11-22)
+  // Vocabulary's answer (2026-11-22), on a row of its own under the round buttons (2026-12-01, the
+  // user's call: at 390 it sat beside them, and jumped under them once known, "✓" making it wider).
+  if (!card.alpha && !card.time) actions.append(Object.assign(document.createElement('div'), { className: 'know-row' }).appendChild(knowButton(card.thai)).parentNode);
   // Under them, the word's tones (tones.js), closed to a row until tapped; then the word in the
   // stories (contextSection); then its topics (topicsSection, 2026-11-22).
   const tones = toneSection(card, big);

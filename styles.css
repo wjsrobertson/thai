@@ -2576,6 +2576,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   font-weight: 400;
 }
 .pop-actions .know-btn.known { color: var(--good); border-color: var(--good); }
+/* Its own row, under the round buttons (2026-12-01). 14 clear above it (2 of row gap, and the 12 the
+   round buttons leave under their icons) and 14 below it to the Tones' line, as the tone box has above
+   the line under it (measured headless). */
+.pop-actions .know-row { display: flex; flex-basis: 100%; justify-content: center; margin: -8px 0 10px; }
 /* A run: the list's name and place, the word in a card, the last answer with Undo, No and Yes. */
 .vocab-top { display: flex; align-items: center; gap: 12px; }
 .vocab-done { flex: none; }

@@ -3551,6 +3551,21 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## The word dialog: I know this word on a row of its own (2026-12-01)
+
+The user, with a screenshot of กล้วย: "[I know this word] - on my phone this is on the same row as the icons
+but jumps underneath when you click it and it has the tick. 1. make it always underneath 2. give it some
+bottom padding, like the tone box underneath. make the top padding consistent".
+
+- **Why it jumped:** the pill sat in `.pop-actions`' wrapping row beside the bookmark, spell and ▶. At 390
+  "I know this word" just fitted; "✓ I know this word" didn't, so it wrapped (at 430 both fitted).
+- **Now** it's in a `.know-row` (flex-basis 100%) inside the row (`showWordPop`), so it always starts a
+  line of its own, centred.
+- **Spacing:** 14 clear above it (from the bottom of ▶'s icon) and 14 below it to the Tones' line. The tone
+  box has 14 above the line under it too. It was about 22 above and 4 below.
+- Checked headless (`know_probe.py`) at 390 × 664 (Larger and Largest), 430 × 844 and 1280 × 800, before
+  and after a tap: always under the icons, the same place known or not, 14 and 14, no script errors.
+
 ## Vocabulary's run: a filled Done at the end (2026-12-01)
 
 The user, with a screenshot of a topic's end (All 19 answered; Go through again; Select into list | Add all
