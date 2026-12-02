@@ -2901,7 +2901,11 @@
         { "thai": "เสียง", "translit": "sǐang", "english": "(classifier) sounds, tones, votes", "note": "เสียงวรรณยุกต์ห้าเสียง = five tones." },
         { "thai": "โรค", "translit": "rôok", "english": "(classifier) diseases", "note": "โรคติดต่อสามโรค = three contagious diseases." },
         { "thai": "ทาง", "translit": "thaang", "english": "(classifier) ways, exits, options", "note": "ทางหนีไฟสองทาง = two fire exits." },
-        { "thai": "ป้าย", "translit": "pâai", "english": "(classifier) signs, stops", "note": "ป้ายรถเมล์สองป้าย = two bus stops." }
+        { "thai": "ป้าย", "translit": "pâai", "english": "(classifier) signs, stops", "note": "ป้ายรถเมล์สองป้าย = two bus stops." },
+        { "thai": "กองทุน", "translit": "gɔɔng-thun", "english": "(classifier) funds", "note": "กองทุนรวมสามกองทุน = three mutual funds." },
+        { "thai": "ค่า", "translit": "khâa", "english": "(classifier) values (in data)", "note": "ค่าผิดปกติสองค่า = two outliers." },
+        { "thai": "ตาราง", "translit": "taa-raang", "english": "(classifier) tables, charts", "note": "ตารางแจกแจงความถี่สองตาราง = two frequency tables." },
+        { "thai": "ป้อม", "translit": "pɔ̂m", "english": "(classifier) booths, forts", "note": "ป้อมยามสองป้อม = two guard posts." }
       ]
     },
     {
@@ -2928,7 +2932,71 @@
         { "thai": "ด้าน", "translit": "dâan", "english": "(classifier) walls, sides", "note": "กำแพงสี่ด้าน = four walls." },
         { "thai": "ท่า", "translit": "thâa", "english": "(classifier) moves, poses", "note": "ท่าเต้นห้าท่า = five dance moves." },
         { "thai": "โครง", "translit": "khroong", "english": "(classifier) frames, skeletons", "note": "โครงกระดูกสองโครง = two skeletons." },
-        { "thai": "หลัก", "translit": "làk", "english": "(classifier) inscribed stones, digits", "note": "จารึกสามหลัก = three inscriptions." }
+        { "thai": "หลัก", "translit": "làk", "english": "(classifier) inscribed stones, digits", "note": "จารึกสามหลัก = three inscriptions." },
+        { "thai": "แง่ง", "translit": "ngɛ̂ng", "english": "(classifier) knobs (of ginger, galangal)", "note": "ขิงสองแง่ง = two knobs of ginger." },
+        { "thai": "เทือก", "translit": "thʉ̂ak", "english": "(classifier) ranges (of mountains)", "note": "เทือกเขาสามเทือก = three mountain ranges." },
+        { "thai": "เต้า", "translit": "tâo", "english": "(classifier) breasts; khaens (mouth organs)", "note": "แคนสามเต้า = three khaens. นมสองเต้า = two breasts." },
+        { "thai": "โลง", "translit": "loong", "english": "(classifier) coffins", "note": "โลงศพสองโลง = two coffins." }
+      ]
+    },
+    {
+      "id": "classifiers-systems-values-lines",
+      "category": "Grammar",
+      "group": "Classifiers",
+      "name": "Classifiers: Systems, Values & Lines",
+      "description": "Systems, functions and matrices, values and intervals, lines of text and verse, levels, charges, agenda items, currencies and reviews.",
+      "about": "Much of school and office Thai counts a noun by its own head word: ระบบนิเวศสามระบบ = three ecosystems, ฟังก์ชันเชิงเส้นสามฟังก์ชัน = three linear functions, วาระการประชุมห้าวาระ = five agenda items. Added 2026-12-02 from the word dialog's nouns.",
+      "cards": [
+        { "thai": "ขั้น", "translit": "khân", "english": "(classifier) steps, grades (rank, salary)", "note": "ยศสองขั้น = two ranks." },
+        { "thai": "ข้อหา", "translit": "khɔ̂ɔ-hǎa", "english": "(classifier) charges (offences)", "note": "ความผิดสามข้อหา = three offences." },
+        { "thai": "คลื่น", "translit": "khlʉ̂ʉn", "english": "(classifier) radio stations, frequencies", "note": "คลื่นวิทยุสามคลื่น = three radio stations." },
+        { "thai": "จำนวน", "translit": "jam-nuan", "english": "(classifier) numbers (maths)", "note": "ทศนิยมสามจำนวน = three decimals." },
+        { "thai": "ช่วง", "translit": "chûang", "english": "(classifier) intervals, spans", "note": "ช่วงความเชื่อมั่นสองช่วง = two confidence intervals." },
+        { "thai": "ตัวอย่าง", "translit": "tua-yàang", "english": "(classifier) examples", "note": "ตัวอย่างค้านสองตัวอย่าง = two counterexamples." },
+        { "thai": "นักษัตร", "translit": "nák-sàt", "english": "(classifier) zodiac years; 12-year cycles", "note": "ปีนักษัตรสามนักษัตร = three zodiac years." },
+        { "thai": "บรรทัด", "translit": "ban-thát", "english": "(classifier) lines of text; staves", "note": "บรรทัดห้าเส้นสองบรรทัด = two staves." },
+        { "thai": "ฟังก์ชัน", "translit": "fang-chan", "english": "(classifier) functions (maths)", "note": "ฟังก์ชันประกอบสองฟังก์ชัน = two composite functions." },
+        { "thai": "ระดับ", "translit": "rá-dàp", "english": "(classifier) levels", "note": "ระดับความเชื่อมั่นสามระดับ = three confidence levels." },
+        { "thai": "ระบบ", "translit": "rá-bòp", "english": "(classifier) systems", "note": "ระบบนิเวศสามระบบ = three ecosystems." },
+        { "thai": "รีวิว", "translit": "rii-wiu", "english": "(classifier) reviews", "note": "รีวิวสินค้าห้ารีวิว = five product reviews." },
+        { "thai": "ลิงก์", "translit": "líng", "english": "(classifier) links (web)", "note": "ลิงก์ปลอมสามลิงก์ = three fake links." },
+        { "thai": "วรรค", "translit": "wák", "english": "(classifier) lines of verse", "note": "วรรครองสองวรรค = two third lines of a klon stanza." },
+        { "thai": "วาระ", "translit": "waa-rá", "english": "(classifier) agenda items; terms of office", "note": "วาระการประชุมห้าวาระ = five agenda items." },
+        { "thai": "สกุล", "translit": "sà-gun", "english": "(classifier) currencies", "note": "เงินตราสามสกุล = three currencies." },
+        { "thai": "สูตร", "translit": "sùut", "english": "(classifier) formulas, recipes", "note": "สูตรเคมีสามสูตร = three chemical formulas." },
+        { "thai": "ส่วน", "translit": "sùan", "english": "(classifier) parts, portions", "note": "ส่วนแบ่งสามส่วน = three shares." },
+        { "thai": "เมทริกซ์", "translit": "mee-thrík", "english": "(classifier) matrices", "note": "เมทริกซ์จัตุรัสสองเมทริกซ์ = two square matrices." },
+        { "thai": "เวกเตอร์", "translit": "wéek-tə̂ə", "english": "(classifier) vectors", "note": "เวกเตอร์เฉพาะสามเวกเตอร์ = three eigenvectors." }
+      ]
+    },
+    {
+      "id": "classifiers-punches-wheels-shelves",
+      "category": "Grammar",
+      "group": "Classifiers",
+      "name": "Classifiers: Punches, Wheels & Shelves",
+      "description": "Punches, wheels, holes, marks and roots, corners, rows and fences, shrine shelves, khantoke trays, nights, auspicious times, times tables, codes and red lights.",
+      "about": "Everyday counters you meet in the gym, the garage and the temple: หมัดตรงสามหมัด = three straight punches, ล้ออะไหล่สองล้อ = two spare wheels, สวดอภิธรรมเจ็ดคืน = seven nights of funeral chanting. Added 2026-12-02 from the word dialog's nouns.",
+      "cards": [
+        { "thai": "คืน", "translit": "khʉʉn", "english": "(classifier) nights", "note": "สวดอภิธรรมเจ็ดคืน = seven nights of funeral chanting." },
+        { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "(classifier) stacked discounts (ลดสองต่อ)", "note": "ส่วนลดสองต่อ = two stacked discounts." },
+        { "thai": "มุม", "translit": "mum", "english": "(classifier) corners, angles", "note": "มุมฉากสี่มุม = four right angles." },
+        { "thai": "รอย", "translit": "rɔɔi", "english": "(classifier) marks, prints, traces", "note": "ลายนิ้วมือสามรอย = three fingerprints." },
+        { "thai": "ราก", "translit": "râak", "english": "(classifier) roots (of teeth)", "note": "รากฟันสามราก = three tooth roots." },
+        { "thai": "รู", "translit": "ruu", "english": "(classifier) holes", "note": "รูตูดสองรู = two arseholes." },
+        { "thai": "ร่าง", "translit": "râang", "english": "(classifier) bodies", "note": "ร่างกายสองร่าง = two bodies." },
+        { "thai": "ฤกษ์", "translit": "rə̂ək", "english": "(classifier) auspicious times", "note": "ฤกษ์ดีสามฤกษ์ = three auspicious times." },
+        { "thai": "ลิ่ม", "translit": "lîm", "english": "(classifier) keys (piano)", "note": "ลิ่มเปียโนสิบลิ่ม = ten piano keys." },
+        { "thai": "ล้อ", "translit": "lɔ́ɔ", "english": "(classifier) wheels", "note": "ล้ออะไหล่สองล้อ = two spare wheels." },
+        { "thai": "สนาม", "translit": "sà-nǎam", "english": "(classifier) fields (sport, physics)", "note": "สนามแม่เหล็กสองสนาม = two magnetic fields." },
+        { "thai": "หมัด", "translit": "màt", "english": "(classifier) punches", "note": "หมัดตรงสามหมัด = three straight punches." },
+        { "thai": "หิ้ง", "translit": "hîng", "english": "(classifier) shelves (shrines)", "note": "หิ้งพระสองหิ้ง = two household shrine shelves." },
+        { "thai": "เจ้า", "translit": "jâo", "english": "(classifier) businesses, vendors (casual)", "note": "ขนส่งเอกชนสามเจ้า = three private couriers." },
+        { "thai": "แถว", "translit": "thɛ̌ɛo", "english": "(classifier) rows", "note": "เบาะหลังสองแถว = two rows of back seats." },
+        { "thai": "แนว", "translit": "nɛɛo", "english": "(classifier) lines (fences); genres", "note": "รั้วสองแนว = two fences." },
+        { "thai": "แม่", "translit": "mɛ̂ɛ", "english": "(classifier) times tables (แม่สอง: the two-times table)", "note": "สูตรคูณสิบแม่ = ten times tables." },
+        { "thai": "โค้ด", "translit": "khóot", "english": "(classifier) codes (discount, promo)", "note": "โค้ดส่วนลดสามโค้ด = three discount codes." },
+        { "thai": "โตก", "translit": "tòok", "english": "(classifier) khantoke trays", "note": "ขันโตกห้าโตก = five khantoke trays." },
+        { "thai": "ไฟ", "translit": "fai", "english": "(classifier) traffic lights (stopped at)", "note": "ไฟแดงสามไฟ = three red lights." }
       ]
     },
     {

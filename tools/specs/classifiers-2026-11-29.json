@@ -3418,6 +3418,858 @@
      "phrase_en": "three inscriptions"
     }
    ]
+  },
+  {
+   "thai": "กองทุน",
+   "translit": "gɔɔng-thun",
+   "counts": "funds",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "กองทุนรวม",
+     "english": "mutual funds",
+     "phrase": "กองทุนรวมสามกองทุน",
+     "phrase_en": "three mutual funds"
+    }
+   ]
+  },
+  {
+   "thai": "ค่า",
+   "translit": "khâa",
+   "counts": "values (in data)",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "ค่าผิดปกติ",
+     "english": "outliers",
+     "phrase": "ค่าผิดปกติสองค่า",
+     "phrase_en": "two outliers"
+    },
+    {
+     "thai": "ค่าคาดหมาย",
+     "english": "expected values",
+     "phrase": "ค่าคาดหมายสองค่า",
+     "phrase_en": "two expected values"
+    },
+    {
+     "thai": "ค่าต่ำสุด",
+     "english": "minimums",
+     "phrase": "ค่าต่ำสุดสองค่า",
+     "phrase_en": "two minimums"
+    },
+    {
+     "thai": "ค่าพี",
+     "english": "p-values",
+     "phrase": "ค่าพีสามค่า",
+     "phrase_en": "three p-values"
+    }
+   ]
+  },
+  {
+   "thai": "ตาราง",
+   "translit": "taa-raang",
+   "counts": "tables, charts",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "ตารางแจกแจงความถี่",
+     "english": "frequency tables",
+     "phrase": "ตารางแจกแจงความถี่สองตาราง",
+     "phrase_en": "two frequency tables"
+    }
+   ]
+  },
+  {
+   "thai": "ป้อม",
+   "translit": "pɔ̂m",
+   "counts": "booths, forts",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "ป้อมยาม",
+     "english": "guard posts",
+     "phrase": "ป้อมยามสองป้อม",
+     "phrase_en": "two guard posts"
+    }
+   ]
+  },
+  {
+   "thai": "แง่ง",
+   "translit": "ngɛ̂ng",
+   "counts": "knobs (of ginger, galangal)",
+   "tier": 2,
+   "category": "produce",
+   "nouns": [
+    {
+     "thai": "ขิง",
+     "english": "knobs of ginger",
+     "phrase": "ขิงสองแง่ง",
+     "phrase_en": "two knobs of ginger"
+    },
+    {
+     "thai": "ข่า",
+     "english": "knobs of galangal",
+     "phrase": "ข่าสามแง่ง",
+     "phrase_en": "three knobs of galangal"
+    }
+   ]
+  },
+  {
+   "thai": "เทือก",
+   "translit": "thʉ̂ak",
+   "counts": "ranges (of mountains)",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "เทือกเขา",
+     "english": "mountain ranges",
+     "phrase": "เทือกเขาสามเทือก",
+     "phrase_en": "three mountain ranges"
+    }
+   ]
+  },
+  {
+   "thai": "เต้า",
+   "translit": "tâo",
+   "counts": "breasts; khaens (mouth organs)",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "แคน",
+     "english": "khaens",
+     "phrase": "แคนสามเต้า",
+     "phrase_en": "three khaens"
+    }
+   ]
+  },
+  {
+   "thai": "โลง",
+   "translit": "loong",
+   "counts": "coffins",
+   "tier": 2,
+   "category": "things",
+   "nouns": [
+    {
+     "thai": "โลงศพ",
+     "english": "coffins",
+     "phrase": "โลงศพสองโลง",
+     "phrase_en": "two coffins"
+    }
+   ]
+  },
+  {
+   "thai": "ขั้น",
+   "translit": "khân",
+   "counts": "steps, grades (rank, salary)",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "ยศ",
+     "english": "ranks",
+     "phrase": "ยศสองขั้น",
+     "phrase_en": "two ranks"
+    }
+   ]
+  },
+  {
+   "thai": "ข้อหา",
+   "translit": "khɔ̂ɔ-hǎa",
+   "counts": "charges (offences)",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "ความผิด",
+     "english": "offences",
+     "phrase": "ความผิดสามข้อหา",
+     "phrase_en": "three offences"
+    }
+   ]
+  },
+  {
+   "thai": "คลื่น",
+   "translit": "khlʉ̂ʉn",
+   "counts": "radio stations, frequencies",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "คลื่นวิทยุ",
+     "english": "radio stations",
+     "phrase": "คลื่นวิทยุสามคลื่น",
+     "phrase_en": "three radio stations"
+    }
+   ]
+  },
+  {
+   "thai": "จำนวน",
+   "translit": "jam-nuan",
+   "counts": "numbers (maths)",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ทศนิยม",
+     "english": "decimals",
+     "phrase": "ทศนิยมสามจำนวน",
+     "phrase_en": "three decimals"
+    },
+    {
+     "thai": "เศษส่วน",
+     "english": "fractions",
+     "phrase": "เศษส่วนสามจำนวน",
+     "phrase_en": "three fractions"
+    },
+    {
+     "thai": "เศษเกิน",
+     "english": "improper fractions",
+     "phrase": "เศษเกินสองจำนวน",
+     "phrase_en": "two improper fractions"
+    }
+   ]
+  },
+  {
+   "thai": "ช่วง",
+   "translit": "chûang",
+   "counts": "intervals, spans",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ช่วงความเชื่อมั่น",
+     "english": "confidence intervals",
+     "phrase": "ช่วงความเชื่อมั่นสองช่วง",
+     "phrase_en": "two confidence intervals"
+    }
+   ]
+  },
+  {
+   "thai": "ตัวอย่าง",
+   "translit": "tua-yàang",
+   "counts": "examples",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "ตัวอย่างค้าน",
+     "english": "counterexamples",
+     "phrase": "ตัวอย่างค้านสองตัวอย่าง",
+     "phrase_en": "two counterexamples"
+    }
+   ]
+  },
+  {
+   "thai": "นักษัตร",
+   "translit": "nák-sàt",
+   "counts": "zodiac years; 12-year cycles",
+   "tier": 2,
+   "category": "time",
+   "nouns": [
+    {
+     "thai": "ปีนักษัตร",
+     "english": "zodiac years",
+     "phrase": "ปีนักษัตรสามนักษัตร",
+     "phrase_en": "three zodiac years"
+    }
+   ]
+  },
+  {
+   "thai": "บรรทัด",
+   "translit": "ban-thát",
+   "counts": "lines of text; staves",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "บรรทัดห้าเส้น",
+     "english": "staves",
+     "phrase": "บรรทัดห้าเส้นสองบรรทัด",
+     "phrase_en": "two staves"
+    }
+   ]
+  },
+  {
+   "thai": "ฟังก์ชัน",
+   "translit": "fang-chan",
+   "counts": "functions (maths)",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "ฟังก์ชันประกอบ",
+     "english": "composite functions",
+     "phrase": "ฟังก์ชันประกอบสองฟังก์ชัน",
+     "phrase_en": "two composite functions"
+    },
+    {
+     "thai": "ฟังก์ชันเชิงเส้น",
+     "english": "linear functions",
+     "phrase": "ฟังก์ชันเชิงเส้นสามฟังก์ชัน",
+     "phrase_en": "three linear functions"
+    }
+   ]
+  },
+  {
+   "thai": "ระดับ",
+   "translit": "rá-dàp",
+   "counts": "levels",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ระดับความเชื่อมั่น",
+     "english": "confidence levels",
+     "phrase": "ระดับความเชื่อมั่นสามระดับ",
+     "phrase_en": "three confidence levels"
+    },
+    {
+     "thai": "ระดับเสียง",
+     "english": "pitches",
+     "phrase": "ระดับเสียงสามระดับ",
+     "phrase_en": "three pitches"
+    }
+   ]
+  },
+  {
+   "thai": "ระบบ",
+   "translit": "rá-bòp",
+   "counts": "systems",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "ระบบนิเวศ",
+     "english": "ecosystems",
+     "phrase": "ระบบนิเวศสามระบบ",
+     "phrase_en": "three ecosystems"
+    },
+    {
+     "thai": "ระบบปฏิบัติการ",
+     "english": "operating systems",
+     "phrase": "ระบบปฏิบัติการสองระบบ",
+     "phrase_en": "two operating systems"
+    },
+    {
+     "thai": "ระบบประสาท",
+     "english": "nervous systems",
+     "phrase": "ระบบประสาทสองระบบ",
+     "phrase_en": "two nervous systems"
+    },
+    {
+     "thai": "ระบบภูมิคุ้มกัน",
+     "english": "immune systems",
+     "phrase": "ระบบภูมิคุ้มกันสองระบบ",
+     "phrase_en": "two immune systems"
+    },
+    {
+     "thai": "ระบบย่อยอาหาร",
+     "english": "digestive systems",
+     "phrase": "ระบบย่อยอาหารสองระบบ",
+     "phrase_en": "two digestive systems"
+    },
+    {
+     "thai": "ระบบสมการ",
+     "english": "systems of equations",
+     "phrase": "ระบบสมการสองระบบ",
+     "phrase_en": "two systems of equations"
+    }
+   ]
+  },
+  {
+   "thai": "รีวิว",
+   "translit": "rii-wiu",
+   "counts": "reviews",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "รีวิวสินค้า",
+     "english": "product reviews",
+     "phrase": "รีวิวสินค้าห้ารีวิว",
+     "phrase_en": "five product reviews"
+    }
+   ]
+  },
+  {
+   "thai": "ลิงก์",
+   "translit": "líng",
+   "counts": "links (web)",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "ลิงก์ปลอม",
+     "english": "fake links",
+     "phrase": "ลิงก์ปลอมสามลิงก์",
+     "phrase_en": "three fake links"
+    }
+   ]
+  },
+  {
+   "thai": "วรรค",
+   "translit": "wák",
+   "counts": "lines of verse",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "วรรครอง",
+     "english": "third lines of a klon stanza",
+     "phrase": "วรรครองสองวรรค",
+     "phrase_en": "two third lines of a klon stanza"
+    },
+    {
+     "thai": "วรรครับ",
+     "english": "second lines of a klon stanza",
+     "phrase": "วรรครับสองวรรค",
+     "phrase_en": "two second lines of a klon stanza"
+    },
+    {
+     "thai": "วรรคสดับ",
+     "english": "first lines of a klon stanza",
+     "phrase": "วรรคสดับสองวรรค",
+     "phrase_en": "two first lines of a klon stanza"
+    },
+    {
+     "thai": "วรรคส่ง",
+     "english": "fourth lines of a klon stanza",
+     "phrase": "วรรคส่งสองวรรค",
+     "phrase_en": "two fourth lines of a klon stanza"
+    }
+   ]
+  },
+  {
+   "thai": "วาระ",
+   "translit": "waa-rá",
+   "counts": "agenda items; terms of office",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "วาระการประชุม",
+     "english": "agenda items",
+     "phrase": "วาระการประชุมห้าวาระ",
+     "phrase_en": "five agenda items"
+    }
+   ]
+  },
+  {
+   "thai": "สกุล",
+   "translit": "sà-gun",
+   "counts": "currencies",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "เงินตรา",
+     "english": "currencies",
+     "phrase": "เงินตราสามสกุล",
+     "phrase_en": "three currencies"
+    }
+   ]
+  },
+  {
+   "thai": "สูตร",
+   "translit": "sùut",
+   "counts": "formulas, recipes",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "สูตรเคมี",
+     "english": "chemical formulas",
+     "phrase": "สูตรเคมีสามสูตร",
+     "phrase_en": "three chemical formulas"
+    }
+   ]
+  },
+  {
+   "thai": "ส่วน",
+   "translit": "sùan",
+   "counts": "parts, portions",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "ส่วนแบ่ง",
+     "english": "shares",
+     "phrase": "ส่วนแบ่งสามส่วน",
+     "phrase_en": "three shares"
+    },
+    {
+     "thai": "อวัยวะ",
+     "english": "organs",
+     "phrase": "อวัยวะห้าส่วน",
+     "phrase_en": "five organs"
+    }
+   ]
+  },
+  {
+   "thai": "เมทริกซ์",
+   "translit": "mee-thrík",
+   "counts": "matrices",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "เมทริกซ์จัตุรัส",
+     "english": "square matrices",
+     "phrase": "เมทริกซ์จัตุรัสสองเมทริกซ์",
+     "phrase_en": "two square matrices"
+    },
+    {
+     "thai": "เมทริกซ์ผกผัน",
+     "english": "inverse matrices",
+     "phrase": "เมทริกซ์ผกผันสองเมทริกซ์",
+     "phrase_en": "two inverse matrices"
+    },
+    {
+     "thai": "เมทริกซ์เอกลักษณ์",
+     "english": "identity matrices",
+     "phrase": "เมทริกซ์เอกลักษณ์สองเมทริกซ์",
+     "phrase_en": "two identity matrices"
+    }
+   ]
+  },
+  {
+   "thai": "เวกเตอร์",
+   "translit": "wéek-tə̂ə",
+   "counts": "vectors",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "เวกเตอร์เฉพาะ",
+     "english": "eigenvectors",
+     "phrase": "เวกเตอร์เฉพาะสามเวกเตอร์",
+     "phrase_en": "three eigenvectors"
+    }
+   ]
+  },
+  {
+   "thai": "คืน",
+   "translit": "khʉʉn",
+   "counts": "nights",
+   "tier": 2,
+   "category": "time",
+   "nouns": [
+    {
+     "thai": "สวดอภิธรรม",
+     "english": "nights of funeral chanting",
+     "phrase": "สวดอภิธรรมเจ็ดคืน",
+     "phrase_en": "seven nights of funeral chanting"
+    }
+   ]
+  },
+  {
+   "thai": "ต่อ",
+   "translit": "tɔ̀ɔ",
+   "counts": "stacked discounts (ลดสองต่อ)",
+   "tier": 2,
+   "category": "packs",
+   "nouns": [
+    {
+     "thai": "ส่วนลด",
+     "english": "stacked discounts",
+     "phrase": "ส่วนลดสองต่อ",
+     "phrase_en": "two stacked discounts"
+    }
+   ]
+  },
+  {
+   "thai": "มุม",
+   "translit": "mum",
+   "counts": "corners, angles",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "มุมฉาก",
+     "english": "right angles",
+     "phrase": "มุมฉากสี่มุม",
+     "phrase_en": "four right angles"
+    }
+   ]
+  },
+  {
+   "thai": "รอย",
+   "translit": "rɔɔi",
+   "counts": "marks, prints, traces",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "ลายนิ้วมือ",
+     "english": "fingerprints",
+     "phrase": "ลายนิ้วมือสามรอย",
+     "phrase_en": "three fingerprints"
+    }
+   ]
+  },
+  {
+   "thai": "ราก",
+   "translit": "râak",
+   "counts": "roots (of teeth)",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "รากฟัน",
+     "english": "tooth roots",
+     "phrase": "รากฟันสามราก",
+     "phrase_en": "three tooth roots"
+    }
+   ]
+  },
+  {
+   "thai": "รู",
+   "translit": "ruu",
+   "counts": "holes",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "รูตูด",
+     "english": "arseholes",
+     "phrase": "รูตูดสองรู",
+     "phrase_en": "two arseholes"
+    }
+   ]
+  },
+  {
+   "thai": "ร่าง",
+   "translit": "râang",
+   "counts": "bodies",
+   "tier": 2,
+   "category": "people",
+   "nouns": [
+    {
+     "thai": "ร่างกาย",
+     "english": "bodies",
+     "phrase": "ร่างกายสองร่าง",
+     "phrase_en": "two bodies"
+    }
+   ]
+  },
+  {
+   "thai": "ฤกษ์",
+   "translit": "rə̂ək",
+   "counts": "auspicious times",
+   "tier": 2,
+   "category": "time",
+   "nouns": [
+    {
+     "thai": "ฤกษ์ดี",
+     "english": "auspicious times",
+     "phrase": "ฤกษ์ดีสามฤกษ์",
+     "phrase_en": "three auspicious times"
+    }
+   ]
+  },
+  {
+   "thai": "ลิ่ม",
+   "translit": "lîm",
+   "counts": "keys (piano)",
+   "tier": 2,
+   "category": "crafts",
+   "nouns": [
+    {
+     "thai": "ลิ่มเปียโน",
+     "english": "piano keys",
+     "phrase": "ลิ่มเปียโนสิบลิ่ม",
+     "phrase_en": "ten piano keys"
+    }
+   ]
+  },
+  {
+   "thai": "ล้อ",
+   "translit": "lɔ́ɔ",
+   "counts": "wheels",
+   "tier": 2,
+   "category": "vehicles",
+   "nouns": [
+    {
+     "thai": "ล้ออะไหล่",
+     "english": "spare wheels",
+     "phrase": "ล้ออะไหล่สองล้อ",
+     "phrase_en": "two spare wheels"
+    }
+   ]
+  },
+  {
+   "thai": "สนาม",
+   "translit": "sà-nǎam",
+   "counts": "fields (sport, physics)",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "สนามแม่เหล็ก",
+     "english": "magnetic fields",
+     "phrase": "สนามแม่เหล็กสองสนาม",
+     "phrase_en": "two magnetic fields"
+    }
+   ]
+  },
+  {
+   "thai": "หมัด",
+   "translit": "màt",
+   "counts": "punches",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "หมัดตรง",
+     "english": "straight punches",
+     "phrase": "หมัดตรงสามหมัด",
+     "phrase_en": "three straight punches"
+    },
+    {
+     "thai": "หมัดเสย",
+     "english": "uppercuts",
+     "phrase": "หมัดเสยสองหมัด",
+     "phrase_en": "two uppercuts"
+    },
+    {
+     "thai": "หมัดเหวี่ยง",
+     "english": "hook punches",
+     "phrase": "หมัดเหวี่ยงสองหมัด",
+     "phrase_en": "two hook punches"
+    }
+   ]
+  },
+  {
+   "thai": "หิ้ง",
+   "translit": "hîng",
+   "counts": "shelves (shrines)",
+   "tier": 2,
+   "category": "things",
+   "nouns": [
+    {
+     "thai": "หิ้งพระ",
+     "english": "household shrine shelves",
+     "phrase": "หิ้งพระสองหิ้ง",
+     "phrase_en": "two household shrine shelves"
+    }
+   ]
+  },
+  {
+   "thai": "เจ้า",
+   "translit": "jâo",
+   "counts": "businesses, vendors (casual)",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "ขนส่งเอกชน",
+     "english": "private couriers",
+     "phrase": "ขนส่งเอกชนสามเจ้า",
+     "phrase_en": "three private couriers"
+    }
+   ]
+  },
+  {
+   "thai": "แถว",
+   "translit": "thɛ̌ɛo",
+   "counts": "rows",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "เบาะหลัง",
+     "english": "rows of back seats",
+     "phrase": "เบาะหลังสองแถว",
+     "phrase_en": "two rows of back seats"
+    }
+   ]
+  },
+  {
+   "thai": "แนว",
+   "translit": "nɛɛo",
+   "counts": "lines (fences); genres",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "รั้ว",
+     "english": "fences",
+     "phrase": "รั้วสองแนว",
+     "phrase_en": "two fences"
+    },
+    {
+     "thai": "แนวเพลง",
+     "english": "genres",
+     "phrase": "แนวเพลงสามแนว",
+     "phrase_en": "three genres"
+    }
+   ]
+  },
+  {
+   "thai": "แม่",
+   "translit": "mɛ̂ɛ",
+   "counts": "times tables (แม่สอง: the two-times table)",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "สูตรคูณ",
+     "english": "times tables",
+     "phrase": "สูตรคูณสิบแม่",
+     "phrase_en": "ten times tables"
+    }
+   ]
+  },
+  {
+   "thai": "โค้ด",
+   "translit": "khóot",
+   "counts": "codes (discount, promo)",
+   "tier": 2,
+   "category": "packs",
+   "nouns": [
+    {
+     "thai": "โค้ดส่วนลด",
+     "english": "discount codes",
+     "phrase": "โค้ดส่วนลดสามโค้ด",
+     "phrase_en": "three discount codes"
+    }
+   ]
+  },
+  {
+   "thai": "โตก",
+   "translit": "tòok",
+   "counts": "khantoke trays",
+   "tier": 2,
+   "category": "food",
+   "nouns": [
+    {
+     "thai": "ขันโตก",
+     "english": "khantoke trays",
+     "phrase": "ขันโตกห้าโตก",
+     "phrase_en": "five khantoke trays"
+    }
+   ]
+  },
+  {
+   "thai": "ไฟ",
+   "translit": "fai",
+   "counts": "traffic lights (stopped at)",
+   "tier": 2,
+   "category": "vehicles",
+   "nouns": [
+    {
+     "thai": "ไฟแดง",
+     "english": "red lights",
+     "phrase": "ไฟแดงสามไฟ",
+     "phrase_en": "three red lights"
+    }
+   ]
   }
  ],
  "categories": [

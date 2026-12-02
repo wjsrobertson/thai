@@ -3917,7 +3917,26 @@ is fetched the first time a word opens, and the section added when it comes.
   deleted, the old notes'; the old งาน card's English clip went with its English). The new cards'
   English is recorded, as every card's is (36 clips). Checked headless (`clf_parts.py`): ร้านดอกไม้,
   งานศพ, งาน and สะเต๊ะ each link to their classifier, whose dialog lists the new examples, and play
-  their phrase from three (or two) clips. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  their phrase from three (or two) clips.
+- **The nones looked at again** (the user, of "only one each" reasons: "a shop has multiple windscreens.
+  A scientist may have many bladders"; then "take a second look" at the unsure, "these are an important
+  part of speaking Thai well - please add them" of the slurs, and "we can add these" of the 9 wanting a
+  classifier). A classifier belongs to the noun, however many of it one person has. Five subagents
+  redid 1,177 nones from a corrected brief (REDO.md: body parts, kin, vehicle parts, institutions,
+  abstract and technical nouns all counted; null only for mass nouns, fields, not-a-noun cards, or real
+  doubt), the slurs as nouns like any other (คน, or ตัว when the insult calls someone an animal: ควาย).
+  Reviewed by classifier here; นม (breast, and the slang) took เต้า, widened to "breasts; khaens".
+  Their "wants" (76, and the first 9) became **49 more classifiers** with cards, the section's entries
+  and examples: กองทุน, ค่า, ตาราง, ป้อม, แง่ง, เทือก, เต้า, โลง in the two topics of the hour before;
+  and two new topics, "Systems, Values & Lines" (ระบบ, ฟังก์ชัน, เมทริกซ์, วรรค, บรรทัด, ข้อหา, วาระ,
+  สกุล…) and "Punches, Wheels & Shelves" (หมัด, ล้อ, หิ้ง, โตก, รู, รอย, ไฟ, แม่ for times tables…),
+  the phrases written by a subagent and read here. 218 classifiers in the section. โตก's tone fixed
+  (tòok, a dead syllable: audit_decks caught it). Recorded: the new cards' English and the Thai of the
+  11 that had no card (61 clips with two spelling parts); still no counted phrase.
+  Totals: of 3,275 countable nouns, 2,484 a classifier, 388 counted by themselves, 403 none (102
+  unsure; the rest not really nouns, measured not counted, named one-offs). tools/nouns.py `rules` now
+  drops a stale key (a card whose English changed). Checked headless (`clf_parts.py`): กระจกหน้ารถ บาน,
+  ระบบนิเวศ ระบบ (once, though in both its examples and `more`), ขิง แง่ง, ควาย ตัว, พ่อ คน. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it

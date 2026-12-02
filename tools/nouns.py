@@ -18,7 +18,7 @@ is a spelling rule), as tools/classifiers.py's.
     python3 -u tools/nouns.py check                 # every card tagged, every tag known, none stale
     python3 -u tools/nouns.py batches DIR N         # the untagged cards, in N files DIR/batch-K.json
     python3 -u tools/nouns.py merge DIR             # DIR/tags-*.json ({key: tag}) into the spec
-    python3 -u tools/nouns.py rules                 # tag what a rule can: "to …" x, "(classifier)" c
+    python3 -u tools/nouns.py rules                 # tag what a rule can: "to …" x, "(classifier)" c; drop stale keys
 """
 import glob
 import json
@@ -72,8 +72,11 @@ def main(args):
             if t and k not in tags:
                 tags[k] = t
                 n += 1
+        gone = [k for k in tags if k not in cards]  # a card whose English changed: its old key
+        for k in gone:
+            del tags[k]
         save(tags)
-        print(f'{n} tagged by rule')
+        print(f'{n} tagged by rule; {len(gone)} stale dropped')
     elif cmd == 'batches':
         out, parts = args[1], int(args[2])
         os.makedirs(out, exist_ok=True)
