@@ -3831,6 +3831,12 @@ is fetched the first time a word opens, and the section added when it comes.
   a spelling rule), or one in DIFFERENT (checked: slang and other senses, นม "breast", ชา "numb").
   `check` prints any new card with a noun's Thai that's in neither list, to decide. 203 word cards
   across 237 of the 248 nouns; the other 11 have no word card of that sense (แก้ว the drinking glass).
+- **Data fetched with `cache: 'no-cache'`** (decks, the audio manifest and timings, classifiers,
+  frequency). The user on localhost, after a hard reload, had 1.0.468's code but 29 November's
+  classifiers.json, so no section: a page not under the service worker asks the browser, and Firefox
+  served its own copy without asking the server, which sends no cache headers. Under the worker the
+  request mode doesn't matter (cacheFirst). Seen in their Firefox's Cache Storage too: the worker's
+  copy was still 1.0.464 with the old classifiers.json, so it had not stored a newer version yet.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
   all (the word was opened from Words' list); no script errors.

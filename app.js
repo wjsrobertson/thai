@@ -1017,7 +1017,11 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 // ---------- data loading ----------
 
 async function loadDecks() {
-  const res = await fetch('data/decks.json');
+  // Each data file asks the server whether it's changed (no-cache): a page not under the service worker
+  // (a hard reload) otherwise got the browser's own copy, which Firefox keeps a while for a server that
+  // gives no cache headers (2026-12-02, the user on localhost: 1.0.468's code with 29 November's
+  // classifiers.json, so no classifiers in the word dialog). Under the worker its copy is used anyway.
+  const res = await fetch('data/decks.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Failed to load decks: ${res.status}`);
   const data = await res.json();
   return data.decks;
@@ -1027,7 +1031,7 @@ async function loadDecks() {
 async function loadAudioManifest() {
   const files = { th: {}, en: {}, sp: {} };   // sp: spelling parts (tools/spelling.mjs)
   try {
-    const res = await fetch('data/audio/manifest.json');
+    const res = await fetch('data/audio/manifest.json', { cache: 'no-cache' });
     if (!res.ok) return files;
     const m = await res.json();
     for (const lang of Object.keys(files)) files[lang] = m[lang]?.files || {};
@@ -6944,7 +6948,7 @@ async function loadWordTimings() {
   if (wordTimings) return;
   wordTimings = {};
   try {
-    const res = await fetch('data/audio/timings.json');
+    const res = await fetch('data/audio/timings.json', { cache: 'no-cache' });
     if (res.ok) wordTimings = (await res.json()).words || {};
   } catch {
     // offline and never cached: sentences play unlit
@@ -10432,7 +10436,7 @@ const clfSetLabel = (set) => {
 };
 
 function loadClf() {
-  clfLoad ||= fetch('data/classifiers.json')
+  clfLoad ||= fetch('data/classifiers.json', { cache: 'no-cache' })
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`classifiers.json: ${res.status}`))))
     .then((data) => {
       clfData = data;
@@ -11202,7 +11206,7 @@ const fmtCount = (n) => n.toLocaleString('en');
 const plural = (n, word) => `${fmtCount(n)} ${word}${n === 1 ? '' : 's'}`;
 
 function loadVocabFreq() {
-  vocabFreqLoad ||= fetch('data/frequency.json')
+  vocabFreqLoad ||= fetch('data/frequency.json', { cache: 'no-cache' })
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`frequency.json: ${res.status}`))))
     .then((data) => { vocabFreq = data; })
     .catch(() => { vocabFreqLoad = null; }); // tried again on the next visit
