@@ -3827,6 +3827,10 @@ is fetched the first time a word opens, and the section added when it comes.
   hover), the counted phrase, ▶. What it counts, the transliteration, the English and any note are in
   the classifier's dialog. Sized to fit 390 at Larger: ต้นไม้'s two lines (ต้น, กระถาง) whole, a longer
   phrase cut with … (its English on hover). It stays above the Tones (1.0.468's place).
+  Then what it counts in English in place of the phrase (the user: "I don't care about the long thai
+  text like ต้นไม้สามต้น - it can say 'trees, plants' and 'plant pots' in English"): the classifier's
+  `counts`, its semicolons commas ("trees, posts", "plant pots"), wrapping when long (คัน's). ▶ still
+  says the counted phrase.
 
 - **Which cards:** by each noun's `cards` (tools/classifiers.py), not its Thai alone, which gave the
   wrong sense: Materials' หนัง "leather" would have been counted in films (เรื่อง), แก้ว "glass (the

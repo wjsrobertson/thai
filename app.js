@@ -8425,8 +8425,9 @@ function showWordPop(anchor, card) {
 // A noun's classifier, under its buttons, a line each (2026-12-02, the user: "add classifiers to the word
 // page for nouns", then "make it a one liner with a link and speaker"; it was a block as the classifier
 // dialog's examples, what it counts, the phrase's transliteration and English, any note): "Classifier",
-// the classifier, which opens its dialog (what it counts on hover; ‹ back here), the counted phrase
-// (ต้นไม้สามต้น) and its ▶. A few nouns have two (ต้นไม้: ต้น and กระถาง), a line each. By the noun's
+// the classifier, which opens its dialog (‹ back here), what it counts in English ("trees, posts"; the
+// user: "I don't care about the long thai text like ต้นไม้สามต้น"; it was the counted phrase), and ▶,
+// which says the counted phrase. A few nouns have two (ต้นไม้: ต้น and กระถาง), a line each. By the noun's
 // `cards` (tools/classifiers.py), not its Thai alone: หนัง "leather" isn't counted in films (เรื่อง),
 // nor a classifier's own card by itself; 203 word cards.
 function clfSection(card) {
@@ -8435,11 +8436,8 @@ function clfSection(card) {
   if (!hits.length) return null;
   const box = popEl('div', 'pop-clf');
   hits.forEach((n, i) => {
-    const link = clfLink(n.clf, 'pop-clf-link');
-    link.title = `${n.clf.thai}: counts ${n.clf.counts}`;
-    const phrase = clfThai('span', 'pop-clf-phrase', n.phrase);
-    phrase.title = n.phraseEnglish;
-    box.append(popEl('span', 'pop-clf-label', i ? '' : hits.length > 1 ? 'Classifiers' : 'Classifier'), link, phrase, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
+    const counts = popEl('span', 'pop-clf-counts', n.clf.counts.replace(/; /g, ', '));
+    box.append(popEl('span', 'pop-clf-label', i ? '' : hits.length > 1 ? 'Classifiers' : 'Classifier'), clfLink(n.clf, 'pop-clf-link'), counts, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
   });
   preloadClf(hits.map((n) => n.phrase));
   return box;
