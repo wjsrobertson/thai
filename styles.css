@@ -3621,6 +3621,10 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
 .pg-tiles.pg-vowels { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
 /* A line over each grid: its name and how many are solid. */
+/* A heading that goes to its place (pgLink, 2026-12-02): the heading's own look, a › after it. */
+.pg-link { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin: 0; padding: 0; background: none; border: 0; border-radius: 6px; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.pg-link-chev { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 1.3em; font-weight: 400; line-height: 1; }
+@media (hover: hover) { .pg-link:hover, .pg-link:hover .pg-link-chev { color: var(--accent); } }
 .pg-sub { margin: 0 0 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
 .pg-sub b { color: var(--ink); font-weight: 600; }
 .pg-tiles + .pg-sub { margin-top: 16px; } /* as many as fit: เอียะ is wide */

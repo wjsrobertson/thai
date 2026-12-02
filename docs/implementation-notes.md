@@ -3799,6 +3799,19 @@ wanted, but as its own feature, later).
   with the curve: "77% at 500 words" is now "+N% of Thai this week" (the share the week's words added);
   the note on the next 25 is the key's second row. Checked headless (`home_100.py`) at 390 × 763 and
   1280 × 800 with 500 words known.
+- **Links to their places** (2026-12-02, the user: "some deep links on the home page would be cool -
+  definitely for Alphabet (consonants and vowels)", then "do the definitely and worth having ones"). A
+  heading with a › (pgLink: its words in a button; pgGo opens the place from its top):
+  - Alphabet's Consonants and Vowels lines: the Alphabet on that set, on its page last used.
+  - Tones: the Alphabet's Tones on Flashcards (openAlphaCards). Not a run of only the weakest tone,
+    which would need tone parts in the set menu.
+  - Flashcards: Words' Flashcards, on the topic or list last on.
+  - Stories you can read now: Vocabulary's list of them (openVocabStories('ready')).
+  - Stories read: Stories' Read. This week's lines heard and built are rows of their own under it now,
+    Listen and Build, each to its page (linesRows; they were a note on the end of its line).
+  - Classifiers: its page last on; its rows to List (Everyday) and Quiz (Quiz, 30 days), which both
+    went to the page last on.
+  Checked headless (`home_links.py`): each lands where it says, at the top; no script errors.
 
 ## The top of the page faded on an iPhone (2026-12-01)
 
