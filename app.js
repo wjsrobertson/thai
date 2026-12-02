@@ -7868,6 +7868,25 @@ function practiceAnswered(run, ok) {
   bumpDay(run.kind === 'listen' ? 'sl' : 'sb', run.ok);
 }
 
+// The clips you're likely to hear next, fetched and held ahead (2026-12-02, the user: "when I navigate
+// right on stories, there is a pause - is this audio loading holding up the page?"; drawing took 2–3 ms,
+// the first line's clip was fetched only once it was asked to play): the line on show and the rest of
+// this story's, then the first line of the next story and the one before.
+function practicePreload(run) {
+  if (getSettings().audioSource !== 'samples' || !run.ids.length) return;
+  const said = (id, from, upTo) => {
+    const d = storyById(id);
+    return d ? practiceLines(run.kind, d).slice(from, upTo).map((i) => sentenceText(d.passage[i].th)) : [];
+  };
+  const n = run.ids.length;
+  const texts = [
+    ...said(run.ids[run.idx], run.ended ? 0 : run.pos),
+    ...(n > 1 ? said(run.ids[(run.idx + 1) % n], 0, 2) : []),
+    ...(n > 2 ? said(run.ids[(run.idx - 1 + n) % n], 0, 1) : []),
+  ];
+  queuePageAudio(texts.map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
+}
+
 // Lines by their place in the bar (2026-12-02, the user: the bar under the story's ‹ › "is a bit
 // confusing - I feel like I want to navigate the sentences with it"): each line keeps what was done on it
 // (its question, your pick or tiles, whether it's answered) when you leave it, so going back shows it as
@@ -8020,6 +8039,7 @@ function renderStoryPractice() {
     const over = next.getBoundingClientRect().bottom - floor;
     if (over > 0) window.scrollBy({ top: over, behavior: SCROLL_BEHAVIOR() });
   });
+  practicePreload(run);
   if (!run.ended && run.autoPlay && kind === 'listen') { // Build starts from the English: its ▶ when you want it
     run.autoPlay = false;
     playPracticeLine(box.querySelector('.sp-play'));

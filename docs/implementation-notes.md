@@ -3996,7 +3996,14 @@ is fetched the first time a word opens, and the section added when it comes.
   Checked headless (`sp_nav.py`, 390 × 664): segment 3, answered, segment 1, segment 3 again (answered,
   the same options), →, the last line, the end ("––↻––✓"); the list by its title: ✕, Escape and the
   backdrop close it, Read and Escape come back to it, a row moves to story 2. An answered Meaning card
-  still fits (Next line 577, the tab bar 608). Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  still fits (Next line 577, the tab bar 608).
+- **The next clips fetched ahead** (the user: "when I navigate right on stories, there is a pause - is
+  this audio loading holding up the page? what can we do?"). Drawing a story took 2–3 ms (headless,
+  profiled); the pause was its first line's clip, fetched only once it was asked to play. practicePreload,
+  on every draw: the line on show and the rest of the story's, the next story's first two and the one
+  before's first, onto the audio queue's front, held in memory (queuePageAudio, keep). Checked
+  (`sp_speed2.py`, play() logged): stepping on four stories, each first line played 2–3 ms after the tap,
+  from memory (a blob: URL). Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
