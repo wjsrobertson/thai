@@ -8165,6 +8165,11 @@ function practiceReveal(run, d, line, { english = true, thai = true } = {}) {
   box.append(popEl('p', 'sp-tr', practiceTranslit(d, line)));
   if (english) box.append(popEl('p', 'sp-en', line.en));
   const next = popEl('button', 'sp-next', run.pos + 1 < run.lines.length ? 'Next line' : 'How it went');
+  // A › in it (2026-12-02, the user: "'how it went' or 'next line' aren't the obvious next step... add a >
+  // icon of some sort to the inside"), as the app's other ways on (Try next's, the lists' rows).
+  const chev = popEl('span', 'sp-next-chev', '›');
+  chev.setAttribute('aria-hidden', 'true');
+  next.append(chev);
   next.type = 'button';
   next.addEventListener('click', practiceNext);
   return [box, next];

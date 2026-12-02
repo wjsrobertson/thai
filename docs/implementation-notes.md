@@ -4132,6 +4132,28 @@ actions and the done button is out of the way / out of user focus". "‹ Done" s
 - Checked headless (`vfinish_probe.py`) at 390 × 664 (Larger and Largest text) and 1280 × 800: Colors run
   to its end (19 answered), Done at 375–423 of 664, the run gone and the tree shown after, no script errors.
 
+## Listen's answered options quieter, Next line › (2026-12-02)
+
+The user, from an iPhone screenshot of an answered Meaning card: "the red and green wrong/right answers
+look too much like clickable buttons and 'how it went' or 'next line' aren't the obvious next step. can you
+1. make wrong/right answers a bit less prominent... and 2. add a > icon of some sort to the inside if the
+'next line' / 'how it went' button".
+
+- **The answers** (`.sp-options .learn-pill.correct / .wrong`, Listen's Meaning and Gap only): a 12% wash
+  and a 1px edge in the colour, the text in `--ink`, and ✓ or ✗ at the left (`::before`), so right and
+  wrong aren't told by colour alone (style guide §5). They were solid `--good` / `--again` fills, the
+  `.learn-pill` look Flashcards and the quizzes keep (Flashcards moves on by itself; nothing to press).
+  The side padding is 26px before an answer too (was 14), so the mark takes no room: nothing moves or
+  rewraps when one is picked.
+- **Contrast** (the tokens): the text 9.5–17.1:1; the marks 4.55–9.4 (at 16% Light's were 4.3 and 4.4,
+  so 12%); the edges 5.4–11.4 against the panel.
+- **Next line ›, How it went ›** (practiceReveal, so Build's Next line too): a › after the label
+  (`.sp-next-chev`, aria-hidden, line-height 0 so the button stays 48 tall), the app's › as on Try next
+  and the lists' rows.
+- Checked headless (`listen_answered_probe.py`, Black and Light, 390 × 664 and 844, Meaning and Gap,
+  a wrong pick): each option the same height before and after answering (52, 58); Next line › ends at 577
+  with the tab bar at 608 (664 tall), as before; no sideways scroll; no script errors.
+
 ## Progress's letter tiles: a lighter wash and a coloured edge (2026-12-02)
 
 The user: Young's tiles were "a shitty brown/yellow"; "make the Young tile colour less muddy".
