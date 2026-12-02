@@ -8433,7 +8433,10 @@ function showWordPop(anchor, card) {
 function clfSection(card) {
   const key = cardKey(card);
   const hits = clfData.classifiers.flatMap((c) => [...c.nouns, ...(c.more || [])].filter((n) => n.cards?.includes(key)));
-  if (!hits.length) return null;
+  // A noun counted by itself (สามประเทศ; the data's `self`): "itself", a link when it's a classifier too.
+  const self = (clfData.self || []).find((n) => n.cards.includes(key));
+  if (!hits.length && !self) return null;
+  const label = hits.length + (self ? 1 : 0) > 1 ? 'Classifiers' : 'Classifier';
   const box = popEl('div', 'pop-clf');
   hits.forEach((n, i) => {
     // What it counts opens the classifier too (the user: "that part should be clickable too"); the
@@ -8442,9 +8445,20 @@ function clfSection(card) {
     const counts = popEl('span', 'pop-clf-counts', n.clf.counts.replace(/; /g, ', '));
     counts.title = `Open ${n.clf.thai}`;
     counts.addEventListener('click', () => showClfPop(link, n.clf));
-    box.append(popEl('span', 'pop-clf-label', i ? '' : hits.length > 1 ? 'Classifiers' : 'Classifier'), link, counts, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
+    box.append(popEl('span', 'pop-clf-label', i ? '' : label), link, counts, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
   });
-  preloadClf(hits.map((n) => n.phrase));
+  if (self) {
+    const as = clfData.classifiers.find((c) => c.thai === self.thai);
+    // The word in the classifier's place: a link in the accent when it's a classifier too (คน).
+    const it = as ? clfLink(as, 'pop-clf-link') : clfThai('span', 'pop-clf-link pop-clf-self', self.thai);
+    const said = popEl('span', 'pop-clf-counts', `itself: ${self.phraseEnglish}`);
+    if (as) {
+      said.title = `Open ${as.thai}`;
+      said.addEventListener('click', () => showClfPop(it, as));
+    } else said.classList.add('plain');
+    box.append(popEl('span', 'pop-clf-label', hits.length ? '' : label), it, said, clfPlay(self.phrase, `Play ${self.phrase}: ${self.phraseEnglish}`));
+  }
+  preloadClf([...hits, ...(self ? [self] : [])].map((n) => n.phrase));
   return box;
 }
 // The word dialog still on this card (an async addition's check).

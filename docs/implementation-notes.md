@@ -3859,6 +3859,16 @@ is fetched the first time a word opens, and the section added when it comes.
   phrase) goes into each classifier's `more` (tools/classifiers.py), which only the word dialog reads;
   the Classifiers section's examples, Flashcards and Quiz keep the hand-picked `nouns`. gen_audio records
   `more`'s phrases too.
+  **Batch 1** (the 300 countable nouns without one, most used first by frequency.json's rank of their
+  Thai): proposed by an Opus subagent from the 135 classifiers, every line read here. 109 get a
+  classifier (เขา horn: ข้าง; ม้า: ตัว; บริษัท: แห่ง); 92 are **counted by themselves** (ประเทศ: สามประเทศ;
+  วัน, ห้อง, คน), a new case: `"clf": "self"`, phrase number + noun, in the data's top-level `self`;
+  the line shows the word in the classifier's place (a link when it's a classifier too: คน, ห้อง) and
+  "itself: three countries"; 99 none, each with why (a sense the tagging got wrong, a kin term you have
+  one of, a solfège note, unsure). Changed in review: แขก "Indian" (a slur sense) and ที่อยู่ none;
+  มือ, เท้า, เขา counted two; nouns that are their own classifier as self (ห้าคน, not คนห้าคน).
+  194 phrases recorded. Checked headless (`dict_clf3.py`): ม้า ตัว, ประเทศ itself, คน itself (opens คน),
+  เขา ข้าง; ตอ (tree stump) comes in a later batch.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
   all (the word was opened from Words' list); no script errors.

@@ -24,7 +24,9 @@ More nouns, for the word dialog only (2026-12-02, step 2 of the user's "step 1 t
 countable noun its classifier, most used first): tools/specs/noun-classifiers.json, a word card's key
 (thai::english; tools/nouns.py tags it `n`) to its classifier and counted phrase,
     {"clf": "ตัว", "english": "dogs", "phrase": "หมาสามตัว", "phrase_en": "three dogs"}
-or {"clf": null, "why": "…"} for a noun decided to have none worth teaching. They go in each
+or {"clf": "self", "english": "countries", "phrase": "สามประเทศ", "phrase_en": "three countries"} for
+a noun counted by itself (a number and the noun: units, places, ประเทศ, คน), which go in the data's
+top-level `self`; or {"clf": null, "why": "…"} for a noun decided to have none worth teaching. They go in each
 classifier's `more`, not its `nouns`: the Classifiers section's examples, Flashcards' notes and Quiz
 stay the hand-picked ones. A classifier not in the spec (a repeater such as ตอ, ตอไม้สามตอ) is listed
 as WANTS, not built, till it has an entry and a card.
@@ -180,12 +182,24 @@ def build_more(data, cards, errors, wants):
         return
     by = {c['thai']: c for c in data}
     words = {decks_io.key(c): c for d in decks_io.load()['decks'] for c in d['cards']}
+    selfs = []
     for key, e in json.load(open(MORE, encoding='utf-8')).items():
         if not e.get('clf'):
             continue
         noun = words.get(key)
         if not noun:
             errors.append(f'{key}: no card with that key')
+            continue
+        if e['clf'] == 'self':
+            num = e['phrase'][:-len(noun['thai'])] if e['phrase'].endswith(noun['thai']) else None
+            if num not in NUMBERS:
+                errors.append(f"self / {key}: the phrase {e['phrase']} isn't number + noun")
+                continue
+            selfs.append({
+                'thai': noun['thai'], 'translit': noun['translit'], 'english': e['english'],
+                'phrase': e['phrase'], 'phraseTranslit': f"{cards[num]['translit']} {noun['translit']}",
+                'phraseEnglish': e['phrase_en'], 'cards': [key],
+            })
             continue
         c = by.get(e['clf'])
         if not c:
@@ -201,6 +215,7 @@ def build_more(data, cards, errors, wants):
             'phrase': e['phrase'], 'phraseTranslit': ' '.join([noun['translit'], cards[num]['translit'], cards[c['thai']]['translit']]),
             'phraseEnglish': e['phrase_en'], 'cards': [key],
         })
+    return selfs
 
 
 def main():
@@ -210,7 +225,7 @@ def main():
     undecided = set()
     data, errors = build(spec, cards_by_thai(), undecided)
     wants = set()
-    build_more(data, cards_by_thai(), errors, wants)
+    selfs = build_more(data, cards_by_thai(), errors, wants) or []
     for w in sorted(wants):
         print('WANTS A CLASSIFIER ENTRY', w)
     for e in errors:
@@ -219,12 +234,12 @@ def main():
         print('UNDECIDED (SAME or DIFFERENT?)', u)
     n = sum(len(c['nouns']) for c in data)
     more = sum(len(c.get('more', [])) for c in data)
-    print(f'{more} more nouns for the word dialog, {len(wants)} wanting a classifier entry')
+    print(f'{more} more nouns for the word dialog, {len(selfs)} counted by themselves, {len(wants)} wanting a classifier entry')
     print(f'{len(data)} classifiers, {n} nouns, from {os.path.relpath(SPECS[-1], ROOT)}; {len(errors)} errors')
     if errors or sys.argv[1:] == ['check']:
         return 1 if errors else 0
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump({'source': os.path.relpath(SPECS[-1], ROOT), 'categories': spec['categories'], 'classifiers': data}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'source': os.path.relpath(SPECS[-1], ROOT), 'categories': spec['categories'], 'classifiers': data, 'self': selfs}, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(f'wrote {os.path.relpath(OUT, ROOT)}')
     return 0

@@ -1,0 +1,1590 @@
+{
+ "กระดูก::bone": {
+  "clf": "ชิ้น",
+  "english": "bones",
+  "phrase": "กระดูกแปดชิ้น",
+  "phrase_en": "eight bones"
+ },
+ "กลุ่ม::group": {
+  "clf": "self",
+  "english": "groups",
+  "phrase": "สองกลุ่ม",
+  "phrase_en": "two groups"
+ },
+ "กล่อง::box": {
+  "clf": "ใบ",
+  "english": "boxes",
+  "phrase": "กล่องห้าใบ",
+  "phrase_en": "five boxes"
+ },
+ "กล้อง::camera": {
+  "clf": "ตัว",
+  "english": "cameras",
+  "phrase": "กล้องหกตัว",
+  "phrase_en": "six cameras"
+ },
+ "กษัตริย์::king, monarch": {
+  "clf": "พระองค์",
+  "english": "kings",
+  "phrase": "กษัตริย์สี่พระองค์",
+  "phrase_en": "four kings"
+ },
+ "กองทัพ::armed forces": {
+  "clf": null,
+  "why": "not counted"
+ },
+ "กะ::shift (at work)": {
+  "clf": "self",
+  "english": "shifts",
+  "phrase": "สี่กะ",
+  "phrase_en": "four shifts"
+ },
+ "กัปตัน::captain": {
+  "clf": "คน",
+  "english": "captains",
+  "phrase": "กัปตันสามคน",
+  "phrase_en": "three captains"
+ },
+ "ก้น::bottom / buttocks": {
+  "clf": null,
+  "why": "not counted"
+ },
+ "ขน::feathers (of a bird)": {
+  "clf": "เส้น",
+  "english": "feathers",
+  "phrase": "ขนเก้าเส้น",
+  "phrase_en": "nine feathers"
+ },
+ "ขนาด::magnitude (of a vector)": {
+  "clf": null,
+  "why": "technical maths term"
+ },
+ "ขนาด::size / so (much)": {
+  "clf": "self",
+  "english": "sizes",
+  "phrase": "เก้าขนาด",
+  "phrase_en": "nine sizes"
+ },
+ "ของ::of, belonging to / thing": {
+  "clf": "ชิ้น",
+  "english": "things",
+  "phrase": "ของสามชิ้น",
+  "phrase_en": "three things"
+ },
+ "ขั้น::stage, level, step": {
+  "clf": "self",
+  "english": "stages, steps",
+  "phrase": "สามขั้น",
+  "phrase_en": "three stages, steps"
+ },
+ "ขา::leg": {
+  "clf": "ข้าง",
+  "english": "legs",
+  "phrase": "ขาแปดข้าง",
+  "phrase_en": "eight legs"
+ },
+ "ข้อความ::message / text": {
+  "clf": "self",
+  "english": "messages",
+  "phrase": "สี่ข้อความ",
+  "phrase_en": "four messages"
+ },
+ "ข้าง::side / beside / next to": {
+  "clf": null,
+  "why": "preposition sense"
+ },
+ "คง::corn": {
+  "clf": null,
+  "why": "unsure: unusual word for corn"
+ },
+ "คน::person / people": {
+  "clf": "self",
+  "english": "people",
+  "phrase": "ห้าคน",
+  "phrase_en": "five people"
+ },
+ "คนร้าย::culprit / perpetrator": {
+  "clf": "คน",
+  "english": "culprits",
+  "phrase": "คนร้ายหกคน",
+  "phrase_en": "six culprits"
+ },
+ "คนไข้::patient": {
+  "clf": "คน",
+  "english": "patients",
+  "phrase": "คนไข้สองคน",
+  "phrase_en": "two patients"
+ },
+ "ครอบครัว::family": {
+  "clf": "self",
+  "english": "families",
+  "phrase": "หกครอบครัว",
+  "phrase_en": "six families"
+ },
+ "ครั้ง::rep / time (counter)": {
+  "clf": "self",
+  "english": "times",
+  "phrase": "หกครั้ง",
+  "phrase_en": "six times"
+ },
+ "ความ::a matter, an affair": {
+  "clf": null,
+  "why": "archaic / legal sense"
+ },
+ "ความคิด::idea / thought": {
+  "clf": null,
+  "why": "not usually counted with a number"
+ },
+ "ความผิด::guilt, offence, fault": {
+  "clf": null,
+  "why": "unsure: court counts use ข้อหา/กระทง"
+ },
+ "ความฝัน::dream (a hope)": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ความรู้สึก::feeling": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ความลับ::secret": {
+  "clf": "เรื่อง",
+  "english": "secrets",
+  "phrase": "ความลับเจ็ดเรื่อง",
+  "phrase_en": "seven secrets"
+ },
+ "ความหมาย::meaning": {
+  "clf": "self",
+  "english": "meanings",
+  "phrase": "ห้าความหมาย",
+  "phrase_en": "five meanings"
+ },
+ "คอ::neck / throat": {
+  "clf": null,
+  "why": "one neck; not counted"
+ },
+ "คำ::word": {
+  "clf": "self",
+  "english": "words",
+  "phrase": "สี่คำ",
+  "phrase_en": "four words"
+ },
+ "คำตอบ::answer": {
+  "clf": null,
+  "why": "unsure: ข้อ for test answers, แบบ otherwise"
+ },
+ "คำพูด::words, what someone says": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "คำสั่ง::order, command, instruction": {
+  "clf": "ข้อ",
+  "english": "instructions",
+  "phrase": "คำสั่งเจ็ดข้อ",
+  "phrase_en": "seven instructions"
+ },
+ "คืน::night / to give back": {
+  "clf": "self",
+  "english": "nights",
+  "phrase": "สามคืน",
+  "phrase_en": "three nights"
+ },
+ "คุก::jail (everyday)": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "คุณนาย::madam, the lady of the house": {
+  "clf": null,
+  "why": "title of address"
+ },
+ "คุณพ่อ::father (polite)": {
+  "clf": null,
+  "why": "kin term you have one of; counted with คน if ever"
+ },
+ "ค่า::value": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ฆาตกร::murderer": {
+  "clf": "คน",
+  "english": "murderers",
+  "phrase": "ฆาตกรหกคน",
+  "phrase_en": "six murderers"
+ },
+ "ฆาตกรรม::murder": {
+  "clf": "คดี",
+  "english": "murders",
+  "phrase": "ฆาตกรรมเจ็ดคดี",
+  "phrase_en": "seven murders"
+ },
+ "งาน::ngan (400 m², ¼ rai)": {
+  "clf": null,
+  "why": "a unit of land"
+ },
+ "งาน::work / job / event": {
+  "clf": "self",
+  "english": "jobs, events",
+  "phrase": "สามงาน",
+  "phrase_en": "three jobs, events"
+ },
+ "จำนวน::number, amount": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "จุด::full stop, point": {
+  "clf": "self",
+  "english": "dots",
+  "phrase": "เจ็ดจุด",
+  "phrase_en": "seven dots"
+ },
+ "จุด::point (decimal)": {
+  "clf": "self",
+  "english": "decimal places",
+  "phrase": "สองจุด",
+  "phrase_en": "two decimal places"
+ },
+ "จุด::point / dot": {
+  "clf": "self",
+  "english": "points",
+  "phrase": "เก้าจุด",
+  "phrase_en": "nine points"
+ },
+ "จุด::point / spot / to light": {
+  "clf": "self",
+  "english": "spots",
+  "phrase": "สิบจุด",
+  "phrase_en": "ten spots"
+ },
+ "ฉาก::scene": {
+  "clf": "self",
+  "english": "scenes",
+  "phrase": "เจ็ดฉาก",
+  "phrase_en": "seven scenes"
+ },
+ "ชั่วโมง::hour": {
+  "clf": "self",
+  "english": "hours",
+  "phrase": "สามชั่วโมง",
+  "phrase_en": "three hours"
+ },
+ "ชั้น::I / floor, level": {
+  "clf": null,
+  "why": "itself the counter / a unit, counted directly (ตึกสามชั้น)"
+ },
+ "ชั้น::floor / storey": {
+  "clf": "self",
+  "english": "floors",
+  "phrase": "สี่ชั้น",
+  "phrase_en": "four floors"
+ },
+ "ชั้น::year, grade": {
+  "clf": "self",
+  "english": "years (school grades)",
+  "phrase": "ห้าชั้น",
+  "phrase_en": "five years (school grades)"
+ },
+ "ชาย::edge, hem": {
+  "clf": null,
+  "why": "rare sense"
+ },
+ "ชื่อ::name / to be called": {
+  "clf": "self",
+  "english": "names",
+  "phrase": "สิบชื่อ",
+  "phrase_en": "ten names"
+ },
+ "ชุด::outfit / dress / set": {
+  "clf": "self",
+  "english": "outfits",
+  "phrase": "เก้าชุด",
+  "phrase_en": "nine outfits"
+ },
+ "ช่วง::period / range": {
+  "clf": "self",
+  "english": "periods",
+  "phrase": "สามช่วง",
+  "phrase_en": "three periods"
+ },
+ "ช่าง::mechanic / how (very)…!": {
+  "clf": "คน",
+  "english": "mechanics",
+  "phrase": "ช่างสิบคน",
+  "phrase_en": "ten mechanics"
+ },
+ "ช่าง::tradesman / technician": {
+  "clf": "คน",
+  "english": "tradesmen",
+  "phrase": "ช่างสองคน",
+  "phrase_en": "two tradesmen"
+ },
+ "ซอง::gift-money envelope": {
+  "clf": "self",
+  "english": "envelopes (of gift money)",
+  "phrase": "สี่ซอง",
+  "phrase_en": "four envelopes (of gift money)"
+ },
+ "ญาติ::relative": {
+  "clf": "คน",
+  "english": "relatives",
+  "phrase": "ญาติหกคน",
+  "phrase_en": "six relatives"
+ },
+ "ฐานะ::status, (financial) standing; as, in the role of": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ดาบ::sword": {
+  "clf": "เล่ม",
+  "english": "swords",
+  "phrase": "ดาบแปดเล่ม",
+  "phrase_en": "eight swords"
+ },
+ "ดี้::dee (femme partner of a tom)": {
+  "clf": "คน",
+  "english": "dees",
+  "phrase": "ดี้เจ็ดคน",
+  "phrase_en": "seven dees"
+ },
+ "ด้าน::side / aspect": {
+  "clf": "self",
+  "english": "sides, aspects",
+  "phrase": "สองด้าน",
+  "phrase_en": "two sides, aspects"
+ },
+ "ตอน::at the time / episode": {
+  "clf": null,
+  "why": "time-word sense"
+ },
+ "ตอน::episode": {
+  "clf": "self",
+  "english": "episodes",
+  "phrase": "เก้าตอน",
+  "phrase_en": "nine episodes"
+ },
+ "ตอน::when / during / part": {
+  "clf": null,
+  "why": "conjunction sense"
+ },
+ "ตัว::body / self / (classifier for animals)": {
+  "clf": null,
+  "why": "itself the classifier"
+ },
+ "ตัวอย่าง::sample / specimen / example": {
+  "clf": "self",
+  "english": "examples",
+  "phrase": "สองตัวอย่าง",
+  "phrase_en": "two examples"
+ },
+ "ตา::grandfather (maternal)": {
+  "clf": null,
+  "why": "kin term you have one of; counted with คน if ever"
+ },
+ "ตา::grandpa (any old man)": {
+  "clf": null,
+  "why": "ambiguous with ตา 'eye'; say ตาแก่ … คน"
+ },
+ "ตำแหน่ง::place / position": {
+  "clf": null,
+  "why": "maths sense (decimal place)"
+ },
+ "ตำแหน่ง::position / title": {
+  "clf": "self",
+  "english": "positions",
+  "phrase": "สองตำแหน่ง",
+  "phrase_en": "two positions"
+ },
+ "ต้น::trunk, base (of a tree)": {
+  "clf": null,
+  "why": "part of a tree; not counted"
+ },
+ "ทนาย::lawyer (everyday)": {
+  "clf": "คน",
+  "english": "lawyers",
+  "phrase": "ทนายแปดคน",
+  "phrase_en": "eight lawyers"
+ },
+ "ทรง::shape / style (of hair, clothes, a car)": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ทอม::tom (masculine lesbian)": {
+  "clf": "คน",
+  "english": "toms",
+  "phrase": "ทอมสามคน",
+  "phrase_en": "three toms"
+ },
+ "ทะเล::sea / ocean": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "ทาง::mode (in Thai music)": {
+  "clf": null,
+  "why": "technical music term"
+ },
+ "ทาง::way / path / direction": {
+  "clf": "self",
+  "english": "ways",
+  "phrase": "สามทาง",
+  "phrase_en": "three ways"
+ },
+ "ทางเลือก::option, choice": {
+  "clf": null,
+  "why": "wants ทาง as a classifier entry"
+ },
+ "ที::once (softener) / time": {
+  "clf": null,
+  "why": "itself the counter / a unit, counted directly"
+ },
+ "ที::ti (B)": {
+  "clf": null,
+  "why": "a note name (solfège), not counted"
+ },
+ "ที่ทำงาน::workplace / office": {
+  "clf": "แห่ง",
+  "english": "workplaces",
+  "phrase": "ที่ทำงานเจ็ดแห่ง",
+  "phrase_en": "seven workplaces"
+ },
+ "ที่รัก::darling / honey": {
+  "clf": null,
+  "why": "term of address"
+ },
+ "ที่อยู่::address / where one lives": {
+  "clf": null,
+  "why": "unsure: addresses are rarely counted"
+ },
+ "ท้อง::pregnant / belly": {
+  "clf": null,
+  "why": "pregnancy sense"
+ },
+ "ท้อง::stomach / belly": {
+  "clf": null,
+  "why": "one belly; not counted"
+ },
+ "ธนาคาร::bank": {
+  "clf": "แห่ง",
+  "english": "banks",
+  "phrase": "ธนาคารห้าแห่ง",
+  "phrase_en": "five banks"
+ },
+ "ธุรกิจ::business": {
+  "clf": null,
+  "why": "unsure: อย่าง or แห่ง depending on sense"
+ },
+ "นักสืบ::detective": {
+  "clf": "คน",
+  "english": "detectives",
+  "phrase": "นักสืบห้าคน",
+  "phrase_en": "five detectives"
+ },
+ "นัด::appointment / to set a time": {
+  "clf": "self",
+  "english": "appointments",
+  "phrase": "ห้านัด",
+  "phrase_en": "five appointments"
+ },
+ "นาที::minute": {
+  "clf": "self",
+  "english": "minutes",
+  "phrase": "หกนาที",
+  "phrase_en": "six minutes"
+ },
+ "นิ้ว::finger / toe": {
+  "clf": "self",
+  "english": "fingers",
+  "phrase": "สิบนิ้ว",
+  "phrase_en": "ten fingers"
+ },
+ "นิ้ว::inch / finger": {
+  "clf": null,
+  "why": "a unit of length"
+ },
+ "น้อง::younger sibling; you (to someone younger)": {
+  "clf": "คน",
+  "english": "younger siblings",
+  "phrase": "น้องสิบคน",
+  "phrase_en": "ten younger siblings"
+ },
+ "น้องชาย::younger brother": {
+  "clf": "คน",
+  "english": "younger brothers",
+  "phrase": "น้องชายสองคน",
+  "phrase_en": "two younger brothers"
+ },
+ "น้องสาว::younger sister": {
+  "clf": "คน",
+  "english": "younger sisters",
+  "phrase": "น้องสาวสามคน",
+  "phrase_en": "three younger sisters"
+ },
+ "น้า::aunt / uncle (mother's younger sibling)": {
+  "clf": "คน",
+  "english": "aunts and uncles",
+  "phrase": "น้าสิบคน",
+  "phrase_en": "ten aunts and uncles"
+ },
+ "บท::piece (of writing), lesson, verse": {
+  "clf": "self",
+  "english": "lessons, verses",
+  "phrase": "หกบท",
+  "phrase_en": "six lessons, verses"
+ },
+ "บริษัท::company": {
+  "clf": "แห่ง",
+  "english": "companies",
+  "phrase": "บริษัทแปดแห่ง",
+  "phrase_en": "eight companies"
+ },
+ "บัตร::card / pass / ticket": {
+  "clf": "ใบ",
+  "english": "cards, tickets",
+  "phrase": "บัตรเจ็ดใบ",
+  "phrase_en": "seven cards, tickets"
+ },
+ "บิล::bill": {
+  "clf": "ใบ",
+  "english": "bills",
+  "phrase": "บิลเก้าใบ",
+  "phrase_en": "nine bills"
+ },
+ "ประกาศ::notice / to announce": {
+  "clf": "ฉบับ",
+  "english": "notices",
+  "phrase": "ประกาศสามฉบับ",
+  "phrase_en": "three notices"
+ },
+ "ประตู::goal": {
+  "clf": "self",
+  "english": "goals",
+  "phrase": "สิบประตู",
+  "phrase_en": "ten goals"
+ },
+ "ประธาน::subject (grammar)": {
+  "clf": null,
+  "why": "grammar term"
+ },
+ "ประวัติ::history, record": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ประเทศ::country": {
+  "clf": "self",
+  "english": "countries",
+  "phrase": "แปดประเทศ",
+  "phrase_en": "eight countries"
+ },
+ "ปัญหา::problem": {
+  "clf": "เรื่อง",
+  "english": "problems",
+  "phrase": "ปัญหาแปดเรื่อง",
+  "phrase_en": "eight problems"
+ },
+ "ปาก::mouth": {
+  "clf": null,
+  "why": "one mouth; not counted"
+ },
+ "ปาร์ตี้::party": {
+  "clf": "งาน",
+  "english": "parties",
+  "phrase": "ปาร์ตี้เก้างาน",
+  "phrase_en": "nine parties"
+ },
+ "ปี::year": {
+  "clf": "self",
+  "english": "years",
+  "phrase": "แปดปี",
+  "phrase_en": "eight years"
+ },
+ "ปีศาจ::demon, devil": {
+  "clf": "ตน",
+  "english": "demons",
+  "phrase": "ปีศาจสองตน",
+  "phrase_en": "two demons"
+ },
+ "ป่า::forest": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "ป้า::aunt (older than your parent)": {
+  "clf": "คน",
+  "english": "aunts",
+  "phrase": "ป้าเก้าคน",
+  "phrase_en": "nine aunts"
+ },
+ "ป้า::auntie (any older woman)": {
+  "clf": "คน",
+  "english": "aunties",
+  "phrase": "ป้าสิบคน",
+  "phrase_en": "ten aunties"
+ },
+ "ผม::hair (on the head)": {
+  "clf": "เส้น",
+  "english": "hairs (strands)",
+  "phrase": "ผมสองเส้น",
+  "phrase_en": "two hairs (strands)"
+ },
+ "ผล::fruit (of a plant)": {
+  "clf": null,
+  "why": "ผล is itself the formal counter for fruit"
+ },
+ "ผล::result / fruit": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ผู้จัดการ::manager": {
+  "clf": "คน",
+  "english": "managers",
+  "phrase": "ผู้จัดการสิบคน",
+  "phrase_en": "ten managers"
+ },
+ "ผู้ชาย::man": {
+  "clf": "คน",
+  "english": "men",
+  "phrase": "ผู้ชายสองคน",
+  "phrase_en": "two men"
+ },
+ "ผู้หญิง::woman": {
+  "clf": "คน",
+  "english": "women",
+  "phrase": "ผู้หญิงห้าคน",
+  "phrase_en": "five women"
+ },
+ "ผ่าตัด::operation / surgery": {
+  "clf": null,
+  "why": "verb-like; counted with ครั้ง"
+ },
+ "ฝ่าย::side / party / department": {
+  "clf": "self",
+  "english": "sides, departments",
+  "phrase": "สองฝ่าย",
+  "phrase_en": "two sides, departments"
+ },
+ "พยาน::witness": {
+  "clf": "คน",
+  "english": "witnesses",
+  "phrase": "พยานสิบคน",
+  "phrase_en": "ten witnesses"
+ },
+ "พวก::group / (plural marker)": {
+  "clf": null,
+  "why": "mostly a plural marker"
+ },
+ "พี่::older sibling; you, I (to or from someone older)": {
+  "clf": "คน",
+  "english": "older siblings",
+  "phrase": "พี่สี่คน",
+  "phrase_en": "four older siblings"
+ },
+ "พี่ชาย::older brother": {
+  "clf": "คน",
+  "english": "older brothers",
+  "phrase": "พี่ชายสิบคน",
+  "phrase_en": "ten older brothers"
+ },
+ "พี่น้อง::siblings / brothers and sisters": {
+  "clf": "คน",
+  "english": "brothers and sisters",
+  "phrase": "พี่น้องห้าคน",
+  "phrase_en": "five brothers and sisters"
+ },
+ "พี่สาว::older sister": {
+  "clf": "คน",
+  "english": "older sisters",
+  "phrase": "พี่สาวสิบคน",
+  "phrase_en": "ten older sisters"
+ },
+ "พื้น::floor / ground": {
+  "clf": null,
+  "why": "not counted"
+ },
+ "พื้นที่::area": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "พ่อ::father / dad": {
+  "clf": null,
+  "why": "kin term you have one of; counted with คน if ever"
+ },
+ "พ่อแม่::parents": {
+  "clf": null,
+  "why": "a pair; not counted"
+ },
+ "ภรรยา::wife": {
+  "clf": "คน",
+  "english": "wives",
+  "phrase": "ภรรยาสามคน",
+  "phrase_en": "three wives"
+ },
+ "ภาพ::image / scene": {
+  "clf": "self",
+  "english": "pictures",
+  "phrase": "สิบภาพ",
+  "phrase_en": "ten pictures"
+ },
+ "ภารกิจ::mission, task, engagement": {
+  "clf": "self",
+  "english": "missions",
+  "phrase": "สองภารกิจ",
+  "phrase_en": "two missions"
+ },
+ "ภาษา::language": {
+  "clf": "self",
+  "english": "languages",
+  "phrase": "หกภาษา",
+  "phrase_en": "six languages"
+ },
+ "มนุษย์::human": {
+  "clf": "คน",
+  "english": "humans",
+  "phrase": "มนุษย์สามคน",
+  "phrase_en": "three humans"
+ },
+ "มี::mi (E)": {
+  "clf": null,
+  "why": "a note name (solfège), not counted"
+ },
+ "มือ::hand": {
+  "clf": "ข้าง",
+  "english": "hands",
+  "phrase": "มือสองข้าง",
+  "phrase_en": "two hands"
+ },
+ "มื้อ::meal": {
+  "clf": "self",
+  "english": "meals",
+  "phrase": "เจ็ดมื้อ",
+  "phrase_en": "seven meals"
+ },
+ "มุม::corner / angle": {
+  "clf": "self",
+  "english": "corners",
+  "phrase": "สี่มุม",
+  "phrase_en": "four corners"
+ },
+ "ม้า::horse": {
+  "clf": "ตัว",
+  "english": "horses",
+  "phrase": "ม้าเจ็ดตัว",
+  "phrase_en": "seven horses"
+ },
+ "ยก::round": {
+  "clf": "self",
+  "english": "rounds",
+  "phrase": "ห้ายก",
+  "phrase_en": "five rounds"
+ },
+ "ยอด::top / peak": {
+  "clf": null,
+  "why": "not counted"
+ },
+ "ยาน::craft, vehicle (formal)": {
+  "clf": "ลำ",
+  "english": "craft",
+  "phrase": "ยานเก้าลำ",
+  "phrase_en": "nine craft"
+ },
+ "ยาม::security guard": {
+  "clf": "คน",
+  "english": "security guards",
+  "phrase": "ยามสี่คน",
+  "phrase_en": "four security guards"
+ },
+ "ยาย::grandmother (maternal)": {
+  "clf": null,
+  "why": "kin term you have one of; counted with คน if ever"
+ },
+ "ยาย::granny (any old woman)": {
+  "clf": "คน",
+  "english": "grannies",
+  "phrase": "ยายสามคน",
+  "phrase_en": "three grannies"
+ },
+ "ย่า::grandmother (paternal)": {
+  "clf": null,
+  "why": "kin term you have one of; counted with คน if ever"
+ },
+ "รหัส::code; password": {
+  "clf": "self",
+  "english": "codes",
+  "phrase": "ห้ารหัส",
+  "phrase_en": "five codes"
+ },
+ "รอบ::show, performance (one date)": {
+  "clf": "self",
+  "english": "shows (performances)",
+  "phrase": "เจ็ดรอบ",
+  "phrase_en": "seven shows (performances)"
+ },
+ "รอย::mark / trace": {
+  "clf": "self",
+  "english": "marks",
+  "phrase": "ห้ารอย",
+  "phrase_en": "five marks"
+ },
+ "ระดับ::level": {
+  "clf": "self",
+  "english": "levels",
+  "phrase": "สามระดับ",
+  "phrase_en": "three levels"
+ },
+ "ระบบ::system": {
+  "clf": "self",
+  "english": "systems",
+  "phrase": "หกระบบ",
+  "phrase_en": "six systems"
+ },
+ "ระยะ::period, phase; distance": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "ระเบิด::bomb / to explode / explosion": {
+  "clf": "ลูก",
+  "english": "bombs",
+  "phrase": "ระเบิดหกลูก",
+  "phrase_en": "six bombs"
+ },
+ "รัฐ::state, government": {
+  "clf": "self",
+  "english": "states",
+  "phrase": "สิบรัฐ",
+  "phrase_en": "ten states"
+ },
+ "รัฐบาล::government": {
+  "clf": null,
+  "why": "unsure: ชุด, rarely counted"
+ },
+ "ราคา::price": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "รางวัล::prize / award": {
+  "clf": "self",
+  "english": "prizes",
+  "phrase": "สิบรางวัล",
+  "phrase_en": "ten prizes"
+ },
+ "รายการ::programme": {
+  "clf": "self",
+  "english": "programmes",
+  "phrase": "สี่รายการ",
+  "phrase_en": "four programmes"
+ },
+ "รายงาน::report": {
+  "clf": "ฉบับ",
+  "english": "reports",
+  "phrase": "รายงานหกฉบับ",
+  "phrase_en": "six reports"
+ },
+ "รู::hole (a small opening)": {
+  "clf": "self",
+  "english": "holes",
+  "phrase": "แปดรู",
+  "phrase_en": "eight holes"
+ },
+ "ร่าง::body, figure; draft; to sketch out": {
+  "clf": null,
+  "why": "mixed senses"
+ },
+ "ร่างกาย::body": {
+  "clf": null,
+  "why": "one body; not counted"
+ },
+ "ร้าน::shop / store": {
+  "clf": "self",
+  "english": "shops",
+  "phrase": "แปดร้าน",
+  "phrase_en": "eight shops"
+ },
+ "ฤดู::season": {
+  "clf": "self",
+  "english": "seasons",
+  "phrase": "สามฤดู",
+  "phrase_en": "three seasons"
+ },
+ "ลา::donkey": {
+  "clf": "ตัว",
+  "english": "donkeys",
+  "phrase": "ลาห้าตัว",
+  "phrase_en": "five donkeys"
+ },
+ "ลา::la (A)": {
+  "clf": null,
+  "why": "a note name (solfège), not counted"
+ },
+ "ลุง::uncle (any older man)": {
+  "clf": "คน",
+  "english": "uncles",
+  "phrase": "ลุงสองคน",
+  "phrase_en": "two uncles"
+ },
+ "ลุง::uncle (older than your parent)": {
+  "clf": "คน",
+  "english": "uncles",
+  "phrase": "ลุงสามคน",
+  "phrase_en": "three uncles"
+ },
+ "ลูก::young (of an animal)": {
+  "clf": "ตัว",
+  "english": "young (of an animal)",
+  "phrase": "ลูกเจ็ดตัว",
+  "phrase_en": "seven young (of an animal)"
+ },
+ "ลูกชาย::son": {
+  "clf": "คน",
+  "english": "sons",
+  "phrase": "ลูกชายสองคน",
+  "phrase_en": "two sons"
+ },
+ "ลูกสาว::daughter": {
+  "clf": "คน",
+  "english": "daughters",
+  "phrase": "ลูกสาวเจ็ดคน",
+  "phrase_en": "seven daughters"
+ },
+ "วง::band / circle": {
+  "clf": "self",
+  "english": "bands",
+  "phrase": "สองวง",
+  "phrase_en": "two bands"
+ },
+ "วัน::day": {
+  "clf": "self",
+  "english": "days",
+  "phrase": "เจ็ดวัน",
+  "phrase_en": "seven days"
+ },
+ "วันที่::date / on the (Xth)": {
+  "clf": null,
+  "why": "a date, not counted"
+ },
+ "วันเกิด::birthday": {
+  "clf": null,
+  "why": "not counted"
+ },
+ "วา::wah (2 metres)": {
+  "clf": null,
+  "why": "a unit of length"
+ },
+ "วิญญาณ::spirit / soul": {
+  "clf": "ดวง",
+  "english": "spirits",
+  "phrase": "วิญญาณสี่ดวง",
+  "phrase_en": "four spirits"
+ },
+ "วิธี::method / way": {
+  "clf": "self",
+  "english": "ways, methods",
+  "phrase": "สี่วิธี",
+  "phrase_en": "four ways, methods"
+ },
+ "วิธีการ::method, procedure": {
+  "clf": "self",
+  "english": "methods",
+  "phrase": "สามวิธีการ",
+  "phrase_en": "three methods"
+ },
+ "วิน::motorbike-taxi rank / rider": {
+  "clf": null,
+  "why": "slang, mixed senses"
+ },
+ "วินาที::second": {
+  "clf": "self",
+  "english": "seconds",
+  "phrase": "สามวินาที",
+  "phrase_en": "three seconds"
+ },
+ "ศพ::corpse / dead body": {
+  "clf": "self",
+  "english": "bodies",
+  "phrase": "สองศพ",
+  "phrase_en": "two bodies"
+ },
+ "ศัตรู::enemy": {
+  "clf": "คน",
+  "english": "enemies",
+  "phrase": "ศัตรูเจ็ดคน",
+  "phrase_en": "seven enemies"
+ },
+ "ศาล::court": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "สงคราม::war": {
+  "clf": "ครั้ง",
+  "english": "wars",
+  "phrase": "สงครามหกครั้ง",
+  "phrase_en": "six wars"
+ },
+ "สถานการณ์::situation": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "สถานที่::place, site": {
+  "clf": "แห่ง",
+  "english": "places",
+  "phrase": "สถานที่สี่แห่ง",
+  "phrase_en": "four places"
+ },
+ "สถานี::station": {
+  "clf": "self",
+  "english": "stations",
+  "phrase": "สิบสถานี",
+  "phrase_en": "ten stations"
+ },
+ "สนาม::field / ground / range": {
+  "clf": null,
+  "why": "unsure: แห่ง or สนาม"
+ },
+ "สมอง::brain": {
+  "clf": null,
+  "why": "one brain; not counted"
+ },
+ "สมาชิก::element / member (of a set)": {
+  "clf": null,
+  "why": "maths term"
+ },
+ "สมาชิก::entry / element (of a matrix)": {
+  "clf": null,
+  "why": "maths term"
+ },
+ "สมาชิก::member / membership": {
+  "clf": "คน",
+  "english": "members",
+  "phrase": "สมาชิกสามคน",
+  "phrase_en": "three members"
+ },
+ "สวน::garden / park": {
+  "clf": "แห่ง",
+  "english": "parks, gardens",
+  "phrase": "สวนสี่แห่ง",
+  "phrase_en": "four parks, gardens"
+ },
+ "สัญญาณ::signal; alarm": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "สัตว์::animal": {
+  "clf": "ตัว",
+  "english": "animals",
+  "phrase": "สัตว์แปดตัว",
+  "phrase_en": "eight animals"
+ },
+ "สัตว์::bastard (lit. animal)": {
+  "clf": null,
+  "why": "insult sense"
+ },
+ "สัปดาห์::week": {
+  "clf": "self",
+  "english": "weeks",
+  "phrase": "สองสัปดาห์",
+  "phrase_en": "two weeks"
+ },
+ "สามี::husband": {
+  "clf": "คน",
+  "english": "husbands",
+  "phrase": "สามีสี่คน",
+  "phrase_en": "four husbands"
+ },
+ "สาย::late (morning) / line, cable": {
+  "clf": "เส้น",
+  "english": "cables, lines",
+  "phrase": "สายแปดเส้น",
+  "phrase_en": "eight cables, lines"
+ },
+ "สาย::string": {
+  "clf": "self",
+  "english": "strings",
+  "phrase": "หกสาย",
+  "phrase_en": "six strings"
+ },
+ "สาว::young woman / girl; young (of a woman)": {
+  "clf": "คน",
+  "english": "young women",
+  "phrase": "สาวห้าคน",
+  "phrase_en": "five young women"
+ },
+ "สาเหตุ::cause": {
+  "clf": "self",
+  "english": "causes",
+  "phrase": "สี่สาเหตุ",
+  "phrase_en": "four causes"
+ },
+ "สิทธิ::right (legal), entitlement": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "สิทธิ์::right, entitlement": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "สิ่ง::thing": {
+  "clf": "self",
+  "english": "things",
+  "phrase": "สองสิ่ง",
+  "phrase_en": "two things"
+ },
+ "ส่วน::part / as for": {
+  "clf": null,
+  "why": "'as for' sense"
+ },
+ "ส่วน::part / portion": {
+  "clf": "self",
+  "english": "parts",
+  "phrase": "แปดส่วน",
+  "phrase_en": "eight parts"
+ },
+ "หนัง::hide, skin": {
+  "clf": "ผืน",
+  "english": "hides",
+  "phrase": "หนังห้าผืน",
+  "phrase_en": "five hides"
+ },
+ "หนี้::debt": {
+  "clf": null,
+  "why": "not usually counted"
+ },
+ "หนุ่ม::young man": {
+  "clf": "คน",
+  "english": "young men",
+  "phrase": "หนุ่มแปดคน",
+  "phrase_en": "eight young men"
+ },
+ "หนู::mouse / I (girl, child)": {
+  "clf": "ตัว",
+  "english": "mice",
+  "phrase": "หนูเก้าตัว",
+  "phrase_en": "nine mice"
+ },
+ "หนู::mouse, rat": {
+  "clf": "ตัว",
+  "english": "mice, rats",
+  "phrase": "หนูสิบตัว",
+  "phrase_en": "ten mice, rats"
+ },
+ "หน่วย::unit": {
+  "clf": "self",
+  "english": "units",
+  "phrase": "สี่หน่วย",
+  "phrase_en": "four units"
+ },
+ "หน้า::face / front": {
+  "clf": null,
+  "why": "one face; not counted"
+ },
+ "หน้า::face / front / next": {
+  "clf": null,
+  "why": "one face; not counted"
+ },
+ "หน้า::page (of a book)": {
+  "clf": "self",
+  "english": "pages",
+  "phrase": "สี่หน้า",
+  "phrase_en": "four pages"
+ },
+ "หน้าที่::duty, job, function": {
+  "clf": "อย่าง",
+  "english": "duties",
+  "phrase": "หน้าที่สามอย่าง",
+  "phrase_en": "three duties"
+ },
+ "หมายเลข::number (phone, room, seat)": {
+  "clf": null,
+  "why": "a number, not counted"
+ },
+ "หลัก::column (of a matrix)": {
+  "clf": null,
+  "why": "maths term"
+ },
+ "หลัง::back": {
+  "clf": null,
+  "why": "one back; not counted"
+ },
+ "หลัง::back / behind / after": {
+  "clf": null,
+  "why": "preposition sense"
+ },
+ "หลาน::nephew / niece / grandchild": {
+  "clf": "คน",
+  "english": "nephews / nieces / grandchildren",
+  "phrase": "หลานแปดคน",
+  "phrase_en": "eight nephews / nieces / grandchildren"
+ },
+ "หัว::head": {
+  "clf": null,
+  "why": "itself the counter / a unit, counted directly (งูสองหัว)"
+ },
+ "หัว::heads (coin)": {
+  "clf": null,
+  "why": "coin side"
+ },
+ "หัวหน้า::head / chief / boss": {
+  "clf": "คน",
+  "english": "bosses",
+  "phrase": "หัวหน้าแปดคน",
+  "phrase_en": "eight bosses"
+ },
+ "หัวใจ::heart": {
+  "clf": "ดวง",
+  "english": "hearts",
+  "phrase": "หัวใจสามดวง",
+  "phrase_en": "three hearts"
+ },
+ "หู::ear": {
+  "clf": "ข้าง",
+  "english": "ears",
+  "phrase": "หูสองข้าง",
+  "phrase_en": "two ears"
+ },
+ "ห้อง::bar, measure": {
+  "clf": "self",
+  "english": "bars (music)",
+  "phrase": "สองห้อง",
+  "phrase_en": "two bars"
+ },
+ "ห้อง::room": {
+  "clf": "self",
+  "english": "rooms",
+  "phrase": "เจ็ดห้อง",
+  "phrase_en": "seven rooms"
+ },
+ "อก::chest": {
+  "clf": null,
+  "why": "one chest; not counted"
+ },
+ "อา::aunt / uncle (father's younger sibling)": {
+  "clf": "คน",
+  "english": "aunts and uncles",
+  "phrase": "อาสิบคน",
+  "phrase_en": "ten aunts and uncles"
+ },
+ "อาการ::symptom / condition": {
+  "clf": "อย่าง",
+  "english": "symptoms",
+  "phrase": "อาการห้าอย่าง",
+  "phrase_en": "five symptoms"
+ },
+ "อาชีพ::profession / occupation": {
+  "clf": "self",
+  "english": "professions",
+  "phrase": "ห้าอาชีพ",
+  "phrase_en": "five professions"
+ },
+ "อาทิตย์::week / sun / Sunday": {
+  "clf": "self",
+  "english": "weeks",
+  "phrase": "สามอาทิตย์",
+  "phrase_en": "three weeks"
+ },
+ "อาวุธ::weapon": {
+  "clf": "ชิ้น",
+  "english": "weapons",
+  "phrase": "อาวุธเก้าชิ้น",
+  "phrase_en": "nine weapons"
+ },
+ "เกม::game": {
+  "clf": "self",
+  "english": "games",
+  "phrase": "เก้าเกม",
+  "phrase_en": "nine games"
+ },
+ "เกาะ::island": {
+  "clf": "self",
+  "english": "islands",
+  "phrase": "แปดเกาะ",
+  "phrase_en": "eight islands"
+ },
+ "เขต::district, zone": {
+  "clf": "self",
+  "english": "districts",
+  "phrase": "เก้าเขต",
+  "phrase_en": "nine districts"
+ },
+ "เขา::horn": {
+  "clf": "ข้าง",
+  "english": "horns",
+  "phrase": "เขาสองข้าง",
+  "phrase_en": "two horns"
+ },
+ "เครื่อง::machine / device / engine": {
+  "clf": "self",
+  "english": "machines",
+  "phrase": "สี่เครื่อง",
+  "phrase_en": "four machines"
+ },
+ "เจ้า::you (archaic) / owner / lord": {
+  "clf": null,
+  "why": "pronoun / title sense"
+ },
+ "เจ้าของ::owner": {
+  "clf": "คน",
+  "english": "owners",
+  "phrase": "เจ้าของแปดคน",
+  "phrase_en": "eight owners"
+ },
+ "เจ้าชาย::prince": {
+  "clf": "องค์",
+  "english": "princes",
+  "phrase": "เจ้าชายหกองค์",
+  "phrase_en": "six princes"
+ },
+ "เจ้านาย::boss": {
+  "clf": "คน",
+  "english": "bosses",
+  "phrase": "เจ้านายสองคน",
+  "phrase_en": "two bosses"
+ },
+ "เจ้านาย::royalty / master": {
+  "clf": null,
+  "why": "unsure: องค์ / พระองค์ by rank"
+ },
+ "เจ้าหน้าที่::officer / staff member": {
+  "clf": "คน",
+  "english": "officers",
+  "phrase": "เจ้าหน้าที่สองคน",
+  "phrase_en": "two officers"
+ },
+ "เดท::date": {
+  "clf": "ครั้ง",
+  "english": "dates",
+  "phrase": "เดทสิบครั้ง",
+  "phrase_en": "ten dates"
+ },
+ "เดือน::month": {
+  "clf": "self",
+  "english": "months",
+  "phrase": "เก้าเดือน",
+  "phrase_en": "nine months"
+ },
+ "เด็ก::child / kid": {
+  "clf": "คน",
+  "english": "children",
+  "phrase": "เด็กสองคน",
+  "phrase_en": "two children"
+ },
+ "เตียง::bed": {
+  "clf": "self",
+  "english": "beds",
+  "phrase": "ห้าเตียง",
+  "phrase_en": "five beds"
+ },
+ "เท้า::foot": {
+  "clf": "ข้าง",
+  "english": "feet",
+  "phrase": "เท้าสองข้าง",
+  "phrase_en": "two feet"
+ },
+ "เนื้อ::deer (old word)": {
+  "clf": null,
+  "why": "old word, rare"
+ },
+ "เบอร์::number (phone, size, ticket)": {
+  "clf": null,
+  "why": "a number, not counted"
+ },
+ "เป้าหมาย::target, goal": {
+  "clf": null,
+  "why": "unsure: เป้า / ข้อ depending on sense"
+ },
+ "เมีย::wife (casual)": {
+  "clf": "คน",
+  "english": "wives",
+  "phrase": "เมียห้าคน",
+  "phrase_en": "five wives"
+ },
+ "เมือง::city / town": {
+  "clf": "self",
+  "english": "cities",
+  "phrase": "เจ็ดเมือง",
+  "phrase_en": "seven cities"
+ },
+ "เร::re (D)": {
+  "clf": null,
+  "why": "a note name (solfège), not counted"
+ },
+ "เรื่อง::story / matter / about": {
+  "clf": "self",
+  "english": "stories, matters",
+  "phrase": "หกเรื่อง",
+  "phrase_en": "six stories, matters"
+ },
+ "เรื่องราว::story, what happened": {
+  "clf": null,
+  "why": "abstract; not counted"
+ },
+ "เล::sea": {
+  "clf": null,
+  "why": "literary; not counted"
+ },
+ "เสมอ::draw / tie": {
+  "clf": null,
+  "why": "result, not counted"
+ },
+ "เสียง::sound / voice": {
+  "clf": "self",
+  "english": "votes, voices",
+  "phrase": "ห้าเสียง",
+  "phrase_en": "five votes, voices"
+ },
+ "เส้น::line": {
+  "clf": "self",
+  "english": "lines",
+  "phrase": "แปดเส้น",
+  "phrase_en": "eight lines"
+ },
+ "เส้น::noodle / line / strand": {
+  "clf": "self",
+  "english": "strands (of noodles)",
+  "phrase": "เก้าเส้น",
+  "phrase_en": "nine strands (of noodles)"
+ },
+ "เหตุ::incident": {
+  "clf": "self",
+  "english": "incidents",
+  "phrase": "สามเหตุ",
+  "phrase_en": "three incidents"
+ },
+ "เหตุการณ์::event": {
+  "clf": "self",
+  "english": "events",
+  "phrase": "เจ็ดเหตุการณ์",
+  "phrase_en": "seven events"
+ },
+ "เหยื่อ::victim / prey / bait": {
+  "clf": "ตัว",
+  "english": "prey animals",
+  "phrase": "เหยื่อสิบตัว",
+  "phrase_en": "ten prey animals"
+ },
+ "เหรียญ::coin / token": {
+  "clf": "self",
+  "english": "coins",
+  "phrase": "หกเหรียญ",
+  "phrase_en": "six coins"
+ },
+ "เหรียญ::medal": {
+  "clf": "self",
+  "english": "medals",
+  "phrase": "เจ็ดเหรียญ",
+  "phrase_en": "seven medals"
+ },
+ "เอกสาร::document": {
+  "clf": "ฉบับ",
+  "english": "documents",
+  "phrase": "เอกสารห้าฉบับ",
+  "phrase_en": "five documents"
+ },
+ "แขก::Indian / South Asian / Muslim (lit. guest)": {
+  "clf": null,
+  "why": "an ethnic slur sense; not taught counted"
+ },
+ "แดน::land, realm (literary)": {
+  "clf": null,
+  "why": "literary; not counted"
+ },
+ "แถว::row": {
+  "clf": "self",
+  "english": "rows",
+  "phrase": "เจ็ดแถว",
+  "phrase_en": "seven rows"
+ },
+ "แผน::plan": {
+  "clf": "self",
+  "english": "plans",
+  "phrase": "หกแผน",
+  "phrase_en": "six plans"
+ },
+ "แผล::wound / cut": {
+  "clf": "self",
+  "english": "wounds",
+  "phrase": "สามแผล",
+  "phrase_en": "three wounds"
+ },
+ "แฟน::boyfriend / girlfriend / partner": {
+  "clf": "คน",
+  "english": "boyfriends / girlfriends",
+  "phrase": "แฟนห้าคน",
+  "phrase_en": "five boyfriends / girlfriends"
+ },
+ "แฟน::fan / supporter": {
+  "clf": "คน",
+  "english": "fans",
+  "phrase": "แฟนหกคน",
+  "phrase_en": "six fans"
+ },
+ "แม่::mother / mum": {
+  "clf": null,
+  "why": "kin term you have one of; counted with คน if ever"
+ },
+ "แม่มด::witch": {
+  "clf": "คน",
+  "english": "witches",
+  "phrase": "แม่มดห้าคน",
+  "phrase_en": "five witches"
+ },
+ "แวมไพร์::vampire": {
+  "clf": "ตัว",
+  "english": "vampires",
+  "phrase": "แวมไพร์สี่ตัว",
+  "phrase_en": "four vampires"
+ },
+ "โชว์::show": {
+  "clf": "รอบ",
+  "english": "shows",
+  "phrase": "โชว์สองรอบ",
+  "phrase_en": "two shows"
+ },
+ "โด::do (C)": {
+  "clf": null,
+  "why": "a note name (solfège), not counted"
+ },
+ "โมง::bottom / backside": {
+  "clf": null,
+  "why": "slang sense"
+ },
+ "โรค::disease": {
+  "clf": "self",
+  "english": "diseases",
+  "phrase": "สิบโรค",
+  "phrase_en": "ten diseases"
+ },
+ "โรงแรม::hotel": {
+  "clf": "แห่ง",
+  "english": "hotels",
+  "phrase": "โรงแรมสองแห่ง",
+  "phrase_en": "two hotels"
+ },
+ "โลก::world / earth": {
+  "clf": "ใบ",
+  "english": "worlds",
+  "phrase": "โลกเก้าใบ",
+  "phrase_en": "nine worlds"
+ },
+ "โอกาส::chance / opportunity": {
+  "clf": null,
+  "why": "not usually counted with a number"
+ },
+ "ใบ::leaf (short for bai mai)": {
+  "clf": "self",
+  "english": "leaves",
+  "phrase": "สิบใบ",
+  "phrase_en": "ten leaves"
+ },
+ "ใบ::sail (short for a boat's sail)": {
+  "clf": null,
+  "why": "rare sense"
+ },
+ "ไมค์::mic": {
+  "clf": "ตัว",
+  "english": "mics",
+  "phrase": "ไมค์เจ็ดตัว",
+  "phrase_en": "seven mics"
+ },
+ "ไมล์::mile": {
+  "clf": null,
+  "why": "a unit"
+ },
+ "ไม้::tree (old word); stick": {
+  "clf": null,
+  "why": "unsure: ท่อน / อัน depending on sense"
+ }
+}
