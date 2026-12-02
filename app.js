@@ -8432,7 +8432,7 @@ function showWordPop(anchor, card) {
 // nor a classifier's own card by itself; 203 word cards.
 function clfSection(card) {
   const key = cardKey(card);
-  const hits = clfData.classifiers.flatMap((c) => c.nouns.filter((n) => n.cards?.includes(key)));
+  const hits = clfData.classifiers.flatMap((c) => [...c.nouns, ...(c.more || [])].filter((n) => n.cards?.includes(key)));
   if (!hits.length) return null;
   const box = popEl('div', 'pop-clf');
   hits.forEach((n, i) => {
@@ -10436,7 +10436,7 @@ function loadClf() {
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`classifiers.json: ${res.status}`))))
     .then((data) => {
       clfData = data;
-      for (const c of data.classifiers) for (const n of c.nouns) n.clf = c; // each noun's classifier
+      for (const c of data.classifiers) for (const n of [...c.nouns, ...(c.more || [])]) n.clf = c; // each noun's classifier; `more`: the word dialog's (2026-12-02)
     })
     .catch(() => { clfLoad = null; });
   return clfLoad;

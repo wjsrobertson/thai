@@ -3847,6 +3847,18 @@ is fetched the first time a word opens, and the section added when it comes.
   served its own copy without asking the server, which sends no cache headers. Under the worker the
   request mode doesn't matter (cacheFirst). Seen in their Firefox's Cache Storage too: the worker's
   copy was still 1.0.464 with the old classifiers.json, so it had not stored a newer version yet.
+- **A noun list, then every countable noun a classifier** (the user: "horn doesn't have one, tree stump
+  doesn't have one. Do we have a list of nouns?", then "step 1 then step 2"). The cards had no part of
+  speech. Step 1: tools/specs/nouns.json, a tag for each of the 8,568 word cards (tools/nouns.py: n a
+  countable noun, m a mass or abstract one, p a name, c a classifier's card, x not a noun). "to …" and
+  "(classifier) …" by rule; the other 6,780 tagged in six batches by Sonnet subagents, by the card's
+  English and topic (a card with a noun sense among others is a noun), then sampled by hand: 3,432 n,
+  1,149 m, 240 p, 130 c, 3,617 x. Not perfect (a holy day tagged x, an antidepressant m); step 2 looks at
+  each noun again. `check` fails on a card without a tag, so new cards get one.
+  Step 2's plumbing: tools/specs/noun-classifiers.json (a card's key to its classifier and counted
+  phrase) goes into each classifier's `more` (tools/classifiers.py), which only the word dialog reads;
+  the Classifiers section's examples, Flashcards and Quiz keep the hand-picked `nouns`. gen_audio records
+  `more`'s phrases too.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
   all (the word was opened from Words' list); no script errors.

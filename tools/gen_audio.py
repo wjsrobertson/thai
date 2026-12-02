@@ -300,7 +300,7 @@ async def main():
     # Thai. Its classifiers and nouns are cards' Thai, so they have theirs already.
     if CLASSIFIERS.exists():
         for c in json.loads(CLASSIFIERS.read_text())['classifiers']:
-            for n in c['nouns']:
+            for n in c['nouns'] + c.get('more', []):  # `more`: the word dialog's nouns (2026-12-02)
                 text = n['phrase']
                 if ('th', text) in entries:
                     continue
