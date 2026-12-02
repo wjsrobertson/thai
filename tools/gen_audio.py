@@ -37,7 +37,6 @@ AUDIO_DIR = ROOT / 'data' / 'audio'
 MANIFEST = AUDIO_DIR / 'manifest.json'
 SPELLING_PARTS = ROOT / 'data' / 'spelling-parts.json'
 TIME_PHRASES = ROOT / 'data' / 'time-phrases.json'
-CLASSIFIERS = ROOT / 'data' / 'classifiers.json'  # the Classifiers section (tools/classifiers.py)
 
 # manifest language -> card field
 FIELDS = {'th': 'thai', 'en': 'english'}
@@ -296,19 +295,10 @@ async def main():
             name = sample_name(said, voices['th'], args.rate)
             entries[('th', text)] = name
             samples[name] = (said, voices['th'], False)
-    # The Classifiers section's counted phrases (รถสามคัน; 2026-11-29), keyed under 'th' like a card's
-    # Thai. Its classifiers and nouns are cards' Thai, so they have theirs already.
-    if CLASSIFIERS.exists():
-        clf = json.loads(CLASSIFIERS.read_text())
-        # `more` and `self`: the word dialog's nouns (2026-12-02).
-        for n in [n for c in clf['classifiers'] for n in c['nouns'] + c.get('more', [])] + clf.get('self', []):
-            text = n['phrase']
-            if ('th', text) in entries:
-                continue
-            said = spoken_text(text, 'th')
-            name = sample_name(said, voices['th'], args.rate)
-            entries[('th', text)] = name
-            samples[name] = (said, voices['th'], False)
+    # No counted phrases (รถสามคัน): the app says them from the noun's, the number's and the classifier's
+    # own clips, one after another (2026-12-02, the user: "recordings waste bandwidth and space for
+    # users - this app is already heavy… They should all use phrases constructed from multiple samples";
+    # they were recorded from 2026-11-29, 2,000 of them by then).
     # Spelling parts, read by the Thai voice (see the module docstring).
     if SPELLING_PARTS.exists():
         for part in json.loads(SPELLING_PARTS.read_text()):

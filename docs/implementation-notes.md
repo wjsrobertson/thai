@@ -3869,6 +3869,39 @@ is fetched the first time a word opens, and the section added when it comes.
   มือ, เท้า, เขา counted two; nouns that are their own classifier as self (ห้าคน, not คนห้าคน).
   194 phrases recorded. Checked headless (`dict_clf3.py`): ม้า ตัว, ประเทศ itself, คน itself (opens คน),
   เขา ข้าง; ตอ (tree stump) comes in a later batch.
+  **Batches 2–11** (the user: "can you do a bunch more nouns please. do all that you reasonably can"):
+  the other 2,975 countable nouns, ten Opus subagents in parallel, from one brief
+  (the scratchpad's INSTRUCTIONS.md, written from batch 1's review: self for nouns that count
+  themselves, never คนห้าคน, สอง for pairs, null over a guess). Reviewed here grouped by classifier
+  (each classifier's nouns in a list, so one in the wrong place stands out: คน 320, ตัว 245, แห่ง 105,
+  ใบ 96…), and by Thai where an English looked odd. Two new cases came out of it:
+  - **plain** (`"plain": true`, the data's top-level `plain`): a classifier the section doesn't have, its
+    Thai and what it counts, with no link: ร้าน (shops), ฝ่าย, แอป, รัง, เข็ม (jabs), ท่อน, คูหา…
+    67 nouns the agents marked "wants", written here.
+  - **งาน for events** is plain too: the section's งาน is the land measure (ngan), so ปาร์ตี้เก้างาน
+    linked to a dialog about land. งาน "work, event" counted by itself doesn't link either (NO_LINK in
+    tools/classifiers.py; a self noun links only when the classifier of its Thai is the same word).
+  - ตอ (tree stump, the user's example) came back none, "idiom card"; made self (สามตอ) here.
+  Totals: of 3,275 countable nouns, 1,629 a classifier, 277 counted by themselves, 74 plain, 1,295 none
+  (each with why: senses the tagging got wrong, ranks used as titles, maths and grammar terms, slurs,
+  things you have one of, "unsure"). The agents' least-sure calls are mostly between two acceptable
+  classifiers (เปียโน หลัง or ตัว, กล้อง ตัว or เครื่อง); the more common, everyday one was kept.
+  data/classifiers.json is 600 KB now (gzipped by Pages, cached by the worker, fetched when a word
+  dialog first opens).
+- **No recordings for counted phrases** (the user: "recordings waste bandwidth and space for users -
+  this app is already heavy. Delete the ones you created. They should all use phrases constructed from
+  multiple samples"). speakAndWait says a phrase with no clip of its own from its words' clips, one
+  after another: noun, number, classifier (self: number, noun), from `phraseParts` (filled in loadClf
+  from every classifier's `nouns` and `more`, `plain` and `self`). Every caller works unchanged: the
+  word dialog's ▶, the classifier dialog's examples, Read all, and Quiz. The speakers stay lit
+  throughout (speakingText is the phrase); stopAudio ends it (partsRun). preloadClf fetches the words'
+  clips. gen_audio records no counted phrases now; `--prune` removed 367 of them (the section's own
+  from 2026-11-29 and batch 1's; 76 more are kept, as another card says the same) and 14 orphans nothing
+  referenced, and the ~1,800 batches 2–11 had started on were deleted. Six plain classifiers with no
+  card (so no clip: กองทุน, ป้อม, เต้า, เทือก, แง่ง, โลง) took their nouns back to none;
+  tools/classifiers.py now refuses a plain classifier without a card. Checked headless (`clf_parts.py`,
+  play() logged): ม้า's ▶ plays three clips, ร้านดอกไม้'s three, ตอ's (self) two. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
   all (the word was opened from Words' list); no script errors.

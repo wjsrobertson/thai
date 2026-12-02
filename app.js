@@ -8435,8 +8435,10 @@ function clfSection(card) {
   const hits = clfData.classifiers.flatMap((c) => [...c.nouns, ...(c.more || [])].filter((n) => n.cards?.includes(key)));
   // A noun counted by itself (สามประเทศ; the data's `self`): "itself", a link when it's a classifier too.
   const self = (clfData.self || []).find((n) => n.cards.includes(key));
-  if (!hits.length && !self) return null;
-  const label = hits.length + (self ? 1 : 0) > 1 ? 'Classifiers' : 'Classifier';
+  // A classifier the section doesn't have (ร้าน, แอป; งาน for events): its Thai, plain, and what it counts.
+  const plain = (clfData.plain || []).filter((n) => n.cards.includes(key));
+  if (!hits.length && !self && !plain.length) return null;
+  const label = hits.length + plain.length + (self ? 1 : 0) > 1 ? 'Classifiers' : 'Classifier';
   const box = popEl('div', 'pop-clf');
   hits.forEach((n, i) => {
     // What it counts opens the classifier too (the user: "that part should be clickable too"); the
@@ -8447,8 +8449,12 @@ function clfSection(card) {
     counts.addEventListener('click', () => showClfPop(link, n.clf));
     box.append(popEl('span', 'pop-clf-label', i ? '' : label), link, counts, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
   });
+  for (const n of plain) {
+    box.append(popEl('span', 'pop-clf-label', box.childElementCount ? '' : label), clfThai('span', 'pop-clf-link pop-clf-self', n.clf),
+      popEl('span', 'pop-clf-counts plain', n.counts), clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
+  }
   if (self) {
-    const as = clfData.classifiers.find((c) => c.thai === self.thai);
+    const as = self.link ? clfData.classifiers.find((c) => c.thai === self.thai) : null;
     // The word in the classifier's place: a link in the accent when it's a classifier too (คน).
     const it = as ? clfLink(as, 'pop-clf-link') : clfThai('span', 'pop-clf-link pop-clf-self', self.thai);
     const said = popEl('span', 'pop-clf-counts', `itself: ${self.phraseEnglish}`);
@@ -8456,9 +8462,9 @@ function clfSection(card) {
       said.title = `Open ${as.thai}`;
       said.addEventListener('click', () => showClfPop(it, as));
     } else said.classList.add('plain');
-    box.append(popEl('span', 'pop-clf-label', hits.length ? '' : label), it, said, clfPlay(self.phrase, `Play ${self.phrase}: ${self.phraseEnglish}`));
+    box.append(popEl('span', 'pop-clf-label', box.childElementCount ? '' : label), it, said, clfPlay(self.phrase, `Play ${self.phrase}: ${self.phraseEnglish}`));
   }
-  preloadClf([...hits, ...(self ? [self] : [])].map((n) => n.phrase));
+  preloadClf([...hits, ...plain, ...(self ? [self] : [])].map((n) => n.phrase));
   return box;
 }
 // The word dialog still on this card (an async addition's check).
@@ -9772,6 +9778,7 @@ function recordingsText() {
 // Stop whatever is playing, sample or TTS. Pending speakAndWait() calls resolve.
 function stopAudio() {
   spellRun += 1; // ends a spelling being read out
+  partsRun += 1; // and a counted phrase being said from its parts (speakAndWait)
   if (spelling) {
     markSpelling(spelling.buttons, false);
     spelling = null;
@@ -9947,6 +9954,20 @@ async function speakAndWait(text, lang, scale = 1) {
   try {
     const url = sampleUrl(text, lang);
     if (url && await playSample(url, speedFor(lang) * scale)) return;
+    // A counted phrase (รถสามคัน) from its words' own clips, one after another: the noun, the number,
+    // the classifier (2026-12-02, the user: "recordings waste bandwidth and space for users - this app
+    // is already heavy… They should all use phrases constructed from multiple samples"). The speakers
+    // for the phrase stay lit throughout (speakingText); a stop or another word ends it.
+    const parts = lang === 'th' && !url && phraseParts.get(text);
+    if (parts) {
+      const run = partsRun;
+      for (const part of parts) {
+        if (run !== partsRun || seq !== speakSeq) return;
+        const u = sampleUrl(part, 'th');
+        if (!(u && await playSample(u, speedFor('th') * scale))) await ttsAndWait(sayText.get(part) ?? part, 'th');
+      }
+      return;
+    }
     // No sample for this text, or it failed to load: fall back to browser TTS.
     if (lang === 'sp') return await ttsAndWait(text, 'th');
     return await ttsAndWait(lang === 'th' ? sayText.get(text) ?? text : text, lang);
@@ -10014,6 +10035,10 @@ function speakerPress(btn, thai) {
 
 // The Thai being said now (speakAndWait), or null.
 let speakingText = null;
+let partsRun = 0; // stopAudio's count, to end a phrase said from its parts
+// A counted phrase -> its words, said one after another (loadClf; speakAndWait): every classifier
+// phrase, the Classifiers section's and the word dialog's, has no clip of its own.
+const phraseParts = new Map();
 let speakSeq = 0;
 
 // Whether this Thai is being said: its clip is playing and the voice hasn't stopped yet (tickPlayback).
@@ -10451,6 +10476,11 @@ function loadClf() {
     .then((data) => {
       clfData = data;
       for (const c of data.classifiers) for (const n of [...c.nouns, ...(c.more || [])]) n.clf = c; // each noun's classifier; `more`: the word dialog's (2026-12-02)
+      // Each counted phrase's words, for saying it from their clips (speakAndWait, 2026-12-02).
+      const between = (n, head, tail) => n.phrase.slice(head.length, n.phrase.length - tail.length);
+      for (const c of data.classifiers) for (const n of [...c.nouns, ...(c.more || [])]) phraseParts.set(n.phrase, [n.thai, between(n, n.thai, c.thai), c.thai]);
+      for (const n of data.plain || []) phraseParts.set(n.phrase, [n.thai, between(n, n.thai, n.clf), n.clf]);
+      for (const n of data.self || []) phraseParts.set(n.phrase, [between(n, '', n.thai), n.thai]);
     })
     .catch(() => { clfLoad = null; });
   return clfLoad;
@@ -10641,7 +10671,8 @@ function showClfPop(anchor, c) {
 // Clips fetched ahead (a page's audio, queuePageAudio): List's classifiers, a dialog's examples, a question.
 function preloadClf(texts) {
   if (getSettings().audioSource !== 'samples') return;
-  queuePageAudio(texts.map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
+  const words = [...new Set(texts.flatMap((t) => phraseParts.get(t) || [t]))]; // a phrase is said from its words' clips
+  queuePageAudio(words.map((t) => ({ url: sampleUrl(t, 'th'), keep: true })).filter((e) => e.url));
 }
 
 // A classifier named on a card or in the Quiz: it opens its dialog.

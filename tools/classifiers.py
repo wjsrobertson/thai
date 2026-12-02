@@ -26,12 +26,17 @@ countable noun its classifier, most used first): tools/specs/noun-classifiers.js
     {"clf": "ตัว", "english": "dogs", "phrase": "หมาสามตัว", "phrase_en": "three dogs"}
 or {"clf": "self", "english": "countries", "phrase": "สามประเทศ", "phrase_en": "three countries"} for
 a noun counted by itself (a number and the noun: units, places, ประเทศ, คน), which go in the data's
-top-level `self`; or {"clf": null, "why": "…"} for a noun decided to have none worth teaching. They go in each
+top-level `self` (`link` when a classifier of the same Thai is the same word: คน, not งาน the land
+measure); {"clf": "ร้าน", "plain": true, "counts": "shops", …} for a classifier the section doesn't
+have (no card or dialog: ร้าน, ฝ่าย, แอป; and งาน for events, as the section's งาน is the land measure),
+in the top-level `plain`; or {"clf": null, "why": "…"} for a noun decided to have none worth teaching. They go in each
 classifier's `more`, not its `nouns`: the Classifiers section's examples, Flashcards' notes and Quiz
 stay the hand-picked ones. A classifier not in the spec (a repeater such as ตอ, ตอไม้สามตอ) is listed
 as WANTS, not built, till it has an entry and a card.
 
-Then `python3 -u tools/gen_audio.py` records the counted phrases.
+The counted phrases have no recordings: the app says each from its words' clips, the noun's, the
+number's and the classifier's (app.js, speakAndWait; 2026-12-02, the user: "recordings waste
+bandwidth and space for users"). So a plain classifier needs a card of its own, to have a clip.
 """
 import glob
 import json
@@ -60,6 +65,7 @@ DIFFERENT = {
     'ฟัน::to slash, hack (with a blade or elbow)', 'พิซซ่า::Article 112 (code word, lit. pizza)',
 }
 MORE = os.path.join(ROOT, 'tools', 'specs', 'noun-classifiers.json')
+NO_LINK = {'งาน'}  # the section's งาน is the land measure, not งาน "work, event"
 NUMBERS = ['สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า', 'สิบ']
 
 
@@ -182,7 +188,7 @@ def build_more(data, cards, errors, wants):
         return
     by = {c['thai']: c for c in data}
     words = {decks_io.key(c): c for d in decks_io.load()['decks'] for c in d['cards']}
-    selfs = []
+    selfs, plains = [], []
     for key, e in json.load(open(MORE, encoding='utf-8')).items():
         if not e.get('clf'):
             continue
@@ -198,6 +204,22 @@ def build_more(data, cards, errors, wants):
             selfs.append({
                 'thai': noun['thai'], 'translit': noun['translit'], 'english': e['english'],
                 'phrase': e['phrase'], 'phraseTranslit': f"{cards[num]['translit']} {noun['translit']}",
+                'phraseEnglish': e['phrase_en'], 'cards': [key],
+                'link': noun['thai'] in by and noun['thai'] not in NO_LINK,
+            })
+            continue
+        if e.get('plain'):
+            num = e['phrase'][len(noun['thai']):-len(e['clf'])] if e['phrase'].startswith(noun['thai']) and e['phrase'].endswith(e['clf']) else None
+            if num not in NUMBERS:
+                errors.append(f"plain / {key}: the phrase {e['phrase']} isn't noun + number + classifier")
+                continue
+            if e['clf'] not in cards:
+                errors.append(f"plain / {key}: {e['clf']} has no card, so no clip to say the phrase from")
+                continue
+            ct = cards[e['clf']]['translit']
+            plains.append({
+                'thai': noun['thai'], 'english': e['english'], 'clf': e['clf'], 'counts': e['counts'],
+                'phrase': e['phrase'], 'phraseTranslit': ' '.join(filter(None, [noun['translit'], cards[num]['translit'], ct])),
                 'phraseEnglish': e['phrase_en'], 'cards': [key],
             })
             continue
@@ -215,7 +237,7 @@ def build_more(data, cards, errors, wants):
             'phrase': e['phrase'], 'phraseTranslit': ' '.join([noun['translit'], cards[num]['translit'], cards[c['thai']]['translit']]),
             'phraseEnglish': e['phrase_en'], 'cards': [key],
         })
-    return selfs
+    return selfs, plains
 
 
 def main():
@@ -225,7 +247,7 @@ def main():
     undecided = set()
     data, errors = build(spec, cards_by_thai(), undecided)
     wants = set()
-    selfs = build_more(data, cards_by_thai(), errors, wants) or []
+    selfs, plains = build_more(data, cards_by_thai(), errors, wants) or ([], [])
     for w in sorted(wants):
         print('WANTS A CLASSIFIER ENTRY', w)
     for e in errors:
@@ -234,12 +256,12 @@ def main():
         print('UNDECIDED (SAME or DIFFERENT?)', u)
     n = sum(len(c['nouns']) for c in data)
     more = sum(len(c.get('more', [])) for c in data)
-    print(f'{more} more nouns for the word dialog, {len(selfs)} counted by themselves, {len(wants)} wanting a classifier entry')
+    print(f'{more} more nouns for the word dialog, {len(selfs)} counted by themselves, {len(plains)} by a classifier the section lacks, {len(wants)} wanting a classifier entry')
     print(f'{len(data)} classifiers, {n} nouns, from {os.path.relpath(SPECS[-1], ROOT)}; {len(errors)} errors')
     if errors or sys.argv[1:] == ['check']:
         return 1 if errors else 0
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump({'source': os.path.relpath(SPECS[-1], ROOT), 'categories': spec['categories'], 'classifiers': data, 'self': selfs}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'source': os.path.relpath(SPECS[-1], ROOT), 'categories': spec['categories'], 'classifiers': data, 'self': selfs, 'plain': plains}, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(f'wrote {os.path.relpath(OUT, ROOT)}')
     return 0
