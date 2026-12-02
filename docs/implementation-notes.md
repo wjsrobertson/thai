@@ -3900,7 +3900,24 @@ is fetched the first time a word opens, and the section added when it comes.
   referenced, and the ~1,800 batches 2–11 had started on were deleted. Six plain classifiers with no
   card (so no clip: กองทุน, ป้อม, เต้า, เทือก, แง่ง, โลง) took their nouns back to none;
   tools/classifiers.py now refuses a plain classifier without a card. Checked headless (`clf_parts.py`,
-  play() logged): ม้า's ▶ plays three clips, ร้านดอกไม้'s three, ตอ's (self) two. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  play() logged): ม้า's ▶ plays three clips, ร้านดอกไม้'s three, ตอ's (self) two.
+- **The 35 missing classifiers added** (the user, of the 67 nouns shown with a classifier the section
+  didn't have: "why don't we have them? can we add them?"). They weren't in the section's hand-picked
+  set of 135 (2026-11-29). Each now has a card in two new Grammar → Classifiers topics, "Shops, Groups
+  & Plans" (ร้าน, ฝ่าย, พรรค, แก๊ง, กลุ่ม, บัญชี, แอป, เกม, รายการ, โครงการ, แผน, ภาค, ชื่อ, เบอร์, เสียง,
+  โรค, ทาง, ป้าย) and "Nests, Logs, Holes & Jabs" (รัง, กิ่ง, ท่อน, ไม้, ยอด, หลุม, บ่อ, คูหา, หอ, ช่อง,
+  เตียง, เข็ม, แผล, ด้าน, ท่า, โครง, หลัก), a note with a counted phrase as the others' have, and an
+  entry in the section's spec (tier 2, a category, those nouns as its examples). งาน's entry took events
+  and jobs ("events, jobs; ngan (land: 400 m²)", its card too, under Time & events), so a party's or a
+  funeral's link opens it rightly and NO_LINK is empty. The 67 nouns are ordinary entries now; the
+  `plain` case stays in the tools and app, unused. 170 classifiers. The word dialog shows a classifier
+  once where a noun is among its examples and its `more` both.
+  Notes' counted phrases aren't recorded either: gen_audio skips a note's Thai that is a counted phrase,
+  and speakAndWait loads the classifiers first if one is tapped before a word dialog has (75 more
+  deleted, the old notes'; the old งาน card's English clip went with its English). The new cards'
+  English is recorded, as every card's is (36 clips). Checked headless (`clf_parts.py`): ร้านดอกไม้,
+  งานศพ, งาน and สะเต๊ะ each link to their classifier, whose dialog lists the new examples, and play
+  their phrase from three (or two) clips. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it

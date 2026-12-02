@@ -393,8 +393,6 @@
  },
  "กลุ่มดาว::constellation": {
   "clf": "กลุ่ม",
-  "plain": true,
-  "counts": "groups",
   "english": "constellations",
   "phrase": "กลุ่มดาวสิบกลุ่ม",
   "phrase_en": "ten constellations"
@@ -739,8 +737,6 @@
  },
  "กำแพง::wall (outer, city)": {
   "clf": "ด้าน",
-  "plain": true,
-  "counts": "walls, sides",
   "english": "walls",
   "phrase": "กำแพงสี่ด้าน",
   "phrase_en": "four walls"
@@ -795,8 +791,6 @@
  },
  "กิ่งไม้::branch, twig": {
   "clf": "กิ่ง",
-  "plain": true,
-  "counts": "branches",
   "english": "branches",
   "phrase": "กิ่งไม้สามกิ่ง",
   "phrase_en": "three branches"
@@ -1065,8 +1059,6 @@
  },
  "ขอน::log, fallen tree trunk": {
   "clf": "ท่อน",
-  "plain": true,
-  "counts": "logs, lengths",
   "english": "logs",
   "phrase": "ขอนสามท่อน",
   "phrase_en": "three logs"
@@ -1351,8 +1343,6 @@
  },
  "ข้าวแกง::curry-on-rice stall": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "curry-on-rice stalls",
   "phrase": "ข้าวแกงสองร้าน",
   "phrase_en": "two curry-on-rice stalls"
@@ -1849,9 +1839,7 @@
   "clf": "งาน",
   "english": "concerts",
   "phrase": "คอนเสิร์ตห้างาน",
-  "phrase_en": "five concerts",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "five concerts"
  },
  "คอนแทคเลนส์::contact lenses": {
   "clf": "คู่",
@@ -2199,8 +2187,6 @@
  },
  "คูหาเลือกตั้ง::polling booth": {
   "clf": "คูหา",
-  "plain": true,
-  "counts": "booths",
   "english": "polling booths",
   "phrase": "คูหาเลือกตั้งสิบคูหา",
   "phrase_en": "ten polling booths"
@@ -2407,8 +2393,6 @@
  },
  "งา::tusk": {
   "clf": "กิ่ง",
-  "plain": true,
-  "counts": "tusks, branches",
   "english": "tusks",
   "phrase": "งาสองกิ่ง",
   "phrase_en": "two tusks"
@@ -2425,8 +2409,6 @@
  },
  "งานบวช::ordination ceremony": {
   "clf": "งาน",
-  "plain": true,
-  "counts": "events",
   "english": "ordination ceremonies",
   "phrase": "งานบวชสองงาน",
   "phrase_en": "two ordination ceremonies"
@@ -2437,8 +2419,6 @@
  },
  "งานพาร์ทไทม์::part-time job": {
   "clf": "งาน",
-  "plain": true,
-  "counts": "jobs",
   "english": "part-time jobs",
   "phrase": "งานพาร์ทไทม์สองงาน",
   "phrase_en": "two part-time jobs"
@@ -2457,9 +2437,7 @@
   "clf": "งาน",
   "english": "funerals",
   "phrase": "งานศพสองงาน",
-  "phrase_en": "two funerals",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "two funerals"
  },
  "งานอดิเรก::hobby": {
   "clf": "อย่าง",
@@ -2471,25 +2449,19 @@
   "clf": "งาน",
   "english": "parties",
   "phrase": "งานเลี้ยงสี่งาน",
-  "phrase_en": "four parties",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "four parties"
  },
  "งานแต่ง::wedding": {
   "clf": "งาน",
   "english": "weddings",
   "phrase": "งานแต่งสามงาน",
-  "phrase_en": "three weddings",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "three weddings"
  },
  "งานแต่งงาน::wedding": {
   "clf": "งาน",
   "english": "weddings",
   "phrase": "งานแต่งงานหกงาน",
-  "phrase_en": "six weddings",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "six weddings"
  },
  "งู::snake": {
   "clf": "ตัว",
@@ -2645,8 +2617,6 @@
  },
  "จารึก::inscription; to inscribe": {
   "clf": "หลัก",
-  "plain": true,
-  "counts": "inscribed stones",
   "english": "inscriptions",
   "phrase": "จารึกสามหลัก",
   "phrase_en": "three inscriptions"
@@ -3119,8 +3089,6 @@
  },
  "ชื่อเล่น::nickname": {
   "clf": "ชื่อ",
-  "plain": true,
-  "counts": "names",
   "english": "nicknames",
   "phrase": "ชื่อเล่นสองชื่อ",
   "phrase_en": "two nicknames"
@@ -3217,8 +3185,6 @@
  },
  "ช่องเก็บ::storage compartment": {
   "clf": "ช่อง",
-  "plain": true,
-  "counts": "slots, compartments",
   "english": "compartments",
   "phrase": "ช่องเก็บสี่ช่อง",
   "phrase_en": "four compartments"
@@ -4269,8 +4235,6 @@
  },
  "ตึกแถว::shophouse": {
   "clf": "คูหา",
-  "plain": true,
-  "counts": "units (of a shophouse row)",
   "english": "shophouses",
   "phrase": "ตึกแถวสามคูหา",
   "phrase_en": "three shophouses"
@@ -4803,24 +4767,18 @@
  },
  "ทางหนีไฟ::fire exit": {
   "clf": "ทาง",
-  "plain": true,
-  "counts": "ways, exits",
   "english": "fire exits",
   "phrase": "ทางหนีไฟสองทาง",
   "phrase_en": "two fire exits"
  },
  "ทางออกฉุกเฉิน::emergency exit": {
   "clf": "ทาง",
-  "plain": true,
-  "counts": "ways, exits",
   "english": "emergency exits",
   "phrase": "ทางออกฉุกเฉินสองทาง",
   "phrase_en": "two emergency exits"
  },
  "ทางเข้า::entrance": {
   "clf": "ทาง",
-  "plain": true,
-  "counts": "ways, entrances",
   "english": "entrances",
   "phrase": "ทางเข้าสองทาง",
   "phrase_en": "two entrances"
@@ -4835,8 +4793,6 @@
  },
  "ทางเลือก::option, choice": {
   "clf": "ทาง",
-  "plain": true,
-  "counts": "ways, options",
   "english": "options",
   "phrase": "ทางเลือกสองทาง",
   "phrase_en": "two options"
@@ -5071,8 +5027,6 @@
  },
  "ท่าเต้น::dance move": {
   "clf": "ท่า",
-  "plain": true,
-  "counts": "moves, poses",
   "english": "dance moves",
   "phrase": "ท่าเต้นห้าท่า",
   "phrase_en": "five dance moves"
@@ -5919,8 +5873,6 @@
  },
  "บัญชีธนาคาร::bank account": {
   "clf": "บัญชี",
-  "plain": true,
-  "counts": "accounts",
   "english": "bank accounts",
   "phrase": "บัญชีธนาคารสองบัญชี",
   "phrase_en": "two bank accounts"
@@ -6047,8 +5999,6 @@
  },
  "บาดแผล::wound (formal)": {
   "clf": "แผล",
-  "plain": true,
-  "counts": "wounds",
   "english": "wounds",
   "phrase": "บาดแผลสองแผล",
   "phrase_en": "two wounds"
@@ -6129,8 +6079,6 @@
  },
  "บ่อปลา::fish pond": {
   "clf": "บ่อ",
-  "plain": true,
-  "counts": "ponds, wells",
   "english": "fish ponds",
   "phrase": "บ่อปลาสองบ่อ",
   "phrase_en": "two fish ponds"
@@ -6603,9 +6551,7 @@
   "clf": "งาน",
   "english": "parties",
   "phrase": "ปาร์ตี้เก้างาน",
-  "phrase_en": "nine parties",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "nine parties"
  },
  "ปาสกาล::pascal (unit)": {
   "clf": "self",
@@ -6833,8 +6779,6 @@
  },
  "ป้ายรถเมล์::bus stop": {
   "clf": "ป้าย",
-  "plain": true,
-  "counts": "signs, stops",
   "english": "bus stops",
   "phrase": "ป้ายรถเมล์สองป้าย",
   "phrase_en": "two bus stops"
@@ -6845,8 +6789,6 @@
  },
  "ผนัง::wall (interior)": {
   "clf": "ด้าน",
-  "plain": true,
-  "counts": "walls, sides",
   "english": "walls",
   "phrase": "ผนังสี่ด้าน",
   "phrase_en": "four walls"
@@ -7437,8 +7379,6 @@
  },
  "ฝ่ายขาย::sales department": {
   "clf": "ฝ่าย",
-  "plain": true,
-  "counts": "departments",
   "english": "sales departments",
   "phrase": "ฝ่ายขายสองฝ่าย",
   "phrase_en": "two sales departments"
@@ -7449,24 +7389,18 @@
  },
  "ฝ่ายบริการลูกค้า::customer service (department)": {
   "clf": "ฝ่าย",
-  "plain": true,
-  "counts": "departments",
   "english": "customer service departments",
   "phrase": "ฝ่ายบริการลูกค้าสองฝ่าย",
   "phrase_en": "two customer service departments"
  },
  "ฝ่ายบัญชี::accounts department": {
   "clf": "ฝ่าย",
-  "plain": true,
-  "counts": "departments",
   "english": "accounts departments",
   "phrase": "ฝ่ายบัญชีสองฝ่าย",
   "phrase_en": "two accounts departments"
  },
  "ฝ่ายบุคคล::HR (department)": {
   "clf": "ฝ่าย",
-  "plain": true,
-  "counts": "departments",
   "english": "HR departments",
   "phrase": "ฝ่ายบุคคลสองฝ่าย",
   "phrase_en": "two HR departments"
@@ -7567,8 +7501,6 @@
  },
  "พรรคร่วมรัฐบาล::coalition party": {
   "clf": "พรรค",
-  "plain": true,
-  "counts": "parties",
   "english": "coalition parties",
   "phrase": "พรรคร่วมรัฐบาลห้าพรรค",
   "phrase_en": "five coalition parties"
@@ -8177,8 +8109,6 @@
  },
  "ภาคต่อ::sequel": {
   "clf": "ภาค",
-  "plain": true,
-  "counts": "parts (of a series)",
   "english": "sequels",
   "phrase": "ภาคต่อสองภาค",
   "phrase_en": "two sequels"
@@ -8619,8 +8549,6 @@
  },
  "ยอดเขา::summit": {
   "clf": "ยอด",
-  "plain": true,
-  "counts": "peaks",
   "english": "summits",
   "phrase": "ยอดเขาสามยอด",
   "phrase_en": "three summits"
@@ -9185,16 +9113,12 @@
  },
  "รังนก::bird's nest": {
   "clf": "รัง",
-  "plain": true,
-  "counts": "nests, hives",
   "english": "birds' nests",
   "phrase": "รังนกสองรัง",
   "phrase_en": "two birds' nests"
  },
  "รังผึ้ง::beehive": {
   "clf": "รัง",
-  "plain": true,
-  "counts": "nests, hives",
   "english": "beehives",
   "phrase": "รังผึ้งสามรัง",
   "phrase_en": "three beehives"
@@ -9317,8 +9241,6 @@
  },
  "รายการข่าว::news programme": {
   "clf": "รายการ",
-  "plain": true,
-  "counts": "programmes",
   "english": "news programmes",
   "phrase": "รายการข่าวสามรายการ",
   "phrase_en": "three news programmes"
@@ -9529,8 +9451,6 @@
  },
  "ร้านซักรีด::laundry shop": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "laundry shops",
   "phrase": "ร้านซักรีดสองร้าน",
   "phrase_en": "two laundry shops"
@@ -9543,16 +9463,12 @@
  },
  "ร้านดอกไม้::florist": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "florists",
   "phrase": "ร้านดอกไม้สองร้าน",
   "phrase_en": "two florists"
  },
  "ร้านตัดผม::barber's, hair salon": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "barber's shops",
   "phrase": "ร้านตัดผมสามร้าน",
   "phrase_en": "three barber's shops"
@@ -9565,24 +9481,18 @@
  },
  "ร้านมือถือ::phone shop": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "phone shops",
   "phrase": "ร้านมือถือสามร้าน",
   "phrase_en": "three phone shops"
  },
  "ร้านสะดวกซื้อ::convenience store": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "convenience stores",
   "phrase": "ร้านสะดวกซื้อสองร้าน",
   "phrase_en": "two convenience stores"
  },
  "ร้านสัตว์เลี้ยง::pet shop": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "pet shops",
   "phrase": "ร้านสัตว์เลี้ยงสองร้าน",
   "phrase_en": "two pet shops"
@@ -9601,8 +9511,6 @@
  },
  "ร้านเสริมสวย::beauty salon": {
   "clf": "ร้าน",
-  "plain": true,
-  "counts": "shops",
   "english": "beauty salons",
   "phrase": "ร้านเสริมสวยสามร้าน",
   "phrase_en": "three beauty salons"
@@ -10267,16 +10175,12 @@
  },
  "วัคซีน::vaccine": {
   "clf": "เข็ม",
-  "plain": true,
-  "counts": "doses (jabs)",
   "english": "vaccine doses",
   "phrase": "วัคซีนสองเข็ม",
   "phrase_en": "two vaccine doses"
  },
  "วัคซีนพิษสุนัขบ้า::rabies vaccine": {
   "clf": "เข็ม",
-  "plain": true,
-  "counts": "doses (jabs)",
   "english": "rabies jabs",
   "phrase": "วัคซีนพิษสุนัขบ้าสามเข็ม",
   "phrase_en": "three rabies jabs"
@@ -10993,8 +10897,6 @@
  },
  "สะเต๊ะ::satay": {
   "clf": "ไม้",
-  "plain": true,
-  "counts": "skewers",
   "english": "skewers of satay",
   "phrase": "สะเต๊ะสิบไม้",
   "phrase_en": "ten skewers of satay"
@@ -12071,8 +11973,6 @@
  },
  "หมูปิ้ง::grilled pork skewers": {
   "clf": "ไม้",
-  "plain": true,
-  "counts": "skewers",
   "english": "skewers of grilled pork",
   "phrase": "หมูปิ้งห้าไม้",
   "phrase_en": "five skewers of grilled pork"
@@ -12271,8 +12171,6 @@
  },
  "หลุมดำ::black hole": {
   "clf": "หลุม",
-  "plain": true,
-  "counts": "holes",
   "english": "black holes",
   "phrase": "หลุมดำสองหลุม",
   "phrase_en": "two black holes"
@@ -12319,8 +12217,6 @@
  },
  "หอผู้ป่วย::ward": {
   "clf": "หอ",
-  "plain": true,
-  "counts": "wards, halls",
   "english": "wards",
   "phrase": "หอผู้ป่วยสามหอ",
   "phrase_en": "three wards"
@@ -13249,8 +13145,6 @@
  },
  "เกมมือถือ::mobile game": {
   "clf": "เกม",
-  "plain": true,
-  "counts": "games",
   "english": "mobile games",
   "phrase": "เกมมือถือสามเกม",
   "phrase_en": "three mobile games"
@@ -13263,8 +13157,6 @@
  },
  "เกมโชว์::game show": {
   "clf": "รายการ",
-  "plain": true,
-  "counts": "programmes",
   "english": "game shows",
   "phrase": "เกมโชว์สามรายการ",
   "phrase_en": "three game shows"
@@ -14045,8 +13937,6 @@
  },
  "เตียงใหญ่::double bed": {
   "clf": "เตียง",
-  "plain": true,
-  "counts": "beds",
   "english": "double beds",
   "phrase": "เตียงใหญ่สองเตียง",
   "phrase_en": "two double beds"
@@ -14153,9 +14043,7 @@
   "clf": "งาน",
   "english": "music festivals",
   "phrase": "เทศกาลดนตรีสองงาน",
-  "phrase_en": "two music festivals",
-  "plain": true,
-  "counts": "events, parties"
+  "phrase_en": "two music festivals"
  },
  "เทศบาล::municipality": {
   "clf": "แห่ง",
@@ -14263,8 +14151,6 @@
  },
  "เบอร์โทร::phone number": {
   "clf": "เบอร์",
-  "plain": true,
-  "counts": "numbers",
   "english": "phone numbers",
   "phrase": "เบอร์โทรสองเบอร์",
   "phrase_en": "two phone numbers"
@@ -14961,8 +14847,6 @@
  },
  "เสียงวรรณยุกต์::tone": {
   "clf": "เสียง",
-  "plain": true,
-  "counts": "sounds, tones",
   "english": "tones",
   "phrase": "เสียงวรรณยุกต์ห้าเสียง",
   "phrase_en": "five tones"
@@ -15339,8 +15223,6 @@
  },
  "แก๊งคอลเซ็นเตอร์::call-centre scam gang": {
   "clf": "แก๊ง",
-  "plain": true,
-  "counts": "gangs",
   "english": "call-centre gangs",
   "phrase": "แก๊งคอลเซ็นเตอร์สองแก๊ง",
   "phrase_en": "two call-centre gangs"
@@ -15599,8 +15481,6 @@
  },
  "แผนการ::plan, scheme": {
   "clf": "แผน",
-  "plain": true,
-  "counts": "plans",
   "english": "plans",
   "phrase": "แผนการสองแผน",
   "phrase_en": "two plans"
@@ -15631,8 +15511,6 @@
  },
  "แผลถลอก::graze / scrape": {
   "clf": "แผล",
-  "plain": true,
-  "counts": "wounds",
   "english": "grazes",
   "phrase": "แผลถลอกสามแผล",
   "phrase_en": "three grazes"
@@ -16021,16 +15899,12 @@
  },
  "แอปธนาคาร::banking app": {
   "clf": "แอป",
-  "plain": true,
-  "counts": "apps",
   "english": "banking apps",
   "phrase": "แอปธนาคารสองแอป",
   "phrase_en": "two banking apps"
  },
  "แอปหาคู่::dating app": {
   "clf": "แอป",
-  "plain": true,
-  "counts": "apps",
   "english": "dating apps",
   "phrase": "แอปหาคู่สามแอป",
   "phrase_en": "three dating apps"
@@ -16089,8 +15963,6 @@
  },
  "โครงกระดูก::skeleton": {
   "clf": "โครง",
-  "plain": true,
-  "counts": "frames, skeletons",
   "english": "skeletons",
   "phrase": "โครงกระดูกสองโครง",
   "phrase_en": "two skeletons"
@@ -16103,8 +15975,6 @@
  },
  "โครงการพระราชดำริ::royal development project": {
   "clf": "โครงการ",
-  "plain": true,
-  "counts": "projects",
   "english": "royal development projects",
   "phrase": "โครงการพระราชดำริสามโครงการ",
   "phrase_en": "three royal development projects"
@@ -16353,8 +16223,6 @@
  },
  "โรคติดต่อ::contagious disease": {
   "clf": "โรค",
-  "plain": true,
-  "counts": "diseases",
   "english": "contagious diseases",
   "phrase": "โรคติดต่อสามโรค",
   "phrase_en": "three contagious diseases"
@@ -16927,8 +16795,6 @@
  },
  "ไม้ซุง::a log (a whole trunk)": {
   "clf": "ท่อน",
-  "plain": true,
-  "counts": "logs, lengths",
   "english": "logs",
   "phrase": "ไม้ซุงสามท่อน",
   "phrase_en": "three logs"

@@ -65,7 +65,7 @@ DIFFERENT = {
     'ฟัน::to slash, hack (with a blade or elbow)', 'พิซซ่า::Article 112 (code word, lit. pizza)',
 }
 MORE = os.path.join(ROOT, 'tools', 'specs', 'noun-classifiers.json')
-NO_LINK = {'งาน'}  # the section's งาน is the land measure, not งาน "work, event"
+NO_LINK = set()  # a self noun not to link to the classifier of its Thai (งาน was, till its entry took events, 2026-12-02)
 NUMBERS = ['สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า', 'สิบ']
 
 

@@ -2856,7 +2856,7 @@
       "about": "Land is still measured the old way: one ไร่ is four งาน, and one งาน 100 ตารางวา (one ไร่ = 1,600 m²). Rice is sold by the กระสอบ, the ถัง and, as paddy, the เกวียน.",
       "cards": [
         { "thai": "ไร่", "translit": "râi", "english": "(classifier) rai (land: 1,600 m²)", "note": "ที่ดินห้าไร่ = five rai of land." },
-        { "thai": "งาน", "translit": "ngaan", "english": "(classifier) ngan (land: 400 m²)", "note": "ที่ดินสองงาน = two ngan of land." },
+        { "thai": "งาน", "translit": "ngaan", "english": "(classifier) events, jobs; ngan (land: 400 m²)", "note": "ที่ดินสองงาน = two ngan of land." },
         { "thai": "ตารางวา", "translit": "taa-raang-waa", "english": "(classifier) square wah (land: 4 m²)", "note": "ที่ดินสิบตารางวา = ten square wah of land." },
         { "thai": "เกวียน", "translit": "gwian", "english": "(classifier) a measure of paddy (2,000 litres; a tonne in the trade)", "note": "ข้าวเปลือกสามเกวียน = three cartloads of paddy." },
         { "thai": "ถัง", "translit": "thǎng", "english": "(classifier) thang (about 20 litres of rice)", "note": "ข้าวสารสองถัง = two thang of rice." },
@@ -2874,6 +2874,61 @@
         { "thai": "มัด", "translit": "mát", "english": "(classifier) bundles", "note": "ฟืนสองมัด = two bundles of firewood." },
         { "thai": "ราง", "translit": "raang", "english": "(classifier) Thai xylophones; abacuses; rails", "note": "ระนาดเอกสองราง = two lead xylophones." },
         { "thai": "เลา", "translit": "lao", "english": "(classifier) flutes, pipes", "note": "ขลุ่ยสองเลา = two flutes." }
+      ]
+    },
+    {
+      "id": "classifiers-shops-groups-plans",
+      "category": "Grammar",
+      "group": "Classifiers",
+      "name": "Classifiers: Shops, Groups & Plans",
+      "description": "Shops and stalls, departments, parties and gangs, apps, games and programmes, plans, names and numbers: the counters of town and office life.",
+      "about": "Many of these are the noun itself doing the counting, as ร้าน does: ร้านดอกไม้สองร้าน = two florists, ฝ่ายขายสองฝ่าย = two sales departments. Added 2026-12-02 from the word dialog's nouns.",
+      "cards": [
+        { "thai": "ร้าน", "translit": "ráan", "english": "(classifier) shops, stalls", "note": "ข้าวแกงสองร้าน = two curry-on-rice stalls." },
+        { "thai": "ฝ่าย", "translit": "fàai", "english": "(classifier) departments, sides", "note": "ฝ่ายขายสองฝ่าย = two sales departments." },
+        { "thai": "พรรค", "translit": "phák", "english": "(classifier) political parties", "note": "พรรคร่วมรัฐบาลห้าพรรค = five coalition parties." },
+        { "thai": "แก๊ง", "translit": "gɛ́ng", "english": "(classifier) gangs", "note": "แก๊งคอลเซ็นเตอร์สองแก๊ง = two call-centre gangs." },
+        { "thai": "กลุ่ม", "translit": "glùm", "english": "(classifier) groups", "note": "กลุ่มดาวสิบกลุ่ม = ten constellations." },
+        { "thai": "บัญชี", "translit": "ban-chii", "english": "(classifier) accounts", "note": "บัญชีธนาคารสองบัญชี = two bank accounts." },
+        { "thai": "แอป", "translit": "ɛ́p", "english": "(classifier) apps", "note": "แอปธนาคารสองแอป = two banking apps." },
+        { "thai": "เกม", "translit": "geem", "english": "(classifier) games", "note": "เกมมือถือสามเกม = three mobile games." },
+        { "thai": "รายการ", "translit": "raai-gaan", "english": "(classifier) programmes, shows", "note": "รายการข่าวสามรายการ = three news programmes." },
+        { "thai": "โครงการ", "translit": "khroong-gaan", "english": "(classifier) projects", "note": "โครงการพระราชดำริสามโครงการ = three royal development projects." },
+        { "thai": "แผน", "translit": "phɛ̌ɛn", "english": "(classifier) plans", "note": "แผนการสองแผน = two plans." },
+        { "thai": "ภาค", "translit": "phâak", "english": "(classifier) parts (of a series)", "note": "ภาคต่อสองภาค = two sequels." },
+        { "thai": "ชื่อ", "translit": "chʉ̂ʉ", "english": "(classifier) names", "note": "ชื่อเล่นสองชื่อ = two nicknames." },
+        { "thai": "เบอร์", "translit": "bəə", "english": "(classifier) numbers (phone, size)", "note": "เบอร์โทรสองเบอร์ = two phone numbers." },
+        { "thai": "เสียง", "translit": "sǐang", "english": "(classifier) sounds, tones, votes", "note": "เสียงวรรณยุกต์ห้าเสียง = five tones." },
+        { "thai": "โรค", "translit": "rôok", "english": "(classifier) diseases", "note": "โรคติดต่อสามโรค = three contagious diseases." },
+        { "thai": "ทาง", "translit": "thaang", "english": "(classifier) ways, exits, options", "note": "ทางหนีไฟสองทาง = two fire exits." },
+        { "thai": "ป้าย", "translit": "pâai", "english": "(classifier) signs, stops", "note": "ป้ายรถเมล์สองป้าย = two bus stops." }
+      ]
+    },
+    {
+      "id": "classifiers-nests-logs-jabs",
+      "category": "Grammar",
+      "group": "Classifiers",
+      "name": "Classifiers: Nests, Logs, Holes & Jabs",
+      "description": "Nests and hives, branches and logs, skewers, peaks, holes and ponds, booths, beds, jabs, wounds and walls.",
+      "about": "Shape and use pick the counter: a skewer of satay is a ไม้ (สะเต๊ะสิบไม้), a vaccine dose a เข็ม (วัคซีนสองเข็ม), a wall a ด้าน (กำแพงสี่ด้าน). Added 2026-12-02 from the word dialog's nouns.",
+      "cards": [
+        { "thai": "รัง", "translit": "rang", "english": "(classifier) nests, hives", "note": "รังนกสองรัง = two birds' nests." },
+        { "thai": "กิ่ง", "translit": "gìng", "english": "(classifier) branches, tusks", "note": "กิ่งไม้สามกิ่ง = three branches." },
+        { "thai": "ท่อน", "translit": "thɔ̂ɔn", "english": "(classifier) logs, lengths", "note": "ขอนสามท่อน = three logs." },
+        { "thai": "ไม้", "translit": "máai", "english": "(classifier) skewers", "note": "สะเต๊ะสิบไม้ = ten skewers of satay." },
+        { "thai": "ยอด", "translit": "yɔ̂ɔt", "english": "(classifier) peaks, tips", "note": "ยอดเขาสามยอด = three summits." },
+        { "thai": "หลุม", "translit": "lǔm", "english": "(classifier) holes, pits", "note": "หลุมดำสองหลุม = two black holes." },
+        { "thai": "บ่อ", "translit": "bɔ̀ɔ", "english": "(classifier) ponds, wells", "note": "บ่อปลาสองบ่อ = two fish ponds." },
+        { "thai": "คูหา", "translit": "khuu-hǎa", "english": "(classifier) booths, shophouse units", "note": "คูหาเลือกตั้งสิบคูหา = ten polling booths." },
+        { "thai": "หอ", "translit": "hɔ̌ɔ", "english": "(classifier) wards, halls", "note": "หอผู้ป่วยสามหอ = three wards." },
+        { "thai": "ช่อง", "translit": "chɔ̂ng", "english": "(classifier) slots, compartments", "note": "ช่องเก็บสี่ช่อง = four compartments." },
+        { "thai": "เตียง", "translit": "tiang", "english": "(classifier) beds", "note": "เตียงใหญ่สองเตียง = two double beds." },
+        { "thai": "เข็ม", "translit": "khěm", "english": "(classifier) jabs, doses", "note": "วัคซีนสองเข็ม = two vaccine doses." },
+        { "thai": "แผล", "translit": "phlɛ̌ɛ", "english": "(classifier) wounds", "note": "บาดแผลสองแผล = two wounds." },
+        { "thai": "ด้าน", "translit": "dâan", "english": "(classifier) walls, sides", "note": "กำแพงสี่ด้าน = four walls." },
+        { "thai": "ท่า", "translit": "thâa", "english": "(classifier) moves, poses", "note": "ท่าเต้นห้าท่า = five dance moves." },
+        { "thai": "โครง", "translit": "khroong", "english": "(classifier) frames, skeletons", "note": "โครงกระดูกสองโครง = two skeletons." },
+        { "thai": "หลัก", "translit": "làk", "english": "(classifier) inscribed stones, digits", "note": "จารึกสามหลัก = three inscriptions." }
       ]
     },
     {

@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / 'data' / 'decks.json'
 AUDIO_DIR = ROOT / 'data' / 'audio'
 MANIFEST = AUDIO_DIR / 'manifest.json'
+CLASSIFIERS = ROOT / 'data' / 'classifiers.json'  # its counted phrases aren't recorded (see the notes' loop)
 SPELLING_PARTS = ROOT / 'data' / 'spelling-parts.json'
 TIME_PHRASES = ROOT / 'data' / 'time-phrases.json'
 
@@ -246,9 +247,13 @@ async def main():
     # Thai in notes and topic paragraphs, which the app makes tap-to-play (appendNoteText,
     # 2026-10-08): each playable run, keyed under 'th' like a card's Thai. A run that is a card's
     # Thai keeps that card's sample (its 'say' and all).
+    # Not a counted phrase (รถสามคัน, a classifier card's note): the app says it from its words' clips.
+    clf = json.loads(CLASSIFIERS.read_text()) if CLASSIFIERS.exists() else {}
+    counted = {n['phrase'] for c in clf.get('classifiers', []) for n in c['nouns'] + c.get('more', [])}
+    counted |= {n['phrase'] for n in clf.get('self', []) + clf.get('plain', [])}
     for text in [c.get('note', '') for d in decks for c in d['cards']] + [d.get('about', '') for d in decks]:
         for run in THAI_RUN.findall(text):
-            if not playable_thai(run) or ('th', run) in entries:
+            if not playable_thai(run) or ('th', run) in entries or run in counted:
                 continue
             said = spoken_text(run, 'th')
             name = sample_name(said, voices['th'], args.rate)

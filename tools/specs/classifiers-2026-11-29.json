@@ -2476,10 +2476,34 @@
   },
   {
    "thai": "งาน",
-   "counts": "ngan (land: 400 m²)",
+   "counts": "events, jobs; ngan (land: 400 m²)",
    "tier": 2,
-   "category": "farming",
+   "category": "time",
    "nouns": [
+    {
+     "thai": "คอนเสิร์ต",
+     "english": "concerts",
+     "phrase": "คอนเสิร์ตห้างาน",
+     "phrase_en": "five concerts"
+    },
+    {
+     "thai": "งานบวช",
+     "english": "ordination ceremonies",
+     "phrase": "งานบวชสองงาน",
+     "phrase_en": "two ordination ceremonies"
+    },
+    {
+     "thai": "งานพาร์ทไทม์",
+     "english": "part-time jobs",
+     "phrase": "งานพาร์ทไทม์สองงาน",
+     "phrase_en": "two part-time jobs"
+    },
+    {
+     "thai": "งานศพ",
+     "english": "funerals",
+     "phrase": "งานศพสองงาน",
+     "phrase_en": "two funerals"
+    },
     {
      "thai": "ที่ดิน",
      "english": "ngan of land",
@@ -2729,6 +2753,669 @@
      "english": "flutes",
      "phrase": "ขลุ่ยสองเลา",
      "phrase_en": "two flutes"
+    }
+   ]
+  },
+  {
+   "thai": "ร้าน",
+   "translit": "ráan",
+   "counts": "shops, stalls",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "ข้าวแกง",
+     "english": "curry-on-rice stalls",
+     "phrase": "ข้าวแกงสองร้าน",
+     "phrase_en": "two curry-on-rice stalls"
+    },
+    {
+     "thai": "ร้านซักรีด",
+     "english": "laundry shops",
+     "phrase": "ร้านซักรีดสองร้าน",
+     "phrase_en": "two laundry shops"
+    },
+    {
+     "thai": "ร้านดอกไม้",
+     "english": "florists",
+     "phrase": "ร้านดอกไม้สองร้าน",
+     "phrase_en": "two florists"
+    },
+    {
+     "thai": "ร้านตัดผม",
+     "english": "barber's shops",
+     "phrase": "ร้านตัดผมสามร้าน",
+     "phrase_en": "three barber's shops"
+    },
+    {
+     "thai": "ร้านมือถือ",
+     "english": "phone shops",
+     "phrase": "ร้านมือถือสามร้าน",
+     "phrase_en": "three phone shops"
+    },
+    {
+     "thai": "ร้านสะดวกซื้อ",
+     "english": "convenience stores",
+     "phrase": "ร้านสะดวกซื้อสองร้าน",
+     "phrase_en": "two convenience stores"
+    },
+    {
+     "thai": "ร้านสัตว์เลี้ยง",
+     "english": "pet shops",
+     "phrase": "ร้านสัตว์เลี้ยงสองร้าน",
+     "phrase_en": "two pet shops"
+    },
+    {
+     "thai": "ร้านเสริมสวย",
+     "english": "beauty salons",
+     "phrase": "ร้านเสริมสวยสามร้าน",
+     "phrase_en": "three beauty salons"
+    }
+   ]
+  },
+  {
+   "thai": "ฝ่าย",
+   "translit": "fàai",
+   "counts": "departments, sides",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "ฝ่ายขาย",
+     "english": "sales departments",
+     "phrase": "ฝ่ายขายสองฝ่าย",
+     "phrase_en": "two sales departments"
+    },
+    {
+     "thai": "ฝ่ายบริการลูกค้า",
+     "english": "customer service departments",
+     "phrase": "ฝ่ายบริการลูกค้าสองฝ่าย",
+     "phrase_en": "two customer service departments"
+    },
+    {
+     "thai": "ฝ่ายบัญชี",
+     "english": "accounts departments",
+     "phrase": "ฝ่ายบัญชีสองฝ่าย",
+     "phrase_en": "two accounts departments"
+    },
+    {
+     "thai": "ฝ่ายบุคคล",
+     "english": "HR departments",
+     "phrase": "ฝ่ายบุคคลสองฝ่าย",
+     "phrase_en": "two HR departments"
+    }
+   ]
+  },
+  {
+   "thai": "พรรค",
+   "translit": "phák",
+   "counts": "political parties",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "พรรคร่วมรัฐบาล",
+     "english": "coalition parties",
+     "phrase": "พรรคร่วมรัฐบาลห้าพรรค",
+     "phrase_en": "five coalition parties"
+    }
+   ]
+  },
+  {
+   "thai": "แก๊ง",
+   "translit": "gɛ́ng",
+   "counts": "gangs",
+   "tier": 2,
+   "category": "people",
+   "nouns": [
+    {
+     "thai": "แก๊งคอลเซ็นเตอร์",
+     "english": "call-centre gangs",
+     "phrase": "แก๊งคอลเซ็นเตอร์สองแก๊ง",
+     "phrase_en": "two call-centre gangs"
+    }
+   ]
+  },
+  {
+   "thai": "กลุ่ม",
+   "translit": "glùm",
+   "counts": "groups",
+   "tier": 2,
+   "category": "people",
+   "nouns": [
+    {
+     "thai": "กลุ่มดาว",
+     "english": "constellations",
+     "phrase": "กลุ่มดาวสิบกลุ่ม",
+     "phrase_en": "ten constellations"
+    }
+   ]
+  },
+  {
+   "thai": "บัญชี",
+   "translit": "ban-chii",
+   "counts": "accounts",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "บัญชีธนาคาร",
+     "english": "bank accounts",
+     "phrase": "บัญชีธนาคารสองบัญชี",
+     "phrase_en": "two bank accounts"
+    }
+   ]
+  },
+  {
+   "thai": "แอป",
+   "translit": "ɛ́p",
+   "counts": "apps",
+   "tier": 2,
+   "category": "things",
+   "nouns": [
+    {
+     "thai": "แอปธนาคาร",
+     "english": "banking apps",
+     "phrase": "แอปธนาคารสองแอป",
+     "phrase_en": "two banking apps"
+    },
+    {
+     "thai": "แอปหาคู่",
+     "english": "dating apps",
+     "phrase": "แอปหาคู่สามแอป",
+     "phrase_en": "three dating apps"
+    }
+   ]
+  },
+  {
+   "thai": "เกม",
+   "translit": "geem",
+   "counts": "games",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "เกมมือถือ",
+     "english": "mobile games",
+     "phrase": "เกมมือถือสามเกม",
+     "phrase_en": "three mobile games"
+    }
+   ]
+  },
+  {
+   "thai": "รายการ",
+   "translit": "raai-gaan",
+   "counts": "programmes, shows",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "รายการข่าว",
+     "english": "news programmes",
+     "phrase": "รายการข่าวสามรายการ",
+     "phrase_en": "three news programmes"
+    },
+    {
+     "thai": "เกมโชว์",
+     "english": "game shows",
+     "phrase": "เกมโชว์สามรายการ",
+     "phrase_en": "three game shows"
+    }
+   ]
+  },
+  {
+   "thai": "โครงการ",
+   "translit": "khroong-gaan",
+   "counts": "projects",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "โครงการพระราชดำริ",
+     "english": "royal development projects",
+     "phrase": "โครงการพระราชดำริสามโครงการ",
+     "phrase_en": "three royal development projects"
+    }
+   ]
+  },
+  {
+   "thai": "แผน",
+   "translit": "phɛ̌ɛn",
+   "counts": "plans",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "แผนการ",
+     "english": "plans",
+     "phrase": "แผนการสองแผน",
+     "phrase_en": "two plans"
+    }
+   ]
+  },
+  {
+   "thai": "ภาค",
+   "translit": "phâak",
+   "counts": "parts (of a series)",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "ภาคต่อ",
+     "english": "sequels",
+     "phrase": "ภาคต่อสองภาค",
+     "phrase_en": "two sequels"
+    }
+   ]
+  },
+  {
+   "thai": "ชื่อ",
+   "translit": "chʉ̂ʉ",
+   "counts": "names",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "ชื่อเล่น",
+     "english": "nicknames",
+     "phrase": "ชื่อเล่นสองชื่อ",
+     "phrase_en": "two nicknames"
+    }
+   ]
+  },
+  {
+   "thai": "เบอร์",
+   "translit": "bəə",
+   "counts": "numbers (phone, size)",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "เบอร์โทร",
+     "english": "phone numbers",
+     "phrase": "เบอร์โทรสองเบอร์",
+     "phrase_en": "two phone numbers"
+    }
+   ]
+  },
+  {
+   "thai": "เสียง",
+   "translit": "sǐang",
+   "counts": "sounds, tones, votes",
+   "tier": 2,
+   "category": "media",
+   "nouns": [
+    {
+     "thai": "เสียงวรรณยุกต์",
+     "english": "tones",
+     "phrase": "เสียงวรรณยุกต์ห้าเสียง",
+     "phrase_en": "five tones"
+    }
+   ]
+  },
+  {
+   "thai": "โรค",
+   "translit": "rôok",
+   "counts": "diseases",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "โรคติดต่อ",
+     "english": "contagious diseases",
+     "phrase": "โรคติดต่อสามโรค",
+     "phrase_en": "three contagious diseases"
+    }
+   ]
+  },
+  {
+   "thai": "ทาง",
+   "translit": "thaang",
+   "counts": "ways, exits, options",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "ทางหนีไฟ",
+     "english": "fire exits",
+     "phrase": "ทางหนีไฟสองทาง",
+     "phrase_en": "two fire exits"
+    },
+    {
+     "thai": "ทางออกฉุกเฉิน",
+     "english": "emergency exits",
+     "phrase": "ทางออกฉุกเฉินสองทาง",
+     "phrase_en": "two emergency exits"
+    },
+    {
+     "thai": "ทางเข้า",
+     "english": "entrances",
+     "phrase": "ทางเข้าสองทาง",
+     "phrase_en": "two entrances"
+    },
+    {
+     "thai": "ทางเลือก",
+     "english": "options",
+     "phrase": "ทางเลือกสองทาง",
+     "phrase_en": "two options"
+    }
+   ]
+  },
+  {
+   "thai": "ป้าย",
+   "translit": "pâai",
+   "counts": "signs, stops",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "ป้ายรถเมล์",
+     "english": "bus stops",
+     "phrase": "ป้ายรถเมล์สองป้าย",
+     "phrase_en": "two bus stops"
+    }
+   ]
+  },
+  {
+   "thai": "รัง",
+   "translit": "rang",
+   "counts": "nests, hives",
+   "tier": 2,
+   "category": "animals",
+   "nouns": [
+    {
+     "thai": "รังนก",
+     "english": "birds' nests",
+     "phrase": "รังนกสองรัง",
+     "phrase_en": "two birds' nests"
+    },
+    {
+     "thai": "รังผึ้ง",
+     "english": "beehives",
+     "phrase": "รังผึ้งสามรัง",
+     "phrase_en": "three beehives"
+    }
+   ]
+  },
+  {
+   "thai": "กิ่ง",
+   "translit": "gìng",
+   "counts": "branches, tusks",
+   "tier": 2,
+   "category": "produce",
+   "nouns": [
+    {
+     "thai": "กิ่งไม้",
+     "english": "branches",
+     "phrase": "กิ่งไม้สามกิ่ง",
+     "phrase_en": "three branches"
+    },
+    {
+     "thai": "งา",
+     "english": "tusks",
+     "phrase": "งาสองกิ่ง",
+     "phrase_en": "two tusks"
+    }
+   ]
+  },
+  {
+   "thai": "ท่อน",
+   "translit": "thɔ̂ɔn",
+   "counts": "logs, lengths",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "ขอน",
+     "english": "logs",
+     "phrase": "ขอนสามท่อน",
+     "phrase_en": "three logs"
+    },
+    {
+     "thai": "ไม้ซุง",
+     "english": "logs",
+     "phrase": "ไม้ซุงสามท่อน",
+     "phrase_en": "three logs"
+    }
+   ]
+  },
+  {
+   "thai": "ไม้",
+   "translit": "máai",
+   "counts": "skewers",
+   "tier": 2,
+   "category": "food",
+   "nouns": [
+    {
+     "thai": "สะเต๊ะ",
+     "english": "skewers of satay",
+     "phrase": "สะเต๊ะสิบไม้",
+     "phrase_en": "ten skewers of satay"
+    },
+    {
+     "thai": "หมูปิ้ง",
+     "english": "skewers of grilled pork",
+     "phrase": "หมูปิ้งห้าไม้",
+     "phrase_en": "five skewers of grilled pork"
+    }
+   ]
+  },
+  {
+   "thai": "ยอด",
+   "translit": "yɔ̂ɔt",
+   "counts": "peaks, tips",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "ยอดเขา",
+     "english": "summits",
+     "phrase": "ยอดเขาสามยอด",
+     "phrase_en": "three summits"
+    }
+   ]
+  },
+  {
+   "thai": "หลุม",
+   "translit": "lǔm",
+   "counts": "holes, pits",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "หลุมดำ",
+     "english": "black holes",
+     "phrase": "หลุมดำสองหลุม",
+     "phrase_en": "two black holes"
+    }
+   ]
+  },
+  {
+   "thai": "บ่อ",
+   "translit": "bɔ̀ɔ",
+   "counts": "ponds, wells",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "บ่อปลา",
+     "english": "fish ponds",
+     "phrase": "บ่อปลาสองบ่อ",
+     "phrase_en": "two fish ponds"
+    }
+   ]
+  },
+  {
+   "thai": "คูหา",
+   "translit": "khuu-hǎa",
+   "counts": "booths, shophouse units",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "คูหาเลือกตั้ง",
+     "english": "polling booths",
+     "phrase": "คูหาเลือกตั้งสิบคูหา",
+     "phrase_en": "ten polling booths"
+    },
+    {
+     "thai": "ตึกแถว",
+     "english": "shophouses",
+     "phrase": "ตึกแถวสามคูหา",
+     "phrase_en": "three shophouses"
+    }
+   ]
+  },
+  {
+   "thai": "หอ",
+   "translit": "hɔ̌ɔ",
+   "counts": "wards, halls",
+   "tier": 2,
+   "category": "places",
+   "nouns": [
+    {
+     "thai": "หอผู้ป่วย",
+     "english": "wards",
+     "phrase": "หอผู้ป่วยสามหอ",
+     "phrase_en": "three wards"
+    }
+   ]
+  },
+  {
+   "thai": "ช่อง",
+   "translit": "chɔ̂ng",
+   "counts": "slots, compartments",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "ช่องเก็บ",
+     "english": "compartments",
+     "phrase": "ช่องเก็บสี่ช่อง",
+     "phrase_en": "four compartments"
+    }
+   ]
+  },
+  {
+   "thai": "เตียง",
+   "translit": "tiang",
+   "counts": "beds",
+   "tier": 2,
+   "category": "things",
+   "nouns": [
+    {
+     "thai": "เตียงใหญ่",
+     "english": "double beds",
+     "phrase": "เตียงใหญ่สองเตียง",
+     "phrase_en": "two double beds"
+    }
+   ]
+  },
+  {
+   "thai": "เข็ม",
+   "translit": "khěm",
+   "counts": "jabs, doses",
+   "tier": 2,
+   "category": "measures",
+   "nouns": [
+    {
+     "thai": "วัคซีน",
+     "english": "vaccine doses",
+     "phrase": "วัคซีนสองเข็ม",
+     "phrase_en": "two vaccine doses"
+    },
+    {
+     "thai": "วัคซีนพิษสุนัขบ้า",
+     "english": "rabies jabs",
+     "phrase": "วัคซีนพิษสุนัขบ้าสามเข็ม",
+     "phrase_en": "three rabies jabs"
+    }
+   ]
+  },
+  {
+   "thai": "แผล",
+   "translit": "phlɛ̌ɛ",
+   "counts": "wounds",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "บาดแผล",
+     "english": "wounds",
+     "phrase": "บาดแผลสองแผล",
+     "phrase_en": "two wounds"
+    },
+    {
+     "thai": "แผลถลอก",
+     "english": "grazes",
+     "phrase": "แผลถลอกสามแผล",
+     "phrase_en": "three grazes"
+    }
+   ]
+  },
+  {
+   "thai": "ด้าน",
+   "translit": "dâan",
+   "counts": "walls, sides",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "กำแพง",
+     "english": "walls",
+     "phrase": "กำแพงสี่ด้าน",
+     "phrase_en": "four walls"
+    },
+    {
+     "thai": "ผนัง",
+     "english": "walls",
+     "phrase": "ผนังสี่ด้าน",
+     "phrase_en": "four walls"
+    }
+   ]
+  },
+  {
+   "thai": "ท่า",
+   "translit": "thâa",
+   "counts": "moves, poses",
+   "tier": 2,
+   "category": "kinds",
+   "nouns": [
+    {
+     "thai": "ท่าเต้น",
+     "english": "dance moves",
+     "phrase": "ท่าเต้นห้าท่า",
+     "phrase_en": "five dance moves"
+    }
+   ]
+  },
+  {
+   "thai": "โครง",
+   "translit": "khroong",
+   "counts": "frames, skeletons",
+   "tier": 2,
+   "category": "shapes",
+   "nouns": [
+    {
+     "thai": "โครงกระดูก",
+     "english": "skeletons",
+     "phrase": "โครงกระดูกสองโครง",
+     "phrase_en": "two skeletons"
+    }
+   ]
+  },
+  {
+   "thai": "หลัก",
+   "translit": "làk",
+   "counts": "inscribed stones, digits",
+   "tier": 2,
+   "category": "formal",
+   "nouns": [
+    {
+     "thai": "จารึก",
+     "english": "inscriptions",
+     "phrase": "จารึกสามหลัก",
+     "phrase_en": "three inscriptions"
     }
    ]
   }

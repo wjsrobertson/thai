@@ -8432,7 +8432,8 @@ function showWordPop(anchor, card) {
 // nor a classifier's own card by itself; 203 word cards.
 function clfSection(card) {
   const key = cardKey(card);
-  const hits = clfData.classifiers.flatMap((c) => [...c.nouns, ...(c.more || [])].filter((n) => n.cards?.includes(key)));
+  // A classifier once, though the noun is among its examples and its `more` both (ร้านดอกไม้).
+  const hits = clfData.classifiers.map((c) => [...c.nouns, ...(c.more || [])].find((n) => n.cards?.includes(key))).filter(Boolean);
   // A noun counted by itself (สามประเทศ; the data's `self`): "itself", a link when it's a classifier too.
   const self = (clfData.self || []).find((n) => n.cards.includes(key));
   // A classifier the section doesn't have (ร้าน, แอป; งาน for events): its Thai, plain, and what it counts.
@@ -9958,6 +9959,8 @@ async function speakAndWait(text, lang, scale = 1) {
     // the classifier (2026-12-02, the user: "recordings waste bandwidth and space for users - this app
     // is already heavy… They should all use phrases constructed from multiple samples"). The speakers
     // for the phrase stay lit throughout (speakingText); a stop or another word ends it.
+    // A note's phrase can be tapped before a word dialog has loaded the classifiers: load them first.
+    if (lang === 'th' && !url && !clfData && /^[\u0E00-\u0E7F]+$/.test(text)) await loadClf();
     const parts = lang === 'th' && !url && phraseParts.get(text);
     if (parts) {
       const run = partsRun;
