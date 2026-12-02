@@ -3980,7 +3980,23 @@ is fetched the first time a word opens, and the section added when it comes.
   (buildMode is ignored): the card asks the English, and the app's speaker (practicePlayButton, P too)
   sits beside Check, and beside Next line once built, where the ghost "Hear it" was (.sp-btns-play: ▶
   then the button across). Nothing plays by itself till the line is built right, as From English was.
-  Checked headless (`build_one.py`): no modes, the English, ▶ and Check; built, the line, ▶ and Next. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  Checked headless (`build_one.py`): no modes, the English, ▶ and Check; built, the line, ▶ and Next.
+- **Lines and stories each with their own control** (the user: the story's ‹ › at the top and the lines'
+  bar under it were "a bit confusing - I feel like I want to navigate the sentences with it. Can you
+  think of a way…"; then "yes build it" to the plan).
+  - Lines: the bar's segments are buttons (.sp-dot, a 5 px bar in a 32 px button; the line on show
+    taller), "Line 3 of 6" under it (.sp-line-where); a swipe across the card and ← → too. practiceLine
+    keeps each line's state when you leave it (LINE_STATE into run.saved), so a line goes back to as
+    you left it, answered (your pick, the line, Next) or not (the same question); a line not yet seen is
+    asked afresh. Only a first answer counts (results, bumpDay), so going back can't change the score.
+    Next line goes to the line after, kept or new. The end page marks a line jumped past "–", not ↻.
+  - Stories: ‹ › as before, "Story 3 of 19" under the title (it was "Line 3 of 6"), and the title opens
+    the run's stories (showPracticeStories, a dialog of its own): a row each, ✓ once done to the end, the
+    one on show in the accent; a row goes to it, its Read opens it, and closes back to the list.
+  Checked headless (`sp_nav.py`, 390 × 664): segment 3, answered, segment 1, segment 3 again (answered,
+  the same options), →, the last line, the end ("––↻––✓"); the list by its title: ✕, Escape and the
+  backdrop close it, Read and Escape come back to it, a row moves to story 2. An answered Meaning card
+  still fits (Next line 577, the tab bar 608). Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it

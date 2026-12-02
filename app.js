@@ -7776,7 +7776,7 @@ function practiceRun(kind) {
 
 function beginStory(run) {
   const d = storyById(run.ids[run.idx]);
-  Object.assign(run, { lines: d ? practiceLines(run.kind, d) : [], pos: 0, results: [], ended: false });
+  Object.assign(run, { lines: d ? practiceLines(run.kind, d) : [], pos: 0, results: [], saved: [], ended: false });
   if (d) beginLine(run);
 }
 
@@ -7868,13 +7868,32 @@ function practiceAnswered(run, ok) {
   bumpDay(run.kind === 'listen' ? 'sl' : 'sb', run.ok);
 }
 
+// Lines by their place in the bar (2026-12-02, the user: the bar under the story's ‹ › "is a bit
+// confusing - I feel like I want to navigate the sentences with it"): each line keeps what was done on it
+// (its question, your pick or tiles, whether it's answered) when you leave it, so going back shows it as
+// it was, answered or not, and only a first answer counts (results, bumpDay). A line not yet seen is
+// asked afresh. Taps on the bar, a swipe on the card, ← →.
+const LINE_STATE = ['q', 'picked', 'done', 'ok', 'typed', 'placed', 'marks', 'msg', 'tries'];
+function practiceLine(i) {
+  const run = state.storyPractice;
+  if (!run || i < 0 || i >= run.lines.length || (i === run.pos && !run.ended)) return;
+  stopAudio();
+  if (!run.ended) run.saved[run.pos] = Object.fromEntries(LINE_STATE.map((k) => [k, run[k]]));
+  run.ended = false;
+  run.pos = i;
+  if (run.saved[i]) Object.assign(run, structuredClone(run.saved[i]), { autoPlay: !run.saved[i].done && run.kind === 'listen' });
+  else beginLine(run);
+  renderStoryPractice();
+}
+
 function practiceNext() {
   const run = state.storyPractice;
   if (!run) return;
   stopAudio();
   if (run.pos + 1 < run.lines.length) {
-    run.pos += 1;
-    beginLine(run);
+    practiceLine(run.pos + 1);
+    window.scrollTo(0, 0);
+    return;
   } else {
     run.ended = true;
     const store = loadStore();
@@ -7925,17 +7944,31 @@ function renderStoryPractice() {
     b.disabled = run.ids.length < 2;
     return b;
   };
+  // The title row is the stories' (‹ › and "Story 3 of 10"; the title opens their list), the bar under it
+  // the lines' (a segment a line, "Line 3 of 6" under it): each control by what it moves (2026-12-02).
   const title = popEl('button', 'sp-title', d.name);
   title.type = 'button';
-  title.title = 'Open the story';
-  title.addEventListener('click', () => showStoryPop(title, d));
-  const where = popEl('span', 'sp-where', run.ended ? (kind === 'listen' ? 'Listened' : 'Built') : `Line ${run.pos + 1} of ${run.lines.length}`);
+  title.title = 'Choose a story';
+  title.setAttribute('aria-haspopup', 'dialog');
+  title.addEventListener('click', () => showPracticeStories(title));
+  const where = popEl('span', 'sp-where', run.ids.length > 1 ? `Story ${fmtCount(run.idx + 1)} of ${fmtCount(run.ids.length)}` : 'Story');
   head.append(nav('Previous story', -1, 'M15 5l-7 7 7 7'), popEl('div', 'sp-head-main'), nav('Next story', 1, 'M9 5l7 7-7 7'));
   head.children[1].append(title, where);
   const dots = popEl('div', 'sp-dots');
-  dots.setAttribute('aria-hidden', 'true');
-  run.lines.forEach((_, i) => dots.append(popEl('i', run.ended || i < run.pos || (i === run.pos && run.done) ? 'done' : i === run.pos ? 'now' : '')));
-  const parts = [head, dots];
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', 'Lines');
+  run.lines.forEach((_, i) => {
+    const seen = run.results[i] !== undefined || (i === run.pos && run.done);
+    const b = popEl('button', 'sp-dot' + (seen ? ' done' : '') + (run.results[i] === 0 ? ' missed' : '') + (i === run.pos && !run.ended ? ' now' : ''));
+    b.type = 'button';
+    b.title = `Line ${i + 1}`;
+    b.setAttribute('aria-label', `Line ${i + 1}${seen ? ', answered' : ''}`);
+    if (i === run.pos && !run.ended) b.setAttribute('aria-current', 'step');
+    b.addEventListener('click', () => practiceLine(i));
+    dots.append(b);
+  });
+  const lineWhere = popEl('div', 'sp-line-where', run.ended ? 'How it went' : `Line ${fmtCount(run.pos + 1)} of ${fmtCount(run.lines.length)}`);
+  const parts = [head, dots, lineWhere];
   if (run.ended) parts.push(...practiceEnd(run, d));
   else {
     if (kind === 'listen') parts.push(practiceModes(kind), ...listenCard(run, d)); // Build has one way (2026-12-02)
@@ -7949,6 +7982,21 @@ function renderStoryPractice() {
   // which moved with the foot's height; a top margin puts it back, as far as the card has room.
   const key = `${kind}:${kind === 'listen' ? getPreferences().listenMode || '' : ''}`;
   box.replaceChildren(...parts);
+  if (!box.dataset.swipe) { // a swipe across the card: the next line, or the one before (2026-12-02)
+    box.dataset.swipe = '1';
+    let from = null;
+    box.addEventListener('touchstart', (e) => { from = e.target.closest('.sp-card') && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      if (!from) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - from[0];
+      const dy = t.clientY - from[1];
+      from = null;
+      const run = state.storyPractice;
+      if (!run || run.ended || Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      practiceLine(run.pos + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
   const card = box.querySelector('.sp-card');
   const mid = card?.querySelector(':scope > .sp-mid');
   if (mid) {
@@ -7977,6 +8025,46 @@ function renderStoryPractice() {
     playPracticeLine(box.querySelector('.sp-play'));
   }
   run.autoPlay = false;
+}
+
+// The run's stories, a row each, from the title (2026-12-02): ✓ once listened to (or built) to the end,
+// the one on show marked; a row goes to that story, its Read opens it. A dialog of its own (home), so
+// the story opened from it closes back to the list.
+function showPracticeStories(anchor) {
+  const run = state.storyPractice;
+  if (!run) return;
+  const rec = practiceRecord(run.kind);
+  popAnchor?.classList.remove('on');
+  popAnchor = anchor;
+  els.wordModalTr.textContent = '';
+  els.wordModalEn.textContent = run.kind === 'listen' ? 'Stories to listen to' : 'Stories to build';
+  const list = popEl('div', 'sp-list');
+  run.ids.forEach((id, i) => {
+    const d = storyById(id);
+    if (!d) return;
+    const row = popEl('div', 'sp-list-row' + (i === run.idx ? ' on' : ''));
+    const go = popEl('button', 'sp-list-go');
+    go.type = 'button';
+    go.append(popEl('span', 'sp-list-mark', rec[id] ? '✓' : ''), popEl('span', 'sp-list-name', d.name), popEl('span', 'sp-list-desc', [d.group, d.description].filter(Boolean).join(' · ')));
+    go.title = `${run.kind === 'listen' ? 'Listen to' : 'Build'} "${d.name}"`;
+    if (i === run.idx) go.setAttribute('aria-current', 'true');
+    go.addEventListener('click', () => {
+      hideWordPop();
+      if (i !== run.idx) practiceStory(i - run.idx);
+    });
+    const read = popEl('button', 'ghost sp-list-read', 'Read');
+    read.type = 'button';
+    read.title = `Read "${d.name}"`;
+    read.addEventListener('click', () => showStoryPop(read, d));
+    row.append(go, read);
+    list.append(row);
+  });
+  popEnter(() => showPracticeStories(anchor), { home: true });
+  els.wordModalBody.replaceChildren(list);
+  showWordModal();
+  els.wordModalBody.scrollTop = 0;
+  list.querySelector('.sp-list-row.on')?.scrollIntoView({ block: 'center' });
+  els.wordModalClose.focus({ preventScroll: true });
 }
 
 // Listen's Meaning | Gap | Type (prefs, as Flashcards' modes). Build's From English | From sound went
@@ -8244,9 +8332,10 @@ function practiceEnd(run, d) {
   const list = popEl('div', 'sp-end-lines');
   run.lines.forEach((li, k) => {
     const ok = run.results[k] === 1;
+    const skipped = run.results[k] === undefined; // jumped past (practiceLine): blank, not a miss
     const row = popEl('div', 'sp-end-line');
-    const mark = popEl('span', 'sp-mark ' + (ok ? 'ok' : 'again'), ok ? '✓' : '↻');
-    mark.setAttribute('aria-label', ok ? 'first time' : 'missed');
+    const mark = popEl('span', 'sp-mark ' + (skipped ? 'skipped' : ok ? 'ok' : 'again'), skipped ? '–' : ok ? '✓' : '↻');
+    mark.setAttribute('aria-label', skipped ? 'not answered' : ok ? 'first time' : 'missed');
     const text = popEl('span', 'sp-end-text');
     const th = popEl('span', 'sp-end-th', sentenceText(d.passage[li].th));
     th.lang = 'th';
@@ -8278,6 +8367,7 @@ function handleStoryPracticeKey(e) {
   if (e.target.tagName === 'INPUT') return;
   const key = e.key.toLowerCase();
   if (key === 'p') playPracticeLine(els.storyPractice.querySelector('.sp-play'));
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') practiceLine(run.ended ? (e.key === 'ArrowLeft' ? run.lines.length - 1 : -1) : run.pos + (e.key === 'ArrowLeft' ? -1 : 1));
   else if (/^[1-4]$/.test(key) && run.kind === 'listen' && !run.done && getPreferences().listenMode !== 'type') listenPick(+key - 1);
   else if (key === 'enter') {
     e.preventDefault();

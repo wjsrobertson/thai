@@ -3690,10 +3690,28 @@ html.dialog-kb .modal.confirm-modal {
 .sp-nav { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; color: var(--button-ink); cursor: pointer; }
 .sp-nav:disabled { visibility: hidden; }
 .sp-nav-icon { width: 24px; height: 24px; }
-.sp-dots { display: flex; gap: 4px; }
-.sp-dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
-.sp-dots i.done { background: var(--accent); }
-.sp-dots i.now { background: var(--ink); }
+/* The lines' bar, a segment a line to tap (practiceLine, 2026-12-02): a thin bar in a 32 px tall button. */
+.sp-dots { display: flex; gap: 4px; margin: -6px 0 -8px; }
+.sp-dot { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; padding: 0; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.sp-dot::before { content: ''; flex: 1; height: 5px; border-radius: 3px; background: var(--border); transition: height .15s; }
+.sp-dot.done::before { background: var(--accent); }
+.sp-dot.now::before { height: 8px; background: var(--ink); }
+.sp-dot.now.done::before { background: var(--accent); }
+@media (hover: hover) { .sp-dot:hover::before { height: 8px; } }
+.sp-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sp-line-where { margin-top: -4px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); text-align: center; }
+.sp-mark.skipped { color: var(--muted); }
+/* The run's stories, from the title (showPracticeStories). */
+.sp-list { display: flex; flex-direction: column; }
+.sp-list-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.sp-list-row:last-child { border-bottom: 0; }
+.sp-list-go { flex: 1; min-width: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 6px; padding: 10px 4px; background: none; border: 0; border-radius: 8px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.sp-list-mark { grid-row: 1 / span 2; color: var(--good); font-weight: 700; }
+.sp-list-name { font-size: calc(17px * var(--fs, 1)); font-weight: 600; }
+.sp-list-desc { grid-column: 2; color: var(--muted); font-size: calc(14px * var(--fs, 1)); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sp-list-row.on .sp-list-name { color: var(--accent); }
+@media (hover: hover) { .sp-list-go:hover { background: var(--panel-2); } }
+.sp-list-read { flex: none; min-height: 40px; margin: 0; padding: 6px 12px; font-size: calc(15px * var(--fs, 1)); }
 .sp-modes { display: flex; width: 100%; }
 .sp-modes .seg-btn { flex: 1; min-height: 36px; font-size: calc(15px * var(--fs, 1)); }
 .sp-card { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
