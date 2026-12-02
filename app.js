@@ -7810,6 +7810,11 @@ function playPracticeLine(btn = null) {
 // A line answered: its first try kept, and the day's count (Progress).
 function practiceAnswered(run, ok) {
   run.done = true;
+  // A tap's stray click on what the answer puts under the finger is swallowed for a moment (2026-12-02,
+  // the user: picking the right answer on an iPhone opened a word of the line shown in its place, the
+  // finger not yet up). The same guard as a long press's (swallowClickUntil, onLongPress).
+  swallowClickUntil = performance.now() + 500;
+  if (pointerIsDown) longPressHeld = true; // still down: until it lifts, then 400 ms more
   if (run.ok === null) run.ok = ok;
   run.results[run.pos] = run.ok ? 1 : 0;
   bumpDay(run.kind === 'listen' ? 'sl' : 'sb', run.ok);
@@ -9917,8 +9922,11 @@ document.addEventListener('click', (e) => {
     e.stopPropagation();
   }
 }, true);
+let pointerIsDown = false; // a finger (or button) down anywhere: practiceAnswered's guard
+document.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
 for (const type of ['pointerup', 'pointercancel']) {
   document.addEventListener(type, () => {
+    pointerIsDown = false;
     if (!longPressHeld) return;
     longPressHeld = false;
     swallowClickUntil = performance.now() + 400;

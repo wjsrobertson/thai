@@ -3638,6 +3638,12 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   was the same"): Build's line moved 24 px as its pool of tiles lost a row. Keyed on story, line, page
   and mode, so a new line or a mode switch is centred afresh. Checked (`sp_pinb.py`): a whole build,
   tap by tap, then Check, holds still at 763 and 664, From English and From sound.
+- **No stray word dialog from the answer's tap** (2026-12-02, the user: on an iPhone, picking the right
+  answer with the finger not yet up opened a word of the Thai line that took the answer's place).
+  practiceAnswered swallows clicks for 500 ms, and if a finger is still down, until it lifts and 400 ms
+  more: the long press's guard (swallowClickUntil, longPressHeld), with a new `pointerIsDown`. Checked
+  headless (`sp_ghost.py`): a click on the line's word straight after the answer does nothing; 700 ms
+  later it opens the word. The iPhone's own touch timing is to check there.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
