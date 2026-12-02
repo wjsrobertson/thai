@@ -3712,6 +3712,7 @@ today", then "yes build it, streak as a quiet line".
   - Practise *N* slipping words (80): Progress's slipping words (`slipList`), 3 or more.
   - Refresh *N* fading words (75): the 20 cards, in the direction you study, you're most likely to be
     forgetting (FSRS retrievability under 90%, lowest first), 5 or more. Not "due": there's always more.
+    Words only since 2026-12-02, with Refresh *N* fading phrases (72) for phrases (below).
   - Read *story* (70): Vocabulary's Ready stories (every word known, or all but one), one not yet read.
   - Carry on with *topic or list* (65): Words' choice, part-way through; or, all of it started, Start
     *next topic* (45), the next in its group not begun.
@@ -3733,6 +3734,17 @@ today", then "yes build it, streak as a quiet line".
   suggestion started in turn (slipping → Flashcards on Slipping words; fading → Fading words; the story's
   dialog over Home; the low tone → Tones flashcards; Mark → a Most used run; consonants → Consonants ·
   Common), each dropping it down the list, and an "Or" row; no script errors.
+- **Fading words and fading phrases apart** (2026-12-02, the user: Refresh fading words gave นึกคำไม่ออก
+  "I can't think of the word" on Words' Flashcards; "if it is treating them both as words then we should
+  probably have a separate 20 phrases link from the homepage"). It was: fading took any card, and
+  openTrySet always opened Words. Now Refresh *N* fading words is words only, and Refresh *N* fading
+  phrases (72, 5 or more, the 20 most faded) opens Phrases' Flashcards on a set of them. A phrase is
+  isPhraseCard's (a card in a topic of phrases, as Words that keep slipping already went), not isPhrase's
+  guess, which takes สีแดง for one. `store.trySets[name].kind` says which; resolveTryScope makes a
+  phrases scope of it. Checked headless (`fading_split_probe.py`, 390 × 844, 8 fading words from an
+  adjectives topic and 8 phrases from Talking About Language): Home offered both (words first, phrases
+  under it); words opened on Words with the 8 words only, phrases on Phrases with the 8 phrases only;
+  no script errors.
 
 ## Resetting what Home shows (2026-12-01)
 

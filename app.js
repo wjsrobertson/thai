@@ -1686,7 +1686,8 @@ function resolveTryScope(id) {
     cards.push(entry.card);
     deckOf.set(key, deckOfId(entry.deckIds.find((d) => !deckOfId(d)?.passage) || entry.deckIds[0]));
   }
-  return { id, kind: 'try', phrases: false, name: set.label, decks: [], cards, deckOf, description: `${cards.length} ${kindNoun('words', cards.length)}`, label: set.label };
+  const phrases = set.kind === 'phrases';
+  return { id, kind: 'try', phrases, name: set.label, decks: [], cards, deckOf, description: `${cards.length} ${kindNoun(phrases ? 'phrases' : 'words', cards.length)}`, label: set.label };
 }
 
 function resolveListScope(id) {
@@ -11699,12 +11700,13 @@ const strengthOf = (it) => (!it ? 0 : (it.s || 0) >= PROGRESS_SOLID ? 3 : (it.s 
 // nothing about what wasn't done. Each is from what the app keeps; the kinds take turns (one started
 // today, or that part studied today, goes down the list), and each is a few minutes' worth.
 
-// Opens Flashcards on a set of words (try:<name>), afresh.
-function openTrySet(name, label, keys) {
+// Opens Flashcards on a set of words (try:<name>), afresh; or of phrases, on Phrases' (kind 'phrases',
+// 2026-12-02: fading phrases).
+function openTrySet(name, label, keys, kind = 'words') {
   const store = loadStore();
-  (store.trySets ||= {})[name] = { label, keys: [...keys] };
+  (store.trySets ||= {})[name] = { label, keys: [...keys], kind };
   saveStore(store);
-  setView('flashcards', { section: 'words' });
+  setView('flashcards', { section: kind });
   state.flashScopeId = null; // the same set again, with new words: started afresh
   selectDeck(`try:${name}`);
   window.scrollTo(0, 0);
@@ -11727,15 +11729,24 @@ function trySuggestions(known) {
   });
 
   // The cards you're most likely to be forgetting, in the direction you study: as many as you like
-  // (not "due": the 20 most faded).
+  // (not "due": the 20 most faded). Words and phrases apart (2026-12-02, the user: "Refresh fading words"
+  // gave นึกคำไม่ออก "I can't think of the word", a phrase, on Words; "we should probably have a separate
+  // 20 phrases link"): a phrase is a card in a topic of phrases (isPhraseCard), as slipping words go.
   const dir = ['th-en', 'en-th'].includes(state.direction) ? state.direction : 'th-en';
   const now = Date.now();
-  const fading = Object.entries(items).filter(([ik, it]) => ik.endsWith(`##${dir}`) && !ik.startsWith('abc:') && it.s && it.last)
+  const faded = Object.entries(items).filter(([ik, it]) => ik.endsWith(`##${dir}`) && !ik.startsWith('abc:') && it.s && it.last)
     .map(([ik, it]) => ({ key: ik.slice(0, -(dir.length + 2)), r: fsrsR((now - it.last) / DAY, it.s) }))
-    .filter((e) => e.r < 0.9 && state.cardIndex.has(e.key)).sort((a, b) => a.r - b.r).slice(0, 20);
+    .filter((e) => e.r < 0.9 && state.cardIndex.has(e.key)).sort((a, b) => a.r - b.r);
+  const phraseOf = (e) => isPhraseCard(state.cardIndex.get(e.key).card);
+  const fading = faded.filter((e) => !phraseOf(e)).slice(0, 20);
+  const fadingPhrases = faded.filter(phraseOf).slice(0, 20);
   if (fading.length >= 5) add('fading', 75 - (today.t?.cards > 600 ? 15 : 0), {
     title: `Refresh ${fading.length} fading words`, why: 'The words you’re most likely to be forgetting, before they go.',
     label: 'Refresh them', go: () => openTrySet('fading', 'Fading words', fading.map((e) => e.key)),
+  });
+  if (fadingPhrases.length >= 5) add('fading-phrases', 72 - (today.t?.cards > 600 ? 15 : 0), {
+    title: `Refresh ${fadingPhrases.length} fading phrases`, why: 'The phrases you’re most likely to be forgetting, before they go.',
+    label: 'Refresh them', go: () => openTrySet('fading-phrases', 'Fading phrases', fadingPhrases.map((e) => e.key), 'phrases'),
   });
 
   // A story you can read now and haven't.
