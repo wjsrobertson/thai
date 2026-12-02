@@ -3738,6 +3738,8 @@ html.dialog-kb .modal.confirm-modal {
 .sp-msg { margin: 0; min-height: 1.4em; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-align: center; }
 .sp-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
 .sp-btns .ghost, .sp-btns .sp-next { min-height: 48px; margin: 0; font-size: calc(17px * var(--fs, 1)); }
+.sp-btns.sp-btns-play { display: flex; align-items: center; gap: 12px; } /* Build: ▶, then Check or Next line */
+.sp-btns.sp-btns-play .sp-next { flex: 1; }
 .sp-end { align-items: center; text-align: center; gap: 6px; }
 .sp-end-n { font-size: calc(36px * var(--fs, 1)); font-weight: 700; line-height: 1.1; }
 .sp-end-what { color: var(--muted); }

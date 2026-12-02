@@ -7665,8 +7665,8 @@ function applyReaderToggles() {
 // or story list), a story at a time and its lines in order, so each line has the ones before it:
 // - Listen: a line plays with no text; you pick its meaning from three (Meaning), the word missing from
 //   it from four (Gap), or type it (Type). Then it shows in full, its words tappable.
-// - Build: the line's words as shuffled tiles, put back in order from its English (From English) or
-//   from hearing it (From sound).
+// - Build: the line's words as shuffled tiles, put back in order from its English, with ▶ to hear it
+//   (From English | From sound till 2026-12-02, the user's call: one way, a speaker in place of Hear it).
 // The end of a story lists its lines, ✓ or ↻, then Next story. Each line's first try is kept
 // (store.storyPractice), and a story with a miss comes first next time. No timers, scores out of ten or
 // hearts: a wrong answer shows the right one and you move on (the mock-up, signed off).
@@ -7938,8 +7938,7 @@ function renderStoryPractice() {
   const parts = [head, dots];
   if (run.ended) parts.push(...practiceEnd(run, d));
   else {
-    parts.push(practiceModes(kind));
-    if (kind === 'listen') parts.push(...listenCard(run, d));
+    if (kind === 'listen') parts.push(practiceModes(kind), ...listenCard(run, d)); // Build has one way (2026-12-02)
     else parts.push(buildCard(run, d));
   }
   // The middle (.sp-mid: Gap's line, Type's box, Build's line; Meaning's play row is at the top) stays at one
@@ -7948,7 +7947,7 @@ function renderStoryPractice() {
   // Slower "should not jump"; then "Build was the same"; then, as lines and stories change, answers on
   // two lines or one "jump around vertically"). A phone centres it in the room over the foot (mobile.css),
   // which moved with the foot's height; a top margin puts it back, as far as the card has room.
-  const key = `${kind}:${getPreferences()[kind === 'listen' ? 'listenMode' : 'buildMode'] || ''}`;
+  const key = `${kind}:${kind === 'listen' ? getPreferences().listenMode || '' : ''}`;
   box.replaceChildren(...parts);
   const card = box.querySelector('.sp-card');
   const mid = card?.querySelector(':scope > .sp-mid');
@@ -7973,16 +7972,18 @@ function renderStoryPractice() {
     const over = next.getBoundingClientRect().bottom - floor;
     if (over > 0) window.scrollBy({ top: over, behavior: SCROLL_BEHAVIOR() });
   });
-  if (!run.ended && run.autoPlay && !(kind === 'build' && getPreferences().buildMode !== 'sound')) {
+  if (!run.ended && run.autoPlay && kind === 'listen') { // Build starts from the English: its ▶ when you want it
     run.autoPlay = false;
     playPracticeLine(box.querySelector('.sp-play'));
   }
   run.autoPlay = false;
 }
 
-// Listen's Meaning | Gap | Type, or Build's From English | From sound (prefs, as Flashcards' modes).
+// Listen's Meaning | Gap | Type (prefs, as Flashcards' modes). Build's From English | From sound went
+// (2026-12-02, the user: "Build does not need separate From sound and English - just put a speaker
+// button instead of 'hear it'").
 function practiceModes(kind) {
-  const [key, modes] = kind === 'listen' ? ['listenMode', [['meaning', 'Meaning'], ['gap', 'Gap'], ['type', 'Type']]] : ['buildMode', [['english', 'From English'], ['sound', 'From sound']]];
+  const [key, modes] = ['listenMode', [['meaning', 'Meaning'], ['gap', 'Gap'], ['type', 'Type']]];
   const now = getPreferences()[key] || modes[0][0];
   const seg = popEl('div', 'segmented sp-modes');
   seg.setAttribute('role', 'radiogroup');
@@ -7998,7 +7999,7 @@ function practiceModes(kind) {
       const run = state.storyPractice;
       if (run && !run.done) { // the line asked again the new way
         beginLine(run);
-        run.autoPlay = kind === 'listen' || k === 'sound';
+        run.autoPlay = true;
       }
       renderStoryPractice();
     });
@@ -8021,7 +8022,7 @@ function practicePlayButton() {
 
 // The line in full once answered: its Thai (words tappable), transliteration and English, and Next.
 // `thai` off where the line's Thai is on the card already (Gap's, filled in); `english` off where it is
-// (Meaning's right answer, Build From English's prompt): once on a phone's screen is enough (2026-12-01).
+// (Meaning's right answer, Build's prompt): once on a phone's screen is enough (2026-12-01).
 function practiceReveal(run, d, line, { english = true, thai = true } = {}) {
   const box = popEl('div', 'sp-reveal');
   if (thai) box.append(practiceThai(d, line));
@@ -8150,13 +8151,8 @@ function listenPick(i) {
 
 function buildCard(run, d) {
   const line = d.passage[run.lines[run.pos]];
-  const sound = getPreferences().buildMode === 'sound';
   const card = popEl('div', 'sp-card');
-  if (sound) {
-    const top = popEl('div', 'sp-play-row');
-    top.append(practicePlayButton(), popEl('p', 'sp-q', 'Build what you hear'));
-    card.append(top);
-  } else card.append(popEl('p', 'sp-q sp-prompt', line.en));
+  card.append(popEl('p', 'sp-q sp-prompt', line.en)); // the English to build, and ▶ by Check to hear the Thai
   const slots = popEl('div', 'sp-slots sp-mid'); // the line in the middle, the tiles at the foot (mobile.css)
   const label = lineTokens(line.th).find((t) => t.label);
   if (label) slots.append(Object.assign(popEl('span', 'sp-tile fixed', `${label.w}:`), { lang: 'th' }));
@@ -8170,7 +8166,10 @@ function buildCard(run, d) {
   });
   card.append(slots);
   if (run.done) {
-    card.append(...practiceReveal(run, d, line, { english: sound }));
+    const [reveal, next] = practiceReveal(run, d, line, { english: false });
+    const row = popEl('div', 'sp-btns sp-btns-play');
+    row.append(practicePlayButton(), next);
+    card.append(reveal, row);
     return card;
   }
   const pool = popEl('div', 'sp-pool');
@@ -8184,13 +8183,8 @@ function buildCard(run, d) {
   });
   const msg = popEl('p', 'sp-msg', run.msg);
   msg.setAttribute('role', 'status');
-  const btns = popEl('div', 'sp-btns');
-  if (!sound) {
-    const hear = popEl('button', 'ghost sp-hear', 'Hear it');
-    hear.type = 'button';
-    hear.addEventListener('click', () => playPracticeLine());
-    btns.append(hear);
-  }
+  const btns = popEl('div', 'sp-btns sp-btns-play'); // the app's speaker, where "Hear it" was (2026-12-02)
+  btns.append(practicePlayButton());
   const check = popEl('button', 'sp-next sp-check', 'Check');
   check.type = 'button';
   check.disabled = run.placed.length < run.q.tiles.length;

@@ -3974,7 +3974,13 @@ is fetched the first time a word opens, and the section added when it comes.
   understood so scrolling is never required to press them"). practiceEnd: the score, Next story and
   Read it (.sp-end-btns), then the lines and the note, all in the card, the card from its top on a phone
   (it was centred). Build's end is the same. Checked headless (`sp_end.py`, 390 × 664, a 6-line story):
-  the buttons end at 289 and 341, the tab bar at 608; Enter still takes Next story. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  the buttons end at 289 and 341, the tab bar at 608; Enter still takes Next story.
+- **Build: one way, a speaker for the sound** (the user: "Build does not need separate From sound and
+  English - just put a speaker button instead of 'hear it'"). No From English | From sound switch
+  (buildMode is ignored): the card asks the English, and the app's speaker (practicePlayButton, P too)
+  sits beside Check, and beside Next line once built, where the ghost "Hear it" was (.sp-btns-play: ▶
+  then the button across). Nothing plays by itself till the line is built right, as From English was.
+  Checked headless (`build_one.py`): no modes, the English, ▶ and Check; built, the line, ▶ and Next. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
