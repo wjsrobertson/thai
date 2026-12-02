@@ -8261,8 +8261,6 @@ function practiceEnd(run, d) {
     list.append(row);
   });
   const missed = run.results.filter((r) => r === 0).length;
-  card.append(list, popEl('p', 'sp-end-note', missed ? `The ${missed === 1 ? 'line' : 'lines'} with ↻ ${missed === 1 ? 'comes' : 'come'} back: this story is first next time.` : 'Every line first time.'));
-  const out = [card];
   const nextD = run.ids.length > 1 ? storyById(run.ids[(run.idx + 1) % run.ids.length]) : null;
   const next = popEl('button', 'sp-next', nextD ? `Next story: ${nextD.name}` : 'Again');
   next.type = 'button';
@@ -8270,8 +8268,13 @@ function practiceEnd(run, d) {
   const read = popEl('button', 'ghost sp-read', 'Read it');
   read.type = 'button';
   read.addEventListener('click', () => showStoryPop(read, d));
-  out.push(next, read);
-  return out;
+  // Next story and Read it under the score, the lines under them, so a long story's list never puts
+  // them out of reach (2026-12-02, the user: "so scrolling is never required to press them"; they were
+  // under the card).
+  const btns = popEl('div', 'sp-end-btns');
+  btns.append(next, read);
+  card.append(btns, list, popEl('p', 'sp-end-note', missed ? `The ${missed === 1 ? 'line' : 'lines'} with ↻ ${missed === 1 ? 'comes' : 'come'} back: this story is first next time.` : 'Every line first time.'));
+  return [card];
 }
 
 // Keys on Listen and Build: 1–4 pick an answer, P plays the line, Enter goes on (Next line, Check).

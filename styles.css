@@ -3741,6 +3741,8 @@ html.dialog-kb .modal.confirm-modal {
 .sp-end { align-items: center; text-align: center; gap: 6px; }
 .sp-end-n { font-size: calc(36px * var(--fs, 1)); font-weight: 700; line-height: 1.1; }
 .sp-end-what { color: var(--muted); }
+.sp-end-btns { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; } /* under the score (practiceEnd) */
+.sp-end-btns .sp-read { margin: 0; }
 .sp-end-lines { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; text-align: left; }
 .sp-end-line { display: flex; align-items: baseline; gap: 8px; }
 .sp-mark { flex: none; width: 18px; text-align: center; font-weight: 700; }

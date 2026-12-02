@@ -3968,7 +3968,13 @@ is fetched the first time a word opens, and the section added when it comes.
   (.sp-foot, margin-top auto, mobile.css), the reveal and Next line under them. Gap's line, Type's box
   and Build's line stay the kept middle. Checked (`sp_steady.py`): the row at 211 on every line and
   story at 763 and 664, two-line answers or not; once at 664 the page scrolled 17px to show Next line
-  under a long answered card. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  under a long answered card.
+- **The end of a story: its buttons under the score** (the user: "on the 'how it went' review page of
+  Listen - can you put the next story and read it buttons underneath the number of lines read and
+  understood so scrolling is never required to press them"). practiceEnd: the score, Next story and
+  Read it (.sp-end-btns), then the lines and the note, all in the card, the card from its top on a phone
+  (it was centred). Build's end is the same. Checked headless (`sp_end.py`, 390 × 664, a 6-line story):
+  the buttons end at 289 and 341, the tab bar at 608; Enter still takes Next story. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
