@@ -4132,6 +4132,21 @@ actions and the done button is out of the way / out of user focus". "‹ Done" s
 - Checked headless (`vfinish_probe.py`) at 390 × 664 (Larger and Largest text) and 1280 × 800: Colors run
   to its end (19 answered), Done at 375–423 of 664, the run gone and the tree shown after, no script errors.
 
+## Progress's letter tiles: a lighter wash and a coloured edge (2026-12-02)
+
+The user: Young's tiles were "a shitty brown/yellow"; "make the Young tile colour less muddy".
+
+- **Why it was brown:** the tiles were `--hard` at 40% into the panel; on a dark theme that's a dark
+  yellow, which is brown (#6a5217 on Black). Mixing in oklch, or 60%, still came out olive or mustard
+  (compared side by side in all five themes, scratch `tint/tints.html`).
+- **Now** (`.pg-tiles .pg-s1/2/3`): a 26% wash and a 1px edge in the colour itself, so the hue shows at
+  full strength. All three tints alike (learning, young, solid), so they still read as one scale. A 2px
+  edge was louder than needed at a phone's 28px tiles.
+- **Contrast** (WCAG, the tokens): the letter on a tile 6.3–13.1:1 in every theme (was 4.3–9.4: Charcoal's
+  Young failed 4.5); the edges against the panel 5.4–11.9:1 (3:1 needed).
+- Checked headless (`tint_probe.py`, 390 × 844, seeded letters): Home's Alphabet panel in Black and
+  Light; no script errors.
+
 ## A colour's wrong answers are colours (2026-12-02)
 
 The user: "when viewing word cards, when seeing a colour, you should make all the recognition options

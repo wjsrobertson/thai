@@ -3641,9 +3641,13 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles + .pg-sub { margin-top: 16px; } /* as many as fit: เอียะ is wide */
 .pg-tiles button { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; color: var(--ink); font-size: calc(17px * var(--fs, 1)); }
 .pg-tiles.pg-vowels button { aspect-ratio: auto; min-height: 2.6em; font-size: calc(13px * var(--fs, 1)); white-space: nowrap; }
-.pg-tiles .pg-s1 { background: color-mix(in srgb, var(--again) 40%, var(--panel)); }
-.pg-tiles .pg-s2 { background: color-mix(in srgb, var(--hard) 40%, var(--panel)); }
-.pg-tiles .pg-s3 { background: color-mix(in srgb, var(--good) 40%, var(--panel)); }
+/* A lighter wash and an edge in the colour (2026-12-02, the user: Young's tiles "a shitty brown/yellow",
+   "make the Young tile colour less muddy"). Amber at 40% into a dark panel is olive-brown (#6a5217 on
+   Black): a dark yellow is brown however it's mixed (oklch looked the same), so the edge carries the
+   hue at full strength. All three alike, so they still read as one scale. */
+.pg-tiles .pg-s1 { background: color-mix(in srgb, var(--again) 26%, var(--panel)); border-color: var(--again); }
+.pg-tiles .pg-s2 { background: color-mix(in srgb, var(--hard) 26%, var(--panel)); border-color: var(--hard); }
+.pg-tiles .pg-s3 { background: color-mix(in srgb, var(--good) 26%, var(--panel)); border-color: var(--good); }
 /* The tones: a bar each, in its colour. */
 .pg-tone { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 8px 0; }
 .pg-tone-name { font-weight: 600; }
