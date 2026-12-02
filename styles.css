@@ -709,6 +709,7 @@ html.modal-open body {
 .word-hit-english, .word-hit-topic { grid-column: 1 / -1; }
 .word-hit-english { font-size: calc(15px * var(--fs, 1)); }
 .word-hit-topic { color: var(--muted); font-size: calc(13px * var(--fs, 1)); margin-top: 2px; }
+.story-hit-name { font-size: calc(16px * var(--fs, 1)); font-weight: 600; } /* a story found by its title (storyHitsSection) */
 .word-hit .row-review,
 .word-hit .row-speak {
   display: inline-flex;

@@ -1980,7 +1980,7 @@ function renderPickerHead() {
   const into = adding ? `'${addToName()}'` : '';
   els.reviewByHelp.hidden = !adding;
   els.reviewByHelp.textContent = !adding ? '' : `Pick a ${mine ? 'list' : 'topic'}, then add its ${of === 'stories' ? 'stories' : kindNoun(pickerKind())} to ${into}`;
-  els.deckPickerSearch.placeholder = mine ? `Search your ${of}` : of === 'stories' ? 'Search topics' : `Search topics and ${of}`;
+  els.deckPickerSearch.placeholder = mine ? `Search your ${of}` : of === 'stories' ? 'Search topics and stories' : `Search topics and ${of}`;
 }
 
 function pickPickerTab(pane) {
@@ -2229,12 +2229,48 @@ function renderDeckPicker() {
   // A word's row opens its topic: not for Vocabulary, nor Stories. The picker's kind only.
   const words = q && state.pickerFor !== 'vocab' && !stories ? wordSearch(q, { keep: (w) => (isPhraseCard(w.card) ? 'phrases' : 'words') === kind }) : null;
   if (words?.total) els.deckPickerTree.appendChild(wordHitsSection(words, kind));
-  if (cats.length === 0 && !words?.total) {
+  // Above the topics: a topic matching on its description ("cat" in "certificates") put them out of sight.
+  const storyHits = q && stories ? storyTitleHits(q) : [];
+  if (storyHits.length) els.deckPickerTree.prepend(storyHitsSection(storyHits));
+  if (cats.length === 0 && !words?.total && !storyHits.length) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
     empty.textContent = `Nothing matches "${state.pickerFilter.trim()}".`;
     els.deckPickerTree.appendChild(empty);
   }
+}
+
+// Stories by title, in Stories' picker (2026-12-02, the user: "When I search for a story by title in
+// Stories / Topics picker it does not show up. I think it should"; it found topics only). A title
+// starting with the query first, then one with a word starting with it, then containing it; a tap opens
+// the story's dialog (Read, Listen, Build), which closes back to the Stories page.
+const STORY_HITS_SHOWN = 40;
+function storyTitleHits(q) {
+  const rank = (name) => {
+    const n = name.toLowerCase();
+    return n.startsWith(q) ? 0 : new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(n) ? 1 : n.includes(q) ? 2 : -1;
+  };
+  return state.decks.filter((d) => d.passage).map((d) => ({ d, r: rank(d.name) })).filter((h) => h.r >= 0)
+    .sort((a, b) => a.r - b.r || a.d.name.localeCompare(b.d.name));
+}
+function storyHitsSection(hits) {
+  const section = popEl('div', 'word-hits story-hits');
+  section.append(popEl('div', 'word-hits-head', `${fmtCount(hits.length)} ${hits.length === 1 ? 'story' : 'stories'}`));
+  for (const { d } of hits.slice(0, STORY_HITS_SHOWN)) {
+    const row = popEl('div', 'word-hit');
+    const main = popEl('button', 'word-hit-main');
+    main.type = 'button';
+    main.title = `Open "${d.name}"`;
+    main.append(popEl('span', 'word-hit-english story-hit-name', d.name), popEl('span', 'word-hit-topic', [d.group, d.description].filter(Boolean).join(' · ')));
+    main.addEventListener('click', () => {
+      closeDeckPicker();
+      showStoryPop(null, d);
+    });
+    row.append(main);
+    section.append(row);
+  }
+  if (hits.length > STORY_HITS_SHOWN) section.append(popEl('p', 'word-hits-more', `Showing the first ${STORY_HITS_SHOWN}. Type more to narrow it down.`));
+  return section;
 }
 
 // ---------- word search (the picker's search box, below the topics) ----------
