@@ -3790,6 +3790,15 @@ wanted, but as its own feature, later).
   the page opens on Try next, 12 from the top on a phone, as the other pages' top rows.
 - **No "Or" in Try next** (2026-12-02, the user: "we don't need it"): the other suggestions follow Go,
   16 under it, each with its rule over it.
+- **The headline's chart is 100 squares** (2026-12-02). It was the most used words' curve (share of
+  Thai against how many of them, in order) with you as a dot under it, which the user found confusing:
+  "who cares what 499 of the best words to know would mean", then "it needs to show it differently.
+  what is the best thing you can come up with". Now "Of every 100 words said": yours filled in the
+  accent, what the next 25 most used you don't know would add in a light accent, the rest empty, with a
+  key (progressHundred). 20 a row on a phone, 10 beside the words from 720 wide. The third fact went
+  with the curve: "77% at 500 words" is now "+N% of Thai this week" (the share the week's words added);
+  the note on the next 25 is the key's second row. Checked headless (`home_100.py`) at 390 × 763 and
+  1280 × 800 with 500 words known.
 
 ## The top of the page faded on an iPhone (2026-12-01)
 

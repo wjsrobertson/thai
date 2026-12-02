@@ -3534,7 +3534,7 @@ html.dialog-kb .modal.confirm-modal {
 .pg-btn { display: inline-flex; align-self: flex-start; align-items: center; min-height: 44px; margin-top: 12px; padding: 8px 16px; background: transparent; border: 1px solid var(--control-border); border-radius: 10px; color: var(--ink); font-size: calc(15px * var(--fs, 1)); }
 .pg-btn.pg-fill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 @media (hover: hover) { .pg-btn:hover { border-color: var(--accent); } }
-/* The headline: its figure and words beside the curve (under it on a phone). */
+/* The headline: its figure and words beside the hundred squares (under them on a phone). */
 .pg-panel.pg-hero, .pg-panel.pg-three { display: grid; }
 .pg-hero { gap: 18px; }
 @media (min-width: 720px) { .pg-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
@@ -3559,10 +3559,20 @@ html.dialog-kb .modal.confirm-modal {
 .pg-area.pg-good { fill: color-mix(in srgb, var(--good) 16%, transparent); }
 .pg-line.pg-good { stroke: var(--good); }
 .pg-dot-good { fill: var(--good); }
-.pg-you { fill: var(--accent); stroke: var(--panel); stroke-width: 3; }
-.pg-you-line { stroke: var(--accent); stroke-dasharray: 3 3; }
-.pg-ring { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
-.pg-ring.pg-ring-ink { stroke: var(--ink); }
+/* Every 100 words said (progressHundred, 2026-12-02, in place of the curve): 20 a row on a phone, 10 a
+   row beside the words on a wider screen; yours the accent, the next 25's a light accent, the rest the
+   panel's second colour. */
+.pg-hundred-box { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+.pg-hundred-head { margin: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.pg-hundred { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+.pg-hundred i { aspect-ratio: 1; border-radius: 3px; background: var(--panel-2); }
+.pg-hundred i.mine, .pg-key i.mine { background: var(--accent); }
+.pg-hundred i.more, .pg-key i.more { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+@media (min-width: 720px) { .pg-hundred { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 280px; } }
+.pg-hundred-key { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.pg-key { display: flex; align-items: center; gap: 8px; }
+.pg-key i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--panel-2); }
+.pg-key b { color: var(--ink); }
 /* The habit: the streak, the calendar (a column a week, Monday at the top), this week, the time's parts. */
 .pg-streak-line { margin: -6px 0 12px; } /* the streak, quiet, under the week (2026-12-01) */
 .pg-streak { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; color: var(--muted); }

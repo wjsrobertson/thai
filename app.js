@@ -11634,7 +11634,7 @@ async function renderProgress() {
 }
 
 // How much everyday Thai your words make up: each word's share of the words in the subtitles
-// (frequency.json's counts), summed over those you know; the curve is the most used words', in order.
+// (frequency.json's counts), summed over those you know.
 function progressHeadline(known) {
   const p = pEl('section', 'pg-panel pg-wide pg-hero');
   const f = vocabFreq;
@@ -11647,10 +11647,6 @@ function progressHeadline(known) {
     p.append(text);
     return p;
   }
-  const cum = [];
-  let run = 0;
-  for (const c of f.counts) cum.push((run += c));
-  const share = (k) => (k ? cum[Math.min(k, cum.length) - 1] / f.total : 0);
   let mine = 0;
   f.words.forEach((w, i) => { if (known.has(w)) mine += f.counts[i]; });
   const cover = mine / f.total;
@@ -11659,10 +11655,15 @@ function progressHeadline(known) {
   const lead = n
     ? `Your ${plural(n, 'word')} make up ${Math.round(cover * 100)} of every 100 words said in Thai films and TV.`
     : 'Mark the words you know in Vocabulary, and this is how much of everyday Thai they make up.';
-  const next = [100, 250, 500, 1000, 2000, 3000, 5000].find((m) => m > n) || f.words.length;
+  // The third fact is what this week added (2026-12-02); it was "77% at 500 words", the most used words'
+  // share, and the chart under it their curve with you on it, which the user found confusing: "who
+  // cares what 499 of the best words to know would mean". Words known over time is the Words known panel.
+  let before = 0;
+  f.words.forEach((w, i) => { if (known.has(w) && known.get(w) < weekAgo) before += f.counts[i]; });
+  const gained = Math.round(cover * 100) - Math.round(before / f.total * 100);
   const facts = pEl('div', 'pg-facts');
   facts.append(pgFact(fmtCount(n), n === 1 ? 'word you know' : 'words you know'), pgFact(`+${fmtCount(thisWeek)}`, 'this week'),
-    pgFact(`${Math.round(share(next) * 100)}%`, `at ${fmtCount(next)} words`));
+    pgFact(`+${gained}%`, 'of Thai this week'));
   const go = pEl('button', 'pg-btn pg-fill', 'Mark more in Vocabulary');
   go.type = 'button';
   go.addEventListener('click', () => goTo('vocab'));
@@ -11670,31 +11671,32 @@ function progressHeadline(known) {
   let add = 0;
   let taken = 0;
   for (let i = 0; i < f.words.length && taken < 25; i++) if (!known.has(f.words[i])) { add += f.counts[i]; taken += 1; }
-  text.append(big, pEl('p', 'pg-lead', lead), facts, go,
-    pEl('p', 'pg-note', `The next 25 most used words you don\u2019t know make up about ${(add / f.total * 100).toFixed(1)}% of everyday Thai. Rarer words make up less.`));
-  const top = Math.min(3000, f.words.length);
-  const best = share(n);
-  const fig = progressFig('pg-curve', `How much of everyday Thai the most used words make up: ${Math.round(share(100) * 100)}% at 100 words, ${Math.round(share(1000) * 100)}% at 1,000. You: ${fmtCount(n)} words, ${Math.round(cover * 100)}%.`, (W, H) => {
-    const m = { l: 42, r: 16, t: 18, b: 28 };
-    const x = (k) => m.l + Math.sqrt(Math.min(k, top) / top) * (W - m.l - m.r);
-    const y = (v) => H - m.b - v * (H - m.t - m.b);
-    let line = `M${x(0)},${y(0)}`;
-    for (let k = 10; k <= top; k += k < 200 ? 10 : 25) line += `L${x(k).toFixed(1)},${y(share(k)).toFixed(1)}`;
-    const ticks = (W < 520 ? [100, 500, 1000, 3000] : [100, 500, 1000, 2000, 3000]).filter((k) => k <= top)
-      .map((k) => `<text x="${x(k)}" y="${H - 8}" text-anchor="middle">${fmtCount(k)}</text><line x1="${x(k)}" x2="${x(k)}" y1="${y(0)}" y2="${y(0) + 4}" class="pg-axis"/>`).join('');
-    const grid = [0.25, 0.5, 0.75, 1].map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="pg-gl"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join('');
-    const ms = 1000;
-    const you = n ? `<line x1="${x(n)}" x2="${x(n)}" y1="${y(0)}" y2="${y(cover)}" class="pg-you-line"/>
-      <circle cx="${x(n)}" cy="${y(best)}" r="4" class="pg-ring"/>
-      <circle cx="${x(n)}" cy="${y(cover)}" r="8" class="pg-you"/>
-      <text x="${x(n) + (x(n) > W * 0.6 ? -12 : 12)}" y="${y(cover) + 20}" text-anchor="${x(n) > W * 0.6 ? 'end' : 'start'}" class="pg-strong">You: ${svgEsc(plural(n, 'word'))}, ${Math.round(cover * 100)}%</text>` : '';
-    const mark = n < ms && top >= ms ? `<circle cx="${x(ms)}" cy="${y(share(ms))}" r="5" class="pg-ring pg-ring-ink"/><text x="${x(ms)}" y="${y(share(ms)) - 12}" text-anchor="middle" class="pg-ink">1,000 words: ${Math.round(share(ms) * 100)}%</text>` : '';
-    return `<svg aria-hidden="true">${grid}<path d="${line}L${x(top)},${y(0)}L${x(0)},${y(0)}Z" class="pg-area"/><path d="${line}" class="pg-line"/>
-      ${you}${mark}<text x="${W - m.r}" y="${y(0.3)}" text-anchor="end">the most used words, in order</text>
-      ${ticks}<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" class="pg-axis"/></svg>`;
-  });
-  p.append(text, fig);
+  text.append(big, pEl('p', 'pg-lead', lead), facts, go);
+  p.append(text, progressHundred(cover, add / f.total));
   return p;
+}
+
+// Every 100 words said in Thai films and TV as 100 squares (2026-12-02, in place of the most used words'
+// curve, the user: "the chart itself is confusing... it needs to show it differently"): yours filled,
+// what the next 25 most used you don't know would add lighter, the rest empty. 20 a row on a phone,
+// 10 beside the words on a wider screen (styles.css).
+function progressHundred(cover, add) {
+  const mine = Math.min(100, Math.round(cover * 100));
+  const more = Math.min(100 - mine, Math.round((cover + add) * 100) - mine);
+  const box = pEl('div', 'pg-hundred-box');
+  const grid = pEl('div', 'pg-hundred');
+  grid.setAttribute('role', 'img');
+  grid.setAttribute('aria-label', `Of every 100 words said: ${mine} you know; the next 25 most used words would add ${more}; ${100 - mine - more} are other words.`);
+  for (let i = 0; i < 100; i++) grid.append(pEl('i', i < mine ? 'mine' : i < mine + more ? 'more' : ''));
+  const key = pEl('div', 'pg-hundred-key');
+  const item = (cls, n, what) => {
+    const k = pEl('span', 'pg-key');
+    k.append(pEl('i', cls), pEl('b', '', fmtCount(n)), ` ${what}`);
+    return k;
+  };
+  key.append(item('mine', mine, 'you know'), item('more', more, 'more with the next 25 most used words'), item('', 100 - mine - more, 'other words'));
+  box.append(pEl('p', 'pg-hundred-head', 'Of every 100 words said'), grid, key);
+  return box;
 }
 
 // The habit: the streak, 12 weeks of days, this week against last, where the time went.
