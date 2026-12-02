@@ -9440,6 +9440,11 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 
 ## Backlog
 
+- **Most used ranks name syllables as common words** (2026-12-02, the user: เร "re (D)" asked as if
+  common). The subtitle splitter cuts foreign names into syllables that are also card words (เร|เชล,
+  แอน|ดี้), so มิ, ซี่, ดี้, เร… sit in the first 450. The write-up, with the fixes to choose from, is in
+  docs/most-used-name-splits.md; the checker is `tools/name_splits.py`.
+
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
