@@ -3044,11 +3044,17 @@ const TELL_APART = { band: 10, reach: 6, behind: 0.05, rival: 0.8 };
 const writeFont = (px) => `${px}px "Learn Thai Looped"`;
 const write = { strokes: [], drawing: false, result: null, back: [], shown: null }; // back: From memory's letters so far, for ‹; shown: the set and item drawn on (renderWrite)
 const writeMemory = () => getPreferences().writeMode === 'memory';
-// Letters a learner mixes up when writing: the Look-alike Letters board's groups and a few more pairs.
-// From memory checks a drawing against the letter asked for and these.
-const WRITE_LOOKALIKES = [['บ', 'ป', 'ษ'], ['ผ', 'ฝ'], ['พ', 'ฟ'], ['ค', 'ศ', 'ฅ'], ['ร', 'ธ'], ['ด', 'ต', 'ค'], ['ข', 'ช', 'ซ', 'ฃ'],
-  ['ล', 'ส'], ['อ', 'ฮ'], ['ถ', 'ภ'], ['ฎ', 'ฏ'], ['ท', 'ฑ'], ['ม', 'ฆ'], ['น', 'ม'], ['ห', 'ฬ'], ['ผ', 'พ'], ['ฝ', 'ฟ']];
-const lookalikesOf = (ch) => [...new Set(WRITE_LOOKALIKES.filter((g) => g.includes(ch)).flat())].filter((x) => x !== ch);
+// Consonants a learner mixes up by their look: the Look-alike Letters topic's groups (its board, read
+// from decks.json, so the topic stays the source) and these, which it doesn't have. The Alphabet's
+// Recognition offers them as the wrong answers (2026-12-02, the user's call: "too easy as-is", with
+// ด/ต, ค/ฅ and ผ/พ as examples). Written for Write's messages (WRITE_LOOKALIKES), which never used them;
+// its check scores all 44. ฌ/ณ added from a pixel comparison of the app's font (0.94, as close as ม/ฆ).
+const MORE_LOOKALIKES = [['บ', 'ป', 'ษ'], ['ค', 'ศ', 'ฅ'], ['ด', 'ต', 'ค'], ['ข', 'ช', 'ซ', 'ฃ'], ['ผ', 'พ'], ['ฝ', 'ฟ'],
+  ['ถ', 'ภ'], ['ฎ', 'ฏ'], ['ท', 'ฑ'], ['ม', 'ฆ'], ['น', 'ม'], ['ห', 'ฬ'], ['ฌ', 'ณ']];
+const lookalikesOf = (ch) => {
+  const board = state.decks.find((d) => d.id === 'script-lookalikes')?.board?.groups || [];
+  return [...new Set([...board, ...MORE_LOOKALIKES].filter((g) => g.includes(ch)).flat())].filter((x) => x !== ch);
+};
 const writeShapes = new Map(); // letter -> { target, band, count, head }
 
 // What Write practises, by the Alphabet's set (2026-10-15, the user's call): the consonants; the
@@ -5536,7 +5542,7 @@ function buildLearnTrial(card, deckCards, seenOverride) {
   const side = state.direction === 'en-th' ? 'th' : 'en';
 
   // Pick 2 distinct distractors deterministically: a Tone or Sound Pairs word's partners first (the
-  // near-identical words are the point), then any others from the pool.
+  // near-identical words are the point), or a consonant's look-alikes, then any others from the pool.
   const pick = (from, count) => {
     const pool = from.slice();
     // Fisher-Yates with seeded rng, take the last `count`.
@@ -5550,8 +5556,12 @@ function buildLearnTrial(card, deckCards, seenOverride) {
   // apart. The same transliteration means the same sound.
   const sound = (c) => (c.translit || '').toLowerCase().replace(/[\s-]/g, '');
   const audible = (c) => state.direction !== 'listen' || sound(c) !== sound(card);
-  const partners = partnersOf(card).map((key) => state.cardIndex.get(key)?.card).filter(Boolean)
-    .map((c) => ({ ...c, key: cardKey(c) })).filter(audible);
+  // The Alphabet's consonants (keyed abc:ด, not in the topics' partners): its look-alikes, from the
+  // cards in play, so Common doesn't bring back the rare ones.
+  const partners = (card.alphaSet === 'consonants'
+    ? deckCards.filter((d) => lookalikesOf(card.thai).includes(d.thai))
+    : partnersOf(card).map((key) => state.cardIndex.get(key)?.card).filter(Boolean).map((c) => ({ ...c, key: cardKey(c) })))
+    .filter(audible);
   const distractors = partners.length ? pick(partners, Math.min(2, partners.length)) : [];
   if (distractors.length < 2) {
     const others = deckCards.filter((d) => d.key !== card.key && audible(d) && !distractors.some((x) => x.key === d.key));

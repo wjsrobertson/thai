@@ -4087,6 +4087,33 @@ actions and the done button is out of the way / out of user focus". "‹ Done" s
 - Checked headless (`vfinish_probe.py`) at 390 × 664 (Larger and Largest text) and 1280 × 800: Colors run
   to its end (19 answered), Done at 375–423 of 664, the run gone and the tree shown after, no script errors.
 
+## The Alphabet's Recognition: look-alikes as the wrong answers (2026-12-02)
+
+The user: "some letters have lookalikes that are easy to confuse - do dek, do dau, koh khun etc. paw
+pung, paw pan etc. We should include these for the user to select from in recognition. It is too easy
+as-is", and "we also have topics in the app on lookalike / confused characters".
+
+- **Why it was easy:** the Look-alike Letters topic's cards have `partners`, and Recognition offers
+  them (partnersOf), but only for those cards. The Alphabet's are keyed `abc:ด`, which no partners
+  list holds, so its two wrong answers were any two consonants.
+- **Now** (buildLearnTrial): a consonant's wrong answers are its look-alikes first (lookalikesOf), from
+  the cards in play, so Common never brings back a rare one; a letter with one look-alike gets one
+  other at random, and a letter with none (ง, จ, ย…) two, as before. Both directions: Thai → English
+  (ด with "t — turtle" and "kh — buffalo") and English → Thai (ด, ต, ค as the pills).
+- **The look-alikes** (lookalikesOf): the Look-alike Letters topic's board groups, read from decks.json
+  so the topic stays the source (บป ผฝ พฟ คศ รธ ดต ขชซ ลส อฮ), and MORE_LOOKALIKES, which it doesn't have:
+  บ/ป/ษ, ค/ศ/ฅ, ด/ต/ค, ข/ช/ซ/ฃ, ผ/พ, ฝ/ฟ, ถ/ภ, ฎ/ฏ, ท/ฑ, ม/ฆ, น/ม, ห/ฬ, ฌ/ณ. Those were Write's
+  WRITE_LOOKALIKES, written for messages that never came (its check scores all 44), so nothing used them
+  and Write is unchanged. ฌ/ณ is new: every consonant in Noto Looped Thai compared pixel by pixel
+  (scratch `glyphsim.py`, the share of each glyph's ink near the other's), ฌ/ณ scored 0.94, as close as ม/ฆ;
+  most of the list's pairs scored 0.89–0.99 (ร/ธ, ห/ฬ, บ/ษ and ถ/ภ 0.7–0.8, kept as the topic and Write
+  had them). ก/ถ (0.90), ข/ย (0.93), ผ/ม (0.91) and ย/อ (0.93) scored as high but differ more drawn large
+  than the measure, which only aligns corners, says (scratch `lookalikes.png`), so they're left out.
+- **Not changed:** the letter dialog's "Looks like" still shows the topic's group only.
+- Checked headless (`lookalike_recog_probe.py`, 390 × 844): all 44 consonants Thai → English, 44 English →
+  Thai, and Common's 35; every letter with look-alikes got two of them, or one and another; Common
+  offered no rare letter; no script errors.
+
 ## The Alphabet's sets in parts: Common consonants, vowel groups (2026-11-30)
 
 The user: "The vowel section is unique amongst those with flashcards and lists because we can't create
@@ -6942,7 +6969,8 @@ Vowels or Tones set it says so, with a button to switch.
   (scribbling isn't what a learner does; real fingers on the phone may want the numbers moved).
   After Check the right letter shows faintly behind the drawing. Look-alike groups are in
   WRITE_LOOKALIKES (the board's and ข/ฃ, ถ/ภ, ฎ/ฏ, ท/ฑ, ม/ฆ, น/ม, ห/ฬ…), kept for messages to come;
-  the check itself uses all 44. The scores are in the feedback's data-score, for tuning.
+  the check itself uses all 44. (Since 2026-12-02 MORE_LOOKALIKES, the Alphabet's Recognition's
+  wrong answers: "The Alphabet's Recognition: look-alikes as the wrong answers".) The scores are in the feedback's data-score, for tuning.
 - **Loosened** (the user, trying it: "checking is too strict"). A finger wobbles more than the
   simulated tracing: a letter's line is about 19px wide at WRITE_N, and the old reach covered it
   only from a line within about 4px of its middle. Now WRITE_BAND 16 (was 10), WRITE_REACH 12
