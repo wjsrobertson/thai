@@ -40,6 +40,31 @@ CREDITS = {'บรรยายไทยโดย', 'แปลโดย', 'ซั
            'ตรวจทาน', 'ซับ', 'บรรยายไทย', 'ทีมงาน', 'เรียบเรียง', 'ปรับปรุงโดย', 'ซิงค์'}
 NOT_THAI_WORD = re.compile(r'[^ก-๛]+')
 
+# Spoken forms neither TNC nor the slang lexicon has, which otherwise split into card words: เรอะ ("huh?",
+# งั้นเรอะ) came out เร|อะ, crediting เร, the note "re" (2026-12-02, docs/most-used-name-splits.md).
+SPOKEN_EXTRA = {'เรอะ'}
+
+# Foreign names and loanwords (2026-12-02, the user: เร "re (D)" near the top of Most used, "this can't be a
+# real word"): the splitter cuts a name it doesn't know into short syllables it does know, เร|เชล (Rachel),
+# เอ|มิ|ลี่ (Emily), แอน|ดี้ (Andy), คอร์|ปอ|เร|ชั่น, so เร, มิ, ซี่ and ดี้ ranked in Most used's first 450.
+# With --cards, a short piece (NAME_PIECE code points or fewer) that's no card's Thai and no slang form is
+# taken for a name's syllable, and a short card word right beside it isn't credited there (เร in เร|เชล).
+# Long ones are (อัยการ in อัยการ|อี|ดง|อุค), and so are the titles and particles that go with a name
+# (คุณ|รีส, แซม|นะ). Only beside it: a whole sentence with a name in it keeps its other words (a first try
+# dropped every short word of such a chunk, and สอน, ครู, ปลา, นก fell out of the first 1,000). Checked
+# with tools/name_splits.py.
+# A second pass catches a name all of whose pieces are card words, เซ|เร|น่า (Serena), เท|เร|ซ่า (Teresa):
+# the card words mostly beside such a piece (NAME_SHARE of their count in subs_chunks.tsv, the commonest
+# chunks) are name syllables, and a run of two of them, or of one and an unknown piece of any length
+# (เท็ด|ดี้ Teddy), is a name too.
+# Pieces that look unknown but aren't names: a sound drawn out (อืม|มม, โอ้|ววว), an interjection or swear
+# (บ้า|เอ้ย, บ้า|ชิบ, ฮ่า|ๆ) and a common misspelling (ใช่|มัย, เอา|หละ, นั่น|แห|ล่ะ).
+NAME_PIECE = 3
+NAME_SHARE = 0.5
+WITH_NAMES = {'คุณ', 'นาย', 'นาง', 'นะ', 'ครับ', 'ค่ะ', 'คะ'}
+NOT_NAMES = {'เอ้ย', 'ชิบ', 'ฉิบ', 'ฮ่า', 'ฮึ', 'มัย', 'หละ', 'แห', 'ใม', 'เปน', 'ใช'}
+DRAWN_OUT = re.compile(r'^(.)\1+$')
+
 WORD_START = re.compile('[\u0e01-\u0e2e\u0e40-\u0e44]')  # consonant or leading vowel เ แ โ ใ ไ
 MARKS_ONLY = re.compile('^[\u0e30-\u0e3a\u0e45-\u0e4e]+$')  # dependent vowels / tone marks only
 
@@ -62,6 +87,51 @@ def card_words():
         for c in d['cards']:
             if c.get('alpha') or len(c.get('words') or []) > 1 or ' ' in c['thai'].replace(' ๆ', 'ๆ'): continue
             out.add(c['thai'].replace(' ๆ', 'ๆ'))  # จริง ๆ as subtitles write it, จริงๆ (frequency.py maps it back)
+    return out
+
+def name_filter(segment):
+    """A function of a chunk's tokens (as segment, build()'s, splits it): the places of the card words in
+    it not to credit, as they're a name's syllables (above)."""
+    known = card_words() | slang_forms() | SPOKEN_EXTRA | NOT_NAMES
+    for d in json.load(open(DECKS))['decks']:
+        for c in d['cards']:
+            known.add(c['thai'].replace(' ', ''))  # a phrase card (ไม่เป็นไร) is a real piece too
+    odd = lambda t: t not in known and WORD_START.match(t) and not DRAWN_OUT.match(t)
+    piece = lambda t: len(t) <= NAME_PIECE and odd(t)
+    credited = lambda t: len(t) <= NAME_PIECE and t in known and t not in WITH_NAMES
+    def beside_piece(toks):
+        return {j for i, t in enumerate(toks) if piece(t) for j in (i - 1, i + 1)
+                if 0 <= j < len(toks) and credited(toks[j])}
+    named, seen = Counter(), Counter()
+    for line in open(HERE / 'subs_chunks.tsv', encoding='utf-8'):
+        w, _, n = line.rstrip('\n').partition('\t')
+        toks = [t for t, _ in segment(w)]
+        near = beside_piece(toks)
+        for i, t in enumerate(toks):
+            if credited(t):
+                seen[t] += int(n)
+                if i in near: named[t] += int(n)
+    syllables = {t for t in seen if seen[t] >= 50 and named[t] / seen[t] >= NAME_SHARE}
+    def uncredited(toks):
+        out = beside_piece(toks)
+        i = 0
+        while i < len(toks):  # runs of name syllables and unknown pieces
+            j = i
+            while j < len(toks) and (toks[j] in syllables or odd(toks[j])):
+                j += 1
+            run = toks[i:j]
+            n = sum(t in syllables for t in run)
+            if len(run) > 1 and (n >= 2 or (n and any(odd(t) for t in run))):
+                out.update(k for k in range(i, j) if credited(toks[k]))
+            i = max(j, i + 1)
+        return out
+    return uncredited
+
+def slang_forms():
+    out = set()
+    if SLANG.exists():
+        for e in json.load(open(SLANG)):
+            out.update(p for p in re.split(r'\s+|\.\.\.', e['thai']) if THAI.search(p))
     return out
 
 def best_split(s, logp, unk, whole=True):
@@ -100,6 +170,7 @@ def build():
     SLANG_PRIOR = 50  # pseudo-count for lexicon forms TNC lacks: used when they match, not dominant
     weight = {w: n for w, n in tnc.items() if n >= 2}
     for w in slang: weight[w] = max(weight.get(w, 0), SLANG_PRIOR)
+    for w in SPOKEN_EXTRA: weight[w] = max(weight.get(w, 0), SLANG_PRIOR)
     # A Thai word can't start with a dependent vowel or tone mark; such entries are fragments.
     weight = {w: n for w, n in weight.items()
               if len(w) <= MAX_WORD and not NOT_THAI_WORD.search(w) and WORD_START.match(w) and w != 'ๆ'}
@@ -158,6 +229,7 @@ def main():
     tnc, slang, deck_words, segment = build()
     tnc_total = sum(tnc.values())
     noise = Counter(); chunks = Counter(); words = Counter(); unknown = Counter()
+    uncredited = name_filter(segment) if CARDS else (lambda toks: ())
     entries = 0
     with open(HERE / 'th_full.txt', encoding='utf-8', errors='replace') as f:
         for line in f:
@@ -177,9 +249,12 @@ def main():
             for p in parts:
                 if p == 'ๆ': continue
                 chunks[p] += n
-                for tok, known in segment(p):
+                toks = segment(p)
+                skip = uncredited([t for t, _ in toks])
+                for i, (tok, known) in enumerate(toks):
                     if tok == 'ๆ': continue
-                    if known: words[tok] += n
+                    if i in skip: noise['name_syllables'] += n
+                    elif known: words[tok] += n
                     elif MARKS_ONLY.match(tok): noise['stray_marks'] += n
                     else: unknown[tok] += n
             entries += 1

@@ -1,7 +1,9 @@
 # Most used ranks name syllables as common words
 
-Found 2026-12-02; not fixed yet. The user, from an iPhone screenshot of Vocabulary → Most used asking
-เร "ree, re (D)": "this can't be a real word, right? what happened here?" Then: "write this issue up -
+Found 2026-12-02; **fixed the same day** by the recount (option 1 below): see "Most used: name
+syllables not counted" in docs/implementation-notes.md. The rest is the write-up as it was.
+
+The user, from an iPhone screenshot of Vocabulary → Most used asking เร "ree, re (D)": "this can't be a real word, right? what happened here?" Then: "write this issue up -
 I'll have another claude fix it, who has the files". The files are `research/freq/th_full.txt`, the
 full subtitle list (277 MB, not in the repo; `research/freq/subs.py`'s docstring says where it's from).
 

@@ -3552,6 +3552,39 @@ The user's call, on why stories stayed out of reach: "it sounds like a frequency
   by git. A run with --cards takes about 4 minutes.
 - Checked headless at 390 × 664: Most used's dialog (All 6,606), no script errors.
 
+## Most used: name syllables not counted (2026-12-02)
+
+The user, from Vocabulary → Most used asking เร "re (D)": "this can't be a real word, right? what
+happened here?" The write-up, and the user's "the most used problem is yours to fix", are in
+docs/most-used-name-splits.md. Fixed by the recount it recommends.
+
+- **Why:** subs.py splits each subtitle chunk by dictionary, so a foreign name it doesn't know comes
+  out as short syllables it does know: เร|เชล (Rachel), เอ|มิ|ลี่ (Emily), แอน|ดี้ (Andy), each crediting
+  a card word. เร was 394th of Most used, มิ 234th, ซี่ 348th, ดี้ 423rd.
+- **The rule** (`subs.py --cards`, `name_filter`):
+  - a piece of three code points or fewer that is no card's Thai (phrases too) and no slang form is
+    a name's syllable, and a short card word right beside it isn't counted (`noise['name_syllables']`);
+  - card words that are mostly beside such pieces in the commonest 20,000 chunks are name syllables,
+    so a run of two of them (เซ|เร|น่า Serena), or of one and an unknown piece of any length (เท็ด|ดี้
+    Teddy), isn't counted either;
+  - kept: long card words (อัยการ in อัยการ|อี|ดง|อุค), the titles and particles that go with a name
+    (คุณ|รีส, แซม|นะ), and pieces that are real but missing from the dictionaries: drawn-out sounds
+    (อืม|มม), interjections and swearing (บ้า|เอ้ย, บ้า|ชิบ), common misspellings (ใช่|มัย, เอา|หละ).
+  - เรอะ ("huh?", งั้นเรอะ) joins the dictionary (`SPOKEN_EXTRA`): it came out เร|อะ.
+- **A first try was too broad:** it dropped every short word of a chunk with a name piece anywhere in
+  it. Subtitle chunks are often whole sentences, so สอน, ครู, ปลา, นก and ต้น fell out of the first
+  1,000. Only the words beside a name are left out now; those words stay where they were (สอน 493 → 485).
+- **What it did** (data/frequency.json, its place in Most used): เร 394 → 1,499, มิ 234 → 692, ซี่ 348 →
+  940, ดี้ 423 → 1,649, ซ่า 687 → 2,251, เซ 507 → 1,829. 15 left the first 500 (for เดียวกัน,
+  ความรู้สึก, เช้า, ยอมรับ…), 25 the first 1,000 (for อรุณสวัสดิ์, กัปตัน, ส่วนใหญ่, วินาที…). 611,020
+  occurrences (2%) aren't counted, so `total` is 29.46M (30.07M), which moves Home's share of everyday
+  Thai a little. The rerun also took in the cards added since 2026-11-29 (6,737 → 6,751 words).
+- **รา** no longer needs `NOT_THE_WORD` in tools/frequency.py (555 → subtitle rank 2,023); the set is
+  kept, empty, for a word the rule misses.
+- **What's left:** `tools/name_splits.py` now counts only what's credited. Its suspects in Most used's
+  first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
+  next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
+
 ## Stories: Read | Listen | Build (2026-12-01)
 
 The user: "Listening to sentences and building sentences would be good to do next. It could be separate
@@ -9465,11 +9498,6 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
   the maskable safe zone. Files: 512, 192, 180 (apple-touch-icon) and a 32px favicon.
 
 ## Backlog
-
-- **Most used ranks name syllables as common words** (2026-12-02, the user: เร "re (D)" asked as if
-  common). The subtitle splitter cuts foreign names into syllables that are also card words (เร|เชล,
-  แอน|ดี้), so มิ, ซี่, ดี้, เร… sit in the first 450. The write-up, with the fixes to choose from, is in
-  docs/most-used-name-splits.md; the checker is `tools/name_splits.py`.
 
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and

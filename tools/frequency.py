@@ -64,9 +64,10 @@ def card_words():
     return words
 
 
-# Ranked, and with a card, but the rank isn't the word's: รา (mould, ขิงก็รา's card since 2026-11-28) is
-# pieces of foreign names in the subtitles (ราเชล Rachel, ราพันเซล Rapunzel), which put it at 555.
-NOT_THE_WORD = {'รา'}
+# Ranked, and with a card, but the rank isn't the word's. รา was here (2026-11-28: ราเชล Rachel and
+# ราพันเซล Rapunzel put it at 555); since 2026-12-02 subs.py --cards leaves name syllables uncounted
+# (docs/most-used-name-splits.md), which put it at 2,023, so it's empty. A word the rule misses goes here.
+NOT_THE_WORD = set()
 
 
 def main():

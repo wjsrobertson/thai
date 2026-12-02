@@ -8,6 +8,9 @@ often it comes out next to a piece that isn't a card word (a name's syllable, su
 among card words only (or alone). A word with most of its count next to such pieces is a suspect.
 Rough: a real word can sit next to a rare real word (เล็บ, ฟาร์ม and ส่งเสียง are flagged too).
 
+Since the fix (2026-12-02), subs.py --cards doesn't count a card word in a chunk it takes for a name
+(subs.name_filter), so this counts only what it still credits: what's left is what the rule misses.
+
     python3 -u tools/name_splits.py              # the suspects among Most used's first 3,000
     python3 -u tools/name_splits.py เร มิ          # the chunks that split into these words
     python3 -u tools/name_splits.py --full ...    # th_full.txt (every chunk) for subs_chunks.tsv (the top 20,000)
@@ -51,21 +54,26 @@ def main():
     import subs
     _, _, _, segment = subs.build()
     cards = subs.card_words()
-    clean, beside = Counter(), Counter()
+    uncredited = subs.name_filter(segment)
+    clean, beside, named = Counter(), Counter(), Counter()
     splits = defaultdict(Counter)  # asked word -> its chunks' splits -> count
     for chunk, n in chunks(full):
         toks = [t for t, _ in segment(chunk)]
         odd = any(t not in cards for t in toks)
+        skip = {toks[i] for i in uncredited(toks)}
         for t in set(toks):
-            if t in cards:
+            if t in skip:
+                named[t] += n  # taken for a name's syllable, so not counted (subs.py's NAME_PIECE)
+            elif t in cards:
                 (beside if odd else clean)[t] += n
             if t in asked:
-                splits[t]['|'.join(toks)] += n
+                splits[t][('(name) ' if t in skip else '') + '|'.join(toks)] += n
     src = 'th_full.txt' if full else 'subs_chunks.tsv (the top 20,000 chunks)'
     if asked:
         for w in asked:
             alone = splits[w].get(w, 0)
-            print(f'\n{w}: {sum(splits[w].values()):,} in {src}; on its own {alone:,}')
+            print(f'\n{w}: {sum(splits[w].values()):,} in {src}; on its own {alone:,}; '
+                  f'not counted, in a name {named[w]:,}')
             for k, v in splits[w].most_common(30):
                 print(f'  {v:7,}  {k}')
         return 0
