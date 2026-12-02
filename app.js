@@ -6397,7 +6397,15 @@ function storyListsChanged() {
   renderDeckButton();
   if (scope?.kind !== 'stories') return;
   const list = storyListById(scope.id.slice(8));
-  els.readingList.querySelectorAll('.reading-entry').forEach((e) => e.classList.toggle('unsaved', !!list && !list.stories.includes(e.dataset.id)));
+  const shown = [...els.readingList.querySelectorAll('.reading-entry')];
+  // One saved to the list on show (from the picker's search, or a story opened from elsewhere) is drawn
+  // in at once (2026-12-02, the user: bookmarked into My Stories, "when I closed the story dialog it was
+  // not in my stories"); a redraw drops the faded ones too, which is fine then.
+  if (list && state.view === 'reading' && list.stories.some((id) => !shown.some((e) => e.dataset.id === id))) {
+    renderReadingList();
+    return;
+  }
+  shown.forEach((e) => e.classList.toggle('unsaved', !!list && !list.stories.includes(e.dataset.id)));
 }
 
 // A list's stories, newest saved first, those still in the data.

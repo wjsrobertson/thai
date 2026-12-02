@@ -3947,7 +3947,14 @@ is fetched the first time a word opens, and the section added when it comes.
   topics, each its title, group and description; a tap closes the picker and opens the story's dialog
   (Read, Listen, Build), which closes back to Stories. The box says "Search topics and stories".
   Checked headless (`story_search.py`): "cat" lists 7, Cat Servant first; tapping it opens it; Escape
-  lands on Stories. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  lands on Stories.
+- **A story saved to the list on show appears in it** (the same day, the user: found "Please Hold" by
+  the picker's search, bookmarked it into My Stories, "however when I closed the story dialog it was not
+  in my stories"). It was saved; Stories' page, showing My stories, only faded rows taken out
+  (storyListsChanged doesn't redraw, so a removed one can be saved back with a tap) and never drew new
+  ones. Now it redraws the list when the list has a story not on the page. Checked headless
+  (`story_save2.py`): My stories showing, the picker's Topics tab, "please hold", its bookmark, Escape:
+  the list shows Please Hold above Old Friends. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
