@@ -11576,7 +11576,7 @@ function progressTryNext(known) {
   p.append(pEl('span', 'pg-try-head', 'Try next'), pEl('h2', 'pg-try-title', main.title), pEl('p', 'pg-try-why', main.why), go);
   if (rest.length) {
     const or = pEl('div', 'pg-try-or');
-    or.append(pEl('span', 'pg-try-or-head', 'Or'));
+    // No "Or" over them (2026-12-02, the user: "we don't need it"); the rule over each says enough.
     for (const s of rest.slice(0, 2)) {
       const b = pEl('button', 'pg-try-alt');
       b.type = 'button';

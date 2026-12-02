@@ -3639,7 +3639,6 @@ html.dialog-kb .modal.confirm-modal {
 .pg-try-title { margin: 4px 0 6px; font-size: calc(26px * var(--fs, 1)); line-height: 1.15; letter-spacing: -.02em; }
 .pg-try-why { margin: 0; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
 .pg-try-or { display: flex; flex-direction: column; margin-top: 16px; }
-.pg-try-or-head { margin-bottom: 4px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
 .pg-try-alt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; width: 100%; min-height: 52px; padding: 8px 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--ink); text-align: left; }
 @media (hover: hover) { .pg-try-alt:hover { background: var(--panel-2); } }
 .pg-try-alt-title { grid-column: 1; font-size: calc(16px * var(--fs, 1)); font-weight: 600; }

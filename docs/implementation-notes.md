@@ -3788,6 +3788,8 @@ wanted, but as its own feature, later).
   letter's dialog; Mark more → Vocabulary at its top; no script errors.
 - **No "Progress" title** (2026-12-02, the user: "we don't need it"): the h1 and `.pg-h1` went. As Home,
   the page opens on Try next, 12 from the top on a phone, as the other pages' top rows.
+- **No "Or" in Try next** (2026-12-02, the user: "we don't need it"): the other suggestions follow Go,
+  16 under it, each with its rule over it.
 
 ## The top of the page faded on an iPhone (2026-12-01)
 
