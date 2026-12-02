@@ -3634,6 +3634,10 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   answered, and sets its top margin to put it back (bottom margin auto), less whatever would push the
   card past where it ended. Checked headless (`sp_pin.py`): at 390 × 844 and 763 nothing moves in any
   mode; at 664 Meaning moves 13 px and Type's box 35 px, as that's all the room there is.
+  Then for every re-render of the same line asked the same way, not only the answer (the user: "Build
+  was the same"): Build's line moved 24 px as its pool of tiles lost a row. Keyed on story, line, page
+  and mode, so a new line or a mode switch is centred afresh. Checked (`sp_pinb.py`): a whole build,
+  tap by tap, then Check, holds still at 763 and 664, From English and From sound.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word

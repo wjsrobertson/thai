@@ -7889,14 +7889,15 @@ function renderStoryPractice() {
     if (kind === 'listen') parts.push(...listenCard(run, d));
     else parts.push(buildCard(run, d));
   }
-  // The middle (.sp-mid) where it was when you answered (2026-12-02, the user: on an iPhone 12 the
-  // question, speaker and Slower "should not jump"): the foot grows with the answer shown, which on a
-  // phone re-centred it higher (mobile.css). Its new top margin puts it back, as far as the room allows.
+  // The middle (.sp-mid) where it was, for as long as it's the same line asked the same way (2026-12-02,
+  // the user: on an iPhone 12 the question, speaker and Slower "should not jump"; then "Build was the
+  // same"): the foot changes height with the answer shown, or as Build's pool loses a row of tiles, which
+  // on a phone re-centred it (mobile.css). Its new top margin puts it back, as far as the room allows.
+  const key = `${run.idx}:${run.pos}:${kind}:${getPreferences()[kind === 'listen' ? 'listenMode' : 'buildMode'] || ''}`;
   const before = box.querySelector('.sp-card > .sp-mid');
-  const was = before && box.dataset.line === `${run.idx}:${run.pos}` && box.dataset.done === '0' && run.done
+  const was = before && box.dataset.line === key && !run.ended
     ? { top: before.getBoundingClientRect().top, bottom: box.querySelector('.sp-card').getBoundingClientRect().bottom } : null;
-  box.dataset.line = `${run.idx}:${run.pos}`;
-  box.dataset.done = run.done ? '1' : '0';
+  box.dataset.line = key;
   box.replaceChildren(...parts);
   const mid = was && box.querySelector('.sp-card > .sp-mid');
   if (mid) {
