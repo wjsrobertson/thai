@@ -3815,7 +3815,9 @@ wanted, but as its own feature, later).
 
 ## A noun's classifier in the word dialog (2026-12-02)
 
-The user: "Let's add classifiers to the word page for nouns". Under the word's Tones, **Classifier**
+The user: "Let's add classifiers to the word page for nouns". Under the word's buttons, above its Tones
+(it was under them at first; on a computer the Tones open with a syllable's rule, which left it out of
+sight below: "I just opened tree/plant and I don't see it"), **Classifier**
 (or Classifiers, for the 30 or so nouns with two, ปากกา's ด้าม and แท่ง): the classifier, which opens
 its own dialog (‹ back to the word), what it counts, the counted phrase (ช้อนสี่คัน, four spoons) with ▶,
 and any alternative or note, as the classifier dialog's examples (clfSection). data/classifiers.json

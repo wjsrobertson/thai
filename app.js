@@ -8406,10 +8406,10 @@ function showWordPop(anchor, card) {
   const topics = topicsSection(card, key);
   popEnter(() => showWordPop(anchor, card));
   const clf = clfData && clfSection(card);
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[tones?.el, clf, context, topics].filter(Boolean));
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, context, topics].filter(Boolean));
   if (!clfData && !card.alpha && !card.time) loadClf().then(() => { // fetched the first time a word opens
     const sec = clfData && wordModalShows(card) && clfSection(card);
-    if (sec) (tones?.el || actions).after(sec);
+    if (sec) actions.after(sec);
   });
   showWordModal();
   els.wordModalBody.scrollTop = 0;
@@ -8418,8 +8418,9 @@ function showWordPop(anchor, card) {
   els.wordModalClose.focus({ preventScroll: true });
 }
 
-// A noun's classifier, under its tones (2026-12-02, the user: "add classifiers to the word page for
-// nouns"): each classifier data/classifiers.json counts it with (a few nouns have two: ปากกา แท่ง and
+// A noun's classifier, under its buttons (2026-12-02, the user: "add classifiers to the word page for
+// nouns"; it was under the Tones, which a computer shows open, a syllable's rule and all, so it was out
+// of sight below them: "I just opened tree/plant and I don't see it"): each classifier data/classifiers.json counts it with (a few nouns have two: ปากกา แท่ง and
 // ด้าม), as the classifier's dialog shows its examples (clfNounRow), with the classifier in place of the
 // noun: it opens the classifier's dialog (‹ back here), then what it counts, the counted phrase with ▶,
 // and any alternative or note. By the noun's `cards` (tools/classifiers.py), not its Thai alone: หนัง
