@@ -3695,9 +3695,6 @@ html.dialog-kb .modal.confirm-modal {
 .sp-dots i.now { background: var(--ink); }
 .sp-modes { display: flex; width: 100%; }
 .sp-modes .seg-btn { flex: 1; min-height: 36px; font-size: calc(15px * var(--fs, 1)); }
-.sp-said { border-left: 2px solid var(--border); padding: 2px 0 2px 10px; }
-.sp-said-th { color: var(--ink); opacity: .8; font-size: calc(19px * var(--fs, 1)); line-height: 1.45; }
-.sp-said-en { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .sp-card { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
 .sp-play-row { display: flex; align-items: center; gap: 12px; }
 .sp-play-row .sp-q { flex: 1; min-width: 0; text-align: center; } /* centred between play and Slower (2026-12-01, the user: "it looks askew as-is") */

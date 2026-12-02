@@ -3936,7 +3936,10 @@ is fetched the first time a word opens, and the section added when it comes.
   Totals: of 3,275 countable nouns, 2,484 a classifier, 388 counted by themselves, 403 none (102
   unsure; the rest not really nouns, measured not counted, named one-offs). tools/nouns.py `rules` now
   drops a stale key (a card whose English changed). Checked headless (`clf_parts.py`): กระจกหน้ารถ บาน,
-  ระบบนิเวศ ระบบ (once, though in both its examples and `more`), ขิง แง่ง, ควาย ตัว, พ่อ คน. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  ระบบนิเวศ ระบบ (once, though in both its examples and `more`), ขิง แง่ง, ควาย ตัว, พ่อ คน.
+- **Listen: no previous line** (2026-12-02, the user: "on stories listen page - we do not need to have the
+  previous line displayed - please remove it"). listenCard returns the card alone; `.sp-said` went. The
+  card takes the room it left (the page fills the screen on a phone). Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it

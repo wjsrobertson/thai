@@ -7989,15 +7989,8 @@ function practiceReveal(run, d, line, { english = true, thai = true } = {}) {
 function listenCard(run, d) {
   const line = d.passage[run.lines[run.pos]];
   const mode = getPreferences().listenMode || 'meaning';
-  // The line before it, as said: the conversation's thread. Two till 2026-12-01, when the answered card
-  // ran under a phone's tab bar (the user's screenshot: "is it possible to make it a bit more compact").
-  const said = run.lines.slice(Math.max(0, run.pos - 1), run.pos).map((i) => {
-    const s = popEl('div', 'sp-said');
-    const th = popEl('div', 'sp-said-th', sentenceText(d.passage[i].th));
-    th.lang = 'th';
-    s.append(th, popEl('div', 'sp-said-en', d.passage[i].en));
-    return s;
-  });
+  // No line before it (2026-12-02, the user: "we do not need to have the previous line displayed"; it
+  // was one, as said, for the conversation's thread, two till 2026-12-01).
   const card = popEl('div', 'sp-card');
   const top = popEl('div', 'sp-play-row');
   const slow = popEl('button', 'sp-chip', 'Slower');
@@ -8087,7 +8080,7 @@ function listenCard(run, d) {
     card.append(row);
   }
   if (run.done) card.append(...practiceReveal(run, d, line, { english: !(mode === 'meaning' || (mode === 'gap' && !gap)), thai: !(mode === 'gap' && gap) }));
-  return [...said, card];
+  return [card];
 }
 
 function listenPick(i) {
