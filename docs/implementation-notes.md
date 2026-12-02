@@ -4153,6 +4153,12 @@ look too much like clickable buttons and 'how it went' or 'next line' aren't the
 - Checked headless (`listen_answered_probe.py`, Black and Light, 390 × 664 and 844, Meaning and Gap,
   a wrong pick): each option the same height before and after answering (52, 58); Next line › ends at 577
   with the tab bar at 608 (664 tall), as before; no sideways scroll; no script errors.
+- **Then, the same day** (the user: "add the chevron to the 'check' button on Build", "remove the
+  horizontal line separator between the right/wrong answers and the text and next line button section
+  in listen"): Check › (nextChev, shared with Next line); Listen's card is `.sp-card.sp-listen`, and its
+  `.sp-reveal` has no border-top (Build's keeps its rule, under the tiles). Checked headless
+  (`check_chev_probe.py`, 390 × 664): Listen's rule 0px, Next line › still ends at 577; Check › 48 tall,
+  disabled till the tiles are placed; no script errors.
 
 ## Progress's letter tiles: a lighter wash and a coloured edge (2026-12-02)
 

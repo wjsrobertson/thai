@@ -3747,6 +3747,7 @@ html.dialog-kb .modal.confirm-modal {
 .sp-gap.filled { border-bottom-color: transparent; }
 .sp-reveal { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 1px solid var(--border); text-align: center; }
 .sp-reveal p { margin: 0; }
+.sp-listen .sp-reveal { border-top: 0; } /* Listen's: no rule between the answers and the line (2026-12-02, the user's call); Build keeps its, under the tiles */
 .sp-tr { color: var(--accent); font-style: italic; font-size: calc(16px * var(--fs, 1)); }
 .sp-en { font-size: calc(16px * var(--fs, 1)); }
 .sp-next { width: 100%; min-height: 48px; background: var(--accent); border: 1px solid var(--accent); border-radius: 10px; color: var(--on-accent); font: inherit; font-size: calc(17px * var(--fs, 1)); font-weight: 600; cursor: pointer; }

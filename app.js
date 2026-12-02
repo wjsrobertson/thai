@@ -8159,17 +8159,22 @@ function practicePlayButton() {
 // The line in full once answered: its Thai (words tappable), transliteration and English, and Next.
 // `thai` off where the line's Thai is on the card already (Gap's, filled in); `english` off where it is
 // (Meaning's right answer, Build's prompt): once on a phone's screen is enough (2026-12-01).
+// A › in the button that goes on (2026-12-02, the user: "'how it went' or 'next line' aren't the obvious
+// next step... add a > icon of some sort to the inside"; then Build's Check too), as the app's other ways
+// on (Try next's, the lists' rows).
+function nextChev() {
+  const chev = popEl('span', 'sp-next-chev', '›');
+  chev.setAttribute('aria-hidden', 'true');
+  return chev;
+}
+
 function practiceReveal(run, d, line, { english = true, thai = true } = {}) {
   const box = popEl('div', 'sp-reveal');
   if (thai) box.append(practiceThai(d, line));
   box.append(popEl('p', 'sp-tr', practiceTranslit(d, line)));
   if (english) box.append(popEl('p', 'sp-en', line.en));
   const next = popEl('button', 'sp-next', run.pos + 1 < run.lines.length ? 'Next line' : 'How it went');
-  // A › in it (2026-12-02, the user: "'how it went' or 'next line' aren't the obvious next step... add a >
-  // icon of some sort to the inside"), as the app's other ways on (Try next's, the lists' rows).
-  const chev = popEl('span', 'sp-next-chev', '›');
-  chev.setAttribute('aria-hidden', 'true');
-  next.append(chev);
+  next.append(nextChev());
   next.type = 'button';
   next.addEventListener('click', practiceNext);
   return [box, next];
@@ -8180,7 +8185,7 @@ function listenCard(run, d) {
   const mode = getPreferences().listenMode || 'meaning';
   // No line before it (2026-12-02, the user: "we do not need to have the previous line displayed"; it
   // was one, as said, for the conversation's thread, two till 2026-12-01).
-  const card = popEl('div', 'sp-card');
+  const card = popEl('div', 'sp-card sp-listen');
   const top = popEl('div', 'sp-play-row');
   const slow = popEl('button', 'sp-chip', 'Slower');
   slow.type = 'button';
@@ -8327,6 +8332,7 @@ function buildCard(run, d) {
   const btns = popEl('div', 'sp-btns sp-btns-play'); // the app's speaker, where "Hear it" was (2026-12-02)
   btns.append(practicePlayButton());
   const check = popEl('button', 'sp-next sp-check', 'Check');
+  check.append(nextChev());
   check.type = 'button';
   check.disabled = run.placed.length < run.q.tiles.length;
   check.addEventListener('click', buildCheck);
