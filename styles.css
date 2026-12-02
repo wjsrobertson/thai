@@ -2685,6 +2685,12 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .clf-play { flex: none; }
 .clf-extra { margin: 2px 0 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.4; }
 .clf-alt { color: var(--ink); }
+/* A noun's classifier in the word dialog, a line each (clfSection, 2026-12-02): "Classifier", the
+   classifier in the accent (it opens its dialog), the counted phrase, ▶ at the end. */
+.pop-clf { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px; padding: 6px 0; border-top: 1px solid var(--border); }
+.pop-clf-label { color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+.pop-clf-link { padding: 0 2px; color: var(--accent); font-size: calc(20px * var(--fs, 1)); }
+.pop-clf-phrase { min-width: 0; overflow: hidden; color: var(--ink); font-size: calc(16px * var(--fs, 1)); white-space: nowrap; text-overflow: ellipsis; }
 .clf-tap { border-radius: 6px; cursor: pointer; }
 .clf-tap:hover, .clf-tap:focus-visible { background: var(--panel-2); outline: none; }
 .clf-count { margin: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: center; font-variant-numeric: tabular-nums; } /* Quiz's score */

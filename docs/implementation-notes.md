@@ -3822,6 +3822,11 @@ sight below: "I just opened tree/plant and I don't see it"), **Classifier**
 its own dialog (‹ back to the word), what it counts, the counted phrase (ช้อนสี่คัน, four spoons) with ▶,
 and any alternative or note, as the classifier dialog's examples (clfSection). data/classifiers.json
 is fetched the first time a word opens, and the section added when it comes.
+- **A line each** (the same day, the user: "keep classifiers where it is and make it a one liner with a
+  link and speaker"): "Classifier", the classifier in the accent (opens its dialog; what it counts on
+  hover), the counted phrase, ▶. What it counts, the transliteration, the English and any note are in
+  the classifier's dialog. Sized to fit 390 at Larger: ต้นไม้'s two lines (ต้น, กระถาง) whole, a longer
+  phrase cut with … (its English on hover). It stays above the Tones (1.0.468's place).
 
 - **Which cards:** by each noun's `cards` (tools/classifiers.py), not its Thai alone, which gave the
   wrong sense: Materials' หนัง "leather" would have been counted in films (เรื่อง), แก้ว "glass (the

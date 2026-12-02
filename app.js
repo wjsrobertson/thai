@@ -8422,32 +8422,25 @@ function showWordPop(anchor, card) {
   els.wordModalClose.focus({ preventScroll: true });
 }
 
-// A noun's classifier, under its buttons (2026-12-02, the user: "add classifiers to the word page for
-// nouns"; it was under the Tones, which a computer shows open, a syllable's rule and all, so it was out
-// of sight below them: "I just opened tree/plant and I don't see it"): each classifier data/classifiers.json counts it with (a few nouns have two: ปากกา แท่ง and
-// ด้าม), as the classifier's dialog shows its examples (clfNounRow), with the classifier in place of the
-// noun: it opens the classifier's dialog (‹ back here), then what it counts, the counted phrase with ▶,
-// and any alternative or note. By the noun's `cards` (tools/classifiers.py), not its Thai alone: หนัง
-// "leather" isn't counted in films (เรื่อง), nor a classifier's own card by itself; 203 word cards.
+// A noun's classifier, under its buttons, a line each (2026-12-02, the user: "add classifiers to the word
+// page for nouns", then "make it a one liner with a link and speaker"; it was a block as the classifier
+// dialog's examples, what it counts, the phrase's transliteration and English, any note): "Classifier",
+// the classifier, which opens its dialog (what it counts on hover; ‹ back here), the counted phrase
+// (ต้นไม้สามต้น) and its ▶. A few nouns have two (ต้นไม้: ต้น and กระถาง), a line each. By the noun's
+// `cards` (tools/classifiers.py), not its Thai alone: หนัง "leather" isn't counted in films (เรื่อง),
+// nor a classifier's own card by itself; 203 word cards.
 function clfSection(card) {
   const key = cardKey(card);
   const hits = clfData.classifiers.flatMap((c) => c.nouns.filter((n) => n.cards?.includes(key)));
   if (!hits.length) return null;
-  const box = popEl('div', 'pop-topics clf-pop-examples pop-clf');
-  box.append(popEl('div', 'tones-head', hits.length > 1 ? 'Classifiers' : 'Classifier'));
-  for (const n of hits) {
-    const row = clfEl('div', 'clf-noun');
-    const head = clfEl('div', 'clf-noun-head');
-    head.append(clfLink(n.clf, 'clf-noun-th'), clfEl('span', 'clf-noun-en', `counts ${n.clf.counts}`));
-    const say = clfEl('div', 'clf-noun-say');
-    const ph = clfEl('div', 'clf-phrase');
-    ph.append(clfThai('span', 'clf-phrase-th', n.phrase), clfEl('span', 'clf-phrase-tr', `${n.phraseTranslit} \u00b7 ${n.phraseEnglish}`));
-    say.append(ph, clfPlay(n.phrase, `Play ${n.phrase}`));
-    row.append(head, say);
-    const extra = clfExtra(n);
-    if (extra) row.append(extra);
-    box.append(row);
-  }
+  const box = popEl('div', 'pop-clf');
+  hits.forEach((n, i) => {
+    const link = clfLink(n.clf, 'pop-clf-link');
+    link.title = `${n.clf.thai}: counts ${n.clf.counts}`;
+    const phrase = clfThai('span', 'pop-clf-phrase', n.phrase);
+    phrase.title = n.phraseEnglish;
+    box.append(popEl('span', 'pop-clf-label', i ? '' : hits.length > 1 ? 'Classifiers' : 'Classifier'), link, phrase, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
+  });
   preloadClf(hits.map((n) => n.phrase));
   return box;
 }
