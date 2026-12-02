@@ -4087,6 +4087,31 @@ actions and the done button is out of the way / out of user focus". "‹ Done" s
 - Checked headless (`vfinish_probe.py`) at 390 × 664 (Larger and Largest text) and 1280 × 800: Colors run
   to its end (19 answered), Done at 375–423 of 664, the run gone and the tree shown after, no script errors.
 
+## Recognition counts as a right answer (2026-12-02)
+
+The user, on Progress's Alphabet: 0 of the consonants solid after going through them all right, some
+several times, and some tiles gone from red to "a shitty brown/yellow". Asked what counts as solid: an
+item's stability of 21 days or more (PROGRESS_SOLID), Thai → English; the brown is Young (7–21 days),
+`--hard` at 40% on the panel. Simulated on the defaults, a card right in Recognition every time it came
+due took 17 answers and about 4½ months to be solid. The user: "4.5 months is way too long", then "why
+does it count as hard at all? it is ridiculous is it not?", then "ok count as good, keep the same-day rule".
+
+- **Why it was slow:** a right pick counted as Hard (2026-10-06, "Changes to plain FSRS"), and Hard caps
+  each gap at 1.2× the last, or a day more. That cap was meant for "only just"; on every right pick, a
+  card hardly grew. For the Alphabet, recognising the letter is the skill itself, and its picks now have
+  look-alikes in them (the next section).
+- **Now** (scheduleItem): a right pick (`mc`: Recognition, and Type's Listen, which goes as Recognition
+  does) is FSRS Good. Kept: a new card's first wait is Settings' "Recognised: first wait" (1 day), so
+  the first check is still the next day; a right repeat on the same study day changes nothing, and a
+  miss that day still lowers it. Existing cards keep their stability and grow as Good from the next
+  right answer on a later day.
+- **Checked** with the real scheduleItem (cut out of app.js in Node, settings at their defaults):
+  Recognition right each time due: waits 1 → 4 → 14 → 43 days, Young after 3 answers (day 5), solid
+  after 4 (day 19); Recall graded Easy: 3 → 11 → 34, solid after 3 (day 14). A same-day right repeat:
+  stability 3.878 stays 3.878; a same-day miss: 1.943. A card at 3, right 30 days later: 35.7, solid in
+  one answer (a success after a long gap counts for much more, as in plain FSRS).
+- **Not changed:** the Young colour; the user only asked what it was.
+
 ## The Alphabet's Recognition: look-alikes as the wrong answers (2026-12-02)
 
 The user: "some letters have lookalikes that are easy to confuse - do dek, do dau, koh khun etc. paw
@@ -8282,7 +8307,8 @@ success, so even a new word rated Hard every time went 3 → 5 → 7 → 10 → 
 - **Hard means "only just":** the interval is at most 1.2× the last gap, and at least a day more
   than it. The last gap is the interval the item was given, or the time since its last review if
   longer (reviewed late). S is lowered to match, so later reviews start from it too.
-- **A correct multiple-choice answer is scheduled as Hard** (`scheduleItem(…, { mc })`, from
+- **A correct multiple-choice answer is scheduled as Hard** (Good since 2026-12-02: "Recognition
+  counts as a right answer") (`scheduleItem(…, { mc })`, from
   `gradeItem`'s `mode`). That covers Flashcards Test mode and Review's first goes. Picking from
   three is recognition, so the first real recall check is the next day, not in 3.
 - **Same-day repeats don't lengthen the gap.** On the same study day, the short-term update can

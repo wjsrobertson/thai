@@ -514,7 +514,8 @@ function setSettings(patch) {
 // changes made 2026-10-06 because the defaults felt far too long for a beginner (scheduleItem,
 // gradeItem):
 //  - Hard means "only just": the next gap is at most 1.2× the last one, and at least a day longer.
-//  - A correct multiple-choice answer counts as Hard: recognition is weaker evidence than recall.
+//  - A correct multiple-choice answer counted as Hard (recognition is weaker evidence than recall)
+//    till 2026-12-02; now Good, but a new item's first wait is Settings' Recognised (scheduleItem).
 //  - Answers repeated on the same study day don't lengthen the gap; only the first one each day
 //    does. Misses on the same day still shorten it.
 
@@ -552,16 +553,22 @@ function fsrsForgetS(d, s, r) {
 }
 
 // The item after grading it g (1 Again, 2 Hard, 3 Good, 4 Easy) at `now`. Pure: doesn't save.
-// `mc`: a multiple-choice answer. A correct one is scheduled as Hard (picking from three is
-// recognition, weaker evidence than recall), and on the same day leaves the item as it was.
+// `mc`: a multiple-choice answer (Recognition; Type's Listen). A correct one is Good, but a new item's
+// first wait is Settings' Recognised (waitHardDays, 1 day), so the first check is the next day; on the
+// same day it leaves the item as it was. Till 2026-12-02 it was Hard, which caps each gap at 1.2× the
+// last: a letter right every time it came up took 17 reviews and 4½ months to be solid (Progress). The
+// user: "4.5 months is way too long", "why does it count as hard at all? it is ridiculous". As Good:
+// waits of 1 → 4 → 14 → 43 days, solid after 4 right answers on 4 days (day 19). The same-day rule kept
+// (the user: "count as good, keep the same-day rule").
 function scheduleItem(prev, grade, now, { mc = false } = {}) {
   const it = { ...(prev || {}) };
   const retention = getSettings().retention;
-  const g = mc && grade > 2 ? 2 : grade;
+  const g = grade;
   if (it.s == null) {
     // A new item: Hard and Easy (FSRS Good) start from Settings → Review's first waits, as the
     // stability whose interval is that many days; FSRS grows it from there. Others: FSRS's own.
-    const first = { 2: getSettings().waitHardDays, 3: getSettings().waitEasyDays }[g];
+    // A right pick in Recognition starts from the Recognised wait (waitHardDays), as when it was Hard.
+    const first = mc && g > 1 ? getSettings().waitHardDays : { 2: getSettings().waitHardDays, 3: getSettings().waitEasyDays }[g];
     it.s = first ? first / fsrsInterval(1, retention) : FSRS_W[g - 1];
     it.d = fsrsInitD(g);
   } else {
@@ -1456,7 +1463,8 @@ function renderAutoBadges() {
 }
 
 // Recognition answers ('good' or 'again') update the same items as Recall: right counts as FSRS
-// Hard (gradeItem's mode 'mc'), wrong as FSRS Again (1: Recall's Hard since 2026-11-28).
+// Good (gradeItem's mode 'mc': Hard till 2026-12-02; a new card's first wait is still Recognised's),
+// wrong as FSRS Again (1: Recall's Hard since 2026-11-28).
 function saveDeckRating(c, rating) {
   const deckId = flashScope()?.deckOf.get(c.key)?.id || state.currentDeckId; // the card's own topic
   const it = gradeItem(c.key, state.direction, rating === 'again' ? 1 : 3, { mode: 'mc', deckId });
@@ -5691,7 +5699,8 @@ function handleLearnPick(btn, isCorrect) {
 // - then on as Recognition goes: its pauses (a right answer with a note gets the longer one, to
 //   read it), and a miss back a few cards later (requeueRecognition).
 // Progress (the user's call): English → Thai is a recall (right is Easy, wrong Hard: FSRS 3 and 1), Listen
-// as Recognition counts it (right is Hard: spelling what you hear isn't knowing its meaning),
+// as Recognition counts it (spelling what you hear isn't knowing its meaning; right was Hard, Good
+// since 2026-12-02 as Recognition's),
 // Thai → English nothing, since copying a word says nothing of what it means.
 const TYPE_PLACEHOLDER = { 'th-en': 'Type the Thai', 'en-th': 'Type it in Thai', listen: 'Type what you hear' };
 

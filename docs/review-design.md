@@ -26,8 +26,9 @@ four phases; implementation details go in `implementation-notes.md` as each phas
   words you add all show up.
 - **No personal notes field:** the user didn't want one.
 - **2026-10-06: shorter intervals for a beginner.** Three changes to plain FSRS: Hard caps the next
-  gap at 1.2× the last one (at least +1 day), a correct multiple-choice answer counts as Hard, and
-  answers repeated on the same day don't lengthen the gap. See "Changes to plain FSRS" in
+  gap at 1.2× the last one (at least +1 day), a correct multiple-choice answer counts as Hard (as
+  Good since 2026-12-02: see "Recognition counts as a right answer" in `implementation-notes.md`),
+  and answers repeated on the same day don't lengthen the gap. See "Changes to plain FSRS" in
   `implementation-notes.md`.
 - **2026-10-07: Review is only the words you add.** Automatic adding and "New cards per day" were
   removed.
