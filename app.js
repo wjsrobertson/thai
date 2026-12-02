@@ -8405,13 +8405,49 @@ function showWordPop(anchor, card) {
   const context = contextSection(card);
   const topics = topicsSection(card, key);
   popEnter(() => showWordPop(anchor, card));
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[tones?.el, context, topics].filter(Boolean));
+  const clf = clfData && clfSection(card);
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[tones?.el, clf, context, topics].filter(Boolean));
+  if (!clfData && !card.alpha && !card.time) loadClf().then(() => { // fetched the first time a word opens
+    const sec = clfData && wordModalShows(card) && clfSection(card);
+    if (sec) (tones?.el || actions).after(sec);
+  });
   showWordModal();
   els.wordModalBody.scrollTop = 0;
   fitPopWord(big);
   tones?.shown();
   els.wordModalClose.focus({ preventScroll: true });
 }
+
+// A noun's classifier, under its tones (2026-12-02, the user: "add classifiers to the word page for
+// nouns"): each classifier data/classifiers.json counts it with (a few nouns have two: ปากกา แท่ง and
+// ด้าม), as the classifier's dialog shows its examples (clfNounRow), with the classifier in place of the
+// noun: it opens the classifier's dialog (‹ back here), then what it counts, the counted phrase with ▶,
+// and any alternative or note. By the noun's `cards` (tools/classifiers.py), not its Thai alone: หนัง
+// "leather" isn't counted in films (เรื่อง), nor a classifier's own card by itself; 203 word cards.
+function clfSection(card) {
+  const key = cardKey(card);
+  const hits = clfData.classifiers.flatMap((c) => c.nouns.filter((n) => n.cards?.includes(key)));
+  if (!hits.length) return null;
+  const box = popEl('div', 'pop-topics clf-pop-examples pop-clf');
+  box.append(popEl('div', 'tones-head', hits.length > 1 ? 'Classifiers' : 'Classifier'));
+  for (const n of hits) {
+    const row = clfEl('div', 'clf-noun');
+    const head = clfEl('div', 'clf-noun-head');
+    head.append(clfLink(n.clf, 'clf-noun-th'), clfEl('span', 'clf-noun-en', `counts ${n.clf.counts}`));
+    const say = clfEl('div', 'clf-noun-say');
+    const ph = clfEl('div', 'clf-phrase');
+    ph.append(clfThai('span', 'clf-phrase-th', n.phrase), clfEl('span', 'clf-phrase-tr', `${n.phraseTranslit} \u00b7 ${n.phraseEnglish}`));
+    say.append(ph, clfPlay(n.phrase, `Play ${n.phrase}`));
+    row.append(head, say);
+    const extra = clfExtra(n);
+    if (extra) row.append(extra);
+    box.append(row);
+  }
+  preloadClf(hits.map((n) => n.phrase));
+  return box;
+}
+// The word dialog still on this card (an async addition's check).
+const wordModalShows = (card) => !els.wordModal.hidden && els.wordModalBody.querySelector('.pop-word')?.textContent === card.thai && !els.wordModalBody.querySelector('.pop-clf');
 
 // On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
 // leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.

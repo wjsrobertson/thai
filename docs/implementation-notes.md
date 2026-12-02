@@ -3813,6 +3813,26 @@ wanted, but as its own feature, later).
     went to the page last on.
   Checked headless (`home_links.py`): each lands where it says, at the top; no script errors.
 
+## A noun's classifier in the word dialog (2026-12-02)
+
+The user: "Let's add classifiers to the word page for nouns". Under the word's Tones, **Classifier**
+(or Classifiers, for the 30 or so nouns with two, ปากกา's ด้าม and แท่ง): the classifier, which opens
+its own dialog (‹ back to the word), what it counts, the counted phrase (ช้อนสี่คัน, four spoons) with ▶,
+and any alternative or note, as the classifier dialog's examples (clfSection). data/classifiers.json
+is fetched the first time a word opens, and the section added when it comes.
+
+- **Which cards:** by each noun's `cards` (tools/classifiers.py), not its Thai alone, which gave the
+  wrong sense: Materials' หนัง "leather" would have been counted in films (เรื่อง), แก้ว "glass (the
+  material)" in ใบ. A card is the noun when its English shares a word with the noun's ("car /
+  vehicle", "cars"; plurals made singular), or it's in SAME (checked by hand: "airplane" for "planes",
+  "food" for "meals"); never a classifier's own card ("(classifier) …"), a Script topic's (its English
+  a spelling rule), or one in DIFFERENT (checked: slang and other senses, นม "breast", ชา "numb").
+  `check` prints any new card with a noun's Thai that's in neither list, to decide. 203 word cards
+  across 237 of the 248 nouns; the other 11 have no word card of that sense (แก้ว the drinking glass).
+- Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
+  classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
+  all (the word was opened from Words' list); no script errors.
+
 ## The top of the page faded on an iPhone (2026-12-01)
 
 The user, with a screenshot of Home on their iPhone: "the very top of this page is faded black. It
