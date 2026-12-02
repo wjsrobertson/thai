@@ -7942,7 +7942,7 @@ function renderStoryPractice() {
     if (kind === 'listen') parts.push(...listenCard(run, d));
     else parts.push(buildCard(run, d));
   }
-  // The middle (.sp-mid: Meaning's speaker, question and Slower; Gap's line; Build's line) stays at one
+  // The middle (.sp-mid: Gap's line, Type's box, Build's line; Meaning's play row is at the top) stays at one
   // height, its offset into the card kept from the last time it was drawn, for as long as you're on
   // Listen or Build asked the same way (2026-12-02, the user: on an iPhone 12 the question, speaker and
   // Slower "should not jump"; then "Build was the same"; then, as lines and stories change, answers on
@@ -8056,10 +8056,11 @@ function listenCard(run, d) {
   top.append(practicePlayButton(), popEl('p', 'sp-q', asked), slow);
   card.append(top);
   // On a phone the card fills the screen (mobile.css): .sp-mid takes the middle of it, the answers below
-  // at its foot. Meaning's middle is the play row; Gap's the line; Type's the box (2026-12-01).
-  if (mode === 'meaning' || (mode === 'gap' && !gap)) top.classList.add('sp-mid');
+  // at its foot. Gap's middle is the line; Type's the box (2026-12-01). Meaning's play row stays at the
+  // card's top, its answers at the foot (.sp-foot), so nothing moves as answers wrap or don't (2026-12-02,
+  // the user's pick: "pin to top of card sounds good"; it was the middle, kept at one height).
   if (mode === 'meaning' || (mode === 'gap' && !gap)) {
-    const opts = popEl('div', 'learn-pills sp-options' + (run.done ? ' locked' : ''));
+    const opts = popEl('div', 'learn-pills sp-options sp-foot' + (run.done ? ' locked' : ''));
     run.q.meaning.forEach((en, i) => {
       if (run.done && en !== line.en && i !== run.picked) return; // answered: only yours and the right one
       const b = popEl('button', 'learn-pill', en);

@@ -577,6 +577,7 @@ html.modal-open body { overflow: clip; }
 .story-practice:not([hidden]) { flex: 1 0 auto; width: 100%; }
 .story-practice .sp-card { flex: 1 0 auto; }
 .story-practice .sp-card > .sp-mid { margin-block: auto; }
+.story-practice .sp-card > .sp-foot { margin-top: auto; } /* Meaning's answers at the foot, its play row at the top (2026-12-02) */
 .story-practice .sp-card:has(.sp-type-box:focus) > .sp-mid { margin-block: 0 auto; }
 .story-practice .sp-end { justify-content: center; }
 

@@ -3962,7 +3962,13 @@ is fetched the first time a word opens, and the section added when it comes.
   back on every draw, as far as the card has room; if it has to move up for a tall answered card, it
   stays there, so it moves rarely and only up. Checked headless (`sp_steady.py`, 8 lines across stories,
   answered and not, two-line answers among them): at 390 × 763 it moved once (324 → 300) and held; at
-  664 three times, up, never back. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  664 three times, up, never back.
+  Then Meaning's play row **pinned to the card's top** (the user's pick, offered as the way to never move:
+  "pin to top of card sounds good"): it's no longer the middle (.sp-mid), and its answers are the foot
+  (.sp-foot, margin-top auto, mobile.css), the reveal and Next line under them. Gap's line, Type's box
+  and Build's line stay the kept middle. Checked (`sp_steady.py`): the row at 211 on every line and
+  story at 763 and 664, two-line answers or not; once at 664 the page scrolled 17px to show Next line
+  under a long answered card. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
