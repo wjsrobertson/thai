@@ -3526,7 +3526,6 @@ html.dialog-kb .modal.confirm-modal {
    phone. Charts are SVG drawn at their box's size (progressFig); colours are the theme's. */
 /* Home since the same day: its rules (.home-only) are Home's. */
 .progress { max-width: var(--page-width); margin: 0 auto; }
-.pg-h1 { margin: 0 0 16px; font-size: calc(30px * var(--fs, 1)); line-height: 1.1; letter-spacing: -.02em; }
 .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 @media (min-width: 900px) { .pg-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pg-wide { grid-column: 1 / -1; } }
 .pg-panel { display: flex; flex-direction: column; min-width: 0; padding: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }

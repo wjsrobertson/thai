@@ -3786,6 +3786,8 @@ wanted, but as its own feature, later).
   Largest), 1280 × 800, empty, and in Light: eight panels, no sideways scroll, nothing over a panel's edge;
   a slipping word's dialog and Escape back to Progress; Practise these → Flashcards on Slipping words; a
   letter's dialog; Mark more → Vocabulary at its top; no script errors.
+- **No "Progress" title** (2026-12-02, the user: "we don't need it"): the h1 and `.pg-h1` went. As Home,
+  the page opens on Try next, 12 from the top on a phone, as the other pages' top rows.
 
 ## The top of the page faded on an iPhone (2026-12-01)
 
