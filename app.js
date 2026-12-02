@@ -5512,14 +5512,11 @@ function distractorPool(card) {
 }
 
 // Tone and Sound Pairs words list their partners (decks.json `partners`: card keys of the same set,
-// in that topic). Recognition offers them as the wrong answers (the user's request, 2026-10-08).
-// The card's own topic in scope comes first; on Everything or a category, where the card may come
-// from another topic, every pair topic's partners for it.
+// in that topic), and the colours (2026-12-02). Recognition offers them as the wrong answers (the
+// user's request, 2026-10-08). The card's own topic in scope comes first; on Everything or a category,
+// where the card may come from another topic, every topic's partners for it.
 let partnerIndex = null;
-function partnersOf(card) {
-  const deck = flashScope()?.deckOf.get(card.key);
-  const own = deck?.cards.find((c) => c.partners && cardKey(c) === card.key)?.partners;
-  if (own) return own;
+function allPartners() {
   if (!partnerIndex) {
     partnerIndex = new Map();
     for (const d of state.decks) {
@@ -5530,7 +5527,12 @@ function partnersOf(card) {
       }
     }
   }
-  return partnerIndex.get(card.key) || [];
+  return partnerIndex;
+}
+function partnersOf(card) {
+  const deck = flashScope()?.deckOf.get(card.key);
+  const own = deck?.cards.find((c) => c.partners && cardKey(c) === card.key)?.partners;
+  return own || allPartners().get(card.key) || [];
 }
 
 // What a Recognition answer says: the Thai, or the English; a Read the Tone syllable's, its tone.
@@ -5573,7 +5575,13 @@ function buildLearnTrial(card, deckCards, seenOverride) {
   const distractors = partners.length ? pick(partners, Math.min(2, partners.length)) : [];
   if (distractors.length < 2) {
     const others = deckCards.filter((d) => d.key !== card.key && audible(d) && !distractors.some((x) => x.key === d.key));
-    distractors.push(...pick(others, 2 - distractors.length));
+    // Not a stray from a set whose cards always show two of each other (a colour's options are three
+    // colours): one beside other words couldn't be the answer (2026-12-02, found with the colours:
+    // "slippery" with "white" and "yellow"). Unless that leaves too few. Not the Alphabet's letters,
+    // whose look-alike groups take in most of them.
+    const loose = card.alpha ? others : others.filter((d) => (allPartners().get(d.key) || []).length < 2);
+    const need = 2 - distractors.length;
+    distractors.push(...pick(loose.length >= need ? loose : others, need));
   }
 
   // Compose 3 options and shuffle deterministically. The Alphabet's Tones (Read the Tone's

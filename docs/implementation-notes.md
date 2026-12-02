@@ -4120,6 +4120,32 @@ actions and the done button is out of the way / out of user focus". "‹ Done" s
 - Checked headless (`vfinish_probe.py`) at 390 × 664 (Larger and Largest text) and 1280 × 800: Colors run
   to its end (19 answered), Done at 375–423 of 664, the run gone and the tree shown after, no script errors.
 
+## A colour's wrong answers are colours (2026-12-02)
+
+The user: "when viewing word cards, when seeing a colour, you should make all the recognition options
+colours, otherwise it is too easy."
+
+- **Data only, the Tone Pairs way:** `partners` on the colour cards (decks.json). Recognition offers a
+  card's partners as its wrong answers first (partnersOf, buildLearnTrial), two of them, so all three
+  options are colours, both directions.
+  - Colors: its 14 colours (สีแดง … สีเงิน) list each other. Not สี, สีอ่อน, สีเข้ม or แกม, nor ฟ้า
+    "sky / light blue" (a sky first, and beside สีฟ้า it would be a second right answer).
+  - Adjectives (`adjectives-senses-qualities`): its 9 bare colours (แดง เขียว เหลือง ขาว ดำ ชมพู ม่วง
+    เทา น้ำเงิน) list each other.
+  - Studied anywhere: a topic, a category, Everything or a list (partnersOf falls back to every topic's
+    partners for the card).
+- ขาว and ดำ are the same cards (same key) in Tone Pairs and Sound Pairs topics, with partners there
+  (ข้าว/ข่าว, ตำ). Their own topic's partners come first, so studied in a pairs topic they keep its
+  near-homophones; elsewhere the two sets merge (partnerIndex), and either kind can come up.
+- **No stray colours** (buildLearnTrial): the first check showed other adjectives with colours as their
+  random wrong answers (ลื่น "slippery" with "white" and "yellow"). As a colour's options are always
+  three colours, a colour among other words can't be the answer, which gives it away. So a card in a
+  set that always shows two of each other (2 or more partners, `allPartners`) isn't a random wrong
+  answer for another card, unless that leaves too few. Tone Pairs' sets of three go the same way. Not
+  the Alphabet's letters: their look-alike groups take in most of them.
+- audit_decks: no partner errors (the 2 errors it reports, Thai in two Classifiers cards' English,
+  were there before). No new audio: nothing said changed.
+
 ## Recognition counts as a right answer (2026-12-02)
 
 The user, on Progress's Alphabet: 0 of the consonants solid after going through them all right, some
