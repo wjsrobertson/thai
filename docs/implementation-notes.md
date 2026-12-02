@@ -3831,6 +3831,7 @@ is fetched the first time a word opens, and the section added when it comes.
   text like ต้นไม้สามต้น - it can say 'trees, plants' and 'plant pots' in English"): the classifier's
   `counts`, its semicolons commas ("trees, posts", "plant pots"), wrapping when long (คัน's). ▶ still
   says the counted phrase.
+  What it counts opens the classifier's dialog too (the user: "that part should be clickable too").
 
 - **Which cards:** by each noun's `cards` (tools/classifiers.py), not its Thai alone, which gave the
   wrong sense: Materials' หนัง "leather" would have been counted in films (เรื่อง), แก้ว "glass (the

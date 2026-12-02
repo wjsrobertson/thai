@@ -8436,8 +8436,13 @@ function clfSection(card) {
   if (!hits.length) return null;
   const box = popEl('div', 'pop-clf');
   hits.forEach((n, i) => {
+    // What it counts opens the classifier too (the user: "that part should be clickable too"); the
+    // classifier is the one tab stop.
+    const link = clfLink(n.clf, 'pop-clf-link');
     const counts = popEl('span', 'pop-clf-counts', n.clf.counts.replace(/; /g, ', '));
-    box.append(popEl('span', 'pop-clf-label', i ? '' : hits.length > 1 ? 'Classifiers' : 'Classifier'), clfLink(n.clf, 'pop-clf-link'), counts, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
+    counts.title = `Open ${n.clf.thai}`;
+    counts.addEventListener('click', () => showClfPop(link, n.clf));
+    box.append(popEl('span', 'pop-clf-label', i ? '' : hits.length > 1 ? 'Classifiers' : 'Classifier'), link, counts, clfPlay(n.phrase, `Play ${n.phrase}: ${n.phraseEnglish}`));
   });
   preloadClf(hits.map((n) => n.phrase));
   return box;

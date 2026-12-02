@@ -2691,6 +2691,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .pop-clf-label { color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
 .pop-clf-link { padding: 0 2px; color: var(--accent); font-size: calc(20px * var(--fs, 1)); }
 .pop-clf-counts { min-width: 0; color: var(--ink); font-size: calc(15px * var(--fs, 1)); line-height: 1.3; } /* wraps: คัน's is long */
+.pop-clf-counts { cursor: pointer; } /* it opens the classifier too */
+@media (hover: hover) { .pop-clf-counts:hover { color: var(--accent); } }
 .clf-tap { border-radius: 6px; cursor: pointer; }
 .clf-tap:hover, .clf-tap:focus-visible { background: var(--panel-2); outline: none; }
 .clf-count { margin: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: center; font-variant-numeric: tabular-nums; } /* Quiz's score */
