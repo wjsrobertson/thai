@@ -8037,7 +8037,7 @@ function listenCard(run, d) {
         practiceAnswered(run, false);
       } else practiceAnswered(run, sameThai(run.typed.replace(/\s/g, ''), sentenceText(line.th).replace(/\s/g, '')));
       renderStoryPractice();
-      playPracticeLine();
+      if (!run.ok) playPracticeLine(); // as a picked answer: again only after a miss (2026-12-02)
     };
     go.addEventListener('click', check);
     input.addEventListener('keydown', (e) => {
@@ -8075,7 +8075,9 @@ function listenPick(i) {
   const ok = mode === 'gap' && run.q.gap ? options[i] === run.q.gap.answer : options[i] === line.en;
   practiceAnswered(run, ok);
   renderStoryPractice();
-  playPracticeLine(); // again, now with its words in front of you
+  // Again, now with its words in front of you: only after a miss (2026-12-02, the user: "when I select
+  // the right answer it should not play the sound again").
+  if (!ok) playPracticeLine();
 }
 
 function buildCard(run, d) {

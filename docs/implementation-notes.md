@@ -3625,6 +3625,9 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   under the play row, so the keyboard doesn't cover it. The end of a story centres its card. Checked
   headless (`sp_full.py`) at 390 × 763 and 664, each mode fresh and answered: the card ends 18 over the
   tab bar, nothing scrolls.
+- **Played again only after a miss** (2026-12-02, the user: "when I select the right answer it should
+  not play the sound again"): listenPick and Type's Check replay the line only when it was wrong. Build
+  still plays it once built, as that's the first time From English hears it.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
