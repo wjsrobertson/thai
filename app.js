@@ -7942,24 +7942,27 @@ function renderStoryPractice() {
     if (kind === 'listen') parts.push(...listenCard(run, d));
     else parts.push(buildCard(run, d));
   }
-  // The middle (.sp-mid) where it was, for as long as it's the same line asked the same way (2026-12-02,
-  // the user: on an iPhone 12 the question, speaker and Slower "should not jump"; then "Build was the
-  // same"): the foot changes height with the answer shown, or as Build's pool loses a row of tiles, which
-  // on a phone re-centred it (mobile.css). Its new top margin puts it back, as far as the room allows.
-  const key = `${run.idx}:${run.pos}:${kind}:${getPreferences()[kind === 'listen' ? 'listenMode' : 'buildMode'] || ''}`;
-  const before = box.querySelector('.sp-card > .sp-mid');
-  const was = before && box.dataset.line === key && !run.ended
-    ? { top: before.getBoundingClientRect().top, bottom: box.querySelector('.sp-card').getBoundingClientRect().bottom } : null;
-  box.dataset.line = key;
+  // The middle (.sp-mid: Meaning's speaker, question and Slower; Gap's line; Build's line) stays at one
+  // height, its offset into the card kept from the last time it was drawn, for as long as you're on
+  // Listen or Build asked the same way (2026-12-02, the user: on an iPhone 12 the question, speaker and
+  // Slower "should not jump"; then "Build was the same"; then, as lines and stories change, answers on
+  // two lines or one "jump around vertically"). A phone centres it in the room over the foot (mobile.css),
+  // which moved with the foot's height; a top margin puts it back, as far as the card has room.
+  const key = `${kind}:${getPreferences()[kind === 'listen' ? 'listenMode' : 'buildMode'] || ''}`;
   box.replaceChildren(...parts);
-  const mid = was && box.querySelector('.sp-card > .sp-mid');
+  const card = box.querySelector('.sp-card');
+  const mid = card?.querySelector(':scope > .sp-mid');
   if (mid) {
-    const card = box.querySelector('.sp-card');
-    const margin = parseFloat(getComputedStyle(mid).marginTop) + was.top - mid.getBoundingClientRect().top;
-    mid.style.marginBottom = 'auto';
-    mid.style.marginTop = `${Math.max(0, margin)}px`;
-    const over = card.getBoundingClientRect().bottom - was.bottom; // more than the room: the card grew
-    if (over > 0) mid.style.marginTop = `${Math.max(0, margin - over)}px`;
+    const kept = state.storyPracticeMid?.key === key ? state.storyPracticeMid.off : null;
+    if (kept !== null) {
+      const room = card.getBoundingClientRect().bottom; // centred, the card fills the screen
+      const margin = parseFloat(getComputedStyle(mid).marginTop) + card.getBoundingClientRect().top + kept - mid.getBoundingClientRect().top;
+      mid.style.marginBottom = 'auto';
+      mid.style.marginTop = `${Math.max(0, margin)}px`;
+      const over = card.getBoundingClientRect().bottom - room; // more than the room: the card grew
+      if (over > 0) mid.style.marginTop = `${Math.max(0, margin - over)}px`;
+    }
+    state.storyPracticeMid = { key, off: mid.getBoundingClientRect().top - card.getBoundingClientRect().top };
   }
   // Answered, Next line in view if the card runs under the tab bar (a long line, a large text size).
   // Worked out here, as iOS's scrollIntoView left it under the tab bar (scroll-padding not counted).

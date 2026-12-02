@@ -3954,7 +3954,15 @@ is fetched the first time a word opens, and the section added when it comes.
   (storyListsChanged doesn't redraw, so a removed one can be saved back with a tap) and never drew new
   ones. Now it redraws the list when the list has a story not on the page. Checked headless
   (`story_save2.py`): My stories showing, the picker's Topics tab, "please hold", its bookmark, Escape:
-  the list shows Please Hold above Old Friends. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
+  the list shows Please Hold above Old Friends.
+- **Listen's and Build's middle at one height across lines and stories** (the user: in Meaning, "when
+  the sentence in a button wraps to two lines, and you navigate to a story where the sentences … do not
+  wrap, the speaker/what did they say/slower buttons jump around vertically"). It was kept still within
+  a line only. Now its offset into the card is kept (state.storyPracticeMid, by page and mode) and put
+  back on every draw, as far as the card has room; if it has to move up for a tall answered card, it
+  stays there, so it moves rarely and only up. Checked headless (`sp_steady.py`, 8 lines across stories,
+  answered and not, two-line answers among them): at 390 × 763 it moved once (324 → 300) and held; at
+  664 three times, up, never back. Two cards' glosses the agents flagged as wrong: ชมพู่ "guava" in one topic
   (rose apple) and ดีปลี "chilli" (long pepper), left for the user.
 - Checked headless (`word_clf.py`, 390 × 763): ช้อน shows คัน with ช้อนสี่คัน and "Also อัน"; its
   classifier's dialog opens and ‹ comes back to ช้อน; ✕, Escape and the backdrop from there close it
