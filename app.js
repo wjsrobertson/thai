@@ -7889,7 +7889,24 @@ function renderStoryPractice() {
     if (kind === 'listen') parts.push(...listenCard(run, d));
     else parts.push(buildCard(run, d));
   }
+  // The middle (.sp-mid) where it was when you answered (2026-12-02, the user: on an iPhone 12 the
+  // question, speaker and Slower "should not jump"): the foot grows with the answer shown, which on a
+  // phone re-centred it higher (mobile.css). Its new top margin puts it back, as far as the room allows.
+  const before = box.querySelector('.sp-card > .sp-mid');
+  const was = before && box.dataset.line === `${run.idx}:${run.pos}` && box.dataset.done === '0' && run.done
+    ? { top: before.getBoundingClientRect().top, bottom: box.querySelector('.sp-card').getBoundingClientRect().bottom } : null;
+  box.dataset.line = `${run.idx}:${run.pos}`;
+  box.dataset.done = run.done ? '1' : '0';
   box.replaceChildren(...parts);
+  const mid = was && box.querySelector('.sp-card > .sp-mid');
+  if (mid) {
+    const card = box.querySelector('.sp-card');
+    const margin = parseFloat(getComputedStyle(mid).marginTop) + was.top - mid.getBoundingClientRect().top;
+    mid.style.marginBottom = 'auto';
+    mid.style.marginTop = `${Math.max(0, margin)}px`;
+    const over = card.getBoundingClientRect().bottom - was.bottom; // more than the room: the card grew
+    if (over > 0) mid.style.marginTop = `${Math.max(0, margin - over)}px`;
+  }
   // Answered, Next line in view if the card runs under the tab bar (a long line, a large text size).
   // Worked out here, as iOS's scrollIntoView left it under the tab bar (scroll-padding not counted).
   const next = run.done && !run.ended ? box.querySelector('.sp-card .sp-next') : null;

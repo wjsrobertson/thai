@@ -3628,6 +3628,12 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
 - **Played again only after a miss** (2026-12-02, the user: "when I select the right answer it should
   not play the sound again"): listenPick and Type's Check replay the line only when it was wrong. Build
   still plays it once built, as that's the first time From English hears it.
+- **The middle stays put when you answer** (2026-12-02, the user, iPhone 12: the question, speaker and
+  Slower "should not jump"). The answered foot is taller (the right answer, the line, Next line), so the
+  centred `.sp-mid` moved up. renderStoryPractice notes its top before re-rendering the same line,
+  answered, and sets its top margin to put it back (bottom margin auto), less whatever would push the
+  card past where it ended. Checked headless (`sp_pin.py`): at 390 × 844 and 763 nothing moves in any
+  mode; at 664 Meaning moves 13 px and Type's box 35 px, as that's all the room there is.
 - Checked headless (`sp_probe.py`, `sp_probe2.py`, `sp_probe3.py`, `sp_probe4.py`) at 390 × 844, 390 ×
   664 and 1280 × 800: all three Listen modes, a run to a story's end, Build wrong then fixed then
   right, Enter, the counts on Progress, typing by place, and from Listen a word and a story (and a word
