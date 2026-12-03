@@ -4801,6 +4801,17 @@ function filterSettings(q) {
     const head = list.previousElementSibling;
     if (head?.classList.contains('setting-list-head')) head.classList.toggle('search-hidden', empty);
   }
+  // A part's heading (Lists & Flashcards': Lists, Flashcards; 2026-12-03) and the note under it go when
+  // none of the lists after it, up to the next part, is left.
+  for (const head of els.settingsSection.querySelectorAll('.setting-part-head')) {
+    let any = false;
+    for (let el = head.nextElementSibling; el && !el.classList.contains('setting-part-head'); el = el.nextElementSibling) {
+      if (el.matches('.setting-list:not(.search-hidden)')) any = true;
+    }
+    head.classList.toggle('search-hidden', !any);
+    const note = head.nextElementSibling;
+    if (note?.classList.contains('setting-cat-note')) note.classList.toggle('search-hidden', !any);
+  }
 
   // Hide categories whose groups are all filtered out; open any with matches while searching,
   // and close those again when the search is cleared.

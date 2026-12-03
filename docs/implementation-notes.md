@@ -3869,6 +3869,15 @@ global menu should stay".
   Topics), AUDIO (Mute, Voice, Thai speed, Spelling, Offline audio), the count read ("0 of 36,158 clips
   saved…"); "mute" finds Audio's Mute; the swipe probe again (Mute now further down) as before; no
   script errors.
+- **Lists & Flashcards** (the same day, the user: "Lists & Flashcards can be one section. note the plural
+  Lists"): List's settings under a LISTS heading (then its READ ALL), then a FLASHCARDS heading with its
+  note ("These apply to the Alphabet's cards too.") and its RECOGNITION AND TYPE and SCHEDULING. List's
+  icon, `data-cat="wordlists"`. LISTS and FLASHCARDS are parts (`.setting-part-head`): in a search a
+  part's heading, and the note under it, show only while one of its lists has a match (`filterSettings`),
+  as a list's own heading does. Six sections: Display & Audio, Lists & Flashcards, Stories, Vocabulary &
+  Writing, App, Sync, About. Checked (`settings_lists_cards_probe.py`, 390×844): the page in that order;
+  "repeats" shows Lists, Read all, Repeats; "retention" shows Flashcards, its note, Scheduling, Desired
+  retention; "order" shows both parts, each with its own; no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to

@@ -1045,6 +1045,7 @@ label.setting-row, button.setting-row { cursor: pointer; }
 .setting-list.search-hidden, .setting-list-head.search-hidden { display: none; }
 /* A line under a category's name: what it covers beyond it (Cards: the Alphabet's cards too). */
 .setting-cat-note { margin: 2px 16px 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.setting-cat-note.search-hidden { display: none; }
 /* More about a setting, a tap away (Spelling's examples). */
 .setting-more { margin: -4px 0 0; padding-bottom: 12px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
 .setting-more > summary { color: var(--accent); cursor: pointer; list-style: none; }

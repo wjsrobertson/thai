@@ -641,8 +641,13 @@
         </div>
       </details>
 
+      <!-- Lists & Flashcards (2026-12-03, the user's call: "Lists & Flashcards can be one section. note
+           the plural Lists"): List's settings under Lists (and its Read all), then Flashcards' under
+           Flashcards (and its two). Each was a section of its own before; List's icon is its icon.
+           A part's heading (.setting-part-head) goes in a search only when none of its lists is left. -->
       <details class="settings-cat" data-cat="wordlists">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 10v9" /></svg>List</summary>
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 10v9" /></svg>Lists &amp; Flashcards</summary>
+        <p class="setting-list-head setting-part-head">Lists</p>
         <div class="setting-list">
           <div class="setting-group" data-search="words topics wordlists show first column thai english order table">
             <label class="setting-row">
@@ -696,11 +701,8 @@
             </label>
           </div>
         </div>
-      </details>
-
-      <details class="settings-cat" data-cat="deck-mode">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg>Flashcards</summary> <!-- "Cards" till 2026-11-28, as the page (renamed 2026-11-27) -->
         <!-- 2026-10-14: these cover the Alphabet's cards too (the same engine), so a line says so. -->
+        <p class="setting-list-head setting-part-head">Flashcards</p> <!-- "Cards" till 2026-11-28, as the page (renamed 2026-11-27) -->
         <p class="setting-cat-note">These apply to the Alphabet's cards too.</p>
         <!-- Three parts since 2026-10-08: Test, Review, and the schedule both of them feed (a wrong
              Test answer counts as Very Hard, a right one as Hard; as Good since 2026-12-02, a new word's first
