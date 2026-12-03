@@ -516,8 +516,12 @@
       <!-- Each category's line icon (2026-10-12, the user's request): Topics, Reading and Flashcards
            are the pages' icons, Audio the speaker; Display a T, App a phone, Reset an undo arrow;
            Sync two turning arrows, About an i in a circle (2026-12-03). -->
+      <!-- Display & Audio (2026-12-03, the user's call: "Display & Audio can be one section"), a heading
+           each, as Stories, Vocabulary & Writing. Each was a section of its own before; Display's T is
+           its icon. -->
       <details class="settings-cat" data-cat="display">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16" /></svg>Display</summary>
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16" /></svg>Display &amp; Audio</summary>
+        <p class="setting-list-head">Display</p>
         <!-- A list (2026-10-12, the user's call, trying it on Display and Reading first): one panel, a
              row a setting with its value on the right, a line of help at most. See .setting-list. -->
         <div class="setting-list">
@@ -569,10 +573,7 @@
             <div class="topic-boxes" id="setting-topics"></div>
           </div>
         </div>
-      </details>
-
-      <details class="settings-cat" data-cat="audio">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13" /></svg>Audio</summary>
+        <p class="setting-list-head">Audio</p>
         <div class="setting-list">
           <!-- Mute first (2026-10-17, the user's request): somewhere quiet, or music on the phone. -->
           <div class="setting-group" data-search="mute muted silent silence quiet sound off volume music no audio">

@@ -4488,7 +4488,7 @@ function applyMute() {
 // so instead. True if muted.
 function mutedNotice() {
   if (!isMuted()) return false;
-  toast('Muted: Settings → Audio');
+  toast('Muted: Settings → Display & Audio'); // one section since 2026-12-03
   return true;
 }
 

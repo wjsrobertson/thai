@@ -3860,6 +3860,15 @@ global menu should stay".
   Stories, Vocabulary & Writing, App, Sync, About. Checked (`settings_reset_probe.py`, 390×844): App's
   page runs Install, Updates, Backup, Dev features, then RESET and its four; Clear vocabulary still
   asks first; "reset" finds them under App; no script errors.
+- **Display & Audio** (the same day, the user: "Display & Audio can be one section"): one section with
+  a heading each (Display, then Audio), as Stories, Vocabulary & Writing; Display's T its icon,
+  `data-cat="display"`. Opening it still reads the saved clips for Offline audio's count (its toggle).
+  Mute's toast reads "Muted: Settings → Display & Audio". Seven sections: Display & Audio, List,
+  Flashcards, Stories, Vocabulary & Writing, App, Sync, About. Checked
+  (`settings_display_audio_probe.py`, 390×844): the page runs DISPLAY (Theme, Thai font, Text size,
+  Topics), AUDIO (Mute, Voice, Thai speed, Spelling, Offline audio), the count read ("0 of 36,158 clips
+  saved…"); "mute" finds Audio's Mute; the swipe probe again (Mute now further down) as before; no
+  script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to
