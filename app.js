@@ -330,6 +330,7 @@ const els = {
   setTestOrder: document.getElementById('setting-test-order'),
   settingsSearch: document.getElementById('settings-search'),
   settingsBack: document.getElementById('settings-back'),
+  aboutVersion: document.getElementById('about-version'),
   settingsTitle: document.getElementById('settings-modal-title'),
   settingsEmpty: document.getElementById('settings-empty'),
 };
@@ -4506,6 +4507,7 @@ function renderSettings() {
   renderSyncRow();
   renderTopicBoxes();
   renderBackupRow();
+  els.aboutVersion.textContent = `Version ${APP_VERSION}`; // About's head
   const s = getSettings();
   els.setWaitAgain.value = s.waitAgainMin;
   els.setWaitHard.value = s.waitHardDays;

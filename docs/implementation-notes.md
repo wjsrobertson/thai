@@ -3919,6 +3919,13 @@ global menu should stay".
 - **Not experimental** (the same day, the user: "remove the experimental flag from sync"): Link devices
   lost its "experimental" tag (and `.setting-tag`, used by nothing else), and "experimental" its search
   words. Checked (`settings_sync_backup_probe.py`): the page reads Link devices, Backup; no script errors.
+- **About opens with the app** (the same day, the user: "About should say Learn Thai version … at the
+  start as most abouts do in apps"): the app's icon (icons/icon-192.png, in the offline shell already),
+  "Learn Thai" and "Version 1.0.N" (`APP_VERSION`, set in renderSettings), centred over About's list
+  (`.about-head`). Updates still says "This is version …, from …" for checking an update. Checked
+  (`settings_about_head_probe.py`, 390×844 Dark, 390×664 Light, 1280×800): About's page starts with
+  the icon (loaded), Learn Thai, Version 1.0.543, its list under; nothing of it on the list of
+  sections; no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to

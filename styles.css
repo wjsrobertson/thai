@@ -840,6 +840,12 @@ html.modal-open body {
 #settings-modal.searching .settings-cat > summary { cursor: default; }
 #settings-modal.searching .settings-cat > summary::before { display: none; }
 #settings-modal.in-cat :is(.modal-search, .settings-top, .settings-cat:not([open]), .settings-cat > summary) { display: none; }
+/* About's head (2026-12-03, the user: "About should say Learn Thai version … at the start as most abouts do
+   in apps"): the app's icon, its name and the version, centred over its list. */
+.about-head { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 0 20px; text-align: center; }
+.about-head img { width: 72px; height: 72px; margin-bottom: 10px; border-radius: 16px; }
+.about-name { margin: 0; color: var(--ink); font-size: calc(20px * var(--fs, 1)); font-weight: 700; }
+.about-version { margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 /* A section's page swipes back (bindSettingsSwipe): it follows the finger, and eases back if let go short. */
 @media (prefers-reduced-motion: no-preference) { #settings-modal.in-cat :is(#settings-section, .settings-head) { transition: transform .16s ease-out; } }
 #settings-modal.swiping :is(#settings-section, .settings-head) { transition: none; }
