@@ -3733,8 +3733,15 @@ docs/backup.md "Sync": snapshots first.
 
   It runs one at a time. Reading the store, merging and saving happen with no wait between, so
   nothing studied meanwhile is lost.
-- **The row** (once linked): "Synced 2 min ago with Firefox on Linux." (or "Syncing…", or "Couldn't
-  reach the sync servers."), and **Sync now**.
+- **The row** (once linked): "Synced 2 min ago with Firefox on Linux." (or "Couldn't reach the sync
+  servers."), and **Sync now**.
+  - **Fixed the same day,** the user's report: "syncing jumps around the screen a bit". The line used
+    to turn to "Syncing…" during a sync and back, rewrapping and moving the button.
+  - Now the line keeps its last result while a sync runs, and only the button says "Syncing…".
+  - The line and button sit in two fixed columns (`grid`), the button at one width (7.2em) for either
+    label.
+  - **Checked** (`learnthai-shots-out/sync_still_probe.py`): sampled every 150 ms through a sync at
+    390 (normal and largest text) and at 1280, nothing moved or changed size.
   - A device's name now includes the browser off the iPhone and iPad (`deviceLabel`), so two browsers
     on one computer can be told apart. The backup preview reads "From Firefox on Linux, …".
 - **Not carried across:** resets and settings. A merge never removes progress, so *Reset all

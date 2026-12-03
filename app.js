@@ -15428,9 +15428,11 @@ function renderSyncRow() {
   for (const d of Object.values(p.syncSeen || {}).sort((a, b) => b.at - a.at)) counts.set(d.name, (counts.get(d.name) || 0) + 1);
   const names = [...counts].map(([name, n]) => (n > 1 ? `${name} ×${n}` : name));
   const with_ = names.length ? ` with ${names.join(', ')}` : '';
-  els.syncStatusText.textContent = syncState.busy ? 'Syncing…'
-    : p.syncFailed ? "Couldn't reach the sync servers."
-      : p.syncAt ? `Synced ${agoText(p.syncAt)}${with_}.` : 'Not synced yet.';
+  // The line keeps its last result while a sync runs, and only the button says so, at one width: the
+  // line swapping to "Syncing…" and back made the row jump (2026-12-03, the user's report).
+  els.syncStatusText.textContent = p.syncFailed ? "Couldn't reach the sync servers."
+    : p.syncAt ? `Synced ${agoText(p.syncAt)}${with_}.` : 'Not synced yet.';
+  els.syncNow.textContent = syncState.busy ? 'Syncing…' : 'Sync now';
   els.syncNow.disabled = !!syncState.busy;
 }
 const agoText = (t) => {
