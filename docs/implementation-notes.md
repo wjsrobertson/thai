@@ -3875,6 +3875,10 @@ The user's calls:
 - **Checked headless** at 390×844 and 1280×800 (`learnthai-shots-out/settings_scroll_probe.py`):
   Display, Flashcards, App, Sync, About and Audio each open with the title 6px from the top, one
   section open at a time, and no script errors.
+- **"Settings save automatically" gone** from the foot of the list (the same day, the user's call).
+  The list stays a flex column, so the sections' spacing is as it was. Checked
+  (`settings_foot_probe.py`, 390×664, 390×844, 1280×800): scrolled to the end, About's row ends 36px
+  above the tab bar at 664; About opened still brings its title 6px from the top; no script errors.
 - **Not searched** (the same day, the user: "settings search should exclude About"). `filterSettings`
   counts no group in About as a match, so About hides while there's a search and comes back, closed,
   when it's cleared. Its credits and notes named voices, recordings, fonts and sync, so it came up

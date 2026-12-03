@@ -1027,15 +1027,10 @@ label.setting-row, button.setting-row { cursor: pointer; }
 .setting-more b { color: var(--ink); font-weight: 600; }
 .setting-more p { margin: 6px 0 0; }
 
-/* "Settings save automatically" sits centred in the space left below the sections; when they fill
-   the panel it just follows them. The list is a column so the footer's auto margins can do that. */
+/* The list is a column (for a footer, "Settings save automatically", which went on 2026-12-03, the
+   user's call). Kept a column, so the sections' spacing stays as it was. */
 #settings-section { display: flex; flex-direction: column; }
 #settings-section > * { flex-shrink: 0; }
-.settings-footer {
-  margin: auto 0;
-  padding: 24px 0;
-  text-align: center;
-}
 
 
 .checkbox {
