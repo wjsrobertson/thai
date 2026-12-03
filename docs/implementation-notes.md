@@ -3787,6 +3787,13 @@ docs/backup.md "Sync": snapshots first.
     label.
   - **Checked** (`learnthai-shots-out/sync_still_probe.py`): sampled every 150 ms through a sync at
     390 (normal and largest text) and at 1280, nothing moved or changed size.
+  - **Lined up with the tiles** (2026-12-03, the user, from the iPhone: "the sync now button doesn't fit
+    right"). The row was its own grid (the line, then the button at min 9.2em, a 12px gap, 44 tall and
+    15px), so Sync now came out 12px wider than Scan another code above it, its left edge off the tile's.
+    Now `.sync-status` has the tiles' two halves and 10px gap, and the button Settings' half-width size
+    (48 tall, the same type). A half is one width for either label, so it still doesn't move. Checked
+    (`sync_row_probe.py`): at 390 (text sizes 1 and 2), 430 and 1280, Sync now's left and right edges are
+    the tile's, the same with "Syncing…"; no sideways scroll; no script errors.
   - A device's name now includes the browser off the iPhone and iPad (`deviceLabel`), so two browsers
     on one computer can be told apart. The backup preview reads "From Firefox on Linux, …".
 - **Not carried across:** resets and settings. A merge never removes progress, so *Reset all

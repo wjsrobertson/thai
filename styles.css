@@ -3455,10 +3455,12 @@ html.dialog-kb .modal.confirm-modal {
 .sync-actions .setting-action { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 92px; padding: 16px 10px 14px; line-height: 1.25; text-align: center; }
 .sync-actions .page-icon { width: 30px; height: 30px; flex: none; }
 /* The line on the left, wrapping; the button on the right at one width, whatever it says (Sync now /
-   Syncing…), so nothing moves while a sync runs (2026-12-03, the user: "syncing jumps around"). */
-.sync-status { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0; padding: 0 0 14px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+   Syncing…), so nothing moves while a sync runs (2026-12-03, the user: "syncing jumps around"). The
+   tiles' two halves and gap, so Sync now is as wide as Scan another code above it and lines up with it,
+   and the size of Settings' other half-width buttons (the user, the same day: "the sync now button
+   doesn't fit right": it was 9.2em wide, a 12px gap, 44 tall and 15px, 12px wider than the tile). */
+.sync-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 10px; margin: 0; padding: 0 0 14px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .sync-status[hidden] { display: none; }
-.sync-status .sync-now { min-width: 9.2em; min-height: 44px; padding: 6px 12px; font-size: calc(15px * var(--fs, 1)); }
 .sync-camera { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
 .sync-camera video { display: block; width: 100%; max-height: 50vh; object-fit: cover; }
 .setting-tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--control-border); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 400; vertical-align: 2px; }
