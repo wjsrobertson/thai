@@ -3592,6 +3592,19 @@ passphrase, shared by QR code, and typed words as the fallback. Then: "Add camer
 while we'll use the word fallback to test between different browsers on my desktop." It's marked
 experimental: devices get the same key, but nothing syncs yet.
 
+- **What's on screen (the user's call the same day):** "the user has to be insulated from the whole key
+  and check code thing", with the text "kept to the absolute minimum". So it reads as linking
+  devices with a code: the words "key" and "check code" appear nowhere.
+  - **The row:** "Link devices" (experimental), one line of help ("To keep your progress the same on
+    each."), **Show a code** and **Scan a code**, and "This device is linked." once it is.
+  - **Show a code** makes this device's key first if it has none, then shows "Link a device": the QR
+    code, the six words, and "On the other device: Settings → Sync → Scan a code."
+  - **Scan a code** has "Use the camera", "Or type the six words" and Link. The note under the box
+    is empty unless something's missing (3 of six words, "Check the spelling of …", six words only).
+  - Linking to a different code needs no confirm. Which device's code two devices share doesn't
+    matter: each sends all it has and merges the other's.
+  - The descriptions of the row and dialog below are from before this change: read them for the
+    mechanics, not the wording.
 - **`sync.js`** has no DOM:
   - `loadWordlist` (EFF's 7,776, less the four with a dash, so dashes and spaces both separate words:
     7,772, about 77 bits for six);

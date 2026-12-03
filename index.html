@@ -147,8 +147,8 @@
   </div>
 
   <!-- Change, on the toast after an add (openMoveWords in app.js): which list the words go in. -->
-  <!-- The sync key's dialog (openSync in app.js, 2026-12-03): Show (the QR code and words) or Use (scan
-       or type another device's). Over Settings; ✕, the backdrop and Escape close it back there. -->
+  <!-- Link devices' dialog (openSync in app.js, 2026-12-03): Show a code (the QR code and words) or Scan
+       a code (the camera, or the words typed). Over Settings; ✕, the backdrop and Escape close it back there. -->
   <div id="sync-modal" class="modal confirm-modal sync-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sync-title">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-panel confirm-panel sync-panel" role="document">
@@ -163,12 +163,12 @@
       </div>
       <div class="sync-pane" id="sync-join-pane" hidden>
         <div class="sync-camera" id="sync-camera" hidden><video id="sync-video" playsinline muted></video></div>
-        <button type="button" id="sync-scan" class="setting-action sync-scan">Scan its QR code</button>
+        <button type="button" id="sync-scan" class="setting-action sync-scan">Use the camera</button>
         <p class="sync-note" id="sync-scan-note" hidden></p>
-        <label class="sync-label" for="sync-input">Or type its six words</label>
+        <label class="sync-label" for="sync-input">Or type the six words</label>
         <input type="text" id="sync-input" class="confirm-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="six words" />
         <p class="sync-note" id="sync-input-note"></p>
-        <div class="confirm-actions"><button type="button" class="round-again" id="sync-use" disabled>Use this key</button></div>
+        <div class="confirm-actions"><button type="button" class="round-again" id="sync-use" disabled>Link</button></div>
       </div>
     </div>
   </div>
@@ -908,18 +908,19 @@
       <details class="settings-cat" data-cat="sync">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync</summary>
         <div class="setting-list">
-          <!-- Sync key (2026-12-03, docs/backup.md "The sync key"; experimental): six words made here,
-               shown as a QR code to another device's camera, or typed there. Sync itself comes later. -->
-          <div class="setting-group" data-search="sync key devices pair pairing qr code camera scan words share another device experimental">
+          <!-- Link devices (2026-12-03, docs/backup.md "The sync key"; experimental): a code shown on one
+               device and scanned (or typed) on the other. The words "key" and "check code" stay out of
+               sight (the user's call: "the user has to be insulated from the whole key and check code
+               thing", the text "kept to the absolute minimum"). Sync itself comes later. -->
+          <div class="setting-group" data-search="sync link devices pair pairing qr code camera scan words another device experimental">
             <div class="setting-row">
-              <span class="setting-label">Sync key <span class="setting-tag">experimental</span></span>
-              <span class="setting-help">Devices with the same key will keep each other up to date, once sync is built. Make a key on one, then scan its QR code on the other, or type its six words there.</span>
-              <span class="setting-help" id="sync-status"></span>
+              <span class="setting-label">Link devices <span class="setting-tag">experimental</span></span>
+              <span class="setting-help">To keep your progress the same on each.</span>
+              <span class="setting-help" id="sync-status" hidden></span>
             </div>
             <div class="setting-actions">
-              <button type="button" id="sync-make" class="setting-action">Make a key</button>
-              <button type="button" id="sync-join" class="setting-action">Use another device's key</button>
-              <button type="button" id="sync-show" class="setting-action" hidden>Show the key</button>
+              <button type="button" id="sync-show" class="setting-action">Show a code</button>
+              <button type="button" id="sync-join" class="setting-action">Scan a code</button>
             </div>
           </div>
         </div>

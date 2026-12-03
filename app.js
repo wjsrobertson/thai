@@ -301,7 +301,6 @@ const els = {
   backupFile: document.getElementById('backup-file'),
   backupUndo: document.getElementById('backup-undo'),
   syncStatus: document.getElementById('sync-status'),
-  syncMake: document.getElementById('sync-make'),
   syncJoin: document.getElementById('sync-join'),
   syncShow: document.getElementById('sync-show'),
   syncModal: document.getElementById('sync-modal'),
@@ -4489,16 +4488,15 @@ function bindSettings() {
   els.backupExport.addEventListener('click', exportBackup);
   els.backupLoad.addEventListener('click', () => els.backupFile.click());
   els.backupUndo.addEventListener('click', undoLastLoad);
-  els.syncMake.addEventListener('click', makeSyncKey);
   els.syncJoin.addEventListener('click', () => openSync('join'));
-  els.syncShow.addEventListener('click', () => openSync('show'));
+  els.syncShow.addEventListener('click', showSyncCode);
   els.syncModal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSync));
   els.syncScan.addEventListener('click', startScan);
   els.syncInput.addEventListener('input', checkTypedKey);
   els.syncInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !els.syncUse.disabled) useTypedKey(); });
   els.syncUse.addEventListener('click', useTypedKey);
   // The camera off when the app goes to the background (a phone keeps it on otherwise): Scan again.
-  document.addEventListener('visibilitychange', () => { if (document.hidden && syncOpen?.stream) stopScan('The camera stopped while the app was away: scan again.'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && syncOpen?.stream) stopScan('The camera stopped: try again.'); });
   els.backupFile.addEventListener('change', () => {
     const file = els.backupFile.files?.[0];
     els.backupFile.value = ''; // so picking the same file again still fires
@@ -15287,24 +15285,26 @@ async function renderBackupRow() {
 let syncOpen = null; // the dialog while open: { mode: 'show' | 'join', lastFocus, stream, timer }
 const syncKey = () => getPreferences().syncKey || null; // { words, check, made }
 
+// What's on screen is "a code" and "linked" (the user's call the same day: keys and check codes kept out
+// of sight, the words to a minimum). The check code stays in prefs, for sync and tests.
 function renderSyncRow() {
-  const k = syncKey();
-  els.syncStatus.textContent = k ? `This device has a key. Check code ${k.check}: the same on every device with it.` : 'This device has no key yet.';
-  els.syncMake.hidden = !!k;
-  els.syncShow.hidden = !k;
-  els.syncJoin.textContent = k ? "Use another device's key instead" : "Use another device's key";
+  els.syncStatus.hidden = !syncKey();
+  els.syncStatus.textContent = 'This device is linked.';
 }
 
-async function makeSyncKey() {
-  try {
-    const words = Sync.makeWords(await Sync.loadWordlist());
-    setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
-  } catch (e) {
-    console.error(e);
-    toast("Couldn't make a key");
-    return;
+// Show a code: this device's, made first if it has none.
+async function showSyncCode() {
+  if (!syncKey()) {
+    try {
+      const words = Sync.makeWords(await Sync.loadWordlist());
+      setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
+    } catch (e) {
+      console.error(e);
+      toast("Couldn't make a code");
+      return;
+    }
+    renderSyncRow();
   }
-  renderSyncRow();
   openSync('show');
 }
 
@@ -15314,15 +15314,15 @@ function openSync(mode) {
   els.syncShowPane.hidden = mode !== 'show';
   els.syncJoinPane.hidden = mode !== 'join';
   if (mode === 'show') {
-    els.syncTitle.textContent = 'This device’s sync key';
+    els.syncTitle.textContent = 'Link a device';
     els.syncWords.textContent = k.words.join(' ');
-    els.syncShowNote.textContent = `On the other device: Settings → Sync → Use another device's key, then scan this, or type the words. Check code ${k.check}.\nAnyone who sees it can read what's synced: show it only to your own devices.`;
+    els.syncShowNote.textContent = 'On the other device: Settings → Sync → Scan a code.';
     els.syncQr.replaceChildren();
     drawQr(Sync.keyText(k.words));
   } else {
-    els.syncTitle.textContent = "Use another device's key";
+    els.syncTitle.textContent = 'Scan a code';
     els.syncInput.value = '';
-    els.syncInputNote.textContent = 'On the other device: Settings → Sync → Show the key.';
+    els.syncInputNote.textContent = '';
     els.syncScanNote.hidden = true;
     els.syncUse.disabled = true;
     els.syncCamera.hidden = true;
@@ -15357,7 +15357,7 @@ async function drawQr(text) {
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', `0 0 ${n + 2 * q} ${n + 2 * q}`);
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'QR code of the sync key');
+  svg.setAttribute('aria-label', 'A code to scan on the other device');
   svg.setAttribute('shape-rendering', 'crispEdges');
   const paper = document.createElementNS(ns, 'rect');
   paper.setAttribute('class', 'qr-paper');
@@ -15375,37 +15375,25 @@ async function checkTypedKey() {
   const list = await Sync.loadWordlist();
   const { words, bad, ok } = Sync.readWords(els.syncInput.value, list);
   els.syncUse.disabled = !ok;
-  els.syncInputNote.textContent = ok ? 'Six words: ready.'
-    : bad.length ? `“${words[bad[0]]}” isn't one of the key's words: check its spelling.`
-      : words.length > Sync.KEY_WORDS ? `That's ${words.length} words: a key has six.`
-        : words.length ? `${words.length} of six words.` : 'On the other device: Settings → Sync → Show the key.';
+  els.syncInputNote.textContent = ok ? ''
+    : bad.length ? `Check the spelling of “${words[bad[0]]}”.`
+      : words.length > Sync.KEY_WORDS ? 'Six words only.'
+        : words.length ? `${words.length} of six words.` : '';
 }
 
+// Link: this device takes the code typed or scanned. Which device's code two use doesn't matter (each
+// sends all it has and merges the other's), so taking another's needs no asking.
 async function useTypedKey() {
   const list = await Sync.loadWordlist();
   const { words, ok } = Sync.readWords(els.syncInput.value, list);
   if (!ok) return;
-  const k = syncKey();
-  if (k && k.words.join(' ') === words.join(' ')) {
-    closeSync();
-    toast(`This device has that key already (check code ${k.check})`);
-    return;
+  if (syncKey()?.words.join(' ') !== words.join(' ')) {
+    els.syncUse.disabled = true;
+    setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
   }
-  if (k) {
-    const sure = await confirmDialog({
-      title: 'Use this key instead?',
-      message: "This device's own key is forgotten, and it syncs with the devices that have the new one.",
-      confirmLabel: 'Use this key',
-    });
-    if (!sure) return;
-  }
-  els.syncUse.disabled = true;
-  els.syncInputNote.textContent = 'Checking…';
-  const check = await Sync.checkCode(words);
-  setPreferences({ syncKey: { words, check, made: Date.now() } });
   closeSync();
   renderSyncRow();
-  toast(`Key saved. Check code ${check}: it should match the other device's.`, { tone: 'good' });
+  toast('Linked', { tone: 'good' });
 }
 
 function scanNote(text) {
@@ -15418,12 +15406,12 @@ async function startScan() {
     scanNote(`${why} Type the six words instead.`);
     els.syncInput.focus();
   };
-  if (!navigator.mediaDevices?.getUserMedia) return typeInstead("This browser can't use a camera here.");
+  if (!navigator.mediaDevices?.getUserMedia) return typeInstead('No camera here.');
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
   } catch (e) {
-    return typeInstead(e.name === 'NotAllowedError' ? 'No camera access (it can be allowed in the browser’s settings for this site).' : 'No camera found.');
+    return typeInstead(e.name === 'NotAllowedError' ? 'No camera access.' : 'No camera found.');
   }
   if (!syncOpen || syncOpen.mode !== 'join') { // closed while the browser asked
     stream.getTracks().forEach((t) => t.stop());
@@ -15433,14 +15421,14 @@ async function startScan() {
   els.syncVideo.srcObject = stream;
   els.syncCamera.hidden = false;
   els.syncScan.hidden = true;
-  scanNote('Point it at the QR code on the other device.');
+  scanNote('Point it at the code on the other device.');
   await els.syncVideo.play().catch(() => {});
   let read;
   try {
     read = await qrReader();
   } catch {
     stopScan();
-    return typeInstead("The QR reader didn't load.");
+    return typeInstead("The camera didn't start.");
   }
   const list = await Sync.loadWordlist();
   const tick = async () => {
@@ -15450,13 +15438,13 @@ async function startScan() {
     if (text) {
       const r = Sync.readWords(text, list);
       if (r.ok) {
-        stopScan('Read it: check the words, then Use this key.');
+        stopScan('Got it.');
         els.syncInput.value = r.words.join(' ');
         checkTypedKey();
         els.syncUse.focus();
         return;
       }
-      scanNote("That QR code isn't a sync key.");
+      scanNote("That's a different kind of code.");
     }
     syncOpen.timer = setTimeout(tick, 200);
   };
