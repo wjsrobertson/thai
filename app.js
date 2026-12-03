@@ -4601,17 +4601,39 @@ function bindSettings() {
 
   // Sections start closed and work as an accordion: opening one closes the rest (not while
   // searching, when every section with a match is open).
+  // Opened, its title goes to the top of the list, under the search box (2026-12-03, the user: "screen
+  // should scroll so its title at the top of screen … would like to try"), once the others have
+  // closed above it. A section near the end gets room under the list to get there (only what it
+  // needs, while it's open).
   const cats = els.settingsSection.querySelectorAll('.settings-cat');
   for (const cat of cats) {
     cat.addEventListener('toggle', () => {
-      if (!cat.open || els.settingsSearch.value.trim()) return;
+      if (!cat.open) {
+        if (![...cats].some((c) => c.open)) els.settingsSection.style.paddingBottom = '';
+        return;
+      }
+      if (els.settingsSearch.value.trim()) return;
       for (const other of cats) if (other !== cat) other.open = false;
+      requestAnimationFrame(() => scrollCatToTop(cat));
     });
   }
 }
 
+// A Settings section's title to the top of the list's scroll (the summary's 6px scroll margin above it).
+function scrollCatToTop(cat) {
+  const body = els.settingsSection;
+  body.style.paddingBottom = '';
+  const pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+  const summary = cat.querySelector('summary');
+  const top = summary.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6;
+  const short = top + body.clientHeight - body.scrollHeight; // how far the end falls short of letting it get there
+  if (short > 0) body.style.paddingBottom = `${pad + short}px`;
+  body.scrollTo({ top, behavior: SCROLL_BEHAVIOR() });
+}
+
 function filterSettings(q) {
   const query = q.trim().toLowerCase();
+  els.settingsSection.style.paddingBottom = ''; // a section's room to reach the top: not while searching
   const groups = els.settingsSection.querySelectorAll('.setting-group[data-search]');
   const cats = els.settingsSection.querySelectorAll('.settings-cat');
   let anyVisible = false;

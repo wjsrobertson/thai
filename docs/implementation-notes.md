@@ -3585,6 +3585,26 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Settings: About its own section, and an opened section's title to the top (2026-12-03)
+
+The user's calls:
+- "App -> About should be its own section About in Settings";
+- "When selecting a Settings section, screen should scroll so its title at the top of screen (I
+  think, would like to try)".
+
+- **About:** Recordings, Handwriting, Credits and Launch time moved out of App into an **About**
+  section, last, after Reset, with an i in a circle as its icon. The sections now run Display, Audio,
+  Writing, List, Flashcards, Stories, Vocabulary, App, Sync, Reset, About.
+- **Opening a section** (not while searching) closes the others, as before, then scrolls the list so
+  its title is 6px from the top, under the search box. `scrollCatToTop` does it, smoothly unless
+  reduced motion or E-ink is on.
+  - A section near the end (Sync, with only Reset and About under it) can't get there on its own.
+    So the list gets just enough bottom padding while it's open.
+  - The padding goes when every section is closed, or on a search.
+- **Checked headless** at 390×844 and 1280×800 (`learnthai-shots-out/settings_scroll_probe.py`):
+  Display, Flashcards, App, Sync, About and Audio each open with the title 6px from the top, one
+  section open at a time, and no script errors.
+
 ### The sync key (2026-12-03), `sync.js`, Settings → Sync
 
 docs/backup.md, "The sync key": the user's calls were six EFF words made by the app, with no
