@@ -906,6 +906,9 @@ html.modal-open body {
 }
 .setting-list .setting-label { grid-area: 1 / 1; z-index: 1; pointer-events: none; }
 .setting-list .setting-help { grid-area: 2 / 1 / 3 / -1; margin: -6px 0 0; padding-bottom: 12px; font-size: calc(13px * var(--fs, 1)); }
+/* A second line under the first (the Sync key's status, Backup's "Last exported"; 2026-12-03, the
+   user's report: both lines in one cell, drawn over each other in Firefox): a row of its own. */
+.setting-list .setting-help + .setting-help { grid-area: 3 / 1 / 4 / -1; margin-top: -8px; }
 .setting-help.credits { display: flex; flex-direction: column; gap: 6px; } /* About → Credits: one line each (2026-12-03) */
 .setting-help.credits b { color: var(--ink); font-weight: 600; }
 .setting-list .setting-row select {

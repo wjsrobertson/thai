@@ -3621,6 +3621,10 @@ experimental: devices get the same key, but nothing syncs yet.
   - Refused or missing: "… Type the six words instead.", with the box focused.
 - **Offline:** `sync.js` and the three `vendor/` files are in the worker's SHELL
   (`learnthai-shell-v28`).
+- **Fixed the same day (the user's report from Firefox at phone width):** the status line was drawn
+  over the help above it, as was Backup's "Last exported". `.setting-list .setting-help` puts every
+  help in grid row 2, so a second one now gets row 3 (`.setting-help + .setting-help`). Checked in
+  headless Firefox at 560 px (`learnthai-shots-out/ff_sync_row.py`).
 - **Checked headless** (`learnthai-shots-out/sync_probe.py`, five browsers): all 19 checks pass with
   no script errors.
   - Make; the shown QR code drawn to a canvas reads back as the key; each way out.
