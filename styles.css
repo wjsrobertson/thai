@@ -3577,7 +3577,12 @@ html.dialog-kb .modal.confirm-modal {
 .review-icon.filled { fill: currentColor; }
 .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 .confirm-actions button { padding: 10px 20px; font-size: 16px; }
-.confirm-actions .round-again.danger { background: var(--again); color: var(--on-accent); } /* can't be undone */
+/* Can't be undone: Settings' red button's colours (Reset all progress's, Delete audio's), red words on a
+   faint red with a red edge (2026-12-03, the user: it was solid red with dark words, "make all these red
+   confirmation buttons (across the app) the same style as the 'reset all progress' buttons"). Every one
+   is this, confirmDialog's `danger`. Its size and weight stay the dialog's. */
+.confirm-actions .round-again.danger { background: var(--danger-soft); color: var(--again); border: 1px solid var(--danger-line); }
+@media (hover: hover) { .confirm-actions .round-again.danger:hover { filter: none; border-color: var(--again); } }
 
 /* ---------- toast (toast()) ---------- */
 .toast {
@@ -3974,7 +3979,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] :is(.ps-card, .vocab-card).ps-no, :root[data-theme="eink"] .review-card.ps-no .face { background: var(--panel); border: 4px dashed var(--ink); }
 /* Recall's grades: their names say which; dashed for Again, so it stands apart. */
 :root[data-theme="eink"] .grade-again { border-style: dashed; }
-:root[data-theme="eink"] .setting-action.danger { border-style: dashed; }
+:root[data-theme="eink"] :is(.setting-action.danger, .confirm-actions .round-again.danger) { border-style: dashed; }
 
 /* Pictures: grey, a touch more contrast, so pale colours aren't lost to the panel's own conversion;
    no ink edge (Light's way). */

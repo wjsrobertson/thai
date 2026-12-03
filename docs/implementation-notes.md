@@ -3916,6 +3916,15 @@ global menu should stay".
   (`settings_sync_backup_probe.py`, 390×844): the rows; Sync & Backup's page in one panel, its four
   buttons in the same two columns (23 and 200, 167 wide); "export" finds Backup under Sync & Backup;
   no script errors.
+- **The confirm dialog's red button like them** (the same day, the user: "I like the colour scheme / css
+  of the 'reset all progress' set of buttons. The red confirmation dialog confirmation button is red with
+  black text on it... Can we make all these red confirmation buttons (across the app) the same style").
+  Every red confirmation is confirmDialog's `danger` OK (Reset all progress, Clear vocabulary, Reset
+  settings, Start over, deleting a list, Replace on loading a backup, Undo the last load), so one rule:
+  `--again` words on `--danger-soft` with a `--danger-line` edge (red on hover), dashed in E-ink, as
+  `.setting-action.danger`; the dialog's size and weight kept. It was a solid `--again` fill with
+  `--on-accent` words. Checked (`confirm_danger_probe.py`, 390×844, all six themes, Reset all progress's
+  dialog): the same colours and edge as the Settings button in each, 44 tall as Cancel; no script errors.
 - **Backup file's line** (the same day, the user: "'Loading one merges it ... or replaces it' - this is
   confusing text"): now "Your progress, lists and settings saved in a file, to keep safe or move to
   another device." ("Downloaded audio isn't included." after it went too, the user's call.) Merge and
