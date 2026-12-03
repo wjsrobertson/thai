@@ -886,6 +886,8 @@
               <button type="button" id="sync-show" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h3v3h-3zM18 18h3v3h-3zM14 21h1M21 14v1" /></svg><span>Show our code</span></button>
               <button type="button" id="sync-join" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18" /></svg><span>Scan another code</span></button>
             </div>
+            <!-- Once linked: when it last synced and with what, and Sync now (renderSyncRow). -->
+            <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="ghost sync-now" id="sync-now">Sync now</button></p>
           </div>
         </div>
       </details>
@@ -948,7 +950,8 @@
                 <span><b>Most used words:</b> counted from the OpenSubtitles 2018 Thai list in Hermit Dave's FrequencyWords (CC BY-SA 4.0), split into words with PyThaiNLP's word lists (CC0).</span>
                 <span><b>Scheduling:</b> FSRS, the Free Spaced Repetition Scheduler, from the Open Spaced Repetition project (MIT).</span>
                 <span><b>QR codes:</b> qrcode-generator by Kazuhiko Arase (MIT) makes them; jsQR by Cosmo Wolfe (Apache 2.0) reads them where the browser can't. QR Code is a registered trademark of DENSO WAVE.</span>
-                <span><b>Sync key words:</b> EFF's large wordlist, by the Electronic Frontier Foundation (CC BY 3.0).</span>
+                <span><b>Sync:</b> the six words are from EFF's large wordlist, by the Electronic Frontier Foundation (CC BY 3.0).</span>
+                <span><b>Sync signatures:</b> @noble/secp256k1 by Paul Miller (MIT). Progress travels encrypted over public Nostr relays.</span>
               </span>
             </div>
           </div>

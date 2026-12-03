@@ -3436,6 +3436,9 @@ html.dialog-kb .modal.confirm-modal {
 .setting-list .setting-actions.sync-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sync-actions .setting-action { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 92px; padding: 16px 10px 14px; line-height: 1.25; text-align: center; }
 .sync-actions .page-icon { width: 30px; height: 30px; flex: none; }
+.sync-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0; padding: 0 0 14px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.sync-status[hidden] { display: none; }
+.sync-now { min-height: 36px; padding: 6px 12px; font-size: calc(14px * var(--fs, 1)); }
 .sync-camera { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
 .sync-camera video { display: block; width: 100%; max-height: 50vh; object-fit: cover; }
 .setting-tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--control-border); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 400; vertical-align: 2px; }

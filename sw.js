@@ -15,7 +15,7 @@
 
 importScripts('audio-store.js'); // self.ClipStore
 
-const SHELL_CACHE = 'learnthai-shell-v28';  // bump if SHELL changes, so stale entries are dropped
+const SHELL_CACHE = 'learnthai-shell-v29';  // bump if SHELL changes, so stale entries are dropped
 const OLD_AUDIO_CACHE = 'learnthai-audio'; // where clips were kept until 2026-10-07: deleted on activate
 // Not the app's files: the last install's failure, if it had one, for Settings → Updates to say
 // (2026-11-29). activate leaves it, as it doesn't start learnthai-shell-.
@@ -23,13 +23,13 @@ const META_CACHE = 'learnthai-meta';
 const NETWORK_TIMEOUT_MS = 4000;
 // Paths relative to the service worker's scope ('' is the app's root URL).
 const SHELL = [
-  '', 'index.html', 'app.js', 'backup.js', 'sync.js', 'version.js', 'spell.js', 'tones.js', 'typing.js', 'time.js', 'styles.css', 'mobile.css', 'app.webmanifest',
+  '', 'index.html', 'app.js', 'backup.js', 'sync.js', 'nostr.js', 'version.js', 'spell.js', 'tones.js', 'typing.js', 'time.js', 'styles.css', 'mobile.css', 'app.webmanifest',
   'data/decks.json', 'data/audio/manifest.json', 'data/audio/timings.json', 'audio-store.js',
   'data/frequency.json', // Vocabulary's Most used (tools/frequency.py)
   'data/classifiers.json', // the Classifiers section (tools/classifiers.py, 2026-11-29)
   'data/card-history.json', // where card keys that have gone went (app.js followCardHistory, 2026-12-03)
   'data/write-model.bin', // From memory's handwriting model (app.js writeModel)
-  'vendor/qrcode.mjs', 'vendor/jsQR.js', 'vendor/eff_large_wordlist.txt', // the sync key's QR codes and words (2026-12-03)
+  'vendor/qrcode.mjs', 'vendor/jsQR.js', 'vendor/eff_large_wordlist.txt', 'vendor/secp256k1.mjs', // the sync key's QR codes and words, and sync's signatures (2026-12-03)
   'fonts/NotoLoopedThai-Regular.woff2', 'fonts/NotoLoopedThai-Bold.woff2',
   'fonts/NotoSansThai-Regular.woff2', 'fonts/NotoSansThai-Bold.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',

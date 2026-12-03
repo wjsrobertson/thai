@@ -3585,6 +3585,77 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Sync over Nostr (2026-12-03), `nostr.js`, Settings → Sync
+
+The user: "bring a safe, non-hacked version of the signing lib then continue and add the feature".
+docs/backup.md "Sync": snapshots first.
+
+- **The signing library:** `vendor/secp256k1.mjs` is @noble/secp256k1 3.2.0 (Paul Miller, MIT,
+  audited, no dependencies).
+  - The npm sha512 matched.
+  - Its npm provenance (SLSA) names github.com/paulmillr/noble-secp256k1 at tag 3.2.0, built by
+    GitHub Actions, and that record's digest matches the file. The record's own signature wasn't
+    checked; that needs npm's tooling, not installed.
+  - It was read through: no imports, network calls, `eval` or storage access.
+  - Credited in About, and listed in `vendor/README.md`.
+- **`nostr.js`** has no DOM:
+  - **Keys:** `keysFrom(words)` derives, from sync.js's stretched root, a Nostr key (a valid
+    secp256k1 scalar), an AES-256-GCM key, and an HMAC for each device's `d` tag.
+  - **Snapshots:** `snapshotEvents` turns a backup file into kind 30078 events: gzipped, encrypted,
+    and cut into 30,000-character chunks (`d` = `<device's HMAC>:<i>`, plus `s` the snapshot and `n`
+    the chunk count), each signed (BIP-340 Schnorr). `snapshotsFrom` puts each other device's newest
+    whole snapshot back together and decrypts it. What doesn't decrypt is ignored, so signatures
+    aren't checked on the way in.
+  - **Relays:** `query` and `publish` talk NIP-01 to one relay. `fetchAll` and `publishAll` use all
+    six:
+    - relay.damus.io;
+    - nos.lol;
+    - relay.primal.net;
+    - nostr.mom;
+    - relay.nostr.net;
+    - nostr.oxtr.dev.
+
+    Each of these took and gave back 30 KB events from a new key on 2026-12-03 (damus once refused
+    a burst, then took them). relay.nostr.band and snort.social didn't answer, and offchain.pub
+    refuses big events from a key it doesn't know.
+- **When (app.js, "sync"):** nothing goes out until linked. A device is linked when it has scanned
+  another's code, or when another's state has turned up under its own (`prefs.syncLinked`).
+  - **Show our code** marks the device as looking (`prefs.syncShown`). While the dialog is open it
+    syncs every 4 s, and closes with "Linked with …" when a new device appears.
+  - **Link** (after scanning) syncs at once, then again at 12, 30 and 60 s, for the other device's
+    reply.
+  - **Once linked:** on launch, every 3 minutes while visible, on leaving the app, on coming back
+    after a minute or more, and on **Sync now**.
+- **A sync (`runSync`):**
+  1. Fetch, and merge each other device's snapshot with `Backup.mergeInto`. Settings and prefs stay
+     this device's own.
+  2. If changed, save and refresh what's on screen (`afterSyncMerge`: list caches, Home, the List
+     page).
+  3. If linked, send this device's snapshot, unless its sections' hash equals the last one sent.
+  4. Record `syncAt`, `syncSeen` (each other device's name and time) and `syncFailed`.
+
+  It runs one at a time. Reading the store, merging and saving happen with no wait between, so
+  nothing studied meanwhile is lost.
+- **The row** (once linked): "Synced 2 min ago with Firefox on Linux." (or "Syncing…", or "Couldn't
+  reach the sync servers."), and **Sync now**.
+  - A device's name now includes the browser off the iPhone and iPad (`deviceLabel`), so two browsers
+    on one computer can be told apart. The backup preview reads "From Firefox on Linux, …".
+- **Not carried across:** resets and settings. A merge never removes progress, so *Reset all
+  progress* on one device comes back from the others on the next sync. Lists do carry removals.
+- **Offline:** `nostr.js` and `vendor/secp256k1.mjs` are in the worker's SHELL
+  (`learnthai-shell-v29`).
+- **Checked on the real relays,** with throwaway codes and made-up progress
+  (`learnthai-shots-out/nostr_probe.py`, `relay_probe.py`, `sync_e2e_probe.py`):
+  - a 99 KB snapshot (4 chunks) published, read back from 5 of the 6 relays, and decrypted exactly;
+  - two browsers with different lists, cards and days sent nothing before linking;
+  - after typing the words, the showing browser closed its dialog in 6 s ("Linked with Chrome on
+    Linux");
+  - each ended with both lists, both cards and both browsers' days, and its own theme;
+  - a later change on one reached the other with Sync now;
+  - no script errors.
+
+  The sync-key (21), backup (in-app) and golden-file checks still pass.
+
 ### Settings: About its own section, and an opened section's title to the top (2026-12-03)
 
 The user's calls:
@@ -9870,10 +9941,12 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
-- **Backups: the rest, then sync** (steps 1–4 and the sync key built 2026-12-03): drag and drop and
-  story ids in the card history (docs/backup.md's "Not built yet"); then sync over Nostr, with the key
-  that's shared now (snapshots first). The user tests the key between desktop browsers by its words
-  for now.
+- **Sync, next:** built 2026-12-03 (snapshots).
+  - Whether resets should carry across.
+  - Diffs if snapshots grow.
+  - Deleting a device's old chunks.
+  - The user's test between desktop browsers, then the iPhone and the Boox.
+  - Drag and drop for backups, and story ids in the card history (docs/backup.md's "Not built yet").
 - **The E-ink theme on the real Boox** (built 2026-12-03, Settings → Display → Theme): the user to try
   it in HD and Fast modes; docs/eink-theme.md has what to look for.
 - **End-to-end click-through.** There's no test suite. Try every mode × direction, the wordlist,

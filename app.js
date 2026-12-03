@@ -5,6 +5,7 @@ import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
 import * as Sync from './sync.js';
+import * as Nostr from './nostr.js';
 
 // Learn Thai — flashcard app
 // Plain JS module, no build step. Loads decks from data/decks.json, schedules reviews with FSRS
@@ -301,6 +302,9 @@ const els = {
   backupFile: document.getElementById('backup-file'),
   backupUndo: document.getElementById('backup-undo'),
   syncJoin: document.getElementById('sync-join'),
+  syncStatus: document.getElementById('sync-status'),
+  syncStatusText: document.getElementById('sync-status-text'),
+  syncNow: document.getElementById('sync-now'),
   syncShow: document.getElementById('sync-show'),
   syncModal: document.getElementById('sync-modal'),
   syncTitle: document.getElementById('sync-title'),
@@ -4488,6 +4492,7 @@ function bindSettings() {
   els.backupUndo.addEventListener('click', undoLastLoad);
   els.syncJoin.addEventListener('click', () => openSync('join'));
   els.syncShow.addEventListener('click', showSyncCode);
+  els.syncNow.addEventListener('click', () => syncNow({ manual: true }));
   els.syncModal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSync));
   els.syncScan.addEventListener('click', startScan);
   els.syncInput.addEventListener('input', checkTypedKey);
@@ -4495,6 +4500,15 @@ function bindSettings() {
   els.syncUse.addEventListener('click', useTypedKey);
   // The camera off when the app goes to the background (a phone keeps it on otherwise): Scan again.
   document.addEventListener('visibilitychange', () => { if (document.hidden && syncOpen?.stream) stopScan('The camera stopped: try again.'); });
+  // Sync on leaving (what was just studied goes up) and on coming back after a minute or more.
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (!syncLinked()) return;
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      syncNow();
+    } else if (Date.now() - hiddenAt > MINUTE) syncNow();
+  });
   els.backupFile.addEventListener('change', () => {
     const file = els.backupFile.files?.[0];
     els.backupFile.value = ''; // so picking the same file again still fires
@@ -15132,11 +15146,20 @@ function deviceName() {
     : /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac'
       : /Windows/.test(ua) ? 'Windows' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'browser';
 }
+// What other devices call this one, in the preview and Sync's row: the browser too off the iPhone and
+// iPad, so two browsers on one computer (the user tests sync between them) can be told apart.
+function deviceLabel() {
+  const name = deviceName();
+  if (name === 'iPhone' || name === 'iPad') return name;
+  const ua = navigator.userAgent;
+  const browser = /Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+  return browser ? `${browser} on ${name}` : name;
+}
 // The settings migrations' names (SETTINGS_MIGRATIONS): taking a file's settings brings its list of
 // those with them, so the ones it hasn't had run on the next start; the store's own stay as they are.
 function backupContext() {
   return Backup.makeContext({
-    decks: state.decks, history: cardHistory, deviceId: deviceId(), deviceName: deviceName(), app: APP_VERSION,
+    decks: state.decks, history: cardHistory, deviceId: deviceId(), deviceName: deviceLabel(), app: APP_VERSION,
     isPhrase: (key) => keyKind(key) === 'phrases', settingsMigrations: SETTINGS_MIGRATIONS.map(([name]) => name),
   });
 }
@@ -15145,7 +15168,7 @@ async function exportBackup() {
   const ctx = backupContext();
   const backup = Backup.exportFrom(loadStore(), ctx);
   const day = backup.exported.slice(0, 10);
-  const name = `learnthai-${day}-${ctx.deviceName.toLowerCase()}.json`;
+  const name = `learnthai-${day}-${deviceName().toLowerCase()}.json`;
   const file = new File([JSON.stringify(backup, null, 1)], name, { type: 'application/json' });
   const done = () => { setPreferences({ lastExport: Date.now() }); renderBackupRow(); };
   // iPhone: the share sheet ("Save to Files"); a download link can just open the file there.
@@ -15172,7 +15195,7 @@ async function exportBackup() {
 function backupPreview(read, report) {
   const f = read.file;
   const when = f.exported ? new Date(f.exported).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date';
-  const lines = [`${f.device?.name ? `From the ${f.device.name}, ${when}` : `A backup from ${when}`}${f.app ? ` (version ${f.app})` : ''}.`];
+  const lines = [`${f.device?.name ? `From ${f.device.name}, ${when}` : `A backup from ${when}`}${f.app ? ` (version ${f.app})` : ''}.`];
   const it = report.items;
   const cards = it.newer + it.older + it.added + it.same;
   if (cards) {
@@ -15306,10 +15329,23 @@ let syncOpen = null; // the dialog while open: { mode: 'show' | 'join', lastFocu
 const syncKey = () => getPreferences().syncKey || null; // { words, check, made }
 
 // What's on screen is "our code" and linking (the user's calls the same day: keys and check codes kept
-// out of sight, the words to a minimum). The check code stays in prefs, for sync and tests.
-// Nothing to show on the row yet: every device has a code (ensureSyncKey), so "linked" would say
-// nothing till sync can say with what.
-function renderSyncRow() {}
+// out of sight, the words to a minimum). The check code stays in prefs, for tests. Once linked, the row
+// says when it last synced and with what (prefs.syncSeen, by device), and has Sync now.
+function renderSyncRow() {
+  const p = getPreferences();
+  els.syncStatus.hidden = !p.syncLinked;
+  if (!p.syncLinked) return;
+  const names = Object.values(p.syncSeen || {}).sort((a, b) => b.at - a.at).map((d) => d.name);
+  const with_ = names.length ? ` with ${[...new Set(names)].join(', ')}` : '';
+  els.syncStatusText.textContent = syncState.busy ? 'Syncing…'
+    : p.syncFailed ? "Couldn't reach the sync servers."
+      : p.syncAt ? `Synced ${agoText(p.syncAt)}${with_}.` : 'Not synced yet.';
+  els.syncNow.disabled = !!syncState.busy;
+}
+const agoText = (t) => {
+  const m = Math.floor((Date.now() - t) / MINUTE);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 24 * 60 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / (24 * 60))} days ago`;
+};
 
 // Every device has a code of its own, made quietly once the app has opened (the user's call: "the app
 // should generate one automatically … user should not need to generate one"); another's scanned in
@@ -15346,6 +15382,17 @@ function openSync(mode) {
   if (mode === 'show') {
     els.syncTitle.textContent = 'Link a device';
     els.syncWords.textContent = k.words.join(' ');
+    // Watched while it's open: the other device, once it's scanned this, shows up within seconds.
+    setPreferences({ syncShown: true });
+    const seen = Object.keys(getPreferences().syncSeen || {}).length;
+    syncOpen.poll = setInterval(async () => {
+      await syncNow();
+      const p = getPreferences();
+      if (syncOpen?.mode !== 'show' || Object.keys(p.syncSeen || {}).length <= seen) return;
+      const newest = Object.values(p.syncSeen).sort((a, b) => b.at - a.at)[0];
+      closeSync();
+      toast(`Linked with ${newest.name}`, { tone: 'good' });
+    }, 4000);
     els.syncQr.replaceChildren();
     drawQr(Sync.keyText(k.words));
   } else {
@@ -15366,6 +15413,7 @@ function closeSync() {
   const o = syncOpen;
   if (!o) return;
   stopScan();
+  clearInterval(o.poll);
   syncOpen = null;
   els.syncModal.hidden = true;
   setModalOpen(!!document.querySelector('.modal:not([hidden])')); // Settings, under it
@@ -15420,9 +15468,14 @@ async function useTypedKey() {
     els.syncUse.disabled = true;
     setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
   }
+  setPreferences({ syncLinked: true });
   closeSync();
   renderSyncRow();
   toast('Linked', { tone: 'good' });
+  syncNow({ manual: true });
+  // The other device sends its own once it sees this one's (within seconds, while its code is shown):
+  // look again shortly, rather than in a few minutes.
+  for (const wait of [12, 30, 60]) setTimeout(() => syncNow(), wait * 1000);
 }
 
 function scanNote(text) {
@@ -15524,6 +15577,116 @@ function stopScan(note = '') {
   if (note) scanNote(note);
 }
 
+// ---------- sync (Settings → Sync, 2026-12-03; docs/backup.md "Sync"; nostr.js) ----------
+// Each linked device publishes its whole state, encrypted, to a few public Nostr relays, and merges in
+// the others' (backup.js: safe in any order and to repeat). Nothing goes out until devices are linked:
+// this one scanned another's code, or another's state turned up under ours (prefs.syncLinked). Till
+// then a device that has shown its code (prefs.syncShown) only looks. Settings stay each device's own.
+// prefs: syncAt (last sync), syncFailed, syncSeen (each other device: { name, at }), syncPushed (what
+// was sent last, so an unchanged state isn't sent again).
+const SYNC_EVERY = 3 * MINUTE;
+const syncState = { busy: null, keys: null, keysFor: '' };
+const syncLinked = () => !!getPreferences().syncLinked;
+
+function startSyncing() {
+  if (!syncKey() || !(getPreferences().syncLinked || getPreferences().syncShown)) return;
+  syncNow();
+  setInterval(() => { if (!document.hidden && syncLinked()) syncNow(); }, SYNC_EVERY);
+}
+
+async function syncKeys() {
+  const k = syncKey();
+  if (!k) return null;
+  const id = k.words.join(' ');
+  if (syncState.keysFor !== id) {
+    syncState.keys = await Nostr.keysFrom(k.words);
+    syncState.keysFor = id;
+  }
+  return syncState.keys;
+}
+
+// One sync: fetch and merge the others', then send this device's if linked and changed. One at a time;
+// a second call waits on the first.
+function syncNow({ manual = false } = {}) {
+  if (syncState.busy) return syncState.busy;
+  syncState.busy = (async () => {
+    renderSyncRow();
+    try {
+      await runSync(manual);
+    } catch (e) {
+      console.warn('Sync failed:', e);
+      setPreferences({ syncFailed: Date.now() });
+      if (manual) toast("Couldn't sync");
+    }
+  })().finally(() => {
+    syncState.busy = null;
+    renderSyncRow();
+  });
+  return syncState.busy;
+}
+
+async function runSync(manual) {
+  const keys = await syncKeys();
+  if (!keys) return;
+  const ctx = backupContext();
+  const mine = await keys.tag(ctx.deviceId);
+  const { events, reached } = await Nostr.fetchAll(keys);
+  if (!reached) {
+    setPreferences({ syncFailed: Date.now() });
+    if (manual) toast("Couldn't reach the sync servers");
+    return;
+  }
+  const snaps = await Nostr.snapshotsFrom(events, keys, mine);
+  // Merged in one go, with no wait between reading the store and saving it, so nothing done meanwhile
+  // is lost.
+  const before = loadStore();
+  let store = before;
+  const seen = { ...(getPreferences().syncSeen || {}) };
+  const names = [];
+  for (const snap of snaps) {
+    const read = Backup.readFile(snap.text);
+    if (!read.ok || read.file.device?.id === ctx.deviceId) continue;
+    store = Backup.mergeInto(store, read, ctx).store;
+    const name = read.file.device?.name || 'another device';
+    seen[snap.base] = { name, at: snap.at };
+    names.push(name);
+  }
+  const changed = store !== before && JSON.stringify(store) !== JSON.stringify(before);
+  if (changed) {
+    store.prefs = loadStore().prefs; // prefs aren't merged: this device's, as they are
+    saveStore(store);
+    afterSyncMerge();
+  }
+  const linked = getPreferences().syncLinked || snaps.length > 0;
+  setPreferences({ syncSeen: seen, syncLinked: linked });
+  renderSyncRow();
+  // This device's state, if linked and changed since it was last sent (or asked for).
+  if (linked) {
+    const file = Backup.exportFrom(loadStore(), ctx);
+    const text = JSON.stringify(file);
+    const sig = await sha256Hex(JSON.stringify(file.sections));
+    if (manual || sig !== getPreferences().syncPushed) {
+      const took = await Nostr.publishAll(await Nostr.snapshotEvents(text, ctx.deviceId, keys));
+      if (took) setPreferences({ syncPushed: sig });
+      else if (manual) toast("Couldn't send to the sync servers");
+    }
+  }
+  setPreferences({ syncAt: Date.now(), syncFailed: null });
+  if (changed && (manual || state.view === 'home')) toast(`Synced from ${[...new Set(names)].join(', ')}`, { tone: 'good' });
+}
+
+const sha256Hex = async (text) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))), (b) => b.toString(16).padStart(2, '0')).join('');
+
+// What's on screen from the store, brought up to date after a merge: the lists' caches, Home's
+// progress, the page's list. A card mid-question is left as it is (its next card sees the new state).
+function afterSyncMerge() {
+  scopeCache.clear();
+  if (state.view === 'home' && !setupPending()) renderProgress();
+  if (state.view === 'wordlist') renderWordlist();
+  renderDeckButton();
+  vocabListsChanged();
+}
+
 // ---------- boot ----------
 
 async function init() {
@@ -15551,6 +15714,7 @@ async function init() {
   migrateLeitnerToItems();
   followCardHistory(); // every start: what's saved under a card's old key moves to its key now
   launched.then(() => ensureSyncKey().catch((e) => console.warn('No sync code made this time:', e))); // Settings → Sync's code, made quietly
+  launched.then(startSyncing); // linked (or a code shown): sync now and every few minutes
   migrateLists(); // after the history, which fixes the old words in Cards it's made from
   migratePhraseLists(); // phrases out of word lists (2026-11-22)
 
