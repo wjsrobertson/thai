@@ -3480,7 +3480,6 @@ html.dialog-kb .modal.confirm-modal {
 .sync-status[hidden] { display: none; }
 .sync-camera { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
 .sync-camera video { display: block; width: 100%; max-height: 50vh; object-fit: cover; }
-.setting-tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--control-border); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 400; vertical-align: 2px; }
 .move-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px -8px 0 0; }
 .move-head h2 { min-width: 0; overflow-wrap: anywhere; }
 .move-default { min-height: 44px; }

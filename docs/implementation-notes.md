@@ -3916,6 +3916,9 @@ global menu should stay".
   (`settings_sync_backup_probe.py`, 390×844): the rows; Sync & Backup's page in one panel, its four
   buttons in the same two columns (23 and 200, 167 wide); "export" finds Backup under Sync & Backup;
   no script errors.
+- **Not experimental** (the same day, the user: "remove the experimental flag from sync"): Link devices
+  lost its "experimental" tag (and `.setting-tag`, used by nothing else), and "experimental" its search
+  words. Checked (`settings_sync_backup_probe.py`): the page reads Link devices, Backup; no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to
