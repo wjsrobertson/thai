@@ -328,7 +328,13 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
    heading either (the user's call: the lit tab says it), so the search is at the top. It's still
    the modal underneath (openSettings), and a dialog on wider screens. */
 #settings-modal { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
-#settings-modal .modal-head { display: none; }
+#settings-modal:not(.in-cat) .modal-head { display: none; }
+/* A section's page (2026-12-03): ‹ and its name where the search was, no ✕ (another tab leaves, as
+   from the list), no line under it till the page scrolls under it, as the search. */
+#settings-modal .settings-head { position: relative; z-index: 1; padding: 8px 12px; border-bottom: 0; }
+#settings-modal .settings-head .modal-back { margin: 0; }
+#settings-modal .settings-head .modal-close { display: none; }
+#settings-modal.in-cat.scrolled .settings-head { box-shadow: 0 1px 0 var(--border); }
 /* The page's own background, as the other pages have, so its lists stand out as panels (black on
    the Black theme). */
 #settings-modal .settings-modal-panel { background: var(--bg); }

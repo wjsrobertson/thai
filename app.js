@@ -333,6 +333,8 @@ const els = {
   setWrongPause: document.getElementById('setting-wrong-pause'),
   setTestOrder: document.getElementById('setting-test-order'),
   settingsSearch: document.getElementById('settings-search'),
+  settingsBack: document.getElementById('settings-back'),
+  settingsTitle: document.getElementById('settings-modal-title'),
   settingsEmpty: document.getElementById('settings-empty'),
 };
 
@@ -2536,6 +2538,7 @@ function openSettings() {
   state.lastFocus = document.activeElement;
   els.settingsModal.hidden = false;
   setModalOpen(true);
+  closeSettingsCat({ focus: false }); // it opens on its list of sections
   els.settingsSection.scrollTop = 0;
   markSettingsScrolled();
   for (const b of [els.settingsButton, els.tabSettings]) b.setAttribute('aria-expanded', 'true');
@@ -4740,41 +4743,51 @@ function bindSettings() {
 
   els.settingsSearch.addEventListener('input', (e) => filterSettings(e.target.value));
 
-  // Sections start closed and work as an accordion: opening one closes the rest (not while
-  // searching, when every section with a match is open).
-  // Opened, its title goes to the top of the list, under the search box (2026-12-03, the user: "screen
-  // should scroll so its title at the top of screen … would like to try"), once the others have
-  // closed above it. A section near the end gets room under the list to get there (only what it
-  // needs, while it's open).
-  const cats = els.settingsSection.querySelectorAll('.settings-cat');
-  for (const cat of cats) {
-    cat.addEventListener('toggle', () => {
-      if (!cat.open) {
-        if (![...cats].some((c) => c.open)) els.settingsSection.style.paddingBottom = '';
-        return;
-      }
-      if (els.settingsSearch.value.trim()) return;
-      for (const other of cats) if (other !== cat) other.open = false;
-      requestAnimationFrame(() => scrollCatToTop(cat));
+  // A section's row opens it as a page of its own (openSettingsCat); while searching, the sections
+  // with a match are open in the list, their names headings, not rows.
+  for (const cat of els.settingsSection.querySelectorAll('.settings-cat')) {
+    cat.querySelector('summary').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!els.settingsSearch.value.trim() && !els.settingsModal.classList.contains('in-cat')) openSettingsCat(cat);
     });
   }
+  els.settingsBack.addEventListener('click', () => closeSettingsCat());
 }
 
-// A Settings section's title to the top of the list's scroll (the summary's 6px scroll margin above it).
-function scrollCatToTop(cat) {
-  const body = els.settingsSection;
-  body.style.paddingBottom = '';
-  const pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
-  const summary = cat.querySelector('summary');
-  const top = summary.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6;
-  const short = top + body.clientHeight - body.scrollHeight; // how far the end falls short of letting it get there
-  if (short > 0) body.style.paddingBottom = `${pad + short}px`;
-  body.scrollTo({ top, behavior: SCROLL_BEHAVIOR() });
+// Settings like an iPhone's (2026-12-03, the user: "When you open a settings section like 'List' or
+// 'Audio', rather than scrolling to it, it should popup in a fullscreen dialog with a back button at top
+// left... search should be hidden to make space, but the bottom global menu should stay"). The top is
+// the search and a row a section; a section opens over it, filling Settings (on a phone, down to the tab
+// bar), with ‹ and its name at the top. ‹ or Escape goes back to the list, where it was scrolled to;
+// another tab, or ✕ and the backdrop on a wider screen, close Settings. It opens on the list again.
+// Until then a section opened in place, in an accordion, scrolled to the top (2026-12-03).
+let settingsListTop = 0;
+function openSettingsCat(cat) {
+  settingsListTop = els.settingsSection.scrollTop;
+  for (const c of els.settingsSection.querySelectorAll('.settings-cat')) c.open = c === cat; // Audio's toggle counts the saved clips
+  els.settingsModal.classList.add('in-cat');
+  els.settingsBack.hidden = false;
+  els.settingsTitle.textContent = cat.querySelector('summary').textContent.trim();
+  els.settingsSection.scrollTop = 0;
+  markSettingsScrolled();
+  els.settingsBack.focus({ preventScroll: true });
+}
+
+function closeSettingsCat({ focus = true } = {}) {
+  if (!els.settingsModal.classList.contains('in-cat')) return;
+  const cat = els.settingsSection.querySelector('.settings-cat[open]');
+  if (cat) cat.open = false;
+  els.settingsModal.classList.remove('in-cat');
+  els.settingsBack.hidden = true;
+  els.settingsTitle.textContent = 'Settings';
+  els.settingsSection.scrollTop = settingsListTop;
+  markSettingsScrolled();
+  if (focus && cat) cat.querySelector('summary').focus({ preventScroll: true });
 }
 
 function filterSettings(q) {
   const query = q.trim().toLowerCase();
-  els.settingsSection.style.paddingBottom = ''; // a section's room to reach the top: not while searching
+  els.settingsModal.classList.toggle('searching', !!query); // the sections' names as headings, not rows
   const groups = els.settingsSection.querySelectorAll('.setting-group[data-search]');
   const cats = els.settingsSection.querySelectorAll('.settings-cat');
   let anyVisible = false;
@@ -14870,7 +14883,8 @@ function bindEvents() {
     if (state.settingsOpen) {
       if (e.key === 'Escape') {
         e.preventDefault();
-        closeSettings();
+        if (els.settingsModal.classList.contains('in-cat')) closeSettingsCat(); // a section: back to the list
+        else closeSettings();
       }
       return;
     }

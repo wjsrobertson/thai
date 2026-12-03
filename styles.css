@@ -815,6 +815,31 @@ html.modal-open body {
   color: var(--ink);
   background: var(--panel-2);
 }
+/* Settings like an iPhone's (2026-12-03, the user's call; openSettingsCat): the sections a panel of
+   rows, an icon, the name and ›, each opening as a page of its own, with ‹ and its name at the top and
+   no search. While searching, the names are headings over what matched, as before. */
+.settings-head { justify-content: flex-start; gap: 12px; }
+.settings-head h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#settings-modal:not(.searching, .in-cat) .settings-cat { margin: 0; }
+#settings-modal:not(.searching, .in-cat) .settings-cat > summary {
+  min-height: 52px;
+  padding: 0 14px 0 16px;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0;
+  color: var(--ink);
+  font-size: calc(16px * var(--fs, 1));
+  font-weight: 500;
+}
+#settings-modal:not(.searching, .in-cat) .settings-cat:first-of-type > summary { border-top: 1px solid var(--border); border-radius: 12px 12px 0 0; }
+#settings-modal:not(.searching, .in-cat) .settings-cat:last-of-type > summary { border-radius: 0 0 12px 12px; }
+#settings-modal:not(.searching, .in-cat) .settings-cat > summary::before { display: none; }
+#settings-modal:not(.searching, .in-cat) .settings-cat > summary::after { content: "›"; margin-left: auto; color: var(--muted); font-size: 24px; font-weight: 400; line-height: 1; }
+#settings-modal.searching .settings-cat > summary { cursor: default; }
+#settings-modal.searching .settings-cat > summary::before { display: none; }
+#settings-modal.in-cat :is(.modal-search, .settings-cat:not([open]), .settings-cat > summary) { display: none; }
 
 .settings-empty {
   text-align: center;

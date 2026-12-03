@@ -3816,6 +3816,35 @@ docs/backup.md "Sync": snapshots first.
 
   The sync-key (21), backup (in-app) and golden-file checks still pass.
 
+### Settings like an iPhone's: a section opens as a page of its own (2026-12-03)
+
+The user: "I'd like it to work more like iphone settings. When you open a settings section like 'List' or
+'Audio', rather than scrolling to it, it should popup in a fullscreen dialog with a back button at top
+left (we have these on some other pages I think). search should be hidden to make space, but the bottom
+global menu should stay".
+
+- **The top** is the search and the nine sections as one panel of rows, like the Settings lists' panels:
+  the icon, the name in ink and a muted › at the right, 52 tall.
+- **A section** (`openSettingsCat`) fills Settings: on a phone down to the tab bar, which stays; on a
+  wide screen the dialog. At the top, the word dialog's round ‹ (`.modal-back`) and the section's name.
+  The search is hidden and so is the section's own row. On a phone there's no ✕ (another tab leaves, as
+  from the list), and no line under the head till the page scrolls under it, as the search has. On a
+  wide screen the dialog's head is ‹, the name and ✕.
+- **Ways out:** ‹ and Escape go back to the list, where it was scrolled to, the focus on the section's
+  row. Another tab (phone), ✕ and the backdrop (wide) close Settings, and it opens on the list again.
+  The sections are still `<details>`: a row's tap is turned into `openSettingsCat`, which opens that one
+  only (Audio's toggle still counts the saved clips).
+- **Searching** works as before: the sections with a match open in the list, their names as headings
+  (no ›, nothing to tap), the rest hidden. A section can't be opened while there's a search.
+- The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
+  same day) went with it.
+- **Checked** (`learnthai-shots-out/settings_pages_probe.py`; 390×844, 390×664, 430×932, 1280×800):
+  the list's nine rows; Audio opened with ‹ "Audio", no search, only Audio shown, the panel ending at the
+  tab bar's top (788 at 844 tall, 608 at 664, 876 at 932), its page scrolling; ‹ and Escape back to the
+  list; "theme" gives Display's heading and Theme, a tapped heading doing nothing; Stories from About
+  closes Settings and More → Settings opens on the list; on the wide screen ✕ from About and the
+  backdrop from Display close it. No script errors.
+
 ### Scan another code: the words field, offered words and a wavy line, nothing moving (2026-12-03)
 
 The user, from two iPhone screenshots, one letter typed: "when the annoying check the spelling of a pops
