@@ -11,7 +11,11 @@
     // app.js applyTheme() keeps it up to date (Settings → Display → Theme).
     (function () {
       try {
-        var settings = (JSON.parse(localStorage.getItem('learnthai:v1')) || {}).settings || {};
+        var saved = JSON.parse(localStorage.getItem('learnthai:v1'));
+        var settings = (saved || {}).settings || {};
+        // And the setup, full screen with no bars, before anything is drawn (app.js renderSetup): a new
+        // install (nothing saved) or one still part-way through.
+        if (!saved || (saved.prefs || {}).setupDone === false) document.documentElement.classList.add('setup-open');
         if (['charcoal', 'light', 'night', 'black', 'eink'].includes(settings.theme)) document.documentElement.dataset.theme = settings.theme;
         // And the Thai font (Settings → Display → Thai font; app.js applyThaiFont()).
         if (settings.thaiFont === 'loopless') document.documentElement.dataset.thaiFont = 'loopless';

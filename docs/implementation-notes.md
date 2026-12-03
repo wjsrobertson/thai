@@ -3624,6 +3624,21 @@ save space Text size can become 'Text'".
   choices are, **Recorded** and **Browser**, with "Play a recording" and "Play the browser's Thai"
   as their screen-reader names. They were stacked, at two widths: the user's "make the play …
   buttons neater".
+- **The setup is the whole screen till Start** (the user's call: "the user should not be able to use
+  the bottom nav menu when the setup wizard is in progress - they need to complete the wizard - it can
+  take up full screen").
+  - **No bars:** `html.setup-open` hides the top bar (tabs, Home, Settings) and sets `--tabbar-h` to
+    0, so the bottom bar goes and Back / Next sit at the foot.
+  - **Every page is Home** (`setView`), so nothing reaches another page.
+  - **No flash:** index.html's first-paint script marks it for a new install (nothing saved) or a
+    setup part-way through. `renderSetup` keeps it in step.
+  - **Checked headless** (`learnthai-shots-out/setup_full_probe.py`): all 13 checks pass with no
+    script errors.
+    - At 390×664, 390×844 and 1280×800: no bars, Back / Next at the foot, marked before the first
+      paint, a scripted tab click lands back on the setup, and the bars return after Start.
+    - A store from before the setup shows no setup and no flash.
+
+    The topics checks (14) still pass.
 - **Checked headless** at 390×664 and 390×844 (`learnthai-shots-out/topics_probe.py`): all 14 checks
   pass with no script errors.
   - The four tabs fit, none cut off.

@@ -4319,6 +4319,7 @@ function switchKind(kind) {
 // shown, if not given); or on Cards, the Alphabet's (its Cards page). Anywhere else the engine holds
 // the last kind's (useSection).
 function setView(view, { section = state.kind } = {}) {
+  if (setupPending() && view !== 'home') view = 'home'; // the setup first: nowhere else till it's done (2026-12-03)
   const leaving = state.view;
   const leavingSection = state.section;
   const leavingKind = state.kind;
@@ -9572,7 +9573,8 @@ async function startOver() {
 // is saved and put on as it's tapped, so the page itself is the preview (and a sample word, on the
 // first two). The voice step plays one recording, or the browser's Thai, when a choice is tapped or
 // its Play pressed; nothing else downloads till it's done (preloadDeckAudio waits on setupPending).
-// The tabs still go elsewhere; Home shows the steps again till Start. prefs.setupDone: true once
+// Till Start it's the whole screen: no bars, and every page is Home (2026-12-03, the user's call; the
+// tabs went elsewhere before). prefs.setupDone: true once
 // done. A store already in use when this came in counts as done (noteFirstRun), so only a new install
 // or Start over (which keeps only the audio prefs) sees it.
 // The fourth step, Slang (2026-12-03, the user's call): topics to leave out (TOPIC_GROUPS), and Text
@@ -9595,6 +9597,7 @@ function noteFirstRun() {
 
 function renderSetup() {
   const on = setupPending();
+  document.documentElement.classList.toggle('setup-open', on); // full screen, no bars, till Start
   els.setupSection.hidden = !on;
   els.progressSection.hidden = on;
   if (!on) {
