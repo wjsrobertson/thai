@@ -15118,13 +15118,13 @@ async function resetAppFiles() {
   location.reload();
 }
 
-async function renderUpdateRow(message = '') {
+async function renderUpdateRow() {
   if (!('serviceWorker' in navigator)) {
     els.updateHelp.textContent = "Updates come when the page is loaded: there's no saved copy here.";
     els.updateCheck.hidden = true;
     return;
   }
-  els.updateHelp.textContent = [message, await appVersionText()].filter(Boolean).join(' ');
+  els.updateHelp.textContent = await appVersionText();
   buttonLabel(els.updateCheck, updateReady ? 'Restart now' : 'Check for updates', updateReady ? 'restart' : 'refresh');
 }
 
@@ -15133,8 +15133,11 @@ async function checkForUpdate() {
     location.reload();
     return;
   }
+  // Nothing in the row changes size (2026-12-03, the user's report: "the text disappears and the page
+  // jumps"): Checking… is on the button (the row's width, so its size holds), the version line under it
+  // stays, and how it went is a toast. It was the line's text: "Checking…", then the outcome before it.
   els.updateCheck.disabled = true;
-  els.updateHelp.textContent = 'Checking…';
+  buttonLabel(els.updateCheck, 'Checking…');
   let status = 'offline';
   try {
     const reg = await navigator.serviceWorker.getRegistration();
@@ -15163,12 +15166,13 @@ async function checkForUpdate() {
   updateReady = status === 'updated';
   if (updateReady) els.updateBar.hidden = true; // the button says it
   els.updateCheck.disabled = false;
-  await renderUpdateRow({
-    current: "You have the latest version.",
-    updated: 'A new version is downloaded: restart to use it.',
+  await renderUpdateRow(); // the button: Restart now if one came
+  toast({
+    current: '✓ You have the latest version.',
+    updated: '✓ A new version is downloaded: restart to use it.',
     failed: "A new version is out, but it couldn't be installed on this device.",
     offline: "Couldn't reach the server. Check the connection and try again.",
-  }[status]);
+  }[status], { ms: 3500, tone: status === 'current' || status === 'updated' ? 'good' : '' });
   if (status === 'failed') els.updateReset.hidden = false;
 }
 

@@ -5389,6 +5389,15 @@ date and new version / date in the notification?"
   every file restamped) stored with no bar; a styles.css change brought the bar, "New 1.0.554 · Dec 3,
   11:34 PM / Current 1.0.552 · Dec 3, 11:34 PM", 64 tall, nothing cut off; Reload → 1.0.554, the bar
   gone; no script errors.
+- **Check for updates doesn't move anything** (the same day, the user: "when I click on check for
+  updates the text disappears and the page jumps"): the line under the button became "Checking…", then
+  the outcome before the version line, a line shorter, then longer. Now Checking… is on the button
+  (full width on a phone, so its box holds), the version line stays, and the outcome is a toast (✓ and
+  green for the latest / downloaded). Only a failed install still adds to the row: its explanation and
+  Reset app files. Checked (`update_check_jump_probe.py`, 390×664, against the copy on :8791, sampled
+  every 50 ms): nothing new, then app.js restamped; the line's text and height, the button's box and
+  the next row's top never changed, no scroll; the toasts "You have the latest version." and "A new
+  version is downloaded: restart to use it.", the button then Restart now; no script errors.
 
 ## Home in the menu's order (2026-11-27)
 
