@@ -3885,6 +3885,12 @@ global menu should stay".
   The muted notice reads "Muted: Settings → Mute". Checked (`settings_mute_top_probe.py`, 390×664 and
   1280×800): the panel above the rows (80–176, rows from 192 on the phone), flipping it mutes, gone on
   Display & Audio's page, "mute" shows only it, "theme" hides it; no script errors.
+- **Dev features gone** (the same day, the user: "remove the whole thing - we don't have any dev
+  features"): App's switch, `applyDevFeatures` and `html.dev` (nothing was styled by it; Time, the last
+  page behind it, came out 2026-10-22). `devFeatures` left `DEFAULT_SETTINGS`; a store's value is left
+  there, unread, for an older version. App now runs Install, Updates, Backup, then Reset. Checked
+  (`settings_nodev_probe.py`, 390×844, a store with `devFeatures: true`): App's page as above, no
+  script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to

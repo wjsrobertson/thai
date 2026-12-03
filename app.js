@@ -268,7 +268,6 @@ const els = {
   psNo: document.getElementById('ps-no'),
   psYes: document.getElementById('ps-yes'),
   setTopicWordGaps: document.getElementById('setting-topic-word-gaps'),
-  setDevFeatures: document.getElementById('setting-dev-features'),
   setReadStoryTitles: document.getElementById('setting-read-story-titles'),
   setReadStoriesLoop: document.getElementById('setting-read-stories-loop'),
   installHelp: document.getElementById('install-help'),
@@ -366,7 +365,8 @@ const DEFAULT_SETTINGS = {
   listOrder: 'newest',            // your lists' words: 'newest' | 'oldest' added first (Settings → List; resolveListScope)
   vocabPhraseOrder: 'topic',      // Vocabulary's Phrases from your words: 'topic' | 'shortest' (Settings → Vocabulary)
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
-  devFeatures: false,             // pages still being tried out (Settings → App; applyDevFeatures): none now
+  // devFeatures went (2026-12-03, the user's call): no pages behind it since 2026-10-22. A store's value is
+  // left there, unread, for an older version (docs/backup.md).
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
   writeCheck: 'normal',           // Write → From memory: how sure the model must be, 'lenient' | 'normal' | 'strict' (WRITE_CHECK)
@@ -4494,12 +4494,8 @@ function mutedNotice() {
 
 // The Thai font: data-thai-font on <html> switches --thai-font in styles.css (looped is the default,
 // with no attribute). index.html applies the saved one before first paint.
-// Dev features (Settings → App, off by default; the user's call, 2026-10-21): pages still being tried
-// out, shown only with html.dev. Nothing's behind it now: Time was, its tab, Home's card and More, till
-// 2026-10-22, when it came out (the user's call: the setting kept for the next one).
-function applyDevFeatures() {
-  document.documentElement.classList.toggle('dev', !!getSettings().devFeatures);
-}
+// Dev features (Settings → App, 2026-10-21 to 2026-12-03, html.dev) went: nothing was behind it after
+// Time came out (2026-10-22), and the user's call was to remove it.
 
 function applyThaiFont() {
   if (getSettings().thaiFont === 'loopless') document.documentElement.dataset.thaiFont = 'loopless';
@@ -4531,7 +4527,6 @@ function renderSettings() {
   els.setListOrder.value = s.listOrder === 'oldest' ? 'oldest' : 'newest';
   els.setVocabPhraseOrder.value = s.vocabPhraseOrder === 'shortest' ? 'shortest' : 'topic';
   els.setTopicWordGaps.checked = !!s.topicWordGaps;
-  els.setDevFeatures.checked = !!s.devFeatures;
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
   renderInstall();
@@ -4670,10 +4665,6 @@ function bindSettings() {
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
     els.wordtable.classList.toggle('show-spaces', els.setTopicWordGaps.checked);
-  });
-  els.setDevFeatures.addEventListener('change', () => {
-    setSettings({ devFeatures: els.setDevFeatures.checked });
-    applyDevFeatures();
   });
   els.setWordlistFirst.addEventListener('change', () => {
     setSettings({ wordlistFirst: els.setWordlistFirst.value === 'english' ? 'english' : 'thai' });
@@ -9655,7 +9646,6 @@ async function resetSettings() {
   applyTheme();
   applyThaiFont();
   applyMute();
-  applyDevFeatures();
   renderSettings();
   renderSpelling();
   syncReviewOnly();
@@ -16016,7 +16006,6 @@ async function init() {
   applyTheme();
   applyThaiFont();
   applyMute();
-  applyDevFeatures();
   try {
     [allDecks, sampleFiles] = await Promise.all([loadDecks(), loadAudioManifest(), loadCardHistory()]);
     sayText = new Map(allDecks.flatMap((d) => d.cards.filter((c) => c.say).map((c) => [c.thai, c.say])));
