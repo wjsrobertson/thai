@@ -333,3 +333,32 @@ Steps 1–2 are the core and can be checked before any UI. Step 1 is worth doing
   - secp256k1 signing for Nostr (WebCrypto hasn't that curve, about 20 KB);
   - EFF's large wordlist (CC BY 3.0, credited in Settings → About).
 
+
+## Sync: snapshots first, then diffs (planned 2026-12-03)
+
+The user asked whether sync would have to send everything or could send only what changed. It can do
+either, because the merge (above) is safe in any order and safe to repeat. A diff is just a small
+file of the same kind, holding only what changed, and it merges like any other, even if it arrives
+late, out of order or twice.
+
+- **Snapshots first.** Each device publishes its whole encrypted state as a NIP-78 replaceable event
+  (kind 30078), which takes the place of its last one. The others fetch it and merge it.
+  - It's small: the test store compresses to 29 KB, and a year of real use might reach about 100 KB.
+  - So this is cheap, and simplest to get right.
+- **Diffs when they're worth it:** if the store grows, or relays refuse large events (many cap one at
+  64–128 KB).
+  - After studying, a device publishes only what changed since its last upload, as ordinary events.
+  - A device coming back online asks each relay for the others' events `since` its last sync. A
+    long-absent one takes the latest snapshot and the diffs after it.
+  - After each new snapshot, the diffs before it are deleted (a NIP-09 deletion request; relays
+    mostly honour it).
+- **What changed, from what's kept already:**
+  - items: `last`;
+  - Vocabulary's answers: `knownAt`;
+  - lists: `at`, `gone` and `changed` on each list, plus `listsGone`;
+  - days: only today's counters move;
+  - stories: the times read and practised.
+- **The gap:** sorted choices (`wordChoices`, `phraseChoices`, `storyChoices`) have no times. They'd
+  need one each before diffs, a small store change with its own migration.
+- **What relays see:** only encrypted bytes. That includes how big each event is and when it's sent,
+  so diffs would show roughly when you study. Snapshots on a timer show less.
