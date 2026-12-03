@@ -304,8 +304,9 @@ Steps 1–2 are the core and can be checked before any UI. Step 1 is worth doing
 
 ## The sync key (planned 2026-12-03; built the same day, but not the Nostr keys: implementation notes, "The sync key")
 
-On screen it's "Link devices": a code shown and scanned, never a "key" or a "check code" (the user's
-call, 2026-12-03). This section uses the inside names.
+On screen it's "Link devices": Show our code and Scan another code, never a "key" or a "check code",
+and every device makes its code by itself (the user's calls, 2026-12-03). This section uses the inside
+names.
 
 - **Made, not chosen.** The first device picks six words at random from EFF's large Diceware list
   (7,776 words, about 77 bits; the user's pick, 2026-12-03, over BIP-39's 12 or 24: "this isn't

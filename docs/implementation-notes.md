@@ -3596,10 +3596,18 @@ experimental: devices get the same key, but nothing syncs yet.
   and check code thing", with the text "kept to the absolute minimum". So it reads as linking
   devices with a code: the words "key" and "check code" appear nowhere.
   - **The row:** "Link devices" (experimental), one line of help ("To keep your progress the same on
-    each."), **Show a code** and **Scan a code**, and "This device is linked." once it is.
-  - **Show a code** makes this device's key first if it has none, then shows "Link a device": the QR
-    code, the six words, and "On the other device: Settings → Sync → Scan a code."
-  - **Scan a code** has "Use the camera", "Or type the six words" and Link. The note under the box
+    each."), and **Show our code** and **Scan another code** (renamed from Show a code and Scan a
+    code the same day, the user's call).
+  - **Every device has a code from the start** (the user's call: "The app should generate one
+    automatically … user should not need to generate one").
+    - `ensureSyncKey` runs once the app has opened (`launched`), one run at a time.
+    - Show our code waits on it if it hasn't finished.
+    - A code scanned in meanwhile isn't overwritten.
+    - So "This device is linked." went: every device would say it. Sync can say what it's linked with
+      later.
+  - **Show our code** shows "Link a device": the QR code, the six words, and "On the other device:
+    Settings → Sync → Scan another code."
+  - **Scan another code** has "Use the camera", "Or type the six words" and Link. The note under the box
     is empty unless something's missing (3 of six words, "Check the spelling of …", six words only).
   - Linking to a different code needs no confirm. Which device's code two devices share doesn't
     matter: each sends all it has and merges the other's.
@@ -3641,8 +3649,8 @@ experimental: devices get the same key, but nothing syncs yet.
   over the help above it, as was Backup's "Last exported". `.setting-list .setting-help` puts every
   help in grid row 2, so a second one now gets row 3 (`.setting-help + .setting-help`). Checked in
   headless Firefox at 560 px (`learnthai-shots-out/ff_sync_row.py`).
-- **Checked headless** (`learnthai-shots-out/sync_probe.py`, five browsers): all 19 checks pass with
-  no script errors.
+- **Checked headless** (`learnthai-shots-out/sync_probe.py`, five browsers): all 21 checks pass with
+  no script errors (19 before the code was made by itself).
   - Make; the shown QR code drawn to a canvas reads back as the key; each way out.
   - A second browser typing the words in capitals with dashes gets the same check code.
   - A fake camera playing that QR code (a y4m) reads it through jsQR and fills the box.

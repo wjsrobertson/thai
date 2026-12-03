@@ -300,7 +300,6 @@ const els = {
   backupLoad: document.getElementById('backup-load'),
   backupFile: document.getElementById('backup-file'),
   backupUndo: document.getElementById('backup-undo'),
-  syncStatus: document.getElementById('sync-status'),
   syncJoin: document.getElementById('sync-join'),
   syncShow: document.getElementById('sync-show'),
   syncModal: document.getElementById('sync-modal'),
@@ -15285,25 +15284,35 @@ async function renderBackupRow() {
 let syncOpen = null; // the dialog while open: { mode: 'show' | 'join', lastFocus, stream, timer }
 const syncKey = () => getPreferences().syncKey || null; // { words, check, made }
 
-// What's on screen is "a code" and "linked" (the user's call the same day: keys and check codes kept out
-// of sight, the words to a minimum). The check code stays in prefs, for sync and tests.
-function renderSyncRow() {
-  els.syncStatus.hidden = !syncKey();
-  els.syncStatus.textContent = 'This device is linked.';
+// What's on screen is "our code" and linking (the user's calls the same day: keys and check codes kept
+// out of sight, the words to a minimum). The check code stays in prefs, for sync and tests.
+// Nothing to show on the row yet: every device has a code (ensureSyncKey), so "linked" would say
+// nothing till sync can say with what.
+function renderSyncRow() {}
+
+// Every device has a code of its own, made quietly once the app has opened (the user's call: "the app
+// should generate one automatically … user should not need to generate one"); another's scanned in
+// replaces it. One run at a time, as Show our code may ask while the first is still making it.
+let syncKeyMaking = null;
+function ensureSyncKey() {
+  if (syncKey()) return Promise.resolve(syncKey());
+  syncKeyMaking ||= (async () => {
+    const words = Sync.makeWords(await Sync.loadWordlist());
+    const check = await Sync.checkCode(words);
+    if (!syncKey()) setPreferences({ syncKey: { words, check, made: Date.now() } }); // unless one was scanned in meanwhile
+    return syncKey();
+  })().finally(() => { syncKeyMaking = null; });
+  return syncKeyMaking;
 }
 
-// Show a code: this device's, made first if it has none.
+// Show our code: this device's (made now if the quiet run hasn't yet).
 async function showSyncCode() {
-  if (!syncKey()) {
-    try {
-      const words = Sync.makeWords(await Sync.loadWordlist());
-      setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
-    } catch (e) {
-      console.error(e);
-      toast("Couldn't make a code");
-      return;
-    }
-    renderSyncRow();
+  try {
+    await ensureSyncKey();
+  } catch (e) {
+    console.error(e);
+    toast("Couldn't make a code");
+    return;
   }
   openSync('show');
 }
@@ -15316,11 +15325,11 @@ function openSync(mode) {
   if (mode === 'show') {
     els.syncTitle.textContent = 'Link a device';
     els.syncWords.textContent = k.words.join(' ');
-    els.syncShowNote.textContent = 'On the other device: Settings → Sync → Scan a code.';
+    els.syncShowNote.textContent = 'On the other device: Settings → Sync → Scan another code.';
     els.syncQr.replaceChildren();
     drawQr(Sync.keyText(k.words));
   } else {
-    els.syncTitle.textContent = 'Scan a code';
+    els.syncTitle.textContent = 'Scan another code';
     els.syncInput.value = '';
     els.syncInputNote.textContent = '';
     els.syncScanNote.hidden = true;
@@ -15521,6 +15530,7 @@ async function init() {
 
   migrateLeitnerToItems();
   followCardHistory(); // every start: what's saved under a card's old key moves to its key now
+  launched.then(() => ensureSyncKey().catch((e) => console.warn('No sync code made this time:', e))); // Settings → Sync's code, made quietly
   migrateLists(); // after the history, which fixes the old words in Cards it's made from
   migratePhraseLists(); // phrases out of word lists (2026-11-22)
 

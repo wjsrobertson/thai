@@ -147,8 +147,8 @@
   </div>
 
   <!-- Change, on the toast after an add (openMoveWords in app.js): which list the words go in. -->
-  <!-- Link devices' dialog (openSync in app.js, 2026-12-03): Show a code (the QR code and words) or Scan
-       a code (the camera, or the words typed). Over Settings; ✕, the backdrop and Escape close it back there. -->
+  <!-- Link devices' dialog (openSync in app.js, 2026-12-03): Show our code (the QR code and words) or
+       Scan another code (the camera, or the words typed). Over Settings; ✕, the backdrop and Escape close it back there. -->
   <div id="sync-modal" class="modal confirm-modal sync-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sync-title">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-panel confirm-panel sync-panel" role="document">
@@ -916,11 +916,10 @@
             <div class="setting-row">
               <span class="setting-label">Link devices <span class="setting-tag">experimental</span></span>
               <span class="setting-help">To keep your progress the same on each.</span>
-              <span class="setting-help" id="sync-status" hidden></span>
             </div>
             <div class="setting-actions">
-              <button type="button" id="sync-show" class="setting-action">Show a code</button>
-              <button type="button" id="sync-join" class="setting-action">Scan a code</button>
+              <button type="button" id="sync-show" class="setting-action">Show our code</button>
+              <button type="button" id="sync-join" class="setting-action">Scan another code</button>
             </div>
           </div>
         </div>
