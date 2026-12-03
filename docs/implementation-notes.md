@@ -3639,6 +3639,8 @@ save space Text size can become 'Text'".
     - A store from before the setup shows no setup and no flash.
 
     The topics checks (14) still pass.
+- **Centred** (the user's call): "Set up Learn Thai", its line (now "Four quick choices before you
+  start", with no full stop) and each step's title.
 - **Checked headless** at 390×664 and 390×844 (`learnthai-shots-out/topics_probe.py`): all 14 checks
   pass with no script errors.
   - The four tabs fit, none cut off.
