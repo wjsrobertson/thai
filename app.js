@@ -4755,9 +4755,11 @@ function filterSettings(q) {
   const cats = els.settingsSection.querySelectorAll('.settings-cat');
   let anyVisible = false;
 
+  // About is never a search result (2026-12-03, the user's call): its credits and notes name voices,
+  // recordings, fonts and sync, so it came up under searches meant for the settings themselves.
   for (const g of groups) {
     const haystack = (g.dataset.search + ' ' + g.textContent).toLowerCase();
-    const match = !query || haystack.includes(query);
+    const match = !query || (!g.closest('.settings-cat[data-cat="about"]') && haystack.includes(query));
     g.classList.toggle('search-hidden', !match);
     if (match) anyVisible = true;
   }

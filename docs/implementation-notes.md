@@ -3834,6 +3834,12 @@ The user's calls:
 - **Checked headless** at 390×844 and 1280×800 (`learnthai-shots-out/settings_scroll_probe.py`):
   Display, Flashcards, App, Sync, About and Audio each open with the title 6px from the top, one
   section open at a time, and no script errors.
+- **Not searched** (the same day, the user: "settings search should exclude About"). `filterSettings`
+  counts no group in About as a match, so About hides while there's a search and comes back, closed,
+  when it's cleared. Its credits and notes named voices, recordings, fonts and sync, so it came up
+  beside the settings themselves. Checked (`settings_search_about_probe.py`, 390×844): "voice" shows
+  Audio only, "sync" Sync only, "credits", "launch" and "recordings" show "No settings match your
+  search."; cleared, all nine sections are back; no script errors.
 
 ### The sync key (2026-12-03), `sync.js`, Settings → Sync
 
