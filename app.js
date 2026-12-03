@@ -8555,6 +8555,54 @@ function bindDialogSwipe() {
   panel.addEventListener('touchcancel', end);
 }
 
+// Settings' section pages swipe back on a touch screen (2026-12-03, the user: "add the left swipe to go
+// back"), as an iPhone's Settings do and as the word dialog's ‹ swipe (bindDialogSwipe): a drag to the
+// right on a section's page moves it with the finger, goes back to the list past DIALOG_SWIPE px and
+// springs back short of it. From anywhere on the page. From the screen's left edge too when installed;
+// in a Safari tab Safari's own back swipe starts there, so not from there.
+function bindSettingsSwipe() {
+  const panel = els.settingsModal.querySelector('.modal-panel');
+  const moving = [els.settingsSection, els.settingsModal.querySelector('.settings-head')];
+  const move = (d) => { for (const el of moving) el.style.transform = d ? `translateX(${d}px)` : ''; };
+  let g = null;
+  panel.addEventListener('touchstart', (e) => {
+    g = null;
+    if (e.touches.length !== 1 || !els.settingsModal.classList.contains('in-cat')) return;
+    const t = e.touches[0];
+    if (t.clientX < 24 && !isInstalled()) return;
+    g = { x: t.clientX, y: t.clientY, mode: null, d: 0 };
+  }, { passive: true });
+  panel.addEventListener('touchmove', (e) => {
+    if (!g) return;
+    const t = e.touches[0];
+    const dx = t.clientX - g.x;
+    const dy = t.clientY - g.y;
+    if (!g.mode) {
+      if (Math.hypot(dx, dy) < 10) return;
+      g.mode = dx > 0 && Math.abs(dx) > Math.abs(dy) ? 'back' : 'none'; // up or down scrolls the page
+      if (g.mode === 'back') els.settingsModal.classList.add('swiping');
+    }
+    if (g.mode !== 'back') return;
+    e.preventDefault();
+    g.d = Math.max(0, dx);
+    move(g.d);
+  }, { passive: false });
+  const end = () => {
+    if (!g) return;
+    const { mode, d } = g;
+    g = null;
+    if (mode !== 'back') return;
+    swallowClickUntil = performance.now() + 300; // not a tap on what was under the finger
+    const go = d >= DIALOG_SWIPE;
+    if (go) move(0); // the list shown, in place
+    els.settingsModal.classList.remove('swiping');
+    if (go) closeSettingsCat();
+    else move(0); // eases back
+  };
+  panel.addEventListener('touchend', end);
+  panel.addEventListener('touchcancel', end);
+}
+
 // A dialog says what it opens on, but not when ‹ comes back to it.
 function popSay(say) {
   if (!popReturning) speak(say);
@@ -14760,6 +14808,7 @@ function bindEvents() {
   els.wordModal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeWordPop));
   els.wordModalBack.addEventListener('click', popBack);
   bindDialogSwipe();
+  bindSettingsSwipe();
 
   // Recall's card swipes once turned over (2026-11-28, the user's call): right Easy, left Hard (FSRS
   // Again), as Vocabulary's Yes and No, and the only two grades since the same day. Before the turn it doesn't move.

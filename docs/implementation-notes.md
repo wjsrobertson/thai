@@ -3856,6 +3856,15 @@ global menu should stay".
   (no ›, nothing to tap), the rest hidden. A section can't be opened while there's a search.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
+- **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to
+  the right on a section's page moves the page and its head with the finger, goes back to the list past
+  80px (`DIALOG_SWIPE`, the word dialog's) and eases back short of it (no easing with reduced motion).
+  From anywhere on the page, as iOS's own full-width swipe; from the screen's left edge (24px) too when
+  installed, but not in a Safari tab, whose own back swipe starts there (as the word dialog). Up and
+  down scroll as ever; a tap isn't taken at the end of a swipe (`swallowClickUntil`). Checked
+  (`settings_swipe_probe.py`, 390×664, touch events): 50px right sprang back, 150px went to the list,
+  a drag up scrolled the page 98px and stayed, one from x=10 and one to the left did nothing, a 160px
+  swipe starting on Mute went back without flipping it; no script errors.
 - **Checked** (`learnthai-shots-out/settings_pages_probe.py`; 390×844, 390×664, 430×932, 1280×800):
   the list's nine rows; Audio opened with ‹ "Audio", no search, only Audio shown, the panel ending at the
   tab bar's top (788 at 844 tall, 608 at 664, 876 at 932), its page scrolling; ‹ and Escape back to the

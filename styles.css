@@ -840,6 +840,9 @@ html.modal-open body {
 #settings-modal.searching .settings-cat > summary { cursor: default; }
 #settings-modal.searching .settings-cat > summary::before { display: none; }
 #settings-modal.in-cat :is(.modal-search, .settings-cat:not([open]), .settings-cat > summary) { display: none; }
+/* A section's page swipes back (bindSettingsSwipe): it follows the finger, and eases back if let go short. */
+@media (prefers-reduced-motion: no-preference) { #settings-modal.in-cat :is(#settings-section, .settings-head) { transition: transform .16s ease-out; } }
+#settings-modal.swiping :is(#settings-section, .settings-head) { transition: none; }
 
 .settings-empty {
   text-align: center;
