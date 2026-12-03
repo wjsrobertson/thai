@@ -143,6 +143,30 @@ export async function othersFrom(events, keys, mine) {
   return [...out.values()];
 }
 
+// A linked device that moves to another code leaves a note under the old one (2026-12-03, the user's
+// call: a group shouldn't split when one of it scans a new device's code). `d` = `<base>:moved`, sealed
+// with the old code: the new code's words, who moved and when. The others follow it on their next sync.
+export async function movedEvent(deviceId, name, words, keys, now = Date.now()) {
+  const base = await keys.tag(deviceId);
+  const content = await seal(JSON.stringify({ moved: 1, words, name, at: now }), keys.aes);
+  return signEvent({ kind: KIND, created_at: Math.floor(now / 1000), content, tags: [['d', `${base}:moved`]] }, keys);
+}
+
+// The other devices' moves under these keys: [{ words, name, at }].
+export async function movesFrom(events, keys, mine) {
+  const out = [];
+  for (const e of events) {
+    const d = e.tags.find((t) => t[0] === 'd')?.[1] || '';
+    const [base, part] = d.split(':');
+    if (part !== 'moved' || base === mine) continue;
+    try {
+      const m = JSON.parse(await open(e.content, keys.aes));
+      if (Array.isArray(m.words) && m.at) out.push({ words: m.words, name: m.name || 'another device', at: m.at });
+    } catch { /* not sealed with this code */ }
+  }
+  return out;
+}
+
 // ---------- relays (NIP-01 over WebSocket) ----------
 
 // One relay's events for a filter, till it says it has sent them all (EOSE) or `ms` pass.

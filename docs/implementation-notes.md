@@ -3637,6 +3637,27 @@ docs/backup.md "Sync": snapshots first.
     after a minute or more, and on **Sync now**. The 3-minute timer now runs from launch; it used to
     start only for a device already linked then.
   - **Before Show or Scan,** the app opens no connection to any relay.
+- **A third device, and a group that moves together** (the user's call, after asking "what if a third
+  device shares the code").
+  - **Joining:** a new device scans any linked device's code. It finds their snapshots under it, so
+    it links without anyone needing to be showing.
+  - **Moving:** if a linked device scans another code, the old group used to split. Now the moving
+    device first leaves a note under the old code (`Nostr.movedEvent`, `d` = `<base>:moved`, sealed:
+    the new words, its name and the time). The others follow it on their next sync
+    (`Nostr.movesFrom` in `runSync`): "Sync moved to a new code with …", then a sync there.
+  - **No back and forth:** a device follows only a move made after it joined its present code
+    (`syncKey.made`), and once a sync. So two devices moving at once can't swap a third between them.
+  - **On any move:** `syncSeen` and `syncPushed` are cleared, so the row shows only devices on the
+    new code and everything is sent there.
+  - **Names:** two devices of one name show as "iPhone ×2".
+  - **Checked on the real relays** with three browsers (`learnthai-shots-out/sync_three_probe.py`):
+    - A and B linked on code 1, then C showed code 2 and A scanned it;
+    - B followed A by itself;
+    - all three ended with all three lists, and each row read "Synced just now with Chrome on Linux
+      ×2.";
+    - no script errors.
+
+    The two-browser (15) and sync-key (21) checks still pass.
 - **A sync (`runSync`):**
   1. Fetch, and merge each other device's snapshot with `Backup.mergeInto`. Settings and prefs stay
      this device's own.

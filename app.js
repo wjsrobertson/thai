@@ -15335,8 +15335,11 @@ function renderSyncRow() {
   const p = getPreferences();
   els.syncStatus.hidden = !p.syncLinked;
   if (!p.syncLinked) return;
-  const names = Object.values(p.syncSeen || {}).sort((a, b) => b.at - a.at).map((d) => d.name);
-  const with_ = names.length ? ` with ${[...new Set(names)].join(', ')}` : '';
+  // Each device by name, newest first; two of a name (two iPhones) as "iPhone ×2".
+  const counts = new Map();
+  for (const d of Object.values(p.syncSeen || {}).sort((a, b) => b.at - a.at)) counts.set(d.name, (counts.get(d.name) || 0) + 1);
+  const names = [...counts].map(([name, n]) => (n > 1 ? `${name} ×${n}` : name));
+  const with_ = names.length ? ` with ${names.join(', ')}` : '';
   els.syncStatusText.textContent = syncState.busy ? 'Syncing…'
     : p.syncFailed ? "Couldn't reach the sync servers."
       : p.syncAt ? `Synced ${agoText(p.syncAt)}${with_}.` : 'Not synced yet.';
@@ -15492,7 +15495,16 @@ async function useTypedKey() {
     return;
   }
   if (syncKey()?.words.join(' ') !== words.join(' ')) {
-    setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
+    // Linked under the old code: a note there for the others to follow, so the group moves as one.
+    if (syncLinked() && syncKey()) {
+      try {
+        const old = await syncKeys();
+        await Nostr.publishAll([await Nostr.movedEvent(deviceId(), deviceLabel(), words, old)]);
+      } catch (e) {
+        console.warn('No moved note left:', e);
+      }
+    }
+    setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() }, syncSeen: {}, syncPushed: null });
   }
   setPreferences({ syncLinked: true });
   closeSync();
@@ -15657,7 +15669,7 @@ function syncNow({ manual = false } = {}) {
   return syncState.busy;
 }
 
-async function runSync(manual) {
+async function runSync(manual, moved = false) {
   const keys = await syncKeys();
   if (!keys) return;
   const ctx = backupContext();
@@ -15667,6 +15679,15 @@ async function runSync(manual) {
     setPreferences({ syncFailed: Date.now() });
     if (manual) toast("Couldn't reach the sync servers");
     return;
+  }
+  // Another device moved the group to a new code since this one joined its code: follow it, and sync
+  // there. Only a move after joining counts, so two moving at once can't send a third back and forth.
+  const k = syncKey();
+  const move = (await Nostr.movesFrom(events, keys, mine)).filter((m) => m.at > (k.made || 0)).sort((a, b) => b.at - a.at)[0];
+  if (move && !moved && move.words.join(' ') !== k.words.join(' ') && Sync.readWords(move.words.join(' '), await Sync.loadWordlist()).ok) {
+    setPreferences({ syncKey: { words: move.words, check: await Sync.checkCode(move.words), made: Date.now() }, syncSeen: {}, syncPushed: null });
+    toast(`Sync moved to a new code with ${move.name}`, { tone: 'good' });
+    return runSync(manual, true);
   }
   const snaps = await Nostr.snapshotsFrom(events, keys, mine);
   // Merged in one go, with no wait between reading the store and saving it, so nothing done meanwhile
