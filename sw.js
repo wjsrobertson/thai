@@ -15,7 +15,7 @@
 
 importScripts('audio-store.js'); // self.ClipStore
 
-const SHELL_CACHE = 'learnthai-shell-v25';  // bump if SHELL changes, so stale entries are dropped
+const SHELL_CACHE = 'learnthai-shell-v26';  // bump if SHELL changes, so stale entries are dropped
 const OLD_AUDIO_CACHE = 'learnthai-audio'; // where clips were kept until 2026-10-07: deleted on activate
 // Not the app's files: the last install's failure, if it had one, for Settings → Updates to say
 // (2026-11-29). activate leaves it, as it doesn't start learnthai-shell-.
@@ -27,6 +27,7 @@ const SHELL = [
   'data/decks.json', 'data/audio/manifest.json', 'data/audio/timings.json', 'audio-store.js',
   'data/frequency.json', // Vocabulary's Most used (tools/frequency.py)
   'data/classifiers.json', // the Classifiers section (tools/classifiers.py, 2026-11-29)
+  'data/card-history.json', // where card keys that have gone went (app.js followCardHistory, 2026-12-03)
   'data/write-model.bin', // From memory's handwriting model (app.js writeModel)
   'fonts/NotoLoopedThai-Regular.woff2', 'fonts/NotoLoopedThai-Bold.woff2',
   'fonts/NotoSansThai-Regular.woff2', 'fonts/NotoSansThai-Bold.woff2',

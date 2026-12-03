@@ -1,5 +1,7 @@
 # Backup files that last: design
 
+**Step 1 (the card history) built 2026-12-03:** see "Card keys that last" in docs/implementation-notes.md. The rest is the design as written.
+
 Written 2026-12-03, for the user's request: "let's start with just the file based backup. It would
 need to be future proof, if we add / remove words / sections etc. so forward and backwards compatible
 for any changes we make." Sync between devices comes later (Nostr, QR codes, devices near each other; discussed the same day,
@@ -262,7 +264,8 @@ The later steps add only the transport:
 ## Building it, in order
 
 1. `data/card-history.json` and `tools/card_history.py`:
-   - seed it from `CARD_RENAMES` and the 35 keys lost since 13 October;
+   - seed it from `CARD_RENAMES` and the keys lost since 13 October (done: 61, found across 67
+     commits, not just the 35 a straight before/after comparison shows);
    - add the audit check;
    - replace `migrateCardRenames` with the general migration.
 

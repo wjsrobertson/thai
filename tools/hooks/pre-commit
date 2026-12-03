@@ -7,6 +7,11 @@
 set -e
 root=$(git rev-parse --show-toplevel)
 cd "$root"
+# A card key gone from data/decks.json without a record in data/card-history.json stops the commit
+# (2026-12-03, CLAUDE.md "Saved progress and backups"): saved progress and backups follow keys by it.
+if git diff --cached --name-only | grep -qx 'data/decks.json'; then
+  python3 tools/card_history.py >/dev/null || { python3 tools/card_history.py; echo 'pre-commit: record where those card keys went (tools/card_history.py --write, or set)'; exit 1; }
+fi
 prev=$(git show HEAD:version.js 2>/dev/null | sed -n "s/.*APP_VERSION = '\{0,1\}\([0-9.]*\).*/\1/p")
 prev=${prev##*.}
 [ -n "$prev" ] || prev=$(git rev-list --count HEAD 2>/dev/null || echo 0)

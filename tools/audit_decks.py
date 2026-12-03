@@ -23,6 +23,7 @@ See docs/implementation-notes.md → Content → Writing cards.
 import json, re, subprocess, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+import card_history  # tools/, beside this file
 
 DECKS_JSON = Path(__file__).resolve().parent.parent / 'data' / 'decks.json'
 TRANSLIT_OK = re.compile(r"^[a-zà-ǿɔɛəʉ̀-ͯ .\-]+$")
@@ -236,6 +237,9 @@ def main():
     decks = json.loads(DECKS_JSON.read_text())['decks']
     cards, errors, review = audit(decks)
     errors['tone differs from the rules (fix the translit, or list the syllable in tools/tone_exceptions.txt)'] += tone_errors()
+    # Every card key that's gone is recorded, so saved progress and backups follow it (2026-12-03,
+    # CLAUDE.md "Saved progress and backups"; tools/card_history.py).
+    errors['card key gone without a record in data/card-history.json'] += card_history.check(quiet=True)
     print(f"{len(decks)} topics, {len(cards)} cards, {len({(c['thai'], c['english']) for _, c in cards})} distinct")
     show('Errors', errors, 20)
     if '--errors' not in sys.argv:

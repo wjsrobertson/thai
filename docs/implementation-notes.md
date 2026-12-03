@@ -3585,6 +3585,39 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Card keys that last (2026-12-03), `data/card-history.json`
+
+Step 1 of docs/backup.md, after the user's call that saved progress and backups survive any change
+(CLAUDE.md, "Saved progress and backups"). A card's key is its Thai and English, so editing the
+English cut a card off from what was saved under it. The one-off `CARD_RENAMES` (2026-10-13) was the
+only fix, and 61 keys had gone since without one.
+
+- **`data/card-history.json`:** `{old key: {to, on, why?}}`, `to` null for a removed card.
+  - 339 entries: `CARD_RENAMES`' 278, 49 placed by rule from every commit of decks.json since,
+    and 12 by hand.
+  - The hand ones: nine spelling-rule cards whose example word gave way to the vowel itself on
+    2026-11-10 (กัน "short a before a final" → อั), two idioms reworded and dropped, and หาบ removed.
+- **`tools/card_history.py`** compares the working decks with the last commit's (`backfill REV`
+  walks commits). A key that's gone is placed if exactly one card in one of its topics now has its
+  Thai, preferring a new one, or, with the Thai gone, has its English. Otherwise it's left to
+  `set OLD NEW|- WHY`.
+  - The topic condition came from the backfill's first run, which matched those spelling rules to
+    the everyday words with the same Thai (กัน "together").
+  - The check also finds entries that are cards again, chains that loop, and ends that aren't cards.
+- **Enforced** by `audit_decks.py --errors` and the commit hook. The hook runs before the version
+  bump, only when decks.json is staged, and was tried with a renamed card: it stopped the commit.
+- **The app (`followCardHistory`, every start, after the decks load):**
+  - What's saved under an old key moves to the card's key now. That covers items, the old Cards
+    words, lists, Try next's sets, and Vocabulary's sorted words and phrases.
+  - A chain is followed to its end, and only to a card this version has. A removed card's things
+    stay under the old key, unused.
+  - Two copies of one item keep the one reviewed later, or on a tie the one answered more (the merge
+    rule docs/backup.md uses for devices). Lists keep their order, a merged card once.
+  - It replaced `migrateCardRenames`. The file is fetched beside decks.json and is in the worker's
+    SHELL (`learnthai-shell-v26`).
+- **Checked headless** (`learnthai-shots-out/history_probe.py`): a store under old keys was caught up
+  on start, with all 11 checks passing and no script errors, and a second start changed nothing.
+
 ### Most used: the first 5,000 reviewed (2026-12-03)
 
 The user: "review the top 5000 words again please - check if anything looks weird. I wouldn't expect
