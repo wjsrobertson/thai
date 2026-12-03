@@ -82,6 +82,10 @@ mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings ar
 - **Version:** `version.js`'s `APP_VERSION` is MAJOR.MINOR.N; N goes up by one with every commit
   (tools/hooks/pre-commit, which also adds a `Version:` trailer). Change MAJOR.MINOR by hand; leave N.
   On a fresh clone: `git config core.hooksPath tools/hooks`.
+  The hook also writes `version.json` (the version, its date and each `SHELL` file's hash), the one
+  file the service worker's update check reads. tools/hooks/pre-push refuses a push whose
+  `version.json` doesn't match its files. Never commit with `--no-verify`; if one slips through,
+  commit again normally.
 - **Handwriting model** (Write → From memory): `tools/train_writing.py` builds
   `data/write-model.bin` from Burapha-TH, which lives outside the repo
   (~/Development/datasets/burapha-th). Its terms are research and education use, not commercial,
