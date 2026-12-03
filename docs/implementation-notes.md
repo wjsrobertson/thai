@@ -3595,8 +3595,8 @@ experimental: devices get the same key, but nothing syncs yet.
 - **What's on screen (the user's call the same day):** "the user has to be insulated from the whole key
   and check code thing", with the text "kept to the absolute minimum". So it reads as linking
   devices with a code: the words "key" and "check code" appear nowhere.
-  - **The row:** "Link devices" (experimental), one line of help ("To keep your progress the same on
-    each."), and **Show our code** and **Scan another code** (renamed from Show a code and Scan a
+  - **The row:** "Link devices" (experimental), one line of help ("Sync devices to share progress",
+    the user's wording, with no full stop), and **Show our code** and **Scan another code** (renamed from Show a code and Scan a
     code the same day, the user's call).
   - **Every device has a code from the start** (the user's call: "The app should generate one
     automatically … user should not need to generate one").
