@@ -15170,6 +15170,8 @@ async function checkForUpdate() {
   toast({
     current: '✓ You have the latest version.',
     updated: '✓ A new version is downloaded: restart to use it.',
+    // version.json is new but a file isn't yet (2026-12-03): GitHub Pages' CDN still switching over.
+    publishing: 'A new version is on its way. Try again in a minute.',
     failed: "A new version is out, but it couldn't be installed on this device.",
     offline: "Couldn't reach the server. Check the connection and try again.",
   }[status], { ms: 3500, tone: status === 'current' || status === 'updated' ? 'good' : '' });

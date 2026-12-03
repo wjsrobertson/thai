@@ -21,3 +21,6 @@ base=$(sed -n "s/.*APP_VERSION = '\([0-9]*\.[0-9]*\)\.[0-9]*'.*/\1/p" version.js
 [ -n "$base" ] || base=1.0
 sed -i "s/APP_VERSION = .*;/APP_VERSION = '$base.$next';/" version.js
 git add version.js
+# version.json, from what's being committed: the version, its date and each app file's hash (2026-12-03).
+# sw.js's update check reads it alone, and stores a new version only once every file matches it.
+node tools/version_manifest.mjs --write

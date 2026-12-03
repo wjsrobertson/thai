@@ -2,12 +2,12 @@
 // See docs/implementation-notes.md → Offline & install.
 //
 // - App files (SHELL: page, code, styles, decks, audio manifest, icons) are cache-first, so the
-//   app opens instantly whatever the connection. Each launch also checks the server for a new
-//   version in the background (refreshShell). Once a new version has stayed put for a minute,
-//   the whole set is swapped in together, so a page never mixes files from two versions. Open
-//   pages are told (they show a "New version ready" bar) only if the code or looks changed;
-//   new cards and stories just arrive at the next launch. A page coming back to the foreground
-//   asks for the same look ('refresh').
+//   app opens instantly whatever the connection. Each launch, and each return to the foreground
+//   ('refresh'), asks the server for version.json alone (the commit hook writes it: the version,
+//   its date and each file's hash). A new version's changed files are fetched, each checked
+//   against it, and stored only once all match, so a page never mixes files from two versions.
+//   Open pages are told (the new-version bar) only if the code or looks changed; new cards and
+//   stories just arrive at the next launch.
 // - Audio clips (data/audio/*.mp3) are served from the saved-clip store (audio-store.js,
 //   IndexedDB) when they're there, else fetched and saved. Their names are content hashes, so a
 //   saved clip never goes stale. Settings → App → "Download all audio" fetches the rest. They used
@@ -16,7 +16,8 @@
 
 importScripts('audio-store.js'); // self.ClipStore
 
-const SHELL_CACHE = 'learnthai-shell-v29';  // bump if SHELL changes, so stale entries are dropped
+// Bump if SHELL changes, so stale entries are dropped. v30 (2026-12-03): each file now kept with its hash.
+const SHELL_CACHE = 'learnthai-shell-v30';
 const OLD_AUDIO_CACHE = 'learnthai-audio'; // where clips were kept until 2026-10-07: deleted on activate
 // Not the app's files: the last install's failure, if it had one, for Settings → Updates to say
 // (2026-11-29). activate leaves it, as it doesn't start learnthai-shell-.
@@ -55,30 +56,50 @@ let replacing = false;
 // each, with the saved audio besides), it drops the older versions' copies and tries again; failing
 // that, it keeps what it can store one by one: a file it hasn't comes from the network (cacheFirst). An
 // install that threw kept the old worker, and the old version, for good. What went wrong is noted in
-// META_CACHE for Settings to say.
+// META_CACHE for Settings to say. Each file is kept with its hash (fill, 2026-12-03).
 self.addEventListener('install', (event) => {
   replacing = !!self.registration.active;
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    const requests = () => SHELL.map((path) => new Request(shellUrl(path), { cache: 'reload' }));
     let error = null;
     try {
-      await cache.addAll(requests());
+      await fill(cache);
     } catch {
       for (const key of await caches.keys()) {
         if (key.startsWith('learnthai-shell-') && key !== SHELL_CACHE) await caches.delete(key);
       }
       try {
-        await cache.addAll(requests());
+        await fill(cache);
       } catch (e) {
         error = e;
-        await Promise.all(requests().map((r) => cache.add(r).catch(() => {})));
+        await fill(cache, { each: true });
       }
     }
     await noteInstall(error);
     await self.skipWaiting();
   })());
 });
+
+// Fetches and stores the whole shell, each file with its hash, and version.json if every file matches
+// it (if one doesn't, the CDN mid-switch, the next look sees which). `each`: a file that can't be
+// fetched or stored is skipped rather than failing the lot.
+async function fill(cache, { each = false } = {}) {
+  const manifest = await fetchManifest().catch(() => null);
+  const matched = await Promise.all(SHELL.map(async (path) => {
+    try {
+      const res = await fetch(shellUrl(path), { cache: 'reload' });
+      if (!res.ok) throw new Error(`${res.status} ${shellUrl(path)}`);
+      const body = await res.arrayBuffer();
+      const hash = await sha(body);
+      await cache.put(shellUrl(path), withSha(res, body, hash));
+      return manifest?.m.files[path] === hash;
+    } catch (e) {
+      if (!each) throw e;
+      return false;
+    }
+  }));
+  if (manifest && matched.every(Boolean)) await cache.put(shellUrl(MANIFEST), manifest.res);
+}
 
 async function noteInstall(error) {
   try {
@@ -122,118 +143,122 @@ async function cacheFirst(req) {
   return res;
 }
 
-// What identifies a file's version: GitHub Pages sends an ETag, simpler servers a Last-Modified. Its
-// CDN's edges send the same file's ETag weak (W/"…", gzipped) or strong ("…", brotli or none), so the W/
-// is dropped: the difference alone made a check report a new version (2026-11-29, headless, against the
-// live site).
-const versionOf = (res) => (res.headers.get('etag') || '').replace(/^W\//, '') || res.headers.get('last-modified') || res.headers.get('content-length');
+// version.json (tools/version_manifest.mjs, from the commit hook; 2026-12-03, the user's call: "set a
+// file which github pages writes last and just check that one"): { version, date, files: { path: hash } },
+// a hash the first 16 hex digits of the file's SHA-256. It's kept in the cache beside the files once they
+// all match it, and each stored file carries its own hash (SHA), so a look reads one small file and
+// fetches only what changed. Until then every look revalidated all the files, and as a deploy restamps
+// every file, each push downloaded all ~17 MB again.
+const MANIFEST = 'version.json';
+const SHA = 'x-learnthai-sha';
+// Pages switches the site in one go, but its CDN drops each file's copy separately, so for a while
+// version.json can be new and a file still old: a round looks again until they match. A launch's or the
+// foreground's round runs about two minutes; asked for (Settings → Check for updates), a few seconds.
+const ROUND = { tries: 6, gapMs: 20 * 1000 };
+const ASKED = { tries: 3, gapMs: 4 * 1000 };
+// A local server (python3 -m http.server) serves the working copy, which can differ from the last
+// commit's version.json for good: there a file that's stayed the same all round is taken as it is.
+const LOCAL = /^(localhost|127\.|\[::1\]$|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$/.test(self.location.hostname);
 
-// A new version is stored only once the site has looked the same for this long. GitHub Pages takes
-// about 30 s to publish, and a check in the middle could see some files new and some old.
-const SETTLE_MS = 60 * 1000;
-const LOOKS = 5;  // then give up until the next launch (pushes can come every few minutes)
-// Not a file on the site: what the first look at a new version saw, and when, kept in the shell
-// cache so a worker stopped mid-wait (an iPhone does that) carries on from it at the next launch.
-const PENDING = 'update-pending';
+async function sha(buf) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf), 0, 8);
+  return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
+}
 
-// Once per launch: revalidate the whole shell (mostly cheap 304s). A deploy restamps every file,
-// so the stamps say only that something was published; once it has settled, store the new set and
-// tell open pages if anything but data/ changed (the user's call, 2026-10-26: the bar came after
-// every push of cards). Offline, or a missing file, keeps the current version.
+// A fetched file to keep, with its hash. The body is already decoded, so the server's encoding and
+// length don't come along.
+function withSha(res, body, hash) {
+  const headers = new Headers(res.headers);
+  headers.delete('content-encoding');
+  headers.delete('content-length');
+  headers.set(SHA, hash);
+  return new Response(body, { status: res.status, statusText: res.statusText, headers });
+}
+
+async function fetchManifest() {
+  const res = await fetch(shellUrl(MANIFEST), { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${res.status} ${shellUrl(MANIFEST)}`);
+  const m = await res.clone().json();
+  if (typeof m?.version !== 'string' || !m.files) throw new Error(`${MANIFEST}: not a version file`);
+  return { m, res };
+}
+
+// One look. 'current': the cache holds version.json's version. 'updated': the files that differ were
+// fetched, match it, and are stored (`code`: one outside data/ and version.js changed, so the bar;
+// `to`: the new version). 'publishing': some don't match yet (`off`), nothing stored. 'failed': fetched
+// but not stored (no room). Throws when offline or a file is missing. `first`: the round's first look's
+// mismatches; `last`: the round's last look.
+async function lookOnce({ first = null, last = false } = {}) {
+  const cache = await caches.open(SHELL_CACHE);
+  const { m, res } = await fetchManifest();
+  const have = await cache.match(shellUrl(MANIFEST)).then((r) => r?.json()).catch(() => null);
+  if (have?.version === m.version) return { status: 'current' };
+  const stored = new Map(await Promise.all(SHELL.map(async (p) => [p, (await cache.match(shellUrl(p)))?.headers.get(SHA) || null])));
+  const got = await Promise.all(SHELL.filter((p) => m.files[p] && stored.get(p) !== m.files[p]).map(async (p) => {
+    const r = await fetch(shellUrl(p), { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`${r.status} ${shellUrl(p)}`);
+    const body = await r.arrayBuffer();
+    return { p, r, body, hash: await sha(body) };
+  }));
+  const off = got.filter((g) => g.hash !== m.files[g.p]);
+  const taken = LOCAL && last && first && off.every((g) => g.hash !== stored.get(g.p) && first.get(g.p) === g.hash);
+  if (off.length && !taken) return { status: 'publishing', off };
+  const fresh = got.filter((g) => g.hash !== stored.get(g.p));
+  try {
+    await Promise.all(fresh.map((g) => cache.put(shellUrl(g.p), withSha(g.r, g.body, g.hash))));
+    // What's stored, said: version.json as it is, or (taken locally) with the working copy's hashes.
+    const files = { ...m.files, ...Object.fromEntries(off.map((g) => [g.p, g.hash])) };
+    await cache.put(shellUrl(MANIFEST), off.length ? new Response(JSON.stringify({ ...m, files }), { headers: { 'Content-Type': 'application/json' } }) : res);
+    await noteInstall(null);
+  } catch (e) {
+    await noteInstall(e);
+    return { status: 'failed' };
+  }
+  const code = fresh.some((g) => !g.p.startsWith('data/') && g.p !== 'version.js');
+  return { status: 'updated', code, to: { version: m.version, modified: m.date || null } };
+}
+
+async function lookRound({ tries, gapMs }) {
+  let first = null;
+  for (let i = 1; ; i++) {
+    if (!(await caches.has(SHELL_CACHE))) return { status: 'current' }; // a newer worker has replaced this one
+    const look = await lookOnce({ first, last: i === tries });
+    if (look.status !== 'publishing' || i >= tries) return look;
+    first ??= new Map(look.off.map((g) => [g.p, g.hash]));
+    await new Promise((resolve) => setTimeout(resolve, gapMs));
+  }
+}
+
+// A launch's look (on the page's load) and the foreground's ('refresh'): a round, one at a time.
 let refreshing = null;
 function refreshShell() {
-  refreshing ||= (async () => {
-    try {
-      for (let look = 1; ; look++) {
-        if (!(await caches.has(SHELL_CACHE))) return;  // a newer worker has replaced this one
-        const cache = await caches.open(SHELL_CACHE);
-        const fresh = await Promise.all(SHELL.map(async (path) => {
-          const url = shellUrl(path);
-          const res = await fetch(url, { cache: 'no-cache' });
-          if (!res.ok) throw new Error(`${res.status} ${url}`);
-          return { path, url, res, old: await cache.match(url) };
-        }));
-        if (fresh.every((f) => f.old && versionOf(f.old) === versionOf(f.res))) {
-          await cache.delete(shellUrl(PENDING));
-          return;
-        }
-        const versions = fresh.map((f) => versionOf(f.res)).join('\n');
-        let pending = await cache.match(shellUrl(PENDING)).then((r) => r?.json()).catch(() => null);
-        if (pending?.versions === versions && Date.now() - pending.since >= SETTLE_MS) {
-          await store(cache, fresh);
-          return;
-        }
-        for (const f of fresh) f.res.body?.cancel().catch(() => {});  // the next look downloads them
-        if (pending?.versions !== versions) {
-          pending = { versions, since: Date.now() };
-          await cache.put(shellUrl(PENDING), new Response(JSON.stringify(pending)));
-        }
-        if (look === LOOKS) return;
-        await new Promise((resolve) => setTimeout(resolve, pending.since + SETTLE_MS - Date.now()));
-      }
-    } catch {
-      // keep the current version
-    } finally {
-      refreshing = null;
-    }
-  })();
+  refreshing ||= lookRound(ROUND)
+    .then(async (look) => { if (look.status === 'updated' && look.code) await tellPages(look.to); })
+    .catch(() => {}) // offline, or a file missing: keep the current version
+    .finally(() => { refreshing = null; });
   return refreshing;
 }
 
-// Stores a settled new version, and tells open pages if any file outside data/ has new bytes, with the
-// new version's number and date. version.js doesn't count (2026-12-03): every commit bumps its number,
-// cards-only ones too, so since it came (2026-12-01) the bar showed after every push of cards, against
-// the 2026-10-26 call.
-async function store(cache, fresh) {
-  let code = false;
-  for (const f of fresh) {
-    if (code || f.path.startsWith('data/') || f.path === 'version.js' || (f.old && versionOf(f.old) === versionOf(f.res))) continue;
-    code = !f.old || !sameBytes(await f.old.arrayBuffer(), await f.res.clone().arrayBuffer());
-  }
-  const res = (path) => fresh.find((f) => f.path === path)?.res;
-  const to = await versionInfo(res('version.js'), res('app.js')); // before put() takes the bodies
-  await Promise.all(fresh.map((f) => cache.put(f.url, f.res)));
-  await cache.delete(shellUrl(PENDING));
-  if (code) await tellPages(to);
-}
-
-// A version as the new-version bar says it (2026-12-03, the user's request): its number (version.js's
-// APP_VERSION) and its date (app.js's Last-Modified, as Settings → Updates gives this one's).
-async function versionInfo(versionRes, appRes) {
-  const text = (await versionRes?.clone().text().catch(() => '')) || '';
-  return { version: text.match(/APP_VERSION\s*=\s*'([^']+)'/)?.[1] || null, modified: appRes?.headers.get('last-modified') || null };
-}
-
-function sameBytes(a, b) {
-  if (a.byteLength !== b.byteLength) return false;
-  const x = new Uint8Array(a);
-  const y = new Uint8Array(b);
-  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
-  return true;
-}
-
 // Settings → App → Check for updates (2026-11-27, the user's request: after a push "it takes a long
-// time for my phone to detect there is an upgrade available, even when I restart the app"; a
-// home-screen app often resumes rather than relaunches, so refreshShell may not run, and when it does
-// it waits SETTLE_MS for the publish to finish). Asked for, it looks now and stores a new version at
-// once, without the wait: the user has just pushed and is waiting for it. Replies on the port with
-// { status: 'current' | 'updated' | 'failed' | 'offline' }.
+// time for my phone to detect there is an upgrade available, even when I restart the app"). Asked for,
+// a short round. Replies on the port with { status: 'current' | 'updated' | 'publishing' | 'failed' |
+// 'offline' }.
 self.addEventListener('message', (event) => {
-  // The page is back in the foreground (2026-12-03, the user's request): look as a launch does, waiting
-  // for the publish to settle. A home-screen app on an iPhone mostly resumes rather than relaunches.
+  // The page is back in the foreground (2026-12-03, the user's request): look as a launch does.
   if (event.data?.type === 'refresh') {
     event.waitUntil(refreshShell());
     return;
   }
-  // Which version this is (Settings → Updates' line, 2026-11-29): this worker's cache, its app.js's date,
-  // and the last install's failure if any. The page read the first learnthai-shell- cache the browser
-  // listed, which could be an older one's.
+  // Which version this is (Settings → Updates' line, 2026-11-29): this worker's cache, its version.json's
+  // version and date (app.js's Last-Modified without one), and the last install's failure if any.
   if (event.data?.type === 'version') {
     const port = event.ports[0];
     event.waitUntil((async () => {
-      const res = await (await caches.open(SHELL_CACHE)).match(shellUrl('app.js'));
+      const cache = await caches.open(SHELL_CACHE);
+      const have = await cache.match(shellUrl(MANIFEST)).then((r) => r?.json()).catch(() => null);
+      const app = await cache.match(shellUrl('app.js'));
       const failed = await (await caches.open(META_CACHE)).match(shellUrl('install-error')).then((r) => r?.json()).catch(() => null);
-      port?.postMessage({ cache: SHELL_CACHE, modified: res?.headers.get('last-modified') || null, failed });
+      port?.postMessage({ cache: SHELL_CACHE, version: have?.version || null, modified: have?.date || app?.headers.get('last-modified') || null, failed });
     })());
     return;
   }
@@ -242,25 +267,9 @@ self.addEventListener('message', (event) => {
   event.waitUntil((async () => {
     let status = 'offline';
     try {
-      const cache = await caches.open(SHELL_CACHE);
-      const fresh = await Promise.all(SHELL.map(async (path) => {
-        const url = shellUrl(path);
-        const res = await fetch(url, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`${res.status} ${url}`);
-        return { path, url, res, old: await cache.match(url) };
-      }));
-      if (fresh.every((f) => f.old && versionOf(f.old) === versionOf(f.res))) {
-        for (const f of fresh) f.res.body?.cancel().catch(() => {});
-        status = 'current';
-      } else {
-        try {
-          await store(cache, fresh);
-          status = 'updated';
-        } catch (e) { // fetched, but not stored (no room): say so, not "offline"
-          status = 'failed';
-          await noteInstall(e);
-        }
-      }
+      const look = await lookRound(ASKED);
+      status = look.status;
+      if (look.status === 'updated' && look.code) await tellPages(look.to);
     } catch {
       // offline, or a file missing: keep the current version
     }
@@ -268,11 +277,15 @@ self.addEventListener('message', (event) => {
   })());
 });
 
-// `to`: the new version (versionInfo); a new sw.js's, from its own cache.
+// `to`: the new version; a new sw.js's from its own cache (version.json, else version.js and app.js).
 async function tellPages(to) {
-  to ??= await caches.open(SHELL_CACHE)
-    .then(async (cache) => versionInfo(await cache.match(shellUrl('version.js')), await cache.match(shellUrl('app.js'))))
-    .catch(() => null);
+  to ??= await caches.open(SHELL_CACHE).then(async (cache) => {
+    const have = await cache.match(shellUrl(MANIFEST)).then((r) => r?.json()).catch(() => null);
+    if (have) return { version: have.version, modified: have.date || null };
+    const text = (await (await cache.match(shellUrl('version.js')))?.text()) || '';
+    const app = await cache.match(shellUrl('app.js'));
+    return { version: text.match(/APP_VERSION\s*=\s*'([^']+)'/)?.[1] || null, modified: app?.headers.get('last-modified') || null };
+  }).catch(() => null);
   for (const client of await self.clients.matchAll({ type: 'window' })) client.postMessage({ type: 'update-ready', to });
 }
 

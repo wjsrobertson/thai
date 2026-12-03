@@ -5399,6 +5399,54 @@ date and new version / date in the notification?"
   the next row's top never changed, no scroll; the toasts "You have the latest version." and "A new
   version is downloaded: restart to use it.", the button then Restart now; no script errors.
 
+## version.json: one file to check, and only what changed (2026-12-03)
+
+The user asked whether GitHub Pages writes some file last that could be checked alone, or whether a
+"build hook" or "repeatable build/deployment" could do it; then: "yes, build the hook version".
+- **What we found:** no file goes last. Pages switches the site in one go, but its CDN (Fastly; Bangkok
+  for the user) drops each file's copy separately, so for a while an edge can serve a mix. A query
+  string doesn't get past the CDN (`version.js?probe=…` was a HIT at once), and the ETags are
+  modification time and size (`"6b119842-171"`), all new on every deploy. So each look revalidated every
+  file, waited for the site to look the same for a minute (SETTLE_MS), and then downloaded the whole
+  set, ~17 MB with decks.json's 10.5, even for one card. Pages serves the files as committed
+  (`.nojekyll`; checked: three files' SHA-256 the same live and in git).
+- **version.json** (repo root, written by `tools/version_manifest.mjs --write` in the pre-commit hook,
+  after version.js's bump): `{ version, date, files: { path: hash } }`, a hash the first 16 hex digits
+  of the file's SHA-256, from the index (what's being committed). The files are sw.js's SHELL, read by
+  running sw.js's top level in `vm` with the worker's globals stubbed, so the list stays in one place;
+  `''` is index.html. The date is the commit's (the hook's) time.
+- **The look** (sw.js `lookOnce`): fetch version.json alone. Its version is the cache's → nothing to do
+  (one small request, a 304). Otherwise fetch the files whose hash differs from the one stored with each
+  (`x-learnthai-sha`, set when stored), hash each, and if all match version.json store them and it
+  together; if any doesn't (the CDN mid-switch) store nothing and look again. A launch's or the
+  foreground's round is 6 looks 20 s apart; Check for updates' 3 looks 4 s apart, then "A new version is
+  on its way. Try again in a minute." The bar comes when a changed file is outside data/ and isn't
+  version.js; its New line is version.json's version and date. SETTLE_MS, the pending note and the
+  ETag comparison are gone.
+- **Install** (a new sw.js) stores every file with its hash (`fill`), and version.json only if every
+  file matches it, so the next look fixes any that didn't. SHELL_CACHE went to v30 for the hashes, so
+  this deploy's first launch downloads the whole set once more.
+- **A local server** (python3 -m http.server, `LOCAL` by hostname) serves the working copy, which can
+  differ from the last commit's version.json for good: there, a file that's new and the same all round
+  is taken as it is, and the stored version.json says what was taken. Uncommitted edits arrive at the
+  next commit (its new version.json); a hard reload shows them sooner. On Pages a mismatch is never
+  taken: the next launch or return looks again.
+- **A stale version.json can't be pushed:** tools/hooks/pre-push runs `--check` on each pushed tip (the
+  version and every hash against that commit's files) and refuses on a mismatch, which only a commit
+  made without the hook (`--no-verify`) could leave. `--dir DIR` writes one for a test copy of the site.
+- Checked headless (`version_json_probe.py`, `version_json_local_probe.py`, 390×844) against a copy of
+  the site on :8791 with the looks 2 s and 1 s apart, reached as `pages.test` (Chromium's host
+  mapping, so not local) and as 127.0.0.1, the server's log showing what was fetched:
+  - launch: every file stored with its hash, version.json too, no `content-encoding` kept;
+  - back, nothing new: only version.json (304), and the browser's sw.js check;
+  - a cards-only push: decks.json, version.js and version.json fetched, stored, no bar;
+  - version.json new, styles.css not yet: nothing stored (still 1.0.601), styles.css asked again; once it
+    came, stored and the bar "New 1.0.602 · Dec 3, 11:47 PM / Current 1.0.600 · …";
+  - Check for updates with a file behind: "A new version is on its way…" after 2 s; once there, "A new
+    version is downloaded…", Restart now → 1.0.603 with the new CSS;
+  - a working copy's styles.css all round: taken on 127.0.0.1 (bar shown), never as pages.test;
+  - no script errors.
+
 ## Home in the menu's order (2026-11-27)
 
 The user's call: "Make order of items in the home page the same as the app menu". The cards were
