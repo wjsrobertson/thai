@@ -328,6 +328,7 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
    only after a failed update), Install app, and Download all audio or Delete audio when only one shows.
    Two or more still go two to a row, at half width. */
 .setting-list .setting-actions:not(:has(> .setting-action:not([hidden]) ~ .setting-action:not([hidden]))) > .setting-action { grid-column: 1 / -1; }
+.setting-reset .setting-action { width: 100%; } /* Reset's, alone each, likewise */
 /* Settings is a page, not a sheet (2026-10-12, the user's request): it stops at the tab bar, where
    Settings is lit in place of the page's tab, and another tab leaves it, so no ✕, and no Settings
    heading either (the user's call: the lit tab says it), so the search is at the top. It's still

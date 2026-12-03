@@ -3900,6 +3900,14 @@ global menu should stay".
   Check for updates and Install app 344 of 344, with Reset app files 167 + 167; Download all audio
   alone 344, with Delete 167 + 167; Export and Load and the Sync tiles 167 + 167; at 1280 all halves;
   no script errors.
+- **Reset's four are buttons** (the same day, the user: "'Reset all progress' - these are clickable but
+  don't look clickable. should we make them buttons?"). Each was a red row of text (`.setting-button`,
+  its styles gone now); now Settings' red button (`.setting-action.danger`, Delete audio's), an icon
+  and the name (Reset all progress ↺, Clear vocabulary a bin, Reset settings ↺, Start over ⏻), with
+  what it does under it (`.setting-reset`). The whole row on a phone, half on a wide screen, as
+  Settings' other buttons; each still asks first. Checked (`settings_reset_buttons_probe.py`, 390×844
+  Dark and Light, 1280×800): each 48 tall with its icon, 344 of 344 on the phone, 322 (a half) wide;
+  Reset settings asks "Reset all settings?"; no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to

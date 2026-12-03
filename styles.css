@@ -981,30 +981,12 @@ label.setting-row, button.setting-row { cursor: pointer; }
   border-radius: 8px;
   text-align: right;
 }
-/* A button as a row (the Resets): the whole width, its text red, its help under it; thin lines
-   above, as between rows. */
-.setting-list .setting-button {
-  display: grid;
-  grid-template-rows: minmax(52px, auto);
-  align-items: center;
-  width: calc(100% + 32px);
-  margin: 0 -16px;
-  padding: 0 16px;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-  color: var(--accent);
-  font: inherit;
-  font-size: calc(16px * var(--fs, 1));
-  text-align: left;
-}
-.setting-list .setting-group > .setting-button:first-child { border-top: 0; }
-.setting-list .setting-button .setting-label { color: inherit; }
-.setting-list .setting-button.danger { color: var(--again); }
-.setting-list .setting-button[hidden] { display: none; }
-@media (hover: hover) { .setting-list .setting-button:hover { background: var(--hover); } }
-.setting-list .setting-group:last-child > .setting-button:last-child { border-radius: 0 0 11px 11px; }
+/* Reset's four (2026-12-03, the user: "these are clickable but don't look clickable"): Settings' red
+   button (Delete audio's), an icon and the name, with what it does under it. Half width as Settings'
+   other buttons; the whole row on a phone (mobile.css). */
+.setting-list .setting-reset { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 14px; }
+.setting-reset .setting-action { width: calc(50% - 5px); }
+.setting-list .setting-reset .setting-help { margin: 0; padding: 0; }
 /* An action under its row (Download all audio, Install app, Export and Load): a button, side by
    side with the others (the user's call: as rows they didn't look like buttons). Red if it
    deletes. */
