@@ -3602,11 +3602,12 @@ experimental: devices get the same key, but nothing syncs yet.
   - `derive` (HKDF, per purpose);
   - `checkCode` (six characters, "W86-BFJ", from the key not the words, to compare two devices).
 - **The key** is kept in `prefs.syncKey` (`{ words, check, made }`). Prefs stay with the device, so
-  it's never in a backup file; Start over forgets it.
+  it's never in a backup file. Start over forgets it.
 - **The Sync key row**, in a section of its own, **Settings → Sync**, between App and Reset (the user's
   call the same day: "Sync deserves its own section"; it was in App). Its icon is two turning arrows.
   The row: the check code, and Make a key / Use another device's key,
-  or Show the key / Forget the key.
+  or Show the key / Use another device's key instead. (Forget the key went the same day, the user's
+  call: "I don't think forget the key is a useful feature"; using another key replaces this one.)
 - **One dialog (`#sync-modal`) over Settings:**
   - **Show** draws the QR code as an SVG from qrcode-generator's grid, with a 4-module quiet zone,
     in `--qr-ink` / `--qr-paper`, black on white in every theme. Below it are the words, where to

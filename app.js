@@ -304,7 +304,6 @@ const els = {
   syncMake: document.getElementById('sync-make'),
   syncJoin: document.getElementById('sync-join'),
   syncShow: document.getElementById('sync-show'),
-  syncForget: document.getElementById('sync-forget'),
   syncModal: document.getElementById('sync-modal'),
   syncTitle: document.getElementById('sync-title'),
   syncShowPane: document.getElementById('sync-show-pane'),
@@ -4493,7 +4492,6 @@ function bindSettings() {
   els.syncMake.addEventListener('click', makeSyncKey);
   els.syncJoin.addEventListener('click', () => openSync('join'));
   els.syncShow.addEventListener('click', () => openSync('show'));
-  els.syncForget.addEventListener('click', forgetSyncKey);
   els.syncModal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSync));
   els.syncScan.addEventListener('click', startScan);
   els.syncInput.addEventListener('input', checkTypedKey);
@@ -15294,7 +15292,6 @@ function renderSyncRow() {
   els.syncStatus.textContent = k ? `This device has a key. Check code ${k.check}: the same on every device with it.` : 'This device has no key yet.';
   els.syncMake.hidden = !!k;
   els.syncShow.hidden = !k;
-  els.syncForget.hidden = !k;
   els.syncJoin.textContent = k ? "Use another device's key instead" : "Use another device's key";
 }
 
@@ -15309,20 +15306,6 @@ async function makeSyncKey() {
   }
   renderSyncRow();
   openSync('show');
-}
-
-async function forgetSyncKey() {
-  const ok = await confirmDialog({
-    title: 'Forget the sync key?',
-    message: "This device won't sync with the others any more. Your progress here stays. To sync again, make a key or use another device's.",
-    confirmLabel: 'Forget the key',
-    danger: true,
-  });
-  if (!ok) return;
-  const store = loadStore();
-  delete store.prefs?.syncKey;
-  saveStore(store);
-  renderSyncRow();
 }
 
 function openSync(mode) {
