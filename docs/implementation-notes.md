@@ -3916,6 +3916,11 @@ global menu should stay".
   (`settings_sync_backup_probe.py`, 390×844): the rows; Sync & Backup's page in one panel, its four
   buttons in the same two columns (23 and 200, 167 wide); "export" finds Backup under Sync & Backup;
   no script errors.
+- **Backup file's line** (the same day, the user: "'Loading one merges it ... or replaces it' - this is
+  confusing text"): now "Your progress, lists and settings saved in a file, to keep safe or move to
+  another device. Downloaded audio isn't included." Merge and Replace are explained where they're
+  chosen, in Load's dialog ("Merge keeps everything here and adds what the file has. Replace makes this
+  device a copy of the file.").
 - **Launch time gone** (the same day, the user: "I don't think the launch time section is useful any
   more"): About's row, `launchTimingText`, `performance.mark('app-ready')` and index.html's first-frame
   timer (nothing else read them). About is now Recordings, Handwriting, Credits. Checked
