@@ -9687,11 +9687,14 @@ function renderSetup() {
       renderSetup();
       previewVoice(v);
     }));
-    // Both, whichever is picked, so the two can be heard side by side.
+    // Both, whichever is picked, so the two can be heard side by side: two even buttons in a row, named
+    // as the choices are (2026-12-03, the user: "make the play … buttons neater"; they were stacked,
+    // of two widths).
     const plays = el('div', 'setup-plays');
-    for (const [source, label] of [['samples', 'Play a recording'], ['browser', "Play the browser's Thai"]]) {
+    for (const [source, label, full] of [['samples', 'Recorded', 'Play a recording'], ['browser', 'Browser', "Play the browser's Thai"]]) {
       const play = el('button', 'ghost setup-play');
       play.type = 'button';
+      play.setAttribute('aria-label', full);
       play.append(speakerIcon(), label);
       play.addEventListener('click', () => previewVoice(source));
       plays.append(play);
@@ -9736,8 +9739,8 @@ function finishSetup() {
   const deck = currentScope();
   if (deck) preloadDeckAudio(deck); // held back till now
   // Topics left out on the Slang step: a reload applies them (the toast after it).
-  if (applyTopicsIfChanged('All set. You can change these any time in Settings.')) return;
-  toast('All set. You can change these any time in Settings.', { tone: 'good', ms: 4000 });
+  if (applyTopicsIfChanged('All set')) return; // "You can change these any time in Settings" went (the user's call, 2026-12-03)
+  toast('All set', { tone: 'good' });
 }
 
 // ---------- TTS ----------

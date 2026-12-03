@@ -3618,6 +3618,12 @@ save space Text size can become 'Text'".
 - **No line under each step's title** (the same day, the user's call: "remove the one or two sentence
   description from each of the set up tabs"): `#setup-help` is hidden on every step. A choice's own
   help, such as the Voice step's note on what Recorded downloads, stays.
+- **"You can change these any time in Settings" went** from under the choices and from the toast at
+  the end (now "All set"), the user's call.
+- **The Voice step's play buttons:** two even buttons in a row, at most 440 px wide in all, named as the
+  choices are, **Recorded** and **Browser**, with "Play a recording" and "Play the browser's Thai"
+  as their screen-reader names. They were stacked, at two widths: the user's "make the play …
+  buttons neater".
 - **Checked headless** at 390×664 and 390×844 (`learnthai-shots-out/topics_probe.py`): all 14 checks
   pass with no script errors.
   - The four tabs fit, none cut off.
