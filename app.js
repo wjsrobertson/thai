@@ -9603,6 +9603,8 @@ function renderSetup() {
   }
   const i = Math.min(state.setupStep || 0, SETUP_STEPS.length - 1);
   const step = SETUP_STEPS[i];
+  // No line under each step's title (2026-12-03, the user's call: the steps speak for themselves).
+  els.setupHelp.hidden = true;
   const s = getSettings();
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   // The steps as tabs, numbered, the one shown lit; any can be gone to (each has a choice already).
@@ -9641,7 +9643,6 @@ function renderSetup() {
   const optionsOf = (select) => [...select.options].map((o) => ({ value: o.value, name: o.textContent.replace(/ \(default\)$/, '') }));
   if (step === 'textSize') {
     els.setupTitle.textContent = 'Text size';
-    els.setupHelp.textContent = 'Pick the size that reads comfortably. The page changes as you tap.';
     els.setupBody.replaceChildren(choices(optionsOf(els.setTextSize), String(s.textSize), (v) => {
       setSettings({ textSize: Number(v) });
       applyTextSize();
@@ -9649,7 +9650,6 @@ function renderSetup() {
     }), sample());
   } else if (step === 'theme') {
     els.setupTitle.textContent = SETUP_NAMES.theme;
-    els.setupHelp.textContent = 'The colours. The page changes as you tap.';
     els.setupBody.replaceChildren(choices(optionsOf(els.setTheme), s.theme, (v) => {
       setSettings({ theme: v });
       applyTheme();
@@ -9657,7 +9657,6 @@ function renderSetup() {
     }), sample());
   } else if (step === 'topics') {
     els.setupTitle.textContent = 'Slang and dialects';
-    els.setupHelp.textContent = "Untick any you'd rather not see. Their stories go too.";
     const hidden = s.hiddenTopics || [];
     const box = el('div', 'setup-choices');
     box.setAttribute('role', 'group');
@@ -9679,7 +9678,6 @@ function renderSetup() {
     els.setupBody.replaceChildren(box);
   } else {
     els.setupTitle.textContent = SETUP_NAMES.voice;
-    els.setupHelp.textContent = 'How the Thai is spoken. Tap one to hear it.';
     const thai = !!thaiVoice;
     els.setupBody.replaceChildren(choices([
       { value: 'samples', name: 'Recorded (recommended)', help: `Natural voices, recorded for every word and story. Each clip downloads the first time it plays and stays on this device: a few MB for each topic you open, up to about ${fmtCount(setupAllMb())} MB if you use everything.` },

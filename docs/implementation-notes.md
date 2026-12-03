@@ -3615,6 +3615,9 @@ save space Text size can become 'Text'".
   The first tab is now **Text** (its page is still titled Text size), and the intro says "Four quick
   choices".
 - **Settings → Display → Topics:** the same five as ticked boxes (`renderTopicBoxes`).
+- **No line under each step's title** (the same day, the user's call: "remove the one or two sentence
+  description from each of the set up tabs"): `#setup-help` is hidden on every step. A choice's own
+  help, such as the Voice step's note on what Recorded downloads, stays.
 - **Checked headless** at 390×664 and 390×844 (`learnthai-shots-out/topics_probe.py`): all 14 checks
   pass with no script errors.
   - The four tabs fit, none cut off.
