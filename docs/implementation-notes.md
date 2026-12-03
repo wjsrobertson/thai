@@ -68,6 +68,24 @@ Audio / TTS → Generator).
 - **`group` (optional)** nests decks one level deeper in the picker: category → group → deck.
   Use it for long lists, for example "Spoken Top 500" as 25 topics of 20. Decks sharing a
   `group` within a category form one collapsible block, placed where the first of them appears.
+- **`description` (optional on a topic, required on a story):** one line under the topic's name, and
+  under its row in the picker. **Only when it says something the name and cards don't** (2026-12-03,
+  the user: Catching Up & Good Wishes' line "basically lists the phrases in the list. It would be
+  better with no paragraph there at all… review and remove the crud"):
+  - **Kept:** a rule (สี before the colour; ขี้- = "prone to"; a final 1 is เอ็ด), a cultural fact
+    (Thais ask age and salary freely; the 1323 mental-health hotline), how the cards work (the note
+    gives the pattern / the literal image / the everyday word), a warning (slurs: "here so you
+    recognise them"; the Central voice for dialect topics), and the first Spoken topic's source.
+  - **Gone:** lists of what's in it ("Long time no see, what are you up to, see you later…"), taglines
+    ("Get unstuck in real conversations.", "Build sentences fast with these."), "X is in topic Y",
+    and Spoken 21–500's repeated "Ranks … by frequency in Thai film & TV subtitles".
+  - Of 592 word and phrase topics: 73 kept their line, 79 kept only its useful part, 440 have none.
+    Script, Word Building and Sentence Patterns mostly kept theirs; most themed vocabulary has none.
+  - `audit_decks.py` asks for a description on stories only, and rejects an empty one (leave the key
+    out). The app already hid an empty one: no paragraph on the page, the name alone in the picker.
+  - Checked (`topic_desc_probe.py`, 390×844): Catching Up's page goes from its name to the phrases;
+    Colors and Numbers 21–999 show their lines; in the picker a row has a line only where one is left
+    (Farm Animals: ควาย and หมู double as insults and slang); no script errors. Audit, backup check and `stories.py check` pass (no card changed).
 - **Topic size: about 20 cards, never over 25** (the user's rule since 2026-10-06; bigger topics
   are a pain to study). Split a growing topic along real sub-themes and name the parts
   "Topic: Sub-theme" when the sub-theme alone wouldn't say which topic it is.
@@ -352,7 +370,8 @@ Home & Everyday Things; and Southern Idioms.
   - Only glosses with agreement or a strong source were kept.
   - Phuket Hokkien words (โก่ปี้, กิ้ดเหล้ง) are marked as such.
 - **Audio uses the Central voice**, so the tones are Central, not Southern. Each deck description
-  says so, and the user accepted this. Transliterations follow the Thai spelling.
+  said so, and the user accepted this. Transliterations follow the Thai spelling. (Since the 2026-12-03
+  trim, the dialect topics that kept a line say so; see `description` under Content.)
 
 **Learning tricks, 2026-10-08** (scratchpad `decks/trick_topics.py` + `decks/merge_tricks.py`,
 backup `decks.backup28.json`).

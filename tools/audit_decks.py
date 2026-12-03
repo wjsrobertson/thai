@@ -63,9 +63,13 @@ def audit(decks):
             errors[f'topic size outside 3–{top}'].append(f"{dk['name']}: {len(dk['cards'])}")
         if dk.get('category') != 'Reading' and len(dk['cards']) > TOPIC_MAX and dk['id'] not in OVER_MAX_OK:
             errors[f'word topic over {TOPIC_MAX} cards (split it by sub-theme)'].append(f"{dk['name']}: {len(dk['cards'])}")
-        for k in ('id', 'category', 'name', 'description'):
+        # A description only for a story (its line in the story list). A topic's is optional: one that
+        # only listed what's in it went (2026-12-03, the user's call); one that's there must say something.
+        for k in ('id', 'category', 'name') + (('description',) if dk.get('category') == 'Reading' else ()):
             if not dk.get(k):
                 errors['topic missing a field'].append(f"{dk.get('name')}: {k}")
+        if 'description' in dk and not (isinstance(dk['description'], str) and dk['description'].strip()):
+            errors['topic description empty (leave the key out instead)'].append(dk['name'])
         # A topic of phrases (Small Talk, Sentence Patterns…), left out of Vocabulary (2026-11-14): true or absent.
         if 'phrases' in dk and dk['phrases'] is not True:
             errors['topic "phrases" not true (leave it out for words)'].append(dk['name'])
