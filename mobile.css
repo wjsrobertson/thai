@@ -323,6 +323,11 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .reader-toggle, .scope-all, .cat-header { font-size: calc(15px * var(--fs, 1)); }
 .ghost, .deck-button { font-size: 16px; }
 .setting-action { font-size: calc(16px * var(--fs, 1)); }
+/* A button with no twin shown beside it takes the row on a phone (2026-12-03, the user: "check for updates
+   button takes up half the screen even though it has no twin button"): Check for updates (Reset app files
+   only after a failed update), Install app, and Download all audio or Delete audio when only one shows.
+   Two or more still go two to a row, at half width. */
+.setting-list .setting-actions:not(:has(> .setting-action:not([hidden]) ~ .setting-action:not([hidden]))) > .setting-action { grid-column: 1 / -1; }
 /* Settings is a page, not a sheet (2026-10-12, the user's request): it stops at the tab bar, where
    Settings is lit in place of the page's tab, and another tab leaves it, so no ✕, and no Settings
    heading either (the user's call: the lit tab says it), so the search is at the top. It's still

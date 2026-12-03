@@ -3891,6 +3891,15 @@ global menu should stay".
   there, unread, for an older version. App now runs Install, Updates, Backup, then Reset. Checked
   (`settings_nodev_probe.py`, 390×844, a store with `devFeatures: true`): App's page as above, no
   script errors.
+- **A lone button takes the row on a phone** (the same day, the user: "check for updates button takes up
+  half the screen even though it has no twin button - can you make it use full width (on mobile)").
+  mobile.css: in a `.setting-actions` without two buttons shown, the one there spans both columns
+  (`:has`, so a `hidden` twin doesn't count). So Check for updates, Install app, and Download all audio
+  or Delete audio when only one shows, are full width; with Reset app files, or both audio buttons,
+  they go back to halves. Wide screens keep halves. Checked (`settings_lone_button_probe.py`): at 390,
+  Check for updates and Install app 344 of 344, with Reset app files 167 + 167; Download all audio
+  alone 344, with Delete 167 + 167; Export and Load and the Sync tiles 167 + 167; at 1280 all halves;
+  no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to
