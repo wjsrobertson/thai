@@ -3913,6 +3913,7 @@ global menu should stay".
   size at 52px each above the sections; changing Theme and Text size applies and saves as before;
   Display & Audio's page is Thai font, Topics, then Audio, with the panel hidden; "theme", "size" and
   "mute" each find their row; no script errors.
+  Then Text size before Theme (the user's call, the same day): Mute, Text size, Theme.
 - **Dev features gone** (the same day, the user: "remove the whole thing - we don't have any dev
   features"): App's switch, `applyDevFeatures` and `html.dev` (nothing was styled by it; Time, the last
   page behind it, came out 2026-10-22). `devFeatures` left `DEFAULT_SETTINGS`; a store's value is left
