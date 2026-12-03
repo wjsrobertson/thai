@@ -3585,6 +3585,34 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Settings' buttons: an icon each, two to a row (2026-12-03)
+
+The user: "sync now should have an icon. all buttons of that sort in settings should have an icon and
+be tidy. export to a file | import... these could be 50% width, with icons".
+
+- **Icons:** a button names its icon in `data-icon`. `decorateButtons` (first thing in `init`) puts the
+  icon (`BUTTON_ICONS`, line icons that follow the theme) before the words, which go in a
+  `.btn-label`. The icons:
+  - download: Download all audio, Export to a file;
+  - a bin: Delete audio;
+  - a phone with an arrow: Install app;
+  - a turning arrow: Check for updates;
+  - an arrow going back round: Reset app files;
+  - upload: Load from a file;
+  - undo: Undo the last load;
+  - Sync's two arrows: Sync now.
+- **Labels that change** go through `buttonLabel`, so the icon stays or swaps with them: Stop gets a
+  square, Restart now a power sign, and Syncing… keeps the arrows.
+- **Layout:** `.setting-actions` is two even columns, so each button is half the row (one alone takes
+  the left half). Icon and words are centred, 48px tall at least. **Sync now** is 9.2em wide, for
+  either label.
+- **Delete downloaded audio** became **Delete audio**, as it wrapped to three lines beside its
+  partner. Its confirm still says "Delete downloaded audio?".
+- **Checked headless** (`learnthai-shots-out/settings_buttons_probe.py`): all 16 checks pass with no
+  script errors. At 390 (normal and largest text, Dark and E-ink) and 1280 (Light), every visible
+  button has its icon and label, and in Audio, App and Sync each pair is one width and nothing is cut
+  off. The steady Sync row still holds.
+
 ### Leaving topics out: the setup's Slang step, and Settings → Display → Topics (2026-12-03)
 
 The user: "some users may not want to see Swearing / Slang / Isan / Northern or other dialects. Can

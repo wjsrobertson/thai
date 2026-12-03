@@ -980,7 +980,11 @@ label.setting-row, button.setting-row { cursor: pointer; }
 /* An action under its row (Download all audio, Install app, Export and Load): a button, side by
    side with the others (the user's call: as rows they didn't look like buttons). Red if it
    deletes. */
-.setting-list .setting-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 14px; }
+/* Settings' buttons two to a row, each half the width, an icon before its words (2026-12-03, the user:
+   "export to a file | import... these could be 50% width, with icons"). */
+.setting-list .setting-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 0 14px; }
+.setting-action[data-icon] { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; text-align: center; line-height: 1.25; }
+.setting-action .btn-icon { width: 20px; height: 20px; flex: none; }
 .setting-list .setting-actions[hidden], .setting-action[hidden] { display: none; }
 .setting-action {
   min-height: 40px;
@@ -3454,7 +3458,7 @@ html.dialog-kb .modal.confirm-modal {
    Syncing…), so nothing moves while a sync runs (2026-12-03, the user: "syncing jumps around"). */
 .sync-status { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0; padding: 0 0 14px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .sync-status[hidden] { display: none; }
-.sync-now { min-width: 7.2em; min-height: 36px; padding: 6px 12px; font-size: calc(14px * var(--fs, 1)); text-align: center; }
+.sync-status .sync-now { min-width: 9.2em; min-height: 44px; padding: 6px 12px; font-size: calc(15px * var(--fs, 1)); }
 .sync-camera { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
 .sync-camera video { display: block; width: 100%; max-height: 50vh; object-fit: cover; }
 .setting-tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--control-border); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 400; vertical-align: 2px; }

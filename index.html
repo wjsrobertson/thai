@@ -625,8 +625,8 @@
             </div>
             <progress id="offline-progress" max="1" value="0" hidden></progress>
             <div class="setting-actions" id="offline-actions">
-              <button type="button" id="offline-download" class="setting-action">Download all audio</button>
-              <button type="button" id="offline-delete" class="setting-action danger">Delete downloaded audio</button>
+              <button type="button" id="offline-download" class="setting-action" data-icon="download">Download all audio</button>
+              <button type="button" id="offline-delete" class="setting-action danger" data-icon="trash">Delete audio</button>
             </div>
           </div>
         </div>
@@ -840,7 +840,7 @@
               <span class="setting-help" id="install-help"></span>
             </div>
             <div class="setting-actions" id="install-actions" hidden>
-              <button type="button" id="install-btn" class="setting-action">Install app</button>
+              <button type="button" id="install-btn" class="setting-action" data-icon="install">Install app</button>
             </div>
           </div>
           <!-- Check for updates (2026-11-27, the user's request): checkForUpdate. -->
@@ -850,9 +850,9 @@
               <span class="setting-help" id="update-help" role="status"></span>
             </div>
             <div class="setting-actions">
-              <button type="button" id="update-check" class="setting-action">Check for updates</button>
+              <button type="button" id="update-check" class="setting-action" data-icon="refresh">Check for updates</button>
               <!-- Shown when an update couldn't be installed (2026-11-29): clears the app's saved files, not your progress or audio. -->
-              <button type="button" id="update-reset" class="setting-action" hidden>Reset app files</button>
+              <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
             </div>
           </div>
           <div class="setting-group" data-search="backup export import load save file settings progress restore transfer move device copy">
@@ -862,9 +862,9 @@
               <span class="setting-help" id="backup-last" hidden></span> <!-- renderBackupRow: when this device last exported -->
             </div>
             <div class="setting-actions">
-              <button type="button" id="backup-export" class="setting-action">Export to a file</button>
-              <button type="button" id="backup-load" class="setting-action">Load from a file</button>
-              <button type="button" id="backup-undo" class="setting-action" hidden>Undo the last load</button> <!-- for 30 days after one -->
+              <button type="button" id="backup-export" class="setting-action" data-icon="download">Export to a file</button>
+              <button type="button" id="backup-load" class="setting-action" data-icon="upload">Load from a file</button>
+              <button type="button" id="backup-undo" class="setting-action" data-icon="undo" hidden>Undo the last load</button> <!-- for 30 days after one -->
               <input type="file" id="backup-file" accept=".json,application/json" hidden />
             </div>
           </div>
@@ -900,7 +900,7 @@
               <button type="button" id="sync-join" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18" /></svg><span>Scan another code</span></button>
             </div>
             <!-- Once linked: when it last synced and with what, and Sync now (renderSyncRow). -->
-            <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="ghost sync-now" id="sync-now">Sync now</button></p>
+            <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="setting-action sync-now" id="sync-now" data-icon="sync">Sync now</button></p>
           </div>
         </div>
       </details>

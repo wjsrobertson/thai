@@ -812,6 +812,51 @@ const SCROLL_BEHAVIOR = () => (STILL() ? 'auto' : 'smooth');
 // iOS Safari applies :active (the pressed tint, styles.css) only on pages with a touchstart listener.
 document.addEventListener('touchstart', () => {}, { passive: true });
 
+// ---------- Settings' buttons: an icon each (2026-12-03, the user: "all buttons of that sort in
+// settings should have an icon and be tidy") ----------
+// A button names its icon in data-icon; decorateButtons puts the icon in front and its words in a
+// span, which buttonLabel changes later (so a new label keeps the icon, or swaps it).
+const BUTTON_ICONS = {
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+  upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+  trash: 'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6',
+  stop: 'M6 6h12v12H6z',
+  refresh: 'M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10',
+  restart: 'M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10',
+  reset: 'M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10',
+  install: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 6v8M9 11l3 3 3-3M11 18h2',
+  undo: 'M3 7v6h6M21 17a9 9 0 0 0-15-6.7L3 13',
+  sync: 'M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15',
+};
+function buttonIcon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'page-icon btn-icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', BUTTON_ICONS[name] || '');
+  svg.append(path);
+  return svg;
+}
+function decorateButtons(root = document) {
+  for (const b of root.querySelectorAll('button[data-icon]')) {
+    if (b.querySelector('.btn-label')) continue;
+    const label = Object.assign(document.createElement('span'), { className: 'btn-label', textContent: b.textContent.trim() });
+    b.replaceChildren(buttonIcon(b.dataset.icon), label);
+  }
+}
+function buttonLabel(b, text, icon = null) {
+  if (!b.querySelector('.btn-label')) decorateButtons(b.parentElement || document);
+  const label = b.querySelector('.btn-label');
+  if (label) label.textContent = text;
+  else b.textContent = text;
+  if (icon && icon !== b.dataset.icon) {
+    b.dataset.icon = icon;
+    b.querySelector('.btn-icon')?.replaceWith(buttonIcon(icon));
+  }
+}
+
 // ---------- data loading ----------
 
 // Topics a learner can leave out (2026-12-03, the user's call: some "may not want to see Swearing /
@@ -14989,7 +15034,7 @@ async function renderUpdateRow(message = '') {
     return;
   }
   els.updateHelp.textContent = [message, await appVersionText()].filter(Boolean).join(' ');
-  els.updateCheck.textContent = updateReady ? 'Restart now' : 'Check for updates';
+  buttonLabel(els.updateCheck, updateReady ? 'Restart now' : 'Check for updates', updateReady ? 'restart' : 'refresh');
 }
 
 async function checkForUpdate() {
@@ -15134,7 +15179,7 @@ function renderOffline() {
   els.offlineProgress.hidden = !offline.running;
   els.offlineProgress.value = total && done ? done / total : 0;
   els.offlineDownload.hidden = complete && !offline.running;
-  els.offlineDownload.textContent = offline.running ? 'Stop' : done ? 'Download the rest' : 'Download all audio';
+  buttonLabel(els.offlineDownload, offline.running ? 'Stop' : done ? 'Download the rest' : 'Download all audio', offline.running ? 'stop' : 'download');
   els.offlineDelete.hidden = offline.running || !done;
 }
 
@@ -15432,7 +15477,7 @@ function renderSyncRow() {
   // line swapping to "Syncing…" and back made the row jump (2026-12-03, the user's report).
   els.syncStatusText.textContent = p.syncFailed ? "Couldn't reach the sync servers."
     : p.syncAt ? `Synced ${agoText(p.syncAt)}${with_}.` : 'Not synced yet.';
-  els.syncNow.textContent = syncState.busy ? 'Syncing…' : 'Sync now';
+  buttonLabel(els.syncNow, syncState.busy ? 'Syncing…' : 'Sync now');
   els.syncNow.disabled = !!syncState.busy;
 }
 const agoText = (t) => {
@@ -15833,6 +15878,7 @@ function afterSyncMerge() {
 // ---------- boot ----------
 
 async function init() {
+  decorateButtons(); // Settings' buttons get their icons (data-icon) before anything sets a label
   noteFirstRun(); // first: before anything else writes to the store
   migrateSettings(); // first, so a moved default (the text size, 2026-10-18) shows on this load
   applyTextSize(); // before anything renders, so the text never jumps size
