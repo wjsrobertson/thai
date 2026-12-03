@@ -3585,7 +3585,7 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
-### The sync key (2026-12-03), `sync.js`, Settings → App → Sync key
+### The sync key (2026-12-03), `sync.js`, Settings → Sync
 
 docs/backup.md, "The sync key": the user's calls were six EFF words made by the app, with no
 passphrase, shared by QR code, and typed words as the fallback. Then: "Add camera support, but for a
@@ -3603,7 +3603,9 @@ experimental: devices get the same key, but nothing syncs yet.
   - `checkCode` (six characters, "W86-BFJ", from the key not the words, to compare two devices).
 - **The key** is kept in `prefs.syncKey` (`{ words, check, made }`). Prefs stay with the device, so
   it's never in a backup file; Start over forgets it.
-- **The Sync key row (Settings → App):** the check code, and Make a key / Use another device's key,
+- **The Sync key row**, in a section of its own, **Settings → Sync**, between App and Reset (the user's
+  call the same day: "Sync deserves its own section"; it was in App). Its icon is two turning arrows.
+  The row: the check code, and Make a key / Use another device's key,
   or Show the key / Forget the key.
 - **One dialog (`#sync-modal`) over Settings:**
   - **Show** draws the QR code as an SVG from qrcode-generator's grid, with a 4-module quiet zone,

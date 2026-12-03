@@ -842,21 +842,6 @@
               <button type="button" id="update-reset" class="setting-action" hidden>Reset app files</button>
             </div>
           </div>
-          <!-- Sync key (2026-12-03, docs/backup.md "The sync key"; experimental): six words made here,
-               shown as a QR code to another device's camera, or typed there. Sync itself comes later. -->
-          <div class="setting-group" data-search="sync key devices pair pairing qr code camera scan words share another device experimental">
-            <div class="setting-row">
-              <span class="setting-label">Sync key <span class="setting-tag">experimental</span></span>
-              <span class="setting-help">Devices with the same key will keep each other up to date, once sync is built. Make a key on one, then scan its QR code on the other, or type its six words there.</span>
-              <span class="setting-help" id="sync-status"></span>
-            </div>
-            <div class="setting-actions">
-              <button type="button" id="sync-make" class="setting-action">Make a key</button>
-              <button type="button" id="sync-join" class="setting-action">Use another device's key</button>
-              <button type="button" id="sync-show" class="setting-action" hidden>Show the key</button>
-              <button type="button" id="sync-forget" class="setting-action" hidden>Forget the key</button>
-            </div>
-          </div>
           <div class="setting-group" data-search="backup export import load save file settings progress restore transfer move device copy">
             <div class="setting-row">
               <span class="setting-label">Backup</span>
@@ -913,6 +898,29 @@
             <div class="setting-row">
               <span class="setting-label">Launch time</span>
               <span class="setting-help" id="launch-help"></span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Sync (2026-12-03, the user's call: "Sync deserves its own section in settings rather than in
+           App. Between App and Reset"). -->
+      <details class="settings-cat" data-cat="sync">
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync</summary>
+        <div class="setting-list">
+          <!-- Sync key (2026-12-03, docs/backup.md "The sync key"; experimental): six words made here,
+               shown as a QR code to another device's camera, or typed there. Sync itself comes later. -->
+          <div class="setting-group" data-search="sync key devices pair pairing qr code camera scan words share another device experimental">
+            <div class="setting-row">
+              <span class="setting-label">Sync key <span class="setting-tag">experimental</span></span>
+              <span class="setting-help">Devices with the same key will keep each other up to date, once sync is built. Make a key on one, then scan its QR code on the other, or type its six words there.</span>
+              <span class="setting-help" id="sync-status"></span>
+            </div>
+            <div class="setting-actions">
+              <button type="button" id="sync-make" class="setting-action">Make a key</button>
+              <button type="button" id="sync-join" class="setting-action">Use another device's key</button>
+              <button type="button" id="sync-show" class="setting-action" hidden>Show the key</button>
+              <button type="button" id="sync-forget" class="setting-action" hidden>Forget the key</button>
             </div>
           </div>
         </div>

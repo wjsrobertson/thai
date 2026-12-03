@@ -312,7 +312,7 @@ Steps 1–2 are the core and can be checked before any UI. Step 1 is worth doing
   - The result derives (HKDF) an AES-256-GCM key, to encrypt what goes to relays, and the Nostr key
     pair that signs it.
 - **Carried by QR code.** The six words make a small QR code (`learnthai-sync:1:crumpet-oyster-…`).
-  - One device shows it (Settings → Sync → Show this device's key), only on a tap, as it's the whole
+  - One device shows it (Settings → Sync → Show the key), only on a tap, as it's the whole
     of the access.
   - The other scans it in the app: the camera through `getUserMedia`, decoded by `BarcodeDetector`
     where the browser has it (Chrome on Android), or by a small vendored decoder elsewhere (Safari,

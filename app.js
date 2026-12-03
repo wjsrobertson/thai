@@ -15281,7 +15281,7 @@ async function renderBackupRow() {
   els.backupUndo.hidden = !fresh;
 }
 
-// ---------- the sync key (Settings → App, 2026-12-03, docs/backup.md "The sync key") ----------
+// ---------- the sync key (Settings → Sync, 2026-12-03; in App till the user's call the same day; docs/backup.md "The sync key") ----------
 // Experimental: six words (sync.js) made on one device and given to another, by QR code or typed.
 // Kept in prefs, which stay with the device: never in a backup file. Sync itself comes later; the
 // check code shows two devices hold the same key. The camera (getUserMedia) only while scanning;
@@ -15333,13 +15333,13 @@ function openSync(mode) {
   if (mode === 'show') {
     els.syncTitle.textContent = 'This device’s sync key';
     els.syncWords.textContent = k.words.join(' ');
-    els.syncShowNote.textContent = `On the other device: Settings → App → Sync key → Use another device's key, then scan this, or type the words. Check code ${k.check}.\nAnyone who sees it can read what's synced: show it only to your own devices.`;
+    els.syncShowNote.textContent = `On the other device: Settings → Sync → Use another device's key, then scan this, or type the words. Check code ${k.check}.\nAnyone who sees it can read what's synced: show it only to your own devices.`;
     els.syncQr.replaceChildren();
     drawQr(Sync.keyText(k.words));
   } else {
     els.syncTitle.textContent = "Use another device's key";
     els.syncInput.value = '';
-    els.syncInputNote.textContent = 'On the other device: Settings → App → Sync key → Show the key.';
+    els.syncInputNote.textContent = 'On the other device: Settings → Sync → Show the key.';
     els.syncScanNote.hidden = true;
     els.syncUse.disabled = true;
     els.syncCamera.hidden = true;
@@ -15395,7 +15395,7 @@ async function checkTypedKey() {
   els.syncInputNote.textContent = ok ? 'Six words: ready.'
     : bad.length ? `“${words[bad[0]]}” isn't one of the key's words: check its spelling.`
       : words.length > Sync.KEY_WORDS ? `That's ${words.length} words: a key has six.`
-        : words.length ? `${words.length} of six words.` : 'On the other device: Settings → App → Sync key → Show the key.';
+        : words.length ? `${words.length} of six words.` : 'On the other device: Settings → Sync → Show the key.';
 }
 
 async function useTypedKey() {
