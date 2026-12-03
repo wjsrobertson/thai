@@ -251,7 +251,7 @@
            user's call: "some kind of title… much more clear how many stages and what they are"). -->
       <div class="setup-intro">
         <h2 class="setup-page-title">Set up Learn Thai</h2>
-        <p class="setup-intro-text">Three quick choices before you start.</p>
+        <p class="setup-intro-text">Four quick choices before you start.</p>
       </div>
       <div class="segmented setup-tabs" id="setup-tabs" role="group" aria-label="Setup steps"></div>
       <div class="setup-head">
@@ -546,6 +546,16 @@
               </select>
               <span class="setting-help">Text across the app.</span> <!-- "Cards, word lists, the topic picker and settings." till 2026-11-28 -->
             </label>
+          </div>
+          <!-- Topics shown (2026-12-03, the user's call: some "may not want to see Swearing / Slang /
+               Isan / Northern or other dialects"): a box each (renderTopicBoxes, TOPIC_GROUPS), as the
+               setup's fourth step. Applied when Settings closes, by a reload. -->
+          <div class="setting-group" data-search="topics show hide swearing insults rude slang dialect isan isaan northern southern lanna content">
+            <div class="setting-row">
+              <span class="setting-label">Topics</span>
+              <span class="setting-help">Untick any you'd rather not see. Their stories go too.</span>
+            </div>
+            <div class="topic-boxes" id="setting-topics"></div>
           </div>
         </div>
       </details>

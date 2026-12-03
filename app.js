@@ -116,6 +116,7 @@ const els = {
   vocabYes: document.getElementById('vocab-yes'),
   setupSection: document.getElementById('setup-section'), // the first run's steps (renderSetup)
   setupTabs: document.getElementById('setup-tabs'),
+  settingTopics: document.getElementById('setting-topics'),
   setupTitle: document.getElementById('setup-title'),
   setupHelp: document.getElementById('setup-help'),
   setupBody: document.getElementById('setup-body'),
@@ -368,6 +369,7 @@ const DEFAULT_SETTINGS = {
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
   writeCheck: 'normal',           // Write → From memory: how sure the model must be, 'lenient' | 'normal' | 'strict' (WRITE_CHECK)
+  hiddenTopics: [],               // TOPIC_GROUPS left out of the app (Settings → Display → Topics; the setup's Slang step)
 };
 
 const state = {
@@ -811,6 +813,60 @@ const SCROLL_BEHAVIOR = () => (STILL() ? 'auto' : 'smooth');
 document.addEventListener('touchstart', () => {}, { passive: true });
 
 // ---------- data loading ----------
+
+// Topics a learner can leave out (2026-12-03, the user's call: some "may not want to see Swearing /
+// Slang / Isan / Northern or other dialects"; Settings → Display → Topics, and the setup's Slang step).
+// Left out as the decks load (shownDecks), so no page has them: the topic picker, Everything, the
+// Dictionary, Vocabulary, Stories. A story goes too if it uses a word only a left-out topic has. Their
+// progress and list entries stay saved (a list skips a card it can't find), back when they're ticked
+// again. A change applies by a reload, as caches all over are built from the decks once.
+const TOPIC_GROUPS = [
+  { id: 'swearing', name: 'Swearing and insults', is: (d) => d.category === 'Slang & Swearing' && d.group === 'Swearing & Insults' },
+  { id: 'slang', name: 'Slang', is: (d) => d.category === 'Slang & Swearing' && d.group !== 'Swearing & Insults' },
+  { id: 'isan', name: 'Isan (north-east)', is: (d) => d.category === 'Isan Thai' },
+  { id: 'northern', name: 'Northern Thai', is: (d) => d.category === 'Northern Thai' },
+  { id: 'southern', name: 'Southern Thai', is: (d) => d.category === 'Southern Thai' },
+];
+let allDecks = [];       // every topic and story, as loaded; state.decks is those shown
+let topicsApplied = '';  // the hidden groups the decks were filtered by, to tell a change
+
+function shownDecks(all, hidden) {
+  const groups = TOPIC_GROUPS.filter((g) => hidden.includes(g.id));
+  if (!groups.length) return all;
+  const hiddenIds = new Set(all.filter((d) => !d.passage && groups.some((g) => g.is(d))).map((d) => d.id));
+  const shownKeys = new Set();
+  const hiddenKeys = new Set();
+  for (const d of all) if (!d.passage) for (const c of d.cards) (hiddenIds.has(d.id) ? hiddenKeys : shownKeys).add(`${c.thai}::${c.english}`);
+  const onlyHidden = (c) => { const k = `${c.thai}::${c.english}`; return hiddenKeys.has(k) && !shownKeys.has(k); };
+  return all.filter((d) => !hiddenIds.has(d.id) && !(d.passage && d.cards.some(onlyHidden)));
+}
+
+// The hidden groups saved differ from those the decks were filtered by: reload to apply them.
+function applyTopicsIfChanged(message = 'Topics updated') {
+  if ([...(getSettings().hiddenTopics || [])].sort().join(',') === topicsApplied) return false;
+  try { sessionStorage.setItem('learnthai:toast', message); } catch { /* no toast then */ }
+  location.reload();
+  return true;
+}
+
+function toggleHiddenTopic(id, shown) {
+  const hidden = new Set(getSettings().hiddenTopics || []);
+  if (shown) hidden.delete(id);
+  else hidden.add(id);
+  setSettings({ hiddenTopics: TOPIC_GROUPS.map((g) => g.id).filter((g) => hidden.has(g)) });
+}
+
+// Settings → Display → Topics: a box a group, ticked when shown.
+function renderTopicBoxes() {
+  const hidden = getSettings().hiddenTopics || [];
+  els.settingTopics.replaceChildren(...TOPIC_GROUPS.map((g) => {
+    const label = Object.assign(document.createElement('label'), { className: 'topic-box' });
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !hidden.includes(g.id) });
+    box.addEventListener('change', () => toggleHiddenTopic(g.id, box.checked));
+    label.append(box, g.name);
+    return label;
+  }));
+}
 
 async function loadDecks() {
   // Each data file asks the server whether it's changed (no-cache): a page not under the service worker
@@ -2448,6 +2504,7 @@ function markSettingsScrolled() {
 }
 
 function closeSettings() {
+  if (applyTopicsIfChanged()) return; // Topics changed: the app reloads with them
   state.settingsOpen = false;
   document.documentElement.classList.remove('settings-open');
   els.settingsModal.hidden = true;
@@ -4403,6 +4460,7 @@ function applyThaiFont() {
 
 function renderSettings() {
   renderSyncRow();
+  renderTopicBoxes();
   renderBackupRow();
   const s = getSettings();
   els.setWaitAgain.value = s.waitAgainMin;
@@ -9517,8 +9575,10 @@ async function startOver() {
 // The tabs still go elsewhere; Home shows the steps again till Start. prefs.setupDone: true once
 // done. A store already in use when this came in counts as done (noteFirstRun), so only a new install
 // or Start over (which keeps only the audio prefs) sees it.
-const SETUP_STEPS = ['textSize', 'theme', 'voice'];
-const SETUP_NAMES = { textSize: 'Text size', theme: 'Theme', voice: 'Voice' };
+// The fourth step, Slang (2026-12-03, the user's call): topics to leave out (TOPIC_GROUPS), and Text
+// size became Text to make room for it.
+const SETUP_STEPS = ['textSize', 'theme', 'voice', 'topics'];
+const SETUP_NAMES = { textSize: 'Text', theme: 'Theme', voice: 'Voice', topics: 'Slang' };
 const SETUP_SAY = 'สวัสดีครับ';
 const setupPending = () => getPreferences().setupDone === false;
 
@@ -9580,7 +9640,7 @@ function renderSetup() {
   };
   const optionsOf = (select) => [...select.options].map((o) => ({ value: o.value, name: o.textContent.replace(/ \(default\)$/, '') }));
   if (step === 'textSize') {
-    els.setupTitle.textContent = SETUP_NAMES.textSize;
+    els.setupTitle.textContent = 'Text size';
     els.setupHelp.textContent = 'Pick the size that reads comfortably. The page changes as you tap.';
     els.setupBody.replaceChildren(choices(optionsOf(els.setTextSize), String(s.textSize), (v) => {
       setSettings({ textSize: Number(v) });
@@ -9595,6 +9655,28 @@ function renderSetup() {
       applyTheme();
       renderSetup();
     }), sample());
+  } else if (step === 'topics') {
+    els.setupTitle.textContent = 'Slang and dialects';
+    els.setupHelp.textContent = "Untick any you'd rather not see. Their stories go too.";
+    const hidden = s.hiddenTopics || [];
+    const box = el('div', 'setup-choices');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-labelledby', 'setup-title');
+    for (const g of TOPIC_GROUPS) {
+      const b = el('button', 'setup-choice');
+      b.type = 'button';
+      b.setAttribute('role', 'checkbox');
+      b.setAttribute('aria-checked', String(!hidden.includes(g.id)));
+      b.append(el('span', 'setup-choice-mark'), el('span', 'setup-choice-text'));
+      b.lastChild.append(el('span', 'setup-choice-name', g.name));
+      b.addEventListener('click', () => {
+        toggleHiddenTopic(g.id, b.getAttribute('aria-checked') !== 'true');
+        renderSetup();
+        els.setupBody.querySelectorAll('.setup-choice')[TOPIC_GROUPS.indexOf(g)]?.focus();
+      });
+      box.append(b);
+    }
+    els.setupBody.replaceChildren(box);
   } else {
     els.setupTitle.textContent = SETUP_NAMES.voice;
     els.setupHelp.textContent = 'How the Thai is spoken. Tap one to hear it.';
@@ -9655,6 +9737,8 @@ function finishSetup() {
   window.scrollTo(0, 0);
   const deck = currentScope();
   if (deck) preloadDeckAudio(deck); // held back till now
+  // Topics left out on the Slang step: a reload applies them (the toast after it).
+  if (applyTopicsIfChanged('All set. You can change these any time in Settings.')) return;
   toast('All set. You can change these any time in Settings.', { tone: 'good', ms: 4000 });
 }
 
@@ -15751,8 +15835,10 @@ async function init() {
   applyMute();
   applyDevFeatures();
   try {
-    [state.decks, sampleFiles] = await Promise.all([loadDecks(), loadAudioManifest(), loadCardHistory()]);
-    sayText = new Map(state.decks.flatMap((d) => d.cards.filter((c) => c.say).map((c) => [c.thai, c.say])));
+    [allDecks, sampleFiles] = await Promise.all([loadDecks(), loadAudioManifest(), loadCardHistory()]);
+    sayText = new Map(allDecks.flatMap((d) => d.cards.filter((c) => c.say).map((c) => [c.thai, c.say])));
+    topicsApplied = [...(getSettings().hiddenTopics || [])].sort().join(',');
+    state.decks = shownDecks(allDecks, getSettings().hiddenTopics || []);
     buildAlphabet();
     buildCardIndex();
   } catch (e) {

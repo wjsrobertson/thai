@@ -3250,6 +3250,14 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 @media (hover: hover) { .setup-choice:hover { border-color: var(--accent); } }
 .setup-choice-mark { flex: none; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--control-border); border-radius: 50%; }
 .setup-choice[aria-checked="true"] .setup-choice-mark { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 4px var(--panel); }
+/* The Slang step's choices are boxes, any number ticked (2026-12-03): a square mark, a tick when on. */
+.setup-choice[role="checkbox"] .setup-choice-mark { display: grid; place-items: center; border-radius: 5px; }
+.setup-choice[role="checkbox"][aria-checked="true"] .setup-choice-mark { box-shadow: none; }
+.setup-choice[role="checkbox"][aria-checked="true"] .setup-choice-mark::after { content: "✓"; color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1; }
+/* Settings → Display → Topics: a box a group, under its row. */
+.topic-boxes { display: flex; flex-direction: column; gap: 2px; padding: 0 0 12px; }
+.topic-box { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); font-size: calc(15px * var(--fs, 1)); cursor: pointer; }
+.topic-box input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .setup-choice-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .setup-choice-name { font-weight: 600; }
 .setup-choice-help { color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.45; }

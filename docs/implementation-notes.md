@@ -3585,6 +3585,45 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Leaving topics out: the setup's Slang step, and Settings → Display → Topics (2026-12-03)
+
+The user: "some users may not want to see Swearing / Slang / Isan / Northern or other dialects. Can
+you please allow user to unselect these and any other relevant from a '4 Slang' option". Then: "To
+save space Text size can become 'Text'".
+
+- **`TOPIC_GROUPS`:**
+  - Swearing and insults: Slang & Swearing → Swearing & Insults, 11 topics and their sub-topics.
+  - Slang: the rest of Slang & Swearing.
+  - Isan (north-east), Northern Thai and Southern Thai: their categories.
+
+  37 word topics in all. `settings.hiddenTopics` holds the ids left out (none by default).
+- **Left out as the decks load** (`shownDecks`), so no page has them: `allDecks` is all of them, and
+  `state.decks` and so the card index are what's shown.
+  - That covers the topic picker, Everything, the Dictionary, Vocabulary (Most used included) and
+    Stories.
+  - **Stories:** a story goes too if it uses a word that only a left-out topic has: 81 with
+    swearing, 36 slang, 26 Southern, 14 Northern, 12 Isan, of 1,508.
+  - **Words in an ordinary topic as well stay:** 18 of the 209 swearing cards, e.g. กู and มึง in
+    Pronouns, ตูด in Body parts; and dialect words that are also standard Thai, e.g. ลาบ, ข้าวซอย.
+  - **Saved progress and list entries stay:** a list skips a card it can't find, so they're back
+    when the box is ticked again.
+- **Applied by a reload,** as caches throughout are built from the decks once.
+  - The setup reloads on Start if any box changed, with "All set …" after it.
+  - Settings reloads on closing if a box changed ("Topics updated").
+- **The setup:** a fourth step, **4 Slang**, last: "Slang and dialects", "Untick any you'd rather not
+  see. Their stories go too.", and the five as ticked boxes (`role="checkbox"`, a square mark with ✓).
+  The first tab is now **Text** (its page is still titled Text size), and the intro says "Four quick
+  choices".
+- **Settings → Display → Topics:** the same five as ticked boxes (`renderTopicBoxes`).
+- **Checked headless** at 390×664 and 390×844 (`learnthai-shots-out/topics_probe.py`): all 14 checks
+  pass with no script errors.
+  - The four tabs fit, none cut off.
+  - Unticking Swearing and Southern, then Start, reloads once.
+  - The picker loses Southern Thai and Swearing & Insults, but keeps Slang and Isan.
+  - The Dictionary has no พวกมึง or ลูกพร้าว, but still has กู and เกรียน.
+  - Settings shows the same boxes, and ticking Southern back then closing brings it back.
+  - Opening with a hidden topic last open shows Greetings & Politeness.
+
 ### Sync over Nostr (2026-12-03), `nostr.js`, Settings → Sync
 
 The user: "bring a safe, non-hacked version of the signing lib then continue and add the feature".
