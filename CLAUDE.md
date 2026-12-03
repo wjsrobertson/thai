@@ -17,7 +17,8 @@ Used mostly on an iPhone (installed to the home screen, or in Safari) and in Fir
 
 - Work on `master`; branch only when asked. Commit each finished change as you go (unless told
   otherwise at the time); push only when asked.
-- It's in development: topic ids, card keys and saved progress or settings can change freely.
+- It's in development: topic ids, card keys and the store's shape can change freely, **but saved
+  progress must follow every change** (the next section).
 - No installs (`sudo`, `npm`/`pip install`, `apt`, `npx … install`) without asking each time. If a
   tool is missing, say so rather than installing it.
 - Reusable dev tools (builders, checkers, merge scripts) go in `tools/`, never a session scratchpad:
@@ -33,6 +34,24 @@ Used mostly on an iPhone (installed to the home screen, or in Safari) and in Fir
   word dialog stack with `popEnter`. A dialog in its own right (a story, a phrase, a letter, a
   classifier, a Vocabulary list) passes `{ home: true }`, so a word opened over it closes back to it.
   A plain word doesn't, so ‹ walks back along a chain of words. Test each way out headless.
+
+## Saved progress and backups: a hard requirement
+
+The user's call (2026-12-03): backups must be "forward and backwards compatible for any changes we
+make". The design is docs/backup.md.
+
+- **Backward:** a backup file from any version of the app loads into every later one, losing nothing
+  the later one still has a place for.
+- **Forward:** a newer version's file loads into an older one. What the older one doesn't understand
+  is kept and exported again, never dropped.
+- **Card keys:** when a card's Thai or English changes, or a card or story is removed, record where
+  its key went in `data/card-history.json`, so saved progress and backups follow it. Never silently
+  orphan progress.
+- **The store's shape:** a change gets a migration that runs once per browser. A change to the backup
+  format gets an upgrader step and a new golden file. Released upgraders and golden files are never
+  edited or removed.
+- Until docs/backup.md is built, keep to the rule by hand. Once it's built, its checks
+  (`tools/card_history.py`, `node tools/backup_check.mjs`) join the data pipeline below.
 
 ## Data (data/decks.json)
 

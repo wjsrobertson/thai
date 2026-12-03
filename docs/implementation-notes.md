@@ -9649,6 +9649,10 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
+- **Backups that last, then sync** (designed 2026-12-03, the user: "start with just the file based
+  backup … forward and backwards compatible", then Nostr and QR codes): docs/backup.md, with its
+  build order. Step 1, `data/card-history.json`, also brings back progress lost to the 35 card keys
+  changed since 2026-10-13. The requirement is in CLAUDE.md.
 - **The E-ink theme on the real Boox** (built 2026-12-03, Settings → Display → Theme): the user to try
   it in HD and Fast modes; docs/eink-theme.md has what to look for.
 - **End-to-end click-through.** There's no test suite. Try every mode × direction, the wordlist,
