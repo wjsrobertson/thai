@@ -3854,6 +3854,12 @@ global menu should stay".
   only (Audio's toggle still counts the saved clips).
 - **Searching** works as before: the sections with a match open in the list, their names as headings
   (no ›, nothing to tap), the rest hidden. A section can't be opened while there's a search.
+- **Reset in App** (the same day, the user: "move Reset back inside App"): Reset's four red buttons are
+  App's last list, under a "Reset" heading (`.setting-list-head`), after Dev features; Reset's own
+  section (there since the first version) went. Eight sections: Display, Audio, List, Flashcards,
+  Stories, Vocabulary & Writing, App, Sync, About. Checked (`settings_reset_probe.py`, 390×844): App's
+  page runs Install, Updates, Backup, Dev features, then RESET and its four; Clear vocabulary still
+  asks first; "reset" finds them under App; no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to

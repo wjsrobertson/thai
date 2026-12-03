@@ -867,35 +867,9 @@
             </label>
           </div>
         </div>
-      </details>
-
-      <!-- Sync (2026-12-03, the user's call: "Sync deserves its own section in settings rather than in
-           App. Between App and Reset"). -->
-      <details class="settings-cat" data-cat="sync">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync</summary>
-        <div class="setting-list">
-          <!-- Link devices (2026-12-03, docs/backup.md "The sync key"; experimental): a code shown on one
-               device and scanned (or typed) on the other. The words "key" and "check code" stay out of
-               sight (the user's call: "the user has to be insulated from the whole key and check code
-               thing", the text "kept to the absolute minimum"). Sync itself comes later. -->
-          <div class="setting-group" data-search="sync link devices pair pairing qr code camera scan words another device experimental">
-            <div class="setting-row">
-              <span class="setting-label">Link devices <span class="setting-tag">experimental</span></span>
-              <span class="setting-help">Sync devices to share progress</span>
-            </div>
-            <!-- Two tiles, an icon over each name (2026-12-03, the user: "add icons to the buttons and make the layout nicer"). -->
-            <div class="setting-actions sync-actions">
-              <button type="button" id="sync-show" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h3v3h-3zM18 18h3v3h-3zM14 21h1M21 14v1" /></svg><span>Show our code</span></button>
-              <button type="button" id="sync-join" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18" /></svg><span>Scan another code</span></button>
-            </div>
-            <!-- Once linked: when it last synced and with what, and Sync now (renderSyncRow). -->
-            <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="setting-action sync-now" id="sync-now" data-icon="sync">Sync now</button></p>
-          </div>
-        </div>
-      </details>
-
-      <details class="settings-cat" data-cat="reset">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>Reset</summary>
+        <!-- Reset in App, under its own heading, last (2026-12-03, the user's call: "move Reset back inside
+             App"); a section of its own till then. -->
+        <p class="setting-list-head">Reset</p>
         <!-- Each is a button row, red, with what it does under it (each asks first). -->
         <div class="setting-list">
           <div class="setting-group" data-search="reset progress wipe delete everything study history">
@@ -925,7 +899,32 @@
         </div>
       </details>
 
-      <!-- About (2026-12-03, the user's call: its own section, not a part of App). Last, after Reset. -->
+      <!-- Sync (2026-12-03, the user's call: "Sync deserves its own section in settings rather than in
+           App. Between App and Reset"). -->
+      <details class="settings-cat" data-cat="sync">
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync</summary>
+        <div class="setting-list">
+          <!-- Link devices (2026-12-03, docs/backup.md "The sync key"; experimental): a code shown on one
+               device and scanned (or typed) on the other. The words "key" and "check code" stay out of
+               sight (the user's call: "the user has to be insulated from the whole key and check code
+               thing", the text "kept to the absolute minimum"). Sync itself comes later. -->
+          <div class="setting-group" data-search="sync link devices pair pairing qr code camera scan words another device experimental">
+            <div class="setting-row">
+              <span class="setting-label">Link devices <span class="setting-tag">experimental</span></span>
+              <span class="setting-help">Sync devices to share progress</span>
+            </div>
+            <!-- Two tiles, an icon over each name (2026-12-03, the user: "add icons to the buttons and make the layout nicer"). -->
+            <div class="setting-actions sync-actions">
+              <button type="button" id="sync-show" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h3v3h-3zM18 18h3v3h-3zM14 21h1M21 14v1" /></svg><span>Show our code</span></button>
+              <button type="button" id="sync-join" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18" /></svg><span>Scan another code</span></button>
+            </div>
+            <!-- Once linked: when it last synced and with what, and Sync now (renderSyncRow). -->
+            <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="setting-action sync-now" id="sync-now" data-icon="sync">Sync now</button></p>
+          </div>
+        </div>
+      </details>
+
+      <!-- About (2026-12-03, the user's call: its own section, not a part of App). Last, after Sync. -->
       <details class="settings-cat" data-cat="about">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM12 16v-5M12 8h.01" /></svg>About</summary>
         <div class="setting-list">
