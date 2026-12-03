@@ -3448,6 +3448,20 @@ html.dialog-kb .modal.confirm-modal {
 .sync-words { margin: 0; color: var(--ink) !important; font-size: calc(20px * var(--fs, 1)) !important; font-weight: 600; line-height: 1.5; text-align: center; word-spacing: .3em; }
 .sync-note { margin: 0; font-size: calc(15px * var(--fs, 1)) !important; }
 .sync-label { margin-top: 4px; color: var(--ink); font-weight: 600; }
+/* The words field (2026-12-03): two lines high whatever's in it, and the row under it (the words a
+   half-typed one could become, or a note) one height whatever it holds, so nothing moves as you type
+   (the user: "the page should never jump"). The layer over the field draws only the wavy line under a
+   word that can't be right: its text is the field's, in the same place, but clear. */
+.sync-field { position: relative; }
+.sync-input, .sync-mirror { padding: 8px 12px; font: inherit; font-size: 16px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: break-word; letter-spacing: normal; }
+.sync-input { display: block; height: calc(2.8em + 18px); resize: none; overflow: hidden; }
+.sync-mirror { position: absolute; inset: 0; border: 1px solid transparent; color: transparent; overflow: hidden; pointer-events: none; }
+.sync-bad { text-decoration: underline wavy var(--again); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+.sync-slot { display: flex; align-items: flex-start; min-height: max(44px, calc(2 * 1.45 * 15px * var(--fs, 1))); }
+.sync-slot .sync-note[hidden], .sync-suggest[hidden] { display: none; }
+.sync-suggest { display: flex; gap: 8px; width: 100%; overflow: hidden; }
+.sync-suggest button { flex: none; min-height: 44px; padding: 0 14px; background: var(--panel-2); color: var(--ink); border: 1px solid var(--control-border); border-radius: 10px; font: inherit; font-size: 16px; cursor: pointer; }
+@media (hover: hover) { .sync-suggest button:hover { border-color: var(--accent); } }
 .sync-scan { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
 .sync-scan .page-icon { width: 20px; height: 20px; flex: none; }
 /* Settings → Sync's two buttons as tiles, side by side, an icon over each name (2026-12-03). */

@@ -36,12 +36,24 @@ export function makeWords(list) {
   return out;
 }
 
+// Where each word is in what was typed or scanned: { start, end, word } (lower case), past a QR code's
+// "learnthai-sync:1:". Anything but a-z between words (spaces, dashes) separates them. The words field
+// underlines a bad one from these (2026-12-03), so they're the same words readWords reads.
+export function wordSpans(text) {
+  const s = String(text || '');
+  const lead = s.length - s.trimStart().length;
+  const from = s.slice(lead).toLowerCase().startsWith(URI) ? lead + URI.length : 0;
+  return [...s.slice(from).matchAll(/[A-Za-z]+/g)].map((m) => ({ start: from + m.index, end: from + m.index + m[0].length, word: m[0].toLowerCase() }));
+}
+
+// The words prefixes can still become ("ab": abacus, abdomen…), in the list's order. No word in the
+// list starts another (EFF's list is made so), so a whole word matches only itself.
+export const wordsStarting = (prefix, list) => (prefix ? list.words.filter((w) => w.startsWith(prefix)) : []);
+
 // What was typed or scanned, to words: a QR code's text, or the words with any spaces, dashes or
 // capitals. { words, bad } with bad the positions not in the list; ok when there are six, all good.
 export function readWords(text, list) {
-  const raw = String(text || '').trim();
-  const body = raw.toLowerCase().startsWith(URI) ? raw.slice(URI.length) : raw;
-  const words = body.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const words = wordSpans(text).map((w) => w.word);
   const bad = words.map((w, i) => (list.set.has(w) ? -1 : i)).filter((i) => i >= 0);
   return { words, bad, ok: words.length === KEY_WORDS && !bad.length };
 }

@@ -169,8 +169,19 @@
         <button type="button" id="sync-scan" class="setting-action sync-scan"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" /></svg><span>Use the camera</span></button>
         <p class="sync-note" id="sync-scan-note" hidden></p>
         <label class="sync-label" for="sync-input">Or type the six words</label>
-        <input type="text" id="sync-input" class="confirm-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="six words" />
-        <p class="sync-note" id="sync-input-note"></p>
+        <!-- The words field (2026-12-03, the user: the page jumped when "Check the spelling of “a”" came up
+             after one letter; "the page should never jump", autocomplete instead, "possibly a red squiggly
+             line when an invalid word is typed"). Two lines, so all six show; a word that can't become one
+             of the list's is underlined by the layer over it (the field can't style its own text); the
+             words it could become, or the note, in one row of fixed height under it. -->
+        <div class="sync-field">
+          <textarea id="sync-input" class="confirm-input sync-input" rows="2" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="six words"></textarea>
+          <div class="sync-mirror" id="sync-mirror" aria-hidden="true"></div>
+        </div>
+        <div class="sync-slot">
+          <div class="sync-suggest" id="sync-suggest" hidden></div>
+          <p class="sync-note" id="sync-input-note" aria-live="polite"></p>
+        </div>
         <div class="confirm-actions"><button type="button" class="round-again" id="sync-use" disabled>Link</button></div>
       </div>
     </div>

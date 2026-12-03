@@ -3735,8 +3735,9 @@ docs/backup.md "Sync": snapshots first.
     (`d` = `<base>:here`: its name and the time, `Nostr.hereEvent`).
   - **Link checks first.** After scanning or typing, it fetches under the code and links only if
     another device is there: a "here", or a linked device's snapshot (`Nostr.othersFrom`).
-    - Otherwise: "No device found with that code. Check the words, and that the other device is
-      showing its code." Nothing is saved, linked or sent.
+    - Otherwise: "No device found. Is the other one showing its code?" (until 2026-12-03 "No device
+      found with that code. Check the words, and that the other device is showing its code.", cut to
+      fit two lines of the words field's row). Nothing is saved, linked or sent.
     - A slip that still makes six good words lands here.
     - Linked: "Linked with …", a sync at once, then again at 12, 30 and 60 s, for the other's reply.
   - **The showing device** syncs every 4 s while the dialog is open (fetching only: it sends nothing
@@ -3815,6 +3816,46 @@ docs/backup.md "Sync": snapshots first.
 
   The sync-key (21), backup (in-app) and golden-file checks still pass.
 
+### Scan another code: the words field, offered words and a wavy line, nothing moving (2026-12-03)
+
+The user, from two iPhone screenshots, one letter typed: "when the annoying check the spelling of a pops
+up, even though I have just started typing - the page jumps. 1. the page should never jump. 2. no need
+to tell the user a is spelled wrong - they haven't even typed a word yet. 3. this should ideally have
+autocomplete rather than the annoying warning. we know the list of possible words... 4. possibly a red
+squiggly line when an invalid word is typed, so long as nothing jumps".
+
+- **Why it jumped:** the note under the box was empty (no height) until "Check the spelling of “a”"
+  filled it, and the dialog is centred in what the keyboard leaves, so the whole box moved up by half a
+  line as it grew.
+- **Nothing moves now.** The field is a two-line `textarea` of fixed height (all six words show, so
+  they can be checked; Enter never makes a new line: it takes the first word offered, or links). The
+  row under it is one height whatever it holds: the words offered, or the note. It's two lines of the
+  note's text high at the text size (50 at Larger, 57 at Largest), at least 44 for the words' buttons.
+  The notes after Link fit two lines, so "No device found…" was shortened.
+- **When a word is wrong** (`checkTypedKey`): the one at the caret, while it's being typed, only once
+  no word in the list starts so ("a" never is; "xq" is at once); any other once it isn't a whole word,
+  and the one at the caret too when the field is left. No note says so: a wavy `--again` line under it
+  (4.6–7.2:1 on the field; E-ink's black). The field can't style its own text, so a layer over it
+  (`#sync-mirror`) holds the same text, clear, in the same box and type, wrapping alike, with the wrong
+  words in `.sync-bad`; it scrolls with the field. iOS sets a textarea's text 3px further in than its
+  padding, so on iOS the layer's side padding is 15 rather than 12 (the known workaround; check on
+  the phone).
+- **Offered words** (`Sync.wordsStarting`): the words the one at the caret could become, in the list's
+  order, as many of the first three as fit the row. Tapping one (or Tab, or Enter) puts it in place of
+  what's typed, with a space after (none after the sixth), and keeps the keyboard up (the buttons take
+  no focus on press). A whole word offers nothing: no word in EFF's list starts another, so it's done.
+  Most words are the only one left after 4–6 letters.
+- `Sync.wordSpans` gives each word's place in what's typed; `readWords` now reads its words from it, so
+  the words underlined are the ones read. `autocorrect="off"` too, so iOS doesn't swap a list word for
+  one of its own.
+- **Checked** (`learnthai-shots-out/sync_words_probe.py`, 390×844 at Larger and 390×664 at Largest):
+  typing "a", "ab", "abs", tapping "absence", "xq", a space, "zoologis", tapping "zoologist", three more
+  words, Enter, "zestf", tapping "zestfully": the title, field, row and Link didn't move by a pixel at
+  any step, nor for each note after Link. Offered: abacus, abdomen, abdominal for "a"; absence,
+  absentee, absently for "abs". Underlined: only "xq", from the moment it was typed; the field kept the
+  focus through every tap; Enter added no line. In Firefox (`ff_words_probe.py`, geckodriver) the lines
+  sit under "xq" and "yesterdau" exactly. No script errors.
+
 ### Settings: About its own section, and an opened section's title to the top (2026-12-03)
 
 The user's calls:
@@ -3870,7 +3911,8 @@ experimental: devices get the same key, but nothing syncs yet.
   - **Show our code** shows "Link a device": the QR code and the six words. A line saying where to scan
     it on the other device went the same day (the user's call).
   - **Scan another code** has "Use the camera", "Or type the six words" and Link. The note under the box
-    is empty unless something's missing (3 of six words, "Check the spelling of …", six words only).
+    is empty unless something's missing (3 of six words, six words only). "Check the spelling of …"
+    went the same day: see the next section.
   - Linking to a different code needs no confirm. Which device's code two devices share doesn't
     matter: each sends all it has and merges the other's.
   - The descriptions of the row and dialog below are from before this change: read them for the

@@ -319,6 +319,8 @@ const els = {
   syncScanNote: document.getElementById('sync-scan-note'),
   syncInput: document.getElementById('sync-input'),
   syncInputNote: document.getElementById('sync-input-note'),
+  syncMirror: document.getElementById('sync-mirror'),
+  syncSuggest: document.getElementById('sync-suggest'),
   syncUse: document.getElementById('sync-use'),
   backupLast: document.getElementById('backup-last'),
   offlineProgress: document.getElementById('offline-progress'),
@@ -4599,8 +4601,30 @@ function bindSettings() {
   els.syncNow.addEventListener('click', () => syncNow({ manual: true }));
   els.syncModal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSync));
   els.syncScan.addEventListener('click', startScan);
+  // The words field (checkTypedKey): looked at again as the caret moves, and as it's left (a word
+  // left half-typed is underlined then). Enter takes the first word offered, or links; never a new line.
   els.syncInput.addEventListener('input', checkTypedKey);
-  els.syncInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !els.syncUse.disabled) useTypedKey(); });
+  for (const ev of ['keyup', 'pointerup', 'focus', 'blur']) els.syncInput.addEventListener(ev, checkTypedKey);
+  els.syncInput.addEventListener('scroll', () => { els.syncMirror.scrollTop = els.syncInput.scrollTop; });
+  els.syncInput.addEventListener('beforeinput', (e) => { if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') e.preventDefault(); });
+  els.syncInput.addEventListener('keydown', (e) => {
+    const first = els.syncSuggest.hidden ? null : els.syncSuggest.firstElementChild;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (first) takeSuggestion(first.textContent);
+      else if (!els.syncUse.disabled) useTypedKey();
+    } else if (e.key === 'Tab' && !e.shiftKey && first) {
+      e.preventDefault();
+      takeSuggestion(first.textContent);
+    }
+  });
+  // A word offered: tapped without taking the keyboard away (no focus moves on press).
+  els.syncSuggest.addEventListener('pointerdown', (e) => e.preventDefault());
+  els.syncSuggest.addEventListener('mousedown', (e) => e.preventDefault());
+  els.syncSuggest.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) takeSuggestion(b.textContent);
+  });
   els.syncUse.addEventListener('click', useTypedKey);
   // The camera off when the app goes to the background (a phone keeps it on otherwise): Scan again.
   document.addEventListener('visibilitychange', () => { if (document.hidden && syncOpen?.stream) stopScan('The camera stopped: try again.'); });
@@ -15541,6 +15565,10 @@ function openSync(mode) {
     els.syncTitle.textContent = 'Scan another code';
     els.syncInput.value = '';
     els.syncInputNote.textContent = '';
+    // iOS sets a field's text 3px further in from each side than its padding says, and that can't be
+    // undone, so the layer that underlines a wrong word moves in the same (the known workaround).
+    els.syncMirror.style.paddingInline = IS_IOS ? '15px' : '';
+    checkTypedKey();
     els.syncScanNote.hidden = true;
     els.syncUse.disabled = true;
     els.syncCamera.hidden = true;
@@ -15589,15 +15617,67 @@ async function drawQr(text) {
   if (syncOpen?.mode === 'show') els.syncQr.replaceChildren(svg);
 }
 
-// What's typed: how far it is from six good words.
+// What's typed (2026-12-03, the user: "no need to tell the user a is spelled wrong - they haven't even
+// typed a word yet", autocomplete "rather than the annoying warning", a red squiggle "so long as nothing
+// jumps"). The word at the caret, while it's being typed, is wrong only once no word in the list starts
+// so; the rest, once they aren't whole words. A wrong one gets a wavy line (the layer over the field),
+// and no note. The words the one at the caret could become are offered in the row under the field,
+// in place of the note, as many as fit; tapping one puts it in, and a space after it.
+function typedWord() {
+  const input = els.syncInput;
+  if (document.activeElement !== input || input.selectionStart !== input.selectionEnd) return null;
+  const at = input.selectionEnd;
+  return Sync.wordSpans(input.value).find((w) => w.start <= at && at <= w.end) || null;
+}
+
 async function checkTypedKey() {
   const list = await Sync.loadWordlist();
-  const { words, bad, ok } = Sync.readWords(els.syncInput.value, list);
+  const input = els.syncInput;
+  if (/[\r\n]/.test(input.value)) { // pasted lines: one line of words
+    const at = input.selectionEnd;
+    input.value = input.value.replace(/\r\n?|\n/g, ' ');
+    input.setSelectionRange(at, at);
+  }
+  const text = input.value;
+  const { words, ok } = Sync.readWords(text, list);
+  const typing = typedWord();
+  const could = typing ? Sync.wordsStarting(typing.word, list) : [];
+  const bad = Sync.wordSpans(text).filter((w) => !list.set.has(w.word) && !(typing && w.start === typing.start && could.length));
+  const parts = [];
+  let from = 0;
+  for (const w of bad) {
+    parts.push(text.slice(from, w.start), popEl('span', 'sync-bad', text.slice(w.start, w.end)));
+    from = w.end;
+  }
+  els.syncMirror.replaceChildren(...parts, text.slice(from));
+  els.syncMirror.scrollTop = input.scrollTop;
+
+  // Offered: what the word could become, unless it's whole already (no word starts another).
+  const offer = could.length && !(could.length === 1 && could[0] === typing.word) ? could.slice(0, 3) : [];
+  els.syncSuggest.replaceChildren(...offer.map((w) => Object.assign(popEl('button', '', w), { type: 'button' })));
+  els.syncSuggest.hidden = !offer.length;
+  while (els.syncSuggest.children.length > 1 && els.syncSuggest.scrollWidth > els.syncSuggest.clientWidth) els.syncSuggest.lastElementChild.remove();
+  els.syncInputNote.hidden = !!offer.length;
   els.syncUse.disabled = !ok;
-  els.syncInputNote.textContent = ok ? ''
-    : bad.length ? `Check the spelling of “${words[bad[0]]}”.`
-      : words.length > Sync.KEY_WORDS ? 'Six words only.'
-        : words.length ? `${words.length} of six words.` : '';
+  els.syncInputNote.textContent = words.length > Sync.KEY_WORDS ? 'Six words only.'
+    : !ok && words.length && words.length < Sync.KEY_WORDS ? `${words.length} of six words.` : '';
+}
+
+// A word offered, in place of the one at the caret, then a space (none after the sixth), the caret
+// after it and the keyboard still up.
+function takeSuggestion(word) {
+  const input = els.syncInput;
+  const typing = typedWord();
+  if (!typing) return;
+  const before = input.value.slice(0, typing.start);
+  const after = input.value.slice(typing.end);
+  const last = Sync.wordSpans(before + word + after).length >= Sync.KEY_WORDS && !after.trim();
+  const space = last || /^\s/.test(after) ? '' : ' ';
+  input.value = before + word + space + after;
+  const at = (before + word + space).length + (space ? 0 : after.match(/^\s*/)[0].length);
+  input.focus({ preventScroll: true });
+  input.setSelectionRange(at, at);
+  checkTypedKey();
 }
 
 // Link: this device takes the code typed or scanned, once it's found another device under it: the
@@ -15627,7 +15707,7 @@ async function useTypedKey() {
   }
   if (syncOpen?.mode !== 'join') return; // closed while it looked
   if (!found.length) {
-    els.syncInputNote.textContent = 'No device found with that code. Check the words, and that the other device is showing its code.';
+    els.syncInputNote.textContent = 'No device found. Is the other one showing its code?'; // two lines at most, in the row's height (2026-12-03)
     els.syncUse.disabled = false;
     return;
   }
