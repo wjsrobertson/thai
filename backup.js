@@ -1,0 +1,421 @@
+// Backups that last (2026-12-03, docs/backup.md; the user's call, CLAUDE.md "Saved progress and
+// backups": "forward and backwards compatible for any changes we make"). No DOM here: app.js calls it
+// for Settings → App → Backup, and tools/backup_check.mjs tests it in Node against the golden files in
+// tools/fixtures/backups/.
+//
+// A file is independent sections, each with its own version. A reader keeps what it can't read (a
+// section it doesn't know, or a newer version of one it does) in store.held and writes it out again,
+// so an older app passes a newer file's parts through untouched. Loading merges by rules that give the
+// same result in either order and change nothing the second time (docs/backup.md, "Merging"); Replace
+// is a merge into an emptied store. Progress on a card this version can't place stays under its old
+// key, unused, and is tried again on every load and start.
+//
+// Never edit or remove a released upgrader or a golden file: add a step and a file (CLAUDE.md).
+
+export const BACKUP_FORMAT = 'learnthai-backup';
+export const SCHEMA = 2;       // what this version writes
+export const READABLE_BY = 2;  // the oldest reader that can merge what it writes; raised only for a real break
+
+// Each section's version here, and the store's parts it carries. Anything else in the store goes in
+// `extra`, so a part added later and missed here is still backed up. `prefs` (the page you were on)
+// and `held` belong to the device and aren't sections.
+const SECTIONS = {
+  progress: { v: 1, parts: ['items'] },
+  known: { v: 1, parts: ['known', 'knownAt'] },
+  lists: { v: 1, parts: ['lists', 'storyLists', 'clfLists', 'listsGone', 'phraseListsMoved'] },
+  days: { v: 1, parts: ['daily', 'dailyOthers'] },
+  stories: { v: 1, parts: ['storiesRead', 'storyPractice', 'storyChoices'] },
+  choices: { v: 1, parts: ['wordChoices', 'phraseChoices', 'trySets', 'tryDone', 'reviewWords'] },
+  settings: { v: 1, parts: ['settings', 'settingsMigrations'] },
+};
+const DEVICE_PARTS = new Set(['prefs', 'held']);
+const MAPPED = new Set(Object.values(SECTIONS).flatMap((s) => s.parts));
+const DAY_LIMIT = 400; // as app.js dayLog
+const THIS_DEVICE = '@this'; // a schema 1 file's days: the loading device's own
+
+const isObj = (x) => x != null && typeof x === 'object' && !Array.isArray(x);
+const clone = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
+
+// ---------- cards: what a key is, and where it is now ----------
+
+// What the merge needs to know about this version's cards, from the decks and data/card-history.json.
+// isPhrase is app.js's (a phrase's key goes in a phrase list).
+export function makeContext({ decks, history = {}, deviceId, deviceName = '', app = '', isPhrase = () => false, settingsMigrations = [], now = Date.now() }) {
+  const cards = new Map();
+  const byThai = new Map();
+  for (const d of decks) {
+    for (const c of d.cards || []) {
+      const key = `${c.thai}::${c.english}`;
+      if (!cards.has(key)) {
+        cards.set(key, { thai: c.thai, english: c.english, ...(c.translit ? { translit: c.translit } : {}), topics: [] });
+        (byThai.get(c.thai) || byThai.set(c.thai, []).get(c.thai)).push(key);
+      }
+      cards.get(key).topics.push(d.id);
+    }
+  }
+  return { cards, byThai, history, deviceId, deviceName, app, isPhrase, settingsMigrations: new Set(settingsMigrations), now };
+}
+
+// A saved key's card in this version: { key, how } with how 'same', 'moved' (the history, or the
+// file's own description of the card), 'removed' (the history says so) or 'unknown' (kept as it is).
+export function resolveKey(key, desc, ctx) {
+  if (key.startsWith('abc:') || ctx.cards.has(key)) return { key, how: 'same' };
+  let k = key;
+  const seen = new Set();
+  while (ctx.history[k] && !seen.has(k)) {
+    seen.add(k);
+    k = ctx.history[k].to;
+    if (k == null) return { key, how: 'removed' };
+  }
+  if (k !== key && ctx.cards.has(k)) return { key: k, how: 'moved' };
+  // A key renamed in a version whose history this one hasn't got (a newer file): the card it describes.
+  if (desc?.thai) {
+    const same = ctx.byThai.get(desc.thai) || [];
+    const match = same.filter((x) => {
+      const c = ctx.cards.get(x);
+      return c.english === desc.english || (desc.translit && c.translit === desc.translit);
+    });
+    const near = same.filter((x) => (desc.topics || []).some((t) => ctx.cards.get(x).topics.includes(t)));
+    const pick = match.length === 1 ? match : same.length === 1 && near.length === 1 ? near : [];
+    if (pick.length === 1) return { key: pick[0], how: 'moved' };
+  }
+  return { key, how: 'unknown' };
+}
+
+// ---------- writing ----------
+
+// The day logs, this device's and the others' merged in (store.dailyOthers, by device id): what
+// Progress shows. Each device's counters stay apart in the store, so a file loaded twice can't count
+// a day twice (docs/backup.md: a G-counter).
+export function combinedDaily(store) {
+  const others = Object.values(store.dailyOthers || {});
+  if (!others.length) return store.daily || {};
+  const out = clone(store.daily || {});
+  for (const log of others) for (const [day, d] of Object.entries(log)) out[day] = addCounters(out[day] || {}, d);
+  return out;
+}
+function addCounters(a, b) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (typeof v === 'number') out[k] = (typeof out[k] === 'number' ? out[k] : 0) + v;
+    else if (isObj(v)) out[k] = addCounters(isObj(out[k]) ? out[k] : {}, v);
+    else if (!(k in out)) out[k] = v;
+  }
+  return out;
+}
+
+export function exportFrom(store, ctx) {
+  const sections = {};
+  const keysUsed = new Set();
+  const noteKey = (k) => { if (typeof k === 'string' && k.includes('::')) keysUsed.add(k); };
+  for (const [name, { v, parts }] of Object.entries(SECTIONS)) {
+    const body = {};
+    for (const p of parts) if (store[p] !== undefined) body[p] = clone(store[p]);
+    if (name === 'days') {
+      // This device's log under its own id, beside the others'.
+      body.byDevice = { ...clone(store.dailyOthers || {}), ...(store.daily ? { [ctx.deviceId]: clone(store.daily) } : {}) };
+      delete body.daily;
+      delete body.dailyOthers;
+    }
+    sections[name] = { v, ...body };
+  }
+  const extra = {};
+  for (const [p, val] of Object.entries(store)) if (!MAPPED.has(p) && !DEVICE_PARTS.has(p)) extra[p] = clone(val);
+  if (Object.keys(extra).length) sections.extra = { v: 1, parts: extra };
+  // Every card key referred to, described, so a version that's renamed it can still find it.
+  Object.keys(store.items || {}).forEach((k) => noteKey(k.split('##')[0]));
+  for (const l of store.lists || []) (l.words || []).forEach(noteKey);
+  Object.keys(store.reviewWords || {}).forEach(noteKey);
+  Object.keys(store.wordChoices || {}).forEach(noteKey);
+  Object.keys(store.phraseChoices || {}).forEach(noteKey);
+  for (const t of Object.values(store.trySets || {})) (t.keys || []).forEach(noteKey);
+  const cards = {};
+  for (const k of [...keysUsed].sort()) {
+    const c = ctx.cards.get(k) || store.held?.cards?.[k];
+    if (c) cards[k] = clone(c);
+  }
+  sections.cards = { v: 1, cards };
+  // What this version couldn't read when it was loaded, out again as it came.
+  if (store.held?.sections && Object.keys(store.held.sections).length) sections.held = { v: 1, sections: clone(store.held.sections) };
+  return {
+    format: BACKUP_FORMAT,
+    schema: SCHEMA,
+    readable_by: READABLE_BY,
+    app: ctx.app,
+    exported: new Date(ctx.now).toISOString(),
+    device: { id: ctx.deviceId, name: ctx.deviceName },
+    about: 'A Learn Thai backup: Settings → App → Backup → Load from a file. Sections are independent, each with its own version; a reader keeps the ones it does not understand.',
+    sections,
+  };
+}
+
+// ---------- reading ----------
+
+// A file's text to { ok, file, sections, notes } or { ok: false, why }. Upgrades any schema there's
+// been to this one's sections. A newer file is read too: what's newer is held, not refused.
+export function readFile(text) {
+  let file;
+  try {
+    file = JSON.parse(text);
+  } catch {
+    return { ok: false, why: 'not JSON' };
+  }
+  if (!isObj(file) || file.format !== BACKUP_FORMAT) return { ok: false, why: 'not a backup' };
+  const notes = [];
+  let sections;
+  const schema = file.schema ?? file.version ?? 1;
+  if (schema === 1) {
+    if (!isObj(file.data)) return { ok: false, why: 'no data' };
+    sections = fromV1(file.data);
+  } else {
+    if (!isObj(file.sections)) return { ok: false, why: 'no sections' };
+    sections = clone(file.sections);
+    if ((file.readable_by ?? schema) > SCHEMA) notes.push('newer');
+  }
+  // A section's upgrades, oldest first (none yet: every section is at 1). A section newer than this
+  // version knows, or one it doesn't know, is held.
+  const held = {};
+  for (const [name, sec] of Object.entries(sections)) {
+    if (name === 'cards' || name === 'held') continue;
+    const known = SECTIONS[name] || (name === 'extra' ? { v: 1 } : null);
+    if (!known || !isObj(sec) || (sec.v ?? 1) > known.v) {
+      held[name] = sec;
+      delete sections[name];
+    }
+  }
+  if (isObj(sections.held?.sections)) Object.assign(held, sections.held.sections);
+  delete sections.held;
+  return { ok: true, file, sections, held, notes };
+}
+
+// Schema 1 (2026-10-07 to 2026-12-03): { format, version: 1, exported, data } with `data` the raw
+// store. Its parts into sections; anything else into `extra`. A file from before the lists
+// (2026-10-20) has only the old Cards words (reviewWords): they become My words, as migrateLists does.
+function fromV1(raw) {
+  const data = clone(raw);
+  if (!data.lists && isObj(data.reviewWords)) {
+    const words = Object.keys(data.reviewWords).sort((a, b) => data.reviewWords[a] - data.reviewWords[b]);
+    data.lists = words.length ? [{ id: `v1-${words.length}-${words[0]}`, name: 'My words', words }] : [];
+  }
+  const sections = {};
+  for (const [name, { parts }] of Object.entries(SECTIONS)) {
+    const body = {};
+    for (const p of parts) if (data[p] !== undefined) body[p] = data[p];
+    if (name === 'days') {
+      // Whose days they were isn't known. Most were this device's own (one device was all there was),
+      // so they merge into its log by the larger count: loading one twice, or one already in this
+      // device's log, adds nothing. Days studied on two devices count the busier one's.
+      body.byDevice = isObj(data.daily) ? { [THIS_DEVICE]: data.daily } : {};
+      delete body.daily;
+    }
+    sections[name] = { v: 1, ...body };
+  }
+  const extra = {};
+  for (const [p, val] of Object.entries(data)) if (!MAPPED.has(p) && !DEVICE_PARTS.has(p)) extra[p] = val;
+  if (Object.keys(extra).length) sections.extra = { v: 1, parts: extra };
+  sections.cards = { v: 1, cards: {} };
+  return sections;
+}
+
+// ---------- merging ----------
+
+// The newer of two copies of one item: reviewed later, or on a tie answered more (app.js newerItem).
+const newerItem = (a, b) => ((a.last || 0) - (b.last || 0) || (a.reps || 0) - (b.reps || 0)) > 0;
+
+// Counters merged by device: each the larger, objects (nd, t) field by field.
+function maxCounters(a, b) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (typeof v === 'number') out[k] = Math.max(typeof out[k] === 'number' ? out[k] : 0, v);
+    else if (isObj(v)) out[k] = maxCounters(isObj(out[k]) ? out[k] : {}, v);
+    else if (!(k in out)) out[k] = v;
+  }
+  return out;
+}
+function mergeDays(into, from) {
+  for (const [day, d] of Object.entries(from || {})) into[day] = maxCounters(into[day] || {}, isObj(d) ? d : {});
+  const keys = Object.keys(into).sort((a, b) => dayOrder(a) - dayOrder(b));
+  for (const old of keys.slice(0, Math.max(0, keys.length - DAY_LIMIT))) delete into[old];
+  return into;
+}
+const dayOrder = (k) => { const [y, m, d] = k.split('-').map(Number); return (y * 12 + m) * 31 + d; };
+
+// A list's last change: made, renamed, or a word in or out (app.js stampList).
+const listChanged = (l) => Math.max(l.changed || 0, ...Object.values(l.at || {}), ...Object.values(l.gone || {}), 0);
+
+// Two copies of one list (by id): a member is in if its last add is later than its last removal
+// (an entry without an add time counts as added at 0); the name is the later-named one's; the order
+// is this device's, then the file's new ones.
+function mergeList(mine, theirs, field, mapKey) {
+  const out = { ...theirs, ...mine };
+  const latest = (a = {}, b = {}) => {
+    const t = {};
+    for (const [k, v] of Object.entries(b)) { const m = mapKey(k); t[m] = Math.max(t[m] || 0, v); }
+    for (const [k, v] of Object.entries(a)) t[k] = Math.max(t[k] || 0, v);
+    return t;
+  };
+  const at = latest(mine.at, theirs.at);
+  const gone = latest(mine.gone, theirs.gone);
+  const order = [...new Set([...(mine[field] || []), ...(theirs[field] || []).map(mapKey)])];
+  // In on either side, and not taken out since it was last put in.
+  out[field] = order.filter((k) => !(k in gone) || (at[k] || 0) > gone[k]);
+  if (Object.keys(at).length) out.at = at; else delete out.at;
+  if (Object.keys(gone).length) out.gone = gone; else delete out.gone;
+  if ((theirs.named || 0) > (mine.named || 0)) { out.name = theirs.name; out.named = theirs.named; }
+  out.changed = Math.max(mine.changed || 0, theirs.changed || 0);
+  if (!out.changed) delete out.changed;
+  return out;
+}
+function mergeLists(mine = [], theirs = [], field, mapKey, goneLists, report, label) {
+  const out = mine.map((l) => ({ ...l }));
+  for (const t of theirs) {
+    const i = out.findIndex((l) => l.id === t.id);
+    if (i < 0) {
+      if (goneLists[t.id] && goneLists[t.id] >= listChanged(t)) continue; // deleted here after its last change there
+      out.push({ ...t, [field]: [...new Set((t[field] || []).map(mapKey))] });
+      report[label].added++;
+    } else {
+      const before = out[i][field]?.length || 0;
+      out[i] = mergeList(out[i], t, field, mapKey);
+      if ((out[i][field]?.length || 0) !== before) report[label].changed++;
+    }
+  }
+  // A list deleted (here or in the file) after its last change.
+  return out.filter((l) => !(goneLists[l.id] && goneLists[l.id] >= listChanged(l)));
+}
+
+// Merges a read file's sections into a copy of the store: { store, report }. mode 'replace' empties the
+// store first (keeping the device's own prefs and id). takeSettings copies the file's settings over
+// this device's.
+export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = mode === 'replace' } = {}) {
+  const store = mode === 'replace' ? { prefs: clone(storeIn.prefs || {}) } : clone(storeIn);
+  const s = read.sections;
+  const desc = s.cards?.cards || {};
+  const report = {
+    items: { newer: 0, older: 0, added: 0, same: 0, moved: 0, held: 0 },
+    known: { added: 0, newer: 0 }, days: 0,
+    words: { added: 0, changed: 0 }, stories: { added: 0, changed: 0 }, clfs: { added: 0, changed: 0 },
+    held: Object.keys(read.held || {}), settings: false,
+  };
+  const heldCards = {};
+  const place = (key) => {
+    const r = resolveKey(key, desc[key], ctx);
+    if (r.how === 'moved') report.items.moved++;
+    if (r.how === 'removed' || r.how === 'unknown') { if (desc[key]) heldCards[key] = desc[key]; }
+    return r;
+  };
+  const mapKey = (k) => (typeof k === 'string' && k.includes('::') ? place(k).key : k);
+
+  // Progress.
+  const items = (store.items ||= {});
+  for (const [itemKey, it] of Object.entries(s.progress?.items || {})) {
+    if (!isObj(it)) continue;
+    const [key, dir] = itemKey.split('##');
+    const r = place(key);
+    const to = `${r.key}##${dir}`;
+    if (r.how === 'removed' || r.how === 'unknown') report.items.held++;
+    const have = items[to];
+    if (!have) { items[to] = clone(it); if (r.how !== 'removed' && r.how !== 'unknown') report.items.added++; }
+    else if (newerItem(it, have)) { items[to] = clone(it); report.items.newer++; }
+    else if (newerItem(have, it)) report.items.older++;
+    else report.items.same++;
+  }
+
+  // Vocabulary's answers: per word, the later.
+  const known = (store.known ||= {});
+  const knownAt = (store.knownAt ||= {});
+  for (const [w, v] of Object.entries(s.known?.known || {})) {
+    const t = s.known.knownAt?.[w] || 0;
+    if (!(w in known)) { known[w] = v; if (t) knownAt[w] = t; report.known.added++; }
+    else if (t > (knownAt[w] || 0)) { if (known[w] !== v) report.known.newer++; known[w] = v; knownAt[w] = t; }
+  }
+
+  // Lists.
+  const goneLists = { ...(s.lists?.listsGone || {}) };
+  for (const [id, t] of Object.entries(store.listsGone || {})) goneLists[id] = Math.max(goneLists[id] || 0, t);
+  if (Object.keys(goneLists).length) store.listsGone = goneLists;
+  let theirWordLists = clone(s.lists?.lists || []);
+  if (s.lists && !s.lists.phraseListsMoved && theirWordLists.length) {
+    // A file from before phrase lists (2026-11-22): its phrases out of its word lists, as
+    // migratePhraseLists does, into this device's My phrases or a new one.
+    const moved = [];
+    for (const l of theirWordLists) {
+      if (l.kind === 'phrases') continue;
+      l.words = (l.words || []).filter((k) => (ctx.isPhrase(mapKey(k)) ? (moved.push(k), false) : true));
+    }
+    if (moved.length) {
+      const mine = (store.lists || []).find((l) => l.kind === 'phrases' && l.name === 'My phrases');
+      theirWordLists.push({ id: mine?.id || `phrases-${moved[0]}`, name: 'My phrases', words: moved, kind: 'phrases' });
+    }
+  }
+  store.lists = mergeLists(store.lists, theirWordLists, 'words', mapKey, goneLists, report, 'words');
+  store.storyLists = mergeLists(store.storyLists, s.lists?.storyLists, 'stories', (k) => k, goneLists, report, 'stories');
+  store.clfLists = mergeLists(store.clfLists, s.lists?.clfLists, 'clfs', (k) => k, goneLists, report, 'clfs');
+  for (const p of ['storyLists', 'clfLists']) if (!store[p].length && !storeIn[p] && !s.lists?.[p]) delete store[p];
+  if (s.lists?.phraseListsMoved || storeIn.phraseListsMoved) store.phraseListsMoved = 1;
+
+  // Days: by device.
+  for (const [d, log] of Object.entries(s.days?.byDevice || {})) {
+    if (!isObj(log)) continue;
+    const dev = d === THIS_DEVICE ? ctx.deviceId : d;
+    const before = JSON.stringify(dev === ctx.deviceId ? store.daily : store.dailyOthers?.[dev]);
+    if (dev === ctx.deviceId) store.daily = mergeDays(store.daily || {}, log);
+    else mergeDays(((store.dailyOthers ||= {})[dev] ||= {}), log);
+    if (JSON.stringify(dev === ctx.deviceId ? store.daily : store.dailyOthers[dev]) !== before) report.days++;
+  }
+
+  // Stories: per story, the later.
+  const later = (into, from) => { for (const [k, t] of Object.entries(from || {})) if (typeof t === 'number' && t > (into[k] || 0)) into[k] = t; return into; };
+  if (s.stories?.storiesRead) store.storiesRead = later(store.storiesRead || {}, s.stories.storiesRead);
+  for (const [kind, runs] of Object.entries(s.stories?.storyPractice || {})) {
+    const mine = ((store.storyPractice ||= {})[kind] ||= {});
+    for (const [id, run] of Object.entries(runs || {})) if (!mine[id] || (run?.at || 0) > (mine[id].at || 0)) mine[id] = clone(run);
+  }
+  // Choices (sorted or not, Try next): the file's where this device has none; Try next's day, the later.
+  const union = (into, from, keyed) => { for (const [k, v] of Object.entries(from || {})) { const m = keyed ? mapKey(k) : k; if (!(m in into)) into[m] = clone(v); } return into; };
+  if (s.stories?.storyChoices) store.storyChoices = union(store.storyChoices || {}, s.stories.storyChoices);
+  if (s.choices?.wordChoices) store.wordChoices = union(store.wordChoices || {}, s.choices.wordChoices, true);
+  if (s.choices?.phraseChoices) store.phraseChoices = union(store.phraseChoices || {}, s.choices.phraseChoices, true);
+  if (s.choices?.trySets) {
+    store.trySets ||= {};
+    for (const [n, set] of Object.entries(s.choices.trySets)) if (!store.trySets[n]) store.trySets[n] = { ...clone(set), keys: (set.keys || []).map(mapKey) };
+  }
+  if (s.choices?.tryDone) store.tryDone = later(store.tryDone || {}, s.choices.tryDone);
+  if (s.choices?.reviewWords) {
+    const words = (store.reviewWords ||= {});
+    for (const [k, at] of Object.entries(s.choices.reviewWords)) { const m = mapKey(k); words[m] = Math.min(at, words[m] ?? at); }
+  }
+
+  // Settings: this device's own unless asked. Taken, the file's settings migrations come with them
+  // (so the ones it hasn't had run on the next start), and this store's other migrations stay.
+  if (takeSettings && s.settings) {
+    store.settings = clone(s.settings.settings || {});
+    const theirs = new Set(s.settings.settingsMigrations || []);
+    const mine = (storeIn.settingsMigrations || []).filter((m) => !ctx.settingsMigrations.has(m));
+    store.settingsMigrations = [...new Set([...mine, ...[...theirs].filter((m) => ctx.settingsMigrations.has(m) || !mine.includes(m))])];
+    report.settings = true;
+  } else if (mode === 'replace') {
+    store.settings = clone(storeIn.settings || {});
+    store.settingsMigrations = clone(storeIn.settingsMigrations || []);
+  }
+
+  // Parts this version has no section for: the file's where this device has none.
+  for (const [p, val] of Object.entries(s.extra?.parts || {})) if (!(p in store) && !DEVICE_PARTS.has(p)) store[p] = clone(val);
+
+  // Kept for later: what this version couldn't read, and the descriptions of cards it couldn't place.
+  const held = clone(storeIn.held || {});
+  if (Object.keys(read.held || {}).length) held.sections = { ...(held.sections || {}), ...clone(read.held) };
+  if (Object.keys(heldCards).length) held.cards = { ...(held.cards || {}), ...heldCards };
+  if (Object.keys(held).length) store.held = held;
+  return { store, report };
+}
+
+// What a store holds, in a line: for the preview and the golden files' checks.
+export function countStore(store) {
+  return {
+    items: Object.keys(store.items || {}).length,
+    known: Object.values(store.known || {}).filter((v) => v === 1).length,
+    lists: (store.lists || []).length + (store.storyLists || []).length + (store.clfLists || []).length,
+    days: Object.keys(combinedDaily(store)).length,
+  };
+}

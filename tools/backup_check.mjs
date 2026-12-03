@@ -1,0 +1,136 @@
+// Every backup the app has ever written still loads (2026-12-03, docs/backup.md; CLAUDE.md "Saved
+// progress and backups", the user's call: "forward and backwards compatible for any changes we make").
+// Loads each golden file in tools/fixtures/backups/ into backup.js against today's decks and card
+// history, and checks:
+//   - nothing lost: every item placed under the card's key now, or kept under its old one;
+//   - loading twice changes nothing; A then B is B then A;
+//   - export and load back gives the same store;
+//   - a newer file's parts this version can't read come back out of an export;
+//   - a broken file is refused, not half-read.
+// Never edit or remove a golden file; add one when the format changes (`--write-current` freezes this
+// version's export as v<SCHEMA>-<date>.json).
+//
+//     node tools/backup_check.mjs [--write-current]
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import * as Backup from '../backup.js';
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const DIR = path.join(ROOT, 'tools/fixtures/backups');
+const decks = JSON.parse(readFileSync(path.join(ROOT, 'data/decks.json'), 'utf8')).decks;
+const history = JSON.parse(readFileSync(path.join(ROOT, 'data/card-history.json'), 'utf8'));
+const phraseTopics = new Set(decks.filter((d) => d.phrases).map((d) => d.id));
+const ctxFor = (deviceId) => Backup.makeContext({
+  decks, history, deviceId, deviceName: 'Test', app: 'check', now: Date.parse('2026-12-03T12:00:00Z'),
+  // As app.js isPhraseCard, near enough: a card in a topic of phrases.
+  isPhrase: (key) => decks.some((d) => phraseTopics.has(d.id) && d.cards.some((c) => `${c.thai}::${c.english}` === key)),
+  settingsMigrations: ['pause-1000', 'pause-1500', 'review-manual', 'spelling-letters', 'spelling-vowels', 'review-by-topic', 'read-repeats-2', 'text-size-larger'],
+});
+const ctx = ctxFor('d-checker');
+
+let failures = 0;
+const check = (name, ok, detail = '') => {
+  if (!ok) failures++;
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${!ok && detail ? `: ${detail}` : ''}`);
+};
+// Order-free comparison: objects by sorted keys; list entries as sets (their order is the device's).
+const norm = (x, k = '') => {
+  if (Array.isArray(x)) return /^(words|stories|clfs|keys)$/.test(k) ? [...x].map((v) => norm(v)).sort() : x.map((v) => norm(v));
+  if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().map((kk) => [kk, norm(x[kk], kk)]));
+  return x;
+};
+const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+const load = (store, text, opts) => {
+  const read = Backup.readFile(text);
+  if (!read.ok) throw new Error(read.why);
+  return Backup.mergeInto(store, read, ctx, opts);
+};
+
+const files = readdirSync(DIR).filter((f) => f.endsWith('.json')).sort();
+const good = files.filter((f) => !f.startsWith('bad-'));
+const texts = Object.fromEntries(files.map((f) => [f, readFileSync(path.join(DIR, f), 'utf8')]));
+
+for (const f of files.filter((f) => f.startsWith('bad-'))) check(`${f}: refused`, !Backup.readFile(texts[f]).ok);
+check('a truncated file: refused', !Backup.readFile(texts[good[0]].slice(0, Math.floor(texts[good[0]].length / 2))).ok);
+
+for (const f of good) {
+  const read = Backup.readFile(texts[f]);
+  check(`${f}: read`, read.ok, read.why);
+  if (!read.ok) continue;
+  const { store, report } = Backup.mergeInto({}, read, ctx, { mode: 'replace' });
+  // Nothing lost: every item is under its card's key now, or its own.
+  const lost = Object.keys(read.sections.progress?.items || {}).filter((ik) => {
+    const [k, dir] = ik.split('##');
+    const r = Backup.resolveKey(k, read.sections.cards?.cards?.[k], ctx);
+    return !store.items[`${r.key}##${dir}`] && !store.items[ik];
+  });
+  check(`${f}: every item placed or kept`, !lost.length, lost.slice(0, 3).join(', '));
+  check(`${f}: every day kept`, Object.values(read.sections.days?.byDevice || {}).every((log) => Object.keys(log).every((d) => d in Backup.combinedDaily(store))));
+  // Twice is once.
+  const again = load(store, texts[f]).store;
+  check(`${f}: loading it again changes nothing`, same(again, store));
+  // Out and back.
+  const out = JSON.stringify(Backup.exportFrom(store, ctx));
+  const back = load({ prefs: store.prefs }, out, { mode: 'replace' }).store;
+  check(`${f}: export and load back`, same(back, store));
+  // A newer file's parts come back out.
+  for (const name of report.held) check(`${f}: held section '${name}' exported again`, name in (JSON.parse(out).sections.held?.sections || {}));
+}
+
+// In either order, the same.
+for (let i = 0; i < good.length; i++) {
+  for (let j = i + 1; j < good.length; j++) {
+    const ab = load(load({}, texts[good[i]]).store, texts[good[j]]).store;
+    const ba = load(load({}, texts[good[j]]).store, texts[good[i]]).store;
+    const strip = (s) => ({ ...s, settings: undefined, settingsMigrations: undefined, held: undefined, lists: (s.lists || []).map((l) => ({ ...l, name: undefined })).sort((x, y) => (x.id < y.id ? -1 : 1)) }); // and the lists' order is the device's // settings aren't merged; a list's name goes to the later-named
+    check(`${good[i]} + ${good[j]} = the other way round`, same(strip(ab), strip(ba)));
+  }
+}
+
+// What the golden files are there to show.
+{
+  const s = load({}, texts['v1-2026-12-03.json']).store;
+  check('v1: a renamed spelling rule follows to its vowel card', !!s.items['อั::a — short, before a final##th-en']);
+  check('v1: two old keys of one card, the later review kept', s.items['กลัว::to be afraid / scared##th-en']?.reps === 9);
+  check('v1: a removed card kept under its old key', !!s.items['หาบ::to carry on a shoulder pole##th-en']);
+  check('v1: its list follows the rename too', s.lists[0].words.includes('อั::a — short, before a final'));
+  check("v1: settings not taken in a merge", s.settings === undefined);
+  const r = load({}, texts['v1-2026-12-03.json'], { mode: 'replace' }).store;
+  check('v1: settings taken in a replace', r.settings?.theme === 'black');
+  const old = load({}, texts['v1-2026-10-10-before-lists.json']).store;
+  check('v1 before the lists: the old Cards words become My words', old.lists?.[0]?.name === 'My words' && old.lists[0].words.length === 2);
+  const fut = load({}, texts['v3-2027-06-01-future.json']);
+  check('future: an unknown section held', fut.report.held.includes('speaking'));
+  check('future: a newer version of a known section held', fut.report.held.includes('stories'));
+  check('future: a field from the future kept on its item', Object.values(fut.store.items).some((it) => it.x9 === 'a field from 2027'));
+  check("future: a key renamed in a version this one hasn't got, found by its description", !!fut.store.items['สามี::husband##th-en']);
+  check('future: a card this version lacks, kept under its key', !!fut.store.items['ฟ้าผ่า::lightning (a card from 2027)##th-en']);
+  check("future: another device's days kept apart", !!fut.store.dailyOthers?.['d-future01']);
+  const both = load(load({}, texts['v1-2026-12-03.json']).store, texts['v3-2027-06-01-future.json']).store;
+  check('future after v1: the later review of สามี wins', both.items['สามี::husband##th-en']?.reps === 12);
+}
+
+// A word taken out of a list on one device stays out when the other's copy is merged.
+{
+  const a = { lists: [{ id: 'L', name: 'Mine', words: ['สามี::husband'], at: { 'สามี::husband': 100 } }] };
+  const b = { lists: [{ id: 'L', name: 'Mine', words: [], at: { 'สามี::husband': 100 }, gone: { 'สามี::husband': 200 }, changed: 200 }] };
+  const toFile = (s) => JSON.stringify(Backup.exportFrom(s, ctxFor('d-other')));
+  check('a removal on another device wins over an older add', load(a, toFile(b)).store.lists[0].words.length === 0);
+  check('and the other way round', load(b, toFile(a)).store.lists[0].words.length === 0);
+  const c = { lists: [{ id: 'L', name: 'Mine', words: ['สามี::husband'], at: { 'สามี::husband': 300 }, changed: 300 }] };
+  check('a later add wins over a removal', load(b, toFile(c)).store.lists[0].words.length === 1);
+  const d = { lists: [], listsGone: { L: 250 } };
+  check('a list deleted after its last change stays deleted', load(d, toFile(b)).store.lists.length === 0);
+  check('a list changed after it was deleted elsewhere comes back', load(d, toFile(c)).store.lists.length === 1);
+}
+
+if (process.argv.includes('--write-current')) {
+  const s = load({}, texts['v1-2026-12-03.json'], { mode: 'replace' }).store;
+  const file = Backup.exportFrom(s, ctx);
+  const name = `v${Backup.SCHEMA}-${file.exported.slice(0, 10)}.json`;
+  writeFileSync(path.join(DIR, name), JSON.stringify(file, null, 1) + '\n');
+  console.log('wrote', name);
+}
+console.log(failures ? `${failures} failed` : `all passed (${good.length} golden files)`);
+process.exit(failures ? 1 : 0);

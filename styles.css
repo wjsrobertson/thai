@@ -3405,6 +3405,9 @@ html.dialog-kb .modal.confirm-modal {
 }
 .confirm-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .confirm-dont-ask { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.confirm-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink); font-size: calc(16px * var(--fs, 1)); } /* Load a backup's "Also take its settings" (2026-12-03) */
+.confirm-check[hidden] { display: none; }
+.confirm-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .confirm-dont-ask input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .confirm-dont-ask .setting-help { padding-left: 26px; } /* lines up with "Don't ask again": box 18px + gap 8px */
 /* ---------- Change's dialog (openMoveWords): which list an added word goes in ---------- */

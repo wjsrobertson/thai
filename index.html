@@ -132,8 +132,15 @@
         </label>
         <span class="setting-help">You can turn this back on in Settings<svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg>List.</span>
       </div>
+      <!-- A choice of its own (confirmDialog's `check`): Load a backup's "Also take its settings". -->
+      <label class="checkbox-inline confirm-check" id="confirm-check-row" hidden>
+        <input type="checkbox" id="confirm-check" />
+        <span id="confirm-check-label"></span>
+      </label>
       <div class="confirm-actions">
         <button type="button" class="ghost" id="confirm-cancel">Cancel</button>
+        <!-- A second way on (confirmDialog's `alt`): Load a backup's Replace, beside Merge. -->
+        <button type="button" class="ghost" id="confirm-alt" hidden></button>
         <button type="button" class="round-again" id="confirm-ok">OK</button>
       </div>
     </div>
@@ -812,11 +819,13 @@
           <div class="setting-group" data-search="backup export import load save file settings progress restore transfer move device copy">
             <div class="setting-row">
               <span class="setting-label">Backup</span>
-              <span class="setting-help">Settings, progress and your lists, in a file: to move to another device, say. Loading replaces what's here. Not downloaded audio.</span>
+              <span class="setting-help">Your progress, lists and settings, in a file: to keep safe, or to carry to another device. Loading one merges it with what's here, or replaces it. Not downloaded audio.</span>
+              <span class="setting-help" id="backup-last" hidden></span> <!-- renderBackupRow: when this device last exported -->
             </div>
             <div class="setting-actions">
               <button type="button" id="backup-export" class="setting-action">Export to a file</button>
               <button type="button" id="backup-load" class="setting-action">Load from a file</button>
+              <button type="button" id="backup-undo" class="setting-action" hidden>Undo the last load</button> <!-- for 30 days after one -->
               <input type="file" id="backup-file" accept=".json,application/json" hidden />
             </div>
           </div>

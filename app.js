@@ -3,6 +3,7 @@ import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_N
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
+import * as Backup from './backup.js';
 
 // Learn Thai — flashcard app
 // Plain JS module, no build step. Loads decks from data/decks.json, schedules reviews with FSRS
@@ -174,6 +175,10 @@ const els = {
   confirmDontAsk: document.getElementById('confirm-dont-ask'),
   confirmOk: document.getElementById('confirm-ok'),
   confirmCancel: document.getElementById('confirm-cancel'),
+  confirmAlt: document.getElementById('confirm-alt'),
+  confirmCheckRow: document.getElementById('confirm-check-row'),
+  confirmCheck: document.getElementById('confirm-check'),
+  confirmCheckLabel: document.getElementById('confirm-check-label'),
   confirmSettings: document.querySelectorAll('[data-confirm-setting]'),
   updateBar: document.getElementById('update-bar'),
   toast: document.getElementById('toast'),
@@ -293,6 +298,8 @@ const els = {
   backupExport: document.getElementById('backup-export'),
   backupLoad: document.getElementById('backup-load'),
   backupFile: document.getElementById('backup-file'),
+  backupUndo: document.getElementById('backup-undo'),
+  backupLast: document.getElementById('backup-last'),
   offlineProgress: document.getElementById('offline-progress'),
   offlineDownload: document.getElementById('offline-download'),
   offlineDelete: document.getElementById('offline-delete'),
@@ -4375,6 +4382,7 @@ function applyThaiFont() {
 }
 
 function renderSettings() {
+  renderBackupRow();
   const s = getSettings();
   els.setWaitAgain.value = s.waitAgainMin;
   els.setWaitHard.value = s.waitHardDays;
@@ -4460,6 +4468,7 @@ function bindSettings() {
   });
   els.backupExport.addEventListener('click', exportBackup);
   els.backupLoad.addEventListener('click', () => els.backupFile.click());
+  els.backupUndo.addEventListener('click', undoLastLoad);
   els.backupFile.addEventListener('change', () => {
     const file = els.backupFile.files?.[0];
     els.backupFile.value = ''; // so picking the same file again still fires
@@ -5850,11 +5859,40 @@ function listOrderChanged() {
   syncReviewOnly();
 }
 
+// When each entry went in or out of a list, and when it was renamed (2026-12-03, docs/backup.md): so
+// merging two devices' copies keeps a word taken out on one, and the later name. `at` and `gone` are
+// times by entry; `named` the last rename; `changed` the last change of any kind, against which a
+// deletion elsewhere (store.listsGone) is weighed. Every change goes through changeList,
+// changeStoryList or changeClfList, which call this.
+function stampList(list, field, before, name) {
+  const now = Date.now();
+  const was = new Set(before);
+  const is = new Set(list[field] || []);
+  let changed = list.name !== name;
+  for (const k of is) {
+    if (was.has(k)) continue;
+    (list.at ||= {})[k] = now;
+    if (list.gone) delete list.gone[k];
+    changed = true;
+  }
+  for (const k of was) {
+    if (is.has(k)) continue;
+    (list.gone ||= {})[k] = now;
+    changed = true;
+  }
+  if (list.name !== name) list.named = now;
+  if (changed) list.changed = now;
+}
+const listGone = (store, id) => { (store.listsGone ||= {})[id] = Date.now(); }; // a deleted list, for merging
+
 function changeList(id, change) {
   const store = loadStore();
   const list = (store.lists ||= []).find((l) => l.id === id);
   if (!list) return null;
+  const before = [...(list.words || [])];
+  const name = list.name;
   change(list);
+  stampList(list, 'words', before, name);
   saveStore(store);
   listsChanged(id);
   return list;
@@ -5862,7 +5900,7 @@ function changeList(id, change) {
 
 function createList(name, { target = true, kind = 'words' } = {}) {
   const store = loadStore();
-  const list = { id: newListId(), name, words: [], ...(kind === 'phrases' ? { kind } : {}) };
+  const list = { id: newListId(), name, words: [], ...(kind === 'phrases' ? { kind } : {}), changed: Date.now() };
   (store.lists ||= []).push(list);
   saveStore(store);
   if (target) setTarget(list.id);
@@ -6126,6 +6164,7 @@ async function deleteList(id) {
   if (!ok) return;
   const store = loadStore();
   store.lists = (store.lists || []).filter((l) => l.id !== id);
+  listGone(store, id);
   saveStore(store);
   scopeCache.delete(listScopeId(id));
   const next = store.lists.find((l) => listKind(l) === kind) || null; // the next of its kind
@@ -6179,7 +6218,7 @@ const storyById = (id) => state.decks.find((d) => d.id === id && d.passage) || n
 
 function createStoryList(name, { target = true } = {}) {
   const store = loadStore();
-  const list = { id: newListId(), name, stories: [] };
+  const list = { id: newListId(), name, stories: [], changed: Date.now() };
   (store.storyLists ||= []).push(list);
   saveStore(store);
   if (target) setStoryTarget(list.id);
@@ -6190,7 +6229,10 @@ function changeStoryList(id, change) {
   const store = loadStore();
   const list = (store.storyLists ||= []).find((l) => l.id === id);
   if (!list) return null;
+  const before = [...(list.stories || [])];
+  const name = list.name;
   change(list);
+  stampList(list, 'stories', before, name);
   saveStore(store);
   storyListsChanged();
   return list;
@@ -6287,6 +6329,7 @@ async function deleteStoryList(id) {
   if (!ok) return;
   const store = loadStore();
   store.storyLists = (store.storyLists || []).filter((l) => l.id !== id);
+  listGone(store, id);
   saveStore(store);
   if (getPreferences().storyTargetId === id) setStoryTarget(store.storyLists[0]?.id || null);
   for (const k of [...scopeCache.keys()]) if (k.startsWith('stories:')) scopeCache.delete(k);
@@ -6525,7 +6568,10 @@ function holdToast(held) {
 // user's call, 2026-11-28: "I should have the option in the list selecter to create a new list"; it
 // was left out till then): its name is asked in this same dialog (askListName), so this one steps
 // aside (its promise kept, Don't ask again's tick too), then comes back with the new list chosen.
-function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel = 'Cancel', setting = null, danger = false, input = null, change = null }) {
+// alt: { label }, a second way on, beside OK (it resolves 'alt'); check: { label, checked }, a tick
+// box of the dialog's own. With either, it resolves { choice: true | 'alt' | false, checked } (Load a
+// backup, 2026-12-03); without, true or false as ever.
+function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel = 'Cancel', setting = null, danger = false, input = null, change = null, alt = null, check = null }) {
   if (setting && getSettings()[setting] === false) return Promise.resolve(true);
   if (state.confirm) closeConfirm(false);
   const paint = (t) => {
@@ -6544,6 +6590,10 @@ function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel =
     els.confirmOk.classList.toggle('danger', danger);
     els.confirmCancel.textContent = cancelLabel;
     els.confirmDontAskRow.hidden = !setting;
+    els.confirmAlt.hidden = !alt;
+    els.confirmAlt.textContent = alt?.label || '';
+    els.confirmCheckRow.hidden = !check;
+    els.confirmCheckLabel.textContent = check?.label || '';
     els.confirmModal.hidden = false;
     setModalOpen(true);
   };
@@ -6571,8 +6621,9 @@ function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel =
   });
   show();
   els.confirmDontAsk.checked = false;
+  els.confirmCheck.checked = !!check?.checked;
   return new Promise((resolve) => {
-    state.confirm = { resolve, setting, lastFocus: document.activeElement };
+    state.confirm = { resolve, setting, rich: !!(alt || check), lastFocus: document.activeElement };
     (input ? els.confirmInput : danger ? els.confirmCancel : els.confirmOk).focus();
     if (input) els.confirmInput.select();
   });
@@ -6589,7 +6640,7 @@ function closeConfirm(ok) {
   els.confirmModal.hidden = true;
   setModalOpen(!!document.querySelector('.modal:not([hidden])')); // another dialog may be under it
   c.lastFocus?.focus?.();
-  c.resolve(ok);
+  c.resolve(c.rich ? { choice: ok, checked: els.confirmCheck.checked } : ok);
 }
 
 
@@ -9320,6 +9371,7 @@ async function resetAllProgress() {
   const store = loadStore();
   store.items = {};
   store.daily = {};
+  delete store.dailyOthers; // other devices' days, merged in from a backup (2026-12-03)
   delete store.storiesRead; // Home's stories read (Progress, 2026-12-01)
   delete store.storyPractice; // Stories' Listen and Build: each line's first try (2026-12-01)
   state.storyPractice = null;
@@ -10727,7 +10779,7 @@ const setClfTarget = (id) => setPreferences({ clfTargetId: id });
 
 function createClfList(name, { target = true } = {}) {
   const store = loadStore();
-  const list = { id: newListId(), name, clfs: [] };
+  const list = { id: newListId(), name, clfs: [], changed: Date.now() };
   (store.clfLists ||= []).push(list);
   saveStore(store);
   if (target) setClfTarget(list.id);
@@ -10739,7 +10791,10 @@ function changeClfList(id, change) {
   const list = (store.clfLists ||= []).find((l) => l.id === id);
   if (!list) return null;
   list.clfs ||= [];
+  const before = [...list.clfs];
+  const name = list.name;
   change(list);
+  stampList(list, 'clfs', before, name);
   saveStore(store);
   clfListsChanged();
   return list;
@@ -10823,6 +10878,7 @@ async function deleteClfList(id) {
   if (!ok) return;
   const store = loadStore();
   store.clfLists = (store.clfLists || []).filter((l) => l.id !== id);
+  listGone(store, id);
   saveStore(store);
   if (getPreferences().clfTargetId === id) setClfTarget(store.clfLists[0]?.id || null);
   if (getPreferences().clfSet === `list:${id}`) applyClfSet('everyday'); // showing it: Everyday
@@ -11441,7 +11497,7 @@ function bindProgress() {
 // ----- the numbers -----
 
 // The days of the log from `n - 1` days ago to today, oldest first: { key, ts, d } (d the counters, or {}).
-function progressDays(n, daily = loadStore().daily || {}) {
+function progressDays(n, daily = Backup.combinedDaily(loadStore())) { // this device's days and others' merged in (backup.js)
   const out = [];
   for (let i = n - 1; i >= 0; i--) {
     const ts = Date.now() - i * DAY;
@@ -14479,6 +14535,7 @@ function bindEvents() {
   });
   els.confirmOk.addEventListener('click', () => closeConfirm(true));
   els.confirmCancel.addEventListener('click', () => closeConfirm(false));
+  els.confirmAlt.addEventListener('click', () => closeConfirm('alt'));
   els.confirmInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -15000,37 +15057,47 @@ async function syncOfflineAudio() {
 }
 
 // ---------- backup (Settings → App → Backup) ----------
-// The whole store (settings, progress, your lists, page choices) as a JSON file, and loading one
-// back. Loading replaces the store, then reloads the app so everything starts from it.
-const BACKUP_FORMAT = 'learnthai-backup';
+// Export and Load since 2026-10-07; since 2026-12-03 (docs/backup.md, the user: "forward and backwards
+// compatible for any changes we make") the file is backup.js's: sections, each versioned, read by any
+// version later or earlier, and a load merges into what's here (or replaces it) after a preview. What
+// was here before a load is kept in IndexedDB for 30 days: Undo the last load.
 
-function backupSummary(store) {
-  const keys = new Set(Object.keys(store.items || {}).map((k) => splitItemKey(k)[0]));
-  const alpha = [...keys].filter((k) => k.startsWith('abc:')).length;
-  const studied = keys.size - alpha;
-  const progress = `progress on ${studied}` + (alpha ? ` and ${alpha} from the Alphabet` : '');
-  // A backup from before the lists (2026-10-20) has the words in Cards, which become My words.
-  if (!store.lists) {
-    const words = Object.keys(store.reviewWords || {}).length;
-    return `${words} word${words === 1 ? '' : 's'} in Cards, ${progress}`;
-  }
-  const n = store.lists.filter((l) => l.kind !== 'phrases').length;
-  const phrases = store.lists.length - n; // phrase lists (2026-11-22)
-  const known = Object.values(store.known || {}).filter((k) => k === 1).length; // Vocabulary's (2026-11-14)
-  const stories = (store.storyLists || []).length; // Read's My Stories (2026-11-22)
-  return `${n} list${n === 1 ? '' : 's'}` + (phrases ? `, ${phrases} phrase list${phrases === 1 ? '' : 's'}` : '')
-    + (stories ? `, ${stories} story list${stories === 1 ? '' : 's'}` : '') + `, ${progress}` + (known ? `, ${known} word${known === 1 ? '' : 's'} known` : '');
+// This device: an id made the first time it's needed, so each device's days stay apart when merged
+// (backup.js combinedDaily), and a name for the file and the preview.
+function deviceId() {
+  const prefs = getPreferences();
+  if (prefs.deviceId) return prefs.deviceId;
+  const id = 'd-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
+  setPreferences({ deviceId: id });
+  return id;
+}
+function deviceName() {
+  const ua = navigator.userAgent;
+  return /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'iPad'
+    : /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac'
+      : /Windows/.test(ua) ? 'Windows' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'browser';
+}
+// The settings migrations' names (SETTINGS_MIGRATIONS): taking a file's settings brings its list of
+// those with them, so the ones it hasn't had run on the next start; the store's own stay as they are.
+function backupContext() {
+  return Backup.makeContext({
+    decks: state.decks, history: cardHistory, deviceId: deviceId(), deviceName: deviceName(), app: APP_VERSION,
+    isPhrase: (key) => keyKind(key) === 'phrases', settingsMigrations: SETTINGS_MIGRATIONS.map(([name]) => name),
+  });
 }
 
 async function exportBackup() {
-  const now = new Date();
-  const backup = { format: BACKUP_FORMAT, version: 1, exported: now.toISOString(), data: loadStore() };
-  const name = `learnthai-backup-${now.toISOString().slice(0, 10)}.json`;
+  const ctx = backupContext();
+  const backup = Backup.exportFrom(loadStore(), ctx);
+  const day = backup.exported.slice(0, 10);
+  const name = `learnthai-${day}-${ctx.deviceName.toLowerCase()}.json`;
   const file = new File([JSON.stringify(backup, null, 1)], name, { type: 'application/json' });
+  const done = () => { setPreferences({ lastExport: Date.now() }); renderBackupRow(); };
   // iPhone: the share sheet ("Save to Files"); a download link can just open the file there.
   if (IS_IOS && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: 'Learn Thai backup' });
+      done();
     } catch (e) {
       if (e.name !== 'AbortError') toast("Couldn't share the backup");
     }
@@ -15042,36 +15109,137 @@ async function exportBackup() {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  done();
   toast(`Saved ${name}`);
 }
 
+// The preview: where the file's from, and what merging it would change here (a dry run).
+function backupPreview(read, report) {
+  const f = read.file;
+  const when = f.exported ? new Date(f.exported).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date';
+  const lines = [`${f.device?.name ? `From the ${f.device.name}, ${when}` : `A backup from ${when}`}${f.app ? ` (version ${f.app})` : ''}.`];
+  const it = report.items;
+  const cards = it.newer + it.older + it.added + it.same;
+  if (cards) {
+    const parts = [it.newer && `${fmtCount(it.newer)} newer than here`, it.added && `${fmtCount(it.added)} new here`, it.older && `${fmtCount(it.older)} older (kept as they are here)`].filter(Boolean);
+    lines.push(`Progress on ${plural(cards, 'card')}${parts.length ? `: ${parts.join(', ')}` : ', the same as here'}.`);
+  }
+  const lists = report.words.added + report.stories.added + report.clfs.added;
+  const changed = report.words.changed + report.stories.changed + report.clfs.changed;
+  if (lists || changed) lines.push([lists && `${plural(lists, 'list')} new`, changed && `${plural(changed, 'list')} with changes`].filter(Boolean).join(', ') + '.');
+  if (report.known.added + report.known.newer) lines.push(`Vocabulary: ${plural(report.known.added + report.known.newer, 'answer')} to add or update.`);
+  if (it.held) lines.push(`${plural(it.held, 'card')} this version doesn't have: kept for later.`);
+  if (report.held.length || read.notes.includes('newer')) lines.push('Parts from a newer version: kept for later, and saved again in your exports.');
+  lines.push('Merge keeps everything here and adds what the file has. Replace makes this device a copy of the file.');
+  return lines.join('\n');
+}
+
 async function loadBackup(file) {
-  let backup;
-  try {
-    backup = JSON.parse(await file.text());
-  } catch {
+  const read = Backup.readFile(await file.text());
+  if (!read.ok) {
     toast("That file isn't a Learn Thai backup");
     return;
   }
-  const data = backup?.data;
-  const plain = (x) => x == null || (typeof x === 'object' && !Array.isArray(x));
-  if (backup?.format !== BACKUP_FORMAT || !data || typeof data !== 'object' ||
-      !['settings', 'prefs', 'items', 'daily', 'reviewWords'].every((k) => plain(data[k])) ||
-      !(data.lists == null || Array.isArray(data.lists))) {
-    toast("That file isn't a Learn Thai backup");
-    return;
-  }
-  const when = backup.exported ? new Date(backup.exported).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date';
-  const ok = await confirmDialog({
+  const ctx = backupContext();
+  const store = loadStore();
+  const { report } = Backup.mergeInto(store, read, ctx, { mode: 'merge' });
+  const answer = await confirmDialog({
     title: 'Load this backup?',
-    message: `From ${when}: ${backupSummary(data)}.\nIt replaces the settings, progress and lists on this device (${backupSummary(loadStore())}).`,
-    confirmLabel: 'Load backup',
+    message: backupPreview(read, report),
+    confirmLabel: 'Merge',
+    alt: { label: 'Replace' },
+    check: { label: 'Also take its settings', checked: false },
+  });
+  if (!answer.choice) return;
+  const mode = answer.choice === 'alt' ? 'replace' : 'merge';
+  if (mode === 'replace') {
+    const ok = await confirmDialog({
+      title: 'Replace this device?',
+      message: `This device's progress, lists and Vocabulary answers (${backupSummary(store)}) give way to the file's. You can undo it for 30 days (Settings → App → Backup).`,
+      confirmLabel: 'Replace',
+      danger: true,
+    });
+    if (!ok) return;
+  }
+  const merged = Backup.mergeInto(store, read, ctx, { mode, takeSettings: answer.checked || mode === 'replace' });
+  await safetyPut({ at: Date.now(), store });
+  saveStore(merged.store);
+  try { sessionStorage.setItem('learnthai:toast', mode === 'replace' ? 'Backup loaded in place of what was here' : 'Backup merged'); } catch { /* no toast then */ }
+  location.reload();
+}
+
+// A line about a store, for the Replace confirm: lists and progress (from 2026-10-07).
+function backupSummary(store) {
+  const keys = new Set(Object.keys(store.items || {}).map((k) => splitItemKey(k)[0]));
+  const alpha = [...keys].filter((k) => k.startsWith('abc:')).length;
+  const studied = keys.size - alpha;
+  const progress = `progress on ${studied}` + (alpha ? ` and ${alpha} from the Alphabet` : '');
+  const n = (store.lists || []).filter((l) => l.kind !== 'phrases').length;
+  const phrases = (store.lists || []).length - n;
+  const known = Object.values(store.known || {}).filter((k) => k === 1).length;
+  const stories = (store.storyLists || []).length;
+  return `${plural(n, 'list')}` + (phrases ? `, ${plural(phrases, 'phrase list')}` : '')
+    + (stories ? `, ${plural(stories, 'story list')}` : '') + `, ${progress}` + (known ? `, ${plural(known, 'word')} known` : '');
+}
+
+// What was here before the last load, in IndexedDB (a store can be megabytes; localStorage holds
+// the live one), for 30 days.
+const SAFETY_DAYS = 30;
+function safetyDb() {
+  return new Promise((resolve, reject) => {
+    const r = indexedDB.open('learnthai-safety', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('copies');
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+async function safetyCall(mode, fn) {
+  try {
+    const db = await safetyDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('copies', mode);
+      const req = fn(tx.objectStore('copies'));
+      tx.oncomplete = () => { db.close(); resolve(req?.result); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch (e) {
+    console.warn('The safety copy failed:', e);
+    return undefined;
+  }
+}
+const safetyPut = (copy) => safetyCall('readwrite', (os) => os.put(copy, 'before-load'));
+const safetyGet = () => safetyCall('readonly', (os) => os.get('before-load'));
+const safetyClear = () => safetyCall('readwrite', (os) => os.delete('before-load'));
+
+async function undoLastLoad() {
+  const copy = await safetyGet();
+  if (!copy?.store) return renderBackupRow();
+  const when = new Date(copy.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  const ok = await confirmDialog({
+    title: 'Undo the last load?',
+    message: `This device goes back to how it was before the backup was loaded on ${when}. Anything done since is lost.`,
+    confirmLabel: 'Undo the load',
     danger: true,
   });
   if (!ok) return;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  try { sessionStorage.setItem('learnthai:toast', 'Backup loaded'); } catch { /* no toast then */ }
+  saveStore(copy.store);
+  await safetyClear();
+  try { sessionStorage.setItem('learnthai:toast', 'Back to how it was before the load'); } catch { /* no toast then */ }
   location.reload();
+}
+
+// The Backup row: when this device last exported, and Undo while there's a copy to go back to.
+async function renderBackupRow() {
+  const last = getPreferences().lastExport;
+  els.backupLast.hidden = !last;
+  if (last) {
+    const days = Math.floor((Date.now() - last) / DAY);
+    els.backupLast.textContent = `Last exported ${days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`}.`;
+  }
+  const copy = await safetyGet();
+  const fresh = copy?.at && Date.now() - copy.at < SAFETY_DAYS * DAY;
+  if (copy && !fresh) safetyClear();
+  els.backupUndo.hidden = !fresh;
 }
 
 // ---------- boot ----------

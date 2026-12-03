@@ -3585,6 +3585,71 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Backups that last (2026-12-03), `backup.js`
+
+Steps 2–4 of docs/backup.md, the user's "go" after step 1. Settings → App → Backup's file and loading,
+rebuilt so that any version's file loads into any other.
+
+- **`backup.js`** is a module with no DOM, used by app.js and by Node:
+  - `makeContext` (the decks, the card history, this device);
+  - `resolveKey`;
+  - `exportFrom`;
+  - `readFile`, which reads schema 1, today's raw store, through `fromV1`, and holds unknown or
+    newer sections;
+  - `mergeInto` (merge, or replace = a merge into an emptied store);
+  - `combinedDaily`.
+- **The file (schema 2):**
+  - **Sections:** progress, known, lists, days, stories, choices, settings and cards (each key's
+    description).
+  - **`extra`:** any store part no section names, so nothing is ever left out.
+  - **`held`:** what this version couldn't read, written out again.
+  - **`readable_by`:** the oldest version that can merge it.
+  - **`prefs`:** stays with the device.
+- **Merge rules:**
+  - an item: the later review, ties to more reps;
+  - Vocabulary's answers: the later;
+  - a list entry: in if its last add is later than its last removal;
+  - a list: by id, deleted if deleted after its last change;
+  - days: per device, the larger count;
+  - stories read and practised: the later;
+  - choices and Try next's sets: this device's, plus the file's new ones;
+  - settings: only if asked (Replace always).
+  - Taking settings brings the file's settings-migration names, so the ones it hasn't had run on the
+    next start.
+- **Store changes:**
+  - **Days:** `prefs.deviceId`, and `dailyOthers[device][day]` for days merged in. This device's own
+    log stays `daily`, so nothing that writes it changed; Progress reads `combinedDaily`
+    (`progressDays`), and Reset all progress clears both.
+  - **Lists:** `stampList`, in `changeList`, `changeStoryList` and `changeClfList`, records `at` and
+    `gone` (entry → time), `named` and `changed`. The create functions stamp `changed`; the delete
+    functions record `store.listsGone`.
+- **Load:**
+  - **The preview:** a dry run of the merge (where the file's from, then progress newer, new or
+    older, lists, Vocabulary, cards kept for later, and parts from a newer version).
+  - **The choices:** Cancel / Replace / Merge, and "Also take its settings". These come from
+    `confirmDialog`'s new `alt` and `check`, which resolve `{ choice, checked }`; other callers still
+    get true or false.
+  - Replace asks again, as a danger confirm.
+  - Before saving, the store as it was goes into IndexedDB (`learnthai-safety`). *Undo the last load*
+    shows in the Backup row for 30 days.
+- **Export:** `learnthai-YYYY-MM-DD-<device>.json`, and the row says "Last exported today", or N days
+  ago (`prefs.lastExport`). `backup.js` is in the worker's SHELL (`learnthai-shell-v27`).
+- **Golden files** in `tools/fixtures/backups/`:
+  - a schema 1 export as the app wrote it until today, with a renamed spelling-rule key, two old keys
+    of one card, and a removed card;
+  - a schema 1 file from before the lists;
+  - an empty file;
+  - this version's export (`--write-current`);
+  - a made-up 2027 file: an unknown section, a newer stories section, an unknown item field, a key
+    renamed in a version this one hasn't got, a card it lacks, and another device's days;
+  - two that must be refused.
+- **`node tools/backup_check.mjs`:** 56 checks pass. They cover nothing lost, a second load changing
+  nothing, either order giving the same result, export and load back, held parts exported again,
+  each file's own points, and list add / remove / delete across devices.
+- **In the app** (`learnthai-shots-out/backup_probe.py`, headless at 390×844): 28 checks pass with no
+  script errors. They cover export, the preview, Escape and the backdrop changing nothing, Merge,
+  Undo, Replace and cancelling it, a future file, and a wrong file.
+
 ### Card keys that last (2026-12-03), `data/card-history.json`
 
 Step 1 of docs/backup.md, after the user's call that saved progress and backups survive any change
@@ -9645,7 +9710,7 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
   - **The real cause was the saved audio** (2026-10-07). Every launch took 10–14 s on the
     iPhone, with "from saved copy" already at 14 s, and 0.04 s once the downloaded audio was
     deleted. The clips moved from Cache Storage to IndexedDB (see the service worker section).
-- **Backup** (Settings → App, 2026-10-07): **Export** and **Load**.
+- **Backup** (Settings → App, 2026-10-07; rebuilt 2026-12-03, see "Backups that last": what follows is the first version): **Export** and **Load**.
   - **Export** writes the whole store (settings, prefs, items, daily, reviewWords,
     settingsMigrations) as `learnthai-backup-YYYY-MM-DD.json`:
     `{ format: 'learnthai-backup', version: 1, exported, data }`.
@@ -9682,10 +9747,9 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
-- **Backups that last, then sync** (designed 2026-12-03, the user: "start with just the file based
-  backup … forward and backwards compatible", then Nostr and QR codes): docs/backup.md, with its
-  build order. Step 1, `data/card-history.json`, also brings back progress lost to the 35 card keys
-  changed since 2026-10-13. The requirement is in CLAUDE.md.
+- **Backups: the rest, then sync** (steps 1–4 built 2026-12-03): the passphrase, drag and drop, Try
+  next's reminder and story ids in the card history (docs/backup.md's "Not built yet"); then sync over
+  Nostr with QR pairing.
 - **The E-ink theme on the real Boox** (built 2026-12-03, Settings → Display → Theme): the user to try
   it in HD and Fast modes; docs/eink-theme.md has what to look for.
 - **End-to-end click-through.** There's no test suite. Try every mode × direction, the wordlist,

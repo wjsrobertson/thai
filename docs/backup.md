@@ -1,6 +1,22 @@
 # Backup files that last: design
 
-**Step 1 (the card history) built 2026-12-03:** see "Card keys that last" in docs/implementation-notes.md. The rest is the design as written.
+**Built 2026-12-03: steps 1–4**, see "Card keys that last" and "Backups that last" in
+docs/implementation-notes.md.
+- Built: the card history, `backup.js`, the golden files and `tools/backup_check.mjs`, the store's
+  list and day changes, and Load's preview with Merge / Replace, the safety copy and Undo.
+- Built from the extras: "Last exported", and file names by device.
+- Not built yet:
+  - the passphrase;
+  - drag and drop;
+  - Try next's reminder;
+  - the `sha256` (a cut-off file already fails as JSON);
+  - story ids in the history.
+- Where the build differs from the plan below:
+  - a schema 1 file's days merge into the loading device's own;
+  - sorted choices merge as a union, with no times;
+  - a list's order is the device's, so only its members are order-free.
+
+The rest is the design as written.
 
 Written 2026-12-03, for the user's request: "let's start with just the file based backup. It would
 need to be future proof, if we add / remove words / sections etc. so forward and backwards compatible

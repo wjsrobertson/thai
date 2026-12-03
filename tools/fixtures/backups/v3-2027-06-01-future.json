@@ -1,0 +1,99 @@
+{
+ "format": "learnthai-backup",
+ "schema": 3,
+ "readable_by": 2,
+ "app": "2.4.10",
+ "exported": "2027-06-01T10:00:00.000Z",
+ "device": {
+  "id": "d-future01",
+  "name": "Boox"
+ },
+ "sections": {
+  "cards": {
+   "v": 1,
+   "cards": {
+    "สามี::husband (spouse)": {
+     "thai": "สามี",
+     "english": "husband (spouse)",
+     "translit": "sǎa-mii",
+     "topics": [
+      "family"
+     ]
+    }
+   }
+  },
+  "progress": {
+   "v": 1,
+   "items": {
+    "สามี::husband (spouse)##th-en": {
+     "s": 40,
+     "d": 4,
+     "reps": 12,
+     "last": 1811000000000,
+     "due": 1814456000000,
+     "x9": "a field from 2027"
+    },
+    "ฟ้าผ่า::lightning (a card from 2027)##th-en": {
+     "s": 2,
+     "d": 6,
+     "reps": 1,
+     "last": 1811000000000,
+     "due": 1814456000000
+    }
+   }
+  },
+  "known": {
+   "v": 1,
+   "known": {
+    "สามี": 1
+   },
+   "knownAt": {
+    "สามี": 1811000000000
+   }
+  },
+  "days": {
+   "v": 1,
+   "byDevice": {
+    "d-future01": {
+     "2027-6-1": {
+      "g": 30,
+      "ok": 25,
+      "t": {
+       "cards": 600,
+       "speak": 120
+      }
+     }
+    }
+   }
+  },
+  "stories": {
+   "v": 2,
+   "read": {
+    "read-cat-mat": {
+     "at": 1811000000000,
+     "times": 3
+    }
+   }
+  },
+  "speaking": {
+   "v": 1,
+   "clips": {
+    "สามี": {
+     "score": 0.82
+    }
+   }
+  },
+  "settings": {
+   "v": 1,
+   "settings": {
+    "theme": "eink",
+    "voice2027": "new"
+   },
+   "settingsMigrations": [
+    "pause-1000",
+    "text-size-larger",
+    "some-2027-step"
+   ]
+  }
+ }
+}

@@ -50,16 +50,21 @@ make". The design is docs/backup.md.
 - **The store's shape:** a change gets a migration that runs once per browser. A change to the backup
   format gets an upgrader step and a new golden file. Released upgraders and golden files are never
   edited or removed.
-- Card keys are checked now: `audit_decks.py --errors` and the commit hook fail on a key that's gone
+- Card keys are checked: `audit_decks.py --errors` and the commit hook fail on a key that's gone
   unrecorded. `python3 -u tools/card_history.py --write` records what its rules can place; decide the
-  rest with `set` (the next card, or `-` for removed, and why). The rest of docs/backup.md isn't built
-  yet: keep to the rule by hand until `node tools/backup_check.mjs` exists.
+  rest with `set` (the next card, or `-` for removed, and why).
+- Backups are checked: `node tools/backup_check.mjs` loads every golden file in
+  `tools/fixtures/backups/` into today's `backup.js` and decks. Run it after changing `backup.js`, the
+  store's shape, or cards. A new store part goes in a `backup.js` section (anything unmapped falls
+  into `extra`, so it's kept, but not merged well). A change to a section bumps its `v` and adds an
+  upgrader step; then freeze a new golden file with `--write-current`.
 
 ## Data (data/decks.json)
 
 Edit stories with `tools/stories.py`. After changing cards or stories, run in order:
 
-1. `python3 -u tools/audit_decks.py --errors` (includes the card-key check: `tools/card_history.py`)
+1. `python3 -u tools/audit_decks.py --errors` (includes the card-key check: `tools/card_history.py`),
+   then `node tools/backup_check.mjs`
 2. `python3 -u tools/stories.py check` (and `sync`; `export` / `add` for stories)
 3. `node tools/spelling.mjs --write`
 4. `python3 -u tools/gen_audio.py` (edge-tts; recordings are named by a hash of what's said)

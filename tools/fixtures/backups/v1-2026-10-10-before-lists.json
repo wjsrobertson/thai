@@ -1,0 +1,54 @@
+{
+ "format": "learnthai-backup",
+ "version": 1,
+ "exported": "2026-10-10T08:00:00.000Z",
+ "data": {
+  "settings": {
+   "theme": "dark"
+  },
+  "settingsMigrations": [
+   "pause-1000",
+   "pause-1500",
+   "review-manual",
+   "fsrs-items"
+  ],
+  "prefs": {
+   "currentDeckId": "greetings"
+  },
+  "items": {
+   "กลัว::to be afraid##th-en": {
+    "s": 4,
+    "d": 5,
+    "reps": 3,
+    "last": 1759575600000,
+    "due": 1760439600000
+   },
+   "สามี::husband##th-en": {
+    "s": 8,
+    "d": 5,
+    "reps": 4,
+    "last": 1760007600000,
+    "due": 1761303600000
+   }
+  },
+  "daily": {
+   "2026-10-8": {
+    "g": 12,
+    "ok": 10,
+    "n": 4
+   },
+   "2026-10-9": {
+    "g": 20,
+    "ok": 17,
+    "n": 6,
+    "nd": {
+     "greetings": 6
+    }
+   }
+  },
+  "reviewWords": {
+   "กลัว::to be afraid": 1759489200000,
+   "สามี::husband": 1759575600000
+  }
+ }
+}
