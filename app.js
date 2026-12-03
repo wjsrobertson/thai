@@ -307,7 +307,6 @@ const els = {
   syncShowPane: document.getElementById('sync-show-pane'),
   syncQr: document.getElementById('sync-qr'),
   syncWords: document.getElementById('sync-words'),
-  syncShowNote: document.getElementById('sync-show-note'),
   syncJoinPane: document.getElementById('sync-join-pane'),
   syncCamera: document.getElementById('sync-camera'),
   syncVideo: document.getElementById('sync-video'),
@@ -15347,7 +15346,6 @@ function openSync(mode) {
   if (mode === 'show') {
     els.syncTitle.textContent = 'Link a device';
     els.syncWords.textContent = k.words.join(' ');
-    els.syncShowNote.textContent = 'On the other device: Settings → Sync → Scan another code.';
     els.syncQr.replaceChildren();
     drawQr(Sync.keyText(k.words));
   } else {

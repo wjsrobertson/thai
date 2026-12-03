@@ -3631,8 +3631,8 @@ experimental: devices get the same key, but nothing syncs yet.
     - A code scanned in meanwhile isn't overwritten.
     - So "This device is linked." went: every device would say it. Sync can say what it's linked with
       later.
-  - **Show our code** shows "Link a device": the QR code, the six words, and "On the other device:
-    Settings → Sync → Scan another code."
+  - **Show our code** shows "Link a device": the QR code and the six words. A line saying where to scan
+    it on the other device went the same day (the user's call).
   - **Scan another code** has "Use the camera", "Or type the six words" and Link. The note under the box
     is empty unless something's missing (3 of six words, "Check the spelling of …", six words only).
   - Linking to a different code needs no confirm. Which device's code two devices share doesn't
