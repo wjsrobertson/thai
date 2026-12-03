@@ -129,13 +129,8 @@
       <div class="confirm-head"><h2 id="confirm-title"></h2><button type="button" class="ghost confirm-change" id="confirm-change" hidden>Change</button></div>
       <p id="confirm-message"></p>
       <input type="text" id="confirm-input" class="confirm-input" maxlength="60" autocomplete="off" hidden />
-      <div class="confirm-dont-ask" id="confirm-dont-ask-row">
-        <label class="checkbox-inline">
-          <input type="checkbox" id="confirm-dont-ask" />
-          <span>Don't ask again</span>
-        </label>
-        <span class="setting-help">You can turn this back on in Settings<svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg>List.</span>
-      </div>
+      <!-- Add all's and Remove all's "Don't ask again" went (2026-12-03, the user's call: "it should always be
+           confirmed"), with their settings, Confirm Add all and Confirm Remove all. -->
       <!-- A choice of its own (confirmDialog's `check`): Load a backup's "Also take its settings". -->
       <label class="checkbox-inline confirm-check" id="confirm-check-row" hidden>
         <input type="checkbox" id="confirm-check" />
@@ -673,20 +668,6 @@
               <span class="setting-label">Word gaps in phrases</span>
               <input type="checkbox" id="setting-topic-word-gaps" />
               <span class="setting-help">A space between a phrase's words. Thai is written without.</span>
-            </label>
-          </div>
-          <div class="setting-group" data-search="words topics wordlists confirm confirmation ask before add all whole deck review don't ask again topic">
-            <label class="setting-row">
-              <span class="setting-label">Confirm Add all</span>
-              <input type="checkbox" data-confirm-setting="confirmAddAll" />
-              <span class="setting-help">Ask before adding every item shown to one of your lists.</span>
-            </label>
-          </div>
-          <div class="setting-group" data-search="words topics wordlists confirm confirmation ask before remove all whole deck review don't ask again topic">
-            <label class="setting-row">
-              <span class="setting-label">Confirm Remove all</span>
-              <input type="checkbox" data-confirm-setting="confirmRemoveAll" />
-              <span class="setting-help">Ask before taking every item shown out of one of your lists.</span>
             </label>
           </div>
         </div>

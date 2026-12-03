@@ -62,7 +62,7 @@ def tap(ws, sel, n=0, wait=0.6):
 
 def open_page(ws, tab, **prefs):
     # The migration that moves a saved size of 0 to 1 counts as run, so --text-size 0 tests 0.
-    store = {'prefs': {'currentDeckId': 'verbs', **prefs}, 'settings': {'confirmAddAll': False, 'textSize': TEXT_SIZE},
+    store = {'prefs': {'currentDeckId': 'verbs', **prefs}, 'settings': {'textSize': TEXT_SIZE},
              'settingsMigrations': ['text-size-larger']}
     js(ws, f"localStorage.setItem('learnthai:v1', {json.dumps(json.dumps(store))}); location.reload()")
     time.sleep(1.6)

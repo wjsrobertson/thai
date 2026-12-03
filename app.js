@@ -174,15 +174,12 @@ const els = {
   wordModalBack: document.getElementById('word-modal-back'),
   confirmTitle: document.getElementById('confirm-title'),
   confirmMessage: document.getElementById('confirm-message'),
-  confirmDontAskRow: document.getElementById('confirm-dont-ask-row'),
-  confirmDontAsk: document.getElementById('confirm-dont-ask'),
   confirmOk: document.getElementById('confirm-ok'),
   confirmCancel: document.getElementById('confirm-cancel'),
   confirmAlt: document.getElementById('confirm-alt'),
   confirmCheckRow: document.getElementById('confirm-check-row'),
   confirmCheck: document.getElementById('confirm-check'),
   confirmCheckLabel: document.getElementById('confirm-check-label'),
-  confirmSettings: document.querySelectorAll('[data-confirm-setting]'),
   updateBar: document.getElementById('update-bar'),
   toast: document.getElementById('toast'),
   updateReload: document.getElementById('update-reload'),
@@ -349,8 +346,8 @@ const DEFAULT_SETTINGS = {
   waitHardDays: 1,                // Hard: a new word's first wait; later waits grow from it
   waitEasyDays: 3,                // Easy (FSRS Good): a new word's first wait; later waits grow from it
   retention: 0.9,                 // FSRS desired retention
-  confirmAddAll: true,            // Topics page "Add all to Flashcards" asks first (Settings → List)
-  confirmRemoveAll: true,         // Topics page "✓ All in Flashcards" (remove all) asks first
+  // confirmAddAll and confirmRemoveAll went (2026-12-03, the user's call): Add all and Remove all always
+  // ask. A store's false is left there, unread, for an older version (docs/backup.md).
   muted: false,                   // Settings → Audio → Mute: no sound at all (isMuted)
   audioSource: 'samples',         // 'samples' (data/audio MP3s, TTS fallback) | 'browser' (always TTS); Thai and English
   thaiSpeed: 0.7,                 // playback speed multiplier for Thai audio (samples and TTS), 0.5–1 (1 until 2026-10-18)
@@ -4518,7 +4515,6 @@ function renderSettings() {
   els.setWaitHard.value = s.waitHardDays;
   els.setWaitEasy.value = s.waitEasyDays;
   els.setRetention.value = String(s.retention);
-  for (const box of els.confirmSettings) box.checked = s[box.dataset.confirmSetting] !== false;
 
   els.setMuted.checked = s.muted === true;
   els.setAudioSource.value = s.audioSource;
@@ -4563,9 +4559,6 @@ function bindSettings() {
     const r = parseFloat(els.setRetention.value);
     if (r >= 0.7 && r <= 0.97) setSettings({ retention: r });
   });
-  els.confirmSettings.forEach((box) => box.addEventListener('change', () => {
-    setSettings({ [box.dataset.confirmSetting]: box.checked });
-  }));
 
   els.setWriteCheck.addEventListener('change', () => {
     setSettings({ writeCheck: els.setWriteCheck.value });
@@ -6776,8 +6769,7 @@ function holdToast(held) {
 // alt: { label }, a second way on, beside OK (it resolves 'alt'); check: { label, checked }, a tick
 // box of the dialog's own. With either, it resolves { choice: true | 'alt' | false, checked } (Load a
 // backup, 2026-12-03); without, true or false as ever.
-function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel = 'Cancel', setting = null, danger = false, input = null, change = null, alt = null, check = null }) {
-  if (setting && getSettings()[setting] === false) return Promise.resolve(true);
+function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel = 'Cancel', danger = false, input = null, change = null, alt = null, check = null }) {
   if (state.confirm) closeConfirm(false);
   const paint = (t) => {
     els.confirmTitle.textContent = t.title;
@@ -6794,7 +6786,6 @@ function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel =
     els.confirmChange.onclick = change && openChange;
     els.confirmOk.classList.toggle('danger', danger);
     els.confirmCancel.textContent = cancelLabel;
-    els.confirmDontAskRow.hidden = !setting;
     els.confirmAlt.hidden = !alt;
     els.confirmAlt.textContent = alt?.label || '';
     els.confirmCheckRow.hidden = !check;
@@ -6804,12 +6795,10 @@ function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel =
   };
   const newName = async () => { // this dialog aside while askListName has it
     const held = state.confirm;
-    const dontAsk = els.confirmDontAsk.checked;
     state.confirm = null;
     const name = await askListName('New list', '', 'Make list');
     state.confirm = held;
     show();
-    els.confirmDontAsk.checked = dontAsk;
     if (!name) els.confirmChange.focus({ preventScroll: true });
     return name;
   };
@@ -6825,10 +6814,9 @@ function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel =
     },
   });
   show();
-  els.confirmDontAsk.checked = false;
   els.confirmCheck.checked = !!check?.checked;
   return new Promise((resolve) => {
-    state.confirm = { resolve, setting, rich: !!(alt || check), lastFocus: document.activeElement };
+    state.confirm = { resolve, rich: !!(alt || check), lastFocus: document.activeElement };
     (input ? els.confirmInput : danger ? els.confirmCancel : els.confirmOk).focus();
     if (input) els.confirmInput.select();
   });
@@ -6838,10 +6826,6 @@ function closeConfirm(ok) {
   const c = state.confirm;
   if (!c) return;
   state.confirm = null;
-  if (ok && c.setting && els.confirmDontAsk.checked) {
-    setSettings({ [c.setting]: false });
-    renderSettings();
-  }
   els.confirmModal.hidden = true;
   setModalOpen(!!document.querySelector('.modal:not([hidden])')); // another dialog may be under it
   c.lastFocus?.focus?.();
@@ -7282,7 +7266,6 @@ function storyTopicActions(stories) {
 async function addTopicStories(ids) {
   const outOf = () => { const have = new Set(storyTarget()?.stories || []); return ids.filter((id) => !have.has(id)); };
   const ok = await confirmDialog({
-    setting: 'confirmAddAll',
     change: { kind: 'stories', text: () => {
       const to = ofTargetName('stories');
       const n = outOf().length;
@@ -7306,7 +7289,6 @@ async function removeTopicStories(ids) {
     title: `Remove all from '${list.name}'?`,
     message: `Remove ${ids.length === 1 ? 'this story' : `these ${fmtCount(ids.length)} stories`} from '${list.name}'?`,
     confirmLabel: `Remove ${fmtCount(ids.length)}`,
-    setting: 'confirmRemoveAll',
   });
   if (!ok) return;
   const out = new Set(ids);
@@ -11266,7 +11248,6 @@ function stopReadAllClf() {
 async function addAllClf(nouns) {
   const outOf = () => { const have = new Set(clfTarget()?.clfs || []); return nouns.filter((n) => !have.has(n.thai)); };
   const ok = await confirmDialog({
-    setting: 'confirmAddAll',
     change: { kind: 'clf', text: () => {
       const to = ofTargetName('clf');
       const n = outOf().length;
@@ -11289,7 +11270,6 @@ async function removeAllClf(nouns) {
     title: `Remove all from '${list.name}'?`,
     message: `Remove ${nouns.length === 1 ? 'this classifier' : `these ${fmtCount(nouns.length)} classifiers`} from '${list.name}'?`,
     confirmLabel: `Remove ${fmtCount(nouns.length)}`,
-    setting: 'confirmRemoveAll',
   });
   if (!ok) return;
   const out = new Set(nouns.map((n) => n.thai));
@@ -12664,7 +12644,7 @@ function renderVocabPhrases() {
   const choices = phraseChoices();
   // Add all (2026-11-26, the user's calls: "needs a confirmation dialog"; "after they have all been
   // added they should no longer appear… They should count as sorted… no need for a green button that
-  // says 'All in My phrases'"): asks first (confirmAddAll, as List's Add all), then adds those not in
+  // says 'All in My phrases'"): asks first (as List's Add all), then adds those not in
   // your phrase list and counts every one not sorted yet as sorted (Added), so they leave the list,
   // which then says "None left: you've sorted all 16." Those already in the list (a bookmark) are
   // counted too. Till then it added them and stayed, turning into a green "All in My phrases".
@@ -12834,7 +12814,6 @@ async function addAllVocabPhrases(keys) {
   const n = keys.length;
   const outOf = () => { const target = targetWords('phrases'); return keys.filter((k) => !target.has(k)); };
   const ok = await confirmDialog({
-    setting: 'confirmAddAll',
     change: { kind: 'phrases', text: () => { // again after Change: another list
       const name = targetName('phrases');
       const out = outOf();
@@ -13119,7 +13098,6 @@ async function addAllVocabStories(ids) {
   const n = ids.length;
   const outOf = () => { const have = new Set(storyTarget()?.stories || []); return ids.filter((id) => !have.has(id)); };
   const ok = await confirmDialog({
-    setting: 'confirmAddAll',
     change: { kind: 'stories', text: () => {
       const name = ofTargetName('stories');
       const out = outOf();
@@ -14011,7 +13989,7 @@ function vocabButton(text, label, onClick, icon = '') {
 // The words you didn't know into My words (2026-11-26, the user's request: "an option to add the words
 // the user didn't know into 'My words'"): under Again, on a list's panel and at its end, "Add the 4
 // you didn't know to My words" (your word list, the target, as a bookmark's), asking first as Add all
-// does (confirmAddAll). Each word's card is the one the list shows (src.shown: Most used's main card,
+// does. Each word's card is the one the list shows (src.shown: Most used's main card,
 // a topic's own). Those in the list already are left out; with all of them in, a line says so. A
 // phrase among them isn't added (a word list holds words).
 // What's under a list's bars, and at the end of a run: a grid of equal buttons, two to a row, each
@@ -14070,7 +14048,6 @@ function vocabActions(id, src, p, known = knownMap(), { pass = null, removable =
 async function addUnknownWords(src, keys) {
   const outOf = () => { const have = targetWords('words'); return keys.filter((k) => !have.has(k)); };
   const ok = await confirmDialog({
-    setting: 'confirmAddAll',
     change: { kind: 'words', text: () => { // again after Change: another list
       const to = targetName('words');
       const m = outOf().length;
@@ -14732,7 +14709,6 @@ function bindEvents() {
         title: `Remove all from '${name}'?`,
         message: `Remove all ${n} ${noun(n)} in ${deck.name} from '${name}'? Your progress on them is kept.`,
         confirmLabel: `Remove ${n}`,
-        setting: 'confirmRemoveAll',
       });
       if (ok) {
         const keys = state.listCards.map((c) => c.key);
@@ -14744,7 +14720,6 @@ function bindEvents() {
     const all = state.listCards.map((c) => c.key);
     const outOf = () => { const have = targetWords(kind); return all.filter((key) => !have.has(key)); };
     const ok = await confirmDialog({
-      setting: 'confirmAddAll',
       change: { kind, text: () => { // again after Change: another list (2026-11-26)
         const to = targetName(kind);
         const m = outOf().length;

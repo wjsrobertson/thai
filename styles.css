@@ -3435,7 +3435,7 @@ html.dialog-kb .modal.confirm-modal {
 .confirm-change { flex: none; min-height: 44px; padding: 4px 10px; font-size: 15px; }
 .confirm-change[hidden] { display: none; }
 .confirm-panel p { margin: 0; color: var(--muted); font-size: calc(16px * var(--fs, 1)); line-height: 1.45; white-space: pre-line; }
-.confirm-panel p[hidden], .confirm-dont-ask[hidden], .confirm-input[hidden] { display: none; }
+.confirm-panel p[hidden], .confirm-input[hidden] { display: none; }
 /* A list's name (askListName): 16px, so iOS doesn't zoom in on it. */
 .confirm-input {
   width: 100%;
@@ -3449,12 +3449,9 @@ html.dialog-kb .modal.confirm-modal {
   font-size: 16px;
 }
 .confirm-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.confirm-dont-ask { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
 .confirm-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink); font-size: calc(16px * var(--fs, 1)); } /* Load a backup's "Also take its settings" (2026-12-03) */
 .confirm-check[hidden] { display: none; }
 .confirm-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-.confirm-dont-ask input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-.confirm-dont-ask .setting-help { padding-left: 26px; } /* lines up with "Don't ask again": box 18px + gap 8px */
 /* ---------- Change's dialog (openMoveWords): which list an added word goes in ---------- */
 .move-panel { gap: 8px; max-height: 100%; }
 /* The sync key's dialog (2026-12-03): the QR code on its own white, the words large and spaced. */

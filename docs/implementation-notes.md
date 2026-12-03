@@ -3816,6 +3816,24 @@ docs/backup.md "Sync": snapshots first.
 
   The sync-key (21), backup (in-app) and golden-file checks still pass.
 
+### Add all and Remove all always ask (2026-12-03)
+
+The user: "'confirm remove all' and 'confirm add all' settings can be removed. remove the checkbox from
+the dialog too. it should always be confirmed".
+
+- Settings → List's Confirm Add all and Confirm Remove all rows went, and so did the confirm dialog's
+  "Don't ask again" (and its "You can turn this back on in Settings → List"). `confirmDialog` has no
+  `setting` any more; its nine callers (Add all and Remove all on List, Stories, phrases, Vocabulary's
+  lists, a run's "Add the 4 you didn't know") always ask.
+- `confirmAddAll` / `confirmRemoveAll` left `DEFAULT_SETTINGS`. A store's `false` from before is left
+  where it is, unread: backups copy settings whole, so an older version given this one's file still
+  finds it (docs/backup.md), and nothing needs migrating.
+- `tools/check_layout.py` no longer sets `confirmAddAll: false` (it taps no Add all since 2026-10-20).
+- Checked (`learnthai-shots-out/confirm_always_probe.py`, 390×844, a store with both `false`): Words'
+  Add all asked ("Add all to 'My words'?", Change, Cancel, Add 25, no checkbox), then Remove all asked;
+  Settings → List lists Show first, Your lists' words, Word gaps in phrases, Repeats, Pause between
+  words, Speak English too; no script errors.
+
 ### Settings like an iPhone's: a section opens as a page of its own (2026-12-03)
 
 The user: "I'd like it to work more like iphone settings. When you open a settings section like 'List' or
