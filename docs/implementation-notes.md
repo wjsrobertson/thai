@@ -3598,6 +3598,12 @@ experimental: devices get the same key, but nothing syncs yet.
   - **The row:** "Link devices" (experimental), one line of help ("Sync devices to share progress",
     the user's wording, with no full stop), and **Show our code** and **Scan another code** (renamed from Show a code and Scan a
     code the same day, the user's call).
+  - **The buttons are two tiles side by side** (the user: "add icons to the buttons and make the
+    layout nicer"). Each has an icon over its name: a QR code for Show our code, a scanning frame for
+    Scan another code. Their contents start from the top, so the icons line up when "Scan another
+    code" wraps. Use the camera, in the dialog, has a camera icon. They're line icons
+    (`page-icon`), so they follow the theme. Checked in Dark, E-ink and the largest text at 390, at
+    1280, and in Firefox.
   - **Every device has a code from the start** (the user's call: "The app should generate one
     automatically … user should not need to generate one").
     - `ensureSyncKey` runs once the app has opened (`launched`), one run at a time.

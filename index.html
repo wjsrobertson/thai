@@ -163,7 +163,7 @@
       </div>
       <div class="sync-pane" id="sync-join-pane" hidden>
         <div class="sync-camera" id="sync-camera" hidden><video id="sync-video" playsinline muted></video></div>
-        <button type="button" id="sync-scan" class="setting-action sync-scan">Use the camera</button>
+        <button type="button" id="sync-scan" class="setting-action sync-scan"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" /></svg><span>Use the camera</span></button>
         <p class="sync-note" id="sync-scan-note" hidden></p>
         <label class="sync-label" for="sync-input">Or type the six words</label>
         <input type="text" id="sync-input" class="confirm-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="six words" />
@@ -917,9 +917,10 @@
               <span class="setting-label">Link devices <span class="setting-tag">experimental</span></span>
               <span class="setting-help">Sync devices to share progress</span>
             </div>
-            <div class="setting-actions">
-              <button type="button" id="sync-show" class="setting-action">Show our code</button>
-              <button type="button" id="sync-join" class="setting-action">Scan another code</button>
+            <!-- Two tiles, an icon over each name (2026-12-03, the user: "add icons to the buttons and make the layout nicer"). -->
+            <div class="setting-actions sync-actions">
+              <button type="button" id="sync-show" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h3v3h-3zM18 18h3v3h-3zM14 21h1M21 14v1" /></svg><span>Show our code</span></button>
+              <button type="button" id="sync-join" class="setting-action"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18" /></svg><span>Scan another code</span></button>
             </div>
           </div>
         </div>
