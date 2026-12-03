@@ -271,7 +271,6 @@
       </div>
     </section>
 
-
     <div class="deck-picker-bar">
       <!-- The section's row, pinned to the top on a phone (mobile.css): the topic button and the page
            switch. On wider screens it and .bar-rest are display: contents, so the bar is one flex row. -->
@@ -632,25 +631,6 @@
         </div>
       </details>
 
-      <!-- Writing (2026-10-15, the user's call: From memory passed a loose ธ): how strict its check is. The Alphabet's,
-           so before Words' List, Cards and Reading (the user's call, 2026-10-21). -->
-      <details class="settings-cat" data-cat="writing">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>Writing</summary>
-        <div class="setting-list">
-          <div class="setting-group" data-search="writing write from memory check strict strictness lenient threshold handwriting model sure confidence">
-            <label class="setting-row">
-              <span class="setting-label">Check</span>
-              <select id="setting-write-check">
-                <option value="lenient">Lenient</option>
-                <option value="normal">Normal</option>
-                <option value="strict">Strict</option>
-              </select>
-              <span class="setting-help" id="setting-write-check-help"></span>
-            </label>
-          </div>
-        </div>
-      </details>
-
       <details class="settings-cat" data-cat="wordlists">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 10v9" /></svg>List</summary>
         <div class="setting-list">
@@ -795,8 +775,11 @@
         </div>
       </details>
 
-      <details class="settings-cat" data-cat="reading">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg>Stories</summary> <!-- "Reading" till 2026-11-28, as the page -->
+      <!-- Stories, Vocabulary & Writing (2026-12-03, the user's call: three small sections in one, a
+           sub-heading each, as Flashcards has). Each was a section of its own before. -->
+      <details class="settings-cat" data-cat="pages">
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg>Stories, Vocabulary &amp; Writing</summary>
+        <p class="setting-list-head">Stories</p>
         <div class="setting-list">
           <div class="setting-group" data-search="reading stories read title name english say announce">
             <label class="setting-row">
@@ -813,10 +796,7 @@
             </label>
           </div>
         </div>
-      </details>
-
-      <details class="settings-cat" data-cat="vocab">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" /><path d="m8 12.2 2.8 2.8L16.2 9" /></svg>Vocabulary</summary>
+        <p class="setting-list-head">Vocabulary</p>
         <div class="setting-list">
           <div class="setting-group" data-search="vocabulary phrases from your words order sort sorted topic shortest known short">
             <label class="setting-row">
@@ -826,6 +806,20 @@
                 <option value="shortest">Shortest first</option>
               </select>
               <span class="setting-help">The phrases made of words you know, or one word short.</span>
+            </label>
+          </div>
+        </div>
+        <p class="setting-list-head">Writing</p>
+        <div class="setting-list">
+          <div class="setting-group" data-search="writing write from memory check strict strictness lenient threshold handwriting model sure confidence">
+            <label class="setting-row">
+              <span class="setting-label">Check</span>
+              <select id="setting-write-check">
+                <option value="lenient">Lenient</option>
+                <option value="normal">Normal</option>
+                <option value="strict">Strict</option>
+              </select>
+              <span class="setting-help" id="setting-write-check-help"></span>
             </label>
           </div>
         </div>

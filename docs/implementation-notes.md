@@ -3585,6 +3585,23 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Settings: Stories, Vocabulary & Writing in one section (2026-12-03)
+
+The user asked whether any of Settings' sections could merge sensibly. Of eleven, three were small:
+Writing (1 setting), Stories (2) and Vocabulary (1). The user's call: "yes merge them, Stories,
+Vocabulary & Writing".
+
+- **One section,** `data-cat="pages"`, with the book icon, where Stories was (after Flashcards). It has
+  three sub-headings (`setting-list-head`), as Flashcards has: Stories (Say the title, Loop),
+  Vocabulary (Phrases from your words), Writing (Check). The settings, their ids and search words are
+  unchanged.
+- **Now nine sections:** Display, Audio, List, Flashcards, Stories, Vocabulary & Writing, App, Sync,
+  Reset, About.
+- **Search:** a sub-heading hides with its list as before, so "loop" shows only Stories.
+- **Checked headless** (`learnthai-shots-out/merged_probe.py`): the order; opening it brings its title
+  to the top, with the three headings; Loop still saves; searching "loop", "strict" and "shortest"
+  shows only Stories, Writing and Vocabulary in turn; no script errors.
+
 ### Settings' buttons: an icon each, two to a row (2026-12-03)
 
 The user: "sync now should have an icon. all buttons of that sort in settings should have an icon and
