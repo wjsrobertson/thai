@@ -15431,7 +15431,7 @@ async function loadBackup(file) {
   if (mode === 'replace') {
     const ok = await confirmDialog({
       title: 'Replace this device?',
-      message: `This device's progress, lists and Vocabulary answers (${backupSummary(store)}) give way to the file's. You can undo it for 30 days (Settings → App → Backup).`,
+      message: `This device's progress, lists and Vocabulary answers (${backupSummary(store)}) give way to the file's. You can undo it for 30 days (Settings → Sync & Backup).`,
       confirmLabel: 'Replace',
       danger: true,
     });

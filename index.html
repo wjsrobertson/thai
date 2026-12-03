@@ -852,19 +852,6 @@
               <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
             </div>
           </div>
-          <div class="setting-group" data-search="backup export import load save file settings progress restore transfer move device copy">
-            <div class="setting-row">
-              <span class="setting-label">Backup</span>
-              <span class="setting-help">Your progress, lists and settings, in a file: to keep safe, or to carry to another device. Loading one merges it with what's here, or replaces it. Not downloaded audio.</span>
-              <span class="setting-help" id="backup-last" hidden></span> <!-- renderBackupRow: when this device last exported -->
-            </div>
-            <div class="setting-actions">
-              <button type="button" id="backup-export" class="setting-action" data-icon="download">Export to a file</button>
-              <button type="button" id="backup-load" class="setting-action" data-icon="upload">Load from a file</button>
-              <button type="button" id="backup-undo" class="setting-action" data-icon="undo" hidden>Undo the last load</button> <!-- for 30 days after one -->
-              <input type="file" id="backup-file" accept=".json,application/json" hidden />
-            </div>
-          </div>
           <!-- Dev features went (2026-12-03, the user's call: "we don't have any dev features"); nothing had
                been behind it since Time came out, 2026-10-22. -->
         </div>
@@ -894,9 +881,9 @@
       </details>
 
       <!-- Sync (2026-12-03, the user's call: "Sync deserves its own section in settings rather than in
-           App. Between App and Reset"). -->
+           App. Between App and Reset"); Sync & Backup the same day. -->
       <details class="settings-cat" data-cat="sync">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync</summary>
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync &amp; Backup</summary>
         <div class="setting-list">
           <!-- Link devices (2026-12-03, docs/backup.md "The sync key"; experimental): a code shown on one
                device and scanned (or typed) on the other. The words "key" and "check code" stay out of
@@ -914,6 +901,21 @@
             </div>
             <!-- Once linked: when it last synced and with what, and Sync now (renderSyncRow). -->
             <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="setting-action sync-now" id="sync-now" data-icon="sync">Sync now</button></p>
+          </div>
+          <!-- Backup out of App, in with Sync (2026-12-03, the user: "maybe move the Backup section to Sync?"):
+               both carry your progress between devices. The section is Sync & Backup, one panel. -->
+          <div class="setting-group" data-search="backup export import load save file settings progress restore transfer move device copy">
+            <div class="setting-row">
+              <span class="setting-label">Backup</span>
+              <span class="setting-help">Your progress, lists and settings, in a file: to keep safe, or to carry to another device. Loading one merges it with what's here, or replaces it. Not downloaded audio.</span>
+              <span class="setting-help" id="backup-last" hidden></span> <!-- renderBackupRow: when this device last exported -->
+            </div>
+            <div class="setting-actions">
+              <button type="button" id="backup-export" class="setting-action" data-icon="download">Export to a file</button>
+              <button type="button" id="backup-load" class="setting-action" data-icon="upload">Load from a file</button>
+              <button type="button" id="backup-undo" class="setting-action" data-icon="undo" hidden>Undo the last load</button> <!-- for 30 days after one -->
+              <input type="file" id="backup-file" accept=".json,application/json" hidden />
+            </div>
           </div>
         </div>
       </details>

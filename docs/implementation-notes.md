@@ -3908,6 +3908,14 @@ global menu should stay".
   Settings' other buttons; each still asks first. Checked (`settings_reset_buttons_probe.py`, 390×844
   Dark and Light, 1280×800): each 48 tall with its icon, 344 of 344 on the phone, 322 (a half) wide;
   Reset settings asks "Reset all settings?"; no script errors.
+- **Backup in Sync & Backup** (the same day, the user: "maybe move the Backup section to Sync?"): Backup
+  (Export to a file, Load from a file, Undo the last load) left App for the Sync section, renamed Sync &
+  Backup: both carry progress between devices. One panel, Link devices then Backup, no headings (a
+  BACKUP heading over a row named Backup said it twice). App is now Install, Updates, then Reset. A
+  load's "you can undo it for 30 days" now points to Settings → Sync & Backup. Checked
+  (`settings_sync_backup_probe.py`, 390×844): the rows; Sync & Backup's page in one panel, its four
+  buttons in the same two columns (23 and 200, 167 wide); "export" finds Backup under Sync & Backup;
+  no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to
