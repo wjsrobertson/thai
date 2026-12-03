@@ -12,7 +12,7 @@
     (function () {
       try {
         var settings = (JSON.parse(localStorage.getItem('learnthai:v1')) || {}).settings || {};
-        if (['charcoal', 'light', 'night', 'black'].includes(settings.theme)) document.documentElement.dataset.theme = settings.theme;
+        if (['charcoal', 'light', 'night', 'black', 'eink'].includes(settings.theme)) document.documentElement.dataset.theme = settings.theme;
         // And the Thai font (Settings → Display → Thai font; app.js applyThaiFont()).
         if (settings.thaiFont === 'loopless') document.documentElement.dataset.thaiFont = 'loopless';
         // And Mute's crossed-out speakers (Settings → Audio → Mute; app.js applyMute()).
@@ -477,7 +477,7 @@
         <!-- A list (2026-10-12, the user's call, trying it on Display and Reading first): one panel, a
              row a setting with its value on the right, a line of help at most. See .setting-list. -->
         <div class="setting-list">
-          <div class="setting-group" data-search="theme colour color dark charcoal grey gray light night black oled mode appearance eyes contrast">
+          <div class="setting-group" data-search="theme colour color dark charcoal grey gray light night black oled mode appearance eyes contrast eink e-ink paper kindle boox kobo">
             <label class="setting-row">
               <span class="setting-label">Theme</span>
               <select id="setting-theme">
@@ -487,6 +487,7 @@
                 <option value="dark">Dark (high contrast)</option>
                 <option value="charcoal">Charcoal (easiest on the eyes)</option>
                 <option value="light">Light (best in daylight)</option>
+                <option value="eink">E-ink (black and white, for e-readers)</option>
               </select>
             </label>
           </div>

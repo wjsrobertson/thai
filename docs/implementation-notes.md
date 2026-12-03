@@ -8732,7 +8732,7 @@ Search doesn't look at section names, so each Flashcards group has
   (`data-search-opened`).
 
 **Theme** (Display, added 2026-10-06): `theme` is one of `dark` (the default, the original
-look), `charcoal`, `light`, `night` or `black`. Dim, Sepia and Match device (`system`) were added at first and removed
+look), `charcoal`, `light`, `night`, `black` or `eink` (2026-12-03). Dim, Sepia and Match device (`system`) were added at first and removed
 on 2026-10-07 at the user's request. A saved removed value shows as Dark, both in `applyTheme()`
 and in the inline script.
 
@@ -8753,6 +8753,37 @@ and in the inline script.
     and its round-button outlines at 2.3:1, under the 3:1 rule. Raised the same day (the user's
     call): borders #5a6681 (3.0:1 on the panels, from #262b36), outlines #67738c (3.6:1), hover
     #76829c.
+- **E-ink** (`eink`, 2026-12-03, the user's request, for an old ~10" Boox; the research and plan are
+  docs/eink-theme.md). Picked by hand, as a Boox reports a colour screen, so `(monochrome)` and
+  `(update: slow)` wouldn't find it. Last in the list, as the lightest. The user's calls:
+  - light only;
+  - one grey (#555) for secondary text, accepting that the fast refresh modes round it to black;
+  - Progress's calendar as dots of five sizes, not greys, which the fast modes lose;
+  - the rest to my judgement, "we can always iterate".
+
+  What's in it:
+  - **Tokens:** black and white only, no washes, shadows, blur or dimming backdrop.
+  - **Overrides:** every rule is under `:root[data-theme="eink"]` in the E-ink section at the end of
+    styles.css, so the other themes are untouched (the user's call). A before/after screenshot
+    comparison of Dark, Light and Black across seven pages came out identical, apart from the random
+    card and answer order.
+  - **States:** meaning that was in a colour is in a shape:
+    - selected, current and playing are inverted;
+    - Flashcards' right pick is inverted with ✓, a wrong one dashed with ✗;
+    - Listen and Spelling get a solid or dashed 3px edge;
+    - the word being read is underlined;
+    - the strength scale goes white, dotted, hatched, black (on the Alphabet tiles, by edge weight);
+    - right/wrong dots are filled or hollow;
+    - Time's night hours are ruled underneath;
+    - "Where the time went" drops its six-colour bar for its key.
+  - **Motion (app.js):** `EINK()` and `STILL()` (reduced motion or E-ink) replace the swipe
+    handlers' own media queries. Smooth scrolling is off, and a swiped card doesn't follow the
+    finger: its edge says Yes or No.
+  - **Write's pad:** draws the letter as an outline (a 30% fill is a grey), missed parts hatched
+    instead of red, and the start as a ring, with the messages to match ("hatched parts", "ring").
+    Other themes draw as before.
+  - Checked headless with `learnthai-shots-out/eink_probe.py` at 390×844 and 702×936 (a 10" Boox),
+    including copies posterised to two levels (the fast modes).
 - **Control outlines (`--control-border`) apart from container borders** (2026-10-13, the user's
   call, for Light and then Night): buttons, inputs, the segmented rows, the topic button, ⚙, the
   answer and grade buttons, letter tiles, the reader's toggles, the settings' action buttons and
@@ -9618,9 +9649,8 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
-- **An E-ink theme** (researched 2026-12-03, the user: "investigate how you'd make your best version
-  of a b&w e-ink theme", picked by hand in Settings, to test on their Boox): the plan and the
-  questions still open are in docs/eink-theme.md.
+- **The E-ink theme on the real Boox** (built 2026-12-03, Settings → Display → Theme): the user to try
+  it in HD and Fast modes; docs/eink-theme.md has what to look for.
 - **End-to-end click-through.** There's no test suite. Try every mode × direction, the wordlist,
   settings and reset, including the new audio.
 - **More decks.** The user often asks for specific topics.

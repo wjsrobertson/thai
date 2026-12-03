@@ -102,6 +102,26 @@
   --topbar: rgba(19, 16, 13, .82); --backdrop: rgba(0, 0, 0, .6); --shadow: 0 10px 30px rgba(0,0,0,.4);
   --tone-mid: #b3a184; --tone-low: #8fabcc; --tone-falling: #e07a62; --tone-high: #c99bd8; --tone-rising: #a8c271;
 }
+/* E-ink (2026-12-03, the user's request, for a Boox; docs/eink-theme.md): black on white and nothing
+   else, as an e-ink panel's fast modes round greys to black or white and have no colour. One grey,
+   for secondary text only (the user's call: fine "so long as we are aware it may fallback in fast
+   modes", where it reads as black). Right, wrong, selected and playing are told apart by shape: the
+   "E-ink" section at the end of this file. No washes, shadows or translucency. */
+:root[data-theme="eink"] {
+  color-scheme: light;
+  --bg: #ffffff; --bg-glow: #ffffff; --panel: #ffffff; --panel-2: #ffffff; --card-back: #ffffff;
+  --ink: #000000; --muted: #555555; --button-ink: #000000; --accent: #000000; --on-accent: #ffffff;
+  --accent-soft: transparent; --accent-glow: transparent; --press: transparent; --hover: transparent;
+  --good: #000000; --hard: #000000; --again: #000000; --easy: #000000;
+  --danger-line: #000000; --danger-soft: transparent;
+  --border: #000000; --border-strong: #000000; --control-border: #000000;
+  --control: #ffffff; --control-line: #000000; --control-ink: #000000;
+  --topbar: #ffffff; --backdrop: transparent; --shadow: none;
+  --tone-mid: #000000; --tone-low: #000000; --tone-falling: #000000; --tone-high: #000000; --tone-rising: #000000;
+  --cls-mid: #000000; --cls-high: #000000; --cls-low: #000000;
+  /* Hatching: hard black lines, not a grey, so it holds in every refresh mode (a bar's "not yet solid"). */
+  --eink-hatch: repeating-linear-gradient(-45deg, #000 0 1.5px, #fff 1.5px 5px);
+}
 
 * { box-sizing: border-box; }
 
@@ -3792,3 +3812,154 @@ html.dialog-kb .modal.confirm-modal {
 .story-practise { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -2px 0 12px; }
 .story-practise-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin: 0; }
 .story-practise-btn .page-icon { width: 18px; height: 18px; }
+
+/* ---------- E-ink (2026-12-03, the user's request; the plan is docs/eink-theme.md) ----------
+   The theme's colours are on :root[data-theme="eink"] at the top. Every rule here is scoped to it,
+   so the other themes are untouched (the user's call). With black and white only, meaning that was in
+   a colour is in a shape instead, the same few everywhere:
+     right, on, selected, playing   inverted: black, white text (and ✓ on an answer)
+     wrong                          a 3px dashed edge (and ✗)
+     being read aloud, just tapped  a 3px underline, no box (it moves word by word: a thin strip to redraw)
+     a scale (not yet → solid)      empty, dotted, hatched, black; on tiles, edges heavier by step
+   No motion at all (each frame of a fade or slide is a refresh that leaves a ghost), no blur, no
+   shadow, no dimming backdrop; edges 2px where a 1px one would break up on the panel. */
+:root[data-theme="eink"] {
+  --eink-on: var(--ink);    /* an inverted state's fill */
+  --eink-on-ink: var(--bg); /* and its text */
+}
+:root[data-theme="eink"] *, :root[data-theme="eink"] *::before, :root[data-theme="eink"] *::after {
+  animation-duration: .01ms !important;     /* as Reduce Motion's block: they still end, at once */
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-theme="eink"] body { background: var(--bg); }
+:root[data-theme="eink"] .topbar { border-bottom: 2px solid var(--ink); }
+:root[data-theme="eink"] :is(.modal-panel, .toast) { border: 2px solid var(--ink); }
+/* Controls: a 2px edge. */
+:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-link, .pg-slip, .ps-word, .home-link, [class*="close"]) { border-width: 2px; }
+/* Faded things (a used answer, an obsolete letter, a disabled button): a fade is a grey, which the
+   fast modes drop; dotted instead, the text left readable. */
+:root[data-theme="eink"] :is(.learn-pill.dimmed, .dict-letter:disabled, .sp-next:disabled, .reading-entry.unsaved .reading-item-main, .wordtable tbody tr.row-removed td) { opacity: 1; color: var(--muted); border-style: dotted; }
+:root[data-theme="eink"] .alpha-grid .dict-letter.obsolete { opacity: 1; color: var(--muted); }
+
+/* Selected and current: inverted. */
+:root[data-theme="eink"] :is(
+  .tab[aria-selected="true"], .seg-btn[aria-checked="true"], .scope-all.current, .reader-toggle[aria-pressed="true"],
+  .sp-chip[aria-pressed="true"], .letter-tile[aria-pressed="true"], .alpha-part[aria-checked="true"], .tone-syl[aria-pressed="true"],
+  .tw.on, .rw.on, .time-cell.on, .setup-choice[aria-checked="true"], .more-item[aria-current="page"], .setup-tab[aria-current="step"] .setup-tab-n
+) { background: var(--eink-on); border-color: var(--eink-on); color: var(--eink-on-ink); }
+:root[data-theme="eink"] :is(.tab[aria-selected="true"], .more-item[aria-current="page"], .alpha-part[aria-checked="true"]) * { color: inherit; }
+:root[data-theme="eink"] .setup-choice[aria-checked="true"] .setup-choice-mark { background: var(--eink-on-ink); border-color: var(--eink-on-ink); }
+/* Over Settings or More, the phone's bar lights only More (mobile.css): the tab underneath goes plain. */
+:root[data-theme="eink"] :is(html.settings-open, html.more-open) .tab[aria-selected="true"] { background: none; color: var(--button-ink); }
+:root[data-theme="eink"] .tone-table td.on { background: var(--eink-on); color: var(--eink-on-ink); }
+:root[data-theme="eink"] :is(.sp-list-row.on, .reading-item.on, .vocab-row:has(.vocab-row-main.on), .vs-entry:has(.reading-item.on)) { outline: 3px solid var(--ink); outline-offset: -3px; }
+:root[data-theme="eink"] .alpha-set-item[aria-checked="true"] b { text-decoration: underline 3px; text-underline-offset: .25em; }
+:root[data-theme="eink"] .wordtable td.col-thai.on { text-decoration: underline 3px; text-underline-offset: .3em; }
+/* Settings' switches: on is filled black (its knob already moves). */
+:root[data-theme="eink"] .setting-list .setting-row input[type="checkbox"] { border: 2px solid var(--ink); }
+
+/* Playing: the button inverted; spoken text underlined; a playing line in a list or story ruled at its left. */
+:root[data-theme="eink"] :is(.spell-btn, .row-spell, .letter-tile, .write-speak, .tone-cell, .read-aloud, .speak, .row-speak, .pop-actions button).playing {
+  background: var(--eink-on); border-color: var(--eink-on); color: var(--eink-on-ink);
+}
+:root[data-theme="eink"] .say.playing { text-decoration: underline solid 3px; text-decoration-color: var(--ink); }
+:root[data-theme="eink"] :is(.reader-line, .wordtable tbody tr, .pop-en).now-playing { background: none; box-shadow: none; border-left: 4px solid var(--ink); }
+:root[data-theme="eink"] :is(.rw, .ctx-w).speaking { background: none; color: var(--ink); text-decoration: underline solid 3px; text-underline-offset: .3em; }
+/* A part spelt aloud, or just tapped, in the word dialog or on a card: a box drawn round it. */
+:root[data-theme="eink"] :is(.pop-reading, .pop-hit) { background: none; border: 2px solid var(--ink); }
+:root[data-theme="eink"] .pop-hit { animation: none; opacity: 1; }
+:root[data-theme="eink"] .listen-wave i { opacity: 1; background: var(--muted); }
+:root[data-theme="eink"] .listen-wave i.on { background: var(--ink); }
+/* The pulsing Next: still, a heavy edge. */
+:root[data-theme="eink"] .nav-btn.pulse { animation: none; border-width: 3px; font-weight: 700; }
+
+/* Answers. Flashcards' picks (they move on by themselves): right inverted, wrong dashed; a mark on
+   each. Listen's (the user's call, 2026-12-02: not like buttons to press) and Spelling's: an edge, the
+   marks they already have. */
+:root[data-theme="eink"] .learn-pill.correct { background: var(--eink-on); border-color: var(--eink-on); color: var(--eink-on-ink); }
+:root[data-theme="eink"] .learn-pill.wrong { background: var(--bg); border: 3px dashed var(--ink); color: var(--ink); }
+:root[data-theme="eink"] .learn-pill.correct:not(.sp-options .learn-pill)::before { content: "✓ "; font-weight: 700; }
+:root[data-theme="eink"] .learn-pill.wrong:not(.sp-options .learn-pill)::before { content: "✗ "; font-weight: 700; }
+:root[data-theme="eink"] .sp-options .learn-pill.correct { background: var(--bg); border: 3px solid var(--ink); color: var(--ink); }
+:root[data-theme="eink"] .type-field.right .type-box, :root[data-theme="eink"] .sp-type-box.right { border: 3px solid var(--ink); }
+:root[data-theme="eink"] .type-field.wrong .type-box, :root[data-theme="eink"] .sp-type-box.wrong { border: 3px dashed var(--ink); }
+:root[data-theme="eink"] .sp-tile.ok { border: 3px solid var(--ink); }
+:root[data-theme="eink"] .sp-tile.bad { border: 3px dashed var(--ink); }
+:root[data-theme="eink"] .sp-tile.fixed { border-width: 2px; }
+/* A swiped card (Phrases one by one, Vocabulary, Recall): Yes a heavy edge, No a dashed one. */
+:root[data-theme="eink"] :is(.ps-card, .vocab-card).ps-yes, :root[data-theme="eink"] .review-card.ps-yes .face { background: var(--panel); border: 4px solid var(--ink); }
+:root[data-theme="eink"] :is(.ps-card, .vocab-card).ps-no, :root[data-theme="eink"] .review-card.ps-no .face { background: var(--panel); border: 4px dashed var(--ink); }
+/* Recall's grades: their names say which; dashed for Again, so it stands apart. */
+:root[data-theme="eink"] .grade-again { border-style: dashed; }
+:root[data-theme="eink"] .setting-action.danger { border-style: dashed; }
+
+/* Pictures: grey, a touch more contrast, so pale colours aren't lost to the panel's own conversion;
+   no ink edge (Light's way). */
+:root[data-theme="eink"] :is(.letter-pic, .card-pic, .alpha-line-pic) { filter: grayscale(1) contrast(1.15); }
+
+/* Progress. */
+:root[data-theme="eink"] .pg-facts .pg-fact { border: 2px solid var(--ink); }
+:root[data-theme="eink"] .pg-area, :root[data-theme="eink"] .pg-area.pg-good { fill: none; }
+:root[data-theme="eink"] .pg-line { stroke-width: 3; }
+:root[data-theme="eink"] .pg-fig .pg-gl { stroke: var(--muted); }
+:root[data-theme="eink"] .pg-hundred i { background: var(--bg); border: 1.5px solid var(--ink); }
+:root[data-theme="eink"] :is(.pg-hundred, .pg-key) i.mine { background: var(--ink); }
+:root[data-theme="eink"] :is(.pg-hundred, .pg-key) i.more { background: var(--eink-hatch); }
+:root[data-theme="eink"] .pg-key i { border: 1.5px solid var(--ink); }
+/* The calendar: a dot a day, bigger the more done (the user's call: greys don't survive fast modes). */
+:root[data-theme="eink"] .pg-cal-grid i, :root[data-theme="eink"] .pg-legend i { background: radial-gradient(circle, var(--ink) var(--dot, 0%), transparent calc(var(--dot, 0%) + .5px)); border: 1px solid var(--ink); }
+:root[data-theme="eink"] .pg-l0 { background: none !important; }
+:root[data-theme="eink"] .pg-l1 { --dot: 18%; }
+:root[data-theme="eink"] .pg-l2 { --dot: 32%; }
+:root[data-theme="eink"] .pg-l3 { --dot: 46%; }
+:root[data-theme="eink"] .pg-l4 { --dot: 0%; background: var(--ink) !important; }
+:root[data-theme="eink"] .pg-cal-grid i.today { outline: 3px solid var(--ink); outline-offset: 1px; }
+:root[data-theme="eink"] .pg-up { font-weight: 700; }
+/* Where the time went: six parts can't be told apart in black, so no bar; the key says it, with minutes. */
+:root[data-theme="eink"] .pg-mix { display: none; }
+:root[data-theme="eink"] .pg-mix + .pg-keys { margin-top: 14px; }
+:root[data-theme="eink"] .pg-mix + .pg-keys i { display: none; }
+/* The strength scale: not yet, learning, young, solid. Bars white, dotted, hatched, black; the
+   Alphabet's tiles, which have a letter on them, by their edges, black when solid. */
+:root[data-theme="eink"] .pg-stack { border: 2px solid var(--ink); }
+:root[data-theme="eink"] .pg-stack .pg-s0, :root[data-theme="eink"] .pg-keys i.pg-s0 { background: var(--bg); color: var(--ink); }
+:root[data-theme="eink"] .pg-stack .pg-s1, :root[data-theme="eink"] .pg-keys i.pg-s1 { background: radial-gradient(circle, #000 1.2px, transparent 1.6px) 0 0 / 5px 5px, var(--bg); }
+:root[data-theme="eink"] .pg-stack .pg-s2, :root[data-theme="eink"] .pg-keys i.pg-s2 { background: var(--eink-hatch); }
+:root[data-theme="eink"] .pg-stack .pg-s3, :root[data-theme="eink"] .pg-keys i.pg-s3 { background: var(--ink); color: var(--bg); }
+:root[data-theme="eink"] .pg-stack :is(.pg-s1, .pg-s2) { color: transparent; } /* a count on dots or hatching won't read; the key and the line above give them */
+:root[data-theme="eink"] .pg-stack div + div { border-left: 2px solid var(--ink); }
+:root[data-theme="eink"] .pg-keys i { width: 14px; height: 14px; outline: 1.5px solid var(--ink); }
+:root[data-theme="eink"] .pg-tiles button { border: 1px solid var(--ink); background: var(--bg); color: var(--ink); }
+:root[data-theme="eink"] .pg-tiles .pg-s1 { border: 2px dashed var(--ink); background: var(--bg); }
+:root[data-theme="eink"] .pg-tiles .pg-s2 { border: 3.5px solid var(--ink); background: var(--bg); }
+:root[data-theme="eink"] .pg-tiles .pg-s3 { border: 2px solid var(--ink); background: var(--ink); color: var(--bg); }
+:root[data-theme="eink"] .pg-tiles + .pg-keys i.pg-s1 { background: var(--bg); outline: 2px dashed var(--ink); }
+:root[data-theme="eink"] .pg-tiles + .pg-keys i.pg-s2 { background: var(--bg); outline: 3.5px solid var(--ink); outline-offset: -2px; }
+/* A story's lines (Listen, Build): to do an outline, done black, the one you're on taller. */
+:root[data-theme="eink"] .sp-dot::before { height: 8px; background: var(--bg); border: 1.5px solid var(--ink); }
+:root[data-theme="eink"] .sp-dot.done::before { background: var(--ink); }
+:root[data-theme="eink"] .sp-dot.now::before { height: 14px; }
+/* Answers as dots: right filled, wrong hollow. */
+:root[data-theme="eink"] .pg-dots i { width: 10px; height: 10px; }
+:root[data-theme="eink"] .pg-dots i.x { background: var(--bg); border: 2px solid var(--ink); }
+/* The tones' bars: one black bar each (the names say which). */
+:root[data-theme="eink"] .pg-bar { border: 1.5px solid var(--ink); background: var(--bg); }
+
+/* Vocabulary's bands: known black, not known hatched. Deck rows' bars, black in an outline. */
+:root[data-theme="eink"] .vocab-bar { height: 10px; border: 1.5px solid var(--ink); background: var(--bg); }
+:root[data-theme="eink"] .vocab-bar-no { background: var(--eink-hatch); }
+:root[data-theme="eink"] .deck-row-bar { border-color: var(--ink); }
+/* Time: the night's hours with a heavy rule under them, and dashed on the clock's rim; the day's plain. */
+:root[data-theme="eink"] .time-cell { border: 1px solid var(--ink); background: var(--bg); }
+:root[data-theme="eink"] .time-cell:is(.period-tii, .period-thum, .period-midnight) { border-bottom: 6px solid var(--ink); }
+:root[data-theme="eink"] .time-cell.on { background: var(--eink-on); color: var(--eink-on-ink); }
+:root[data-theme="eink"] .clock-rim { opacity: 1; stroke: var(--bg); }
+:root[data-theme="eink"] .clock-rim:is(.period-tii, .period-thum, .period-midnight) { stroke: var(--ink); stroke-dasharray: 3 3; }
+:root[data-theme="eink"] .clock-rim.on { stroke: var(--ink); stroke-dasharray: none; }
+:root[data-theme="eink"] .clock-hand.minute { stroke-width: 3; }

@@ -1014,9 +1014,12 @@ function migrateCardRenames() {
   saveStore(store);
 }
 
-// Smooth scrolling, unless the device asks for reduced motion (2026-10-13).
+// Smooth scrolling, unless the device asks for reduced motion (2026-10-13), or the E-ink theme's on
+// (2026-12-03: on e-ink each frame of a move is a refresh that leaves a ghost; docs/eink-theme.md).
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
-const SCROLL_BEHAVIOR = () => (REDUCED_MOTION.matches ? 'auto' : 'smooth');
+const EINK = () => document.documentElement.dataset.theme === 'eink';
+const STILL = () => REDUCED_MOTION.matches || EINK();
+const SCROLL_BEHAVIOR = () => (STILL() ? 'auto' : 'smooth');
 
 // iOS Safari applies :active (the pressed tint, styles.css) only on pages with a touchstart listener.
 document.addEventListener('touchstart', () => {}, { passive: true });
@@ -3575,29 +3578,42 @@ function drawWritePad() {
   const at = writeCarrierAt(ch);
   const details = els.writeName.querySelector('.alpha-line-more');
   if (details) details.style.visibility = memory && !write.result ? 'hidden' : ''; // From memory: once checked
+  // E-ink (2026-12-03, docs/eink-theme.md): a faint fill is a grey, which a fast refresh drops or
+  // dithers, so the letter is drawn as its outline instead, and the carrier's outline dashed.
+  const eink = EINK();
+  const ghost = (c, text, gx, gy, carrier) => {
+    if (!eink) return c.fillText(text, gx, gy);
+    c.save();
+    c.globalAlpha = 1;
+    c.strokeStyle = ink;
+    c.lineWidth = carrier ? 1.5 : 2;
+    c.setLineDash(carrier ? [3, 4] : []);
+    c.strokeText(text, gx, gy);
+    c.restore();
+  };
   x.fillStyle = ink;
   const p = placeGlyph(x, ch, W);
   if (at < 0) {
     x.globalAlpha = memory ? (write.result ? 0.35 : 0) : 0.3;
-    x.fillText(ch, p.x, p.y);
+    if (x.globalAlpha) ghost(x, ch, p.x, p.y);
   } else if (!memory || write.result) { // From memory: the อ alone until checked
     x.globalAlpha = 0.1;
-    x.fillText(ch, p.x, p.y);
+    ghost(x, ch, p.x, p.y, true);
     const part = document.createElement('canvas');
     part.width = part.height = Math.round(W * dpr);
     const px = part.getContext('2d');
     px.setTransform(dpr, 0, 0, dpr, 0, 0);
     px.fillStyle = ink;
     const q = placeGlyph(px, ch, W);
-    px.fillText(ch, q.x, q.y);
+    ghost(px, ch, q.x, q.y);
     eraseCarrier(px, ch, at, q);
     x.setTransform(1, 0, 0, 1, 0, 0);
-    x.globalAlpha = 0.3;
+    x.globalAlpha = eink ? 1 : 0.3;
     x.drawImage(part, Math.round(ox * dpr), Math.round(oy * dpr));
     toSquare();
   } else {
     x.globalAlpha = 0.1;
-    x.fillText(WRITE_CARRIER, p.x + x.measureText(ch.slice(0, at)).width, p.y);
+    ghost(x, WRITE_CARRIER, p.x + x.measureText(ch.slice(0, at)).width, p.y, true);
   }
   x.globalAlpha = 1;
   // After a Check that fell short: what the line missed, red (tracing).
@@ -3606,9 +3622,16 @@ function drawWritePad() {
     m.width = m.height = WRITE_N;
     const mx = m.getContext('2d');
     const img = mx.createImageData(WRITE_N, WRITE_N);
-    write.result.missed.forEach((v, i) => { if (v) img.data.set([224, 68, 58, 230], i * 4); });
+    // E-ink: hatched black, not red, unsmoothed so the lines stay crisp (the line drawn is solid).
+    const hatched = (i) => ((i % WRITE_N) + Math.floor(i / WRITE_N)) % 6 < 2;
+    write.result.missed.forEach((v, i) => {
+      if (v && !eink) img.data.set([224, 68, 58, 230], i * 4);
+      else if (v && hatched(i)) img.data.set([0, 0, 0, 255], i * 4);
+    });
     mx.putImageData(img, 0, 0);
+    x.imageSmoothingEnabled = !eink;
     x.drawImage(m, 0, 0, W, W);
+    x.imageSmoothingEnabled = true;
   }
   canvas.dataset.head = shape.head ? shape.head.map(Math.round).join(',') : ''; // where the head is, at WRITE_N (for tests)
   // Where to start (tracing).
@@ -3616,7 +3639,11 @@ function drawWritePad() {
     x.fillStyle = '#3c9d61';
     x.beginPath();
     x.arc(shape.head[0] * W / WRITE_N, shape.head[1] * W / WRITE_N, Math.max(6, W * 0.022), 0, Math.PI * 2);
-    x.fill();
+    if (eink) { // a black ring: the green would be a mid-grey
+      x.strokeStyle = ink;
+      x.lineWidth = 3;
+      x.stroke();
+    } else x.fill();
   }
   // Your line.
   x.strokeStyle = css.getPropertyValue('--accent').trim() || '#f7b733';
@@ -3628,7 +3655,7 @@ function drawWritePad() {
       : memory && alphaSetNow() === 'vowels' ? (at >= 0 ? 'Write this vowel round the faint อ' : 'Write this vowel')
       : memory && alphaSetNow() === 'tones' ? 'Write this tone mark on the faint อ'
       : memory ? 'Write the letter for this picture'
-      : shape.head ? 'Trace it, starting at the green dot'
+      : shape.head ? `Trace it, starting at the ${eink ? 'ring' : 'green dot'}`
       : alphaSetNow() === 'tones' ? 'Trace the tone mark'
       : at >= 0 ? 'Trace the vowel round the faint อ'
       : alphaSetNow() === 'vowels' ? 'Trace the vowel' : 'Trace the letter';
@@ -3695,7 +3722,8 @@ async function checkWrite() {
   } else {
     pass = score.on >= WRITE_PASS.onLetter && score.cov >= WRITE_PASS.covered;
     const missed = score.cov < WRITE_PASS.covered, off = score.on < WRITE_PASS.onLetter;
-    text = pass ? '✓ Well done' : missed && off ? 'Trace the red parts; keep to the letter' : missed ? 'Trace the red parts too' : 'Keep your line on the letter';
+    const red = EINK() ? 'hatched' : 'red'; // E-ink draws them hatched (renderWrite)
+    text = pass ? '✓ Well done' : missed && off ? `Trace the ${red} parts; keep to the letter` : missed ? `Trace the ${red} parts too` : 'Keep your line on the letter';
   }
   write.result = { pass, missed: score.missed, on: score.on, cov: score.cov, f1: score.f1 };
   bumpDay('w', pass); // Progress
@@ -4548,7 +4576,7 @@ function applyTextSize() {
 // no attribute). The status-bar colour (meta theme-color) follows the page. index.html applies the
 // saved theme before first paint. Anything else saved (Dim, Sepia and "Match device" were removed)
 // shows as Dark.
-const THEMES = ['dark', 'charcoal', 'light', 'night', 'black'];
+const THEMES = ['dark', 'charcoal', 'light', 'night', 'black', 'eink'];
 function applyTheme() {
   let theme = getSettings().theme;
   if (!THEMES.includes(theme)) theme = 'dark';
@@ -12200,7 +12228,7 @@ function progressSlips() {
   const go = pEl('button', 'pg-btn', `Practise these ${list.length}`);
   go.type = 'button';
   go.addEventListener('click', () => practiseSlips(list.map((e) => e.key)));
-  p.append(pEl('p', 'pg-note', list.some((e) => e.h) ? 'The last answers for each, oldest first: green right, red missed.' : 'How often each was missed on Flashcards.'), go);
+  p.append(pEl('p', 'pg-note', list.some((e) => e.h) ? (EINK() ? 'The last answers for each, oldest first: filled right, hollow missed.' : 'The last answers for each, oldest first: green right, red missed.') : 'How often each was missed on Flashcards.'), go);
   return p;
 }
 // Them on Flashcards, as a set of their own (try:slipping), as Try next's are.
@@ -13590,7 +13618,6 @@ function bindCardSwipe() {
   const card = els.card;
   let from = null;
   let dx = 0;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   // Recognition and Type swipe too (2026-11-28, the user's pick): left skips the card, unanswered,
   // to the next (advance, as an answer does; it comes round again in its pass); right goes back to the
   // card before as it was left (streamBack, the same day), or springs back at the stream's start.
@@ -13610,7 +13637,7 @@ function bindCardSwipe() {
       card.setPointerCapture(e.pointerId);
       card.classList.add('swiping');
     }
-    card.style.transform = `translateX(${dx}px)`;
+    if (!EINK()) card.style.transform = `translateX(${dx}px)`; // E-ink: the card stays put, not redrawn at every step
   });
   const end = (e) => {
     if (!from || e.pointerId !== from.id) return;
@@ -13634,7 +13661,7 @@ function bindCardSwipe() {
       else streamBack();
     } else if (next) goNext();
     else goPrev();
-    if (still.matches) {
+    if (STILL()) {
       card.style.transform = '';
       return;
     }
@@ -13658,7 +13685,6 @@ function bindCardSwipe() {
 function bindYesNoSwipe(card, { can, answer, alive = can }) {
   let from = null;
   let dx = 0;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   card.addEventListener('pointerdown', (e) => {
     if (!can() || e.button !== 0) return;
     from = { x: e.clientX, y: e.clientY, id: e.pointerId, across: false };
@@ -13674,7 +13700,7 @@ function bindYesNoSwipe(card, { can, answer, alive = can }) {
       card.setPointerCapture(e.pointerId);
       card.classList.add('swiping'); // no easing while it follows the finger (Cards' .card has one)
     }
-    card.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`;
+    if (!EINK()) card.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; // E-ink: still; its edge says Yes or No
     card.classList.toggle('ps-yes', dx > PS_SWIPE);
     card.classList.toggle('ps-no', dx < -PS_SWIPE);
   });
@@ -13691,7 +13717,7 @@ function bindYesNoSwipe(card, { can, answer, alive = can }) {
       return;
     }
     const yes = dx > 0;
-    if (still.matches) return answer(yes);
+    if (STILL()) return answer(yes);
     card.classList.add('ps-going');
     card.style.transform = `translateX(${yes ? '120%' : '-120%'}) rotate(${yes ? 12 : -12}deg)`;
     setTimeout(() => { if (alive()) answer(yes); }, 180);

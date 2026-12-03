@@ -1,6 +1,17 @@
 # An E-ink theme: research and plan
 
-Written 2026-12-03, for discussion; nothing is built yet. The user asked: "investigate how you'd
+Written 2026-12-03, for discussion, and **built the same day** (see "Storage and settings" → E-ink in
+docs/implementation-notes.md for what was done; the decisions are below). The rest is the plan as written.
+
+**Decided (the user, 2026-12-03):**
+- light only;
+- #555 for secondary text, knowing the fast modes make it black;
+- the calendar as dots, not greys;
+- right answers and the rest to my judgement: Flashcards' right pick is inverted, Listen's has a
+  solid edge (it was made deliberately not to look like a button).
+
+The Boox is an old one, about 10", and still in a box; browser age isn't to hold this up ("if anything
+doesn't work for me we can cleanup later"). The user asked: "investigate how you'd
 make your best version of a b&w e-ink theme". It would be a sixth theme, picked by hand in
 Settings → Display → Theme, and tested on an old Boox.
 
