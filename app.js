@@ -15382,8 +15382,10 @@ function openSync(mode) {
   if (mode === 'show') {
     els.syncTitle.textContent = 'Link a device';
     els.syncWords.textContent = k.words.join(' ');
-    // Watched while it's open: the other device, once it's scanned this, shows up within seconds.
-    setPreferences({ syncShown: true });
+    // Watched while it's open: the other device, once it's scanned this, shows up within seconds. And
+    // "here" posted, so the other can tell it has the right code before it sends anything.
+    setPreferences({ syncShown: Date.now() });
+    syncKeys().then(async (keys) => Nostr.publishAll([await Nostr.hereEvent(deviceId(), deviceLabel(), keys)])).catch((e) => console.warn('No "here" sent:', e));
     const seen = Object.keys(getPreferences().syncSeen || {}).length;
     syncOpen.poll = setInterval(async () => {
       await syncNow();
@@ -15458,20 +15460,44 @@ async function checkTypedKey() {
         : words.length ? `${words.length} of six words.` : '';
 }
 
-// Link: this device takes the code typed or scanned. Which device's code two use doesn't matter (each
-// sends all it has and merges the other's), so taking another's needs no asking.
+// Link: this device takes the code typed or scanned, once it's found another device under it: the
+// "here" a device posts while showing its code, or a linked device's snapshot (2026-12-03, the user's
+// call). So a slip that still makes six good words links to nothing and sends nothing. Which device's
+// code two share doesn't matter (each sends all it has and merges the other's), so taking another's
+// needs no asking.
 async function useTypedKey() {
   const list = await Sync.loadWordlist();
   const { words, ok } = Sync.readWords(els.syncInput.value, list);
   if (!ok) return;
+  els.syncUse.disabled = true;
+  els.syncInputNote.textContent = 'Looking for the other device…';
+  let found;
+  try {
+    const keys = await Nostr.keysFrom(words);
+    const { events, reached } = await Nostr.fetchAll(keys);
+    if (!reached) throw new Error('no relay answered');
+    found = await Nostr.othersFrom(events, keys, await keys.tag(deviceId()));
+  } catch (e) {
+    console.warn('Linking failed:', e);
+    if (syncOpen?.mode === 'join') {
+      els.syncInputNote.textContent = "Couldn't reach the sync servers. Try again.";
+      els.syncUse.disabled = false;
+    }
+    return;
+  }
+  if (syncOpen?.mode !== 'join') return; // closed while it looked
+  if (!found.length) {
+    els.syncInputNote.textContent = 'No device found with that code. Check the words, and that the other device is showing its code.';
+    els.syncUse.disabled = false;
+    return;
+  }
   if (syncKey()?.words.join(' ') !== words.join(' ')) {
-    els.syncUse.disabled = true;
     setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
   }
   setPreferences({ syncLinked: true });
   closeSync();
   renderSyncRow();
-  toast('Linked', { tone: 'good' });
+  toast(`Linked with ${found[0].name}`, { tone: 'good' });
   syncNow({ manual: true });
   // The other device sends its own once it sees this one's (within seconds, while its code is shown):
   // look again shortly, rather than in a few minutes.
@@ -15579,19 +15605,25 @@ function stopScan(note = '') {
 
 // ---------- sync (Settings → Sync, 2026-12-03; docs/backup.md "Sync"; nostr.js) ----------
 // Each linked device publishes its whole state, encrypted, to a few public Nostr relays, and merges in
-// the others' (backup.js: safe in any order and to repeat). Nothing goes out until devices are linked:
-// this one scanned another's code, or another's state turned up under ours (prefs.syncLinked). Till
-// then a device that has shown its code (prefs.syncShown) only looks. Settings stay each device's own.
+// the others' (backup.js: safe in any order and to repeat). No progress goes out until devices are
+// linked: this one scanned another's code and found a device under it, or another's state turned up
+// under ours (prefs.syncLinked). Till then a device that has shown its code (prefs.syncShown, when)
+// only posts "here" while showing it, and looks for a day. Settings stay each device's own.
 // prefs: syncAt (last sync), syncFailed, syncSeen (each other device: { name, at }), syncPushed (what
 // was sent last, so an unchanged state isn't sent again).
 const SYNC_EVERY = 3 * MINUTE;
 const syncState = { busy: null, keys: null, keysFor: '' };
 const syncLinked = () => !!getPreferences().syncLinked;
 
+// On launch: sync if linked, or look if this device showed its code within the day (after that it
+// stops looking: the user's call, 2026-12-03). The timer runs from launch, so a device linked later in
+// the session syncs on it too.
+const SYNC_LOOK_FOR = DAY;
 function startSyncing() {
-  if (!syncKey() || !(getPreferences().syncLinked || getPreferences().syncShown)) return;
-  syncNow();
   setInterval(() => { if (!document.hidden && syncLinked()) syncNow(); }, SYNC_EVERY);
+  const p = getPreferences();
+  const looking = typeof p.syncShown === 'number' && Date.now() - p.syncShown < SYNC_LOOK_FOR;
+  if (syncKey() && (p.syncLinked || looking)) syncNow();
 }
 
 async function syncKeys() {

@@ -3618,14 +3618,25 @@ docs/backup.md "Sync": snapshots first.
     Each of these took and gave back 30 KB events from a new key on 2026-12-03 (damus once refused
     a burst, then took them). relay.nostr.band and snort.social didn't answer, and offchain.pub
     refuses big events from a key it doesn't know.
-- **When (app.js, "sync"):** nothing goes out until linked. A device is linked when it has scanned
-  another's code, or when another's state has turned up under its own (`prefs.syncLinked`).
-  - **Show our code** marks the device as looking (`prefs.syncShown`). While the dialog is open it
-    syncs every 4 s, and closes with "Linked with …" when a new device appears.
-  - **Link** (after scanning) syncs at once, then again at 12, 30 and 60 s, for the other device's
-    reply.
+- **When (app.js, "sync"):** nothing of a device's progress goes out until both sides have shown they
+  share the code. The user caught the first version's "nothing leaves a device until linked" as
+  untrue, and asked for both of these fixes:
+  - **"Here":** while **Show our code** is open, the device posts one small sealed event
+    (`d` = `<base>:here`: its name and the time, `Nostr.hereEvent`).
+  - **Link checks first.** After scanning or typing, it fetches under the code and links only if
+    another device is there: a "here", or a linked device's snapshot (`Nostr.othersFrom`).
+    - Otherwise: "No device found with that code. Check the words, and that the other device is
+      showing its code." Nothing is saved, linked or sent.
+    - A slip that still makes six good words lands here.
+    - Linked: "Linked with …", a sync at once, then again at 12, 30 and 60 s, for the other's reply.
+  - **The showing device** syncs every 4 s while the dialog is open (fetching only: it sends nothing
+    till linked), and closes with "Linked with …" when the other appears.
+    - `prefs.syncShown` is when it was last shown. Launches within a day of that look once; after a
+      day they stop.
   - **Once linked:** on launch, every 3 minutes while visible, on leaving the app, on coming back
-    after a minute or more, and on **Sync now**.
+    after a minute or more, and on **Sync now**. The 3-minute timer now runs from launch; it used to
+    start only for a device already linked then.
+  - **Before Show or Scan,** the app opens no connection to any relay.
 - **A sync (`runSync`):**
   1. Fetch, and merge each other device's snapshot with `Backup.mergeInto`. Settings and prefs stay
      this device's own.
@@ -3648,8 +3659,11 @@ docs/backup.md "Sync": snapshots first.
   (`learnthai-shots-out/nostr_probe.py`, `relay_probe.py`, `sync_e2e_probe.py`):
   - a 99 KB snapshot (4 chunks) published, read back from 5 of the 6 relays, and decrypted exactly;
   - two browsers with different lists, cards and days sent nothing before linking;
-  - after typing the words, the showing browser closed its dialog in 6 s ("Linked with Chrome on
-    Linux");
+  - neither browser opened a connection to a relay before Show or Scan;
+  - a slip in the words gave "No device found", with nothing linked or sent;
+  - after typing the right words, the scanning browser found only the showing one's "here" and
+    linked, and the showing browser closed its dialog in 7 s ("Linked with Chrome on Linux");
+  - a launch with a code shown 2 days ago opened no connection, and one shown an hour ago did;
   - each ended with both lists, both cards and both browsers' days, and its own theme;
   - a later change on one reached the other with Sync now;
   - no script errors.

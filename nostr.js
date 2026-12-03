@@ -113,6 +113,36 @@ export async function snapshotsFrom(events, keys, mine) {
   return out;
 }
 
+// A device showing its code says it's there (2026-12-03, the user's call: nothing of a device's
+// progress goes out till both sides have shown they share the code). One small replaceable event,
+// `d` = `<base>:here`, its content sealed: the device's name and when. A device scanning the code
+// links only once it finds this, or another device's snapshot, under the code's keys.
+export async function hereEvent(deviceId, name, keys, now = Date.now()) {
+  const base = await keys.tag(deviceId);
+  const content = await seal(JSON.stringify({ here: 1, name, at: now }), keys.aes);
+  return signEvent({ kind: KIND, created_at: Math.floor(now / 1000), content, tags: [['d', `${base}:here`]] }, keys);
+}
+
+// The other devices under these keys, from their "here" events and whole snapshots: [{ base, name }].
+export async function othersFrom(events, keys, mine) {
+  const out = new Map();
+  for (const e of events) {
+    const d = e.tags.find((t) => t[0] === 'd')?.[1] || '';
+    const [base, part] = d.split(':');
+    if (part !== 'here' || base === mine || out.has(base)) continue;
+    try {
+      out.set(base, { base, name: JSON.parse(await open(e.content, keys.aes)).name || 'another device' });
+    } catch { /* not sealed with this code: not one of ours */ }
+  }
+  for (const snap of await snapshotsFrom(events, keys, mine)) {
+    if (out.has(snap.base)) continue;
+    let name = 'another device';
+    try { name = JSON.parse(snap.text).device?.name || name; } catch { /* still a device */ }
+    out.set(snap.base, { base: snap.base, name });
+  }
+  return [...out.values()];
+}
+
 // ---------- relays (NIP-01 over WebSocket) ----------
 
 // One relay's events for a filter, till it says it has sent them all (EOSE) or `ms` pass.
