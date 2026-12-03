@@ -513,6 +513,19 @@
         </div>
         <div class="modal-body settings" id="settings-section">
 
+      <!-- Mute at the top of Settings, above the sections, a panel of its own (2026-12-03, the user: "important
+           enough to be lifted into the main Settings page, above everything else"; first in Audio till then,
+           2026-10-17: somewhere quiet, or music on the phone). Not on a section's page. -->
+      <div class="setting-list settings-top">
+        <div class="setting-group" data-search="mute muted silent silence quiet sound off volume music no audio">
+          <label class="setting-row">
+            <span class="setting-label">Mute</span>
+            <input type="checkbox" id="setting-muted" />
+            <span class="setting-help">No sound at all: for somewhere quiet, or with music playing.</span>
+          </label>
+        </div>
+      </div>
+
       <!-- Each category's line icon (2026-10-12, the user's request): Topics, Reading and Flashcards
            are the pages' icons, Audio the speaker; Display a T, App a phone, Reset an undo arrow;
            Sync two turning arrows, About an i in a circle (2026-12-03). -->
@@ -575,14 +588,6 @@
         </div>
         <p class="setting-list-head">Audio</p>
         <div class="setting-list">
-          <!-- Mute first (2026-10-17, the user's request): somewhere quiet, or music on the phone. -->
-          <div class="setting-group" data-search="mute muted silent silence quiet sound off volume music no audio">
-            <label class="setting-row">
-              <span class="setting-label">Mute</span>
-              <input type="checkbox" id="setting-muted" />
-              <span class="setting-help">No sound at all: for somewhere quiet, or with music playing.</span>
-            </label>
-          </div>
           <div class="setting-group" data-search="voice audio source thai english samples recorded mp3 browser tts text to speech speech synthesis">
             <label class="setting-row">
               <span class="setting-label">Voice</span>

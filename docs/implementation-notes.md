@@ -3878,6 +3878,13 @@ global menu should stay".
   Writing, App, Sync, About. Checked (`settings_lists_cards_probe.py`, 390×844): the page in that order;
   "repeats" shows Lists, Read all, Repeats; "retention" shows Flashcards, its note, Scheduling, Desired
   retention; "order" shows both parts, each with its own; no script errors.
+- **Mute at the top** (the same day, the user: "The mute setting in Audio is important enough to be
+  lifted into the main Settings page, above everything else"): a panel of its own (`.settings-top`, a
+  `.setting-list`) above the sections' rows, under the search; out of Audio, which now starts at Voice.
+  Not on a section's page. A search shows it only for a match ("mute", "sound", "quiet"…), as any list.
+  The muted notice reads "Muted: Settings → Mute". Checked (`settings_mute_top_probe.py`, 390×664 and
+  1280×800): the panel above the rows (80–176, rows from 192 on the phone), flipping it mutes, gone on
+  Display & Audio's page, "mute" shows only it, "theme" hides it; no script errors.
 - The accordion and its scroll of an opened section's title to the top (`scrollCatToTop`, earlier the
   same day) went with it.
 - **Swipe back** (the same day, the user: "add the left swipe to go back"; `bindSettingsSwipe`): a drag to
