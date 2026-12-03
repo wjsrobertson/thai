@@ -304,11 +304,14 @@ Steps 1–2 are the core and can be checked before any UI. Step 1 is worth doing
 
 ## The sync key (planned 2026-12-03)
 
-- **Made, not chosen.** The first device makes a random 256-bit secret (`crypto.getRandomValues`). It
-  derives (HKDF) an AES-256-GCM key, to encrypt what goes to relays, and the Nostr key pair that
-  signs it.
-- **Carried by QR code.** The secret is about 45 characters, a small QR code
-  (`learnthai-sync:1:<base64url>`).
+- **Made, not chosen.** The first device picks six words at random from EFF's large Diceware list
+  (7,776 words, about 77 bits; the user's pick, 2026-12-03, over BIP-39's 12 or 24: "this isn't
+  crypto level security requirements").
+  - They're stretched by PBKDF2-SHA-256 (600,000 rounds), so each guess against what's on the relays
+    costs real time.
+  - The result derives (HKDF) an AES-256-GCM key, to encrypt what goes to relays, and the Nostr key
+    pair that signs it.
+- **Carried by QR code.** The six words make a small QR code (`learnthai-sync:1:crumpet-oyster-…`).
   - One device shows it (Settings → Sync → Show this device's key), only on a tap, as it's the whole
     of the access.
   - The other scans it in the app: the camera through `getUserMedia`, decoded by `BarcodeDetector`
@@ -318,14 +321,15 @@ Steps 1–2 are the core and can be checked before any UI. Step 1 is worth doing
     separate from the Home Screen app's.
 - **Either way round.** Whichever device has a camera scans. Most Boox readers have none, so the Boox
   shows the code and the phone scans it.
-- **The fallback:** the same secret as words, 24 from a fixed list of 2,048 (as BIP-39), typed on the
-  other device. That's nothing to make up or remember, just copy once. Camera refused, or not there,
-  offers it.
+- **The fallback:** the same six words, typed on the other device: nothing to make up or remember,
+  just copy once. Camera refused, or not there, offers it.
+  - Typing is forgiving: case and spaces don't matter, and each word is checked against the list as
+    it's typed.
 - **Files stay readable.** Exports aren't encrypted with the key: a file is the backup for when every
   device, and so the key, is lost.
 - **Needs (third-party code, to vendor into the repo and ask about first):**
   - a QR encoder (about 20 KB);
   - a QR decoder for browsers without `BarcodeDetector` (about 130 KB, loaded only to scan);
   - secp256k1 signing for Nostr (WebCrypto hasn't that curve, about 20 KB);
-  - the 2,048-word list.
+  - EFF's large wordlist (CC BY 3.0, credited in Settings → About).
 
