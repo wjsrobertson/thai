@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0f1115" />
   <script>
     // The theme before anything is drawn, so a light theme never flashes dark first.
-    // app.js applyTheme() keeps it up to date (Settings → Display → Theme).
+    // app.js applyTheme() keeps it up to date (Settings → Theme).
     (function () {
       try {
         var saved = JSON.parse(localStorage.getItem('learnthai:v1'));
@@ -513,13 +513,41 @@
 
       <!-- Mute at the top of Settings, above the sections, a panel of its own (2026-12-03, the user: "important
            enough to be lifted into the main Settings page, above everything else"; first in Audio till then,
-           2026-10-17: somewhere quiet, or music on the phone). Not on a section's page. -->
+           2026-10-17: somewhere quiet, or music on the phone). Not on a section's page. Theme and Text size
+           under it, out of Display (the same day, the user: they "deserve to be lifted to the main settings
+           page, underneath Mute"), and Mute's and Text size's lines of help gone ("No sound at all: for
+           somewhere quiet, or with music playing.", "Text across the app."; the user's call). -->
       <div class="setting-list settings-top">
         <div class="setting-group" data-search="mute muted silent silence quiet sound off volume music no audio">
           <label class="setting-row">
             <span class="setting-label">Mute</span>
             <input type="checkbox" id="setting-muted" />
-            <span class="setting-help">No sound at all: for somewhere quiet, or with music playing.</span>
+          </label>
+        </div>
+        <div class="setting-group" data-search="theme colour color dark charcoal grey gray light night black oled mode appearance eyes contrast eink e-ink paper kindle boox kobo">
+          <label class="setting-row">
+            <span class="setting-label">Theme</span>
+            <select id="setting-theme">
+              <!-- Darkest to lightest (the user's call, 2026-10-13). -->
+              <option value="black">Black (highest contrast)</option>
+              <option value="night">Night (warm, for bedtime)</option>
+              <option value="dark">Dark (high contrast)</option>
+              <option value="charcoal">Charcoal (easiest on the eyes)</option>
+              <option value="light">Light (best in daylight)</option>
+              <option value="eink">E-ink (black and white, for e-readers)</option>
+            </select>
+          </label>
+        </div>
+        <div class="setting-group" data-search="text size font larger smaller bigger zoom read">
+          <label class="setting-row">
+            <span class="setting-label">Text size</span>
+            <select id="setting-text-size">
+              <option value="-2">Smallest</option>
+              <option value="-1">Smaller</option>
+              <option value="0">Medium</option>
+              <option value="1" selected>Larger (default)</option>
+              <option value="2">Largest</option>
+            </select>
           </label>
         </div>
       </div>
@@ -536,20 +564,6 @@
         <!-- A list (2026-10-12, the user's call, trying it on Display and Reading first): one panel, a
              row a setting with its value on the right, a line of help at most. See .setting-list. -->
         <div class="setting-list">
-          <div class="setting-group" data-search="theme colour color dark charcoal grey gray light night black oled mode appearance eyes contrast eink e-ink paper kindle boox kobo">
-            <label class="setting-row">
-              <span class="setting-label">Theme</span>
-              <select id="setting-theme">
-                <!-- Darkest to lightest (the user's call, 2026-10-13). -->
-                <option value="black">Black (highest contrast)</option>
-                <option value="night">Night (warm, for bedtime)</option>
-                <option value="dark">Dark (high contrast)</option>
-                <option value="charcoal">Charcoal (easiest on the eyes)</option>
-                <option value="light">Light (best in daylight)</option>
-                <option value="eink">E-ink (black and white, for e-readers)</option>
-              </select>
-            </label>
-          </div>
           <div class="setting-group" data-search="thai font typeface looped loopless loops curly modern traditional script letters style">
             <label class="setting-row">
               <span class="setting-label">Thai font</span>
@@ -558,19 +572,6 @@
                 <option value="loopless">Loopless (modern)</option>
               </select>
               <span class="setting-help">Looped is the style of books and signs, loopless of ads and screens. Worth reading both.</span>
-            </label>
-          </div>
-          <div class="setting-group" data-search="text size font larger smaller bigger zoom read">
-            <label class="setting-row">
-              <span class="setting-label">Text size</span>
-              <select id="setting-text-size">
-                <option value="-2">Smallest</option>
-                <option value="-1">Smaller</option>
-                <option value="0">Medium</option>
-                <option value="1" selected>Larger (default)</option>
-                <option value="2">Largest</option>
-              </select>
-              <span class="setting-help">Text across the app.</span> <!-- "Cards, word lists, the topic picker and settings." till 2026-11-28 -->
             </label>
           </div>
           <!-- Topics shown (2026-12-03, the user's call: some "may not want to see Swearing / Slang /

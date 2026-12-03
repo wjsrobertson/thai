@@ -350,7 +350,7 @@ const DEFAULT_SETTINGS = {
   muted: false,                   // Settings → Audio → Mute: no sound at all (isMuted)
   audioSource: 'samples',         // 'samples' (data/audio MP3s, TTS fallback) | 'browser' (always TTS); Thai and English
   thaiSpeed: 0.7,                 // playback speed multiplier for Thai audio (samples and TTS), 0.5–1 (1 until 2026-10-18)
-  theme: 'dark',                  // Settings → Display → Theme: dark | charcoal | light | night | black
+  theme: 'dark',                  // Settings → Theme: dark | charcoal | light | night | black
   thaiFont: 'looped',             // Settings → Display → Thai font: 'looped' (Noto Looped Thai) | 'loopless' (Noto Sans Thai)
   spellingStyle: 'vowels',        // the spell-aloud buttons: 'vowels' (names, vowels whole) | 'letters' (names, as written) | 'school' (sounds)
   textSize: 1,                    // -2..2 steps (see TEXT_SCALES); Larger by default (0 until 2026-10-18)

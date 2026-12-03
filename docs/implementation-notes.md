@@ -3904,6 +3904,15 @@ global menu should stay".
   The muted notice reads "Muted: Settings → Mute". Checked (`settings_mute_top_probe.py`, 390×664 and
   1280×800): the panel above the rows (80–176, rows from 192 on the phone), flipping it mutes, gone on
   Display & Audio's page, "mute" shows only it, "theme" hides it; no script errors.
+- **Theme and Text size under Mute** (the same day, the user: "theme and textsize deserve to be lifted
+  to the main settings page, underneath Mute. You can remove the sentence descriptions of mute and text
+  size."): both rows moved, unchanged but for Text size's help, into the top panel; Display now starts
+  at Thai font. Mute's "No sound at all: for somewhere quiet, or with music playing." and Text size's
+  "Text across the app." are gone, so the three rows are one line each. Theme had no help line.
+  Checked (`settings_top_three_probe.py`, 390×844 Dark, 390×664 Light, 1280×800): Mute, Theme, Text
+  size at 52px each above the sections; changing Theme and Text size applies and saves as before;
+  Display & Audio's page is Thai font, Topics, then Audio, with the panel hidden; "theme", "size" and
+  "mute" each find their row; no script errors.
 - **Dev features gone** (the same day, the user: "remove the whole thing - we don't have any dev
   features"): App's switch, `applyDevFeatures` and `html.dev` (nothing was styled by it; Time, the last
   page behind it, came out 2026-10-22). `devFeatures` left `DEFAULT_SETTINGS`; a store's value is left
