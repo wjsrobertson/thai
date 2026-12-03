@@ -9618,6 +9618,9 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
+- **An E-ink theme** (researched 2026-12-03, the user: "investigate how you'd make your best version
+  of a b&w e-ink theme", picked by hand in Settings, to test on their Boox): the plan and the
+  questions still open are in docs/eink-theme.md.
 - **End-to-end click-through.** There's no test suite. Try every mode × direction, the wordlist,
   settings and reset, including the new audio.
 - **More decks.** The user often asks for specific topics.
