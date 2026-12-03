@@ -884,6 +884,7 @@
            App. Between App and Reset"); Sync & Backup the same day. -->
       <details class="settings-cat" data-cat="sync">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>Sync &amp; Backup</summary>
+        <p class="setting-list-head">Sync</p>
         <div class="setting-list">
           <!-- Link devices (2026-12-03, docs/backup.md "The sync key"; marked experimental till the same day, the
                user's call: "remove the experimental flag from sync"): a code shown on one
@@ -903,11 +904,16 @@
             <!-- Once linked: when it last synced and with what, and Sync now (renderSyncRow). -->
             <p class="sync-status" id="sync-status" hidden><span id="sync-status-text"></span><button type="button" class="setting-action sync-now" id="sync-now" data-icon="sync">Sync now</button></p>
           </div>
-          <!-- Backup out of App, in with Sync (2026-12-03, the user: "maybe move the Backup section to Sync?"):
-               both carry your progress between devices. The section is Sync & Backup, one panel. -->
+        </div>
+        <!-- Backup out of App, in with Sync (2026-12-03, the user: "maybe move the Backup section to Sync?"):
+             both carry your progress between devices. The section is Sync & Backup: one panel at first, then
+             a panel and a heading each, as Display & Audio (the user's call, the same day). The row is
+             "Backup file" under the BACKUP heading, not "Backup" twice. -->
+        <p class="setting-list-head">Backup</p>
+        <div class="setting-list">
           <div class="setting-group" data-search="backup export import load save file settings progress restore transfer move device copy">
             <div class="setting-row">
-              <span class="setting-label">Backup</span>
+              <span class="setting-label">Backup file</span>
               <span class="setting-help">Your progress, lists and settings, in a file: to keep safe, or to carry to another device. Loading one merges it with what's here, or replaces it. Not downloaded audio.</span>
               <span class="setting-help" id="backup-last" hidden></span> <!-- renderBackupRow: when this device last exported -->
             </div>

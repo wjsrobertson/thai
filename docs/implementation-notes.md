@@ -3916,6 +3916,11 @@ global menu should stay".
   (`settings_sync_backup_probe.py`, 390×844): the rows; Sync & Backup's page in one panel, its four
   buttons in the same two columns (23 and 200, 167 wide); "export" finds Backup under Sync & Backup;
   no script errors.
+- **Two cards** (the same day, the user: "Sync and Backup settings card should be separate cards, like
+  Display and Audio cards"): a SYNC heading over Link devices' panel, a BACKUP heading over Backup's,
+  whose row is now "Backup file" (not BACKUP over Backup). Checked (`settings_sync_backup_probe.py`):
+  two panels, their buttons in the same columns as before; "export" finds Backup file; no script
+  errors.
 - **Not experimental** (the same day, the user: "remove the experimental flag from sync"): Link devices
   lost its "experimental" tag (and `.setting-tag`, used by nothing else), and "experimental" its search
   words. Checked (`settings_sync_backup_probe.py`): the page reads Link devices, Backup; no script errors.
