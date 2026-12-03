@@ -6,7 +6,8 @@
 //   version in the background (refreshShell). Once a new version has stayed put for a minute,
 //   the whole set is swapped in together, so a page never mixes files from two versions. Open
 //   pages are told (they show a "New version ready" bar) only if the code or looks changed;
-//   new cards and stories just arrive at the next launch.
+//   new cards and stories just arrive at the next launch. A page coming back to the foreground
+//   asks for the same look ('refresh').
 // - Audio clips (data/audio/*.mp3) are served from the saved-clip store (audio-store.js,
 //   IndexedDB) when they're there, else fetched and saved. Their names are content hashes, so a
 //   saved clip never goes stale. Settings → App → "Download all audio" fetches the rest. They used
@@ -179,16 +180,28 @@ function refreshShell() {
   return refreshing;
 }
 
-// Stores a settled new version, and tells open pages if any file outside data/ has new bytes.
+// Stores a settled new version, and tells open pages if any file outside data/ has new bytes, with the
+// new version's number and date. version.js doesn't count (2026-12-03): every commit bumps its number,
+// cards-only ones too, so since it came (2026-12-01) the bar showed after every push of cards, against
+// the 2026-10-26 call.
 async function store(cache, fresh) {
   let code = false;
   for (const f of fresh) {
-    if (code || f.path.startsWith('data/') || (f.old && versionOf(f.old) === versionOf(f.res))) continue;
+    if (code || f.path.startsWith('data/') || f.path === 'version.js' || (f.old && versionOf(f.old) === versionOf(f.res))) continue;
     code = !f.old || !sameBytes(await f.old.arrayBuffer(), await f.res.clone().arrayBuffer());
   }
+  const res = (path) => fresh.find((f) => f.path === path)?.res;
+  const to = await versionInfo(res('version.js'), res('app.js')); // before put() takes the bodies
   await Promise.all(fresh.map((f) => cache.put(f.url, f.res)));
   await cache.delete(shellUrl(PENDING));
-  if (code) await tellPages();
+  if (code) await tellPages(to);
+}
+
+// A version as the new-version bar says it (2026-12-03, the user's request): its number (version.js's
+// APP_VERSION) and its date (app.js's Last-Modified, as Settings → Updates gives this one's).
+async function versionInfo(versionRes, appRes) {
+  const text = (await versionRes?.clone().text().catch(() => '')) || '';
+  return { version: text.match(/APP_VERSION\s*=\s*'([^']+)'/)?.[1] || null, modified: appRes?.headers.get('last-modified') || null };
 }
 
 function sameBytes(a, b) {
@@ -206,6 +219,12 @@ function sameBytes(a, b) {
 // once, without the wait: the user has just pushed and is waiting for it. Replies on the port with
 // { status: 'current' | 'updated' | 'failed' | 'offline' }.
 self.addEventListener('message', (event) => {
+  // The page is back in the foreground (2026-12-03, the user's request): look as a launch does, waiting
+  // for the publish to settle. A home-screen app on an iPhone mostly resumes rather than relaunches.
+  if (event.data?.type === 'refresh') {
+    event.waitUntil(refreshShell());
+    return;
+  }
   // Which version this is (Settings → Updates' line, 2026-11-29): this worker's cache, its app.js's date,
   // and the last install's failure if any. The page read the first learnthai-shell- cache the browser
   // listed, which could be an older one's.
@@ -249,8 +268,12 @@ self.addEventListener('message', (event) => {
   })());
 });
 
-async function tellPages() {
-  for (const client of await self.clients.matchAll({ type: 'window' })) client.postMessage({ type: 'update-ready' });
+// `to`: the new version (versionInfo); a new sw.js's, from its own cache.
+async function tellPages(to) {
+  to ??= await caches.open(SHELL_CACHE)
+    .then(async (cache) => versionInfo(await cache.match(shellUrl('version.js')), await cache.match(shellUrl('app.js'))))
+    .catch(() => null);
+  for (const client of await self.clients.matchAll({ type: 'window' })) client.postMessage({ type: 'update-ready', to });
 }
 
 async function networkFirst(req) {

@@ -181,6 +181,10 @@ const els = {
   confirmCheck: document.getElementById('confirm-check'),
   confirmCheckLabel: document.getElementById('confirm-check-label'),
   updateBar: document.getElementById('update-bar'),
+  updateTitle: document.getElementById('update-title'),
+  updateVersions: document.getElementById('update-versions'),
+  updateNew: document.getElementById('update-new'),
+  updateCurrent: document.getElementById('update-current'),
   toast: document.getElementById('toast'),
   updateReload: document.getElementById('update-reload'),
   updateHelp: document.getElementById('update-help'),
@@ -15024,7 +15028,20 @@ function registerServiceWorker() {
   // says so when it has stored one with new code or looks, and a reload then shows it. New cards
   // and stories alone come without a word, at the next launch.
   navigator.serviceWorker.addEventListener('message', (e) => {
-    if (e.data?.type === 'update-ready') els.updateBar.hidden = false;
+    if (e.data?.type === 'update-ready') showUpdateBar(e.data.to);
+  });
+  // Back in the foreground, look again (2026-12-03, the user's request): a home-screen app on an iPhone
+  // mostly resumes rather than relaunches, so the bar waited for iOS to close it. At most every 2 minutes
+  // (a look revalidates the ~80 app files, mostly 304s), and not once a new version is waiting. A new
+  // sw.js is looked for too, as a launch does.
+  let lastUpdateLook = Date.now(); // the launch's own look (sw.js, on the page's load)
+  document.addEventListener('visibilitychange', () => {
+    const worker = navigator.serviceWorker.controller;
+    if (document.visibilityState !== 'visible' || !worker || updateReady || !els.updateBar.hidden) return;
+    if (Date.now() - lastUpdateLook < UPDATE_LOOK_MS) return;
+    lastUpdateLook = Date.now();
+    navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => {});
+    worker.postMessage({ type: 'refresh' });
   });
   els.updateReload.addEventListener('click', () => location.reload());
   els.updateCheck.addEventListener('click', checkForUpdate);
@@ -15039,6 +15056,7 @@ function registerServiceWorker() {
 // worker compares the files and stores a new set at once (sw.js 'check-update'). Either way the
 // button then says Restart now, which reloads into it.
 let updateReady = false;
+const UPDATE_LOOK_MS = 2 * 60 * 1000;
 // Which version is running (2026-11-29): asked of the worker in charge, its own cache's app.js. It read
 // the first learnthai-shell- cache the browser listed, which could be an older one's, so the date could
 // stay put while updates were reported. A failed install (sw.js notes it) is said too, with Reset.
@@ -15053,6 +15071,10 @@ function askWorker(message, ms = 3000) {
     setTimeout(() => resolve(null), ms);
   });
 }
+// The running version's date: the saved copy's app.js, as the worker first says it (at launch). Asked
+// later it could be a newer copy's (2026-12-03): a version is stored while the old one runs, and every
+// deploy restamps every file, cards-only ones too.
+let runningStamp = null;
 async function appVersionText() {
   const v = await askWorker({ type: 'version' });
   updateFailed = !!v?.failed;
@@ -15060,12 +15082,28 @@ async function appVersionText() {
   // The number is the running code's own (version.js, bumped by each commit: 2026-12-01, the user's
   // request), so it says what's on screen, whatever the worker holds; the date is the saved copy's.
   const parts = [];
-  const stamp = v?.modified && Date.parse(v.modified);
+  runningStamp ??= (v?.modified && Date.parse(v.modified)) || null;
+  const stamp = runningStamp;
   parts.push(`This is version ${APP_VERSION}${stamp ? `, from ${fmtStamp(stamp)}` : ''}.`);
   if (v?.failed) parts.push(`The last update couldn't be saved on this device (${v.failed.error.split(':')[0]}). Reset app files fetches it afresh; your progress, lists and audio stay.`);
   return parts.join(' ');
 }
 let updateFailed = false;
+
+// The new-version bar (2026-12-03, the user's request: "mention current version / date and new version /
+// date"): New and Current, each its number and date; just "A new version is ready." if the worker didn't
+// say which (an older sw.js).
+function showUpdateBar(to) {
+  const line = (version, stamp) => [version, stamp && fmtStamp(stamp)].filter(Boolean).join(' · ');
+  const known = !!to?.version;
+  if (known) {
+    els.updateNew.textContent = line(to.version, to.modified && Date.parse(to.modified));
+    els.updateCurrent.textContent = line(APP_VERSION, runningStamp);
+  }
+  els.updateTitle.hidden = known;
+  els.updateVersions.hidden = !known;
+  els.updateBar.hidden = false;
+}
 
 // Reset app files (2026-11-29): the worker unregistered and its saved files deleted, then a reload from
 // the network, which installs the latest afresh. Progress, lists and settings (localStorage) and the

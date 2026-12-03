@@ -5360,6 +5360,36 @@ to check for new version / install new version?"
   stopped mid-test (the page from the saved copy) → "Couldn't reach the server…"; no script errors.
   (Chromium's offline emulation doesn't reach the worker's fetches, so the server was stopped.)
 
+## The new-version bar: looked for in the foreground, and which versions (2026-12-03)
+
+The user asked whether the app still says when a new version is out, or only in Settings. It did, but
+only at a launch: "yes, check when it comes back to the foreground. Can you mention current version /
+date and new version / date in the notification?"
+- **Back in the foreground** (app.js, registerServiceWorker): on `visibilitychange` to visible the page
+  asks the worker to look (`{ type: 'refresh' }` → `refreshShell()`, as a launch's navigation does,
+  with its settle wait) and calls `registration.update()` for a new sw.js. At most every 2 minutes
+  (`UPDATE_LOOK_MS`; the launch counts as a look), as each look revalidates the ~80 app files (mostly
+  304s), and not while the bar is up or Settings has a new version waiting.
+- **The bar says which:** "New 1.0.554 · 3 Dec, 15:20" over "Current 1.0.552 · 3 Dec, 14:05", Reload
+  beside. sw.js sends the new version with `update-ready` (`versionInfo`: version.js's `APP_VERSION`
+  and app.js's Last-Modified, read before the set is stored; from its own cache for a new sw.js); the
+  page gives its own `APP_VERSION` and the date it was launched from. Two lines at 14 in a grid (labels
+  muted), so the bar stays 64 tall and the toast's place over it holds. A message without the version
+  (from an older sw.js) shows "A new version is ready." as before.
+- **The launch's date kept** (`runningStamp`): the worker's cache gets every stored version while the
+  old code runs (and a deploy restamps every file, cards-only ones too), so asked later it gave the new
+  copy's date. Settings → Updates' "This is version …, from …" now uses it too; it could show this
+  code's number with the new copy's date.
+- **Found on the way:** version.js changes with every commit, cards-only ones too, and it isn't under
+  data/, so since it came (2026-12-01) every push had shown the bar, against the 2026-10-26 call (no bar
+  for cards and stories). `store()` leaves version.js out of its "code changed" test.
+- Checked headless (`update_bar_probe.py`, `update_bar_probe_throttle.py`, 390×844 Dark and Light),
+  against a copy of the site on :8791 with the look every 5 s and the settle 3 s: launched with no bar;
+  back within the 5 s, nothing fetched; after it, one look; a cards-only push (version.js, decks.json,
+  every file restamped) stored with no bar; a styles.css change brought the bar, "New 1.0.554 · Dec 3,
+  11:34 PM / Current 1.0.552 · Dec 3, 11:34 PM", 64 tall, nothing cut off; Reload → 1.0.554, the bar
+  gone; no script errors.
+
 ## Home in the menu's order (2026-11-27)
 
 The user's call: "Make order of items in the home page the same as the app menu". The cards were

@@ -1247,8 +1247,14 @@
     </section>
   </main>
 
+  <!-- The new version's number and date, and this one's (2026-12-03, the user's request); the sentence
+       only when the worker didn't say (app.js showUpdateBar). -->
   <div class="update-bar" id="update-bar" hidden>
-    <span>A new version is ready.</span>
+    <span id="update-title">A new version is ready.</span>
+    <dl class="update-versions" id="update-versions" hidden>
+      <dt>New</dt><dd id="update-new"></dd>
+      <dt>Current</dt><dd id="update-current"></dd>
+    </dl>
     <button type="button" id="update-reload">Reload</button>
   </div>
 
