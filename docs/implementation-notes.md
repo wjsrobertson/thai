@@ -3585,6 +3585,33 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Most used: the first 5,000 reviewed (2026-12-03)
+
+The user: "review the top 5000 words again please - check if anything looks weird. I wouldn't expect
+musical note names to appear anywhere, would you?" Four reviewers read 1,250 each, with every card's
+meaning beside each word; 139 flags, in three kinds.
+
+- **Not words to ask** (tools/frequency.py), 25 left out:
+  - note names: a Thai whose cards are all solfège (`SOLFEGE_GLOSS`): โด, เร, ฟา, ซอล, ranked by names.
+    มี, ลา, ที stay, for their other cards;
+  - spelling lessons: cards in `LESSON_TOPICS` (script-finals, script-spellings, script-loanwords…),
+    whose English is the rule a word shows ("double r reads a"), don't count as cards: ธรรม, กก, กม, กง,
+    เกย, วิทยา, มณฑล, เกี๊ยว, กน, พื้นเสียง went;
+  - `NOT_THE_WORD`: a name said whole whose card is a rarer word (แดน Dan for "realm", ทอม, เจมส์,
+    แฮงค์, แนน, โบลท์, นาตาชา, นิวตัน, ซอ Seo for the fiddle, หลา) and เอกซ์, the letter x.
+- **Name syllables the rule missed** (research/freq/subs.py `NAME_SYLLABLES`, 59 words): นา|โอ|มิ,
+  ทา|เค|รุ, คา|โอ|รุ split into card words the learned set didn't have. Each is a name syllable whatever
+  its share, and isn't counted beside any other short piece (a real ไป|ทา loses a little). นา 440 →
+  1,873, ทา 628 → 3,640, มิ 692 → 2,966, กา 793 → 4,178, ชิ 1,047 → 3,145. name_splits.py's suspects: 30 → 19.
+- **The card's meaning isn't the common one** (about 65, not changed yet): ประธาน "subject (grammar)"
+  for president, ปรับ "to fine", แขก the slur only, สัมผัส "rhyme", สถานะ "state of matter", พิซซ่า the
+  112 code word, หวัด "scrawled", แฟลต "flat (♭)". Most used asks them with the rare meaning; the fix
+  is a card with the common meaning (the user's call pending). The others: อา, อ้า, ธรรมดา, คนดี, หลัก,
+  ท่า, วอน, ไอ (ไอ้ unmarked), มานะ (มา|นะ), หลาย ๆ, เทพ, ขยาย, พาย, เพี้ยน, โปร, พัด, เด็กชาย, เด็ด, ชี, รา,
+  อู้, เคส, กระท่อม, โน้ต, บอส, ย่าน, ร่าย, ทุกตัว, เสี่ยว, เด็กหญิง, ลงทะเบียน, ม่าย, ไส, ฟิล์ม, เมิน, แล,
+  ทวน, หม้าย, ข้อง, ผุด, ฮู้, หนุน, เพื่อชีวิต, บางตัว, ใกล้ฉัน, สกุล, ลิ่ม, ไตร, ไคร, การพา, ไถ, ใจ๋, หกใส่,
+  โคม, ตัวประกอบ, เกวียน, ด่าง, ชาร์ป, เข็ด, ไซน์, เมือ.
+
 ## Stories: Read | Listen | Build (2026-12-01)
 
 The user: "Listening to sentences and building sentences would be good to do next. It could be separate

@@ -62,6 +62,16 @@ SPOKEN_EXTRA = {'เรอะ'}
 NAME_PIECE = 3
 NAME_SHARE = 0.5
 WITH_NAMES = {'คุณ', 'นาย', 'นาง', 'นะ', 'ครับ', 'ค่ะ', 'คะ'}
+# Card words the review of Most used's first 5,000 (2026-12-03) found still ranked by names: syllables of
+# Japanese, Korean and Western names the learned set missed (นา|โอ|มิ Naomi, ทา|เค|รุ Takeru, คา|โอ|รุ),
+# taken as name syllables whatever their share, and not counted beside any other short piece either: a
+# real use loses a little (ไป|ทา), but they're rare as words in these films.
+NAME_SYLLABLES = {
+    'นา', 'ทา', 'ฮา', 'กา', 'เล', 'คา', 'วิน', 'นิ', 'ซี่', 'อิน', 'โด', 'ชิ', 'วา', 'เท', 'มิ', 'ยะ', 'บอน',
+    'วาน', 'เลน', 'ชู', 'ติ', 'ไซ', 'โท', 'ดี้', 'ปี้', 'รา', 'เซ', 'ริน', 'เมน', 'เรียว', 'ชาน', 'เคียว', 'ฟา',
+    'นานา', 'เดน', 'ชี', 'นากา', 'ซอ', 'แคน', 'เคส', 'รัน', 'ซอล', 'ไพ', 'เอม', 'ฮอด', 'คีย์', 'มอ', 'ยอก',
+    'ตู', 'ซึง', 'พอร์ต', 'พู', 'กุ๊ก', 'แกน', 'ฮัว', 'ลิด', 'เหม็ด', 'เร',
+}
 NOT_NAMES = {'เอ้ย', 'ชิบ', 'ฉิบ', 'ฮ่า', 'ฮึ', 'มัย', 'หละ', 'แห', 'ใม', 'เปน', 'ใช'}
 DRAWN_OUT = re.compile(r'^(.)\1+$')
 
@@ -98,7 +108,7 @@ def name_filter(segment):
             known.add(c['thai'].replace(' ', ''))  # a phrase card (ไม่เป็นไร) is a real piece too
     odd = lambda t: t not in known and WORD_START.match(t) and not DRAWN_OUT.match(t)
     piece = lambda t: len(t) <= NAME_PIECE and odd(t)
-    credited = lambda t: len(t) <= NAME_PIECE and t in known and t not in WITH_NAMES
+    credited = lambda t: (len(t) <= NAME_PIECE or t in NAME_SYLLABLES) and t in known and t not in WITH_NAMES
     def beside_piece(toks):
         return {j for i, t in enumerate(toks) if piece(t) for j in (i - 1, i + 1)
                 if 0 <= j < len(toks) and credited(toks[j])}
@@ -111,9 +121,13 @@ def name_filter(segment):
             if credited(t):
                 seen[t] += int(n)
                 if i in near: named[t] += int(n)
-    syllables = {t for t in seen if seen[t] >= 50 and named[t] / seen[t] >= NAME_SHARE}
+    syllables = {t for t in seen if seen[t] >= 50 and named[t] / seen[t] >= NAME_SHARE} | NAME_SYLLABLES
     def uncredited(toks):
         out = beside_piece(toks)
+        for k, t in enumerate(toks):  # NAME_SYLLABLES: not beside another short piece (ทา|เค|รุ, นา|โอ|กิ)
+            if t in NAME_SYLLABLES and any(0 <= j < len(toks) and len(toks[j]) <= NAME_PIECE
+                                           and toks[j] not in WITH_NAMES for j in (k - 1, k + 1)):
+                out.add(k)
         i = 0
         while i < len(toks):  # runs of name syllables and unknown pieces
             j = i

@@ -43,6 +43,16 @@ def is_phrase(card):
 #   (พัน is also "to wrap").
 SOUND_GLOSS = re.compile(r'^[a-zəɔʉɛ][a-zəɔʉɛ-]* — ')
 NUMBER_GLOSS = re.compile(r'^[0-9][0-9,]* — ')
+# Also not words to ask (2026-12-03, the user: "I wouldn't expect musical note names to appear anywhere"):
+# - a note name: a Thai whose cards are all solfège ("re (D)"); โด, เร, ฟา and ซอล ranked by names (โด|โร|ต้า,
+#   Saul), มี, ลา and ที stay for their other cards;
+# - a spelling lesson: Thai Script topics whose English is the rule a word shows, not its meaning ("double r
+#   reads a" for ธรรม, "the -k final class" for กก); a word carded only there isn't asked.
+SOLFEGE_GLOSS = re.compile(r'^(do|re|mi|fa|sol|la|ti) \(')
+LESSON_TOPICS = {'script-finals', 'script-final-families', 'script-spellings', 'script-word-breaks',
+                 'script-loanwords', 'script-live-dead', 'script-tone-rules', 'script-five-tones',
+                 'script-tone-chants', 'script-marks', 'script-vowel-names', 'script-vowels',
+                 'script-diphthongs', 'script-closed-vowels'}
 
 
 def card_words():
@@ -51,7 +61,7 @@ def card_words():
         if topic.get('passage'):
             continue
         for card in topic['cards']:
-            if not card.get('alpha') and not is_phrase(card):
+            if not card.get('alpha') and not is_phrase(card) and topic['id'] not in LESSON_TOPICS:
                 cards[card['thai']].append((card, topic.get('category')))
     words = set()
     for thai, cs in cards.items():
@@ -60,14 +70,19 @@ def card_words():
             continue  # a letter or a vowel
         if any(NUMBER_GLOSS.match(c['english']) for c, _ in cs):
             continue  # a number
+        if all(SOLFEGE_GLOSS.match(c['english']) for c, _ in cs):
+            continue  # a note name
         words.add(thai)
     return words
 
 
 # Ranked, and with a card, but the rank isn't the word's. รา was here (2026-11-28: ราเชล Rachel and
 # ราพันเซล Rapunzel put it at 555); since 2026-12-02 subs.py --cards leaves name syllables uncounted
-# (docs/most-used-name-splits.md), which put it at 2,023, so it's empty. A word the rule misses goes here.
-NOT_THE_WORD = set()
+# (docs/most-used-name-splits.md), which put it at 2,023. A word the rule misses goes here: from the review of
+# the first 5,000 (2026-12-03), a name said whole whose card is a rarer word (แดน Dan for "realm", ทอม Tom,
+# เจมส์, แฮงค์ Hank for "hungover", แนน, โบลท์, นาตาชา, นิวตัน Newton for the unit, ซอ Seo for the fiddle, หลา),
+# and เอกซ์, the letter x.
+NOT_THE_WORD = {'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์'}
 
 
 def main():
