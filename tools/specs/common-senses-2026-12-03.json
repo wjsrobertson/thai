@@ -1,0 +1,308 @@
+[
+ {
+  "thai": "ประธาน",
+  "english": "president, chairman",
+  "topic": "core-2-government",
+  "note": "ท่านประธาน: Mr or Madam Chairman."
+ },
+ {
+  "thai": "ธรรมดา",
+  "english": "ordinary, normal",
+  "topic": "core-4-quality"
+ },
+ {
+  "thai": "คนดี",
+  "english": "a good person",
+  "topic": "core-4-character"
+ },
+ {
+  "thai": "หลัก",
+  "english": "main; a principle, basis",
+  "topic": "core-1-kinds-details"
+ },
+ {
+  "thai": "ท่า",
+  "english": "pose, stance; a move",
+  "topic": "core-3-body"
+ },
+ {
+  "thai": "แขก",
+  "english": "guest, visitor",
+  "topic": "values-etiquette"
+ },
+ {
+  "thai": "สัมผัส",
+  "english": "to touch; a touch",
+  "topic": "core-3-hands"
+ },
+ {
+  "thai": "วอน",
+  "english": "won (Korean money)",
+  "topic": "fin-banking-banking-exchange-loans-tax"
+ },
+ {
+  "thai": "ปรับ",
+  "english": "to adjust",
+  "topic": "core-3-change",
+  "note": "ปรับตัว: to adapt."
+ },
+ {
+  "thai": "หลาย ๆ",
+  "english": "many, lots of",
+  "topic": "core-1-these-those-all",
+  "note": "หลาย ๆ คน: lots of people."
+ },
+ {
+  "thai": "เทพ",
+  "english": "god, deity",
+  "topic": "core-2-beliefs-legends"
+ },
+ {
+  "thai": "ขยาย",
+  "english": "to expand, enlarge",
+  "topic": "core-3-change"
+ },
+ {
+  "thai": "พาย",
+  "english": "pie",
+  "topic": "food-drinks-desserts-desserts-sweets"
+ },
+ {
+  "thai": "สถานะ",
+  "english": "status",
+  "topic": "core-2-society-community"
+ },
+ {
+  "thai": "เพี้ยน",
+  "english": "weird, nuts",
+  "topic": "core-4-quality",
+  "note": "คนเพี้ยน: a weirdo."
+ },
+ {
+  "thai": "พิซซ่า",
+  "english": "pizza",
+  "topic": "food"
+ },
+ {
+  "thai": "โปร",
+  "english": "promotion, deal",
+  "topic": "shopping-money",
+  "note": "Short for โปรโมชั่น."
+ },
+ {
+  "thai": "พัด",
+  "english": "a hand fan; to blow (of wind)",
+  "topic": "house-house-home-furniture-everyday-things"
+ },
+ {
+  "thai": "เด็กชาย",
+  "english": "boy",
+  "topic": "family"
+ },
+ {
+  "thai": "เด็กหญิง",
+  "english": "girl",
+  "topic": "family"
+ },
+ {
+  "thai": "เด็ด",
+  "english": "great, killer",
+  "topic": "core-4-quality",
+  "note": "ของเด็ด: the best stuff."
+ },
+ {
+  "thai": "ชี",
+  "english": "nun",
+  "topic": "religion",
+  "note": "Usually แม่ชี."
+ },
+ {
+  "thai": "รา",
+  "english": "mould",
+  "topic": "home-kitchen-kitchen-storing-cleaning-chores",
+  "note": "ขึ้นรา: to go mouldy."
+ },
+ {
+  "thai": "อู้",
+  "english": "ooh! (surprise, pain)",
+  "topic": "interjections"
+ },
+ {
+  "thai": "อ้า",
+  "english": "ah! (surprise, realising)",
+  "topic": "interjections"
+ },
+ {
+  "thai": "เคส",
+  "english": "case (for the police, a doctor)",
+  "topic": "law-police"
+ },
+ {
+  "thai": "กระท่อม",
+  "english": "hut, cabin",
+  "topic": "house"
+ },
+ {
+  "thai": "โน้ต",
+  "english": "a note (written); to note down",
+  "topic": "edu-study-papers-media"
+ },
+ {
+  "thai": "บอส",
+  "english": "boss (at work)",
+  "topic": "work"
+ },
+ {
+  "thai": "ย่าน",
+  "english": "area, neighbourhood",
+  "topic": "places-town"
+ },
+ {
+  "thai": "ร่าย",
+  "english": "to cast (a spell)",
+  "topic": "spoken-film-legends",
+  "note": "ร่ายมนตร์: to cast a spell."
+ },
+ {
+  "thai": "ทุกตัว",
+  "english": "every one of them (animals, things)",
+  "topic": "core-1-these-those-all"
+ },
+ {
+  "thai": "บางตัว",
+  "english": "some of them (animals, things)",
+  "topic": "core-1-these-those-all"
+ },
+ {
+  "thai": "เสี่ยว",
+  "english": "cheesy, uncool (Bangkok slang)",
+  "topic": "slang-everyday-everyday-slang-people-antics"
+ },
+ {
+  "thai": "ลงทะเบียน",
+  "english": "to register, sign up",
+  "topic": "visa-documents-certificates"
+ },
+ {
+  "thai": "หม้าย",
+  "english": "widowed",
+  "topic": "family-family-husbands-wives-in-laws",
+  "note": "แม่หม้าย: a widow."
+ },
+ {
+  "thai": "ม่าย",
+  "english": "widowed (another spelling)",
+  "topic": "family-family-husbands-wives-in-laws",
+  "note": "Also spelt หม้าย."
+ },
+ {
+  "thai": "ไส",
+  "english": "to shove",
+  "topic": "core-3-hands",
+  "note": "ไสหัวไป: get lost! (rude)"
+ },
+ {
+  "thai": "ฟิล์ม",
+  "english": "film (for a camera)",
+  "topic": "hobbies"
+ },
+ {
+  "thai": "เมิน",
+  "english": "to ignore, turn away from",
+  "topic": "core-3-behaviour"
+ },
+ {
+  "thai": "ทวน",
+  "english": "to go over again, revise",
+  "topic": "edu-school-school-homework-rules-events"
+ },
+ {
+  "thai": "ผุด",
+  "english": "to rise up, surface",
+  "topic": "core-2-beliefs-legends",
+  "note": "ไม่ได้ผุดได้เกิด: never to be reborn (a curse)."
+ },
+ {
+  "thai": "หวัด",
+  "english": "a cold",
+  "topic": "health",
+  "note": "เป็นหวัด: to have a cold."
+ },
+ {
+  "thai": "หนุน",
+  "english": "to prop up, back",
+  "topic": "core-2-working-together",
+  "note": "หนุนหลัง: to back someone."
+ },
+ {
+  "thai": "สกุล",
+  "english": "family line",
+  "topic": "family-family-siblings-relatives",
+  "note": "นามสกุล: surname."
+ },
+ {
+  "thai": "ลิ่ม",
+  "english": "wedge; a clot",
+  "topic": "home-repairs",
+  "note": "ลิ่มเลือด: a blood clot."
+ },
+ {
+  "thai": "แฟลต",
+  "english": "block of flats",
+  "topic": "home-renting"
+ },
+ {
+  "thai": "ไถ",
+  "english": "to plough; to squeeze money out of",
+  "topic": "crime-scams",
+  "note": "ไถเงิน: to squeeze someone for money."
+ },
+ {
+  "thai": "หกใส่",
+  "english": "to spill on",
+  "topic": "home-cleaning-cleaning-the-house"
+ },
+ {
+  "thai": "โคม",
+  "english": "lamp, lantern",
+  "topic": "home-living",
+  "note": "โคมไฟ: a lamp."
+ },
+ {
+  "thai": "ตัวประกอบ",
+  "english": "an extra (in a film)",
+  "topic": "hobbies-free-time-films-games-going-out"
+ },
+ {
+  "thai": "เกวียน",
+  "english": "ox cart",
+  "topic": "travel-transport"
+ },
+ {
+  "thai": "ด่าง",
+  "english": "stained, blotchy",
+  "topic": "core-4-senses"
+ },
+ {
+  "thai": "เข็ด",
+  "english": "to have learnt your lesson, be put off",
+  "topic": "emotions-emotions-moods-body-feelings",
+  "note": "เข็ดแล้ว: never again."
+ },
+ {
+  "thai": "ไซน์",
+  "english": "to sign (a form)",
+  "topic": "biz-contracts"
+ },
+ {
+  "thai": "เกี๊ยว",
+  "english": "wonton",
+  "topic": "food-ingredients-noodles-sauces-extras"
+ },
+ {
+  "thai": "ธรรม",
+  "english": "dharma, righteousness",
+  "topic": "religion-religion-merit-karma-faiths",
+  "note": "Also ธรรมะ."
+ }
+]

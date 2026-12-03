@@ -3603,14 +3603,22 @@ meaning beside each word; 139 flags, in three kinds.
   ทา|เค|รุ, คา|โอ|รุ split into card words the learned set didn't have. Each is a name syllable whatever
   its share, and isn't counted beside any other short piece (a real ไป|ทา loses a little). นา 440 →
   1,873, ทา 628 → 3,640, มิ 692 → 2,966, กา 793 → 4,178, ชิ 1,047 → 3,145. name_splits.py's suspects: 30 → 19.
-- **The card's meaning isn't the common one** (about 65, not changed yet): ประธาน "subject (grammar)"
-  for president, ปรับ "to fine", แขก the slur only, สัมผัส "rhyme", สถานะ "state of matter", พิซซ่า the
-  112 code word, หวัด "scrawled", แฟลต "flat (♭)". Most used asks them with the rare meaning; the fix
-  is a card with the common meaning (the user's call pending). The others: อา, อ้า, ธรรมดา, คนดี, หลัก,
-  ท่า, วอน, ไอ (ไอ้ unmarked), มานะ (มา|นะ), หลาย ๆ, เทพ, ขยาย, พาย, เพี้ยน, โปร, พัด, เด็กชาย, เด็ด, ชี, รา,
-  อู้, เคส, กระท่อม, โน้ต, บอส, ย่าน, ร่าย, ทุกตัว, เสี่ยว, เด็กหญิง, ลงทะเบียน, ม่าย, ไส, ฟิล์ม, เมิน, แล,
-  ทวน, หม้าย, ข้อง, ผุด, ฮู้, หนุน, เพื่อชีวิต, บางตัว, ใกล้ฉัน, สกุล, ลิ่ม, ไตร, ไคร, การพา, ไถ, ใจ๋, หกใส่,
-  โคม, ตัวประกอบ, เกวียน, ด่าง, ชาร์ป, เข็ด, ไซน์, เมือ.
+- **The card's meaning isn't the common one:** ประธาน was only "subject (grammar)" (subtitles mean
+  president), ปรับ "to fine", แขก the slur, สัมผัส "rhyme", สถานะ "state of matter", พิซซ่า the 112 code
+  word, หวัด "scrawled", แฟลต "flat (♭)". The user chose to add cards with the everyday sense: 57, in
+  tools/specs/common-senses-2026-12-03.json (Thai, English, note, topic), each in a topic with room and
+  with the Thai's existing transliteration. The nouns are tagged (tools/specs/nouns.json) and have
+  classifiers (noun-classifiers.json; โปร and ย่าน none, unsure). 76 new recordings, English and notes.
+  - **Shown first:** Most used shows a word's card in the most topics first, which would still have
+    been the rare one. tools/frequency.py writes those 57 as frequency.json's `lead` (Thai → English),
+    and vocabWordCard puts that card first: ประธาน shows "president, chairman", then "subject (grammar)".
+    Checked headless at 390 × 664 (ประธาน, แขก, ธรรม), no script errors.
+  - **No card would help:** a count that's a mis-split or another word's spelling goes in `NOT_THE_WORD`
+    instead: มานะ (มา|นะ), การพา, ใจ๋ (เข้าใจ๋), เมือ, ไคร, ไตร (ไตรภาค), ชาร์ป (Sharp) and ฮู้ (woo-hoo).
+    Left as they are: อา (the aunt is real), ไอ (ไอ้ unmarked), ฮา, แล, ข้อง, ใกล้ฉัน, เพื่อชีวิต, วิทยา,
+    มณฑล.
+- **Also fixed:** two classifier cards had Thai in their English ("stacked discounts (ลดสองต่อ)", "times
+  tables (แม่สอง…)"), which audit_decks flags; the Thai moved to the notes, in the classifier spec too.
 
 ## Stories: Read | Listen | Build (2026-12-01)
 

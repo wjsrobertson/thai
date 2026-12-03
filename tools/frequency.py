@@ -16,6 +16,7 @@ words make up (2026-12-01).
 
     python3 -u tools/frequency.py         # after cards change; writes data/frequency.json
 """
+import glob
 import json
 import os
 import re
@@ -81,8 +82,10 @@ def card_words():
 # (docs/most-used-name-splits.md), which put it at 2,023. A word the rule misses goes here: from the review of
 # the first 5,000 (2026-12-03), a name said whole whose card is a rarer word (แดน Dan for "realm", ทอม Tom,
 # เจมส์, แฮงค์ Hank for "hungover", แนน, โบลท์, นาตาชา, นิวตัน Newton for the unit, ซอ Seo for the fiddle, หลา),
-# and เอกซ์, the letter x.
-NOT_THE_WORD = {'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์'}
+# and เอกซ์, the letter x; and a word whose count is a mis-split or a spelling of another (มานะ from มา|นะ,
+# การพา, ใจ๋ in เข้าใจ๋, เมือ, ไคร, ไตร- in ไตรภาค), ชาร์ป (Sharp, for "sharp ♯") and ฮู้ (woo-hoo, for Northern "to know").
+NOT_THE_WORD = {'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์',
+                'มานะ', 'การพา', 'ใจ๋', 'เมือ', 'ไคร', 'ไตร', 'ชาร์ป', 'ฮู้'}
 
 
 def main():
@@ -103,12 +106,21 @@ def main():
                 words.append(have[cols[at_word]])
                 ranks.append(int(cols[at_rank]))
                 counts.append(int(cols[at_count]))
+    # A word's main meaning, for Most used to show first (app.js, vocabWordCard): where a card for the
+    # everyday sense was added beside a rarer one (2026-12-03, tools/specs/common-senses-*.json: ประธาน
+    # "president, chairman" before "subject (grammar)"), each topic having one card of it.
+    lead = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'tools', 'specs', 'common-senses-*.json'))):
+        for row in json.load(open(path, encoding='utf-8')):
+            if row['thai'] in words:
+                lead[row['thai']] = row['english']
     data = {
         'source': 'research/freq/subs_cardwords.tsv (OpenSubtitles 2018 Thai, hermitdave/FrequencyWords; split keeping word cards whole)',
         'words': words,
         'ranks': ranks,
         'counts': counts,
         'total': total,
+        'lead': lead,
     }
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))

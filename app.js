@@ -11487,8 +11487,12 @@ function vocabWordCard(thai) {
   const e = vocabIndex().get(thai);
   if (!e) return null;
   const top = ({ decks }) => decks.some((d) => d.group === 'Top 500 Spoken Words');
+  // frequency.json's `lead`: the everyday sense's card, added beside a rarer one that was all Most used
+  // had to show (2026-12-03, the review of the first 5,000: ประธาน "president", not "subject (grammar)").
+  const lead = vocabFreq?.lead?.[thai];
+  const first = ({ card }) => card.english === lead;
   const cards = e.cards.filter((x) => !vocabSlangOnly(x));
-  const sorted = [...(cards.length ? cards : e.cards)].sort((a, b) => top(b) - top(a) || scriptOnly(a) - scriptOnly(b) || b.decks.length - a.decks.length);
+  const sorted = [...(cards.length ? cards : e.cards)].sort((a, b) => first(b) - first(a) || top(b) - top(a) || scriptOnly(a) - scriptOnly(b) || b.decks.length - a.decks.length);
   const meanings = [];
   const parts = new Set();
   for (const entry of sorted) {

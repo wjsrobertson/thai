@@ -191,6 +191,12 @@
   "phrase": "กระทิงเจ็ดตัว",
   "phrase_en": "seven gaurs"
  },
+ "กระท่อม::hut, cabin": {
+  "clf": "หลัง",
+  "english": "huts",
+  "phrase": "กระท่อมสามหลัง",
+  "phrase_en": "three huts"
+ },
  "กระบวนการ::process": {
   "clf": "self",
   "english": "processes",
@@ -1602,6 +1608,12 @@
   "english": "Chinese people",
   "phrase": "คนจีนเจ็ดคน",
   "phrase_en": "seven Chinese people"
+ },
+ "คนดี::a good person": {
+  "clf": "คน",
+  "english": "good people",
+  "phrase": "คนดีสิบคน",
+  "phrase_en": "ten good people"
  },
  "คนตาบอด::blind person": {
   "clf": "คน",
@@ -3441,6 +3453,12 @@
   "phrase": "ชิ้นส่วนสี่ชิ้น",
   "phrase_en": "four parts"
  },
+ "ชี::nun": {
+  "clf": "คน",
+  "english": "nuns",
+  "phrase": "ชีสี่คน",
+  "phrase_en": "four nuns"
+ },
  "ชีพจร::pulse": {
   "clf": null,
   "why": "measured in beats, not counted"
@@ -4422,6 +4440,12 @@
   "english": "pangolins",
   "phrase": "ตัวนิ่มเจ็ดตัว",
   "phrase_en": "seven pangolins"
+ },
+ "ตัวประกอบ::an extra (in a film)": {
+  "clf": "คน",
+  "english": "extras",
+  "phrase": "ตัวประกอบสิบคน",
+  "phrase_en": "ten extras"
  },
  "ตัวประกอบ::factor": {
   "clf": "ตัว",
@@ -5623,6 +5647,12 @@
   "phrase": "ท่อไอเสียเก้าเส้น",
   "phrase_en": "nine exhaust pipes"
  },
+ "ท่า::pose, stance; a move": {
+  "clf": "self",
+  "english": "moves",
+  "phrase": "ห้าท่า",
+  "phrase_en": "five moves"
+ },
  "ท่าอากาศยาน::airport (formal)": {
   "clf": "แห่ง",
   "english": "airports",
@@ -6497,6 +6527,12 @@
   "phrase": "บอลลูนสามลูก",
   "phrase_en": "three hot-air balloons"
  },
+ "บอส::boss (at work)": {
+  "clf": "คน",
+  "english": "bosses",
+  "phrase": "บอสสองคน",
+  "phrase_en": "two bosses"
+ },
  "บอส::boss (in a game)": {
   "clf": "ตัว",
   "english": "bosses",
@@ -6920,6 +6956,12 @@
  "ประถม::primary school": {
   "clf": null,
   "why": "a school level"
+ },
+ "ประธาน::president, chairman": {
+  "clf": "คน",
+  "english": "chairmen",
+  "phrase": "ประธานสองคน",
+  "phrase_en": "two chairmen"
  },
  "ประธาน::subject (grammar)": {
   "clf": "ตัว",
@@ -8515,6 +8557,12 @@
   "phrase": "พังพอนแปดตัว",
   "phrase_en": "eight mongooses"
  },
+ "พัด::a hand fan; to blow (of wind)": {
+  "clf": "เล่ม",
+  "english": "fans",
+  "phrase": "พัดสองเล่ม",
+  "phrase_en": "two fans"
+ },
  "พัดลม::fan": {
   "clf": "ตัว",
   "english": "fans",
@@ -8597,6 +8645,12 @@
   "clf": null,
   "why": "a constant"
  },
+ "พาย::pie": {
+  "clf": "ชิ้น",
+  "english": "pieces of pie",
+  "phrase": "พายสองชิ้น",
+  "phrase_en": "two pieces of pie"
+ },
  "พายุ::storm": {
   "clf": "ลูก",
   "english": "storms",
@@ -8636,6 +8690,12 @@
  "พิซซ่า::Article 112 (code word, lit. pizza)": {
   "clf": null,
   "why": "code word sense"
+ },
+ "พิซซ่า::pizza": {
+  "clf": "ถาด",
+  "english": "pizzas",
+  "phrase": "พิซซ่าสองถาด",
+  "phrase_en": "two pizzas"
  },
  "พิณ::phin (Isan lute)": {
   "clf": "ตัว",
@@ -8898,6 +8958,12 @@
   "english": "gyms",
   "phrase": "ฟิตเนสห้าแห่ง",
   "phrase_en": "five gyms"
+ },
+ "ฟิล์ม::film (for a camera)": {
+  "clf": "ม้วน",
+  "english": "rolls of film",
+  "phrase": "ฟิล์มสี่ม้วน",
+  "phrase_en": "four rolls of film"
  },
  "ฟิล์ม::film (protective, tint)": {
   "clf": "แผ่น",
@@ -9628,6 +9694,10 @@
   "english": "grandmothers",
   "phrase": "ย่าสองคน",
   "phrase_en": "two grandmothers"
+ },
+ "ย่าน::area, neighbourhood": {
+  "clf": null,
+  "why": "unsure: สามย่าน is a Bangkok place name, and แห่ง sounds forced"
  },
  "รก::placenta": {
   "clf": "อัน",
@@ -10753,6 +10823,12 @@
   "phrase": "ลิมิตสองค่า",
   "phrase_en": "two limits"
  },
+ "ลิ่ม::wedge; a clot": {
+  "clf": "อัน",
+  "english": "wedges",
+  "phrase": "ลิ่มสามอัน",
+  "phrase_en": "three wedges"
+ },
  "ลิ่มเปียโน::piano key": {
   "clf": "ลิ่ม",
   "english": "piano keys",
@@ -11250,6 +11326,12 @@
  "วอ::palanquin, sedan chair": {
   "clf": null,
   "why": "archaic"
+ },
+ "วอน::won (Korean money)": {
+  "clf": "self",
+  "english": "won",
+  "phrase": "ห้าวอน",
+  "phrase_en": "five won"
  },
  "วอร์มอัพ::warm-up": {
   "clf": null,
@@ -13409,6 +13491,12 @@
   "phrase": "สามหลัก",
   "phrase_en": "three columns"
  },
+ "หลัก::main; a principle, basis": {
+  "clf": "ข้อ",
+  "english": "principles",
+  "phrase": "หลักสามข้อ",
+  "phrase_en": "three principles"
+ },
  "หลักการ::principle": {
   "clf": "ข้อ",
   "english": "principles",
@@ -14597,6 +14685,12 @@
   "phrase": "หกเกล็ด",
   "phrase_en": "six scales"
  },
+ "เกวียน::ox cart": {
+  "clf": "เล่ม",
+  "english": "ox carts",
+  "phrase": "เกวียนสองเล่ม",
+  "phrase_en": "two ox carts"
+ },
  "เกษตรกร::farmer": {
   "clf": "คน",
   "english": "farmers",
@@ -14626,6 +14720,12 @@
   "english": "gears",
   "phrase": "สี่เกียร์",
   "phrase_en": "four gears"
+ },
+ "เกี๊ยว::wonton": {
+  "clf": "ชิ้น",
+  "english": "wontons",
+  "phrase": "เกี๊ยวสิบชิ้น",
+  "phrase_en": "ten wontons"
  },
  "เกือก::shoes": {
   "clf": "คู่",
@@ -14963,6 +15063,12 @@
   "phrase": "เครื่องแบบเก้าชุด",
   "phrase_en": "nine uniforms"
  },
+ "เคส::case (for the police, a doctor)": {
+  "clf": "self",
+  "english": "cases",
+  "phrase": "สามเคส",
+  "phrase_en": "three cases"
+ },
  "เคส::phone case": {
   "clf": "อัน",
   "english": "phone cases",
@@ -15293,6 +15399,12 @@
   "phrase": "เด็กสองคน",
   "phrase_en": "two children"
  },
+ "เด็กชาย::boy": {
+  "clf": "คน",
+  "english": "boys",
+  "phrase": "เด็กชายสามคน",
+  "phrase_en": "three boys"
+ },
  "เด็กฝาก::someone given a job as a favour (lit. a deposited kid)": {
   "clf": "คน",
   "english": "people hired as favours",
@@ -15310,6 +15422,12 @@
   "english": "toddlers",
   "phrase": "เด็กวัยเตาะแตะสองคน",
   "phrase_en": "two toddlers"
+ },
+ "เด็กหญิง::girl": {
+  "clf": "คน",
+  "english": "girls",
+  "phrase": "เด็กหญิงสองคน",
+  "phrase_en": "two girls"
  },
  "เด็กอ่อน::infant": {
   "clf": "คน",
@@ -15488,6 +15606,12 @@
   "english": "rolls of electrical tape",
   "phrase": "เทปพันสายไฟสามม้วน",
   "phrase_en": "three rolls of electrical tape"
+ },
+ "เทพ::god, deity": {
+  "clf": "องค์",
+  "english": "gods",
+  "phrase": "เทพสามองค์",
+  "phrase_en": "three gods"
  },
  "เทย::katoey (short, in-group)": {
   "clf": null,
@@ -16831,6 +16955,12 @@
   "phrase": "แขกสามคน",
   "phrase_en": "three Indians"
  },
+ "แขก::guest, visitor": {
+  "clf": "คน",
+  "english": "guests",
+  "phrase": "แขกห้าคน",
+  "phrase_en": "five guests"
+ },
  "แขกขาว::light-skinned South Asian or Arab (lit. white guest)": {
   "clf": "คน",
   "english": "light-skinned South Asians",
@@ -17285,6 +17415,12 @@
   "phrase": "แฟนเพลงเจ็ดคน",
   "phrase_en": "seven fans"
  },
+ "แฟลต::block of flats": {
+  "clf": "หลัง",
+  "english": "blocks of flats",
+  "phrase": "แฟลตสองหลัง",
+  "phrase_en": "two blocks of flats"
+ },
  "แฟลต::flat (♭)": {
   "clf": "ตัว",
   "english": "flats",
@@ -17611,6 +17747,12 @@
   "phrase": "โคมสิบใบ",
   "phrase_en": "ten basins"
  },
+ "โคม::lamp, lantern": {
+  "clf": "ดวง",
+  "english": "lanterns",
+  "phrase": "โคมห้าดวง",
+  "phrase_en": "five lanterns"
+ },
  "โคมลอย::sky lantern": {
   "clf": "ลูก",
   "english": "sky lanterns",
@@ -17805,6 +17947,12 @@
   "clf": null,
   "why": "slang; not usually counted"
  },
+ "โน้ต::a note (written); to note down": {
+  "clf": "แผ่น",
+  "english": "notes",
+  "phrase": "โน้ตสามแผ่น",
+  "phrase_en": "three notes"
+ },
  "โน้ต::note (music)": {
   "clf": "ตัว",
   "english": "notes",
@@ -17842,6 +17990,10 @@
  "โปร::probation (short for probation)": {
   "clf": null,
   "why": "slang; not counted"
+ },
+ "โปร::promotion, deal": {
+  "clf": null,
+  "why": "unsure: counted with อัน or ตัว in chat, neither settled"
  },
  "โปรดิวเซอร์::producer": {
   "clf": "คน",

@@ -3971,7 +3971,7 @@
   {
    "thai": "ต่อ",
    "translit": "tɔ̀ɔ",
-   "counts": "stacked discounts (ลดสองต่อ)",
+   "counts": "stacked discounts",
    "tier": 2,
    "category": "packs",
    "nouns": [
@@ -4214,7 +4214,7 @@
   {
    "thai": "แม่",
    "translit": "mɛ̂ɛ",
-   "counts": "times tables (แม่สอง: the two-times table)",
+   "counts": "times tables",
    "tier": 2,
    "category": "media",
    "nouns": [
