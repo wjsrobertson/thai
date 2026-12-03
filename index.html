@@ -22,8 +22,6 @@
         // And Mute's crossed-out speakers (Settings → Audio → Mute; app.js applyMute()).
         if (settings.muted === true) document.documentElement.setAttribute('data-muted', '');
       } catch (e) { /* no saved settings: the default dark theme and looped font */ }
-      // The first frame, for Settings → App → Launch time.
-      requestAnimationFrame(function () { window.firstFrameAt = performance.now(); });
     })();
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -966,12 +964,7 @@
               </span>
             </div>
           </div>
-          <div class="setting-group" data-search="about launch startup start time slow speed loading">
-            <div class="setting-row">
-              <span class="setting-label">Launch time</span>
-              <span class="setting-help" id="launch-help"></span>
-            </div>
-          </div>
+          <!-- Launch time went (2026-12-03, the user's call: "not useful any more"). -->
         </div>
       </details>
 

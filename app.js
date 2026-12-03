@@ -274,7 +274,6 @@ const els = {
   installActions: document.getElementById('install-actions'),
   installBtn: document.getElementById('install-btn'),
   offlineHelp: document.getElementById('offline-help'),
-  launchHelp: document.getElementById('launch-help'),
   wordlistAbout: document.getElementById('wordlist-about'),
   wordlistLetters: document.getElementById('wordlist-letters'),
   wordlistLetterGrid: document.getElementById('wordlist-letter-grid'),
@@ -4533,7 +4532,6 @@ function renderSettings() {
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
   renderInstall();
   renderOffline();
-  els.launchHelp.textContent = launchTimingText();
   els.setReadRepeats.value = s.readRepeats;
   els.setReadPause.value = s.readPauseSec;
   els.setReadEnglish.checked = s.readSpeakEnglish;
@@ -14982,7 +14980,7 @@ function bindEvents() {
 
 // ---------- install & offline ----------
 // sw.js caches the app files, and saves each audio clip as it's fetched (audio-store.js,
-// IndexedDB). Here: Settings → App (install, launch time), Settings → Audio → Offline audio
+// IndexedDB). Here: Settings → App (install), Settings → Audio → Offline audio
 // ("Download all audio"), and keeping the saved clips in step with the manifest.
 
 const PUBLIC_URL = 'https://wjsrobertson.github.io/thai/';
@@ -14999,20 +14997,8 @@ const launched = new Promise((resolve) => {
   else window.addEventListener('load', go, { once: true });
 });
 
-// Settings → App → Launch time, for this launch: when the page arrived (from the service
-// worker's saved copy or the network), when the first frame was drawn and when the home screen
-// was filled in. All from when the browser started loading the page, so time the phone spent
-// starting the app before that isn't included.
-function launchTimingText() {
-  const nav = performance.getEntriesByType?.('navigation')?.[0];
-  const ready = performance.getEntriesByName?.('app-ready')?.[0]?.startTime;
-  if (!nav || ready == null) return 'Not measured in this browser.';
-  const s = (ms) => `${(ms / 1000).toFixed(2)} s`;
-  const from = navigator.serviceWorker?.controller ? 'the saved copy' : 'the network';
-  const drawn = window.firstFrameAt != null ? `, drawn at ${s(window.firstFrameAt)}` : '';
-  return `This time: ready at ${s(ready)}, loaded from ${from} at ${s(nav.responseEnd)}${drawn}. ` +
-    'From when the page started loading.';
-}
+// Settings → About → Launch time (when the page arrived, was first drawn and was ready, with
+// performance.mark('app-ready') and index.html's first frame) went on 2026-12-03, the user's call.
 
 // Offline audio. `have` is the saved clips' file names (ClipStore.keys()). They're read only when
 // needed (Settings → Audio open, a sync after the clip list changed, "Download all audio") and then
@@ -16066,7 +16052,6 @@ async function init() {
     selectDeck(start);
   }
   renderToday(); // again, now the current deck is known
-  performance.mark('app-ready');
 
   registerServiceWorker();
   // A message carried over a reload (loading a backup reloads the app).

@@ -3916,6 +3916,10 @@ global menu should stay".
   (`settings_sync_backup_probe.py`, 390×844): the rows; Sync & Backup's page in one panel, its four
   buttons in the same two columns (23 and 200, 167 wide); "export" finds Backup under Sync & Backup;
   no script errors.
+- **Launch time gone** (the same day, the user: "I don't think the launch time section is useful any
+  more"): About's row, `launchTimingText`, `performance.mark('app-ready')` and index.html's first-frame
+  timer (nothing else read them). About is now Recordings, Handwriting, Credits. Checked
+  (`settings_about_rows_probe.py`): About's head, then those three; no script errors.
 - **Two cards** (the same day, the user: "Sync and Backup settings card should be separate cards, like
   Display and Audio cards"): a SYNC heading over Link devices' panel, a BACKUP heading over Backup's,
   whose row is now "Backup file" (not BACKUP over Backup). Checked (`settings_sync_backup_probe.py`):
