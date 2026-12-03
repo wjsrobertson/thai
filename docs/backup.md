@@ -6,11 +6,16 @@ docs/implementation-notes.md.
   list and day changes, and Load's preview with Merge / Replace, the safety copy and Undo.
 - Built from the extras: "Last exported", and file names by device.
 - Not built yet:
-  - the passphrase;
   - drag and drop;
-  - Try next's reminder;
   - the `sha256` (a cut-off file already fails as JSON);
   - story ids in the history.
+- **Dropped (the user, 2026-12-03):**
+  - the backup reminder ("this is still experimental");
+  - a typed passphrase as the way to protect things ("I don't want to encumber the user").
+
+  In its place: a key made by the app and carried between devices by QR code, shown on one and
+  scanned with the other's camera. Without a camera, or with camera access refused, the same key is
+  shown as words to type ("fallback to passphrase would be OK"). See "The sync key" below.
 - Where the build differs from the plan below:
   - a schema 1 file's days merge into the loading device's own;
   - sorted choices merge as a union, with no times;
@@ -296,3 +301,31 @@ The later steps add only the transport:
 5. The extras: passphrase, reminder, drag and drop.
 
 Steps 1–2 are the core and can be checked before any UI. Step 1 is worth doing even if the rest waits.
+
+## The sync key (planned 2026-12-03)
+
+- **Made, not chosen.** The first device makes a random 256-bit secret (`crypto.getRandomValues`). It
+  derives (HKDF) an AES-256-GCM key, to encrypt what goes to relays, and the Nostr key pair that
+  signs it.
+- **Carried by QR code.** The secret is about 45 characters, a small QR code
+  (`learnthai-sync:1:<base64url>`).
+  - One device shows it (Settings → Sync → Show this device's key), only on a tap, as it's the whole
+    of the access.
+  - The other scans it in the app: the camera through `getUserMedia`, decoded by `BarcodeDetector`
+    where the browser has it (Chrome on Android), or by a small vendored decoder elsewhere (Safari,
+    Firefox).
+  - It isn't a link for the phone's own camera app: on an iPhone that opens Safari, whose storage is
+    separate from the Home Screen app's.
+- **Either way round.** Whichever device has a camera scans. Most Boox readers have none, so the Boox
+  shows the code and the phone scans it.
+- **The fallback:** the same secret as words, 24 from a fixed list of 2,048 (as BIP-39), typed on the
+  other device. That's nothing to make up or remember, just copy once. Camera refused, or not there,
+  offers it.
+- **Files stay readable.** Exports aren't encrypted with the key: a file is the backup for when every
+  device, and so the key, is lost.
+- **Needs (third-party code, to vendor into the repo and ask about first):**
+  - a QR encoder (about 20 KB);
+  - a QR decoder for browsers without `BarcodeDetector` (about 130 KB, loaded only to scan);
+  - secp256k1 signing for Nostr (WebCrypto hasn't that curve, about 20 KB);
+  - the 2,048-word list.
+
