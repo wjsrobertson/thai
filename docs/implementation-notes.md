@@ -3585,6 +3585,50 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### The sync key (2026-12-03), `sync.js`, Settings → App → Sync key
+
+docs/backup.md, "The sync key": the user's calls were six EFF words made by the app, with no
+passphrase, shared by QR code, and typed words as the fallback. Then: "Add camera support, but for a
+while we'll use the word fallback to test between different browsers on my desktop." It's marked
+experimental: devices get the same key, but nothing syncs yet.
+
+- **`sync.js`** has no DOM:
+  - `loadWordlist` (EFF's 7,776, less the four with a dash, so dashes and spaces both separate words:
+    7,772, about 77 bits for six);
+  - `makeWords` (even odds, by rejection);
+  - `readWords` (a QR text or typed words, any case, with spaces or dashes);
+  - `keyText` (`learnthai-sync:1:word-…`);
+  - `rootSecret` (PBKDF2-SHA-256, 600,000 rounds, about 0.15 s in Node);
+  - `derive` (HKDF, per purpose);
+  - `checkCode` (six characters, "W86-BFJ", from the key not the words, to compare two devices).
+- **The key** is kept in `prefs.syncKey` (`{ words, check, made }`). Prefs stay with the device, so
+  it's never in a backup file; Start over forgets it.
+- **The Sync key row (Settings → App):** the check code, and Make a key / Use another device's key,
+  or Show the key / Forget the key.
+- **One dialog (`#sync-modal`) over Settings:**
+  - **Show** draws the QR code as an SVG from qrcode-generator's grid, with a 4-module quiet zone,
+    in `--qr-ink` / `--qr-paper`, black on white in every theme. Below it are the words, where to
+    find Use on the other device, the check code, and a warning to show it only to your own devices.
+  - **Use** has *Scan its QR code* and *Or type its six words*. The note under the box says what's
+    missing (3 of six, a word not in the list, too many). Use this key asks first if this device has
+    a different key.
+  - ✕, the backdrop and Escape close it back to Settings (its own Escape check, after the confirm's).
+- **The camera:** `getUserMedia` (the back camera) only while scanning. The code is read by
+  `BarcodeDetector` where the browser has it, or by `vendor/jsQR.js` (loaded on first scan) from a
+  frame of at most 640 px, every 200 ms.
+  - On a read: the camera stops, the words fill the box, and Use is focused.
+  - The camera also stops when the dialog closes or the app goes to the background.
+  - Refused or missing: "… Type the six words instead.", with the box focused.
+- **Offline:** `sync.js` and the three `vendor/` files are in the worker's SHELL
+  (`learnthai-shell-v28`).
+- **Checked headless** (`learnthai-shots-out/sync_probe.py`, five browsers): all 19 checks pass with
+  no script errors.
+  - Make; the shown QR code drawn to a canvas reads back as the key; each way out.
+  - A second browser typing the words in capitals with dashes gets the same check code.
+  - A fake camera playing that QR code (a y4m) reads it through jsQR and fills the box.
+  - A camera with no code in view stops on ✕, the backdrop and Escape.
+  - A refused camera falls back to typing.
+
 ### Third-party files in `vendor/`, and Credits (2026-12-03)
 
 The user's OK to copy in the QR libraries for pairing devices (docs/backup.md, "The sync key"), and
@@ -3597,8 +3641,8 @@ The user's OK to copy in the QR libraries for pairing devices (docs/backup.md, "
 - **Checked:** both packages are from npm, with their sha512 matched against the registry, and were
   published 2025-08 and 2021-04. They were read through for network calls, `eval` and storage access:
   there are none, only licence and reference links in comments.
-- `vendor/README.md` says what each file is and where it's from, and not to edit them. Nothing uses
-  them yet: they join the worker's SHELL when the pairing screen does.
+- `vendor/README.md` says what each file is and where it's from, and not to edit them. The sync key's
+  screens use them, and they're in the worker's SHELL.
 - **Settings → About → Credits** (one line each):
   - the Noto Thai fonts (OFL);
   - the recordings (Microsoft's Niwat and Sonia voices, via edge-tts);
@@ -9772,9 +9816,10 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
-- **Backups: the rest, then sync** (steps 1–4 built 2026-12-03): the passphrase, drag and drop, Try
-  next's reminder and story ids in the card history (docs/backup.md's "Not built yet"); then sync over
-  Nostr with QR pairing.
+- **Backups: the rest, then sync** (steps 1–4 and the sync key built 2026-12-03): drag and drop and
+  story ids in the card history (docs/backup.md's "Not built yet"); then sync over Nostr, with the key
+  that's shared now (snapshots first). The user tests the key between desktop browsers by its words
+  for now.
 - **The E-ink theme on the real Boox** (built 2026-12-03, Settings → Display → Theme): the user to try
   it in HD and Fast modes; docs/eink-theme.md has what to look for.
 - **End-to-end click-through.** There's no test suite. Try every mode × direction, the wordlist,

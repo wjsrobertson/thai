@@ -39,6 +39,8 @@
   --fs: 1; /* text scale from Settings → Display → Text size; set by applyTextSize() in app.js */
   /* The five tones (the word pop-up's Tones, tones.js): a colour each, the same everywhere. */
   --tone-mid: #a3afc0; --tone-low: #60a5fa; --tone-falling: #f87171; --tone-high: #c084fc; --tone-rising: #4ade80;
+  /* A QR code: black on white in every theme, as cameras read it best (the sync key, 2026-12-03). */
+  --qr-ink: #000000; --qr-paper: #ffffff;
 }
 /* Light: dark text on an off-white page, which reads most accurately in daylight. */
 :root[data-theme="light"] {
@@ -3414,6 +3416,21 @@ html.dialog-kb .modal.confirm-modal {
 .confirm-dont-ask .setting-help { padding-left: 26px; } /* lines up with "Don't ask again": box 18px + gap 8px */
 /* ---------- Change's dialog (openMoveWords): which list an added word goes in ---------- */
 .move-panel { gap: 8px; max-height: 100%; }
+/* The sync key's dialog (2026-12-03): the QR code on its own white, the words large and spaced. */
+.sync-panel { gap: 10px; max-height: 100%; overflow-y: auto; }
+.sync-pane { display: flex; flex-direction: column; gap: 10px; }
+.sync-pane[hidden], .sync-camera[hidden], .sync-note[hidden] { display: none; }
+.sync-qr { align-self: center; width: min(260px, 70vw); padding: 12px; background: var(--qr-paper); border-radius: 8px; }
+.sync-qr svg { display: block; width: 100%; height: auto; }
+.sync-qr .qr-paper { fill: var(--qr-paper); }
+.sync-qr .qr-ink { fill: var(--qr-ink); }
+.sync-words { margin: 0; color: var(--ink) !important; font-size: calc(20px * var(--fs, 1)) !important; font-weight: 600; line-height: 1.5; text-align: center; word-spacing: .3em; }
+.sync-note { margin: 0; font-size: calc(15px * var(--fs, 1)) !important; }
+.sync-label { margin-top: 4px; color: var(--ink); font-weight: 600; }
+.sync-scan { align-self: flex-start; }
+.sync-camera { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
+.sync-camera video { display: block; width: 100%; max-height: 50vh; object-fit: cover; }
+.setting-tag { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--control-border); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 400; vertical-align: 2px; }
 .move-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px -8px 0 0; }
 .move-head h2 { min-width: 0; overflow-wrap: anywhere; }
 .move-default { min-height: 44px; }

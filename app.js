@@ -4,6 +4,7 @@ import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters } from './ty
 import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
+import * as Sync from './sync.js';
 
 // Learn Thai — flashcard app
 // Plain JS module, no build step. Loads decks from data/decks.json, schedules reviews with FSRS
@@ -299,6 +300,25 @@ const els = {
   backupLoad: document.getElementById('backup-load'),
   backupFile: document.getElementById('backup-file'),
   backupUndo: document.getElementById('backup-undo'),
+  syncStatus: document.getElementById('sync-status'),
+  syncMake: document.getElementById('sync-make'),
+  syncJoin: document.getElementById('sync-join'),
+  syncShow: document.getElementById('sync-show'),
+  syncForget: document.getElementById('sync-forget'),
+  syncModal: document.getElementById('sync-modal'),
+  syncTitle: document.getElementById('sync-title'),
+  syncShowPane: document.getElementById('sync-show-pane'),
+  syncQr: document.getElementById('sync-qr'),
+  syncWords: document.getElementById('sync-words'),
+  syncShowNote: document.getElementById('sync-show-note'),
+  syncJoinPane: document.getElementById('sync-join-pane'),
+  syncCamera: document.getElementById('sync-camera'),
+  syncVideo: document.getElementById('sync-video'),
+  syncScan: document.getElementById('sync-scan'),
+  syncScanNote: document.getElementById('sync-scan-note'),
+  syncInput: document.getElementById('sync-input'),
+  syncInputNote: document.getElementById('sync-input-note'),
+  syncUse: document.getElementById('sync-use'),
   backupLast: document.getElementById('backup-last'),
   offlineProgress: document.getElementById('offline-progress'),
   offlineDownload: document.getElementById('offline-download'),
@@ -4382,6 +4402,7 @@ function applyThaiFont() {
 }
 
 function renderSettings() {
+  renderSyncRow();
   renderBackupRow();
   const s = getSettings();
   els.setWaitAgain.value = s.waitAgainMin;
@@ -4469,6 +4490,17 @@ function bindSettings() {
   els.backupExport.addEventListener('click', exportBackup);
   els.backupLoad.addEventListener('click', () => els.backupFile.click());
   els.backupUndo.addEventListener('click', undoLastLoad);
+  els.syncMake.addEventListener('click', makeSyncKey);
+  els.syncJoin.addEventListener('click', () => openSync('join'));
+  els.syncShow.addEventListener('click', () => openSync('show'));
+  els.syncForget.addEventListener('click', forgetSyncKey);
+  els.syncModal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSync));
+  els.syncScan.addEventListener('click', startScan);
+  els.syncInput.addEventListener('input', checkTypedKey);
+  els.syncInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !els.syncUse.disabled) useTypedKey(); });
+  els.syncUse.addEventListener('click', useTypedKey);
+  // The camera off when the app goes to the background (a phone keeps it on otherwise): Scan again.
+  document.addEventListener('visibilitychange', () => { if (document.hidden && syncOpen?.stream) stopScan('The camera stopped while the app was away: scan again.'); });
   els.backupFile.addEventListener('change', () => {
     const file = els.backupFile.files?.[0];
     els.backupFile.value = ''; // so picking the same file again still fires
@@ -14600,6 +14632,13 @@ function bindEvents() {
       }
       return; // Enter / Space act on the focused button
     }
+    if (syncOpen) { // the sync key's dialog, over Settings: Escape back to Settings
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSync();
+      }
+      return; // typing in its box, Enter on its buttons
+    }
     if (state.moving) { // over One by one too (its Change)
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -15240,6 +15279,249 @@ async function renderBackupRow() {
   const fresh = copy?.at && Date.now() - copy.at < SAFETY_DAYS * DAY;
   if (copy && !fresh) safetyClear();
   els.backupUndo.hidden = !fresh;
+}
+
+// ---------- the sync key (Settings → App, 2026-12-03, docs/backup.md "The sync key") ----------
+// Experimental: six words (sync.js) made on one device and given to another, by QR code or typed.
+// Kept in prefs, which stay with the device: never in a backup file. Sync itself comes later; the
+// check code shows two devices hold the same key. The camera (getUserMedia) only while scanning;
+// BarcodeDetector reads the code where the browser has it, vendor/jsQR.js elsewhere (Safari, Firefox).
+let syncOpen = null; // the dialog while open: { mode: 'show' | 'join', lastFocus, stream, timer }
+const syncKey = () => getPreferences().syncKey || null; // { words, check, made }
+
+function renderSyncRow() {
+  const k = syncKey();
+  els.syncStatus.textContent = k ? `This device has a key. Check code ${k.check}: the same on every device with it.` : 'This device has no key yet.';
+  els.syncMake.hidden = !!k;
+  els.syncShow.hidden = !k;
+  els.syncForget.hidden = !k;
+  els.syncJoin.textContent = k ? "Use another device's key instead" : "Use another device's key";
+}
+
+async function makeSyncKey() {
+  try {
+    const words = Sync.makeWords(await Sync.loadWordlist());
+    setPreferences({ syncKey: { words, check: await Sync.checkCode(words), made: Date.now() } });
+  } catch (e) {
+    console.error(e);
+    toast("Couldn't make a key");
+    return;
+  }
+  renderSyncRow();
+  openSync('show');
+}
+
+async function forgetSyncKey() {
+  const ok = await confirmDialog({
+    title: 'Forget the sync key?',
+    message: "This device won't sync with the others any more. Your progress here stays. To sync again, make a key or use another device's.",
+    confirmLabel: 'Forget the key',
+    danger: true,
+  });
+  if (!ok) return;
+  const store = loadStore();
+  delete store.prefs?.syncKey;
+  saveStore(store);
+  renderSyncRow();
+}
+
+function openSync(mode) {
+  syncOpen = { mode, lastFocus: document.activeElement };
+  const k = syncKey();
+  els.syncShowPane.hidden = mode !== 'show';
+  els.syncJoinPane.hidden = mode !== 'join';
+  if (mode === 'show') {
+    els.syncTitle.textContent = 'This device’s sync key';
+    els.syncWords.textContent = k.words.join(' ');
+    els.syncShowNote.textContent = `On the other device: Settings → App → Sync key → Use another device's key, then scan this, or type the words. Check code ${k.check}.\nAnyone who sees it can read what's synced: show it only to your own devices.`;
+    els.syncQr.replaceChildren();
+    drawQr(Sync.keyText(k.words));
+  } else {
+    els.syncTitle.textContent = "Use another device's key";
+    els.syncInput.value = '';
+    els.syncInputNote.textContent = 'On the other device: Settings → App → Sync key → Show the key.';
+    els.syncScanNote.hidden = true;
+    els.syncUse.disabled = true;
+    els.syncCamera.hidden = true;
+    els.syncScan.hidden = false;
+  }
+  els.syncModal.hidden = false;
+  setModalOpen(true);
+  (mode === 'join' ? els.syncScan : els.syncModal.querySelector('.modal-close')).focus({ preventScroll: true });
+}
+
+function closeSync() {
+  const o = syncOpen;
+  if (!o) return;
+  stopScan();
+  syncOpen = null;
+  els.syncModal.hidden = true;
+  setModalOpen(!!document.querySelector('.modal:not([hidden])')); // Settings, under it
+  o.lastFocus?.focus?.({ preventScroll: true });
+}
+
+// The QR code as SVG, its colours the theme's QR tokens (black on white in every theme).
+async function drawQr(text) {
+  const { default: qrcode } = await import('./vendor/qrcode.mjs');
+  const qr = qrcode(0, 'M');
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount();
+  const q = 4; // the quiet zone round it, in modules, as the standard asks
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q},${r + q}h1v1h-1z`;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${n + 2 * q} ${n + 2 * q}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'QR code of the sync key');
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  const paper = document.createElementNS(ns, 'rect');
+  paper.setAttribute('class', 'qr-paper');
+  paper.setAttribute('width', '100%');
+  paper.setAttribute('height', '100%');
+  const ink = document.createElementNS(ns, 'path');
+  ink.setAttribute('class', 'qr-ink');
+  ink.setAttribute('d', d);
+  svg.append(paper, ink);
+  if (syncOpen?.mode === 'show') els.syncQr.replaceChildren(svg);
+}
+
+// What's typed: how far it is from six good words.
+async function checkTypedKey() {
+  const list = await Sync.loadWordlist();
+  const { words, bad, ok } = Sync.readWords(els.syncInput.value, list);
+  els.syncUse.disabled = !ok;
+  els.syncInputNote.textContent = ok ? 'Six words: ready.'
+    : bad.length ? `“${words[bad[0]]}” isn't one of the key's words: check its spelling.`
+      : words.length > Sync.KEY_WORDS ? `That's ${words.length} words: a key has six.`
+        : words.length ? `${words.length} of six words.` : 'On the other device: Settings → App → Sync key → Show the key.';
+}
+
+async function useTypedKey() {
+  const list = await Sync.loadWordlist();
+  const { words, ok } = Sync.readWords(els.syncInput.value, list);
+  if (!ok) return;
+  const k = syncKey();
+  if (k && k.words.join(' ') === words.join(' ')) {
+    closeSync();
+    toast(`This device has that key already (check code ${k.check})`);
+    return;
+  }
+  if (k) {
+    const sure = await confirmDialog({
+      title: 'Use this key instead?',
+      message: "This device's own key is forgotten, and it syncs with the devices that have the new one.",
+      confirmLabel: 'Use this key',
+    });
+    if (!sure) return;
+  }
+  els.syncUse.disabled = true;
+  els.syncInputNote.textContent = 'Checking…';
+  const check = await Sync.checkCode(words);
+  setPreferences({ syncKey: { words, check, made: Date.now() } });
+  closeSync();
+  renderSyncRow();
+  toast(`Key saved. Check code ${check}: it should match the other device's.`, { tone: 'good' });
+}
+
+function scanNote(text) {
+  els.syncScanNote.hidden = !text;
+  els.syncScanNote.textContent = text || '';
+}
+
+async function startScan() {
+  const typeInstead = (why) => {
+    scanNote(`${why} Type the six words instead.`);
+    els.syncInput.focus();
+  };
+  if (!navigator.mediaDevices?.getUserMedia) return typeInstead("This browser can't use a camera here.");
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+  } catch (e) {
+    return typeInstead(e.name === 'NotAllowedError' ? 'No camera access (it can be allowed in the browser’s settings for this site).' : 'No camera found.');
+  }
+  if (!syncOpen || syncOpen.mode !== 'join') { // closed while the browser asked
+    stream.getTracks().forEach((t) => t.stop());
+    return;
+  }
+  syncOpen.stream = stream;
+  els.syncVideo.srcObject = stream;
+  els.syncCamera.hidden = false;
+  els.syncScan.hidden = true;
+  scanNote('Point it at the QR code on the other device.');
+  await els.syncVideo.play().catch(() => {});
+  let read;
+  try {
+    read = await qrReader();
+  } catch {
+    stopScan();
+    return typeInstead("The QR reader didn't load.");
+  }
+  const list = await Sync.loadWordlist();
+  const tick = async () => {
+    if (!syncOpen?.stream) return;
+    const text = await read(els.syncVideo).catch(() => null);
+    if (!syncOpen?.stream) return;
+    if (text) {
+      const r = Sync.readWords(text, list);
+      if (r.ok) {
+        stopScan('Read it: check the words, then Use this key.');
+        els.syncInput.value = r.words.join(' ');
+        checkTypedKey();
+        els.syncUse.focus();
+        return;
+      }
+      scanNote("That QR code isn't a sync key.");
+    }
+    syncOpen.timer = setTimeout(tick, 200);
+  };
+  tick();
+}
+
+// A function from a video frame to a QR code's text (or null): the browser's own reader, or jsQR.
+async function qrReader() {
+  if ('BarcodeDetector' in window) {
+    try {
+      if ((await BarcodeDetector.getSupportedFormats()).includes('qr_code')) {
+        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        return async (video) => (await detector.detect(video))[0]?.rawValue || null;
+      }
+    } catch { /* jsQR, then */ }
+  }
+  if (!window.jsQR) {
+    await new Promise((resolve, reject) => {
+      const tag = Object.assign(document.createElement('script'), { src: 'vendor/jsQR.js', onload: resolve, onerror: reject });
+      document.head.append(tag);
+    });
+  }
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  return async (video) => {
+    const w = video.videoWidth;
+    const h = video.videoHeight;
+    if (!w || !h) return null;
+    const scale = Math.min(1, 640 / Math.max(w, h)); // smaller frames read faster, and a key's code is coarse
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    return window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' })?.data || null;
+  };
+}
+
+// The camera off, and the Scan button back. `note` says why, if anything.
+function stopScan(note = '') {
+  const o = syncOpen;
+  if (!o) return;
+  clearTimeout(o.timer);
+  o.stream?.getTracks().forEach((t) => t.stop());
+  o.stream = null;
+  els.syncVideo.srcObject = null;
+  els.syncCamera.hidden = true;
+  els.syncScan.hidden = false;
+  if (note) scanNote(note);
 }
 
 // ---------- boot ----------
