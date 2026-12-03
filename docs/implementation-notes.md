@@ -3585,6 +3585,31 @@ docs/most-used-name-splits.md. Fixed by the recount it recommends.
   first 3,000 went from 67 to 30, mostly longer words beside long names (คาล|วิน, จา|เน็ต) or real words
   next to rare ones (เล็บ, ฟาร์ม). ทา (628th, from ทา|ร่า Tara) is the highest.
 
+### Third-party files in `vendor/`, and Credits (2026-12-03)
+
+The user's OK to copy in the QR libraries for pairing devices (docs/backup.md, "The sync key"), and
+"credit anything that is good to credit in the about section of Settings".
+
+- **`vendor/`:**
+  - `qrcode.mjs`, qrcode-generator 2.0.4 (MIT);
+  - `jsQR.js`, jsQR 1.4.0 (Apache 2.0, with its `jsQR-LICENSE.txt`);
+  - `eff_large_wordlist.txt`, EFF's large wordlist (CC BY 3.0).
+- **Checked:** both packages are from npm, with their sha512 matched against the registry, and were
+  published 2025-08 and 2021-04. They were read through for network calls, `eval` and storage access:
+  there are none, only licence and reference links in comments.
+- `vendor/README.md` says what each file is and where it's from, and not to edit them. Nothing uses
+  them yet: they join the worker's SHELL when the pairing screen does.
+- **Settings → About → Credits** (one line each):
+  - the Noto Thai fonts (OFL);
+  - the recordings (Microsoft's Niwat and Sonia voices, via edge-tts);
+  - Most used's sources (OpenSubtitles 2018 via FrequencyWords, CC BY-SA 4.0; PyThaiNLP's lists,
+    CC0);
+  - FSRS (Open Spaced Repetition, MIT);
+  - the two QR libraries, with DENSO WAVE's trademark;
+  - EFF's wordlist.
+
+  The handwriting model's credit (Burapha-TH) was already there.
+
 ### Backups that last (2026-12-03), `backup.js`
 
 Steps 2–4 of docs/backup.md, the user's "go" after step 1. Settings → App → Backup's file and loading,
