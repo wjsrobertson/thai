@@ -11676,7 +11676,7 @@ const PROGRESS_YOUNG = 7;
 const PROGRESS_DAYS = 84;  // the calendar's and the chart's 12 weeks
 // Where the time went: the parts of the app, by what's on screen (progressPart).
 const PROGRESS_PARTS = [
-  ['cards', 'Flashcards', 'var(--accent)'], ['vocab', 'Vocabulary', 'var(--good)'], ['stories', 'Stories', 'var(--easy)'],
+  ['cards', 'Cards', 'var(--accent)'], ['vocab', 'Vocabulary', 'var(--good)'], ['stories', 'Stories', 'var(--easy)'],
   ['quiz', 'Quizzes', 'var(--tone-high)'], ['write', 'Write', 'var(--again)'], ['other', 'Lists and browsing', 'var(--muted)'],
 ];
 
@@ -12184,7 +12184,7 @@ function progressGrowth(known) {
   const times = [...known.values()].filter(Boolean).sort((a, b) => a - b);
   const p = progressPanel('Words known');
   if (!known.size) {
-    p.append(pEl('p', 'pg-note', 'Mark words you know in Vocabulary, or learn them on Flashcards, and they climb here.'));
+    p.append(pEl('p', 'pg-note', 'Mark words you know in Vocabulary, or learn them on Cards, and they climb here.'));
     return p;
   }
   const start = Math.max(Date.now() - (PROGRESS_DAYS - 1) * DAY, Math.min(times[0] || Date.now(), Date.now() - 13 * DAY));
@@ -12233,10 +12233,10 @@ function progressCards() {
   const listed = new Set((store.lists || []).flatMap((l) => l.words || []));
   for (const k of listed) if (!items[itemKeyOf(k, 'th-en')]) n[0] += 1;
   const total = n.reduce((a, b) => a + b, 0);
-  const p = progressPanel(total ? `Flashcards: ${fmtCount(n[3])} solid of ${fmtCount(total)}` : 'Flashcards');
+  const p = progressPanel(total ? `Cards: ${fmtCount(n[3])} solid of ${fmtCount(total)}` : 'Cards');
   pgLink(p.firstChild, () => setView('flashcards', { section: 'words' })); // Words' Flashcards, on the list or topic last on
   if (!total) {
-    p.append(pEl('p', 'pg-note', 'Cards you go through on Flashcards show here, by how well you remember them.'));
+    p.append(pEl('p', 'pg-note', 'Cards you go through show here, by how well you remember them.'));
     return p;
   }
   const names = [['New', 'pg-s0', ''], ['Learning', 'pg-s1', ' (under a week)'], ['Young', 'pg-s2', ' (1–3 weeks)'], ['Solid', 'pg-s3', ' (3 weeks +)']];
@@ -12289,7 +12289,7 @@ function progressSlips() {
   const list = slipList();
   const p = progressPanel('Words that keep slipping');
   if (!list.length) {
-    p.append(pEl('p', 'pg-note', 'None yet: words you miss on Flashcards more than once show here.'));
+    p.append(pEl('p', 'pg-note', 'None yet: words you miss on Cards more than once show here.'));
     return p;
   }
   for (const e of list) {
@@ -12310,7 +12310,7 @@ function progressSlips() {
   const go = pEl('button', 'pg-btn', `Practise these ${list.length}`);
   go.type = 'button';
   go.addEventListener('click', () => practiseSlips(list.map((e) => e.key)));
-  p.append(pEl('p', 'pg-note', list.some((e) => e.h) ? (EINK() ? 'The last answers for each, oldest first: filled right, hollow missed.' : 'The last answers for each, oldest first: green right, red missed.') : 'How often each was missed on Flashcards.'), go);
+  p.append(pEl('p', 'pg-note', list.some((e) => e.h) ? (EINK() ? 'The last answers for each, oldest first: filled right, hollow missed.' : 'The last answers for each, oldest first: green right, red missed.') : 'How often each was missed on Cards.'), go);
   return p;
 }
 // Them on Flashcards, as a set of their own (try:slipping), as Try next's are.
@@ -12380,7 +12380,7 @@ function progressTones() {
   const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
   pgLink(p.firstChild, () => openAlphaCards('tones'));
   if (!TONES.some(([t]) => by[t].reps)) {
-    p.append(pEl('p', 'pg-note', 'Go through the Alphabet’s Tones on Flashcards, and how well you know each tone shows here.'));
+    p.append(pEl('p', 'pg-note', 'Go through the Alphabet’s Tones on Cards, and how well you know each tone shows here.'));
     return p;
   }
   for (const [t, label] of TONES) {
@@ -12457,7 +12457,7 @@ function progressMore(known) {
       () => { goTo('vocab'); openVocabStories('ready'); }), // Vocabulary's list of them
     col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : linesRows().length ? 'none to the end yet' : 'read one to its end, aloud or by eye',
       [...read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)]), ...linesRows()], () => goStoryPage('read')),
-    col('Classifiers', `${fmtCount(clfs.filter(solidClf).length)} of ${fmtCount(clfs.length)}`, 'solid on Flashcards', clfs.length ? [
+    col('Classifiers', `${fmtCount(clfs.filter(solidClf).length)} of ${fmtCount(clfs.length)}`, 'solid on Cards', clfs.length ? [
       ['Everyday', `${everyday.filter(solidClf).length} of ${everyday.length}`, () => pgGo(() => goClfPage('list'))],
       ['Quiz, 30 days', qc ? `${pctOf(qcok, qc)}% right` : 'not yet', () => pgGo(() => goClfPage('quiz'))], // Quiz itself (2026-12-02)
     ] : [], () => goTo('classifiers')),

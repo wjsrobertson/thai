@@ -8205,6 +8205,12 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
   Now all 1.125em (18px at 16, 23px at Largest; `flex: none`, as Stories' Select into's was squeezed
   to 20). `learnthai-shots-out/icon_probe.py` measures them; at 390 wide and Largest, Select into
   list fits its half with about 9px to spare.
+- **Flashcards is Cards again** (the same day, the user: "Flashcards is too long - let's change back to
+  Cards across the app"): the List | Cards switches (Words, Phrases, Alphabet, Classifiers), Settings'
+  Lists & Cards and its Cards part, and Progress's notes and panel. Code names (`flashcards`) stay.
+  It gave the topic picker its room back: at Largest, 390 wide, Words' shows 172px of its topic
+  (142 with Flashcards), the Alphabet's all of Consonants. The switch labels keep their 14px cap:
+  without it (16.25px) Consonants was cut again.
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 
