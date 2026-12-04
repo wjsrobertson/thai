@@ -8167,6 +8167,20 @@ later (it's already in `fonts/`, NotoSansThai).
     eight.
   - minmax(0, 1fr) columns keep the five tone tiles inside 320px; the chart is at most 640px wide.
 
+## Menus with the text size (2026-12-04)
+
+The user, on Largest: Settings' text "is larger than elsewhere… do we have enough space to make the
+menu text the same size?" Neither menu followed Text size (mobile.css); now both do.
+- **More:** `max(17px, 16px × --fs)`, as Settings' rows: 20.8px at Largest. Six rows grow from 52 to
+  about 58px; at 390 × 664 there were about 280px spare above the panel.
+- **The tab bar's labels:** `clamp(12.5px, 12.5px × --fs, 16px)`: 12.5 at Normal and below, 14.4 at
+  Larger, 16 at Largest. Settings' 20.8 doesn't fit five tabs of 76px (390 wide). **Vocabulary
+  became Vocab** on the bar (the user's call): 79px at 16px, where Phrases and Stories are the
+  widest now. Its page and Settings keep "Vocabulary".
+- Checked headless (`learnthai-shots-out/menu_size_check.py`): every text size at 390 × 664 and
+  430 × 932, each label inside its tab, icon and label inside the bar, More on screen above the bar
+  on one line each and Settings' size from Larger up.
+
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 
 With Dictionary, the four tabs, Home and ⚙ no longer fit across a phone. On a phone (mobile.css)

@@ -58,7 +58,11 @@ body { padding-top: env(safe-area-inset-top, 0px); }
   gap: 3px;
   height: calc(var(--tabbar-h) - 5px);
   padding: 0;
-  font-size: 12.5px; /* 11px until the labels went shorter (Cards, Words), 2026-10-12 */
+  /* With the text size, as far as the widest label fits a tab (2026-12-04, the user: "do we have
+     enough space to make the menu text the same size?" as Settings): 12.5px at Normal, 16px at
+     Largest (Settings' is 20.8, which no five-tab bar holds); Vocabulary became Vocab for it, as it
+     was 79px at 16px in a 76px tab. 11px until the labels went shorter (Cards, Words), 2026-10-12. */
+  font-size: clamp(12.5px, calc(12.5px * var(--fs, 1)), 16px);
   white-space: nowrap;
 }
 .tab-svg { display: block; width: 24px; height: 24px; }
@@ -429,7 +433,9 @@ html.settings-open .tab-more { color: var(--accent); }
   border: 0;
   border-radius: 0;
   color: var(--ink);
-  font-size: 17px;
+  /* As Settings' rows with the text size, 20.8px at Largest; never under its 17px (2026-12-04, the
+     user's call). */
+  font-size: max(17px, calc(16px * var(--fs, 1)));
   text-align: left;
 }
 .more-item + .more-item { border-top: 1px solid var(--border); }
