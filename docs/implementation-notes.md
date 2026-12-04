@@ -8199,6 +8199,12 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
   picker's Topics / My Words, a card's 1 / 25 (to 16px, in its 28px badge), and a confirm's buttons
   and Change. **A confirm's buttons wrap** to a second row when two don't fit across (Reset all
   progress at Largest). Left: ✕, carets, ‹ ›, and the big letters and card Thai (sized already).
+- **The buttons' icons with them** (the same day, the user's screenshot: "the bookmark is different sizes
+  in select into and add all to list buttons"). Select into's bookmark was 18px fixed; Add all's and
+  Read all's were em-sized on Words and Phrases, and all three 18px fixed on Stories and Classifiers.
+  Now all 1.125em (18px at 16, 23px at Largest; `flex: none`, as Stories' Select into's was squeezed
+  to 20). `learnthai-shots-out/icon_probe.py` measures them; at 390 wide and Largest, Select into
+  list fits its half with about 9px to spare.
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 
