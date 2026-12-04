@@ -1,0 +1,326 @@
+[
+ {
+  "id": "rs-mafia-night",
+  "group": "Medium",
+  "name": "Mafia Night",
+  "description": "Grandpa's dubbed gangster series, and Grandma knows every line.",
+  "lines": [
+   [
+    "ปู่|ชอบ|ดู|ซีรีส์|มาเฟีย|ฝรั่ง|ที่|พากย์|ไทย",
+    "Grandpa loves foreign mafia series dubbed into Thai."
+   ],
+   [
+    "ทุก|ตอน|เริ่ม|ด้วย ความเดิมตอนที่แล้ว",
+    "Every episode starts with \"previously on…\"."
+   ],
+   [
+    "ตำรวจ|บุก|เข้า|มา|แล้ว|ตะโกน|ว่า ยกมือขึ้น อย่าขยับ",
+    "The police burst in and shout, \"Hands up! Don't move!\""
+   ],
+   [
+    "หัวหน้า|แก๊ง|บ่น|ว่า ให้ตายเถอะ",
+    "The gang boss groans, \"For God's sake!\""
+   ],
+   [
+    "ย่า|พูด|ตาม|ตัวละคร|ทุก|ประโยค",
+    "Grandma says every line along with the characters."
+   ],
+   [
+    "ปู่: เงียบ|หน่อย",
+    "Grandpa: \"Quiet, please.\""
+   ],
+   [
+    "ย่า: ไม่เอาน่า",
+    "Grandma: \"Oh, come on!\""
+   ],
+   [
+    "พอ|ตัวร้าย|ตาย ย่า|ร้อง|ว่า พระเจ้าช่วย",
+    "When the villain dies, Grandma cries, \"Good heavens!\""
+   ],
+   [
+    "ปู่|หัวเราะ เพราะ|ปกติ|ย่า|ไม่|เคย|พูด|แบบ|นี้|เลย",
+    "Grandpa laughs: normally Grandma never talks like that."
+   ]
+  ]
+ },
+ {
+  "id": "rs-uncles-comeback",
+  "group": "Medium",
+  "name": "Uncle's Comeback",
+  "description": "Broke, then back on his feet with a noodle stall.",
+  "lines": [
+   [
+    "ปีที่แล้ว|ร้าน|ของ|น้า|เจ๊ง",
+    "Last year Uncle's shop went bust."
+   ],
+   [
+    "น้า|มี|หนี้|เยอะ ชีวิตติดลบ",
+    "He had lots of debt; life was in the red."
+   ],
+   [
+    "แต่|น้า|ชอบ|พูด|ว่า ชีวิตไม่สิ้น_ต้องดิ้นต่อไป",
+    "But he liked to say, \"While there's life, keep fighting.\""
+   ],
+   [
+    "น้า|เริ่ม|ขาย|ก๋วยเตี๋ยว|หน้า|บ้าน",
+    "He started selling noodles in front of his house."
+   ],
+   [
+    "ทำงาน|ทุก|วัน เหนื่อยแทบตาย",
+    "He works every day, dead tired."
+   ],
+   [
+    "คน|มา|กิน|เยอะ|ขึ้น|ทุก|เดือน",
+    "More people come to eat every month."
+   ],
+   [
+    "ตอนนี้|น้า|พลิกชีวิต|ได้|แล้ว",
+    "Now he's turned his life around."
+   ],
+   [
+    "น้า: ชีวิตดี๊ดี",
+    "Uncle: \"Life is sooo good!\""
+   ]
+  ]
+ },
+ {
+  "id": "rs-karaoke-heartbreak",
+  "group": "Easy",
+  "name": "Heartbreak at Karaoke",
+  "description": "Ploy sings her ex goodbye, then wants pork.",
+  "lines": [
+   [
+    "พลอย|เพิ่ง|อกหัก",
+    "Ploy has just had her heart broken."
+   ],
+   [
+    "เพื่อน|บอก|ว่า เขามีคนใหม่แล้ว",
+    "A friend tells her, \"He's found someone new.\""
+   ],
+   [
+    "คืน|นั้น|เพื่อน_ๆ|พา|เธอ|ไป|ร้อง|คาราโอเกะ",
+    "That night her friends take her to karaoke."
+   ],
+   [
+    "เธอ|เลือก|เพลง|ที่|เศร้า|ที่สุด",
+    "She picks the saddest song."
+   ],
+   [
+    "เธอ|ร้อง|ว่า ลืมเธอไม่ได้ ไม่มีวันลืม",
+    "She sings, \"I can't forget you, I'll never forget.\""
+   ],
+   [
+    "น้ำตา|ไหล แต่|ก็|ร้อง|ต่อ",
+    "Her tears flow, but she keeps singing."
+   ],
+   [
+    "ท่อน|สุดท้าย|คือ ขอบคุณที่เคยรักกัน",
+    "The last line is, \"Thank you for the love we had.\""
+   ],
+   [
+    "เพื่อน_ๆ|ซึ้งใจ|จน|ร้องไห้|ตาม",
+    "Her friends are so moved they cry too."
+   ],
+   [
+    "พลอย: โอเค ตัดใจ|แล้ว ไป|กิน|หมูกระทะ|กัน",
+    "Ploy: \"OK, I'm over him. Let's go and eat mookata.\""
+   ]
+  ]
+ },
+ {
+  "id": "rs-too-hot-to-think",
+  "group": "Easy",
+  "name": "Too Hot to Think",
+  "description": "A broken air conditioner in April.",
+  "lines": [
+   [
+    "เดือน|เมษายน|ที่|กรุงเทพ ร้อนจะตาย",
+    "April in Bangkok: it's boiling."
+   ],
+   [
+    "แอร์|ใน|ห้อง|เสีย|อีก|แล้ว",
+    "The air conditioner in my room has broken again."
+   ],
+   [
+    "ฉัน: บ้าจริง จะบ้าตาย",
+    "Me: \"Damn! This is driving me crazy.\""
+   ],
+   [
+    "ช่าง|บอก|ว่า|จะ|มา|พรุ่งนี้",
+    "The repairman says he'll come tomorrow."
+   ],
+   [
+    "ฉัน|เลย|ไป|ฆ่าเวลา|ที่|ห้าง",
+    "So I go and kill time at the mall."
+   ],
+   [
+    "ห้าง|เย็น|สบาย แต่|คน|เยอะ|มาก",
+    "The mall is nice and cool, but it's packed."
+   ],
+   [
+    "พอ|เห็น|ราคา|ข้าว ฉัน|ร้อง|ว่า อุ๊ยตาย",
+    "When I see the price of lunch, I squeal, \"Oh my!\""
+   ],
+   [
+    "วันนี้|เสีย|ทั้ง|เวลา|ทั้ง|เงิน",
+    "Today I've lost both time and money."
+   ]
+  ]
+ },
+ {
+  "id": "rs-the-long-meeting",
+  "group": "Medium",
+  "name": "The Long Meeting",
+  "description": "Two hours to say one thing.",
+  "lines": [
+   [
+    "หัวหน้า|ประชุม|นาน|สอง|ชั่วโมง",
+    "The boss's meeting goes on for two hours."
+   ],
+   [
+    "เขา|ชอบ|ออกนอกเรื่อง",
+    "He keeps going off the subject."
+   ],
+   [
+    "เพื่อน|กระซิบ|ว่า เข้าเรื่อง|สักที|เถอะ",
+    "A colleague whispers, \"Get to the point already.\""
+   ],
+   [
+    "สุดท้าย|หัวหน้า|ก็|บอก|ว่า เรื่องของเรื่อง|คือ ลูกค้า|ไม่|พอใจ",
+    "In the end the boss says, \"The thing is, the client isn't happy.\""
+   ],
+   [
+    "ลูกค้า|คน|นี้|เรื่องมาก",
+    "This client is very fussy."
+   ],
+   [
+    "หัวหน้า: ไม่ต้องกังวล เรื่องกล้วยๆ",
+    "Boss: \"Don't worry, it's a piece of cake.\""
+   ],
+   [
+    "แล้ว|ก็|ให้|ฉัน|แก้|งาน|คนเดียว",
+    "Then he has me fix the work on my own."
+   ],
+   [
+    "ฉัน|คิด|ใน|ใจ งานเข้า|แล้ว",
+    "I think to myself: I'm in trouble now."
+   ]
+  ]
+ },
+ {
+  "id": "rs-small-world-tokyo",
+  "group": "Easy",
+  "name": "Small World",
+  "description": "A ramen shop in Tokyo, and an old friend.",
+  "lines": [
+   [
+    "ฉัน|ไป|เที่ยว|ญี่ปุ่น|คนเดียว",
+    "I go to Japan on my own."
+   ],
+   [
+    "ที่|ร้าน|ราเมน|มี|คน|เรียก|ชื่อ|ฉัน",
+    "At a ramen shop, someone calls my name."
+   ],
+   [
+    "เป็น|เพื่อนเก่า|ที่|โรงเรียน",
+    "It's an old friend from school."
+   ],
+   [
+    "เรา|พูด|พร้อมกัน|ว่า โลกกลม",
+    "We both say at once, \"Small world!\""
+   ],
+   [
+    "เพื่อน|ได้|งาน|ที่|โตเกียว ฝันเป็นจริง|แล้ว",
+    "My friend got a job in Tokyo: a dream come true."
+   ],
+   [
+    "เธอ|พา|ฉัน|เที่ยว|ทั้ง|อาทิตย์ เปิดโลก|มาก",
+    "She shows me around all week. So eye-opening."
+   ],
+   [
+    "ก่อน|กลับ เรา|สัญญา|ว่า|จะ|ไม่|หาย|ไป|อีก",
+    "Before I leave, we promise not to lose touch again."
+   ]
+  ]
+ },
+ {
+  "id": "rs-aunties-lottery",
+  "group": "Easy",
+  "name": "Auntie's Lottery Dream",
+  "description": "A snake in a dream, five tickets, and a neighbour out of luck.",
+  "lines": [
+   [
+    "ป้า|ฝัน|เห็น|งู|ตัว|ใหญ่",
+    "Auntie dreams of a big snake."
+   ],
+   [
+    "ป้า|เชื่อ|ว่า|เป็น|เลขเด็ด",
+    "She believes it means lucky numbers."
+   ],
+   [
+    "ป้า|ซื้อ|หวย|ห้า|ใบ",
+    "She buys five lottery tickets."
+   ],
+   [
+    "วัน|หวย|ออก ป้า|ถูกหวย",
+    "On draw day, Auntie wins."
+   ],
+   [
+    "ป้า: บุญหล่นทับ",
+    "Auntie: \"A windfall!\""
+   ],
+   [
+    "ป้า|เอา|เงิน|ไป|ทำบุญ|ที่|วัด",
+    "She takes some of the money to make merit at the temple."
+   ],
+   [
+    "ลุง|ข้างบ้าน|ซื้อ|สิบ|ใบ แต่|ไม่|ถูก|เลย",
+    "The old man next door bought ten tickets but won nothing."
+   ],
+   [
+    "ลุง|บ่น|ว่า ดวงตก|จริง_ๆ",
+    "He grumbles, \"I'm really out of luck.\""
+   ]
+  ]
+ },
+ {
+  "id": "rs-same-old-grind",
+  "group": "Medium",
+  "name": "Same Old Grind",
+  "description": "Work, home, sleep, and more work sprouting.",
+  "lines": [
+   [
+    "ทุก|เช้า|ตื่น|หก|โมง|ไป|ทำงาน",
+    "Every morning I get up at six and go to work."
+   ],
+   [
+    "ตอน|เย็น|กลับ|บ้าน|กิน|ข้าว|แล้ว|นอน ชีวิตวนลูป",
+    "In the evening I go home, eat and sleep. Same old grind."
+   ],
+   [
+    "ที่|ทำงาน|มี|พี่|คน|หนึ่ง|ทำงาน|แบบ|เช้าชามเย็นชาม",
+    "At work there's a colleague who just clocks in and out."
+   ],
+   [
+    "ใคร|ขอ|ให้|ช่วย เขา|ก็|ว่า|เป็น|เรื่องขี้หมูขี้หมา",
+    "Whoever asks for help, he says it's a petty little thing."
+   ],
+   [
+    "แต่|พอ|หัวหน้า|ถาม|ว่า|งาน|เสร็จ|หรือยัง เขา|กลัวจนขี้หดตดหาย",
+    "But when the boss asks if the work's done, he's scared shitless."
+   ],
+   [
+    "วันนี้|ฉัน|ทำ|ไฟล์|หาย ดวงจู๋|จริง_ๆ",
+    "Today I lost a file. I'm really out of luck."
+   ],
+   [
+    "พอ|จะ|กลับ|บ้าน งานงอก|อีก",
+    "Just as I'm about to go home, more work sprouts."
+   ],
+   [
+    "ฉัน: ฉิบหายแล้ว",
+    "Me: \"Oh shit.\""
+   ]
+  ]
+ }
+]

@@ -812,6 +812,13 @@ Script: scratchpad `decks/merge15.py`.
   figurative use found) and ตดไม่หอม (the saying is ตดก็หอม, thinly sourced); spelt ขี้ปะติ๋ว and
   หมาไม่แดก as the sources do; left out สะเหล่อ (one word, no halves to card) and those already
   cards (ช่างหัวมัน, ตายห่า, งานเข้า, หมาหัวเน่า, กินบนเรือนขี้บนหลังคา).
+- **Stories for them** (2026-12-04, the user: "create some stories using the phrases we added"):
+  eight, from `tools/specs/stories-expressions-2026-12-04.json` (`stories.py add`): Mafia Night
+  (dubbing's lines), Uncle's Comeback (ชีวิต), Heartbreak at Karaoke (love songs), Too Hot to
+  Think (ตาย, บ้า), The Long Meeting (เรื่อง), Small World (โลก, ฝัน), Auntie's Lottery Dream
+  (luck, merit) and Same Old Grind (the rude sayings: the Swearing switch hides it, as it holds
+  cards only those topics have; the other seven use none). Six words got cards for them (the
+  user: "you can add five words, no problem"): เจ๊ง, สักที, พร้อมกัน, ราเมน, โตเกียว, ข้างบ้าน.
 
 ## Views
 
