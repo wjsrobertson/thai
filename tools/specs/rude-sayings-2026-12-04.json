@@ -1,0 +1,482 @@
+{
+ "after": "swear-dubbing",
+ "words_after": "swear-dubbing-curses",
+ "new_words": {
+  "ขี้ปะติ๋ว": [
+   "khîi-pà-tǐu",
+   "trivial, petty"
+  ],
+  "งอก": [
+   "ngɔ̂ɔk",
+   "to sprout, grow"
+  ],
+  "แตน": [
+   "tɛɛn",
+   "wasp"
+  ],
+  "หด": [
+   "hòt",
+   "to shrink"
+  ],
+  "ดักดาน": [
+   "dàk-daan",
+   "stuck that way (for good)"
+  ],
+  "สันดาน": [
+   "sǎn-daan",
+   "(bad) nature, innate character"
+  ],
+  "กงการ": [
+   "gong-gaan",
+   "business, concern"
+  ],
+  "หูรูด": [
+   "hǔu-rûut",
+   "drawstring; sphincter"
+  ],
+  "ฝ่อ": [
+   "fɔ̀ɔ",
+   "to shrivel, go flat"
+  ],
+  "หมาหมู่": [
+   "mǎa-mùu",
+   "a pack ganging up on one"
+  ],
+  "รุม": [
+   "rum",
+   "to gang up on, mob"
+  ],
+  "ลูป": [
+   "lûup",
+   "loop"
+  ]
+ },
+ "senses": {
+  "ขี้": "shit",
+  "หมา": "dog (casual)",
+  "เป็น": "to be (identity / role)",
+  "ใช่": "yes / that's right",
+  "หน้า": "face / front",
+  "ดวง": "fate / horoscope",
+  "ชาม": "bowl",
+  "เรื่อง": "story / matter / about",
+  "หมู": "pig"
+ },
+ "word_topics": [
+  {
+   "id": "swear-words-sayings",
+   "name": "Swearing: Words in Rude Sayings",
+   "description": "The words the rude sayings are built from."
+  }
+ ],
+ "topics": [
+  {
+   "id": "swear-sayings-grumbles",
+   "category": "Slang & Swearing",
+   "group": "Swearing & Insults",
+   "name": "Rude Sayings: Grumbles",
+   "description": "Moaning about life, luck, work and mess, the edgy way. Each note says how rude.",
+   "cards": [
+    {
+     "thai": "ชีวิตวนลูป",
+     "english": "same old grind, life on a loop",
+     "note": "Mild slang: wake, work, home, sleep, repeat. The nearest to \"same shit, different day\".",
+     "words": [
+      "ชีวิต",
+      "วน",
+      "ลูป"
+     ]
+    },
+    {
+     "thai": "เช้าชามเย็นชาม",
+     "english": "clock-watching, half-hearted work",
+     "note": "Mild. Lit. a bowl in the morning, a bowl in the evening: the stock jibe at civil servants.",
+     "words": [
+      "เช้า",
+      "ชาม",
+      "เย็น",
+      "ชาม"
+     ]
+    },
+    {
+     "thai": "ชีวิตบัดซบ",
+     "english": "a damned, wretched life",
+     "note": "Rude. Also a well-known song.",
+     "words": [
+      "ชีวิต",
+      "บัดซบ"
+     ]
+    },
+    {
+     "thai": "เรื่องขี้หมูขี้หมา",
+     "english": "a petty little thing",
+     "note": "Mild to rude. Lit. a pig-shit, dog-shit matter.",
+     "words": [
+      "เรื่อง",
+      "ขี้",
+      "หมู",
+      "ขี้",
+      "หมา"
+     ]
+    },
+    {
+     "thai": "เรื่องขี้ปะติ๋ว",
+     "english": "a trivial matter",
+     "note": "Mild.",
+     "words": [
+      "เรื่อง",
+      "ขี้ปะติ๋ว"
+     ]
+    },
+    {
+     "thai": "กินขี้ปี้นอน",
+     "english": "eat, shit, screw, sleep: life's bare basics",
+     "note": "Crude (ปี้). Said scornfully of a life of nothing more.",
+     "words": [
+      "กิน",
+      "ขี้::shit",
+      "ปี้::to screw",
+      "นอน"
+     ]
+    },
+    {
+     "thai": "หมาไม่แดก",
+     "english": "worthless garbage",
+     "note": "Crude (แดก). Lit. even dogs won't eat it.",
+     "words": [
+      "หมา::dog (as an insult)",
+      "ไม่",
+      "แดก"
+     ]
+    },
+    {
+     "thai": "ซวยซ้ำซวยซ้อน",
+     "english": "one bit of bad luck after another",
+     "note": "Mild. When it rains, it pours. Politely: เคราะห์ซ้ำกรรมซัด.",
+     "words": [
+      "ซวย",
+      "ซ้ำ",
+      "ซวย",
+      "ซ้อน"
+     ]
+    },
+    {
+     "thai": "ดวงจู๋",
+     "english": "out of luck, jinxed",
+     "note": "Mild, jokey: จู๋ is shrivelled, and a small willy.",
+     "words": [
+      "ดวง::fate / horoscope",
+      "จู๋"
+     ]
+    },
+    {
+     "thai": "งานงอก",
+     "english": "trouble lands on you; more work sprouts",
+     "note": "Mild office slang, like งานเข้า.",
+     "words": [
+      "งาน::work / job / event",
+      "งอก"
+     ]
+    },
+    {
+     "thai": "ขี้เกียจตัวเป็นขน",
+     "english": "bone idle",
+     "note": "Mild. Lit. so lazy you grow fur.",
+     "words": [
+      "ขี้เกียจ",
+      "ตัว::body / self / (classifier for animals)",
+      "เป็น::to be (identity / role)",
+      "ขน::fur, animal hair"
+     ]
+    },
+    {
+     "thai": "ขี้แตกขี้แตน",
+     "english": "in a mad panic; also, in fits of laughter",
+     "note": "Mild. วิ่งหนีขี้แตกขี้แตน = flee in a panic; ขำขี้แตกขี้แตน = laugh fit to burst.",
+     "words": [
+      "ขี้::shit",
+      "แตก",
+      "ขี้::shit",
+      "แตน"
+     ]
+    },
+    {
+     "thai": "เละเป็นโจ๊ก",
+     "english": "a total mess; thrashed",
+     "note": "Not rude: headlines use it. Lit. mushy as rice porridge.",
+     "words": [
+      "เละ",
+      "เป็น::to be (identity / role)",
+      "โจ๊ก"
+     ]
+    },
+    {
+     "thai": "ฉิบหายแล้ว",
+     "english": "we're screwed / oh shit",
+     "note": "Rude. Also spelt ชิบหายแล้ว.",
+     "words": [
+      "ฉิบหาย",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "กลัวจนขี้หดตดหาย",
+     "english": "scared shitless",
+     "note": "Rude. Lit. so scared your shit shrinks and your farts vanish.",
+     "words": [
+      "กลัว",
+      "จน",
+      "ขี้::shit",
+      "หด",
+      "ตด",
+      "หาย"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swear-sayings-putdowns",
+   "category": "Slang & Swearing",
+   "group": "Swearing & Insults",
+   "name": "Rude Sayings: Put-downs",
+   "description": "Sayings that put someone in their place. Each note says how rude.",
+   "cards": [
+    {
+     "thai": "โง่ดักดาน",
+     "english": "hopelessly stupid",
+     "note": "Rude, not vulgar. ดักดาน = stuck that way for good.",
+     "words": [
+      "โง่",
+      "ดักดาน"
+     ]
+    },
+    {
+     "thai": "โง่เป็นควาย",
+     "english": "dumb as an ox",
+     "note": "Rude. Lit. stupid as a buffalo; ไอ้ควาย alone too.",
+     "words": [
+      "โง่",
+      "เป็น::to be (identity / role)",
+      "ควาย::water buffalo"
+     ]
+    },
+    {
+     "thai": "สันดานเสีย",
+     "english": "rotten to the core",
+     "note": "Rude. สันดาน is your nature, and said, it's always bad.",
+     "words": [
+      "สันดาน",
+      "เสีย::broken / spoiled / to lose"
+     ]
+    },
+    {
+     "thai": "ไม่ใช่กงการอะไรของมึง",
+     "english": "none of your damn business",
+     "note": "Rude (มึง). Commoner: ไม่ใช่เรื่องของมึง.",
+     "words": [
+      "ไม่",
+      "ใช่",
+      "กงการ",
+      "อะไร",
+      "ของ",
+      "มึง"
+     ]
+    },
+    {
+     "thai": "อย่าเสือก",
+     "english": "mind your own damn business",
+     "note": "Rude.",
+     "words": [
+      "อย่า",
+      "เสือก"
+     ]
+    },
+    {
+     "thai": "หน้าหนา",
+     "english": "thick-skinned, shameless",
+     "note": "Mild. Commoner: หน้าด้าน.",
+     "words": [
+      "หน้า",
+      "หนา"
+     ]
+    },
+    {
+     "thai": "ปากดี",
+     "english": "mouthy, cheeky",
+     "note": "Mild, sarcastic: ปากดีนักนะ = got a big mouth, haven't you?",
+     "words": [
+      "ปาก",
+      "ดี"
+     ]
+    },
+    {
+     "thai": "ปากไม่มีหูรูด",
+     "english": "a blabbermouth, no filter",
+     "note": "Mild. Lit. a mouth with no drawstring.",
+     "words": [
+      "ปาก",
+      "ไม่",
+      "มี",
+      "หูรูด"
+     ]
+    },
+    {
+     "thai": "ขี้ไม่ให้หมากิน",
+     "english": "tight-fisted, a total skinflint",
+     "note": "Rude. Lit. wouldn't give his shit to a dog.",
+     "words": [
+      "ขี้::shit",
+      "ไม่",
+      "ให้",
+      "หมา::dog (casual)",
+      "กิน"
+     ]
+    },
+    {
+     "thai": "เหยียบขี้ไก่ไม่ฝ่อ",
+     "english": "useless, can't do the simplest thing",
+     "note": "Mild to rude. Lit. can't flatten chicken shit by treading on it.",
+     "words": [
+      "เหยียบ",
+      "ขี้::shit",
+      "ไก่",
+      "ไม่",
+      "ฝ่อ"
+     ]
+    },
+    {
+     "thai": "รุมหมาหมู่",
+     "english": "to gang up on someone",
+     "note": "Mild. หมาหมู่ = a pack piling on one person.",
+     "words": [
+      "รุม",
+      "หมาหมู่"
+     ]
+    },
+    {
+     "thai": "ขี้แพ้",
+     "english": "loser",
+     "note": "Mild. ไอ้ขี้แพ้ to a man.",
+     "words": [
+      "ขี้::prone to (prefix for habits: lazy, stingy…)",
+      "แพ้::to lose / be defeated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swear-dubbing-curses",
+   "category": "Slang & Swearing",
+   "group": "Swearing & Insults",
+   "name": "Film & Dubbing Curses",
+   "description": "What dubbed films swear with: the subtitles' most used.",
+   "cards": [
+    {
+     "thai": "เหี้ยเอ๊ย",
+     "english": "fuck! / shit!",
+     "note": "Crude: the strongest of the three -เอ๊ย curses.",
+     "words": [
+      "เหี้ย",
+      "เอ๊ย"
+     ]
+    },
+    {
+     "thai": "ห่าเอ๊ย",
+     "english": "damn it!",
+     "note": "Rude. ห่า is a plague spirit.",
+     "words": [
+      "ห่า",
+      "เอ๊ย"
+     ]
+    },
+    {
+     "thai": "ระยำเอ๊ย",
+     "english": "goddamn it!",
+     "note": "Rude, a bit old-fashioned.",
+     "words": [
+      "ระยำ",
+      "เอ๊ย"
+     ]
+    },
+    {
+     "thai": "ไอ้เหี้ย",
+     "english": "you fucker / you bastard",
+     "note": "Crude.",
+     "words": [
+      "ไอ้",
+      "เหี้ย"
+     ]
+    },
+    {
+     "thai": "ไอ้ห่า",
+     "english": "you damned…",
+     "note": "Rude.",
+     "words": [
+      "ไอ้",
+      "ห่า"
+     ]
+    },
+    {
+     "thai": "ไอ้บัดซบ",
+     "english": "you goddamn…",
+     "note": "Rude.",
+     "words": [
+      "ไอ้",
+      "บัดซบ"
+     ]
+    },
+    {
+     "thai": "ไอ้เด็กเวร",
+     "english": "damn kid, you little brat",
+     "note": "Rude; parents use it half teasing.",
+     "words": [
+      "ไอ้",
+      "เด็ก",
+      "เวร"
+     ]
+    },
+    {
+     "thai": "ไอ้พวกเวร",
+     "english": "you damned lot",
+     "note": "Rude.",
+     "words": [
+      "ไอ้",
+      "พวก",
+      "เวร"
+     ]
+    },
+    {
+     "thai": "ไอ้ขี้แพ้",
+     "english": "you loser",
+     "note": "Rude.",
+     "words": [
+      "ไอ้",
+      "ขี้::prone to (prefix for habits: lazy, stingy…)",
+      "แพ้::to lose / be defeated"
+     ]
+    },
+    {
+     "thai": "ไอ้ขี้โกง",
+     "english": "you cheat",
+     "note": "Rude.",
+     "words": [
+      "ไอ้",
+      "ขี้::prone to (prefix for habits: lazy, stingy…)",
+      "โกง"
+     ]
+    },
+    {
+     "thai": "กูจะฆ่ามึง",
+     "english": "I'll kill you",
+     "note": "Rude (กู, มึง): the dubbed threat.",
+     "words": [
+      "กู",
+      "จะ",
+      "ฆ่า::to kill",
+      "มึง"
+     ]
+    }
+   ]
+  }
+ ]
+}

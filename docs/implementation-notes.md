@@ -802,6 +802,16 @@ Script: scratchpad `decks/merge15.py`.
     ไม่เป็นเรื่อง, ฝันค้าง, ยอมใจ; บุญมาวาสนาส่ง in its dictionary form. Dropped: ตายเป็นตาย (no
     use found), บ้าบอ, บ้าบิ่น and สาธุ (no halves to card), and ~20 drafts already cards elsewhere
     (ตายแล้ว, เสียเวลา, ทำบุญ, ฝันดี, โลกสวย…).
+- **Rude sayings** (2026-12-04, the user: "same shit, different day… really good topic for those
+  who chose to see it"): Slang & Swearing → Swearing & Insults, so the Swearing switch hides them.
+  `tools/specs/rude-sayings-2026-12-04.json`: **Grumbles** (15: ชีวิตวนลูป, เช้าชามเย็นชาม,
+  กลัวจนขี้หดตดหาย…), **Put-downs** (12: โง่ดักดาน, ปากไม่มีหูรูด, ขี้ไม่ให้หมากิน…) and **Film &
+  Dubbing Curses** (11, from the subtitles: เหี้ยเอ๊ย, ไอ้เด็กเวร, กูจะฆ่ามึง…); 12 new words in
+  Swearing: Words in Rude Sayings. Each note says how rude (mild, rude, crude). Checked first
+  (Royal Institute dictionary, Wiktionary, Pantip, Thairath): dropped ขี้ไม่สุด and ขี้ไก่ (no
+  figurative use found) and ตดไม่หอม (the saying is ตดก็หอม, thinly sourced); spelt ขี้ปะติ๋ว and
+  หมาไม่แดก as the sources do; left out สะเหล่อ (one word, no halves to card) and those already
+  cards (ช่างหัวมัน, ตายห่า, งานเข้า, หมาหัวเน่า, กินบนเรือนขี้บนหลังคา).
 
 ## Views
 
