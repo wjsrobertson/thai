@@ -1,0 +1,556 @@
+{
+ "new_cards": [
+  {
+   "topic": "med-pregnancy",
+   "thai": "แฝด",
+   "translit": "fɛ̀ɛt",
+   "english": "twins",
+   "note": "ได้ลูกแฝด = to have twins."
+  },
+  {
+   "topic": "trv-driving",
+   "thai": "ซอง",
+   "translit": "sɔɔng",
+   "english": "parking bay (in a driving test)",
+   "note": "ถอยเข้าซอง = reverse into the bay."
+  },
+  {
+   "topic": "family",
+   "thai": "เลี้ยง",
+   "translit": "líang",
+   "english": "to bring up (a child)",
+   "note": "ยายเลี้ยงผมมา = Grandma brought me up."
+  }
+ ],
+ "stories": [
+  {
+   "id": "rs-grandma-on-the-roof",
+   "group": "Medium",
+   "name": "Grandma on the Roof",
+   "description": "A flood in the night, and a grandson in a boat.",
+   "lines": [
+    [
+     "น้ำ|ท่วม|หมู่บ้าน|ตอน|กลางคืน",
+     "The village flooded in the night."
+    ],
+    [
+     "ยาย|มาลี|ติด|อยู่|บน|หลังคา|บ้าน",
+     "Grandma Mali was stuck on her roof."
+    ],
+    [
+     "น้ำ|ขึ้น|เร็ว|มาก ชีวิตแขวนอยู่บนเส้นด้าย|จริง_ๆ",
+     "The water rose fast; her life really hung by a thread."
+    ],
+    [
+     "เต้ย|หลาน|ชาย|พาย|เรือ|ฝ่า|ฝน|มา",
+     "Her grandson Toei paddled a boat through the rain."
+    ],
+    [
+     "เขา|ยอม|เสี่ยงชีวิต|เพื่อ|ยาย",
+     "He was ready to risk his life for her."
+    ],
+    [
+     "เต้ย: ยาย|ตั้งสติ|ไว้|นะ|ครับ ค่อย_ๆ|ลง|มา",
+     "Toei: \"Stay calm, Grandma. Come down slowly.\""
+    ],
+    [
+     "ยาย|เอาชีวิตรอด|อยู่|บน|หลังคา|มา|ทั้ง|คืน",
+     "Grandma had got through the whole night on the roof."
+    ],
+    [
+     "ยาย: หลาน|ช่วยชีวิต|ยาย|ไว้|นะ",
+     "Grandma: \"You saved my life, you know.\""
+    ],
+    [
+     "เต้ย: ยาย|เลี้ยง|ผม|มา|ตั้งแต่|เด็ก|นะ|ครับ",
+     "Toei: \"You brought me up, Grandma.\""
+    ]
+   ],
+   "picks": {
+    "มาลี": "Malee (a woman's name)",
+    "เลี้ยง": "to bring up (a child)"
+   }
+  },
+  {
+   "id": "rs-ferns-driving-test",
+   "group": "Easy",
+   "name": "Fern's Driving Test",
+   "description": "One minute left to reverse into the space.",
+   "lines": [
+    [
+     "วันนี้|เฟิร์น|มา|สอบ|ใบขับขี่",
+     "Today Fern is taking her driving test."
+    ],
+    [
+     "เธอ|ตื่นเต้น|จน|มือ|สั่น",
+     "She's so nervous her hands are shaking."
+    ],
+    [
+     "แม่: ค่อย_ๆ|ขับ|นะ|ลูก มีสติ|ไว้",
+     "Mum: \"Drive slowly, dear. Keep a clear head.\""
+    ],
+    [
+     "พอ|ถอย|เข้า|ซอง|ไม่|ได้ เฟิร์น|ก็|เกือบ|สติแตก",
+     "When she can't reverse into the bay, Fern nearly panics."
+    ],
+    [
+     "เจ้าหน้าที่: อีก|นาที|เดียว|หมดเวลา|นะ|คะ",
+     "Examiner: \"One more minute and time's up.\""
+    ],
+    [
+     "เฟิร์น|หายใจ|ลึกๆ แล้ว|ลอง|ใหม่",
+     "Fern takes a deep breath and tries again."
+    ],
+    [
+     "เธอ|ถอย|รถ|เข้า|ซอง|ได้|ทันเวลา|พอดี",
+     "She gets it in just in time."
+    ],
+    [
+     "เจ้าหน้าที่: ผ่าน|ค่ะ",
+     "Examiner: \"Pass.\""
+    ],
+    [
+     "เฟิร์น|วิ่ง|ไป|กอด|แม่ ลืม|ดับ|เครื่อง",
+     "Fern runs to hug her mum, and forgets to turn the engine off."
+    ]
+   ],
+   "picks": {
+    "เครื่อง": "machine / device / engine",
+    "ซอง": "parking bay (in a driving test)"
+   }
+  },
+  {
+   "id": "rs-noks-bangkok-year",
+   "group": "Medium",
+   "name": "Nok's Bangkok Year",
+   "description": "From Khon Kaen to a tiny room in the big city.",
+   "lines": [
+    [
+     "นก|ย้าย|จาก|ขอนแก่น|มา|ทำงาน|ที่|กรุงเทพ|ฯ",
+     "Nok moved from Khon Kaen to work in Bangkok."
+    ],
+    [
+     "เขา|อยาก|เริ่มต้น|ชีวิตใหม่",
+     "He wanted to start a new life."
+    ],
+    [
+     "แต่|ชีวิตจริง|ไม่|เหมือน|ใน|หนัง",
+     "But real life isn't like the movies."
+    ],
+    [
+     "ชีวิตประจำวัน|ก็|มี|แค่|รถ|ติด|กับ|ห้อง|เล็ก_ๆ",
+     "Daily life was just traffic jams and a tiny room."
+    ],
+    [
+     "แม่|โทร|มา|ถาม|ว่า เหนื่อย|ไหม|ลูก",
+     "His mum rang and asked, \"Are you tired, son?\""
+    ],
+    [
+     "นก: เหนื่อย|ครับ|แม่ แต่|ชีวิตต้องสู้",
+     "Nok: \"I am, Mum. But life's a fight.\""
+    ],
+    [
+     "หนึ่ง|ปี|ต่อมา เขา|ได้|เป็น|หัวหน้า|ทีม",
+     "A year later he became a team leader."
+    ],
+    [
+     "แม่: เก่ง|มาก|ลูก แต่|กลับ|มา|กิน|ส้มตำ|ที่|บ้าน|บ้าง|นะ",
+     "Mum: \"Well done, son. But come home for som tam sometimes.\""
+    ]
+   ],
+   "picks": {
+    "นก": "Nok (nickname; lit. bird)"
+   }
+  },
+  {
+   "id": "rs-grandmas-advice",
+   "group": "Medium",
+   "name": "Grandma's Advice",
+   "description": "Doctor or artist? Grandma has a view, and a plan for Dad.",
+   "lines": [
+    [
+     "แพร|ไม่|รู้|จะ|เรียน|อะไร|ดี",
+     "Prae doesn't know what to study."
+    ],
+    [
+     "พ่อ|อยาก|ให้|เป็น|หมอ แต่|แพร|ชอบ|วาด|รูป",
+     "Dad wants her to be a doctor, but Prae loves drawing."
+    ],
+    [
+     "ยาย: ชีวิตนี้|เป็น|ของ|หลาน|นะ",
+     "Grandma: \"This life is yours, dear.\""
+    ],
+    [
+     "ยาย|ทำ|นา|มา|ทั้งชีวิต ไม่|เคย|ได้|เลือก|เอง|เลย",
+     "Grandma farmed rice her whole life and never got to choose."
+    ],
+    [
+     "ยาย: ถ้า|เลือก|ผิด|อาจ|เสียใจ|ไป|ตลอดชีวิต",
+     "Grandma: \"Choose wrong and you might regret it all your life.\""
+    ],
+    [
+     "ยาย: ใช้ชีวิต|ให้|คุ้ม|นะ|หลาน",
+     "Grandma: \"Live your life to the full, dear.\""
+    ],
+    [
+     "แพร: แล้ว|พ่อ|ล่ะ|คะ",
+     "Prae: \"What about Dad, though?\""
+    ],
+    [
+     "ยาย: เดี๋ยว|ยาย|คุย|ให้|เอง พ่อ|แก|กลัว|ยาย",
+     "Grandma: \"I'll talk to him for you. Your dad's scared of me.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-the-delayed-sleeper",
+   "group": "Easy",
+   "name": "The Delayed Sleeper",
+   "description": "Three hours on the platform for the night train north.",
+   "lines": [
+    [
+     "รถไฟ|ไป|เชียงใหม่|มา|ช้า|สาม|ชั่วโมง",
+     "The train to Chiang Mai is three hours late."
+    ],
+    [
+     "โอ๊ต|กับ|เมีย|นั่ง|รอ|ที่|สถานี",
+     "Oat and his wife sit waiting at the station."
+    ],
+    [
+     "โอ๊ต|เล่น|เกม|ใน|มือถือ|ฆ่าเวลา",
+     "Oat plays games on his phone to kill time."
+    ],
+    [
+     "เมีย: ร้อน|จน|ทนไม่ไหว|แล้ว",
+     "His wife: \"It's so hot I can't take it any more.\""
+    ],
+    [
+     "โอ๊ต: ทนหน่อย|นะ อีก|ไม่|นาน|หรอก",
+     "Oat: \"Bear with it. It won't be long.\""
+    ],
+    [
+     "แล้ว|ก็|มี|ประกาศ|ว่า รถไฟ|ขบวน|นี้|ถูก|ยกเลิก",
+     "Then there's an announcement: this train is cancelled."
+    ],
+    [
+     "เมีย: รอ|มา|ตั้ง|สาม|ชั่วโมง เสียเวลาเปล่า",
+     "His wife: \"Three whole hours waiting, for nothing.\""
+    ],
+    [
+     "โอ๊ต: งั้น|นั่ง|รถทัวร์|ไป|ก็|ได้",
+     "Oat: \"Then let's take the coach.\""
+    ],
+    [
+     "เมีย|มอง|หน้า|เขา|แล้ว|ไม่|พูด|อะไร|เลย",
+     "She looks at him and says nothing at all."
+    ]
+   ],
+   "picks": {
+    "ถูก": "correct / cheap / (passive) get …ed"
+   }
+  },
+  {
+   "id": "rs-friday-deadline",
+   "group": "Medium",
+   "name": "The Friday Deadline",
+   "description": "An all-nighter at the office, and a computer that dies at 2 a.m.",
+   "lines": [
+    [
+     "ทีม|ของ|แนน|ต้อง|ส่ง|งาน|ให้|ลูกค้า|วันศุกร์|นี้",
+     "Nan's team has to deliver the work to the client this Friday."
+    ],
+    [
+     "หัวหน้า: ไม่มีเวลาแล้ว คืน|นี้|ทุก|คน|ต้อง|อยู่|ดึก|หน่อย|นะ",
+     "The boss: \"We're out of time. Everyone stays late tonight.\""
+    ],
+    [
+     "เจมส์: ขอเวลา|อีก|วัน|ได้|ไหม|ครับ",
+     "James: \"Could we have one more day?\""
+    ],
+    [
+     "หัวหน้า: ไม่|ได้ เวลาเป็นเงินเป็นทอง",
+     "The boss: \"No. Time is money.\""
+    ],
+    [
+     "ตี|สอง คอมพิวเตอร์|ของ|เจมส์|ดับ|ไป|เฉย_ๆ",
+     "At two in the morning James's computer just dies."
+    ],
+    [
+     "เจมส์|สติหลุด ตะโกน|ลั่น|ออฟฟิศ",
+     "James loses it and yells across the office."
+    ],
+    [
+     "แนน: ใจเย็นๆ ไฟล์|ยัง|อยู่",
+     "Nan: \"Calm down. The file's still there.\""
+    ],
+    [
+     "เช้า|วันศุกร์ ทีม|ก็|ส่ง|งาน|ทัน",
+     "On Friday morning the team gets it in on time."
+    ],
+    [
+     "แล้ว|ลูกค้า|ก็|ตอบ|มา|ว่า ขอ|ดู|อาทิตย์|หน้า|นะ|คะ",
+     "And the client replies, \"We'll look at it next week.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-uncles-marathon",
+   "group": "Easy",
+   "name": "The Old Man's Marathon",
+   "description": "Sixty-five, sore knees, and he won't stop.",
+   "lines": [
+    [
+     "ลุง|อายุ|หก|สิบ|ห้า|ปี|แล้ว ยัง|จะ|ลง|วิ่ง|มาราธอน",
+     "Uncle is sixty-five, and he's still entered a marathon."
+    ],
+    [
+     "ลูก|บอก|ว่า พ่อ|แก่|แล้ว อย่า|วิ่ง|เลย",
+     "His son says, \"You're old, Dad. Don't run.\""
+    ],
+    [
+     "แต่|ลุง|ไม่ยอม",
+     "But Uncle won't have it."
+    ],
+    [
+     "กิโล|ที่|สามสิบ ลุง|ปวด|ขา|มาก",
+     "At kilometre thirty his legs ache badly."
+    ],
+    [
+     "ลุง|บอก|ตัวเอง|ว่า ทนไว้ อีก|นิด|เดียว",
+     "He tells himself, \"Hang in there, not far now.\""
+    ],
+    [
+     "ข้าง|ทาง|มี|หนุ่ม|คน|หนึ่ง|นั่ง|ลง|บ่น|ว่า ยอมแล้ว ไม่ไหว|แล้ว",
+     "By the road a young man sits down, groaning, \"I give up. I can't do it.\""
+    ],
+    [
+     "ลุง|วิ่ง|ผ่าน|เขา|ไป|ช้า_ๆ",
+     "Uncle runs slowly past him."
+    ],
+    [
+     "พอ|ลุง|เข้า|เส้น|ชัย ลูก|ก็|วิ่ง|มา|กอด",
+     "When he crosses the finish line, his son runs to hug him."
+    ],
+    [
+     "ลูก: ยอมใจ|เลย|พ่อ",
+     "His son: \"I have to hand it to you, Dad.\""
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (any older man)"
+   }
+  },
+  {
+   "id": "rs-mints-heartbreak",
+   "group": "Medium",
+   "name": "Mint's Heartbreak",
+   "description": "A teenage crush, and a girl holding his hand.",
+   "lines": [
+    [
+     "มิ้นท์|แอบ|ชอบ|อาร์ม|ห้อง|ข้าง_ๆ",
+     "Mint has a secret crush on Arm from the next class."
+    ],
+    [
+     "วันนี้|เธอ|เห็น|อาร์ม|เดิน|จับ|มือ|กับ|ผู้หญิง|อีก|คน",
+     "Today she saw Arm walking hand in hand with another girl."
+    ],
+    [
+     "มิ้นท์|ร้องไห้|ทั้ง|คืน แล้ว|โพสต์|ว่า ชีวิตรันทด|จริง_ๆ",
+     "Mint cried all night, then posted, \"Life is just miserable.\""
+    ],
+    [
+     "เธอ|เกือบ|ขาดสติ พิมพ์|ข้อความ|ยาว|จะ|ส่ง|ไป|ด่า|อาร์ม",
+     "She nearly lost control and typed a long message to send Arm, telling him off."
+    ],
+    [
+     "แต่|พอ|ได้สติ ก็|ลบ|ทิ้ง|ทัน",
+     "But when she came to her senses, she deleted it in time."
+    ],
+    [
+     "วัน|ต่อมา เพื่อน|บอก|ว่า ผู้หญิง|คน|นั้น|คือ|พี่สาว|ของ|อาร์ม",
+     "The next day a friend told her the girl was Arm's big sister."
+    ],
+    [
+     "เพื่อน: ชีวิตคือละคร|ชัด_ๆ",
+     "Her friend: \"Life's a soap opera, honestly.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-the-waiting-room",
+   "group": "Medium",
+   "name": "Outside the Delivery Room",
+   "description": "A 3 a.m. dash to hospital, with twins on the way.",
+   "lines": [
+    [
+     "ตี|สาม เมีย|ของ|ตั้ม|เริ่ม|เจ็บ|ท้อง|คลอด",
+     "At 3 a.m. Tam's wife goes into labour."
+    ],
+    [
+     "เมีย: ถึงเวลาแล้ว ไป|โรงพยาบาล|เร็ว",
+     "His wife: \"It's time. Quick, to the hospital.\""
+    ],
+    [
+     "ตั้ม|วิ่ง|หา|กุญแจ|รถ|ไป|ทั่ว|บ้าน",
+     "Tam runs all over the house looking for the car keys."
+    ],
+    [
+     "เมีย: ตั้งสติ|หน่อย กุญแจ|อยู่|ใน|มือ|นั่น|ไง",
+     "His wife: \"Get a grip. The keys are in your hand!\""
+    ],
+    [
+     "ที่|โรงพยาบาล ตั้ม|นั่ง|รอ|หน้า|ห้อง|คลอด",
+     "At the hospital Tam sits waiting outside the delivery room."
+    ],
+    [
+     "พยาบาล|ออก|มา|บอก|ว่า ยินดีด้วย|นะ|คะ ลูก|แฝด|คลอด|แล้ว|ค่ะ",
+     "A nurse comes out: \"Congratulations, the twins are here.\""
+    ],
+    [
+     "ได้|ลูก|สอง|คน|ในเวลาเดียวกัน",
+     "Two children at once."
+    ],
+    [
+     "ตั้ม|ดีใจ|จน|ร้องไห้",
+     "Tam is so happy he cries."
+    ]
+   ],
+   "picks": {
+    "แฝด": "twins"
+   }
+  },
+  {
+   "id": "rs-power-cut-soi",
+   "group": "Easy",
+   "name": "Power Cut Stories",
+   "description": "No lights, no internet, and Grandpa's ghost stories.",
+   "lines": [
+    [
+     "ไฟ|ดับ|ทั้ง|ซอย|ตั้งแต่|หก|โมง|เย็น",
+     "The power has been off in the whole soi since six in the evening."
+    ],
+    [
+     "เด็ก_ๆ|ไม่|มี|เน็ต|เล่น บ่น|ว่า ทนไม่ได้|แล้ว",
+     "The kids have no internet and moan that they can't stand it."
+    ],
+    [
+     "ช่าง: มันต้องใช้เวลา|หน่อย|นะ|ครับ",
+     "The electrician: \"It'll take a while.\""
+    ],
+    [
+     "ตา|จุด|เทียน แล้ว|เล่า|เรื่อง|ผี",
+     "Grandpa lights a candle and tells ghost stories."
+    ],
+    [
+     "เพื่อนบ้าน|ก็|ออก|มา|นั่ง|ฟัง|ด้วย",
+     "The neighbours come out to listen too."
+    ],
+    [
+     "ซอย|ที่|เคย|เงียบ|กลับ|มี|ชีวิตชีวา|ขึ้น|มา",
+     "The quiet soi comes to life."
+    ],
+    [
+     "สี่|ทุ่ม ไฟ|มา|แล้ว",
+     "At ten the power comes back."
+    ],
+    [
+     "เด็ก_ๆ: ขอ|อีก|เรื่อง|นะ|ตา",
+     "The kids: \"One more story, Grandpa!\""
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-puis-lottery-ticket",
+   "group": "Easy",
+   "name": "The Winning Ticket",
+   "description": "A taxi driver's numbers come up. Or do they?",
+   "lines": [
+    [
+     "ปุ๋ย|ขับ|แท็กซี่ มี|หนี้|เยอะ ชีวิตติดลบ",
+     "Pui drives a taxi and has lots of debt: life is in the red."
+    ],
+    [
+     "ทุก|งวด|เขา|ซื้อ|หวย|สอง|ใบ",
+     "Every draw he buys two lottery tickets."
+    ],
+    [
+     "เช้า|นี้|เขา|ตรวจ|หวย แล้ว|ตะโกน|ลั่น|บ้าน",
+     "This morning he checks his tickets and yells the house down."
+    ],
+    [
+     "ปุ๋ย: ถูก|รางวัล|ที่|หนึ่ง ชีวิตดี๊ดี",
+     "Pui: \"First prize! Life is sooo good!\""
+    ],
+    [
+     "ปุ๋ย|บอก|เมีย|ว่า เงิน|ก้อน|นี้|จะ|เปลี่ยนชีวิต|เรา",
+     "He tells his wife, \"This money's going to change our lives.\""
+    ],
+    [
+     "เมีย|หยิบ|หวย|ไป|ดู",
+     "His wife takes the ticket to look."
+    ],
+    [
+     "เมีย: นี่|มัน|หวย|งวด|ที่แล้ว|นี่",
+     "His wife: \"This is a ticket from the last draw!\""
+    ],
+    [
+     "ปุ๋ย: ยอมแล้ว ไป|ขับ|แท็กซี่|ต่อ|ดีกว่า",
+     "Pui: \"I give up. Back to the taxi, then.\""
+    ]
+   ],
+   "picks": {
+    "ปุ๋ย": "Pui (nickname)"
+   }
+  },
+  {
+   "id": "rs-kongs-comeback-fight",
+   "group": "Medium",
+   "name": "Kong's Comeback Fight",
+   "description": "An injured boxer, a patient trainer, and fight night.",
+   "lines": [
+    [
+     "ก้อง|เป็น|นักมวย เจ็บ|เข่า|จน|ต้อง|พัก|ไป|หนึ่ง|ปี",
+     "Kong is a boxer; his knee was so bad he had to rest for a year."
+    ],
+    [
+     "ทุก|คน|ก็|ว่า|เขา|หมด|อนาคต|แล้ว",
+     "Everyone said he was finished."
+    ],
+    [
+     "ครู|มวย|บอก|ว่า ชีวิตไม่สิ้น_ต้องดิ้นต่อไป",
+     "His trainer said, \"While there's life, keep fighting.\""
+    ],
+    [
+     "เขา|ซ้อม|ทุก|เช้า แล้ว|ถาม|ครู|ว่า|จะ|ได้|ชก|เมื่อไร",
+     "He trained every morning and asked when he'd get to fight."
+    ],
+    [
+     "ครู: เมื่อถึงเวลา เดี๋ยว|ก็|รู้|เอง",
+     "The trainer: \"When the time comes, you'll know.\""
+    ],
+    [
+     "คืน|นี้|ก้อง|ขึ้น|ชก|ที่|เวที|มวย|ใน|กรุงเทพ|ฯ",
+     "Tonight Kong is fighting at a boxing stadium in Bangkok."
+    ],
+    [
+     "ครู|ตบ|ไหล่|เขา|แล้ว|บอก|ว่า ได้เวลาแล้ว",
+     "His trainer pats his shoulder and says, \"It's time.\""
+    ],
+    [
+     "ยก|ที่|สาม ก้อง|เตะ|คู่|ชก|ล้ม",
+     "In round three Kong kicks his opponent down."
+    ],
+    [
+     "ชัยชนะ|ครั้ง|นี้|พลิกชีวิต|ก้อง|เลย",
+     "This win turned Kong's life around."
+    ]
+   ],
+   "picks": {
+    "ยก": "round"
+   }
+  }
+ ]
+}

@@ -1,0 +1,458 @@
+{
+ "new_cards": [
+  {
+   "topic": "work-jobs",
+   "thai": "นักพากย์",
+   "translit": "nák-phâak",
+   "english": "voice actor / dubber"
+  },
+  {
+   "topic": "hobbies-free-time-films-games-going-out",
+   "thai": "หนังบู๊",
+   "translit": "nǎng-búu",
+   "english": "action film"
+  }
+ ],
+ "stories": [
+  {
+   "id": "rs-dubbing-booth-scream",
+   "group": "Medium",
+   "name": "The Booth Scream",
+   "description": "A voice actor's kidnapping scene is a little too convincing.",
+   "lines": [
+    [
+     "นก|เป็น|นักพากย์|ซีรีส์|ฝรั่ง",
+     "Nok dubs foreign series."
+    ],
+    [
+     "วันนี้|ต้อง|พากย์|ฉาก|ที่|นางเอก|โดน|โจร|จับ|ตัว",
+     "Today she's dubbing the scene where robbers grab the heroine."
+    ],
+    [
+     "นก: ปล่อยฉัน ช่วยฉันด้วย",
+     "Nok: \"Let me go! Help me!\""
+    ],
+    [
+     "ผู้กำกับ: เสียง|ยัง|ไม่|กลัว|พอ เอา|ใหม่|อีก|ที|นะ",
+     "Director: \"You don't sound scared enough. Let's go again.\""
+    ],
+    [
+     "รอบ|นี้|นก|ตะโกน|เสียง|ดัง|กว่า|เดิม|ว่า ได้โปรด ปล่อยฉัน",
+     "This time Nok screams even louder: \"Please, I beg you! Let me go!\""
+    ],
+    [
+     "ยาม|ข้าง|นอก|ได้ยิน เลย|วิ่ง|เข้า|มา|ใน|ห้องอัด",
+     "The security guard outside hears it and runs into the studio."
+    ],
+    [
+     "ยาม: เกิดอะไรขึ้น|ครับ",
+     "Guard: \"What's going on?\""
+    ],
+    [
+     "ผู้กำกับ|หัวเราะ: ไม่|มี|อะไร|ครับ เรา|กำลัง|อัดเสียง|กัน|อยู่",
+     "The director laughs: \"It's nothing. We're just recording.\""
+    ],
+    [
+     "ผู้กำกับ: นก รอบ|นี้|ผ่าน|แล้ว",
+     "Director: \"Nok, that take's a keeper.\""
+    ]
+   ],
+   "picks": {
+    "นก": "Nok (nickname; lit. bird)",
+    "ที่": "that / which / at / place",
+    "เลย": "so / therefore (casual)",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-garden-cops-robbers",
+   "group": "Easy",
+   "name": "Cops in the Garden",
+   "description": "Three kids play cops and robbers until dinner is called.",
+   "lines": [
+    [
+     "เต้ย อาร์ม|กับ|น้อง|แนน|เล่น|ตำรวจ|จับ|ผู้ร้าย|กัน|ใน|สวน",
+     "Toei, Arm and little Nan are playing cops and robbers in the garden."
+    ],
+    [
+     "เต้ย|กับ|แนน|เป็น|ตำรวจ ส่วน|อาร์ม|เป็น|ผู้ร้าย",
+     "Toei and Nan are the cops, and Arm is the robber."
+    ],
+    [
+     "เต้ย|ชี้|ปืน|ของเล่น|แล้ว|ตะโกน|ว่า ยกมือขึ้น หมอบลง",
+     "Toei points a toy gun and shouts, \"Hands up! Get down!\""
+    ],
+    [
+     "อาร์ม: ไม่มีทาง",
+     "Arm: \"No way!\""
+    ],
+    [
+     "แล้ว|อาร์ม|ก็|วิ่ง|ไป|ซ่อน|หลัง|ต้นไม้",
+     "Then Arm runs off and hides behind a tree."
+    ],
+    [
+     "เต้ย|หัน|ไป|บอก|แนน|ว่า ตามฉันมา เร็วเข้า",
+     "Toei turns to Nan: \"Follow me! Quick!\""
+    ],
+    [
+     "แต่|แม่|เรียก|จาก|ใน|บ้าน|ว่า มา|กิน|ข้าว|ได้|แล้ว|จ้ะ",
+     "But Mum calls from the house, \"Dinner's ready, come and eat!\""
+    ],
+    [
+     "ทุก|คน|วิ่ง|เข้า|บ้าน|เร็ว|กว่า|ตอน|เล่น|อีก",
+     "Everyone runs inside faster than they ran in the game."
+    ]
+   ]
+  },
+  {
+   "id": "rs-escape-room-office",
+   "group": "Medium",
+   "name": "Office Escape Room",
+   "description": "Four colleagues, one locked room, five minutes left.",
+   "lines": [
+    [
+     "พนักงาน|ออฟฟิศ|สี่|คน|ไป|เล่น|เกม|หนี|ออก|จาก|ห้อง",
+     "Four office workers go to play an escape room."
+    ],
+    [
+     "เหลือ|เวลา|อีก|ห้า|นาที แต่|ยัง|หา|กุญแจ|ไม่|เจอ",
+     "Five minutes left, and they still can't find the key."
+    ],
+    [
+     "พี่|นุ่น: กุญแจ|ต้อง|อยู่|ใน|ตู้|นี้ เชื่อฉัน",
+     "Noon: \"The key has to be in this cupboard. Trust me.\""
+    ],
+    [
+     "พอ|เปิด|ตู้|ดู|ก็|ไม่|มี|อะไร|เลย",
+     "They open it, and there's nothing inside."
+    ],
+    [
+     "น้อง|ก้อง: ผม|ว่า|อยู่|ใต้|พรม|ครับ",
+     "Kong: \"I think it's under the rug.\""
+    ],
+    [
+     "ก้อง|ยก|พรม|ขึ้น: อยู่นี่เอง",
+     "Kong lifts the rug: \"There it is!\""
+    ],
+    [
+     "ประตู|เปิด|ออก|ตอน|เหลือ|เวลา|อีก|แค่|สิบ|วินาที",
+     "The door opens with ten seconds to spare."
+    ],
+    [
+     "พี่|นุ่น: ไม่อยากจะเชื่อเลย จากนี้ไป ฉัน|จะ|ฟัง|ก้อง|ทุก|เรื่อง",
+     "Noon: \"I can't believe it. From now on, I'm listening to Kong about everything.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-drama-speak-dishes",
+   "group": "Medium",
+   "name": "Drama Speak at Home",
+   "description": "A teenager talks like a dubbed drama, until her mum does too.",
+   "lines": [
+    [
+     "พลอย|ดู|ซีรีส์|เกาหลี|พากย์|ไทย|ทุก|คืน",
+     "Ploy watches Korean series dubbed into Thai every night."
+    ],
+    [
+     "ดู|มาก|จน|พูด|เหมือน|ตัวละคร|ใน|ซีรีส์|ไป|แล้ว",
+     "She's watched so many that she's started talking like the characters."
+    ],
+    [
+     "แม่: พลอย มา|ล้าง|จาน|หน่อย|ลูก",
+     "Mum: \"Ploy, come and do the dishes.\""
+    ],
+    [
+     "พลอย: ไม่ใช่ตอนนี้|ค่ะ",
+     "Ploy: \"Not now.\""
+    ],
+    [
+     "แม่: หมายความว่ายังไง",
+     "Mum: \"What do you mean?\""
+    ],
+    [
+     "พลอย: แม่|คะ ฟังฉันนะ พระเอก|กำลัง|จะ|บอก|รัก|นางเอก",
+     "Ploy: \"Mum, listen to me. The hero's about to tell her he loves her.\""
+    ],
+    [
+     "แม่|ปิด|ทีวี|แล้ว|ทำ|เสียง|เหมือน|ใน|ซีรีส์|ว่า ลูกรัก เราต้องคุยกัน",
+     "Mum switches off the TV and says, in her best drama voice, \"My darling child, we need to talk.\""
+    ],
+    [
+     "พลอย|เลย|รีบ|ไป|ล้าง|จาน|ทันที",
+     "So Ploy rushes off to do the dishes at once."
+    ]
+   ],
+   "picks": {
+    "เลย": "so / therefore (casual)"
+   }
+  },
+  {
+   "id": "rs-stranger-in-the-kitchen",
+   "group": "Medium",
+   "name": "Stranger in the Kitchen",
+   "description": "Tum comes home late to find a man eating at his table.",
+   "lines": [
+    [
+     "ตั้ม|กลับ|บ้าน|ดึก ไฟ|ใน|ครัว|ยัง|เปิด|อยู่",
+     "Tum gets home late; the kitchen light is still on."
+    ],
+    [
+     "มี|ผู้ชาย|แปลกหน้า|นั่ง|กิน|ข้าว|อยู่",
+     "A man he doesn't know is sitting there eating."
+    ],
+    [
+     "ตั้ม: คุณเป็นใคร คุณมาทำอะไรที่นี่",
+     "Tum: \"Who are you? What are you doing here?\""
+    ],
+    [
+     "ผู้ชาย|ยิ้ม: จำได้ไหม เรา|เคย|เจอ|กัน|ที่|งานแต่ง|ของ|คุณ",
+     "The man smiles: \"Remember me? We met at your wedding.\""
+    ],
+    [
+     "ตั้ม: คุณรู้ได้ยังไง|ว่า|ผม|อยู่|ที่|นี่",
+     "Tum: \"How do you know I live here?\""
+    ],
+    [
+     "ภรรยา|เดิน|ออก|มา|จาก|ห้องนอน",
+     "His wife comes out of the bedroom."
+    ],
+    [
+     "ภรรยา: พี่|โอ๊ต|เป็น|ลูกพี่ลูกน้อง|ฉัน|เอง|ค่ะ จะ|มา|ค้าง|สอง|คืน",
+     "Wife: \"Oat's my cousin. He's staying two nights.\""
+    ],
+    [
+     "ตั้ม|ยัง|จำ|ไม่|ได้ แต่|ก็|นั่ง|กิน|ข้าว|ด้วย|กัน",
+     "Tum still can't place him, but he sits down and eats with him anyway."
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please",
+    "คืน": "(classifier) nights"
+   }
+  },
+  {
+   "id": "rs-grandpa-acts-it-out",
+   "group": "Medium",
+   "name": "Grandpa Acts It Out",
+   "description": "Grandpa performs his favourite dubbed action film for the grandchildren.",
+   "lines": [
+    [
+     "ปู่|ชอบ|เล่า|หนังบู๊|ให้|หลาน|ฟัง",
+     "Grandpa loves telling the grandchildren about action films."
+    ],
+    [
+     "ปู่|ทำ|เสียง|ทุก|ตัว|เหมือน|ใน|หนัง|พากย์",
+     "He does every voice, just like in the dubbed version."
+    ],
+    [
+     "ตัวร้าย|จับ|เด็ก|ผู้หญิง|ไว้ พระเอก|ถาม|ว่า คุณต้องการอะไร",
+     "The villain grabs a little girl, and the hero asks, \"What do you want?\""
+    ],
+    [
+     "ตัวร้าย: ถอยไป",
+     "Villain: \"Stand back!\""
+    ],
+    [
+     "พระเอก|บอก|เด็ก|ว่า ไม่ต้องกังวล|นะ สาวน้อย",
+     "The hero tells the girl, \"Don't worry, young lady.\""
+    ],
+    [
+     "สุดท้าย|ตัวร้าย|ก็|โดน|ตำรวจ|จับ พระเอก|พูด|ว่า มันจบแล้ว",
+     "In the end the police catch the villain, and the hero says, \"It's over.\""
+    ],
+    [
+     "หลาน: ปู่|ดู|เรื่อง|นี้|มา|กี่|รอบ|แล้ว|คะ",
+     "Granddaughter: \"Grandpa, how many times have you seen this one?\""
+    ],
+    [
+     "ปู่: สิบ|รอบ|ได้|มั้ง",
+     "Grandpa: \"About ten, I'd say.\""
+    ]
+   ],
+   "picks": {
+    "รอบ": "(classifier) rounds, showings, laps"
+   }
+  },
+  {
+   "id": "rs-breakup-take-two",
+   "group": "Medium",
+   "name": "Breakup, Take Two",
+   "description": "Two voice actors record a tearful breakup, then go home together.",
+   "lines": [
+    [
+     "ใน|ห้องอัด เจมส์|กับ|แพร|พากย์|ฉาก|ที่|พระเอก|กับ|นางเอก|เลิกกัน",
+     "In the studio, James and Prae are dubbing the scene where the hero and heroine break up."
+    ],
+    [
+     "แพร: ฉันต้องไปแล้ว",
+     "Prae: \"I have to go.\""
+    ],
+    [
+     "เจมส์: ไม่จริง เธอ|บอก|ว่า|จะ|อยู่|กับ|ฉัน|ตลอดไป",
+     "James: \"No! You said you'd stay with me forever.\""
+    ],
+    [
+     "แพร: ไม่ใช่อย่างนั้น แต่|ฉันทำไม่ได้",
+     "Prae: \"It's not like that. I just can't.\""
+    ],
+    [
+     "แพร|ร้องไห้|จน|เสียง|สั่น",
+     "Prae cries until her voice shakes."
+    ],
+    [
+     "ผู้กำกับ: ดี|มาก ผ่าน",
+     "Director: \"Great. That's a keeper.\""
+    ],
+    [
+     "พอ|ออก|จาก|ห้องอัด แพร|ก็|ถาม|เจมส์|ว่า เย็น|นี้|กิน|อะไร|ดี",
+     "As soon as they leave the booth, Prae asks James, \"What shall we have for dinner?\""
+    ],
+    [
+     "สอง|คน|นี้|แต่งงาน|กัน|มา|สิบ|ปี|แล้ว",
+     "The two of them have been married for ten years."
+    ]
+   ]
+  },
+  {
+   "id": "rs-crying-at-the-cinema",
+   "group": "Easy",
+   "name": "Crying at the Cinema",
+   "description": "Two friends at a sad film, each pretending she's fine.",
+   "lines": [
+    [
+     "มิ้นท์|กับ|แป้ง|ไป|ดู|หนัง|ด้วย|กัน",
+     "Mint and Paeng go to see a film together."
+    ],
+    [
+     "ตอนจบ แป้ง|ร้องไห้|ไม่|หยุด",
+     "At the end, Paeng can't stop crying."
+    ],
+    [
+     "มิ้นท์: เป็นอะไรไป",
+     "Mint: \"What's the matter?\""
+    ],
+    [
+     "แป้ง: ฉันไม่เป็นไร หนัง|เศร้า|มาก|เลย",
+     "Paeng: \"I'm fine. The film's just really sad.\""
+    ],
+    [
+     "มิ้นท์|เอา|ทิชชู่|เช็ด|น้ำตา|ตัวเอง: ฉันก็เหมือนกัน",
+     "Mint wipes her own tears with a tissue: \"Me too.\""
+    ],
+    [
+     "สอง|คน|มอง|หน้า|กัน|แล้ว|หัวเราะ",
+     "They look at each other and laugh."
+    ],
+    [
+     "คน|ที่|นั่ง|ข้างหลัง|ก็|ร้องไห้|อยู่|เหมือน|กัน",
+     "The person sitting behind them is crying too."
+    ]
+   ],
+   "picks": {
+    "แป้ง": "Paeng (nickname; lit. powder)",
+    "ที่": "that / which / at / place",
+    "ด้วย": "too / also / with / please",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-living-room-film-set",
+   "group": "Easy",
+   "name": "Living Room Film Set",
+   "description": "Mum comes home to find the kids shooting a film in the living room.",
+   "lines": [
+    [
+     "แม่|กลับ|บ้าน|มา|เห็น|ห้องนั่งเล่น|เละ|ไป|หมด",
+     "Mum comes home to find the living room a total mess."
+    ],
+    [
+     "แม่: นี่มันอะไรกัน",
+     "Mum: \"What is going on here?\""
+    ],
+    [
+     "ก้อง: เรา|ถ่าย|หนัง|กัน|อยู่|ครับ",
+     "Kong: \"We're making a film.\""
+    ],
+    [
+     "แม่: เพื่ออะไร",
+     "Mum: \"What for?\""
+    ],
+    [
+     "ก้อง: เป็น|การบ้าน|ครับ ครู|ให้|ถ่าย|หนัง|ส่ง",
+     "Kong: \"It's homework. The teacher told us to make a film.\""
+    ],
+    [
+     "แม่: ยังไงก็ตาม เก็บ|ห้อง|ให้|เรียบร้อย|ก่อน|พ่อ|กลับ",
+     "Mum: \"Anyway, tidy up before Dad gets home.\""
+    ],
+    [
+     "ก้อง: อีก|ฉาก|เดียว|ครับ|แม่",
+     "Kong: \"Just one more scene, Mum.\""
+    ],
+    [
+     "แม่: พอได้แล้ว",
+     "Mum: \"That's enough!\""
+    ],
+    [
+     "ก้อง|ทำ|เสียง|เหมือน|พระเอก|ใน|หนัง: ฉันสัญญา",
+     "Kong, in his film-hero voice: \"I promise.\""
+    ],
+    [
+     "แล้ว|ก็|เริ่ม|เก็บ|ห้อง",
+     "Then he starts tidying up."
+    ]
+   ],
+   "picks": {
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-window-thief",
+   "group": "Medium",
+   "name": "The Window Thief",
+   "description": "An old dubbed detective solves a case, and so does Dad.",
+   "lines": [
+    [
+     "พ่อ|แม่|ลูก|ดู|หนัง|นักสืบ|เก่า|ที่|พากย์|ไทย",
+     "The family is watching an old detective film dubbed into Thai."
+    ],
+    [
+     "นักสืบ|แก่: ไอ้หนู รู้อะไรไหม คนร้าย|ไม่|ได้|เข้า|มา|ทาง|ประตู",
+     "The old detective: \"Kid, you know what? The thief didn't come in through the door.\""
+    ],
+    [
+     "ผู้ช่วย|มอง|หน้าต่าง: ฉันเข้าใจแล้ว เขา|ปีน|เข้า|มา|ทาง|นี้",
+     "His assistant looks at the window: \"Got it. He climbed in this way.\""
+    ],
+    [
+     "นักสืบ: อีกอย่าง คนร้าย|ต้อง|ตัว|เล็ก|มาก",
+     "Detective: \"And another thing: the thief must be very small.\""
+    ],
+    [
+     "ตอนนั้น|แมว|ที่|บ้าน|ปีน|เข้า|มา|ทาง|หน้าต่าง|ครัว",
+     "Just then their cat climbs in through the kitchen window."
+    ],
+    [
+     "มัน|คาบ|ปลาทู|มา|ด้วย",
+     "It has a mackerel in its mouth."
+    ],
+    [
+     "พ่อ: ปลา|ที่|หาย|ทุก|วัน|ก็|ฝีมือ|มัน|นี่เอง",
+     "Dad: \"So that's who's been taking our fish every day.\""
+    ],
+    [
+     "แม่|ทำ|เสียง|เหมือน|ใน|หนัง: คุณพูดถูก",
+     "Mum, in the film's voice: \"You're right.\""
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please",
+    "ที่": "that / which / at / place"
+   }
+  }
+ ]
+}

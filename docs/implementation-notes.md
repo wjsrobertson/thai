@@ -819,6 +819,29 @@ Script: scratchpad `decks/merge15.py`.
   (luck, merit) and Same Old Grind (the rude sayings: the Swearing switch hides it, as it holds
   cards only those topics have; the other seven use none). Six words got cards for them (the
   user: "you can add five words, no problem"): เจ๊ง, สักที, พร้อมกัน, ราเมน, โตเกียว, ข้างบ้าน.
+  Small World became Small World in Tokyo (an older story was already Small World).
+- **Every new topic in at least 3 stories** (2026-12-04, the user: "each topic should have at
+  least 3 stories… sound realistic - not just a jumble of expressions"; "add word cards as
+  required"). 57 more stories, so all 241 phrases are in one, and each of the 18 new topics has
+  3 to 7 stories the app lists under it (app.js storiesFor: two of the topic's cards).
+  - `tools/story_batch.py` checks a batch before it's added: the errors `stories.py add` would
+    give, each target topic's story count and the phrases no story uses, a story with more than
+    5 target phrases (JUMBLE) and one the Swearing switch would hide. `apply` adds the batch's
+    `new_cards` (words a story needed) and its stories. Its count with no `--topics` takes in
+    every phrase topic a story touches, older ones too (ไม่ใช่, ไปกันเถอะ), so scope it.
+  - Batches: `tools/specs/stories-2026-12-04-{film,rude,life,tai-ba,love-luck}.json`. Five writers
+    took related topics each (3–5 phrases a story, said where a Thai would say them; a real scene
+    with a turn), then three fresh reviewers went through every line against docs/thai-writing.md
+    (about 170 lines changed: calques, mid-line colons read as speakers, quotes with no speaker,
+    plot holes such as a hospital surprised by twins, sayings used off their meaning).
+  - The rude batch's 10 stories are hidden by the Swearing switch; no other story is.
+  - New words for better lines: แฝด, ซอง (a driving test's bay), เลี้ยง (bring up a child), แท้ๆ,
+    ซ้ำซาก, เลี่ยน, ข้อเท้าพลิก, นักพากย์, หนังบู๊.
+  - Two more for the words added to Love Songs: Falling in Love and Heartbreak (ดวงใจ, เนื้อคู่,
+    ฟ้าลิขิต, หวั่นไหว; ช้ำใจ, หมดรัก, คนเดิม): Written in the Stars and Same Old Him
+    (`tools/specs/stories-2026-12-04-love-words.json`), so 59 in all.
+  - ทันเวลา's English became "in time, before time runs out" (its word ทัน is "in time" too, and a
+    story can't hold two cards with one English); recorded in data/card-history.json.
 
 ## Views
 

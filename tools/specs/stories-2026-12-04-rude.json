@@ -1,0 +1,479 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-mookata-bill",
+   "group": "Medium",
+   "name": "The Mookata Bill",
+   "description": "James vanishes whenever the bill comes, and his friends have had enough.",
+   "lines": [
+    [
+     "เย็น|วันศุกร์ แนน|กับ|เพื่อน|อีก|สอง|คน|ไป|กิน|หมูกระทะ",
+     "On Friday evening Nan and two friends go out for mookata."
+    ],
+    [
+     "พอ|ถึง|เวลา|จ่าย|เงิน เจมส์|ก็|หาย|ไป|เข้า|ห้องน้ำ|อีก|แล้ว",
+     "When it's time to pay, James disappears to the toilet again."
+    ],
+    [
+     "แนน: ไอ้|เจมส์|นี่ ขี้ไม่ให้หมากิน|จริง_ๆ",
+     "Nan: \"James's a total skinflint, honestly.\""
+    ],
+    [
+     "พอ|เจมส์|กลับ|มา|นั่ง ก็|โดน|รุมหมาหมู่|ทันที",
+     "The moment James sits back down, they all gang up on him."
+    ],
+    [
+     "เฟิร์น: มึง|ไม่|เคย|จ่าย|สัก|ครั้ง|เลย|นะ",
+     "Fern: \"You've never paid once, you know.\""
+    ],
+    [
+     "เจมส์: ปากดี|กัน|นัก|นะ วันนี้|กู|เลี้ยง|เอง",
+     "James: \"Big mouths, the lot of you. Tonight's on me.\""
+    ],
+    [
+     "ทุก|คน|เงียบ|ไป|หมด",
+     "Everyone goes quiet."
+    ],
+    [
+     "เจมส์|เปิด|กระเป๋าสตางค์ ข้าง|ใน|มี|แค่|ยี่สิบ|บาท",
+     "James opens his wallet. There's twenty baht in it."
+    ],
+    [
+     "เจมส์: ขอ|ยืม|ก่อน|นะ|เพื่อน",
+     "James: \"Lend me some for now, mate?\""
+    ],
+    [
+     "เฟิร์น: ไอ้|นี่|หน้าหนา|จริง_ๆ",
+     "Fern: \"This guy's got some nerve.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-dinner-table-secrets",
+   "group": "Medium",
+   "name": "Dinner Table Secrets",
+   "description": "Nok tells Mum about her brother's girlfriend, and he hits back.",
+   "lines": [
+    [
+     "ตอน|กิน|ข้าว|เย็น นก|เล่า|ให้|แม่|ฟัง|ว่า ตั้ม|มี|แฟน|แล้ว",
+     "Over dinner, Nok tells Mum that Tum has a girlfriend."
+    ],
+    [
+     "ตั้ม: พี่|นี่|ปากไม่มีหูรูด|จริง_ๆ",
+     "Tum: \"You've got no filter at all.\""
+    ],
+    [
+     "แม่: แฟน|ชื่อ|อะไร|ลูก",
+     "Mum: \"What's her name, love?\""
+    ],
+    [
+     "นก: ชื่อ|แป้ง|ค่ะ อยู่|ห้อง|เดียว|กับ|หนู",
+     "Nok: \"Paeng. She's in my class.\""
+    ],
+    [
+     "ตั้ม: อย่าเสือก|ได้|ไหม",
+     "Tum: \"Can you mind your own damn business?\""
+    ],
+    [
+     "นก: แป้ง|เป็น|เพื่อน|กู ก็|ต้อง|เป็น|เรื่อง|ของ|กู|สิ",
+     "Nok: \"Paeng's my friend, so it is my business.\""
+    ],
+    [
+     "ตั้ม: ไม่ใช่กงการอะไรของมึง",
+     "Tum: \"It's none of your damn business.\""
+    ],
+    [
+     "ตั้ม: แม่ เมื่อวาน|พี่|นก|ก็|แอบ|ไป|ดู|หนัง|กับ|ผู้ชาย|นะ",
+     "Tum: \"Mum, yesterday Nok sneaked off to the cinema with a boy, by the way.\""
+    ],
+    [
+     "นก: ไอ้|ตั้ม มึง|นี่|สันดานเสีย|จริง_ๆ",
+     "Nok: \"Tum, you're rotten to the core.\""
+    ],
+    [
+     "แม่: สอง|คน|นี้ พูด|กัน|ดี_ๆ|หน่อย",
+     "Mum: \"You two, talk nicely.\""
+    ],
+    [
+     "แม่|ยิ้ม|แล้ว|บอก|ว่า|รู้|แล้ว|ทั้ง|สอง|เรื่อง",
+     "Mum smiles and says she already knew about both."
+    ]
+   ],
+   "picks": {
+    "นก": "Nok (nickname; lit. bird)"
+   }
+  },
+  {
+   "id": "rs-roadside-derby",
+   "group": "Medium",
+   "name": "Roadside Derby",
+   "description": "Thailand against Vietnam, watched from a rice-porridge shop, with a bet on it.",
+   "lines": [
+    [
+     "คืน|นี้|ทีมชาติ|ไทย|เตะ|กับ|เวียดนาม",
+     "Tonight Thailand play Vietnam."
+    ],
+    [
+     "เจมส์|กับ|ตี๋|นั่ง|ดู|ที่|ร้าน|ข้าวต้ม ตี๋|พนัน|กับ|เจมส์|ไว้|ร้อย|บาท|ว่า|เวียดนาม|จะ|ชนะ",
+     "James and Tee watch at a rice-porridge shop. Tee has bet James a hundred baht that Vietnam will win."
+    ],
+    [
+     "นาที|ที่|สิบ กองหลัง|ไทย|ส่ง|บอล|พลาด เวียดนาม|ยิง|ประตู|ได้",
+     "Ten minutes in, a Thai defender gives the ball away and Vietnam score."
+    ],
+    [
+     "เจมส์: ฉิบหายแล้ว",
+     "James: \"Oh shit.\""
+    ],
+    [
+     "เจมส์: กองหลัง|คน|นี้|โง่เป็นควาย|เลย",
+     "James: \"That defender's dumb as an ox.\""
+    ],
+    [
+     "ครึ่ง|หลัง กองหน้า|ไทย|ยิง|พลาด|อีก|สาม|ครั้ง",
+     "In the second half the Thai striker misses three more chances."
+    ],
+    [
+     "เจมส์: กองหน้า|อะไร เหยียบขี้ไก่ไม่ฝ่อ",
+     "James: \"Call that a striker? He couldn't squash a chicken dropping.\""
+    ],
+    [
+     "จบ|เกม ไทย|แพ้|สาม|ศูนย์ เละเป็นโจ๊ก",
+     "Full time: Thailand lose three-nil. Thrashed."
+    ],
+    [
+     "ตี๋: จ่าย|มา|เลย ขี้แพ้",
+     "Tee: \"Pay up, loser.\""
+    ]
+   ],
+   "picks": {
+    "ประตู": "goal",
+    "แพ้": "to lose / be defeated"
+   }
+  },
+  {
+   "id": "rs-group-project-night",
+   "group": "Medium",
+   "name": "Group Project Night",
+   "description": "Mint and Ploy share a report with Kong, who'd rather sleep.",
+   "lines": [
+    [
+     "มิ้นท์|กับ|พลอย|ต้อง|ทำ|รายงาน|กลุ่ม|กับ|ก้อง",
+     "Mint and Ploy have to do a group report with Kong."
+    ],
+    [
+     "แต่|ก้อง|ขี้เกียจตัวเป็นขน ทั้ง|อาทิตย์|ไม่|ช่วย|อะไร|เลย",
+     "But Kong is bone idle: all week he hasn't helped with anything."
+    ],
+    [
+     "พอ|มิ้นท์|บอก|ว่า|ส่วน|ของ|ก้อง|ยัง|ไม่|เสร็จ ก้อง|ตอบ|ว่า เรื่องขี้ปะติ๋ว เดี๋ยว|ทำ|ให้",
+     "When Mint says his part isn't done, Kong says, \"No big deal. I'll do it in a bit.\""
+    ],
+    [
+     "คืน|ก่อน|ส่ง อาจารย์|ส่ง|ข้อความ|มา|ให้|เพิ่ม|อีก|สาม|หน้า",
+     "The night before it's due, the lecturer messages them to add three more pages."
+    ],
+    [
+     "พลอย: งานงอก|อีก|แล้ว",
+     "Ploy: \"More work again.\""
+    ],
+    [
+     "ตีสอง ก้อง|เพิ่ง|ส่ง|ไฟล์|มา",
+     "At two in the morning, Kong finally sends his file."
+    ],
+    [
+     "แต่|เป็น|รายงาน|ของ|วิชา|อื่น",
+     "But it's the report for a different subject."
+    ],
+    [
+     "มิ้นท์: ก้อง มึง|นี่|โง่ดักดาน|จริง_ๆ",
+     "Mint: \"Kong, you are hopelessly stupid.\""
+    ],
+    [
+     "สุดท้าย|มิ้นท์|กับ|พลอย|ก็|ต้อง|นั่ง|ทำ|เอง|จน|เช้า",
+     "In the end Mint and Ploy have to sit up till morning doing it themselves."
+    ]
+   ]
+  },
+  {
+   "id": "rs-mechanics-bad-day",
+   "group": "Medium",
+   "name": "The Mechanic's Bad Day",
+   "description": "Tum fixes everyone's car but his own.",
+   "lines": [
+    [
+     "ช่าง|ตั้ม|เปิด|อู่|ซ่อม|รถ|ตั้งแต่|เจ็ด|โมง|เช้า",
+     "Tum the mechanic opens his garage at seven in the morning."
+    ],
+    [
+     "เช้า|นี้|ฝน|ตก|หนัก น้ำ|ท่วม|หน้า|อู่",
+     "This morning it's pouring, and the front of the garage floods."
+    ],
+    [
+     "ข้าว|กล่อง|ที่|สั่ง|มา|ตอน|เที่ยง ทั้ง|เย็น|ทั้ง|เค็ม",
+     "The boxed lunch he ordered is cold and salty."
+    ],
+    [
+     "ตั้ม: แบบ|นี้|หมาไม่แดก",
+     "Tum: \"Even a dog wouldn't eat this.\""
+    ],
+    [
+     "ตอน|บ่าย ประแจ|หล่น|ใส่|เท้า",
+     "In the afternoon a wrench drops on his foot."
+    ],
+    [
+     "ตั้ม: ห่าเอ๊ย ซวยซ้ำซวยซ้อน|จริง_ๆ",
+     "Tum: \"Damn it! When it rains, it pours.\""
+    ],
+    [
+     "ตอน|เย็น รถ|ของ|ตั้ม|เอง|สตาร์ท|ไม่|ติด",
+     "In the evening his own car won't start."
+    ],
+    [
+     "ซ่อม|รถ|ให้|คน|อื่น|มา|ทั้ง|วัน แต่|ไม่|มี|แรง|ซ่อม|รถ|ตัวเอง|แล้ว",
+     "He's fixed other people's cars all day, but he's got no energy left to fix his own."
+    ],
+    [
+     "ตั้ม: ชีวิตบัดซบ",
+     "Tum: \"What a shit life.\""
+    ],
+    [
+     "ตั้ม|เลย|ต้อง|นั่ง|วิน|มอเตอร์ไซค์|กลับ|บ้าน|ตาก|ฝน",
+     "So he has to take a motorbike taxi home in the rain."
+    ]
+   ],
+   "picks": {
+    "เลย": "so / therefore (casual)",
+    "นั่ง": "to ride / sit (in a vehicle as passenger)"
+   }
+  },
+  {
+   "id": "rs-dare-at-the-old-house",
+   "group": "Medium",
+   "name": "Dare at the Old House",
+   "description": "Two friends, an empty house, and a noise upstairs.",
+   "lines": [
+    [
+     "เจมส์|กับ|อาร์ม|ท้า|กัน|เข้า|ไป|ใน|บ้าน|เก่า|ท้าย|ซอย",
+     "James and Arm dare each other to go into the old house at the end of the soi."
+    ],
+    [
+     "ไม่|มี|ใคร|อยู่|มา|สิบ|ปี|แล้ว คน|แถว|นี้|บอก|ว่า|มี|ผี",
+     "Nobody has lived there for ten years, and people round here say it's haunted."
+    ],
+    [
+     "อาร์ม|ทำ|เป็น|เก่ง เดิน|นำ|เข้า|ไป|ก่อน",
+     "Arm acts brave and leads the way in."
+    ],
+    [
+     "จู่_ๆ ก็|มี|เสียง|ดัง|มา|จาก|ชั้น|บน",
+     "Suddenly there's a noise from upstairs."
+    ],
+    [
+     "อาร์ม: เหี้ยเอ๊ย",
+     "Arm: \"Fuck!\""
+    ],
+    [
+     "อาร์ม|วิ่ง|หนี|ออก|ไป|ขี้แตกขี้แตน ทิ้ง|เจมส์|ไว้|คน|เดียว",
+     "Arm bolts out in a blind panic, leaving James on his own."
+    ],
+    [
+     "เจมส์|ก็|กลัวจนขี้หดตดหาย ขา|สั่น|จน|วิ่ง|ไม่|ไหว",
+     "James is scared shitless too, his legs shaking too hard to run."
+    ],
+    [
+     "แล้ว|แมว|ดำ|ตัว|หนึ่ง|ก็|เดิน|ลง|บันได|มา",
+     "Then a black cat walks down the stairs."
+    ],
+    [
+     "เจมส์: ไอ้ห่า|อาร์ม กลับ|มา|เลย แมว|โว้ย",
+     "James: \"Arm, you damn idiot, come back! It's a cat!\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-gambler-film-sunday",
+   "group": "Medium",
+   "name": "Gambler Film Sunday",
+   "description": "An old dubbed Hong Kong gambling film, then a game of cards.",
+   "lines": [
+    [
+     "วัน|อาทิตย์ อาร์ม|กับ|พี่|ก้อง|ดู|หนัง|ฮ่องกง|เก่า|ที่|พากย์|ไทย",
+     "On Sunday Arm and his cousin Kong watch an old Hong Kong film dubbed into Thai."
+    ],
+    [
+     "พระเอก|จับ|ได้|ว่า|ตัวร้าย|ซ่อน|ไพ่|ไว้|ใน|แขน|เสื้อ",
+     "The hero catches the villain hiding a card up his sleeve."
+    ],
+    [
+     "พระเอก: ไอ้ขี้โกง",
+     "Hero: \"You cheat!\""
+    ],
+    [
+     "ตัวร้าย|ตบ|โต๊ะ|แล้ว|ตะโกน|ว่า ระยำเอ๊ย",
+     "The villain slams the table and yells, \"Goddamn it!\""
+    ],
+    [
+     "ลูกน้อง|สิบ|คน|เดิน|เข้า|มา พระเอก|บอก|ว่า เข้า|มา|เลย ไอ้พวกเวร",
+     "Ten henchmen walk in. The hero says, \"Come on then, you damned lot.\""
+    ],
+    [
+     "ตัวร้าย: กูจะฆ่ามึง",
+     "Villain: \"I'll kill you!\""
+    ],
+    [
+     "คืน|นั้น|สอง|คน|เล่น|ไพ่|กัน พี่|ก้อง|ชนะ|ทุก|ตา",
+     "That night the two of them play cards, and Kong wins every hand."
+    ],
+    [
+     "อาร์ม|ทำ|เสียง|เหมือน|ใน|หนัง: ไอ้บัดซบ",
+     "Arm puts on the film voice: \"You goddamn…\""
+    ],
+    [
+     "พี่|ก้อง|หัวเราะ|แล้ว|ดึง|ไพ่|ออก|มา|จาก|แขน|เสื้อ",
+     "Kong laughs and pulls a card out of his sleeve."
+    ]
+   ],
+   "picks": {
+    "ตา": "eye / grandpa (mother's side) / turn",
+    "ลูกน้อง": "henchman / underling"
+   }
+  },
+  {
+   "id": "rs-game-night-rage",
+   "group": "Easy",
+   "name": "Game Night Rage",
+   "description": "A ten-year-old loses online, and Mum hears what he shouts.",
+   "lines": [
+    [
+     "เต้ย|อายุ|สิบ|ขวบ เล่น|เกม|ออนไลน์|ทุก|คืน",
+     "Toey is ten and plays online games every night."
+    ],
+    [
+     "คืน|นี้|แพ้|ไป|ห้า|ตา|ติด",
+     "Tonight he loses five games in a row."
+    ],
+    [
+     "คน|ใน|เกม|พิมพ์|มา|ว่า ไอ้ขี้แพ้",
+     "Someone in the game types, \"Loser!\""
+    ],
+    [
+     "เต้ย|โมโห|จน|ตะโกน|ใส่|จอ|ว่า ไอ้เหี้ย",
+     "Toey gets so angry he yells at the screen, \"You fucker!\""
+    ],
+    [
+     "แม่|ได้ยิน|จาก|ใน|ครัว",
+     "Mum hears it from the kitchen."
+    ],
+    [
+     "แม่: ไอ้เด็กเวร ไป|เรียน|คำ|นี้|มา|จาก|ไหน",
+     "Mum: \"You little brat! Where did you learn that word?\""
+    ],
+    [
+     "เต้ย: จาก|พ่อ|ครับ ตอน|พ่อ|ดู|บอล",
+     "Toey: \"From Dad. When he watches football.\""
+    ],
+    [
+     "พ่อ|ที่|นั่ง|อยู่|บน|โซฟา|รีบ|ลุก|ไป|อาบน้ำ",
+     "Dad, on the sofa, quickly gets up and goes for a shower."
+    ]
+   ],
+   "picks": {
+    "ตา": "eye / grandpa (mother's side) / turn",
+    "แพ้": "to lose / be defeated"
+   }
+  },
+  {
+   "id": "rs-call-from-the-village",
+   "group": "Medium",
+   "name": "Call from the Village",
+   "description": "Oat in Bangkok envies his friend's easy village life, until he hears more.",
+   "lines": [
+    [
+     "คืน|วัน|จันทร์ โอ๊ต|โทร|หา|ปุ๋ย|เพื่อน|สมัย|เด็ก|ที่|อยู่|ต่างจังหวัด",
+     "On Monday night Oat calls Pui, his childhood friend upcountry."
+    ],
+    [
+     "โอ๊ต: กู|เบื่อ|ว่ะ ชีวิตวนลูป|ทุก|วัน",
+     "Oat: \"I'm sick of it, man. Same old grind every day.\""
+    ],
+    [
+     "โอ๊ต: หัวหน้า|ก็|ด่า|แต่|เรื่องขี้หมูขี้หมา",
+     "Oat: \"And my boss only yells about petty crap.\""
+    ],
+    [
+     "ปุ๋ย: มา|อยู่|บ้านนอก|กับ|กู|ไหม ที่|นี่|สบาย",
+     "Pui: \"Come and live out in the sticks with me. It's easy here.\""
+    ],
+    [
+     "ปุ๋ย: ชีวิต|กู|มี|แค่|กินขี้ปี้นอน",
+     "Pui: \"My life's just eat, shit, screw, sleep.\""
+    ],
+    [
+     "โอ๊ต|หัวเราะ|แล้ว|ถาม|ว่า|นา|เป็น|ยัง|ไง|บ้าง",
+     "Oat laughs and asks how the rice fields are doing."
+    ],
+    [
+     "ปุ๋ย: ปี|นี้|ฝน|ไม่|ตก ข้าว|ตาย|หมด ดวงจู๋|ว่ะ",
+     "Pui: \"No rain this year. The rice all died. Just my luck.\""
+    ],
+    [
+     "ปุ๋ย: ว่า|แต่|บริษัท|มึง|ยัง|รับ|คน|อยู่|ไหม",
+     "Pui: \"Anyway, is your company still hiring?\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-district-office-queue",
+   "group": "Medium",
+   "name": "District Office Queue",
+   "description": "Uncle Tum needs a new ID card, and the office has other plans.",
+   "lines": [
+    [
+     "ลุง|ตั้ม|ไป|ทำ|บัตร|ประชาชน|ใหม่|ที่|อำเภอ",
+     "Uncle Tum goes to the district office for a new ID card."
+    ],
+    [
+     "ไป|ถึง|บ่าย|สาม|โมง|ครึ่ง คน|ยัง|รอ|อีก|เยอะ",
+     "He gets there at half past three, and there are still lots of people waiting."
+    ],
+    [
+     "เจ้าหน้าที่|นั่ง|เล่น|มือถือ|แล้ว|ก็|ดู|นาฬิกา|ตลอด",
+     "The clerk sits playing on her phone and keeps looking at the clock."
+    ],
+    [
+     "ลุง|บ่น|กับ|คน|ข้าง_ๆ|ว่า ทำงาน|กัน|แบบ|เช้าชามเย็นชาม",
+     "Uncle grumbles to the man next to him, \"Clock-watchers, the lot of them.\""
+    ],
+    [
+     "สี่|โมง|ตรง เจ้าหน้าที่|เก็บ|ของ|แล้ว|บอก|ให้|มา|ใหม่|พรุ่งนี้",
+     "At four on the dot the clerk packs up and tells him to come back tomorrow."
+    ],
+    [
+     "ลุง|ต้อง|ลา|งาน|อีก|วัน",
+     "Uncle has to take another day off work."
+    ],
+    [
+     "เช้า|วัน|ต่อมา ลุง|ไป|ถึง|ตั้งแต่|เจ็ด|โมง",
+     "The next morning he's there by seven."
+    ],
+    [
+     "แต่|พอ|ถึง|ตา|ลุง เจ้าหน้าที่|บอก|ว่า|ระบบ|เสีย",
+     "But when his turn comes, the clerk says the system is down."
+    ],
+    [
+     "ลุง: ซวยซ้ำซวยซ้อน|จริง_ๆ",
+     "Uncle: \"When it rains, it pours.\""
+    ]
+   ],
+   "picks": {
+    "ตา": "eye / grandpa (mother's side) / turn",
+    "ลา": "to take leave"
+   }
+  }
+ ]
+}

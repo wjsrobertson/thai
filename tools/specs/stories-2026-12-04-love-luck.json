@@ -1,0 +1,677 @@
+{
+ "new_cards": [
+  {
+   "topic": "music-describing",
+   "thai": "ซ้ำซาก",
+   "translit": "sám-sâak",
+   "english": "repetitive, done to death"
+  },
+  {
+   "topic": "music-describing",
+   "thai": "เลี่ยน",
+   "translit": "lîan",
+   "english": "cheesy, sickly sweet",
+   "note": "Of a song or a couple; of food, too rich."
+  },
+  {
+   "topic": "med-injuries",
+   "thai": "ข้อเท้าพลิก",
+   "translit": "khɔ̂ɔ-tháo-phlík",
+   "english": "to twist your ankle"
+  }
+ ],
+ "stories": [
+  {
+   "id": "rs-best-mans-song",
+   "group": "Medium",
+   "name": "The Best Man's Song",
+   "description": "Tum sings at Kong's wedding, but who is the song for?",
+   "lines": [
+    [
+     "วันนี้|เป็น|งานแต่งงาน|ของ|ก้อง",
+     "Today is Kong's wedding."
+    ],
+    [
+     "ตั้ม|เป็น|เพื่อน|เจ้าบ่าว",
+     "Tum is the best man."
+    ],
+    [
+     "ตั้ม: ก้อง|เป็น เพื่อนรัก|ของ|ผม|ตั้งแต่|เด็ก_ๆ",
+     "Tum: \"Kong has been my dear friend since we were kids.\""
+    ],
+    [
+     "ตั้ม: เป็น เพื่อนตาย ที่|อยู่|ข้าง|ผม|มา|ตลอด",
+     "Tum: \"A true friend, who's always stood by me.\""
+    ],
+    [
+     "ตั้ม: วันนี้|ผม|ขอ|ร้องเพลง|ให้|เพื่อน|หนึ่ง|เพลง|ครับ",
+     "Tum: \"Today I'd like to sing my friend a song.\""
+    ],
+    [
+     "ท่อน|แรก|ร้อง|ว่า รักเธอคนเดียว จะรักเธอตลอดไป",
+     "The first lines go, \"You're the only one I love, I'll love you forever.\""
+    ],
+    [
+     "ตั้ม|ร้อง|เพี้ยน|ทุก|ท่อน แขก|หัวเราะ|กัน|ทั้ง|งาน",
+     "Tum is off-key in every line, and the whole room laughs."
+    ],
+    [
+     "พอ|ถึง|ท่อน|สุดท้าย ตั้ม|หัน|ไป|มอง|ก้อง|แล้ว|ร้อง|ว่า เธอคือทุกอย่าง",
+     "At the last line he turns to Kong and sings, \"You're my everything.\""
+    ],
+    [
+     "เจ้าสาว: เอ๊ะ ตกลง|เพลง|นี้|ร้อง|ให้|ใคร|คะ",
+     "The bride: \"Hang on, so who's this song for?\""
+    ]
+   ],
+   "picks": {
+    "เพี้ยน": "out of tune",
+    "แขก": "guest, visitor"
+   }
+  },
+  {
+   "id": "rs-friday-request-show",
+   "group": "Medium",
+   "name": "Friday Request Show",
+   "description": "A message from Korea on late-night radio, and a request from home.",
+   "lines": [
+    [
+     "ทุก|คืน|วันศุกร์ ดีเจ|นุ่น|จัด|รายการ|ขอเพลง|ทาง|วิทยุ",
+     "Every Friday night DJ Noon hosts a song-request show on the radio."
+    ],
+    [
+     "คืน|นี้|มี|ข้อความ|จาก|อาร์ม|ที่|ไป|ทำงาน|ที่|เกาหลี",
+     "Tonight there's a message from Arm, who's gone to work in Korea."
+    ],
+    [
+     "ดีเจ: อาร์ม|ฝาก|บอก|แฟน|ว่า คิดถึงเธอ มาก|นะ",
+     "DJ: \"Arm wants his girlfriend to know he misses her so much.\""
+    ],
+    [
+     "ดีเจ: อีก|สอง|ปี|จะ|กลับ|มา|แต่งงาน|กัน",
+     "DJ: \"In two years he'll be back to marry her.\""
+    ],
+    [
+     "ไม่|ถึง|ห้า|นาที แพร|แฟน|ของ|อาร์ม|ก็|โทร|เข้า|มา",
+     "Within five minutes, Prae, Arm's girlfriend, calls in."
+    ],
+    [
+     "แพร: หนู|ขอ|เพลง|ที่|มี|ท่อน|ว่า จะรอเธอ ค่ะ",
+     "Prae: \"Could I have the song that goes 'I'll wait for you'?\""
+    ],
+    [
+     "ท่อน|แรก|ร้อง|ว่า ไม่อยากให้เธอไป ท่อน|สุดท้าย|ร้อง|ว่า ขอแค่ได้อยู่ข้างๆ_เธอ",
+     "The first line goes \"I don't want you to go\", and the last, \"All I ask is to be by your side.\""
+    ],
+    [
+     "พอ|เพลง|จบ ดีเจ|นุ่น|เอง|ก็|ร้องไห้|จน|พูด|ต่อ|ไม่|ได้",
+     "When the song ends, DJ Noon herself is crying too hard to go on."
+    ]
+   ]
+  },
+  {
+   "id": "rs-two-am-love-song",
+   "group": "Easy",
+   "name": "The 2 A.M. Love Song",
+   "description": "Oat writes Paeng a love song full of things he'd never say.",
+   "lines": [
+    [
+     "โอ๊ต|อยาก|แต่ง|เพลง|ให้|แป้ง|ใน|วัน|ครบรอบ",
+     "Oat wants to write Paeng a song for their anniversary."
+    ],
+    [
+     "ตี|สอง|แล้ว เขา|ยัง|นั่ง|เล่น|กีตาร์|อยู่",
+     "It's 2 a.m. and he's still sitting there playing the guitar."
+    ],
+    [
+     "เต้ย|ที่|อยู่|ห้อง|เดียว|กัน|เลย|นอน|ไม่|หลับ|ไป|ด้วย",
+     "So Toei, who shares his room, can't sleep either."
+    ],
+    [
+     "โอ๊ต: ฟัง|นะ ฉันรักเธอ รักเธอทั้งหัวใจ",
+     "Oat: \"Listen. 'I love you, I love you with all my heart.'\""
+    ],
+    [
+     "เต้ย: เพลง|ไหน|ก็|มี|แบบ|นี้ ซ้ำซาก|มาก|เพื่อน",
+     "Toei: \"Every song has that. It's so overdone, mate.\""
+    ],
+    [
+     "โอ๊ต: งั้น|ท่อน|ต่อ|ไป มีแค่เธอ อยู่ในหัวใจ",
+     "Oat: \"Then the next line: 'There's only you, you're in my heart.'\""
+    ],
+    [
+     "เต้ย: นาย|เคย|บอก|แป้ง|ว่า ฉันรักเธอ บ้าง|ไหม",
+     "Toei: \"Have you ever actually told Paeng 'I love you'?\""
+    ],
+    [
+     "โอ๊ต: ไม่|เคย ปกติ|พูด|แค่ คิดถึง|นะ",
+     "Oat: \"Never. I usually just say 'miss you'.\""
+    ],
+    [
+     "พอ|ถึง|วัน|ครบรอบ แป้ง|ฟัง|จน|จบ|แล้ว|ก็|หัวเราะ",
+     "On the day, Paeng listens to the end, then laughs."
+    ],
+    [
+     "แป้ง: เพราะ|นะ แต่|ไม่|ใช่|ตัวเอง|เลย",
+     "Paeng: \"It's lovely, but it's so not you.\""
+    ]
+   ],
+   "picks": {
+    "ฉันรักเธอ": "I love you",
+    "แป้ง": "Paeng (nickname; lit. powder)",
+    "อยู่": "ongoing (after verb)",
+    "เพราะ": "lovely to listen to"
+   }
+  },
+  {
+   "id": "rs-mum-finds-the-diary",
+   "group": "Easy",
+   "name": "Mum Finds the Diary",
+   "description": "Sad lines in Mint's notebook, and a worried mother.",
+   "lines": [
+    [
+     "แม่|เก็บ|ห้อง|ให้|มิ้นท์ แล้ว|เจอ|สมุด|เล่ม|หนึ่ง",
+     "Mum tidies Mint's room and finds a notebook."
+    ],
+    [
+     "หน้า|สุดท้าย|เขียน|ไว้|ว่า เธอไม่รักฉันแล้ว ทำไมต้องเป็นฉัน",
+     "The last page says, \"You don't love me any more. Why did it have to be me?\""
+    ],
+    [
+     "แม่|ตกใจ|มาก คิด|ว่า|ลูก|อกหัก",
+     "Mum is alarmed: she thinks her daughter's heartbroken."
+    ],
+    [
+     "แม่: มิ้นท์ แม่|ขอโทษ|ที่|เปิด|สมุด|หนู|อ่าน|นะ ใคร|ทำ|ให้|หนู|เสียใจ|ลูก",
+     "Mum: \"Mint, I'm sorry I read your notebook. Who hurt you, love?\""
+    ],
+    [
+     "มิ้นท์: โอ๊ย|แม่ นั่น|เนื้อเพลง|ค่ะ",
+     "Mint: \"Oh, Mum. Those are song lyrics.\""
+    ],
+    [
+     "มิ้นท์: ฉันไม่ใช่คนที่ใช่ ยังรักเธอ เพลง|ทั้งนั้น|แหละ|ค่ะ",
+     "Mint: \"'I'm not the right one', 'I still love you': they're all songs.\""
+    ],
+    [
+     "แม่: แล้ว|ก้อง|ที่|มา|บ้าน|บ่อย_ๆ|ล่ะ",
+     "Mum: \"And Kong, who comes round so often?\""
+    ],
+    [
+     "มิ้นท์: แค่เพื่อน ค่ะ|แม่",
+     "Mint: \"Just friends, Mum.\""
+    ],
+    [
+     "แม่|ยิ้ม แต่|ไม่|ค่อย|เชื่อ",
+     "Mum smiles, but doesn't quite believe her."
+    ]
+   ],
+   "picks": {
+    "หน้า": "page (of a book)"
+   }
+  },
+  {
+   "id": "rs-grandpas-golden-letter",
+   "group": "Medium",
+   "name": "Grandpa's Golden Letter",
+   "description": "Fifty years married, and a love letter that sounds familiar.",
+   "lines": [
+    [
+     "วันนี้|ตา|กับ|ยาย|แต่งงาน|ครบ|ห้าสิบ|ปี",
+     "Today Grandpa and Grandma have been married fifty years."
+    ],
+    [
+     "ลูกหลาน|จัด|งานเลี้ยง|ที่|บ้าน",
+     "Their children and grandchildren throw a party at home."
+    ],
+    [
+     "ตา|หยิบ|จดหมาย|ที่|เขียน|เอง|ขึ้น|มา|อ่าน",
+     "Grandpa takes out a letter he wrote himself and reads it."
+    ],
+    [
+     "ตา: ห้าสิบ|ปี|ผ่าน|ไป|เร็ว เหมือนฝัน",
+     "Grandpa: \"Fifty years have flown by, like a dream.\""
+    ],
+    [
+     "ตา: วัน|ที่|เจอ|กัน|ครั้ง|แรก|ที่|งานวัด ไม่มีวันลืม",
+     "Grandpa: \"The day we first met at the temple fair, I'll never forget.\""
+    ],
+    [
+     "ตา: ซึ้งใจในความรักที่เธอให้ มา|ตลอด",
+     "Grandpa: \"I'm so moved by the love you've given me all along.\""
+    ],
+    [
+     "ยาย|เขิน|จน|หน้า|แดง",
+     "Grandma blushes bright red."
+    ],
+    [
+     "ยาย: เขียน|เอง|จริง|เหรอ เหมือน|เพลง|ลูกทุ่ง|เลย",
+     "Grandma: \"Did you really write that yourself? It sounds just like a luk thung song.\""
+    ],
+    [
+     "ตา: ลอก|มา|จาก|เพลง|บ้าง แต่ รักจริงใจ นะ",
+     "Grandpa: \"I borrowed a bit from songs, but my love is true.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-when-the-bar-closed",
+   "group": "Medium",
+   "name": "When the Bar Closed",
+   "description": "James's friends vanish when his bar goes bust, all but one.",
+   "lines": [
+    [
+     "ตอน|ที่|ร้าน|ของ|เจมส์|ขาย|ดี เพื่อน_ๆ|มา|กิน|ฟรี|ทุก|คืน",
+     "When James's bar was doing well, friends came to eat and drink free every night."
+    ],
+    [
+     "พอ|ร้าน|เจ๊ง ทุก|คน|ก็|หาย|ไป|หมด",
+     "When it went bust, they all vanished."
+    ],
+    [
+     "ช่วง|นั้น|เจมส์ ดวงตก|หนัก",
+     "James was going through a really bad patch."
+    ],
+    [
+     "แม่|บอก|เขา|ว่า เพื่อนกินหาง่าย_เพื่อนตายหายาก",
+     "His mother told him, \"Fair-weather friends are easy to find; true friends are rare.\""
+    ],
+    [
+     "วัน|หนึ่ง|มี|คน|มา|เคาะ|ประตู",
+     "One day someone knocked at the door."
+    ],
+    [
+     "ก้อง: ไงเพื่อน ได้ยิน|ว่า|ร้าน|ปิด|แล้ว|เหรอ",
+     "Kong: \"Hey, buddy. I heard the bar closed.\""
+    ],
+    [
+     "ก้อง|มา|ชวน|เจมส์|เปิด|ร้าน|ใหม่|ด้วย|กัน",
+     "Kong had come to ask James to open a new place with him."
+    ],
+    [
+     "ก้อง: ไม่|ได้|พูด ในฐานะเพื่อน นะ นาย|ทำ|อาหาร|เก่ง|ที่สุด|ที่|ฉัน|รู้จัก|จริง_ๆ",
+     "Kong: \"I'm not saying this as your friend: you really are the best cook I know.\""
+    ],
+    [
+     "เจมส์|ยิ้ม|ได้|ครั้ง|แรก|ใน|รอบ|หลาย|เดือน นี่|แหละ เพื่อนแท้",
+     "James smiled for the first time in months. Now that's a true friend."
+    ]
+   ]
+  },
+  {
+   "id": "rs-twenty-year-reunion",
+   "group": "Medium",
+   "name": "Twenty-Year Reunion",
+   "description": "Nan sells chicken rice; Pui runs a company. Pui hasn't forgotten.",
+   "lines": [
+    [
+     "งานเลี้ยง|รุ่น|ยี่สิบ|ปี|จัด|ที่|โรงเรียน|เก่า",
+     "The twenty-year class reunion is held at their old school."
+    ],
+    [
+     "แนน|เจอ เพื่อนเก่า ที่|ไม่|ได้|เจอ|กัน|มา|นาน",
+     "Nan sees old friends she hasn't seen in ages."
+    ],
+    [
+     "ตอนนี้|ปุ๋ย|เป็น|เจ้าของ|บริษัท ขับ|รถ|คัน|ใหญ่|มา",
+     "Pui owns a company now; she drove up in a big car."
+    ],
+    [
+     "ส่วน|แนน|ยัง|ขาย|ข้าวมันไก่|อยู่|ที่|ตลาด",
+     "Nan, meanwhile, still sells chicken rice at the market."
+    ],
+    [
+     "แนน|ไม่|กล้า|เข้า|ไป|ทัก คิด|ว่า|ตอนนี้|อยู่|กัน คนละโลก|แล้ว",
+     "Nan doesn't dare go over and say hello: they're worlds apart now."
+    ],
+    [
+     "แต่|ปุ๋ย|วิ่ง|เข้า|มา|กอด|แน่น",
+     "But Pui runs over and hugs her tight."
+    ],
+    [
+     "ปุ๋ย: ทำไม|ไม่|มา|ทัก|ล่ะ เราเป็นเพื่อนกัน นะ",
+     "Pui: \"Why didn't you come and say hi? We're friends!\""
+    ],
+    [
+     "ปุ๋ย|ยัง|จำ|ได้|ว่า|ตอน|เด็ก แนน|แบ่ง|ข้าว|ให้|กิน|ทุก|วัน",
+     "Pui still remembers Nan sharing her lunch with her every day when they were kids."
+    ],
+    [
+     "ปุ๋ย: ต่อ|ไป|นี้|ข้าว|เที่ยง|ที่|บริษัท|สั่ง|ร้าน|แก|ร้าน|เดียว ถือ|ว่า ตอบแทนบุญคุณ|นะ",
+     "Pui: \"From now on, my company orders lunch only from you. Call it repaying a kindness.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-best-in-the-world",
+   "group": "Easy",
+   "name": "Best in the World",
+   "description": "Toei's team beats everyone online, then Mum knocks.",
+   "lines": [
+    [
+     "เต้ย|เล่น|เกม|ทุก|คืน|จน|ตี|สาม",
+     "Toei plays games every night until 3 a.m."
+    ],
+    [
+     "เขา|เป็น|คน โลกส่วนตัวสูง ไม่|ค่อย|ออก|จาก|ห้อง",
+     "He keeps to himself and hardly leaves his room."
+    ],
+    [
+     "แต่|ใน|เกม|เขา|มี|เพื่อน|คน|ไทย|ที่|อยู่ ทั่วโลก",
+     "But in the game he has Thai friends living all over the world."
+    ],
+    [
+     "ตัวละคร|ของ|เขา|พากย์|ไทย ชอบ|พูด|ว่า ไปกันเถอะ เพื่อนยาก",
+     "His character is dubbed in Thai and likes to say, \"Let's go, buddy!\""
+    ],
+    [
+     "คืน|นี้|ทีม|ของ|เต้ย|ชนะ|ทีม|เกาหลี ได้ที่หนึ่ง",
+     "Tonight Toei's team beats a Korean team and comes first."
+    ],
+    [
+     "เต้ย: เรา|เก่ง|ที่สุดในโลก",
+     "Toei: \"We're the best in the world!\""
+    ],
+    [
+     "แม่: เต้ย ตี|สาม|แล้ว|นะ|ลูก พรุ่งนี้|ไม่|ต้อง|ไป|เรียน|เหรอ",
+     "Mum: \"Toei, it's three in the morning, love. Haven't you got school tomorrow?\""
+    ],
+    [
+     "เต้ย|ถอน|หายใจ|แล้ว|พิมพ์|บอก|เพื่อน|ใน|ทีม เพื่อนเอ๋ย แม่|เรียก|แล้ว",
+     "Toei sighs and types to his teammates, \"Alas, my friends… Mum's calling.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-end-of-the-world-friday",
+   "group": "Medium",
+   "name": "End-of-the-World Friday",
+   "description": "A doomsday rumour gives Arm the nerve to call Fern.",
+   "lines": [
+    [
+     "ใน|โซเชียล|มี|ข่าวลือ|ว่า|วันศุกร์|นี้|จะ|เป็น วันสิ้นโลก",
+     "A rumour goes round social media that this Friday will be the end of the world."
+    ],
+    [
+     "คน|ส่วนใหญ่|หัวเราะ แต่|อาร์ม|เชื่อ|ครึ่ง|ไม่|เชื่อ|ครึ่ง",
+     "Most people laugh, but Arm half believes it."
+    ],
+    [
+     "เขา|แอบ|ชอบ|เฟิร์น|มา|สาม|ปี|แล้ว",
+     "He's had a secret crush on Fern for three years."
+    ],
+    [
+     "คืน|วันพฤหัสบดี อาร์ม|เลย|ตัดสินใจ|โทร|หา|เฟิร์น",
+     "So on Thursday night, Arm makes up his mind and calls Fern."
+    ],
+    [
+     "อาร์ม: ในโลกนี้ ไม่|มี|ใคร|สำคัญ|กับ|เรา|เท่า|เธอ",
+     "Arm: \"In this whole world, no one matters to me as much as you.\""
+    ],
+    [
+     "เฟิร์น|เงียบ|ไป|นาน",
+     "Fern goes quiet for a long time."
+    ],
+    [
+     "เฟิร์น: ถ้า วันสิ้นโลก ไม่|มา|จริง จะ|ยัง|กล้า|พูด|อีก|ไหม",
+     "Fern: \"And if the end of the world doesn't come, will you still dare to say it?\""
+    ],
+    [
+     "วันศุกร์|โลก|ก็|ยัง|อยู่ ส่วน|อาร์ม|ก็|ได้|แฟน",
+     "On Friday the world is still there, and Arm has a girlfriend."
+    ],
+    [
+     "อาร์ม|โพสต์|ว่า เธอ|คือ โลกทั้งใบ ของ|เรา",
+     "Arm posts, \"You're my whole world.\""
+    ],
+    [
+     "เพื่อน_ๆ|คอมเมนต์|ว่า คน|ที่|เลี่ยน|ที่สุด บนโลกใบนี้",
+     "His friends comment, \"The cheesiest guy on this earth.\""
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-grandmas-first-snow",
+   "group": "Easy",
+   "name": "Grandma's First Snow",
+   "description": "At seventy, Grandma Malee flies for the first time.",
+   "lines": [
+    [
+     "ยาย|มาลี|อายุ|เจ็ดสิบ|แล้ว แต่|ไม่|เคย|ขึ้น|เครื่องบิน|เลย",
+     "Grandma Malee is seventy and has never been on a plane."
+    ],
+    [
+     "ยาย|อยาก|เห็น|หิมะ|มา|ทั้ง|ชีวิต",
+     "All her life she's wanted to see snow."
+    ],
+    [
+     "หลาน|เก็บ|เงิน|พา|ยาย|ไป|เที่ยว|เกาหลี",
+     "Her grandson saves up and takes her to Korea."
+    ],
+    [
+     "พอ|เห็น|หิมะ|ครั้ง|แรก ยาย|ก็|ร้องไห้",
+     "When she sees snow for the first time, she cries."
+    ],
+    [
+     "ยาย: ฝันเป็นจริง|แล้ว|หลาน",
+     "Grandma: \"My dream's come true, dear.\""
+    ],
+    [
+     "ยาย|ลอง|กิน|ทุก|อย่าง|ที่|ไม่|เคย|กิน",
+     "She tries everything she's never eaten before."
+    ],
+    [
+     "ยาย: เหมือน|อยู่ ในฝัน|เลย เปิดโลก|มาก",
+     "Grandma: \"It's like being in a dream. It's really opened my eyes.\""
+    ],
+    [
+     "ยาย: แต่ก่อน|ยาย|อยู่|แต่|ใน|หมู่บ้าน โลกแคบ|จริง_ๆ",
+     "Grandma: \"I only ever stayed in the village. My world was so small.\""
+    ],
+    [
+     "กลับ|ถึง|บ้าน ยาย|ก็|เริ่ม|เก็บ|เงิน|เอง",
+     "Back home, Grandma starts saving up herself."
+    ],
+    [
+     "ยาย: ปี|หน้า|ไป|ยุโรป|กัน|นะ",
+     "Grandma: \"Next year, Europe.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)",
+    "หน้า": "face / front / next"
+   }
+  },
+  {
+   "id": "rs-beach-house-daydream",
+   "group": "Easy",
+   "name": "Beach House Daydream",
+   "description": "Prae dreams of quitting; Noon brings her back down.",
+   "lines": [
+    [
+     "บ่าย|สาม|ที่|ออฟฟิศ แพร|นั่ง ฝันกลางวัน|อีก|แล้ว",
+     "Three in the afternoon at the office, and Prae is daydreaming again."
+    ],
+    [
+     "นึก|ถึง|บ้าน ในฝัน ริม|ทะเล|ที่|ภูเก็ต",
+     "She pictures her dream house by the sea in Phuket."
+    ],
+    [
+     "ตื่น|มา|ฟัง|เสียง|คลื่น ไม่|ต้อง|ตอบ|อีเมล|ใคร",
+     "Waking to the sound of the waves, no emails to answer."
+    ],
+    [
+     "นุ่น|ที่|นั่ง|โต๊ะ|ข้าง_ๆ|ถาม|ว่า|ยิ้ม|อะไร|อยู่",
+     "Noon at the next desk asks what she's smiling about."
+    ],
+    [
+     "แพร: ถูกหวย|เมื่อไหร่ จะ|ลาออก|ไป|อยู่|ทะเล|เลย",
+     "Prae: \"The day I win the lottery, I'm quitting and moving to the sea.\""
+    ],
+    [
+     "นุ่น: ฝันไปเถอะ แก|ไม่|เคย|ซื้อ|หวย|สัก|ใบ",
+     "Noon: \"Dream on. You've never bought a single ticket.\""
+    ],
+    [
+     "นุ่น: ฝันลมๆ_แล้งๆ|แบบ|นี้ ไม่|ช่วย|ให้|งาน|เสร็จ|หรอก",
+     "Noon: \"Pipe dreams like that won't get the work done.\""
+    ],
+    [
+     "พอดี|หัวหน้า|เดิน|ผ่าน|มา|ได้ยิน",
+     "Just then the boss walks past and hears."
+    ],
+    [
+     "หัวหน้า: ถ้า|ได้|บ้าน|ริม|ทะเล|จริง ชวน|พี่|ไป|ด้วย|นะ แต่|ตอนนี้|ส่ง|งาน|ก่อน",
+     "The boss: \"If you really get that beach house, invite me along. But hand in your work first.\""
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-trial-in-japan",
+   "group": "Medium",
+   "name": "The Trial in Japan",
+   "description": "A village's football star gets his chance, then twists an ankle.",
+   "lines": [
+    [
+     "โอ๊ต|อายุ|17 เล่น|ฟุตบอล|เก่ง|ที่สุด|ใน|จังหวัด",
+     "Oat is seventeen and the best footballer in the province."
+    ],
+    [
+     "ทีม|ใน|ญี่ปุ่น|ชวน|ไป|ลอง|ซ้อม|ด้วย|หนึ่ง|เดือน",
+     "A team in Japan invites him to train with them for a month."
+    ],
+    [
+     "โอ๊ต: เหมือนฝัน เลย|ครับ|แม่",
+     "Oat: \"It's like a dream, Mum.\""
+    ],
+    [
+     "ทั้ง|หมู่บ้าน|มา|ส่ง|ที่|สนามบิน ทุก|คน|บอก|ว่า ขอให้โชคดี",
+     "The whole village sees him off at the airport. Everyone says, \"Good luck!\""
+    ],
+    [
+     "แต่|วัน|ที่|สาม เขา|ข้อเท้าพลิก",
+     "But on the third day he twists his ankle."
+    ],
+    [
+     "โชคไม่ดี|จริง_ๆ ต้อง|กลับ|บ้าน|ก่อน|กำหนด",
+     "Real bad luck: he has to come home early."
+    ],
+    [
+     "หนังสือพิมพ์|ท้องถิ่น|พาดหัว|ว่า โอ๊ต ฝันค้าง",
+     "The local paper's headline: \"Oat's dream falls through.\""
+    ],
+    [
+     "แต่|ปี|ต่อ|มา ทีม|เดิม|ชวน|เขา|ไป|อีก|ครั้ง",
+     "But the next year the same team invites him again."
+    ],
+    [
+     "คราวนี้|โอ๊ต|ซ้อม|ครบ|เดือน แล้ว|ได้|เซ็นสัญญา|กับ|ทีม",
+     "This time Oat lasts the month, and signs with the team."
+    ]
+   ]
+  },
+  {
+   "id": "rs-karma-came-quickly",
+   "group": "Medium",
+   "name": "Karma Came Quickly",
+   "description": "James leaves Noon for someone new. It doesn't last.",
+   "lines": [
+    [
+     "เจมส์|นอกใจ|นุ่น|มา|หลาย|เดือน",
+     "James had been cheating on Noon for months."
+    ],
+    [
+     "พอ|นุ่น|รู้ เขา|ก็|บอกเลิก|แล้ว|ไป|อยู่|กับ|แฟน|ใหม่",
+     "When Noon found out, he broke up with her and moved in with the new girlfriend."
+    ],
+    [
+     "นุ่น|ร้องไห้|อยู่|เป็น|อาทิตย์",
+     "Noon cried for a week."
+    ],
+    [
+     "สาม|เดือน|ต่อ|มา แป้ง|มา|เล่า|ให้|นุ่น|ฟัง",
+     "Three months later, Paeng comes round with news for Noon."
+    ],
+    [
+     "แป้ง: แฟน|ใหม่|เจมส์|น่ะ เขามีคนใหม่แล้ว",
+     "Paeng: \"You know James's new girlfriend? She's got someone new.\""
+    ],
+    [
+     "แป้ง: แถม|ยัง|ขน|ของ|ใน|คอนโด|เจมส์|ไป|หมด|เลย",
+     "Paeng: \"And she cleared everything out of his condo.\""
+    ],
+    [
+     "แป้ง: กรรมตามสนอง เร็ว|จริง",
+     "Paeng: \"Karma caught up with him fast!\""
+    ],
+    [
+     "เจมส์|โทร|มา|ขอ|คืนดี|กับ|นุ่น",
+     "James phones Noon, asking to get back together."
+    ],
+    [
+     "นุ่น: ขอบคุณที่เคยรักกัน นะ แต่|ไม่|กลับ|ไป|หรอก",
+     "Noon: \"Thank you for the love we had, but I'm not coming back.\""
+    ],
+    [
+     "นุ่น|วาง|สาย|แล้ว|หัน|มา|บอก|แป้ง|ว่า กรรมใครกรรมมัน",
+     "She hangs up and turns to Paeng: \"His karma, his problem.\""
+    ]
+   ],
+   "picks": {
+    "แป้ง": "Paeng (nickname; lit. powder)",
+    "ขน": "to carry, haul (in loads)"
+   }
+  },
+  {
+   "id": "rs-five-thousand-baht-merit",
+   "group": "Medium",
+   "name": "Five Thousand Baht of Merit",
+   "description": "A fortune teller blames Fern's past life; her mother has a cheaper idea.",
+   "lines": [
+    [
+     "ช่วง|นี้|เฟิร์น|เจอ|แต่|เรื่อง|ไม่|ดี",
+     "Lately Fern has had nothing but bad things happen."
+    ],
+    [
+     "ทั้ง|ตกงาน รถ|เสีย แมว|ก็|หาย",
+     "She lost her job, her car broke down, and the cat went missing."
+    ],
+    [
+     "เพื่อน|พา|ไป|หา|หมอดู|ดัง",
+     "A friend takes her to a famous fortune teller."
+    ],
+    [
+     "หมอดู: หนู|มี กรรมเก่า เยอะ ต้อง ชดใช้กรรม ก่อน|นะ",
+     "The fortune teller: \"You've got a lot of karma from a past life. You'll have to pay it off first.\""
+    ],
+    [
+     "หมอดู: ทำบุญ|สัก|ห้า|พัน|บาท แล้ว|ทุก|อย่าง|จะ|ดี|ขึ้น",
+     "The fortune teller: \"Make merit with five thousand baht or so, and everything will get better.\""
+    ],
+    [
+     "เฟิร์น|ไม่|มี|เงิน|ขนาด|นั้น เลย|ได้|แต่|ใส่บาตร|ทุก|เช้า",
+     "Fern hasn't got that kind of money, so she just gives alms every morning."
+    ],
+    [
+     "อาทิตย์|ต่อ|มา บริษัท|ใหม่|โทร|มา|รับ|เข้า|ทำงาน แมว|ก็|กลับ|มา|บ้าน",
+     "The next week a new company calls to hire her, and the cat comes home."
+    ],
+    [
+     "เฟิร์น: คราวนี้ โชคช่วย จริง_ๆ",
+     "Fern: \"This time luck was on my side.\""
+    ],
+    [
+     "แม่: บุญมาวาสนาส่ง|นะ|ลูก ไม่|ต้อง|เสีย|ตั้ง|ห้า|พัน",
+     "Mum: \"When your merit comes, fortune follows, love. No need to spend five thousand.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "so / therefore (casual)"
+   }
+  }
+ ]
+}

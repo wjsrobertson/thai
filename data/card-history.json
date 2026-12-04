@@ -79,6 +79,7 @@
   "ต่างกัน::different": {"to": "ต่างกัน::different (from each other)", "on": "2026-10-27"},
   "ถอดรองเท้า::take off shoes": {"to": "ถอดรองเท้า::take off your shoes", "on": "2026-10-25"},
   "ถึง::to arrive / until": {"to": "ถึง::to arrive / reach / until", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
+  "ทันเวลา::in time": {"to": "ทันเวลา::in time, before time runs out", "on": "2026-12-04"},
   "ทัวร์ลง::pile-on": {"to": "ทัวร์ลง::getting piled on online (lit. the tour arrives)", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "ทั้งหมด::all / everything": {"to": "ทั้งหมด::all / everything / the whole lot", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "ทั้งหมด::all / the whole lot": {"to": "ทั้งหมด::all / everything / the whole lot", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},

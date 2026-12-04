@@ -1,0 +1,29 @@
+{
+ "new_cards": [],
+ "stories": [
+  {"id": "rs-written-in-the-stars", "group": "Medium", "name": "Written in the Stars", "description": "Grandma's soulmate, and Mint's ex on the phone.",
+   "picks": {"ตา": "grandfather (maternal)", "มิ้นท์": "Mint (nickname, from English)"},
+   "lines": [
+    ["ยาย|ชอบ|เล่า|ว่า|เจอ|ตา|ครั้ง|แรก|ที่|งานวัด", "Grandma loves telling how she first met Grandpa at a temple fair."],
+    ["ยาย: ฟ้าลิขิต|มา|แล้ว ตา|เป็น|เนื้อคู่|ของ|ยาย", "Grandma: \"It was fate. Your grandpa was my soulmate.\""],
+    ["ตา|เรียก|ยาย|ว่า ดวงใจ|ทุก|วัน|จน|วัน|สุดท้าย", "Grandpa called her \"my darling\" every day, right to the end."],
+    ["มิ้นท์|ฟัง|แล้ว|ก็|เงียบ|ไป", "Mint listens and goes quiet."],
+    ["เมื่อวาน|แฟนเก่า|เพิ่ง|โทร|มา|ขอ|คืนดี", "Yesterday her ex rang, wanting to get back together."],
+    ["มิ้นท์: หนู|หวั่นไหว|นิดหน่อย|ค่ะ|ยาย", "Mint: \"I'm a bit tempted, Grandma.\""],
+    ["ยาย: ถ้า|เป็น|เนื้อคู่|กัน|จริง เขา|ไม่|ทิ้ง|หนู|ไป|หรอก", "Grandma: \"If he were really your soulmate, he'd never have left you.\""],
+    ["มิ้นท์|ยิ้ม|แล้ว|บล็อก|เบอร์|เขา", "Mint smiles and blocks his number."]
+   ]},
+  {"id": "rs-same-old-him", "group": "Medium", "name": "Same Old Him", "description": "A forgotten birthday, and flowers that come too late.",
+   "picks": {"พลอย": "Ploy (nickname; lit. gemstone)", "ก้อง": "Kong (nickname; lit. to echo)"},
+   "lines": [
+    ["พลอย|คบ|กับ|ก้อง|มา|ห้า|ปี|แล้ว", "Ploy has been going out with Kong for five years."],
+    ["ปี|นี้|ก้อง|ลืม|วันเกิด|เธอ|อีก|แล้ว", "This year Kong has forgotten her birthday again."],
+    ["พลอย|ช้ำใจ|มาก แต่|ไม่|พูด|อะไร", "Ploy is deeply hurt, but says nothing."],
+    ["เพื่อน: เขา|ก็|ยัง|เป็น|คนเดิม|นั่นแหละ", "Her friend: \"He's the same old Kong, that's all.\""],
+    ["พลอย: ฉัน|ว่า|ฉัน|หมดรัก|แล้ว|ล่ะ", "Ploy: \"I think I've fallen out of love.\""],
+    ["ดึก|คืน|นั้น ก้อง|มา|พร้อม|ดอกไม้|กับ|เค้ก", "Late that night Kong turns up with flowers and a cake."],
+    ["ก้อง: ขอโทษ|นะ ปี|หน้า|ผม|จะ|ไม่|ลืม|อีก", "Kong: \"I'm sorry. Next year I won't forget.\""],
+    ["พลอย|รับ|ดอกไม้|ไว้ แต่|ใจ|ไม่|หวั่นไหว|แล้ว", "Ploy takes the flowers, but her heart doesn't waver any more."]
+   ]}
+ ]
+}

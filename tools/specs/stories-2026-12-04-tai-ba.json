@@ -1,0 +1,512 @@
+{
+ "new_cards": [
+  {
+   "topic": "grammar-adverbs",
+   "thai": "แท้ๆ",
+   "translit": "thɛ́ɛ-thɛ́ɛ",
+   "english": "really, of all things (exasperated)",
+   "note": "After a word: ลูกแท้ๆ = your very own child; เรื่องไม่เป็นเรื่องแท้ๆ = such a silly fuss."
+  }
+ ],
+ "stories": [
+  {
+   "id": "rs-grandmas-biscuit-tin",
+   "group": "Medium",
+   "name": "Grandma's Biscuit Tin",
+   "description": "Grandma never throws anything away, and this time she's glad.",
+   "lines": [
+    [
+     "ยาย|ของ|ก้อง|เก็บ|ของ|ทุก|อย่าง ไม่|เคย|ทิ้ง|อะไร|เลย",
+     "Kong's grandma keeps everything; she's never thrown anything away."
+    ],
+    [
+     "ถุงพลาสติก กล่อง|เก่า หนังสือพิมพ์|เก่า กอง|เต็ม|ห้อง",
+     "Plastic bags, old boxes, old newspapers: they're piled up all over a room."
+    ],
+    [
+     "แม่|บ่น|ว่า ยาย|เป็น|คน|บ้าหอบฟาง",
+     "Mum grumbles that Grandma is a hoarder."
+    ],
+    [
+     "วันเสาร์|แม่|กับ|ก้อง|เข้า|ไป|เคลียร์|ห้อง ก้อง|บ่น|ว่า|ร้อนจะตาย",
+     "On Saturday Mum and Kong go in to clear the room. Kong moans that it's boiling."
+    ],
+    [
+     "พอ|แม่|จะ|ทิ้ง|กล่อง|ขนม|เก่า ยาย|ร้อง|ว่า อุ๊ยตาย อย่า|ทิ้ง|นะ",
+     "When Mum goes to throw out an old biscuit tin, Grandma cries, \"Oh my! Don't throw that away!\""
+    ],
+    [
+     "ก้อง|เปิด|กล่อง|ดู ข้างใน|มี|เงิน|ห้า|หมื่น|บาท",
+     "Kong opens the tin. Inside is fifty thousand baht."
+    ],
+    [
+     "แม่: ตายจริง แม่|เก็บ|ไว้|ตั้งแต่|เมื่อไร|คะ",
+     "Mum: \"Good heavens! Since when have you been keeping this?\""
+    ],
+    [
+     "ยาย: จำ|ไม่|ได้|แล้ว",
+     "Grandma: \"I don't remember any more.\""
+    ],
+    [
+     "ตั้งแต่|วัน|นั้น แม่|ก็|ไม่|กล้า|ทิ้ง|อะไร|ของ|ยาย|อีก|เลย",
+     "Since that day Mum hasn't dared throw out anything of Grandma's."
+    ]
+   ]
+  },
+  {
+   "id": "rs-cousin-toeys-encore",
+   "group": "Medium",
+   "name": "Cousin Toey's Encore",
+   "description": "A cousin who loves praise, and a wedding stage.",
+   "lines": [
+    [
+     "เต้ย|เป็น|ลูกพี่ลูกน้อง|ของ|ฉัน เขา|บ้ายอ|มาก",
+     "Toey is my cousin, and he loves flattery."
+    ],
+    [
+     "ใคร|ชม|นิดเดียว|ก็|ยิ้ม|ทั้ง|วัน",
+     "Praise him a little and he smiles all day."
+    ],
+    [
+     "แถม|ยัง|บ้าจี้|อีก ใคร|ยุ|ให้|ทำ|อะไร|ก็|ทำ",
+     "He's easily egged on, too: whatever anyone eggs him into, he does."
+    ],
+    [
+     "ที่|งาน|แต่งงาน|ของ|พี่ชาย ฉัน|กับ|เพื่อน|แกล้ง|ยุ|เต้ย",
+     "At my brother's wedding, my friends and I egged Toey on for fun."
+    ],
+    [
+     "ฉัน: เต้ย|ร้องเพลง|เพราะ|เป็นบ้า|เลย ขึ้น|ไป|ร้อง|หน่อย|สิ",
+     "Me: \"Toey, you sing crazy well. Go up and sing one!\""
+    ],
+    [
+     "เต้ย|ขึ้น|เวที|ทันที แล้ว|ร้อง|ติด|กัน|ห้า|เพลง",
+     "Toey was on the stage at once, and sang five songs in a row."
+    ],
+    [
+     "ร้อง|เพี้ยน|ทุก|เพลง แต่|ไม่|ยอม|ลง",
+     "Off key in every one, and he wouldn't get down."
+    ],
+    [
+     "พี่ชาย|หัน|มา|กระซิบ|ว่า ใคร|ยุ|มัน|เนี่ย บ้าไปแล้ว",
+     "My brother turned and whispered, \"Who egged him on? They've lost their minds.\""
+    ],
+    [
+     "ฉัน|รีบ|มอง|ไป|ทาง|อื่น",
+     "I quickly looked the other way."
+    ]
+   ]
+  },
+  {
+   "id": "rs-the-stuck-novel",
+   "group": "Medium",
+   "name": "The Stuck Novel",
+   "description": "A writer runs dry, until his family starts arguing.",
+   "lines": [
+    [
+     "โอ๊ต|อยาก|เขียน|นิยาย|มา|ห้า|ปี|แล้ว",
+     "Oat has wanted to write a novel for five years."
+    ],
+    [
+     "แต่|เขียน|ถึง|บท|ที่|สาม ความคิด|ก็|ตายด้าน เขียน|ต่อ|ไม่|ออก",
+     "But at chapter three his mind went numb, and he couldn't write another word."
+    ],
+    [
+     "แม่|บอก|ว่า เลิก|ฝันลมๆ_แล้งๆ|ได้|แล้ว",
+     "His mum says it's time to give up the pipe dream."
+    ],
+    [
+     "คืน|หนึ่ง|ป้า|มา|ทะเลาะ|กับ|แม่|เรื่อง|ที่ดิน",
+     "One night his aunt comes round and argues with his mum about some land."
+    ],
+    [
+     "ป้า|ออกนอกเรื่อง|ไป|ถึง|เรื่อง|เมื่อ|30|ปี|ก่อน",
+     "His aunt goes off the subject, back to something from thirty years ago."
+    ],
+    [
+     "ป้า: สำหรับ|พี่ นี่|มัน|เรื่องใหญ่|นะ",
+     "Aunt: \"To me this is a big deal!\""
+    ],
+    [
+     "โอ๊ต|แอบ|ฟัง|อยู่|หลัง|ประตู แล้ว|จด|ทุก|คำ",
+     "Oat listens behind the door and writes down every word."
+    ],
+    [
+     "สาม|เดือน|ต่อมา นิยาย|ก็|เสร็จ",
+     "Three months later the novel is finished."
+    ],
+    [
+     "แม่|อ่าน|จบ|แล้ว|หน้า|แดง",
+     "His mum finishes it and goes red."
+    ],
+    [
+     "แม่: นี่|มัน|เรื่องจริง|ทั้งนั้น|นี่",
+     "Mum: \"But this is all true!\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-uncles-online-investment",
+   "group": "Medium",
+   "name": "Uncle's Online Investment",
+   "description": "A friend on Facebook, easy profits, and an empty account.",
+   "lines": [
+    [
+     "ลุง|ของ|ฉัน|รู้จัก|ผู้หญิง|คน|หนึ่ง|ใน|เฟซบุ๊ก",
+     "My uncle got to know a woman on Facebook."
+    ],
+    [
+     "เธอ|ชวน|ลุง|ลงทุน|กับ|บริษัท|ของ|เธอ",
+     "She invited him to invest with her company."
+    ],
+    [
+     "ผู้หญิง: ได้|กำไร|ทุก|เดือน|แน่นอน|ค่ะ",
+     "The woman: \"You'll make a profit every month, guaranteed.\""
+    ],
+    [
+     "สาม|เดือน|แรก|ลุง|ได้|เงิน|จริง ก็|นึก|ว่า|บุญมาวาสนาส่ง",
+     "For the first three months he really did get paid, and he thought his merit was paying off at last."
+    ],
+    [
+     "ลุง|ตายใจ ก็|เลย|โอนเงิน|ไป|ให้|เธอ|อีก|ห้า|แสน",
+     "Trusting her completely now, he sent her another 500,000 baht."
+    ],
+    [
+     "วัน|ต่อมา เฟซบุ๊ก|ของ|เธอ|ก็|หาย|ไป",
+     "The next day her Facebook was gone."
+    ],
+    [
+     "ลุง: เกิดบ้าอะไรขึ้น",
+     "Uncle: \"What the hell is going on?\""
+    ],
+    [
+     "ลุง|คิด|ใน|ใจ ตายแน่ ถ้า|เมีย|รู้",
+     "He thought to himself: I'm dead if the wife finds out."
+    ],
+    [
+     "หก|เดือน|ต่อมา ป้า|เห็น|ข่าว|ว่า ตำรวจ|จับ|แก๊ง|นี้|ได้",
+     "Six months later Auntie saw on the news that the police had caught the gang."
+    ],
+    [
+     "ป้า: กรรมตามสนอง แต่|เงิน|เรา|ก็|ไม่|ได้|คืน|หรอก",
+     "Auntie: \"Karma caught up with them. But we're still not getting our money back.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-dads-beach-laptop",
+   "group": "Easy",
+   "name": "Dad's Beach Laptop",
+   "description": "A holiday by the sea, and Dad's brought his work.",
+   "lines": [
+    [
+     "พ่อ|ของ|แนน|เป็น|คน|บ้างาน",
+     "Nan's dad is a workaholic."
+    ],
+    [
+     "กลับ|บ้าน|ดึก|ทุก|คืน วันเสาร์|ก็|ยัง|ทำงาน",
+     "He comes home late every night, and works on Saturdays too."
+    ],
+    [
+     "พ่อ|ชอบ|บ่น|ว่า เหนื่อยแทบตาย แต่|ก็|ไม่|ยอม|หยุด",
+     "Dad's always complaining he's dead tired, but he won't stop."
+    ],
+    [
+     "ปีใหม่|นี้ ทั้ง|บ้าน|ไป|เที่ยว|ทะเล|กัน",
+     "This New Year the whole family goes to the seaside."
+    ],
+    [
+     "แต่|พ่อ|ก็|ยัง|เอา|แล็ปท็อป|ไป|ด้วย",
+     "But Dad still brings his laptop."
+    ],
+    [
+     "แม่: จะบ้าเหรอ มา|เที่ยว|นะ ไม่|ได้|มา|ทำงาน",
+     "Mum: \"Are you crazy? We're here on holiday, not to work.\""
+    ],
+    [
+     "พ่อ: ตอบ|อีเมล|นิดเดียว ไม่ใช่เรื่องใหญ่|หรอก",
+     "Dad: \"Just a few emails. It's not a big deal.\""
+    ],
+    [
+     "แม่|เลย|เอา|แล็ปท็อป|ไป|ซ่อน",
+     "So Mum hides the laptop."
+    ],
+    [
+     "บ่าย|นั้น|พ่อ|นอน|หลับ|ที่|ชายหาด|จน|เย็น",
+     "That afternoon Dad sleeps on the beach until evening."
+    ]
+   ]
+  },
+  {
+   "id": "rs-no-haggling-auntie",
+   "group": "Easy",
+   "name": "No Haggling, Auntie",
+   "description": "A fussy customer tries to bargain at a fruit stall.",
+   "lines": [
+    [
+     "ป้า|นก|ขาย|ผลไม้|ที่|ตลาด|มา|ยี่สิบ|ปี|แล้ว",
+     "Auntie Nok has sold fruit at the market for twenty years."
+    ],
+    [
+     "ร้าน|ป้า|ราคา|ตายตัว ต่อ|ไม่|ได้",
+     "Her stall has fixed prices: no haggling."
+    ],
+    [
+     "วัน|หนึ่ง|มี|ลูกค้า|เรื่องมาก|คน|หนึ่ง|มา|ที่|ร้าน",
+     "One day a fussy customer comes to the stall."
+    ],
+    [
+     "เขา|จับ|มะม่วง|ทุก|ลูก บ่น|ว่า|ลูก|เล็ก|บ้าง เปรี้ยว|บ้าง",
+     "He handles every mango, complaining they're too small, or too sour."
+    ],
+    [
+     "ลูกค้า: กิโล|ละ|สี่สิบ|ได้|ไหม|ครับ",
+     "Customer: \"Can I have them for forty a kilo?\""
+    ],
+    [
+     "ป้า: บ้าน่า ไป|ดู|สิ หกสิบ|ทุก|ร้าน|แหละ",
+     "Auntie: \"Come off it! Go and look: it's sixty at every stall.\""
+    ],
+    [
+     "ลูกค้า|เดิน|ดู|ทั่ว|ตลาด แล้ว|ก็|กลับ|มา",
+     "The customer walks all round the market, then comes back."
+    ],
+    [
+     "ลูกค้า: เอา|สอง|กิโล|ครับ ขอโทษ|นะ|ครับ",
+     "Customer: \"Two kilos, please. Sorry about that.\""
+    ],
+    [
+     "ป้า|หัวเราะ|แล้ว|แถม|ให้|อีก|ลูก ไม่เป็นไร|จ้ะ เรื่องเล็ก",
+     "Auntie laughs and throws in an extra one. \"Never mind, dear. It's nothing.\""
+    ]
+   ],
+   "picks": {
+    "ไม่เป็นไร": "never mind / it's fine"
+   }
+  },
+  {
+   "id": "rs-tums-straight-face",
+   "group": "Medium",
+   "name": "Tum's Straight Face",
+   "description": "An office joker who never smiles at his own jokes.",
+   "lines": [
+    [
+     "พี่|ตั้ม|ที่|ออฟฟิศ|เป็น|คน|หน้าตาย",
+     "Tum at the office has a real poker face."
+    ],
+    [
+     "ไม่ว่า|จะ|เล่า|เรื่อง|ตลก|แค่|ไหน หน้า|ก็|ไม่|เปลี่ยน",
+     "However funny his story, his face doesn't change."
+    ],
+    [
+     "เช้า|วัน|จันทร์ พี่|ตั้ม|บอก|ทุก|คน|ว่า บริษัท|จะ|ย้าย|ไป|เชียงราย",
+     "On Monday morning Tum tells everyone the company is moving to Chiang Rai."
+    ],
+    [
+     "แพร: เรื่องจริง|เหรอ|คะ|พี่",
+     "Prae: \"Is that true?\""
+    ],
+    [
+     "พี่|ตั้ม: จริง|สิ",
+     "Tum: \"Of course it is.\""
+    ],
+    [
+     "ทั้ง|ห้อง|ตกใจ|กัน|หมด",
+     "The whole room is stunned."
+    ],
+    [
+     "พอ|หัวหน้า|เดิน|เข้า|มา|ก็|ถาม|ว่า นี่มันเรื่องอะไรกัน",
+     "When the boss walks in, he asks, \"What's all this about?\""
+    ],
+    [
+     "แพร: บริษัท|จะ|ย้าย|ไป|เชียงราย|ไม่ใช่|เหรอ|คะ",
+     "Prae: \"Isn't the company moving to Chiang Rai?\""
+    ],
+    [
+     "หัวหน้า: คุณพูดเรื่องอะไร",
+     "Boss: \"What are you talking about?\""
+    ],
+    [
+     "ทุก|คน|หัน|ไป|มอง|พี่|ตั้ม แต่|หน้า|เขา|ก็|ยัง|นิ่ง|เหมือน|เดิม",
+     "Everyone turns to look at Tum, but his face is as blank as ever."
+    ],
+    [
+     "แพร: บ้าชะมัด",
+     "Prae: \"Unbelievable!\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-one-way-to-perth",
+   "group": "Medium",
+   "name": "One Way to Perth",
+   "description": "Mint quits her bank job for Australia, with no plan.",
+   "lines": [
+    [
+     "มิ้นท์|ลาออก|จาก|ธนาคาร|เมื่อ|เดือน|ที่แล้ว",
+     "Mint quit her job at the bank last month."
+    ],
+    [
+     "เธอ|จะ|ไป|หา|งาน|ทำ|ที่|ออสเตรเลีย ทั้งที่|ไม่|รู้จัก|ใคร|เลย",
+     "She's going to look for work in Australia, without knowing a soul there."
+    ],
+    [
+     "น้องชาย: พี่|บ้ารึเปล่า งาน|ดี|ขนาด|นี้|ทิ้ง|ไป|ทำไม",
+     "Her younger brother: \"Are you nuts? Why throw away a job that good?\""
+    ],
+    [
+     "มิ้นท์: เรื่องของฉัน|น่า ไปตายเอาดาบหน้า",
+     "Mint: \"That's my business. I'll take my chances.\""
+    ],
+    [
+     "ป้า|ข้าง|บ้าน|มา|ถาม|แม่|ทุก|วัน|ว่า มิ้นท์|จะ|ไป|ทำ|อะไร ได้|เงิน|เท่าไร",
+     "The woman next door asks Mum every day what Mint's going to do there and how much she'll earn."
+    ],
+    [
+     "แม่|อยาก|ตอบ|ว่า ไม่ใช่เรื่องของคุณ แต่|ก็|ได้|แค่|ยิ้ม",
+     "Mum would like to answer \"None of your business,\" but she just smiles."
+    ],
+    [
+     "วัน|ที่|มิ้นท์|บิน น้องชาย|กอด|พี่|แน่น",
+     "On the day Mint flies, her brother hugs her tight."
+    ],
+    [
+     "น้องชาย: อย่าตายนะ ถ้า|ไม่|ไหว|ก็|กลับ|มา",
+     "Brother: \"Don't die on me. If it gets too much, come home.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-a-scratch-on-sukhumvit",
+   "group": "Medium",
+   "name": "A Scratch on Sukhumvit",
+   "description": "A tiny bump in traffic, and a driver who loses it.",
+   "lines": [
+    [
+     "ตอน|เย็น ถนน|สุขุมวิท|รถ|ติด|มาก",
+     "In the evening the traffic on Sukhumvit Road is terrible."
+    ],
+    [
+     "รถกระบะ|คัน|หนึ่ง|ชน|ท้าย|รถ|พี่|อาร์ม|เบาๆ",
+     "A pickup gently bumps the back of Arm's car."
+    ],
+    [
+     "คนขับ|รถกระบะ|ลง|มา|ตะโกน|เหมือน|คนบ้า",
+     "The pickup driver gets out shouting like a madman."
+    ],
+    [
+     "เขา|โมโห|จน|บ้าเลือด เตะ|ประตู|รถ|พี่|อาร์ม",
+     "He's so angry he goes berserk and kicks Arm's car door."
+    ],
+    [
+     "พี่|อาร์ม: ใจเย็นๆ|ครับ แค่|รอย|นิดเดียว|เอง",
+     "Arm: \"Calm down. It's only a little scratch.\""
+    ],
+    [
+     "คน|แถว|นั้น|ยก|มือถือ|ขึ้น|มา|ถ่าย|คลิป",
+     "People nearby hold up their phones and film it."
+    ],
+    [
+     "คืน|นั้น|คลิป|ดัง|ไป|ทั่ว|ประเทศ",
+     "That night the clip goes viral across the country."
+    ],
+    [
+     "เรื่อง|ไม่เป็นเรื่อง|แท้ๆ สุดท้าย|คนขับ|ต้อง|ไป|โรงพัก",
+     "Such a silly fuss, and in the end the driver has to go to the police station."
+    ],
+    [
+     "ถ้า|ขอโทษ|ตั้งแต่|แรก ก็|จบเรื่อง|ไป|แล้ว",
+     "If he'd just said sorry, that would have been the end of it."
+    ]
+   ]
+  },
+  {
+   "id": "rs-an-easy-exam",
+   "group": "Easy",
+   "name": "An Easy Exam",
+   "description": "A friend says the maths exam will be easy.",
+   "lines": [
+    [
+     "พรุ่งนี้|แป้ง|มี|สอบ|เลข",
+     "Tomorrow Pang has a maths exam."
+    ],
+    [
+     "เพื่อน|บอก|ว่า ข้อสอบ|เลข|น่ะ|เรื่องหมูๆ ไม่|ต้อง|อ่าน|หรอก",
+     "Her friend says the maths paper is a breeze: no need to revise."
+    ],
+    [
+     "แป้ง|เลย|ไป|ดู|หนัง|แทน",
+     "So Pang goes to see a film instead."
+    ],
+    [
+     "พอ|เปิด|ข้อสอบ แป้ง|อ่าน|ไม่รู้เรื่อง|สัก|ข้อ",
+     "When she opens the paper, she can't make sense of a single question."
+    ],
+    [
+     "แป้ง|คิด|ใน|ใจ บ้าจริง",
+     "Pang thinks to herself: damn!"
+    ],
+    [
+     "สาม|ชั่วโมง|ใน|ห้อง|สอบ|เหมือน|ตายทั้งเป็น",
+     "Three hours in the exam room are a living death."
+    ],
+    [
+     "ออก|มา|เจอ|เพื่อน แป้ง|ถาม|ว่า ไหน|บอก|ว่า|ง่าย|ไง",
+     "Outside she finds her friend and asks, \"Didn't you say it was easy?\""
+    ],
+    [
+     "เพื่อน|รีบ|เปลี่ยนเรื่อง ชวน|ไป|กิน|หมูกระทะ",
+     "Her friend quickly changes the subject and suggests Thai barbecue."
+    ]
+   ]
+  },
+  {
+   "id": "rs-karaoke-next-door",
+   "group": "Medium",
+   "name": "Karaoke Next Door",
+   "description": "The neighbour sings the same song every night.",
+   "lines": [
+    [
+     "บ้าน|ข้างๆ|ร้อง|คาราโอเกะ|ทุก|คืน|จน|ตี|สอง",
+     "Next door they sing karaoke every night until two in the morning."
+    ],
+    [
+     "ร้อง|เพลง|เดิม|ซ้ำ|ไป|ซ้ำ|มา|เป็น|สิบ|รอบ",
+     "The same song, over and over, ten times a night."
+    ],
+    [
+     "ฉัน: จะบ้าตาย พรุ่งนี้|ต้อง|ตื่น|ตี|ห้า",
+     "Me: \"It's driving me crazy. I have to get up at five tomorrow.\""
+    ],
+    [
+     "คืน|ที่|ห้า|ฉัน|บ่น|ว่า นี่มันบ้าชัดๆ แล้ว|ก็|เดิน|ไป|เคาะ|ประตู",
+     "On the fifth night I mutter, \"This is clearly insane,\" and go and knock on the door."
+    ],
+    [
+     "ฉัน|ตั้งใจ|ว่า|จะ|เข้าเรื่อง|เลย",
+     "I mean to get straight to the point."
+    ],
+    [
+     "แต่|ลุง|ที่|มา|เปิด|ประตู|ตา|แดง|เหมือน|เพิ่ง|ร้องไห้|มา",
+     "But the old man who opens the door has red eyes, as if he's just been crying."
+    ],
+    [
+     "ลุง: ขอโทษ|นะ เพลง|นี้|ป้า|เขา|ชอบ|ที่สุด",
+     "Uncle: \"Sorry. This was my wife's favourite song.\""
+    ],
+    [
+     "ป้า|เพิ่ง|เสีย|เมื่อ|เดือน|ที่แล้ว ลุง|ยัง|ทำใจ|ไม่|ได้",
+     "She died last month, and he still hasn't come to terms with it."
+    ],
+    [
+     "ลุง: อยู่|ด้วย|กัน|มา|สี่สิบ|ปี ไม่|เคย|คิด|เรื่อง|ความตาย|เลย",
+     "Uncle: \"Forty years together, and I never once thought about death.\""
+    ],
+    [
+     "คืน|นั้น|ฉัน|เลย|นั่ง|ร้อง|เพลง|นั้น|กับ|ลุง|อีก|รอบ",
+     "So that night I sit and sing it with him one more time."
+    ]
+   ]
+  }
+ ]
+}
