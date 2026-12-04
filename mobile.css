@@ -323,9 +323,19 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 /* …and the text in them sized to match (2026-10-13, the user's call): 15px at least (it was 13px in
    the segmented rows, the reader's toggles and the picker's "All of" buttons), the everyday buttons
    16px. Their icons are em-sized, so they grow with it. */
-.deck-picker-bar .seg-btn { font-size: 15px; }
+.deck-picker-bar .seg-btn { font-size: calc(15px * var(--fs, 1)); }
 .reader-toggle, .scope-all, .cat-header { font-size: calc(15px * var(--fs, 1)); }
-.ghost, .deck-button { font-size: 16px; }
+/* With Text size since 2026-12-04 (the user: "Select into list, Read all buttons etc. It would be great
+   if these could get larger too"); 16px fixed till then. */
+.ghost, .deck-button { font-size: calc(16px * var(--fs, 1)); }
+/* The switch's labels only to 14px (Larger's): beyond that the topic beside it was cut to "Con…"
+   on the Alphabet at 390 wide. */
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
+/* A list's or a topic's row of buttons (Select into, Add all, Read all…): 16px, 15px in Stories' bar on a
+   desktop; as the others here. */
+:is(.list-actions, .reading-bar-right .list-actions) .ghost { font-size: calc(16px * var(--fs, 1)); }
+.alpha-hint-text { font-size: calc(14px * var(--fs, 1)); }
+.pg-legend { font-size: calc(12px * var(--fs, 1)); }
 .setting-action { font-size: calc(16px * var(--fs, 1)); }
 /* A button with no twin shown beside it takes the row on a phone (2026-12-03, the user: "check for updates
    button takes up half the screen even though it has no twin button"): Check for updates (Reset app files
@@ -548,7 +558,7 @@ html.modal-open body { overflow: clip; }
 .time, .time-explore, .time-quiz { gap: 10px; }
 /* Its switches as Words' and the Alphabet's on a phone (2026-10-21, the user's call: they were
    40px, under the 44 above, with 16px text): 44 tall, 15px text, the same padding. */
-.time-top .seg-btn, .time-dirs .seg-btn { min-height: 44px; padding: 8px 6px; font-size: 15px; }
+.time-top .seg-btn, .time-dirs .seg-btn { min-height: 44px; padding: 8px 6px; font-size: calc(15px * var(--fs, 1)); }
 /* With 12px over the top row now (2026-10-21), Quiz still fits 664: its gaps 10, as .time's (they
    were 14), and the page's foot 18, as Cards'. */
 .stage[data-view="time"] { padding-bottom: 18px; }

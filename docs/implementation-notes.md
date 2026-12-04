@@ -8180,6 +8180,17 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
 - Checked headless (`learnthai-shots-out/menu_size_check.py`): every text size at 390 × 664 and
   430 × 932, each label inside its tab, icon and label inside the bar, More on screen above the bar
   on one line each and Settings' size from Larger up.
+- **The rest of the fixed text** (the same day, the user: "the little icons saying List and Flashcards,
+  the 'Select into list', 'Read all' buttons… are they blocked by text being too long?"). Not blocked:
+  fixed in px on a phone. Found with `learnthai-shots-out/fixed_text_probe.py` (every page at
+  Normal and Largest, each text whose size didn't change). Now with Text size (mobile.css): the
+  everyday buttons (`.ghost`, and `.list-actions .ghost`, which held Stories' row and Vocabulary's
+  lists at 16px), the topic picker, the picker bar's and Time's switches, the Alphabet's hint and
+  Progress's legend. **The List / Flashcards switch's labels stop at 14px** (Larger's): at Largest
+  the Alphabet's three-part switch cut its topic to "Con…" at 390 wide. Checked with
+  `fixed_text_fit.py`: nothing clipped, the pinned row still 76px, and the topic picker keeps about
+  the room it has at Normal (a long topic name was already cut there). Left: the big letters and
+  numbers (already large), chevrons, and "of everyday Thai" (sized from Home's big percentage).
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 
