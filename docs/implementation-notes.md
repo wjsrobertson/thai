@@ -771,6 +771,12 @@ Script: scratchpad `decks/merge15.py`.
 - **Rule decks** (Vowels Before a Final, Tone Rules, Final Consonant Sounds, Clusters & Odd
   Spellings): each card is an example word, `english` names the rule, and the meaning is in the
   note.
+- **Love songs** (2026-12-04, the user: "Really good way to learn some Thai words"): Music → Singing
+  & Songs has three. Falling in Love and Heartbreak are filled to 25 (ดวงใจ, เนื้อคู่, ฟ้าลิขิต,
+  หวั่นไหว, เพียง; ช้ำใจ, หมดรัก, คนใหม่, คนเดิม…), reusing the key of any word already carded
+  elsewhere (ที่รัก, ลืม, ตัดใจ…). **Lines You'll Hear** (`music-love-songs-lines`, phrases) is 19
+  whole lyric lines in songs' ฉัน/เธอ (รักเธอทั้งหัวใจ, ลืมเธอไม่ได้, ขอบคุณที่เคยรักกัน). เจ็บแต่จบ
+  was left out: no source confirmed it as a set phrase.
 
 ## Views
 

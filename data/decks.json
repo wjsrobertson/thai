@@ -83558,7 +83558,18 @@
         { "thai": "ดาว", "translit": "daao", "english": "star" },
         { "thai": "คืนนี้", "translit": "khʉʉn-níi", "english": "tonight" },
         { "thai": "แอบรัก", "translit": "ɛ̀ɛp-rák", "english": "to love in secret" },
-        { "thai": "รักแรกพบ", "translit": "rák-rɛ̂ɛk-phóp", "english": "love at first sight" }
+        { "thai": "รักแรกพบ", "translit": "rák-rɛ̂ɛk-phóp", "english": "love at first sight" },
+        { "thai": "ที่รัก", "translit": "thîi-rák", "english": "darling / honey" },
+        { "thai": "ดวงใจ", "translit": "duang-jai", "english": "heart; my beloved (in songs)", "note": "More poetic than หัวใจ: ดวงใจของฉัน = my darling." },
+        { "thai": "ทั้งหัวใจ", "translit": "tháng-hǔa-jai", "english": "with all my heart", "note": "รักเธอทั้งหัวใจ = I love you with all my heart." },
+        { "thai": "คนที่ใช่", "translit": "khon-thîi-châi", "english": "the right one, Mr or Miss Right", "note": "Lit. the person who is right." },
+        { "thai": "เนื้อคู่", "translit": "nʉ́a-khûu", "english": "soulmate, the one you were meant for", "note": "The partner fate has paired you with." },
+        { "thai": "ฟ้าลิขิต", "translit": "fáa-lí-khìt", "english": "fate, destiny", "note": "Lit. written by the sky." },
+        { "thai": "ตกหลุมรัก", "translit": "tòk-lǔm-rák", "english": "to fall in love (lit. fall in the pit of love)" },
+        { "thai": "หวั่นไหว", "translit": "wàn-wǎi", "english": "to be stirred, waver (of the heart)", "note": "A heart that flutters, or starts to give in." },
+        { "thai": "ใจเต้น", "translit": "jai-tên", "english": "heart racing" },
+        { "thai": "กอด", "translit": "gɔ̀ɔt", "english": "to hug" },
+        { "thai": "เพียง", "translit": "phiang", "english": "merely / just", "note": "Songs' word for แค่: เพียงเธอ = only you." }
       ]
     },
     {
@@ -83581,7 +83592,46 @@
         { "thai": "ร้องไห้", "translit": "rɔ́ɔng-hâi", "english": "to cry" },
         { "thai": "เจ็บ", "translit": "jèp", "english": "to hurt / be in pain", "note": "เจ็บปวด = deep pain." },
         { "thai": "เหงา", "translit": "ngǎo", "english": "lonely" },
-        { "thai": "คิดถึงบ้าน", "translit": "khít-thʉ̌ng-bâan", "english": "homesick", "note": "A ลูกทุ่ง staple: the worker in the city missing home." }
+        { "thai": "คิดถึงบ้าน", "translit": "khít-thʉ̌ng-bâan", "english": "homesick", "note": "A ลูกทุ่ง staple: the worker in the city missing home." },
+        { "thai": "ลืม", "translit": "lʉʉm", "english": "to forget" },
+        { "thai": "เสียใจ", "translit": "sǐa-jai", "english": "sorry / sad" },
+        { "thai": "เจ็บปวด", "translit": "jèp-pùat", "english": "painful; hurt (in body or heart)" },
+        { "thai": "ช้ำใจ", "translit": "chám-jai", "english": "heartsore, deeply hurt", "note": "Lit. a bruised heart." },
+        { "thai": "ตัดใจ", "translit": "tàt-jai", "english": "to let go, get over someone" },
+        { "thai": "ทำใจ", "translit": "tham-jai", "english": "to come to terms with it" },
+        { "thai": "หมดรัก", "translit": "mòt-rák", "english": "to fall out of love", "note": "Lit. love used up." },
+        { "thai": "แฟนเก่า", "translit": "fɛɛn-gào", "english": "ex" },
+        { "thai": "คนใหม่", "translit": "khon-mài", "english": "someone new (a new partner)" },
+        { "thai": "คนเดิม", "translit": "khon-dəəm", "english": "the same person as before", "note": "ยังเป็นคนเดิม = still the same me." }
+      ]
+    },
+    {
+      "id": "music-love-songs-lines",
+      "category": "Music",
+      "group": "Singing & Songs",
+      "name": "Love Songs: Lines You'll Hear",
+      "description": "Whole lines as songs sing them, with ฉัน and เธอ.",
+      "phrases": true,
+      "cards": [
+        { "thai": "ฉันรักเธอ", "translit": "chǎn rák thəə", "english": "I love you", "note": "Sung all the time, seldom said: couples say คิดถึง or รักนะ. In songs ฉัน is anyone's \"I\".", "words": ["ฉัน::I / me (female, informal)", "รัก::to love", "เธอ::you (intimate) / she"] },
+        { "thai": "คิดถึงเธอ", "translit": "khít-thʉ̌ng thəə", "english": "I miss you", "words": ["คิดถึง::to miss (someone)", "เธอ::you (intimate) / she"] },
+        { "thai": "อยู่ในหัวใจ", "translit": "yùu nai hǔa-jai", "english": "(you're) in my heart", "words": ["อยู่::to be at / stay / live", "ใน::in / inside", "หัวใจ::heart"] },
+        { "thai": "มีแค่เธอ", "translit": "mii khɛ̂ɛ thəə", "english": "there's only you", "words": ["มี::to have / there is", "แค่::only / just", "เธอ::you (intimate) / she"] },
+        { "thai": "รักเธอคนเดียว", "translit": "rák thəə khon diao", "english": "you're the only one I love", "words": ["รัก::to love", "เธอ::you (intimate) / she", "คน::person / people", "เดียว::single / alone / one"] },
+        { "thai": "รักเธอทั้งหัวใจ", "translit": "rák thəə tháng-hǔa-jai", "english": "I love you with all my heart", "words": ["รัก::to love", "เธอ::you (intimate) / she", "ทั้งหัวใจ::with all my heart"] },
+        { "thai": "จะรักเธอตลอดไป", "translit": "jà rák thəə tà-lɔ̀ɔt-pai", "english": "I'll love you forever", "words": ["จะ::will / going to", "รัก::to love", "เธอ::you (intimate) / she", "ตลอดไป::forever"] },
+        { "thai": "ยังรักเธอ", "translit": "yang rák thəə", "english": "I still love you", "words": ["ยัง::still / yet / not yet", "รัก::to love", "เธอ::you (intimate) / she"] },
+        { "thai": "เธอคือทุกอย่าง", "translit": "thəə khʉʉ thúk yàang", "english": "you're my everything", "words": ["เธอ::you (intimate) / she", "คือ::is / namely / I mean", "ทุกอย่าง::everything"] },
+        { "thai": "ขอแค่ได้อยู่ข้างๆ เธอ", "translit": "khɔ̌ɔ khɛ̂ɛ dâai yùu khâang-khâang thəə", "english": "all I ask is to be by your side", "words": ["ขอ::to ask for / may I", "แค่::only / just", "ได้::can / get / did", "อยู่::to be at / stay / live", "ข้างๆ::right next to / nearby", "เธอ::you (intimate) / she"] },
+        { "thai": "จะรอเธอ", "translit": "jà rɔɔ thəə", "english": "I'll wait for you", "words": ["จะ::will / going to", "รอ::to wait", "เธอ::you (intimate) / she"] },
+        { "thai": "ไม่อยากให้เธอไป", "translit": "mâi yàak hâi thəə pai", "english": "I don't want you to go", "words": ["ไม่::not / no", "อยาก::to want (to do)", "ให้::to give / let / for", "เธอ::you (intimate) / she", "ไป::to go"] },
+        { "thai": "ลืมเธอไม่ได้", "translit": "lʉʉm thəə mâi dâai", "english": "I can't forget you", "note": "ไม่ได้ after a verb: can't.", "words": ["ลืม::to forget", "เธอ::you (intimate) / she", "ไม่::not / no", "ได้::can / get / did"] },
+        { "thai": "ไม่มีวันลืม", "translit": "mâi mii wan lʉʉm", "english": "I'll never forget", "note": "Lit. there's no day I'll forget.", "words": ["ไม่::not / no", "มี::to have / there is", "วัน::day", "ลืม::to forget"] },
+        { "thai": "เธอไม่รักฉันแล้ว", "translit": "thəə mâi rák chǎn lɛ́ɛo", "english": "you don't love me any more", "note": "ไม่…แล้ว = not any more.", "words": ["เธอ::you (intimate) / she", "ไม่::not / no", "รัก::to love", "ฉัน::I / me (female, informal)", "แล้ว::already / and then"] },
+        { "thai": "เขามีคนใหม่แล้ว", "translit": "kháo mii khon-mài lɛ́ɛo", "english": "he's found someone new", "note": "เขา is he or she.", "words": ["เขา::he / she / they", "มี::to have / there is", "คนใหม่::someone new (a new partner)", "แล้ว::already / and then"] },
+        { "thai": "ทำไมต้องเป็นฉัน", "translit": "tham-mai tɔ̂ng pen chǎn", "english": "why did it have to be me?", "words": ["ทำไม::why", "ต้อง::must / have to", "เป็น::to be (identity / role)", "ฉัน::I / me (female, informal)"] },
+        { "thai": "ฉันไม่ใช่คนที่ใช่", "translit": "chǎn mâi châi khon-thîi-châi", "english": "I'm not the right one", "note": "ใช่ twice: ไม่ใช่ = am not; คนที่ใช่ = the right one.", "words": ["ฉัน::I / me (female, informal)", "ไม่::not / no", "ใช่::yes / that's right", "คนที่ใช่::the right one, Mr or Miss Right"] },
+        { "thai": "ขอบคุณที่เคยรักกัน", "translit": "khɔ̀ɔp-khun thîi khəəi rák gan", "english": "thank you for the love we had", "note": "Lit. thank you for having loved each other: a goodbye line.", "words": ["ขอบคุณ::thank you", "ที่::that / which / at / place", "เคย::have ever / used to (do)", "รัก::to love", "กัน::together / each other"] }
       ]
     },
     {
