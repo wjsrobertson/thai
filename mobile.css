@@ -334,6 +334,16 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 /* A list's or a topic's row of buttons (Select into, Add all, Read all…): 16px, 15px in Stories' bar on a
    desktop; as the others here. */
 :is(.list-actions, .reading-bar-right .list-actions) .ghost { font-size: calc(16px * var(--fs, 1)); }
+/* The dialogs' fixed text, with Text size too (2026-12-04, the user: "do the same for the dialogs too"):
+   the word dialog's I know this word, the topic picker's Topics / Lists, a card's 1 / 25 (to 16px,
+   in its 28px badge), and a confirm's buttons and Change; its buttons wrap to a second row if three
+   don't fit. */
+.pop-actions .know-btn { font-size: calc(15px * var(--fs, 1)); }
+.review-by .seg-btn { font-size: calc(16px * var(--fs, 1)); }
+.pos-badge { font-size: min(calc(13px * var(--fs, 1)), 16px); }
+.confirm-actions { flex-wrap: wrap; }
+.confirm-actions button { font-size: calc(16px * var(--fs, 1)); }
+.confirm-change { font-size: calc(15px * var(--fs, 1)); }
 .alpha-hint-text { font-size: calc(14px * var(--fs, 1)); }
 .pg-legend { font-size: calc(12px * var(--fs, 1)); }
 .setting-action { font-size: calc(16px * var(--fs, 1)); }

@@ -8191,6 +8191,14 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
   `fixed_text_fit.py`: nothing clipped, the pinned row still 76px, and the topic picker keeps about
   the room it has at Normal (a long topic name was already cut there). Left: the big letters and
   numbers (already large), chevrons, and "of everyday Thai" (sized from Home's big percentage).
+- **The dialogs** (the same day, the user: "do the same for the dialogs too"). Most already followed
+  Text size. `learnthai-shots-out/dialog_text_probe.py` opens each (a word, a story and its Listen,
+  a classifier, a letter, a Vocabulary list, the topic picker, sync, a confirm, and Flashcards) at
+  Normal and Largest and lists what didn't change; `--fit` screenshots them at Largest and flags
+  anything clipped (none). Now with it (mobile.css): the word dialog's I know this word, the topic
+  picker's Topics / My Words, a card's 1 / 25 (to 16px, in its 28px badge), and a confirm's buttons
+  and Change. **A confirm's buttons wrap** to a second row when two don't fit across (Reset all
+  progress at Largest). Left: ✕, carets, ‹ ›, and the big letters and card Thai (sized already).
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 
