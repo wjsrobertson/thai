@@ -77080,7 +77080,9 @@
         { "thai": "กลุ้มใจ", "translit": "glûm-jai", "english": "worried, upset" },
         { "thai": "พอใจ", "translit": "phɔɔ-jai", "english": "satisfied" },
         { "thai": "ถูกใจ", "translit": "thùuk-jai", "english": "to like, be pleased with" },
-        { "thai": "กังวลใจ", "translit": "gang-won-jai", "english": "worried, anxious (at heart)", "note": "กังวล + ใจ. ไม่ต้องกังวลใจ = don't worry." }
+        { "thai": "กังวลใจ", "translit": "gang-won-jai", "english": "worried, anxious (at heart)", "note": "กังวล + ใจ. ไม่ต้องกังวลใจ = don't worry." },
+        { "thai": "ซึ้งใจ", "translit": "sʉ́ng-jai", "english": "deeply touched, moved", "note": "Love songs: ซึ้งใจในความรักที่เธอให้ = so moved by the love you give." },
+        { "thai": "จริงใจ", "translit": "jing-jai", "english": "sincere", "note": "Lit. true heart. รักจริงใจ = true love." }
       ]
     },
     {
@@ -83631,7 +83633,9 @@
         { "thai": "เขามีคนใหม่แล้ว", "translit": "kháo mii khon-mài lɛ́ɛo", "english": "he's found someone new", "note": "เขา is he or she.", "words": ["เขา::he / she / they", "มี::to have / there is", "คนใหม่::someone new (a new partner)", "แล้ว::already / and then"] },
         { "thai": "ทำไมต้องเป็นฉัน", "translit": "tham-mai tɔ̂ng pen chǎn", "english": "why did it have to be me?", "words": ["ทำไม::why", "ต้อง::must / have to", "เป็น::to be (identity / role)", "ฉัน::I / me (female, informal)"] },
         { "thai": "ฉันไม่ใช่คนที่ใช่", "translit": "chǎn mâi châi khon-thîi-châi", "english": "I'm not the right one", "note": "ใช่ twice: ไม่ใช่ = am not; คนที่ใช่ = the right one.", "words": ["ฉัน::I / me (female, informal)", "ไม่::not / no", "ใช่::yes / that's right", "คนที่ใช่::the right one, Mr or Miss Right"] },
-        { "thai": "ขอบคุณที่เคยรักกัน", "translit": "khɔ̀ɔp-khun thîi khəəi rák gan", "english": "thank you for the love we had", "note": "Lit. thank you for having loved each other: a goodbye line.", "words": ["ขอบคุณ::thank you", "ที่::that / which / at / place", "เคย::have ever / used to (do)", "รัก::to love", "กัน::together / each other"] }
+        { "thai": "ขอบคุณที่เคยรักกัน", "translit": "khɔ̀ɔp-khun thîi khəəi rák gan", "english": "thank you for the love we had", "note": "Lit. thank you for having loved each other: a goodbye line.", "words": ["ขอบคุณ::thank you", "ที่::that / which / at / place", "เคย::have ever / used to (do)", "รัก::to love", "กัน::together / each other"] },
+        { "thai": "รักจริงใจ", "translit": "rák jing-jai", "english": "true love, to love sincerely", "words": ["รัก::to love", "จริงใจ::sincere"] },
+        { "thai": "ซึ้งใจในความรักที่เธอให้", "translit": "sʉ́ng-jai nai khwaam-rák thîi thəə hâi", "english": "so moved by the love you've given me", "words": ["ซึ้งใจ::deeply touched, moved", "ใน::in / inside", "ความรัก::love", "ที่::that / which / at / place", "เธอ::you (intimate) / she", "ให้::to give / let / for"] }
       ]
     },
     {

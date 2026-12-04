@@ -776,7 +776,9 @@ Script: scratchpad `decks/merge15.py`.
   หวั่นไหว, เพียง; ช้ำใจ, หมดรัก, คนใหม่, คนเดิม…), reusing the key of any word already carded
   elsewhere (ที่รัก, ลืม, ตัดใจ…). **Lines You'll Hear** (`music-love-songs-lines`, phrases) is 19
   whole lyric lines in songs' ฉัน/เธอ (รักเธอทั้งหัวใจ, ลืมเธอไม่ได้, ขอบคุณที่เคยรักกัน). เจ็บแต่จบ
-  was left out: no source confirmed it as a set phrase.
+  was left out: no source confirmed it as a set phrase. Then ซึ้งใจ and จริงใจ (the user heard
+  "sing-jai" in a song), as words in ใจ Words: Feelings (the love-song topics were full) and in
+  two lines: รักจริงใจ, ซึ้งใจในความรักที่เธอให้.
 
 ## Views
 
