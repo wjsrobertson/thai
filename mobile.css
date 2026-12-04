@@ -351,6 +351,11 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 /* Its switch as big as the buttons under it, the count on its own line (2026-12-04, the user's call). */
 .vocab-phrase-kinds .seg-btn { padding: 8px 4px; font-size: calc(16px * var(--fs, 1)); line-height: 1.2; } /* 4px a side: Two words short in two lines, not three, at Largest */
 .vocab-run-count { font-size: calc(16px * var(--fs, 1)); }
+/* A list's Go through again and its words' buttons (2026-12-04, the user's screenshot: "the buttons are
+   smushed up"): one line was for 16px text; with Text size they wrap when they must (6px a side kept, so
+   Normal stays one line), the icon with the text and apart from it. */
+.vocab-actions .vocab-again { gap: 0.35em; padding: 8px 6px; white-space: normal; text-align: center; line-height: 1.2; }
+.vocab-actions .vocab-again .vocab-icon { width: 1.125em; height: 1.125em; }
 /* The dialogs' fixed text, with Text size too (2026-12-04, the user: "do the same for the dialogs too"):
    the word dialog's I know this word, the topic picker's Topics / Lists, a card's 1 / 25 (to 16px,
    in its 28px badge), and a confirm's buttons and Change; its buttons wrap to a second row if three

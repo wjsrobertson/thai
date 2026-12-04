@@ -8228,6 +8228,13 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
   as the buttons under them, the count on its own line (`.seg-kind-name`, `.seg-kind-count`), 4px a
   side so Two words short takes two lines, not three, at Largest. The rest of the section already
   followed Text size (`learnthai-shots-out/vocab_text_probe.py`, with 400 words known).
+- **A list's dialog's buttons** (the same day, the user's screenshot at Larger: "the buttons are smushed
+  up"): Go through again (Didn't know · n, All · n) and Select into / Add all were `nowrap` with 6px a
+  side, set when they were 16px; with Text size the words ran past the edges and Didn't know's icon
+  out of its box. They wrap now (`.vocab-actions .vocab-again`, mobile.css), the icon 1.125em and
+  0.35em from the words, and each count held to its word with no-break spaces, so a wrap gives
+  "Didn't / know · 299", not a lone "· 299". Normal stays one line. The same buttons end a run.
+  Checked with `learnthai-shots-out/vocab_pop_probe.py` (300 words known, 300 not): nothing spills.
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 

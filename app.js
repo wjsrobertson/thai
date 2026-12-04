@@ -14069,8 +14069,8 @@ function vocabActions(id, src, p, known = knownMap(), { pass = null, removable =
   } else if (p.answered) {
     head('Go through again');
     const no = p.answered - p.yes;
-    if (no) grid.append(vocabButton(`Didn't know · ${fmtCount(no)}`, `Go through the ${plural(no, 'word')} in ${src.name} you didn't know again`, () => startVocabRun(id, 'unknown'), 'unknown'));
-    grid.append(vocabButton(`All · ${fmtCount(p.answered)}`, `Go through all ${plural(p.answered, 'word')} you've answered in ${src.name} again`, () => startVocabRun(id, 'all'), 'all'));
+    if (no) grid.append(vocabButton(`Didn't know\u00a0·\u00a0${fmtCount(no)}`, `Go through the ${plural(no, 'word')} in ${src.name} you didn't know again`, () => startVocabRun(id, 'unknown'), 'unknown'));
+    grid.append(vocabButton(`All\u00a0·\u00a0${fmtCount(p.answered)}`, `Go through all ${plural(p.answered, 'word')} you've answered in ${src.name} again`, () => startVocabRun(id, 'all'), 'all'));
   }
   const keys = [...new Set(src.words.filter((w) => known[w] === 0).map((w) => src.shown(w)?.card).filter(Boolean)
     .map(cardKey).filter((k) => keyKind(k) === 'words'))];
