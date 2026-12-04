@@ -1,0 +1,1161 @@
+{
+ "after": "cul-idioms-life",
+ "words_after": "idiom-words-talk-character",
+ "new_words": {
+  "หอบ::to carry in your arms": [
+   "hɔ̀ɔp",
+   "to carry in your arms"
+  ],
+  "จี้::to poke, tickle": [
+   "jîi",
+   "to poke, tickle"
+  ],
+  "ด้าน::numb, unfeeling": [
+   "dâan",
+   "numb, unfeeling"
+  ],
+  "ยอ": [
+   "yɔɔ",
+   "to flatter, praise"
+  ],
+  "สนอง": [
+   "sà-nɔ̌ɔng",
+   "to respond; to repay"
+  ],
+  "แล้ง": [
+   "lɛ́ɛng",
+   "dry, arid (of weather)"
+  ],
+  "วาสนา": [
+   "wâat-sà-nǎa",
+   "good fortune, destiny"
+  ]
+ },
+ "senses": {
+  "ใบ": "(classifier) leaves, tickets, sheets, bowls, hats",
+  "จบ": "to end / finish / graduate",
+  "ทาง": "way / path / direction",
+  "หมู": "pig",
+  "ตาม": "to follow / according to",
+  "กัน": "together / each other",
+  "ความ": "(noun-maker for states)",
+  "เป็น": "to be (identity / role)",
+  "กรรม": "karma",
+  "ดวง": "fate / horoscope",
+  "ตั้ง": "to set up / place / a whole lot of",
+  "ตัว": "body / self / (classifier for animals)",
+  "ตอน": "episode",
+  "ถึง": "to arrive / reach / until",
+  "เปิด": "to open / turn on",
+  "เรื่อง": "story / matter / about",
+  "หน้า": "face / front",
+  "งาน": "work / job / event",
+  "ถูก": "correct / cheap / (passive) get …ed"
+ },
+ "word_topics": [
+  {
+   "id": "idiom-words-expressions",
+   "name": "Idioms & Proverbs: Words in Expressions",
+   "description": "The words the ตาย, บ้า, เรื่อง… expressions are built from."
+  }
+ ],
+ "topics": [
+  {
+   "id": "cul-idioms-tai",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: ตาย (Die)",
+   "description": "ตาย as a shout, an intensifier and in sayings: Thais use it far more lightly than English \"die\".",
+   "cards": [
+    {
+     "thai": "ตายจริง",
+     "english": "oh my goodness!",
+     "words": [
+      "ตาย",
+      "จริง"
+     ]
+    },
+    {
+     "thai": "อุ๊ยตาย",
+     "english": "oops! / oh my!",
+     "words": [
+      "อุ๊ย",
+      "ตาย"
+     ],
+     "note": "Startled or embarrassed, mostly women."
+    },
+    {
+     "thai": "ร้อนจะตาย",
+     "english": "boiling hot / so hot",
+     "words": [
+      "ร้อน",
+      "จะ",
+      "ตาย"
+     ],
+     "note": "…จะตาย after a word: \"to death\". หิวจะตาย = starving."
+    },
+    {
+     "thai": "เหนื่อยแทบตาย",
+     "english": "dead tired, exhausted",
+     "words": [
+      "เหนื่อย",
+      "แทบ",
+      "ตาย"
+     ],
+     "note": "แทบตาย = nearly dying: worked to death."
+    },
+    {
+     "thai": "จะบ้าตาย",
+     "english": "it's driving me crazy",
+     "words": [
+      "จะ",
+      "บ้า",
+      "ตาย"
+     ]
+    },
+    {
+     "thai": "ตายแน่",
+     "english": "we're dead / I'm done for",
+     "words": [
+      "ตาย",
+      "แน่"
+     ],
+     "note": "แกตายแน่ = you're dead (a threat)."
+    },
+    {
+     "thai": "ตายใจ",
+     "english": "to trust completely, let your guard down",
+     "words": [
+      "ตาย",
+      "ใจ"
+     ],
+     "note": "Lit. the heart dies: stops watching."
+    },
+    {
+     "thai": "ตายตัว",
+     "english": "fixed, set",
+     "words": [
+      "ตาย",
+      "ตัว"
+     ],
+     "note": "ราคาตายตัว = fixed price, no haggling."
+    },
+    {
+     "thai": "ตายด้าน",
+     "english": "numb, gone numb; (of progress) stuck",
+     "words": [
+      "ตาย",
+      "ด้าน::numb, unfeeling"
+     ],
+     "note": "Lose feeling, or stop getting anywhere."
+    },
+    {
+     "thai": "ตายทั้งเป็น",
+     "english": "a living death",
+     "words": [
+      "ตาย",
+      "ทั้ง",
+      "เป็น::alive / living"
+     ],
+     "note": "Lit. dead while alive."
+    },
+    {
+     "thai": "หน้าตาย",
+     "english": "deadpan, poker-faced",
+     "words": [
+      "หน้า",
+      "ตาย"
+     ],
+     "note": "Lit. dead face."
+    },
+    {
+     "thai": "ไปตายเอาดาบหน้า",
+     "english": "to set off and face whatever comes",
+     "words": [
+      "ไป",
+      "ตาย",
+      "เอา",
+      "ดาบ",
+      "หน้า"
+     ],
+     "note": "Lit. \"go and die, and take the sword ahead\": leave rather than stay put, hardship or not."
+    },
+    {
+     "thai": "อย่าตายนะ",
+     "english": "don't die on me!",
+     "words": [
+      "อย่า",
+      "ตาย",
+      "นะ"
+     ]
+    },
+    {
+     "thai": "ความตาย",
+     "english": "death",
+     "words": [
+      "ความ",
+      "ตาย"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-ba",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: บ้า (Crazy)",
+   "description": "บ้า as a curse, a scold and a word for anyone obsessed.",
+   "cards": [
+    {
+     "thai": "บ้าจริง",
+     "english": "damn! / this is crazy!",
+     "words": [
+      "บ้า",
+      "จริง"
+     ],
+     "note": "Dubbing's \"damn it!\"."
+    },
+    {
+     "thai": "บ้าชะมัด",
+     "english": "so crazy / damn it",
+     "words": [
+      "บ้า",
+      "ชะมัด"
+     ],
+     "note": "ชะมัด = really, terribly."
+    },
+    {
+     "thai": "บ้าไปแล้ว",
+     "english": "you've gone mad / this is insane",
+     "words": [
+      "บ้า",
+      "ไป",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "จะบ้าเหรอ",
+     "english": "are you crazy?",
+     "words": [
+      "จะ",
+      "บ้า",
+      "เหรอ"
+     ]
+    },
+    {
+     "thai": "บ้ารึเปล่า",
+     "english": "are you nuts?",
+     "words": [
+      "บ้า",
+      "รึเปล่า"
+     ]
+    },
+    {
+     "thai": "บ้าน่า",
+     "english": "don't be silly! / come off it",
+     "words": [
+      "บ้า",
+      "น่า"
+     ]
+    },
+    {
+     "thai": "เกิดบ้าอะไรขึ้น",
+     "english": "what the hell is going on?",
+     "words": [
+      "เกิด",
+      "บ้า",
+      "อะไร",
+      "ขึ้น"
+     ]
+    },
+    {
+     "thai": "นี่มันบ้าชัดๆ",
+     "english": "this is clearly insane",
+     "words": [
+      "นี่",
+      "มัน",
+      "บ้า",
+      "ชัด",
+      "ๆ"
+     ]
+    },
+    {
+     "thai": "เป็นบ้า",
+     "english": "like crazy",
+     "words": [
+      "เป็น",
+      "บ้า"
+     ],
+     "note": "After a word: สวยเป็นบ้า = crazy beautiful."
+    },
+    {
+     "thai": "คนบ้า",
+     "english": "madman, a crazy person",
+     "words": [
+      "คน",
+      "บ้า"
+     ]
+    },
+    {
+     "thai": "บ้างาน",
+     "english": "workaholic",
+     "words": [
+      "บ้า",
+      "งาน"
+     ],
+     "note": "บ้า + a thing: mad about it."
+    },
+    {
+     "thai": "บ้ายอ",
+     "english": "loves flattery",
+     "words": [
+      "บ้า",
+      "ยอ"
+     ]
+    },
+    {
+     "thai": "บ้าเลือด",
+     "english": "to go berserk",
+     "words": [
+      "บ้า",
+      "เลือด"
+     ]
+    },
+    {
+     "thai": "บ้าจี้",
+     "english": "jumpy when poked; easily egged on",
+     "words": [
+      "บ้า",
+      "จี้::to poke, tickle"
+     ],
+     "note": "Blurts or jumps when prodded, or does whatever someone eggs them into."
+    },
+    {
+     "thai": "บ้าหอบฟาง",
+     "english": "a hoarder of junk",
+     "words": [
+      "บ้า",
+      "หอบ::to carry in your arms",
+      "ฟาง"
+     ],
+     "note": "Lit. a madman carrying straw."
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-rueang",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: เรื่อง (Matter)",
+   "description": "เรื่อง is a story, a matter and trouble: the phrases Thais use it in.",
+   "cards": [
+    {
+     "thai": "เรื่องมาก",
+     "english": "fussy, demanding",
+     "words": [
+      "เรื่อง",
+      "มาก"
+     ],
+     "note": "Lit. many matters."
+    },
+    {
+     "thai": "เรื่องของเรื่อง",
+     "english": "the thing is / what happened was",
+     "words": [
+      "เรื่อง",
+      "ของ",
+      "เรื่อง"
+     ]
+    },
+    {
+     "thai": "ไม่ใช่เรื่องของคุณ",
+     "english": "none of your business",
+     "words": [
+      "ไม่",
+      "ใช่",
+      "เรื่อง",
+      "ของ",
+      "คุณ"
+     ]
+    },
+    {
+     "thai": "เรื่องของฉัน",
+     "english": "that's my business",
+     "words": [
+      "เรื่อง",
+      "ของ",
+      "ฉัน"
+     ]
+    },
+    {
+     "thai": "ไม่ใช่เรื่องใหญ่",
+     "english": "it's not a big deal",
+     "words": [
+      "ไม่",
+      "ใช่",
+      "เรื่อง",
+      "ใหญ่"
+     ]
+    },
+    {
+     "thai": "เรื่องใหญ่",
+     "english": "a big deal",
+     "words": [
+      "เรื่อง",
+      "ใหญ่"
+     ]
+    },
+    {
+     "thai": "เรื่องเล็ก",
+     "english": "a small thing, no big deal",
+     "words": [
+      "เรื่อง",
+      "เล็ก"
+     ]
+    },
+    {
+     "thai": "เรื่องกล้วยๆ",
+     "english": "a piece of cake",
+     "words": [
+      "เรื่อง",
+      "กล้วย",
+      "ๆ"
+     ],
+     "note": "Lit. a banana matter."
+    },
+    {
+     "thai": "เรื่องหมูๆ",
+     "english": "easy, no problem",
+     "words": [
+      "เรื่อง",
+      "หมู",
+      "ๆ"
+     ],
+     "note": "Lit. a pig matter."
+    },
+    {
+     "thai": "ไม่เป็นเรื่อง",
+     "english": "silly, pointless",
+     "words": [
+      "ไม่",
+      "เป็น",
+      "เรื่อง"
+     ],
+     "note": "เรื่องไม่เป็นเรื่อง = a fuss over nothing."
+    },
+    {
+     "thai": "ไม่รู้เรื่อง",
+     "english": "not to understand; clueless",
+     "words": [
+      "ไม่",
+      "รู้เรื่อง"
+     ]
+    },
+    {
+     "thai": "เข้าเรื่อง",
+     "english": "to get to the point",
+     "words": [
+      "เข้า",
+      "เรื่อง"
+     ]
+    },
+    {
+     "thai": "ออกนอกเรื่อง",
+     "english": "to go off the subject",
+     "words": [
+      "ออก",
+      "นอก",
+      "เรื่อง"
+     ]
+    },
+    {
+     "thai": "เปลี่ยนเรื่อง",
+     "english": "to change the subject",
+     "words": [
+      "เปลี่ยน",
+      "เรื่อง"
+     ]
+    },
+    {
+     "thai": "เรื่องจริง",
+     "english": "it's true / a true story",
+     "words": [
+      "เรื่อง",
+      "จริง"
+     ]
+    },
+    {
+     "thai": "คุณพูดเรื่องอะไร",
+     "english": "what are you talking about?",
+     "words": [
+      "คุณ",
+      "พูด",
+      "เรื่อง",
+      "อะไร"
+     ]
+    },
+    {
+     "thai": "นี่มันเรื่องอะไรกัน",
+     "english": "what's all this about?",
+     "words": [
+      "นี่",
+      "มัน",
+      "เรื่อง",
+      "อะไร",
+      "กัน"
+     ]
+    },
+    {
+     "thai": "จบเรื่อง",
+     "english": "end of story",
+     "words": [
+      "จบ",
+      "เรื่อง"
+     ],
+     "note": "Often ก็จบเรื่อง: …and that's that."
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-lok",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: โลก (World)",
+   "description": "The world in slang and set phrases.",
+   "cards": [
+    {
+     "thai": "โลกกลม",
+     "english": "small world!",
+     "words": [
+      "โลก",
+      "กลม"
+     ],
+     "note": "Lit. the world is round: said when you bump into someone you know."
+    },
+    {
+     "thai": "โลกแคบ",
+     "english": "small world",
+     "words": [
+      "โลก",
+      "แคบ"
+     ],
+     "note": "Also: narrow-minded, sheltered."
+    },
+    {
+     "thai": "โลกส่วนตัวสูง",
+     "english": "very private, keeps to yourself",
+     "words": [
+      "โลก",
+      "ส่วนตัว",
+      "สูง"
+     ],
+     "note": "Slang. Lit. a high private world."
+    },
+    {
+     "thai": "เปิดโลก",
+     "english": "eye-opening; to broaden your horizons",
+     "words": [
+      "เปิด",
+      "โลก"
+     ]
+    },
+    {
+     "thai": "คนละโลก",
+     "english": "worlds apart",
+     "words": [
+      "คน",
+      "ละ",
+      "โลก"
+     ],
+     "note": "Lit. a different world each."
+    },
+    {
+     "thai": "ในโลกนี้",
+     "english": "in this world",
+     "words": [
+      "ใน",
+      "โลก",
+      "นี้"
+     ]
+    },
+    {
+     "thai": "บนโลกใบนี้",
+     "english": "on this earth",
+     "words": [
+      "บน",
+      "โลก",
+      "ใบ",
+      "นี้"
+     ],
+     "note": "ใบ is the world's classifier."
+    },
+    {
+     "thai": "ทั่วโลก",
+     "english": "all over the world",
+     "words": [
+      "ทั่ว",
+      "โลก"
+     ]
+    },
+    {
+     "thai": "ที่สุดในโลก",
+     "english": "…in the world: the best, the worst",
+     "words": [
+      "ที่สุด",
+      "ใน",
+      "โลก"
+     ],
+     "note": "ดีที่สุดในโลก = the best in the world."
+    },
+    {
+     "thai": "วันสิ้นโลก",
+     "english": "the end of the world, doomsday",
+     "words": [
+      "วัน",
+      "สิ้น",
+      "โลก"
+     ]
+    },
+    {
+     "thai": "โลกทั้งใบ",
+     "english": "the whole world",
+     "words": [
+      "โลก",
+      "ทั้ง",
+      "ใบ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-wela",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: เวลา (Time)",
+   "description": "Time, as dubbing and everyday Thai talk about it.",
+   "cards": [
+    {
+     "thai": "เสียเวลาเปล่า",
+     "english": "a complete waste of time",
+     "words": [
+      "เสียเวลา",
+      "เปล่า"
+     ]
+    },
+    {
+     "thai": "ฆ่าเวลา",
+     "english": "to kill time",
+     "words": [
+      "ฆ่า",
+      "เวลา"
+     ]
+    },
+    {
+     "thai": "ได้เวลาแล้ว",
+     "english": "it's time",
+     "words": [
+      "ได้",
+      "เวลา",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ถึงเวลาแล้ว",
+     "english": "the time has come",
+     "words": [
+      "ถึง",
+      "เวลา",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ไม่มีเวลาแล้ว",
+     "english": "we're out of time",
+     "words": [
+      "ไม่มี",
+      "เวลา",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "หมดเวลา",
+     "english": "time's up",
+     "words": [
+      "หมด",
+      "เวลา"
+     ]
+    },
+    {
+     "thai": "มันต้องใช้เวลา",
+     "english": "it takes time",
+     "words": [
+      "มัน",
+      "ต้อง",
+      "ใช้",
+      "เวลา"
+     ]
+    },
+    {
+     "thai": "ขอเวลา",
+     "english": "give me some time",
+     "words": [
+      "ขอ",
+      "เวลา"
+     ]
+    },
+    {
+     "thai": "ในเวลาเดียวกัน",
+     "english": "at the same time",
+     "words": [
+      "ใน",
+      "เวลา",
+      "เดียวกัน"
+     ]
+    },
+    {
+     "thai": "เมื่อถึงเวลา",
+     "english": "when the time comes",
+     "words": [
+      "เมื่อ",
+      "ถึง",
+      "เวลา"
+     ]
+    },
+    {
+     "thai": "ทันเวลา",
+     "english": "in time",
+     "words": [
+      "ทัน",
+      "เวลา"
+     ]
+    },
+    {
+     "thai": "เวลาเป็นเงินเป็นทอง",
+     "english": "time is money",
+     "words": [
+      "เวลา",
+      "เป็น",
+      "เงิน",
+      "เป็น",
+      "ทอง"
+     ],
+     "note": "Lit. time is silver and gold."
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-bun",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: Luck, Merit & Karma",
+   "description": "Luck (โชค, ดวง) and the Buddhist ledger (บุญ, กรรม) in everyday talk.",
+   "cards": [
+    {
+     "thai": "ขอให้โชคดี",
+     "english": "good luck!",
+     "words": [
+      "ขอให้",
+      "โชคดี"
+     ]
+    },
+    {
+     "thai": "โชคไม่ดี",
+     "english": "unluckily; bad luck",
+     "words": [
+      "โชค",
+      "ไม่ดี"
+     ]
+    },
+    {
+     "thai": "โชคช่วย",
+     "english": "luck was on my side",
+     "words": [
+      "โชค",
+      "ช่วย"
+     ]
+    },
+    {
+     "thai": "ดวงตก",
+     "english": "out of luck, going through a bad patch",
+     "words": [
+      "ดวง",
+      "ตก"
+     ]
+    },
+    {
+     "thai": "ถูกหวย",
+     "english": "to win the lottery",
+     "words": [
+      "ถูก",
+      "หวย"
+     ]
+    },
+    {
+     "thai": "ตอบแทนบุญคุณ",
+     "english": "to repay a kindness",
+     "words": [
+      "ตอบแทน",
+      "บุญคุณ"
+     ]
+    },
+    {
+     "thai": "บุญหล่นทับ",
+     "english": "a windfall, a stroke of luck",
+     "words": [
+      "บุญ",
+      "หล่น",
+      "ทับ"
+     ],
+     "note": "Lit. merit falls on you."
+    },
+    {
+     "thai": "บุญมาวาสนาส่ง",
+     "english": "when your merit comes, good fortune follows",
+     "words": [
+      "บุญ",
+      "มา",
+      "วาสนา",
+      "ส่ง"
+     ],
+     "note": "Mostly heard as บุญไม่พาวาสนาไม่ส่ง: it wasn't meant to be."
+    },
+    {
+     "thai": "กรรมตามสนอง",
+     "english": "karma catches up with you",
+     "words": [
+      "กรรม",
+      "ตาม",
+      "สนอง"
+     ]
+    },
+    {
+     "thai": "กรรมใครกรรมมัน",
+     "english": "everyone reaps their own karma",
+     "words": [
+      "กรรม",
+      "ใคร",
+      "กรรม",
+      "มัน"
+     ],
+     "note": "Also: that's their problem."
+    },
+    {
+     "thai": "กรรมเก่า",
+     "english": "karma from a past life",
+     "words": [
+      "กรรม",
+      "เก่า"
+     ]
+    },
+    {
+     "thai": "ชดใช้กรรม",
+     "english": "to pay off your karma",
+     "words": [
+      "ชดใช้",
+      "กรรม"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-fan",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: ฝัน (Dream)",
+   "description": "Dreams, hopes and \"dream on!\".",
+   "cards": [
+    {
+     "thai": "ฝันไปเถอะ",
+     "english": "dream on!",
+     "words": [
+      "ฝัน",
+      "ไป",
+      "เถอะ"
+     ]
+    },
+    {
+     "thai": "ฝันกลางวัน",
+     "english": "to daydream",
+     "words": [
+      "ฝัน",
+      "กลางวัน"
+     ],
+     "note": "Lit. dream in the daytime."
+    },
+    {
+     "thai": "ฝันเป็นจริง",
+     "english": "a dream come true",
+     "words": [
+      "ฝัน",
+      "เป็น",
+      "จริง"
+     ]
+    },
+    {
+     "thai": "ในฝัน",
+     "english": "dream (…)",
+     "words": [
+      "ใน",
+      "ฝัน"
+     ],
+     "note": "After a noun: บ้านในฝัน = a dream house."
+    },
+    {
+     "thai": "เหมือนฝัน",
+     "english": "like a dream",
+     "words": [
+      "เหมือน",
+      "ฝัน"
+     ]
+    },
+    {
+     "thai": "ฝันค้าง",
+     "english": "hopes dashed, a dream that didn't come true",
+     "words": [
+      "ฝัน",
+      "ค้าง"
+     ],
+     "note": "Headlines' word when a deal or a win falls through."
+    },
+    {
+     "thai": "ฝันลมๆ แล้งๆ",
+     "english": "a pipe dream",
+     "words": [
+      "ฝัน",
+      "ลม",
+      "ๆ",
+      "แล้ง",
+      "ๆ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-phuean",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: เพื่อน (Friend)",
+   "description": "Friends, buddies and fair-weather friends.",
+   "cards": [
+    {
+     "thai": "เพื่อนยาก",
+     "english": "a friend in need, buddy",
+     "words": [
+      "เพื่อน",
+      "ยาก"
+     ],
+     "note": "Dubbing's \"pal\" or \"buddy\"."
+    },
+    {
+     "thai": "เพื่อนรัก",
+     "english": "dear friend",
+     "words": [
+      "เพื่อน",
+      "รัก"
+     ]
+    },
+    {
+     "thai": "เพื่อนเอ๋ย",
+     "english": "oh, my friend",
+     "words": [
+      "เพื่อน",
+      "เอ๋ย"
+     ],
+     "note": "A sigh, or dubbing's \"my friend…\"."
+    },
+    {
+     "thai": "ไงเพื่อน",
+     "english": "hey buddy, what's up?",
+     "words": [
+      "ไง",
+      "เพื่อน"
+     ]
+    },
+    {
+     "thai": "เพื่อนเก่า",
+     "english": "an old friend",
+     "words": [
+      "เพื่อน",
+      "เก่า"
+     ]
+    },
+    {
+     "thai": "เพื่อนแท้",
+     "english": "a true friend",
+     "words": [
+      "เพื่อน",
+      "แท้"
+     ]
+    },
+    {
+     "thai": "เพื่อนตาย",
+     "english": "a friend for life, ride-or-die",
+     "words": [
+      "เพื่อน",
+      "ตาย"
+     ],
+     "note": "Lit. a friend unto death."
+    },
+    {
+     "thai": "เพื่อนกินหาง่าย เพื่อนตายหายาก",
+     "english": "fair-weather friends are easy to find, true friends are rare",
+     "words": [
+      "เพื่อน",
+      "กิน",
+      "หา",
+      "ง่าย",
+      "เพื่อน",
+      "ตาย",
+      "หา",
+      "ยาก"
+     ]
+    },
+    {
+     "thai": "แค่เพื่อน",
+     "english": "just friends",
+     "words": [
+      "แค่",
+      "เพื่อน"
+     ]
+    },
+    {
+     "thai": "เราเป็นเพื่อนกัน",
+     "english": "we're friends",
+     "words": [
+      "เรา",
+      "เป็น",
+      "เพื่อน",
+      "กัน"
+     ]
+    },
+    {
+     "thai": "ในฐานะเพื่อน",
+     "english": "as a friend",
+     "words": [
+      "ใน",
+      "ฐานะ",
+      "เพื่อน"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cul-idioms-sati",
+   "category": "Culture & Values",
+   "group": "Language & Literature",
+   "name": "Idioms & Expressions: Holding It Together",
+   "description": "สติ (presence of mind), ทน (endure) and ยอม (give in): staying calm, and losing it.",
+   "cards": [
+    {
+     "thai": "ตั้งสติ",
+     "english": "pull yourself together",
+     "words": [
+      "ตั้ง",
+      "สติ"
+     ],
+     "note": "Lit. set up your mindfulness."
+    },
+    {
+     "thai": "สติแตก",
+     "english": "to lose it, panic",
+     "words": [
+      "สติ",
+      "แตก"
+     ],
+     "note": "Lit. the mind shatters."
+    },
+    {
+     "thai": "สติหลุด",
+     "english": "to lose your composure",
+     "words": [
+      "สติ",
+      "หลุด"
+     ]
+    },
+    {
+     "thai": "มีสติ",
+     "english": "to stay level-headed",
+     "words": [
+      "มี",
+      "สติ"
+     ]
+    },
+    {
+     "thai": "ขาดสติ",
+     "english": "to lose self-control",
+     "words": [
+      "ขาด",
+      "สติ"
+     ]
+    },
+    {
+     "thai": "ได้สติ",
+     "english": "to come to your senses",
+     "words": [
+      "ได้",
+      "สติ"
+     ]
+    },
+    {
+     "thai": "ทนไม่ได้",
+     "english": "can't stand it",
+     "words": [
+      "ทน",
+      "ไม่",
+      "ได้"
+     ]
+    },
+    {
+     "thai": "ทนไม่ไหว",
+     "english": "can't take it any more",
+     "words": [
+      "ทน",
+      "ไม่",
+      "ไหว"
+     ]
+    },
+    {
+     "thai": "ทนไว้",
+     "english": "hang in there",
+     "words": [
+      "ทน",
+      "ไว้"
+     ]
+    },
+    {
+     "thai": "ทนหน่อย",
+     "english": "bear with it",
+     "words": [
+      "ทน",
+      "หน่อย"
+     ]
+    },
+    {
+     "thai": "ไม่ยอม",
+     "english": "I won't have it / to refuse",
+     "words": [
+      "ไม่",
+      "ยอม"
+     ]
+    },
+    {
+     "thai": "ยอมแล้ว",
+     "english": "I give up! / you win",
+     "words": [
+      "ยอม",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ยอมใจ",
+     "english": "I have to hand it to you / you're unbelievable",
+     "words": [
+      "ยอม",
+      "ใจ"
+     ],
+     "note": "Admiring or sarcastic, by the tone: ยอมใจเลย, ยอมใจจริงๆ."
+    }
+   ]
+  }
+ ]
+}

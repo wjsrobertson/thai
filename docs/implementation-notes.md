@@ -785,6 +785,23 @@ Script: scratchpad `decks/merge15.py`.
   ชีวิตต้องสู้, ชีวิตคือละคร, ชีวิตแขวนอยู่บนเส้นด้าย) and slang (ชีวิตติดลบ, ชีวิตรันทด, ชีวิตดี๊ดี),
   each searched first (GotoKnow, Pantip, Thairath, Khaosod). The saying is ชีวิตคือละคร, not
   เหมือนละคร. ชีวิตชีวา, ชีวิตรันทด and ชีวิตดี๊ดี have no `words`: ชีวา, รันทด and ดี๊ดี have no card.
+- **Expressions from the gap finder** (2026-12-04, the user: "makes me think we must be missing
+  more cool stuff… do both"). `tools/expression_gaps.py` finds them from spoken Thai (subtitles,
+  research/freq): `words` lists common words used in many compounds but no phrase (ชีวิต's kind of
+  blind spot: เพื่อน, บ้า, โลก, ฝัน, สติ, ยอม…); `chunks [WORD]` lists subtitle phrases no card
+  covers (10,668 of 20,000 before; the top ones left are pronoun + verb, ฉันรู้, ผมขอโทษ, which
+  need no card). From it, 162 phrase cards in 11 topics, built with `add_idioms.py` from
+  `tools/specs/expressions-2026-12-04-{film,idioms}.json`:
+  - Spoken Thai → Film & TV Talk: **Dubbing's Stock Lines** (ให้ตายเถอะ, พระเจ้าช่วย, ไม่เอาน่า,
+    ความเดิมตอนที่แล้ว…) and **Questions & Comebacks**: the subtitles' most used uncovered lines.
+  - Culture & Values → Language & Literature, Idioms & Expressions: ตาย, บ้า, เรื่อง, โลก, เวลา,
+    Luck, Merit & Karma, ฝัน, เพื่อน, Holding It Together (สติ, ทน, ยอม); 7 new words in
+    Idioms & Proverbs: Words in Expressions (หอบ "carry in your arms", จี้ "poke", ด้าน "numb"…).
+  - Every saying and slang term was checked first (Royal Institute dictionary, Sanook/LEXiTRON,
+    thai-language.com, Pantip, Thairath): meanings fixed for ตายด้าน, ไปตายเอาดาบหน้า, บ้าจี้,
+    ไม่เป็นเรื่อง, ฝันค้าง, ยอมใจ; บุญมาวาสนาส่ง in its dictionary form. Dropped: ตายเป็นตาย (no
+    use found), บ้าบอ, บ้าบิ่น and สาธุ (no halves to card), and ~20 drafts already cards elsewhere
+    (ตายแล้ว, เสียเวลา, ทำบุญ, ฝันดี, โลกสวย…).
 
 ## Views
 

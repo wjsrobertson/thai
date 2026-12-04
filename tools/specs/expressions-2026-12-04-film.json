@@ -1,0 +1,512 @@
+{
+ "after": "spoken-film-life",
+ "words_after": "spoken-film-life",
+ "new_words": {
+  "หอบ::to carry in your arms": [
+   "hɔ̀ɔp",
+   "to carry in your arms"
+  ],
+  "จี้::to poke, tickle": [
+   "jîi",
+   "to poke, tickle"
+  ],
+  "ด้าน::numb, unfeeling": [
+   "dâan",
+   "numb, unfeeling"
+  ],
+  "ยอ": [
+   "yɔɔ",
+   "to flatter, praise"
+  ],
+  "สนอง": [
+   "sà-nɔ̌ɔng",
+   "to respond; to repay"
+  ],
+  "แล้ง": [
+   "lɛ́ɛng",
+   "dry, arid (of weather)"
+  ],
+  "วาสนา": [
+   "waat-sà-nǎa",
+   "good fortune, destiny"
+  ]
+ },
+ "senses": {
+  "ใบ": "(classifier) leaves, tickets, sheets, bowls, hats",
+  "จบ": "to end / finish / graduate",
+  "ทาง": "way / path / direction",
+  "หมู": "pig",
+  "ตาม": "to follow / according to",
+  "กัน": "together / each other",
+  "ความ": "(noun-maker for states)",
+  "เป็น": "to be (identity / role)",
+  "กรรม": "karma",
+  "ดวง": "fate / horoscope",
+  "ตั้ง": "to set up / place / a whole lot of",
+  "ตัว": "body / self / (classifier for animals)",
+  "ตอน": "episode",
+  "ถึง": "to arrive / reach / until",
+  "เปิด": "to open / turn on",
+  "เรื่อง": "story / matter / about",
+  "หน้า": "face / front",
+  "งาน": "work / job / event",
+  "ถูก": "correct / cheap / (passive) get …ed"
+ },
+ "word_topics": [],
+ "topics": [
+  {
+   "id": "spoken-film-stock",
+   "category": "Spoken Thai",
+   "group": "Film & TV Talk",
+   "name": "Film Talk: Dubbing's Stock Lines",
+   "description": "What dubbed films and series say over and over: the subtitles' most used lines no card had.",
+   "cards": [
+    {
+     "thai": "ให้ตายเถอะ",
+     "english": "for God's sake! / damn it!",
+     "words": [
+      "ให้",
+      "ตาย",
+      "เถอะ"
+     ],
+     "note": "Lit. \"let me die\". Dubbing's \"Jesus!\" or \"for crying out loud\". ให้ตาย alone too."
+    },
+    {
+     "thai": "พระเจ้าช่วย",
+     "english": "oh my God! / good heavens!",
+     "words": [
+      "พระเจ้า",
+      "ช่วย"
+     ],
+     "note": "Lit. \"God help\". Dubbing's word: Thais say ตายแล้ว or โอ้โห."
+    },
+    {
+     "thai": "ไม่เอาน่า",
+     "english": "oh, come on! / don't be like that",
+     "words": [
+      "ไม่",
+      "เอา",
+      "น่า"
+     ]
+    },
+    {
+     "thai": "ไม่มีทาง",
+     "english": "no way!",
+     "words": [
+      "ไม่มี",
+      "ทาง"
+     ],
+     "note": "Lit. there's no way."
+    },
+    {
+     "thai": "เกิดอะไรขึ้น",
+     "english": "what happened? / what's going on?",
+     "words": [
+      "เกิด",
+      "อะไร",
+      "ขึ้น"
+     ]
+    },
+    {
+     "thai": "เร็วเข้า",
+     "english": "hurry up! / come on, quick!",
+     "words": [
+      "เร็ว",
+      "เข้า"
+     ]
+    },
+    {
+     "thai": "พอได้แล้ว",
+     "english": "that's enough!",
+     "words": [
+      "พอ",
+      "ได้",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ถอยไป",
+     "english": "back off! / stand back!",
+     "words": [
+      "ถอย",
+      "ไป"
+     ]
+    },
+    {
+     "thai": "อย่าขยับ",
+     "english": "don't move!",
+     "words": [
+      "อย่า",
+      "ขยับ"
+     ]
+    },
+    {
+     "thai": "หมอบลง",
+     "english": "get down!",
+     "words": [
+      "หมอบ",
+      "ลง"
+     ]
+    },
+    {
+     "thai": "ยกมือขึ้น",
+     "english": "hands up!",
+     "words": [
+      "ยกมือ",
+      "ขึ้น"
+     ]
+    },
+    {
+     "thai": "ไม่อยากจะเชื่อเลย",
+     "english": "I can't believe it",
+     "words": [
+      "ไม่",
+      "อยาก",
+      "จะ",
+      "เชื่อ",
+      "เลย"
+     ],
+     "note": "Lit. I don't even want to believe it."
+    },
+    {
+     "thai": "เชื่อฉัน",
+     "english": "trust me",
+     "words": [
+      "เชื่อ",
+      "ฉัน"
+     ]
+    },
+    {
+     "thai": "ไม่ต้องกังวล",
+     "english": "don't worry",
+     "words": [
+      "ไม่ต้อง",
+      "กังวล"
+     ]
+    },
+    {
+     "thai": "ความเดิมตอนที่แล้ว",
+     "english": "previously on…",
+     "words": [
+      "ความ::a matter, an affair",
+      "เดิม",
+      "ตอน",
+      "ที่",
+      "แล้ว"
+     ],
+     "note": "How a dubbed series opens its recap. Lit. the story of the last episode."
+    },
+    {
+     "thai": "มันจบแล้ว",
+     "english": "it's over",
+     "words": [
+      "มัน",
+      "จบ",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ปล่อยฉัน",
+     "english": "let me go!",
+     "words": [
+      "ปล่อย",
+      "ฉัน"
+     ]
+    },
+    {
+     "thai": "ตามฉันมา",
+     "english": "follow me",
+     "words": [
+      "ตาม",
+      "ฉัน",
+      "มา"
+     ]
+    },
+    {
+     "thai": "เราต้องคุยกัน",
+     "english": "we need to talk",
+     "words": [
+      "เรา",
+      "ต้อง",
+      "คุยกัน"
+     ]
+    },
+    {
+     "thai": "ไม่ใช่ตอนนี้",
+     "english": "not now",
+     "words": [
+      "ไม่",
+      "ใช่",
+      "ตอนนี้"
+     ]
+    },
+    {
+     "thai": "จากนี้ไป",
+     "english": "from now on",
+     "words": [
+      "จาก",
+      "นี้",
+      "ไป"
+     ]
+    },
+    {
+     "thai": "อยู่นี่เอง",
+     "english": "there you are! / so this is where it was",
+     "words": [
+      "อยู่",
+      "นี่เอง"
+     ]
+    },
+    {
+     "thai": "ฉันสัญญา",
+     "english": "I promise",
+     "words": [
+      "ฉัน",
+      "สัญญา"
+     ]
+    },
+    {
+     "thai": "ได้โปรด",
+     "english": "please, I beg you",
+     "words": [
+      "ได้",
+      "โปรด"
+     ],
+     "note": "Pleading. Everyday Thai says ขอร้อง or นะ."
+    },
+    {
+     "thai": "ช่วยฉันด้วย",
+     "english": "help me!",
+     "words": [
+      "ช่วย",
+      "ฉัน",
+      "ด้วย"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spoken-film-comebacks",
+   "category": "Spoken Thai",
+   "group": "Film & TV Talk",
+   "name": "Film Talk: Questions & Comebacks",
+   "description": "Dubbing's questions and answers, as the subtitles have them.",
+   "cards": [
+    {
+     "thai": "นี่มันอะไรกัน",
+     "english": "what is going on here?",
+     "words": [
+      "นี่",
+      "มัน",
+      "อะไร",
+      "กัน"
+     ]
+    },
+    {
+     "thai": "หมายความว่ายังไง",
+     "english": "what do you mean?",
+     "words": [
+      "หมายความว่า",
+      "ยังไง"
+     ]
+    },
+    {
+     "thai": "คุณมาทำอะไรที่นี่",
+     "english": "what are you doing here?",
+     "words": [
+      "คุณ",
+      "มา",
+      "ทำ",
+      "อะไร",
+      "ที่นี่"
+     ]
+    },
+    {
+     "thai": "คุณเป็นใคร",
+     "english": "who are you?",
+     "words": [
+      "คุณ",
+      "เป็น",
+      "ใคร"
+     ]
+    },
+    {
+     "thai": "คุณต้องการอะไร",
+     "english": "what do you want?",
+     "words": [
+      "คุณ",
+      "ต้องการ",
+      "อะไร"
+     ]
+    },
+    {
+     "thai": "คุณรู้ได้ยังไง",
+     "english": "how do you know?",
+     "words": [
+      "คุณ",
+      "รู้",
+      "ได้",
+      "ยังไง"
+     ]
+    },
+    {
+     "thai": "จำได้ไหม",
+     "english": "do you remember?",
+     "words": [
+      "จำ",
+      "ได้ไหม"
+     ]
+    },
+    {
+     "thai": "รู้อะไรไหม",
+     "english": "you know what?",
+     "words": [
+      "รู้",
+      "อะไร",
+      "ไหม"
+     ]
+    },
+    {
+     "thai": "เป็นอะไรไป",
+     "english": "what's wrong? / what's the matter with you?",
+     "words": [
+      "เป็น",
+      "อะไร",
+      "ไป"
+     ]
+    },
+    {
+     "thai": "เพื่ออะไร",
+     "english": "what for?",
+     "words": [
+      "เพื่อ",
+      "อะไร"
+     ]
+    },
+    {
+     "thai": "คุณพูดถูก",
+     "english": "you're right",
+     "words": [
+      "คุณ",
+      "พูด",
+      "ถูก"
+     ]
+    },
+    {
+     "thai": "ไม่จริง",
+     "english": "it's not true! / no!",
+     "words": [
+      "ไม่",
+      "จริง"
+     ]
+    },
+    {
+     "thai": "ไม่ใช่อย่างนั้น",
+     "english": "it's not like that",
+     "words": [
+      "ไม่",
+      "ใช่",
+      "อย่างนั้น"
+     ]
+    },
+    {
+     "thai": "ฉันทำไม่ได้",
+     "english": "I can't do it",
+     "words": [
+      "ฉัน",
+      "ทำ",
+      "ไม่",
+      "ได้"
+     ]
+    },
+    {
+     "thai": "ฉันไม่เป็นไร",
+     "english": "I'm all right / I'm fine",
+     "words": [
+      "ฉัน",
+      "ไม่เป็นไร"
+     ]
+    },
+    {
+     "thai": "ฉันก็เหมือนกัน",
+     "english": "me too / same here",
+     "words": [
+      "ฉัน",
+      "ก็",
+      "เหมือนกัน"
+     ]
+    },
+    {
+     "thai": "ฉันเข้าใจแล้ว",
+     "english": "I understand now / got it",
+     "words": [
+      "ฉัน",
+      "เข้าใจ",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ฟังฉันนะ",
+     "english": "listen to me",
+     "words": [
+      "ฟัง",
+      "ฉัน",
+      "นะ"
+     ]
+    },
+    {
+     "thai": "ฉันต้องไปแล้ว",
+     "english": "I have to go",
+     "words": [
+      "ฉัน",
+      "ต้อง",
+      "ไป",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "ยังไงก็ตาม",
+     "english": "anyway / however",
+     "words": [
+      "ยังไง",
+      "ก็ตาม"
+     ]
+    },
+    {
+     "thai": "อีกอย่าง",
+     "english": "besides / and another thing",
+     "words": [
+      "อีก",
+      "อย่าง"
+     ]
+    },
+    {
+     "thai": "ลูกรัก",
+     "english": "my darling child",
+     "words": [
+      "ลูก",
+      "รัก"
+     ],
+     "note": "A parent to a child, in dubbing especially."
+    },
+    {
+     "thai": "ไอ้หนู",
+     "english": "kid / sonny",
+     "words": [
+      "ไอ้",
+      "หนู"
+     ],
+     "note": "To a boy; สาวน้อย to a girl."
+    },
+    {
+     "thai": "สาวน้อย",
+     "english": "young lady / little girl",
+     "words": [
+      "สาว",
+      "น้อย"
+     ]
+    }
+   ]
+  }
+ ]
+}
