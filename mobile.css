@@ -339,6 +339,16 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
    all's em-sized on Words, so they parted at Largest. 18px at 16px, as before at Normal. */
 :is(.wordlist-select, .wordlist-add-all, .read-aloud, .list-actions .ghost) :is(.list-action-icon, .review-icon, .speaker-icon),
 .reading-bar-right .list-actions > .story-add-all .list-action-icon { width: 1.125em; height: 1.125em; flex: none; }
+/* Select into list and Add all to list wrap to two lines when they don't fit, as Vocabulary's do (the
+   user, 2026-12-04: "how about letting the text wrap like it does on the same buttons in the vocab
+   section"), not squeezed or cut on one. */
+:is(.wordlist-select, .wordlist-add-all, .list-actions .ghost) { white-space: normal; text-align: center; line-height: 1.2; }
+/* Words' and Phrases' two laid out as Stories': the icon at the left, the words centred beside it, and
+   the pair one height when one wraps. (Add all's All in list keeps its own grid.) */
+.wordlist-bar-right > :is(#wordlist-select, #wordlist-add-all:not(.all-in)) { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; white-space: normal; }
+/* Vocabulary's own (Phrases from your words: Select into, Add all, Done; its switch) with Text size too. */
+:is(.vocab-phrase-add, .vocab-phrase-sort, .vocab-phrase-done) { font-size: calc(16px * var(--fs, 1)); }
+.vocab-phrase-kinds .seg-btn { font-size: calc(15px * var(--fs, 1)); }
 /* The dialogs' fixed text, with Text size too (2026-12-04, the user: "do the same for the dialogs too"):
    the word dialog's I know this word, the topic picker's Topics / Lists, a card's 1 / 25 (to 16px,
    in its 28px badge), and a confirm's buttons and Change; its buttons wrap to a second row if three

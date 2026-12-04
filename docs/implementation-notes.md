@@ -8211,6 +8211,14 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
   It gave the topic picker its room back: at Largest, 390 wide, Words' shows 172px of its topic
   (142 with Flashcards), the Alphabet's all of Consonants. The switch labels keep their 14px cap:
   without it (16.25px) Consonants was cut again.
+- **Select into list and Add all to list wrap** (the same day, the user: "'Select into list' is too long…
+  how about letting the text wrap like it does on the same buttons in the vocab section"). They were
+  `nowrap`; on a phone they now wrap to two lines when they don't fit, the icon at the left and the
+  words centred, as Vocabulary's and Stories' (Words' and Phrases' made inline-flex for it, and the
+  pair stretched to one height; Add all's All in list keeps its grid). At Largest, 390 wide, Select
+  into list wraps on Words, Phrases, Stories and Classifiers, and Stories' and Classifiers' Add all
+  too. Checked with `learnthai-shots-out/wrap_btn_probe.py`, also forced to --fs 1.6: nothing spills.
+  Vocabulary's Phrases from your words buttons and switch follow Text size now too (16 and 15px).
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 
