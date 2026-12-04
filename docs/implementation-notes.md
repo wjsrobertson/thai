@@ -8219,6 +8219,15 @@ menu text the same size?" Neither menu followed Text size (mobile.css); now both
   into list wraps on Words, Phrases, Stories and Classifiers, and Stories' and Classifiers' Add all
   too. Checked with `learnthai-shots-out/wrap_btn_probe.py`, also forced to --fs 1.6: nothing spills.
   Vocabulary's Phrases from your words buttons and switch follow Text size now too (16 and 15px).
+- **Vocabulary's pages' heads and switches** (the same day, the user: "Vocab section text seems small… make
+  the '< Done' button and small title use the same back icon and title size as the Settings page does,
+  but allow word wrap… make the 'All words known' text bigger"). Phrases from your words, Stories from
+  your words and a run: ‹ Done is Settings' round back button (`.modal-back`, labelled Done), the
+  title a dialog's h2 (18px × Text size, bold) and wrapping, a run's count with Text size. The
+  switches (All words known / One word short / Two words short; Ready / Almost) are 16px × Text size,
+  as the buttons under them, the count on its own line (`.seg-kind-name`, `.seg-kind-count`), 4px a
+  side so Two words short takes two lines, not three, at Largest. The rest of the section already
+  followed Text size (`learnthai-shots-out/vocab_text_probe.py`, with 400 words known).
 
 ## Phone tab bar (2026-10-12, experiment, branch `2026-10-12-bottom-tabs`)
 

@@ -348,7 +348,9 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .wordlist-bar-right > :is(#wordlist-select, #wordlist-add-all:not(.all-in)) { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; white-space: normal; }
 /* Vocabulary's own (Phrases from your words: Select into, Add all, Done; its switch) with Text size too. */
 :is(.vocab-phrase-add, .vocab-phrase-sort, .vocab-phrase-done) { font-size: calc(16px * var(--fs, 1)); }
-.vocab-phrase-kinds .seg-btn { font-size: calc(15px * var(--fs, 1)); }
+/* Its switch as big as the buttons under it, the count on its own line (2026-12-04, the user's call). */
+.vocab-phrase-kinds .seg-btn { padding: 8px 4px; font-size: calc(16px * var(--fs, 1)); line-height: 1.2; } /* 4px a side: Two words short in two lines, not three, at Largest */
+.vocab-run-count { font-size: calc(16px * var(--fs, 1)); }
 /* The dialogs' fixed text, with Text size too (2026-12-04, the user: "do the same for the dialogs too"):
    the word dialog's I know this word, the topic picker's Topics / Lists, a card's 1 / 25 (to 16px,
    in its 28px badge), and a confirm's buttons and Change; its buttons wrap to a second row if three

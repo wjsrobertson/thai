@@ -12686,7 +12686,9 @@ function renderVocabPhrases() {
     b.setAttribute('aria-checked', String(k === kind));
     // Three halves (2026-11-29): the full wording kept, wrapping on a phone (the user's call: "if the text
     // wraps on the buttons, fine").
-    b.textContent = `${PHRASE_KIND_NAMES[k]} · ${fmtCount(vocabPhraseList(k, sets).length)}`;
+    // The count on a line of its own (2026-12-04, the user: "make the 'All words known' text bigger"):
+    // "All words known · 281" broke over three lines anywhere at Largest.
+    b.replaceChildren(popEl('span', 'seg-kind-name', PHRASE_KIND_NAMES[k]), popEl('span', 'seg-kind-count', fmtCount(vocabPhraseList(k, sets).length)));
   });
   els.vocabPhraseHelp.textContent = kind === 'known'
     ? 'Phrases made only of words you know. Tap one for its words, tones and stories.'
@@ -13002,7 +13004,7 @@ function renderVocabStories() {
   els.vocabStoryKinds.forEach((b) => {
     const k = b.dataset.storyKind;
     b.setAttribute('aria-checked', String(k === kind));
-    b.textContent = `${k === 'ready' ? 'Ready' : 'Almost'} · ${fmtCount(vocabStoryList(k, sets).length)}`;
+    b.replaceChildren(popEl('span', 'seg-kind-name', k === 'ready' ? 'Ready' : 'Almost'), popEl('span', 'seg-kind-count', fmtCount(vocabStoryList(k, sets).length))); // as Phrases' (2026-12-04)
   });
   els.vocabStoryHelp.textContent = kind === 'ready'
     ? 'Stories where you know every word, or all but one. Tap a new word to see it, and if you know it, say so there.'
