@@ -78075,6 +78075,36 @@
       ]
     },
     {
+      "id": "cul-idioms-life",
+      "category": "Culture & Values",
+      "group": "Language & Literature",
+      "name": "Idioms & Expressions: ชีวิต (Life)",
+      "description": "Everyday phrases, sayings and slang built on ชีวิต.",
+      "phrases": true,
+      "cards": [
+        { "thai": "ใช้ชีวิต", "translit": "chái chii-wít", "english": "to live (your life)", "note": "Lit. use life. ใช้ชีวิตให้คุ้ม = live life to the full.", "words": ["ใช้::to use", "ชีวิต::life"] },
+        { "thai": "ชีวิตประจำวัน", "translit": "chii-wít prà-jam-wan", "english": "daily life", "words": ["ชีวิต::life", "ประจำ::regular; assigned to", "วัน::day"] },
+        { "thai": "ตลอดชีวิต", "translit": "tà-lɔ̀ɔt chii-wít", "english": "all your life, lifelong", "words": ["ตลอด::always / throughout / all the time", "ชีวิต::life"] },
+        { "thai": "ทั้งชีวิต", "translit": "tháng chii-wít", "english": "your whole life", "words": ["ทั้ง::both / all / entire", "ชีวิต::life"] },
+        { "thai": "ชีวิตนี้", "translit": "chii-wít níi", "english": "this life, in my lifetime", "words": ["ชีวิต::life", "นี้::this (after a noun)"] },
+        { "thai": "ชีวิตจริง", "translit": "chii-wít jing", "english": "real life", "words": ["ชีวิต::life", "จริง::true / real"] },
+        { "thai": "ชีวิตใหม่", "translit": "chii-wít mài", "english": "a new life", "note": "เริ่มต้นชีวิตใหม่ = to start a new life.", "words": ["ชีวิต::life", "ใหม่::new / again"] },
+        { "thai": "เปลี่ยนชีวิต", "translit": "plìan chii-wít", "english": "to change your life; life-changing", "words": ["เปลี่ยน::to change", "ชีวิต::life"] },
+        { "thai": "พลิกชีวิต", "translit": "phlík chii-wít", "english": "to turn your life around", "note": "Lit. flip life over.", "words": ["พลิก::to flip, turn over", "ชีวิต::life"] },
+        { "thai": "เอาชีวิตรอด", "translit": "ao chii-wít rɔ̂ɔt", "english": "to survive, get by", "words": ["เอา::to take / want (a thing)", "ชีวิต::life", "รอด::to survive, get through"] },
+        { "thai": "เสี่ยงชีวิต", "translit": "sìang chii-wít", "english": "to risk your life", "words": ["เสี่ยง::to risk; risky", "ชีวิต::life"] },
+        { "thai": "ช่วยชีวิต", "translit": "chûai chii-wít", "english": "to save a life", "words": ["ช่วย::to help / please (do)", "ชีวิต::life"] },
+        { "thai": "ชีวิตชีวา", "translit": "chii-wít chii-waa", "english": "liveliness, vibrancy", "note": "มีชีวิตชีวา = lively, full of life. ชีวา is an old word for life." },
+        { "thai": "ชีวิตไม่สิ้น ต้องดิ้นต่อไป", "translit": "chii-wít mâi sîn tɔ̂ng dîn tɔ̀ɔ-pai", "english": "while there's life, keep fighting", "note": "Lit. \"life not over, keep thrashing on\". It rhymes: สิ้น, ดิ้น.", "words": ["ชีวิต::life", "ไม่::not / no", "สิ้น::to end, run out; to die (formal)", "ต้อง::must / have to", "ดิ้น::to wriggle, thrash", "ต่อไป::next / from now on"] },
+        { "thai": "ชีวิตต้องสู้", "translit": "chii-wít tɔ̂ng sûu", "english": "life's a fight: keep going", "note": "A ลูกทุ่ง staple.", "words": ["ชีวิต::life", "ต้อง::must / have to", "สู้::to fight / face up to"] },
+        { "thai": "ชีวิตคือละคร", "translit": "chii-wít khʉʉ lá-khɔɔn", "english": "life is a drama", "note": "Said of ups and downs fit for a TV soap.", "words": ["ชีวิต::life", "คือ::is / namely / I mean", "ละคร::TV drama / play"] },
+        { "thai": "ชีวิตแขวนอยู่บนเส้นด้าย", "translit": "chii-wít khwɛ̌ɛn yùu bon sên-dâai", "english": "life hanging by a thread", "note": "Headlines' phrase for grave danger; also a job or a career in doubt.", "words": ["ชีวิต::life", "แขวน::to hang / wear (an amulet)", "อยู่::to be at / stay / live", "บน::on / on top of / above", "เส้น::noodle / line / strand", "ด้าย::thread"] },
+        { "thai": "ชีวิตติดลบ", "translit": "chii-wít tìt-lóp", "english": "life in the red: broke, or going badly", "note": "Lit. life stuck in the minus. Usually debt.", "words": ["ชีวิต::life", "ติด::to stick / be stuck / hooked", "ลบ::minus / to subtract"] },
+        { "thai": "ชีวิตรันทด", "translit": "chii-wít ran-thót", "english": "a wretched, hard-luck life", "note": "The news's word for hardship stories; said jokingly of a bad day." },
+        { "thai": "ชีวิตดี๊ดี", "translit": "chii-wít díi-dii", "english": "life is sooo good", "note": "ดี said twice, the first stretched high (ดี๊). Cheerful, or showing off." }
+      ]
+    },
+    {
       "id": "idiom-words-wisdom-people",
       "category": "Culture & Values",
       "group": "Language & Literature",

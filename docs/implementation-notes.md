@@ -779,6 +779,12 @@ Script: scratchpad `decks/merge15.py`.
   was left out: no source confirmed it as a set phrase. Then ซึ้งใจ and จริงใจ (the user heard
   "sing-jai" in a song), as words in ใจ Words: Feelings (the love-song topics were full) and in
   two lines: รักจริงใจ, ซึ้งใจในความรักที่เธอให้.
+- **ชีวิต (Life)** (2026-12-04, the user: "I don't see any in the app but assume there must be"):
+  `cul-idioms-life`, phrases, with the other idioms (Culture & Values → Language & Literature). 20
+  cards: everyday phrases (ใช้ชีวิต, ชีวิตประจำวัน, เอาชีวิตรอด…), sayings (ชีวิตไม่สิ้น ต้องดิ้นต่อไป,
+  ชีวิตต้องสู้, ชีวิตคือละคร, ชีวิตแขวนอยู่บนเส้นด้าย) and slang (ชีวิตติดลบ, ชีวิตรันทด, ชีวิตดี๊ดี),
+  each searched first (GotoKnow, Pantip, Thairath, Khaosod). The saying is ชีวิตคือละคร, not
+  เหมือนละคร. ชีวิตชีวา, ชีวิตรันทด and ชีวิตดี๊ดี have no `words`: ชีวา, รันทด and ดี๊ดี have no card.
 
 ## Views
 
