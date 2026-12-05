@@ -216,6 +216,7 @@ const els = {
   setSpelling: document.getElementById('setting-spelling'),
   setTheme: document.getElementById('setting-theme'),
   setThaiFont: document.getElementById('setting-thai-font'),
+  setLayout: document.getElementById('setting-layout'),
   themeColorMeta: document.querySelector('meta[name="theme-color"]'),
   setTextSize: document.getElementById('setting-text-size'),
   setWordlistFirst: document.getElementById('setting-wordlist-first'),
@@ -356,6 +357,7 @@ const DEFAULT_SETTINGS = {
   thaiSpeed: 0.7,                 // playback speed multiplier for Thai audio (samples and TTS), 0.5–1 (1 until 2026-10-18)
   theme: 'dark',                  // Settings → Theme: dark | charcoal | light | night | black
   thaiFont: 'looped',             // Settings → Display → Thai font: 'looped' (Noto Looped Thai) | 'loopless' (Noto Sans Thai)
+  layout: 'auto',                 // Settings → Display → Layout: 'auto' (by width) | 'mobile' | 'desktop' (applyLayout)
   spellingStyle: 'vowels',        // the spell-aloud buttons: 'vowels' (names, vowels whole) | 'letters' (names, as written) | 'school' (sounds)
   textSize: 1,                    // -2..2 steps (see TEXT_SCALES); Larger by default (0 until 2026-10-18)
   offlineAudio: false,            // user chose "Download all audio": keep every clip cached
@@ -1091,7 +1093,14 @@ function fitCardText() {
 // the screen's height, growing with the text size: at Larger and Largest the buttons went under the
 // tab bar, and on an iPhone SE in Safari even at Default. The text then fits the card (fitText,
 // fitBack). Below CARD_MIN_H the page scrolls instead.
-const PHONE_LAYOUT = matchMedia('(max-width: 600px)'); // as mobile.css's <link media>
+// Whether the phone's layout is showing: Settings → Display → Layout (2026-12-05, the user's request),
+// Auto being the width, as mobile.css's <link media>. A 'change' when either moves (applyLayout).
+const PHONE_WIDTH = matchMedia('(max-width: 600px)');
+let layoutPref = 'auto';
+const PHONE_LAYOUT = new (class extends EventTarget {
+  get matches() { return layoutPref === 'auto' ? PHONE_WIDTH.matches : layoutPref === 'mobile'; }
+})();
+PHONE_WIDTH.addEventListener('change', () => { if (layoutPref === 'auto') PHONE_LAYOUT.dispatchEvent(new Event('change')); });
 const CARD_MIN_H = 240; // the 72px corner buttons, top and bottom, and a line of text between
 const CARD_MIN_H_TYPING = 200; // Type, a phone's keyboard up: the corners close in on the word
 let typingFrom = 0; // the visible height when Type's box took the focus, before the keyboard came
@@ -4506,6 +4515,20 @@ function applyThaiFont() {
   else delete document.documentElement.dataset.thaiFont;
 }
 
+// The layout (Settings → Display → Layout): index.html's setLayout rewrites the stylesheets' width
+// tests, applied there before first paint too; PHONE_LAYOUT follows, and a 'change' lets what differs
+// between the two (More's rows, Stories' buttons, the cards' height) redo itself.
+function applyLayout() {
+  const mode = ['mobile', 'desktop'].includes(getSettings().layout) ? getSettings().layout : 'auto';
+  const was = PHONE_LAYOUT.matches;
+  layoutPref = mode;
+  window.setLayout?.(mode);
+  if (PHONE_LAYOUT.matches !== was) {
+    PHONE_LAYOUT.dispatchEvent(new Event('change'));
+    window.dispatchEvent(new Event('resize'));
+  }
+}
+
 function renderSettings() {
   renderSyncRow();
   renderTopicBoxes();
@@ -4527,6 +4550,7 @@ function renderSettings() {
   els.setSpelling.value = s.spellingStyle;
   els.setTheme.value = THEMES.includes(s.theme) ? s.theme : 'dark';
   els.setThaiFont.value = s.thaiFont === 'loopless' ? 'loopless' : 'looped';
+  els.setLayout.value = ['mobile', 'desktop'].includes(s.layout) ? s.layout : 'auto';
   els.setTextSize.value = String(s.textSize);
   els.setWordlistFirst.value = s.wordlistFirst;
   els.setListOrder.value = s.listOrder === 'oldest' ? 'oldest' : 'newest';
@@ -4689,6 +4713,10 @@ function bindSettings() {
   els.setThaiFont.addEventListener('change', () => {
     setSettings({ thaiFont: els.setThaiFont.value });
     applyThaiFont();
+  });
+  els.setLayout.addEventListener('change', () => {
+    setSettings({ layout: els.setLayout.value });
+    applyLayout();
   });
   els.setTheme.addEventListener('change', () => {
     setSettings({ theme: els.setTheme.value });
@@ -9649,6 +9677,7 @@ async function resetSettings() {
   applyTextSize();
   applyTheme();
   applyThaiFont();
+  applyLayout();
   applyMute();
   renderSettings();
   renderSpelling();
@@ -16039,6 +16068,7 @@ async function init() {
   applyTextSize(); // before anything renders, so the text never jumps size
   applyTheme();
   applyThaiFont();
+  applyLayout();
   applyMute();
   try {
     [allDecks, sampleFiles] = await Promise.all([loadDecks(), loadAudioManifest(), loadCardHistory()]);

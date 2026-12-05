@@ -10349,6 +10349,27 @@ protocol, using a tiny stdlib WebSocket client because Node 18 has no WebSocket.
     - **Checked** against all 5,787 Thai strings: everything fits at full size at 390px and on
       desktop. On a 375×667 iPhone SE, การเปลี่ยนแปลงสภาพภูมิอากาศ shrinks to 43px.
 
+### Layout: Auto, Mobile or Desktop (2026-12-05)
+
+The user asked for "a display option… auto/phone/desktop view", named Auto / Mobile / Desktop (Settings →
+Display → Layout, `settings.layout`, default `auto`). Auto is unchanged: the phone layout up to 600 wide.
+
+- **How:** the 600px test lives in mobile.css's `<link media>`, styles.css's `@media (max-width: 600px)` and
+  `(min-width: 601px)` blocks, and app.js `PHONE_LAYOUT`. An inline script after the stylesheets in
+  index.html (`window.setLayout`) rewrites the link's media and those blocks' media text to `all` / `not all`
+  (or back), before the first paint: inline scripts wait for the stylesheets above them. The head script
+  reads the saved choice (`window.LAYOUT_PREF`). Other width queries (340, 360, 760, 900, 1000) are left to
+  the real width. A new phone/desktop block in styles.css must use exactly `(max-width: 600px)` or
+  `(min-width: 601px)` to follow the setting.
+- **app.js:** `PHONE_LAYOUT` is an EventTarget whose `matches` is the setting, or `PHONE_WIDTH` on Auto;
+  `applyLayout()` (at start, on the setting, after Reset) fires its `change` and a window `resize`, so
+  More's rows, Stories' buttons and the cards' height redo themselves.
+- **Mobile on a wide screen** is full width; the user's call: try it first, a narrower centred column can
+  follow if wanted.
+- **Desktop on a phone** is cramped (the word table runs off the side) and isn't laid out for it. The top
+  bar wraps then (`:root[data-layout="desktop"] .topbar`), so ⚙, and the way back to Auto, stays on screen.
+- Probe: learnthai-shots-out/layout_probe.py (each mode at 390 and 1280, on load and live).
+
 ## Offline & install (2026-10-04)
 
 The app installs to the home screen and works offline. It needs HTTPS (or `localhost`), so it

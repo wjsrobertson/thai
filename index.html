@@ -21,6 +21,8 @@
         if (settings.thaiFont === 'loopless') document.documentElement.dataset.thaiFont = 'loopless';
         // And Mute's crossed-out speakers (Settings → Audio → Mute; app.js applyMute()).
         if (settings.muted === true) document.documentElement.setAttribute('data-muted', '');
+        // And the layout (Settings → Display → Layout; the script after the stylesheets applies it).
+        if (settings.layout === 'mobile' || settings.layout === 'desktop') window.LAYOUT_PREF = settings.layout;
       } catch (e) { /* no saved settings: the default dark theme and looped font */ }
     })();
   </script>
@@ -31,7 +33,34 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="preload" href="fonts/NotoLoopedThai-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="mobile.css" media="(max-width: 600px)" />
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 600px)" id="mobile-css" />
+  <script>
+    // Layout: Auto | Mobile | Desktop (Settings → Display, 2026-12-05, the user's request). Auto is the
+    // screen's width, as it always was: mobile up to 600 wide. Mobile or Desktop rewrites that width test
+    // wherever it is (mobile.css's media and styles.css's 600/601 blocks) to always or never, before the
+    // first paint (an inline script waits for the stylesheets above it). app.js calls it again on a change
+    // (applyLayout); its PHONE_LAYOUT follows the same setting. No narrower page on a wide screen in Mobile:
+    // the user's call, to try it first.
+    (function () {
+      var link = document.getElementById('mobile-css'), rules = [];
+      try {
+        var sheet = [].find.call(document.styleSheets, function (x) { return /\/styles\.css(\?|$)/.test(x.href || ''); });
+        [].forEach.call(sheet ? sheet.cssRules : [], function (r) {
+          if (r.media && /^\((max-width: 600px|min-width: 601px)\)$/.test(r.media.mediaText)) rules.push([r, r.media.mediaText]);
+        });
+      } catch (e) { /* no rules to rewrite: Auto's widths stand */ }
+      window.setLayout = function (mode) {
+        var force = mode === 'mobile' || mode === 'desktop';
+        rules.forEach(function (x) {
+          var phone = x[1].indexOf('max') >= 0;
+          x[0].media.mediaText = !force ? x[1] : (phone === (mode === 'mobile') ? 'all' : 'not all');
+        });
+        link.media = !force ? '(max-width: 600px)' : mode === 'mobile' ? 'all' : 'not all';
+        if (force) document.documentElement.dataset.layout = mode; else delete document.documentElement.dataset.layout;
+      };
+      if (window.LAYOUT_PREF) window.setLayout(window.LAYOUT_PREF);
+    })();
+  </script>
 </head>
 <body>
   <!-- On a phone, a bar of the page's colour across the very top (mobile.css), so iOS 26 doesn't fade the
@@ -573,6 +602,19 @@
                 <option value="loopless">Loopless (modern)</option>
               </select>
               <span class="setting-help">Looped is the style of books and signs, loopless of ads and screens. Worth reading both.</span>
+            </label>
+          </div>
+          <!-- Layout (2026-12-05, the user's request): Auto by the screen's width, or mobile's or desktop's
+               whatever the width (index.html's setLayout, app.js applyLayout). -->
+          <div class="setting-group" data-search="layout view mode mobile phone desktop computer wide narrow auto screen">
+            <label class="setting-row">
+              <span class="setting-label">Layout</span>
+              <select id="setting-layout">
+                <option value="auto">Auto</option>
+                <option value="mobile">Mobile</option>
+                <option value="desktop">Desktop</option>
+              </select>
+              <span class="setting-help">Auto picks by the screen's width: mobile up to 600 wide, desktop above.</span>
             </label>
           </div>
           <!-- Topics shown (2026-12-03, the user's call: some "may not want to see Swearing / Slang /
