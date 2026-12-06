@@ -319,6 +319,10 @@
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="consonants" aria-checked="true"><span class="alpha-set-text"><b>Consonants</b><span>The 44 letters, each with a picture</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="tones" aria-checked="false"><span class="alpha-set-text"><b>Tones</b><span>The five tones, the marks, and reading a syllable's tone</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <!-- Symbols and Digits (2026-12-06, the user's call, after asking what ๆ was: "it isn't in the alphabet
+             section"): ๆ ฯ ฯลฯ and the marks that aren't tone marks; the ten digits and numbers written in them. -->
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="symbols" aria-checked="false"><span class="alpha-set-text"><b>Symbols</b><span>The repeat and abbreviation signs, and the marks that aren't tone marks</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="digits" aria-checked="false"><span class="alpha-set-text"><b>Digits</b><span>Thai's own 0 to 9, and numbers written in them</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
       </div>
       <!-- The Topics section's three pages (2026-10-14, the user's calls: one section, named Topics, with
            List | Cards | Reading; it was "Study" for a day; its switch beside the topic button, as the
@@ -1232,6 +1236,7 @@
       <div class="dict-grid alpha-grid" id="alpha-grid"></div>
       <div class="alpha-vowels" id="alpha-vowels" hidden></div> <!-- renderVowelGrid: three sections -->
       <div class="alpha-tones" id="alpha-tones" hidden></div> <!-- renderTonesPage -->
+      <div class="alpha-glyphs" id="alpha-glyphs" hidden></div> <!-- renderGlyphGrid: Symbols, Digits -->
       <!-- Write (2026-10-14): trace a consonant on the pad, then Check (renderWrite, checkWrite). -->
       <div class="alpha-write" id="alpha-write" hidden>
         <div class="write-head">

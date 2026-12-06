@@ -61,6 +61,7 @@ const els = {
   alphaHint: document.getElementById('alpha-hint'),
   alphaVowels: document.getElementById('alpha-vowels'),
   alphaTones: document.getElementById('alpha-tones'),
+  alphaGlyphs: document.getElementById('alpha-glyphs'),
   alphaSetMenu: document.getElementById('alpha-set-menu'),
   alphaTop: document.querySelector('.alpha-top'),
   alphaWrite: document.getElementById('alpha-write'),
@@ -2589,7 +2590,17 @@ const ALPHA_SETS = {
   // Vowels Before a Final too (2026-11-10, the user's call: ั was on the page only inside อัว).
   vowels: { label: 'Vowels', topics: ['script-vowels', 'script-diphthongs', 'script-closed-vowels'], hint: 'Tap a vowel to hear it. Hold it for its details.' },
   tones: { label: 'Tones', topics: ['script-read-tone'], hint: 'Tap a tone or a mark to learn it, or a syllable in the chart to hear it.' },
+  // Symbols and Digits (2026-12-06, the user's call: ๆ "isn't in the alphabet section"). Symbols: Tone Marks
+  // & Symbols' cards but the four tone marks (Tones has them). Digits: Thai Numerals' cards written in
+  // digits (not its ๐–๙ overview); the ten, then the numbers (renderGlyphGrid's sections).
+  symbols: { label: 'Symbols', topics: ['script-marks'], has: (c) => /^(◌[็ั์]|ๆ|ฯ|ฯลฯ)$/.test(c.thai),
+    hint: 'Tap a symbol to hear its name. Hold it for its details.' },
+  digits: { label: 'Digits', topics: ['numbers-thai-numerals'], has: (c) => /^[๐-๙]/.test(c.thai) && !/^[๐-๙] [๐-๙]/.test(c.thai),
+    hint: 'Tap a digit or number to hear it. Hold it for its details.' },
 };
+// The sets drawn as plain tiles (renderGlyphGrid), and written by tracing only: the handwriting model
+// doesn't know ๆ or the digits (tools/train_writing.py's CLASSES).
+const GLYPH_SETS = new Set(['symbols', 'digits']);
 // Every letter's picture (images/letters/, SVG; all 44 since 2026-10-14). A letter without one would show none.
 const LETTER_PICS = {
   ก: 'chicken', ข: 'egg', ฃ: 'bottle', ค: 'buffalo', ฅ: 'person', ฆ: 'bell', ง: 'snake',
@@ -2649,7 +2660,7 @@ const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifi
 
 function buildAlphabet() {
   for (const [set, def] of Object.entries(ALPHA_SETS)) {
-    const cards = def.topics.flatMap((id) => state.decks.find((d) => d.id === id)?.cards || [])
+    const cards = def.topics.flatMap((id) => state.decks.find((d) => d.id === id)?.cards || []).filter(def.has || (() => true))
       .map((c) => ({ ...c, alpha: true, alphaSet: set, pic: set === 'consonants' ? LETTER_PICS[c.thai] || null : null }));
     const id = `alphabet:${set}`;
     const deck = { id, name: def.label, cards };
@@ -2808,7 +2819,7 @@ function renderAlphabet() {
   els.alphaWrite.hidden = !writing;
   els.alphaTop.hidden = writing;
   if (writing) {
-    for (const el of [els.alphaGrid, els.alphaVowels, els.alphaTones]) el.hidden = true;
+    for (const el of [els.alphaGrid, els.alphaVowels, els.alphaTones, els.alphaGlyphs]) el.hidden = true;
     renderWrite();
     // Arriving (a tab, the page switch, another set): its name or sound, as moving to it does (the
     // user's call, 2026-10-15). Only straight after a tap: not when the app opens on Write.
@@ -2823,6 +2834,8 @@ function renderAlphabet() {
   els.alphaGrid.hidden = set !== 'consonants';
   els.alphaVowels.hidden = set !== 'vowels';
   els.alphaTones.hidden = set !== 'tones';
+  els.alphaGlyphs.hidden = !GLYPH_SETS.has(set);
+  if (GLYPH_SETS.has(set) && els.alphaGlyphs.dataset.set !== set) renderGlyphGrid(set);
   if (set === 'vowels') {
     if (!els.alphaVowels.childElementCount) renderVowelGrid();
     markAlphaPart(set); // before sizing: the tiles shown
@@ -2958,7 +2971,7 @@ const surePct = (p) => ` · ${Math.round(p * 100)}%`;
 const TELL_APART = { band: 10, reach: 6, behind: 0.05, rival: 0.8 };
 const writeFont = (px) => `${px}px "Learn Thai Looped"`;
 const write = { strokes: [], drawing: false, result: null, back: [], shown: null }; // back: From memory's letters so far, for ‹; shown: the set and item drawn on (renderWrite)
-const writeMemory = () => getPreferences().writeMode === 'memory';
+const writeMemory = () => getPreferences().writeMode === 'memory' && !GLYPH_SETS.has(alphaSetNow()); // Symbols, Digits: Trace only
 // Consonants a learner mixes up by their look: the Look-alike Letters topic's groups (its board, read
 // from decks.json, so the topic stays the source) and these, which it doesn't have. The Alphabet's
 // Recognition offers them as the wrong answers (2026-12-02, the user's call: "too easy as-is", with
@@ -2984,9 +2997,12 @@ function writeItems() {
     return writeToneItems ||= (state.decks.find((d) => d.id === 'script-marks')?.cards || [])
       .filter((c) => /^◌[่้๊๋]$/.test(c.thai)).map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c })); // card: for its dialog
   }
+  // Symbols: a mark on the faint อ, as the tone marks; Digits: the ten (2026-12-06).
+  if (set === 'symbols') return alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
+  if (set === 'digits') return alphaSets.digits.cards.filter((c) => /^[๐-๙]$/.test(c.thai));
   return alphaPartCards('consonants');
 }
-const WRITE_INDEX_PREF = { consonants: 'writeIndex', vowels: 'writeVowelIndex', tones: 'writeToneIndex' };
+const WRITE_INDEX_PREF = { consonants: 'writeIndex', vowels: 'writeVowelIndex', tones: 'writeToneIndex', symbols: 'writeSymbolIndex', digits: 'writeDigitIndex' };
 const writeIndexPref = () => WRITE_INDEX_PREF[alphaSetNow()] || 'writeIndex';
 const writeIndex = () => Math.min(Math.max(getPreferences()[writeIndexPref()] | 0, 0), writeItems().length - 1);
 const writeCard = () => writeItems()[writeIndex()];
@@ -3398,7 +3414,10 @@ function renderWrite() {
     write.drawing = false;
     write.shown = shown;
   }
-  document.querySelectorAll('[data-write-mode]').forEach((b) => b.setAttribute('aria-checked', b.dataset.writeMode === (writeMemory() ? 'memory' : 'trace') ? 'true' : 'false'));
+  document.querySelectorAll('[data-write-mode]').forEach((b) => {
+    b.setAttribute('aria-checked', b.dataset.writeMode === (writeMemory() ? 'memory' : 'trace') ? 'true' : 'false');
+    b.disabled = b.dataset.writeMode === 'memory' && GLYPH_SETS.has(set); // no model for them (GLYPH_SETS)
+  });
   if (writeMemory()) writeModel().catch(() => {}); // ready by the first Check
   // The Letters page's line (alphaLineText), the user's call (2026-10-15): the letter, then its rows.
   // From memory names it without showing it: a consonant's picture in the letter's place; a vowel or
@@ -3424,7 +3443,8 @@ function renderWrite() {
   say.append(speakerIcon());
   say.addEventListener('click', () => speakerPress(say, cardSay(c)));
   const details = Object.assign(document.createElement('button'), { type: 'button', className: 'ghost alpha-line-more', textContent: 'Details ›' });
-  details.addEventListener('click', () => (set === 'vowels' ? showVowelPop(details, c) : set === 'tones' ? showMarkPop(details, c.card) : showLetterPop(details, c)));
+  details.addEventListener('click', () => (set === 'vowels' ? showVowelPop(details, c) : set === 'tones' ? showMarkPop(details, c.card)
+    : GLYPH_SETS.has(set) ? showWordPop(details, c.card || c) : showLetterPop(details, c)));
   els.writeName.replaceChildren(slot, words, details, say); // the speaker at the right, Details before it (the user's call)
   fillAlphaText(words, c, set);
   sizeWritePad();
@@ -3560,6 +3580,8 @@ function drawWritePad() {
       : memory ? 'Write the letter for this picture'
       : shape.head ? `Trace it, starting at the ${eink ? 'ring' : 'green dot'}`
       : alphaSetNow() === 'tones' ? 'Trace the tone mark'
+      : alphaSetNow() === 'symbols' ? (at >= 0 ? 'Trace the mark on the faint อ' : 'Trace the symbol')
+      : alphaSetNow() === 'digits' ? 'Trace the digit'
       : at >= 0 ? 'Trace the vowel round the faint อ'
       : alphaSetNow() === 'vowels' ? 'Trace the vowel' : 'Trace the letter';
   }
@@ -3735,6 +3757,34 @@ const markGlyph = (name) => {
   return markGlyphs.get(name) || { ตัวรึ: 'ฤ', ตัวรือ: 'ฤๅ' }[name] || '';
 };
 
+// Symbols' and Digits' tiles (2026-12-06): a section each of the ten digits and of numbers; Symbols one.
+// A tile says its name or number; held, or Details, the word dialog (as a Tones syllable's).
+function renderGlyphGrid(set) {
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const cards = alphaSets[set].cards;
+  const sections = set === 'digits'
+    ? [{ title: 'The ten digits', cards: cards.filter((c) => /^[๐-๙]$/.test(c.thai)) }, { title: 'Numbers', cards: cards.filter((c) => !/^[๐-๙]$/.test(c.thai)), wide: true }]
+    : [{ title: 'Symbols', cards }];
+  els.alphaGlyphs.dataset.set = set;
+  els.alphaGlyphs.replaceChildren(...sections.filter((x) => x.cards.length).map((x) => {
+    const section = el('section', 'vowel-section');
+    const grid = el('div', `dict-grid glyph-grid${x.wide ? ' wide' : ''}`);
+    grid.append(...x.cards.map((c) => {
+      const b = el('button', 'dict-letter letter-tile', c.thai);
+      b.type = 'button';
+      b.lang = 'th';
+      b.title = `${c.translit}: ${c.english}`;
+      b.dataset.say = cardSay(c); // lit while it plays (markSpeakers)
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => pickAlpha(els.alphaGlyphs, b, c, set, () => showWordPop(b, c)));
+      onLongPress(b, () => showWordPop(b, c));
+      return b;
+    }));
+    section.append(el('h3', 'vowel-head', x.title), grid);
+    return section;
+  }));
+}
+
 function renderVowelGrid() {
   const byThai = new Map(alphaSets.vowels.cards.map((c) => [c.thai, c]));
   const placed = new Set(VOWEL_GROUPS.flat());
@@ -3781,7 +3831,8 @@ function alphaLineText(c, set, short) {
     const what = rest.join(' — ');
     return what ? [span('alpha-line-row alpha-line-tr', sound), span('alpha-line-desc', trim(what))] : [c.english];
   }
-  if (set === 'tones') return [span('alpha-line-row', c.say || ''), span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', c.english)];
+  if (set === 'tones' || set === 'symbols') return [span('alpha-line-row', c.say || ''), span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', c.english)];
+  if (set === 'digits') return [span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', trim(c.english))];
   const name = CLASS_NAMES[letterFacts(c).cls];
   return [span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', trim(c.english)), ...(name ? [span(`alpha-line-row cls-${name}`, `${name} class`)] : [])];
 }
@@ -5583,7 +5634,7 @@ const GLYPH_TOPICS = {
 let glyphKinds = null; // card key -> sort
 function glyphKind(card) {
   if (/^[๐-๙][๐-๙\s,.]*$/.test(card.thai || '')) return 'digit';
-  if (card.alpha) return card.alphaSet === 'vowels' ? 'vowel' : card.alphaSet === 'consonants' ? 'letter' : null;
+  if (card.alpha) return { vowels: 'vowel', consonants: 'letter', symbols: 'mark' }[card.alphaSet] || null;
   if (!glyphKinds) {
     glyphKinds = new Map();
     for (const [kind, ids] of Object.entries(GLYPH_TOPICS)) {

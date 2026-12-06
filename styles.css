@@ -1859,8 +1859,8 @@ body { display: flex; flex-direction: column; }
 .vowel-rows.vowel-extras { display: flex; flex-wrap: wrap; }
 .alpha-vowels .vowel-rows .letter-tile { width: var(--tile-w, auto); min-width: 0; } /* over mobile.css's 64px: three pairs to a row */
 /* A tap hears it, a long press opens its dialog (onLongPress): no text selection or iOS callout. */
-:is(.alpha-vowels, .alpha-grid) .letter-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-:is(.alpha-vowels, .alpha-grid) .letter-tile[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+:is(.alpha-vowels, .alpha-grid, .alpha-glyphs) .letter-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+:is(.alpha-vowels, .alpha-grid, .alpha-glyphs) .letter-tile[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 /* The line above the consonants and vowels: the hint, then the one last tapped (pickAlpha), one
    height for both. */
 /* 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory
@@ -1878,7 +1878,11 @@ body { display: flex; flex-direction: column; }
 .alpha-line-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .alpha-vowels.tight .vowel-rows .letter-tile { padding-left: 2px; padding-right: 2px; }
 .alpha-vowels.shrunk .vowel-rows .letter-tile { font-size: var(--tile-fs); }
-.alpha-vowels[hidden], .alpha-tones[hidden], .alpha-top[hidden], .alpha-write[hidden], .write-mode[hidden] { display: none; }
+/* Symbols and Digits (2026-12-06): square tiles as the consonants'; Numbers' (๒๕๐ บาท, ๑๙.๓๐ น.) wider,
+   their text smaller, two or three to a row. */
+.glyph-grid.wide { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.glyph-grid.wide .dict-letter { aspect-ratio: auto; min-height: 64px; padding: 8px 10px; font-size: calc(26px * var(--fs, 1)); line-height: 1.3; }
+.alpha-glyphs[hidden], .alpha-vowels[hidden], .alpha-tones[hidden], .alpha-top[hidden], .alpha-write[hidden], .write-mode[hidden] { display: none; }
 /* Write: a letter to trace on a square pad (renderWrite). */
 .alpha-write { max-width: 440px; margin: 0 auto; }
 .write-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; } /* 12 px gaps, as Cards' */

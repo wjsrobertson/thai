@@ -4950,6 +4950,23 @@ look too much like clickable buttons and 'how it went' or 'next line' aren't the
   (`check_chev_probe.py`, 390 × 664): Listen's rule 0px, Next line › still ends at 577; Check › 48 tall,
   disabled till the tiles are placed; no script errors.
 
+## The Alphabet's Symbols and Digits sets (2026-12-06)
+
+The user asked what ๆ was ("it isn't in the alphabet section"), then: "add a Symbols set and a Digits set".
+
+- `ALPHA_SETS.symbols`: Tone Marks & Symbols' cards but the four tone marks (in Tones): ◌็ ◌ั ◌์ ๆ ฯ ฯลฯ.
+  `ALPHA_SETS.digits`: Thai Numerals' cards written in digits, not its ๐–๙ overview card: the ten, then
+  numbers (๑๐ … ๒๕๐ บาท, ๑๙.๓๐ น.). A set's `has` filters its topics' cards. Their progress is their own
+  (`abc:symbols:ๆ`, `abc:digits:๑`), as the other sets' is apart from the topics'.
+- Letters: `renderGlyphGrid` (#alpha-glyphs), square tiles; Digits' Numbers section wider tiles
+  (`.glyph-grid.wide`). A tap says it and fills the line (symbols as a tone mark's: Thai name,
+  transliteration, meaning; digits: transliteration, meaning); Details or a long press, the word dialog.
+- Write: Trace only (`GLYPH_SETS`; From memory disabled): the handwriting model doesn't know ๆ or the
+  digits. Symbols' marks are traced on the faint อ, as the tone marks.
+- Recognition: a symbol's wrong answers are symbols (glyphKind `mark`), a digit's digits.
+- Not yet: Progress's Alphabet card shows only Consonants and Vowels.
+- Probe: learnthai-shots-out/glyph_sets_probe.py.
+
 ## Recognition: wrong answers of the card's sort (2026-12-06)
 
 The user's screenshot: อื in Fading words with "fingernail / toenail" and "uppercut" as the other answers.
