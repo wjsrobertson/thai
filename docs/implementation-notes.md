@@ -4961,8 +4961,14 @@ The user asked what ๆ was ("it isn't in the alphabet section"), then: "add a S
 - Letters: `renderGlyphGrid` (#alpha-glyphs), square tiles; Digits' Numbers section wider tiles
   (`.glyph-grid.wide`). A tap says it and fills the line (symbols as a tone mark's: Thai name,
   transliteration, meaning; digits: transliteration, meaning); Details or a long press, the word dialog.
-- Write: Trace only (`GLYPH_SETS`; From memory disabled): the handwriting model doesn't know ๆ or the
-  digits. Symbols' marks are traced on the faint อ, as the tone marks.
+- Write: Symbols' marks are written on the faint อ, as the tone marks. From memory: Symbols but ๆ (the
+  user asked "are you sure the model doesn't understand the symbols?": it knows ◌็ ◌ั ◌์ ฯ of its 68, so
+  they're checked as the vowels' parts are; ฯ and ฯลฯ, with no carrier, part by part among the consonants
+  and ฤ ฦ ฯ). ๆ is left out From memory (writeItems). Digits are Trace only (`TRACE_ONLY_SETS`) until
+  the model learns them (below). Symbols' items are made once: checkWrite knows the item by identity, and
+  a fresh list each call made Check do nothing (found by the probe).
+- Probe: learnthai-shots-out/write_memory_probe.py [SET]: each item's guide read off the pad in Trace,
+  drawn back From memory and checked, then drawn as another item's shape (must fail).
 - Recognition: a symbol's wrong answers are symbols (glyphKind `mark`), a digit's digits.
 - Not yet: Progress's Alphabet card shows only Consonants and Vowels.
 - Probe: learnthai-shots-out/glyph_sets_probe.py.

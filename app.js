@@ -2598,8 +2598,7 @@ const ALPHA_SETS = {
   digits: { label: 'Digits', topics: ['numbers-thai-numerals'], has: (c) => /^[๐-๙]/.test(c.thai) && !/^[๐-๙] [๐-๙]/.test(c.thai),
     hint: 'Tap a digit or number to hear it. Hold it for its details.' },
 };
-// The sets drawn as plain tiles (renderGlyphGrid), and written by tracing only: the handwriting model
-// doesn't know ๆ or the digits (tools/train_writing.py's CLASSES).
+// The sets drawn as plain tiles (renderGlyphGrid). Which can be written From memory: TRACE_ONLY_SETS.
 const GLYPH_SETS = new Set(['symbols', 'digits']);
 // Every letter's picture (images/letters/, SVG; all 44 since 2026-10-14). A letter without one would show none.
 const LETTER_PICS = {
@@ -2971,7 +2970,10 @@ const surePct = (p) => ` · ${Math.round(p * 100)}%`;
 const TELL_APART = { band: 10, reach: 6, behind: 0.05, rival: 0.8 };
 const writeFont = (px) => `${px}px "Learn Thai Looped"`;
 const write = { strokes: [], drawing: false, result: null, back: [], shown: null }; // back: From memory's letters so far, for ‹; shown: the set and item drawn on (renderWrite)
-const writeMemory = () => getPreferences().writeMode === 'memory' && !GLYPH_SETS.has(alphaSetNow()); // Symbols, Digits: Trace only
+// From memory needs the handwriting model to know the item: not yet the digits, nor ๆ (writeItems leaves it
+// out From memory). Symbols' others it knows (2026-12-06: ◌็ ◌ั ◌์ ฯ, of its 68).
+const TRACE_ONLY_SETS = new Set(['digits']);
+const writeMemory = () => getPreferences().writeMode === 'memory' && !TRACE_ONLY_SETS.has(alphaSetNow());
 // Consonants a learner mixes up by their look: the Look-alike Letters topic's groups (its board, read
 // from decks.json, so the topic stays the source) and these, which it doesn't have. The Alphabet's
 // Recognition offers them as the wrong answers (2026-12-02, the user's call: "too easy as-is", with
@@ -2990,6 +2992,7 @@ const writeShapes = new Map(); // letter -> { target, band, count, head }
 // อ. Each set keeps its place (prefs).
 const WRITE_CARRIER = 'อ';
 let writeToneItems = null;
+let writeSymbolItems = null, writeSymbolItemsKnown = null;
 function writeItems() {
   const set = alphaSetNow();
   if (set === 'vowels') return alphaPartCards('vowels'); // the set's part (ALPHA_PARTS)
@@ -2998,7 +3001,12 @@ function writeItems() {
       .filter((c) => /^◌[่้๊๋]$/.test(c.thai)).map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c })); // card: for its dialog
   }
   // Symbols: a mark on the faint อ, as the tone marks; Digits: the ten (2026-12-06).
-  if (set === 'symbols') return alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
+  if (set === 'symbols') {
+    // Made once (as the tone marks'): checkWrite knows the item by identity. From memory without ๆ,
+    // which the model hasn't.
+    writeSymbolItems ||= alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
+    return getPreferences().writeMode === 'memory' ? (writeSymbolItemsKnown ||= writeSymbolItems.filter((c) => c.thai !== 'ๆ')) : writeSymbolItems;
+  }
   if (set === 'digits') return alphaSets.digits.cards.filter((c) => /^[๐-๙]$/.test(c.thai));
   return alphaPartCards('consonants');
 }
@@ -3318,17 +3326,25 @@ function checkParts(c, shape, model) {
   };
   const rule = writeCheck().part;
   let least = 1; // the least sure part, for the feedback
-  // ฤ and ฤๅ have no carrier: the first part read among the consonants and ฤ ฦ; ๅ, which the model
-  // doesn't know, only has to be there.
+  // ฤ ฤๅ ฯ ฯลฯ have no carrier: each part, left to right, read among the consonants and ฤ ฦ ฯ (ฯ and
+  // ฯลฯ since 2026-12-06, Symbols' From memory); ๅ, which the model doesn't know, only has to be there.
   if (!shape.carrierBox) {
     const groups = splitParts(write.strokes, parts.length);
-    const r = read(groups[0], [...model.letters].filter((ch) => alphaCards.some((a) => a.thai === ch) || 'ฤฦ'.includes(ch)).join(''));
-    const own = r.probs.get(parts[0].ch) || 0;
-    const first = r.best.ch === parts[0].ch;
-    const ok = rule.either ? first || own >= rule.whole : first && r.share(parts[0].ch) >= rule.place && own >= rule.whole;
-    if (!ok) return { pass: false, text: 'Not quite', detail: { own } };
-    if (groups.length < parts.length) return { pass: false, text: `Missing ${parts[1].ch} after`, detail: { own } };
-    return { pass: true, text: `✓ ${c.thai}${surePct(r.share(parts[0].ch))}`, detail: { own } };
+    const among = [...model.letters].filter((ch) => alphaCards.some((a) => a.thai === ch) || 'ฤฦฯ'.includes(ch)).join('');
+    let least = 1;
+    const detail = {};
+    for (const [k, p] of parts.entries()) {
+      if (!groups[k]) return { pass: false, text: `Missing ${p.ch}${k ? ' after' : ''}`, detail };
+      if (!model.letters.includes(p.ch)) continue;
+      const r = read(groups[k], among);
+      const own = r.probs.get(p.ch) || 0;
+      detail[`${k}${p.ch}`] = +own.toFixed(3);
+      const first = r.best.ch === p.ch;
+      const ok = rule.either ? first || own >= rule.whole : first && r.share(p.ch) >= rule.place && own >= rule.whole;
+      if (!ok) return { pass: false, text: parts.length > 1 ? `Not quite: the ${['first', 'second', 'third'][k] || 'last'} part should be ${p.ch}` : 'Not quite', detail };
+      least = Math.min(least, r.share(p.ch));
+    }
+    return { pass: true, text: `✓ ${c.thai}${surePct(least)}`, detail };
   }
   const bySlot = { before: [], above: [], below: [], after: [] };
   for (const part of joinTouching(write.strokes)) {
@@ -3416,7 +3432,7 @@ function renderWrite() {
   }
   document.querySelectorAll('[data-write-mode]').forEach((b) => {
     b.setAttribute('aria-checked', b.dataset.writeMode === (writeMemory() ? 'memory' : 'trace') ? 'true' : 'false');
-    b.disabled = b.dataset.writeMode === 'memory' && GLYPH_SETS.has(set); // no model for them (GLYPH_SETS)
+    b.disabled = b.dataset.writeMode === 'memory' && TRACE_ONLY_SETS.has(set); // no model for them yet
   });
   if (writeMemory()) writeModel().catch(() => {}); // ready by the first Check
   // The Letters page's line (alphaLineText), the user's call (2026-10-15): the letter, then its rows.
@@ -3577,6 +3593,7 @@ function drawWritePad() {
     els.writeFeedback.textContent = write.strokes.length ? ''
       : memory && alphaSetNow() === 'vowels' ? (at >= 0 ? 'Write this vowel round the faint อ' : 'Write this vowel')
       : memory && alphaSetNow() === 'tones' ? 'Write this tone mark on the faint อ'
+      : memory && alphaSetNow() === 'symbols' ? (at >= 0 ? 'Write this mark on the faint อ' : 'Write this symbol')
       : memory ? 'Write the letter for this picture'
       : shape.head ? `Trace it, starting at the ${eink ? 'ring' : 'green dot'}`
       : alphaSetNow() === 'tones' ? 'Trace the tone mark'
