@@ -7899,16 +7899,28 @@ function beginLine(run) {
 }
 
 // Meaning: the line's English and two others, from the run's other stories (else any), about as long,
-// a speaker's line against speakers' lines, so its shape doesn't give it away.
+// a speaker's line against speakers' lines, so its shape doesn't give it away. Too few of those in the
+// run's stories, any story's; still too few (a speaker's line, the rest narration), others' lines with
+// this line's speaker put in front. Till 2026-12-06 it stopped at the run's stories: in My stories, The
+// Nosy Auntie's "Auntie: What's your name?" had no others to show (the user's screenshot).
 function meaningOptions(run, d, line) {
   const speaker = (en) => /^[^":]{1,24}: /.test(en);
-  const pool = [];
-  const from = run.ids.filter((id) => id !== d.id).map(storyById);
-  for (const src of from.length >= 2 ? from : state.decks.filter((x) => x.passage && x.id !== d.id)) {
-    for (const l of src.passage) if (l.en && l.en.toLowerCase() !== line.en.toLowerCase() && speaker(l.en) === speaker(line.en)) pool.push(l.en);
+  const same = (en) => en.toLowerCase() === line.en.toLowerCase();
+  const others = run.ids.filter((id) => id !== d.id).map(storyById);
+  const everyStory = state.decks.filter((x) => x.passage && x.id !== d.id);
+  const near = (pool) => shuffled([...new Set(pool)]).slice(0, 60)
+    .sort((a, b) => Math.abs(a.length - line.en.length) - Math.abs(b.length - line.en.length));
+  const linesOf = (srcs) => srcs.flatMap((src) => src.passage.map((l) => l.en).filter((en) => en && !same(en)));
+  let wrong = [];
+  for (const srcs of [others.length >= 2 ? others : everyStory, everyStory]) {
+    wrong = near(linesOf(srcs).filter((en) => speaker(en) === speaker(line.en))).slice(0, 2);
+    if (wrong.length === 2) break;
   }
-  const near = shuffled([...new Set(pool)]).slice(0, 60).sort((a, b) => Math.abs(a.length - line.en.length) - Math.abs(b.length - line.en.length));
-  const wrong = near.slice(0, 2);
+  if (wrong.length < 2) {
+    const who = line.en.match(/^[^":]{1,24}: /)?.[0] || '';
+    const rest = linesOf(everyStory).map((en) => who + en.replace(/^[^":]{1,24}: /, '')).filter((en) => !same(en) && !wrong.includes(en));
+    wrong.push(...near(rest).slice(0, 2 - wrong.length));
+  }
   return shuffled([line.en, ...wrong]);
 }
 

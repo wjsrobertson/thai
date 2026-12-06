@@ -4950,6 +4950,15 @@ look too much like clickable buttons and 'how it went' or 'next line' aren't the
   (`check_chev_probe.py`, 390 × 664): Listen's rule 0px, Next line › still ends at 577; Check › 48 tall,
   disabled till the tiles are placed; no script errors.
 
+## Listen's Meaning: always three choices (2026-12-06)
+
+The user's screenshot: in My stories, The Nosy Auntie's "Auntie: What's your name?" was the only answer.
+`meaningOptions` took the wrong answers only from the run's other stories when it had two or more, and only
+lines of the same shape (a speaker's against speakers'). My stories' other seven were narration, so there
+were none. Now: the run's stories, then every story, then (still short) other lines with this line's
+speaker put in front ("Auntie: …"). Probe: learnthai-shots-out/listen_meaning_probe.py (that list, before
+and after).
+
 ## Progress's letter tiles: a lighter wash and a coloured edge (2026-12-02)
 
 The user: Young's tiles were "a shitty brown/yellow"; "make the Young tile colour less muddy".
