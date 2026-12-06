@@ -5570,6 +5570,42 @@ const TONE_MARKS_TL = { '\u0300': 'low', '\u0302': 'falling', '\u0301': 'high', 
 const toneOfTranslit = (tl) => TONE_MARKS_TL[(tl || '').normalize('NFD').match(/[\u0300\u0302\u0301\u030c]/)?.[0]] || 'mid';
 const answerText = (c, side) => (side === 'th' ? c.thai : c.alphaSet === 'tones' ? TONE_ANSWERS[toneOfTranslit(c.translit)] : c.english);
 
+// What sort of thing a card is, when it's a piece of the script rather than a word (2026-12-06, the
+// user: "when displaying a vowel in multiple choice, only other vowels should be options. likewise when a
+// Thai numeral is displayed, only numbers": อื beside "fingernail" and "uppercut" in Fading words was too
+// easy). A Thai digit (๓, ๒๕), a vowel (the Alphabet's, the vowel topics', เ◌), a consonant, a tone mark;
+// null for a word. Recognition's wrong answers are of the card's sort, and a word's aren't any of these.
+const GLYPH_TOPICS = {
+  vowel: ['script-vowels', 'script-diphthongs', 'script-closed-vowels', 'script-vowel-names'],
+  letter: ['script-consonants-all', 'script-mid', 'script-high', 'script-low-paired', 'script-low-sonorant', 'script-lookalikes'],
+  mark: ['script-marks'],
+};
+let glyphKinds = null; // card key -> sort
+function glyphKind(card) {
+  if (/^[๐-๙][๐-๙\s,.]*$/.test(card.thai || '')) return 'digit';
+  if (card.alpha) return card.alphaSet === 'vowels' ? 'vowel' : card.alphaSet === 'consonants' ? 'letter' : null;
+  if (!glyphKinds) {
+    glyphKinds = new Map();
+    for (const [kind, ids] of Object.entries(GLYPH_TOPICS)) {
+      for (const d of state.decks) if (ids.includes(d.id)) for (const c of d.cards) glyphKinds.set(cardKey(c), kind);
+    }
+  }
+  return glyphKinds.get(card.key || cardKey(card)) || null;
+}
+// Every card of a sort, for when the cards in play have too few (one vowel among words): the topics'.
+function glyphPool(kind) {
+  const seen = new Set(), out = [];
+  for (const d of state.decks) {
+    if (d.passage) continue;
+    for (const c of d.cards) {
+      const key = cardKey(c);
+      if (seen.has(key) || glyphKind({ ...c, key }) !== kind) continue;
+      seen.add(key); out.push({ ...c, key });
+    }
+  }
+  return out;
+}
+
 function buildLearnTrial(card, deckCards, seenOverride) {
   const seen = seenOverride != null ? seenOverride : (card.seen || 0);
   const seed = hashStr(`${state.flashScopeId}::${card.key}::${seen}::${state.direction}`);
@@ -5601,9 +5637,18 @@ function buildLearnTrial(card, deckCards, seenOverride) {
     ? deckCards.filter((d) => lookalikesOf(card.thai).includes(d.thai))
     : partnersOf(card).map((key) => state.cardIndex.get(key)?.card).filter(Boolean).map((c) => ({ ...c, key: cardKey(c) })))
     .filter(audible);
-  const distractors = partners.length ? pick(partners, Math.min(2, partners.length)) : [];
+  const kind = glyphKind(card);
+  const sameKind = (d) => glyphKind(d) === kind;
+  const distractors = partners.length ? pick(partners.filter(sameKind), Math.min(2, partners.filter(sameKind).length)) : [];
   if (distractors.length < 2) {
-    const others = deckCards.filter((d) => d.key !== card.key && audible(d) && !distractors.some((x) => x.key === d.key));
+    const fresh = (d) => d.key !== card.key && audible(d) && !distractors.some((x) => x.key === d.key)
+      && answerText(d, side) !== answerText(card, side);
+    let others = deckCards.filter((d) => fresh(d) && sameKind(d));
+    // Too few of its sort in play: a vowel or digit gets others from the topics; a word, any card.
+    if (others.length < 2 - distractors.length) {
+      others = kind ? [...others, ...glyphPool(kind).filter((d) => fresh(d) && !others.some((x) => x.key === d.key))]
+        : deckCards.filter(fresh);
+    }
     // Not a stray from a set whose cards always show two of each other (a colour's options are three
     // colours): one beside other words couldn't be the answer (2026-12-02, found with the colours:
     // "slippery" with "white" and "yellow"). Unless that leaves too few. Not the Alphabet's letters,

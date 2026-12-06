@@ -4950,6 +4950,21 @@ look too much like clickable buttons and 'how it went' or 'next line' aren't the
   (`check_chev_probe.py`, 390 × 664): Listen's rule 0px, Next line › still ends at 577; Check › 48 tall,
   disabled till the tiles are placed; no script errors.
 
+## Recognition: wrong answers of the card's sort (2026-12-06)
+
+The user's screenshot: อื in Fading words with "fingernail / toenail" and "uppercut" as the other answers.
+"When displaying a vowel in multiple choice, only other vowels should be options. likewise when a Thai
+numeral is displayed, only numbers… otherwise they are too easy."
+
+- `glyphKind(card)`: `digit` (Thai digits, by the Thai: ๓, ๒๕), `vowel` (the Alphabet's Vowels, and the
+  topics in `GLYPH_TOPICS.vowel`), `letter` (consonants), `mark` (tone marks), or null for a word.
+- `buildLearnTrial` takes the wrong answers of the card's sort from the cards in play. Too few there (one
+  vowel in a list of words): a script card gets others of its sort from every topic (`glyphPool`); a word
+  gets any card, as before. A word's wrong answers are never script cards while there are enough words.
+  Also no wrong answer with the same text as the right one.
+- Probe: learnthai-shots-out/glyph_choice_probe.py (a list of a vowel, Thai digits and words, both
+  directions; `WORDS` to pick the list).
+
 ## Listen's Meaning: always three choices (2026-12-06)
 
 The user's screenshot: in My stories, The Nosy Auntie's "Auntie: What's your name?" was the only answer.
