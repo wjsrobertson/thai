@@ -4961,12 +4961,17 @@ The user asked what ๆ was ("it isn't in the alphabet section"), then: "add a S
 - Letters: `renderGlyphGrid` (#alpha-glyphs), square tiles; Digits' Numbers section wider tiles
   (`.glyph-grid.wide`). A tap says it and fills the line (symbols as a tone mark's: Thai name,
   transliteration, meaning; digits: transliteration, meaning); Details or a long press, the word dialog.
-- Write: Symbols' marks are written on the faint อ, as the tone marks. From memory: Symbols but ๆ (the
-  user asked "are you sure the model doesn't understand the symbols?": it knows ◌็ ◌ั ◌์ ฯ of its 68, so
-  they're checked as the vowels' parts are; ฯ and ฯลฯ, with no carrier, part by part among the consonants
-  and ฤ ฦ ฯ). ๆ is left out From memory (writeItems). Digits are Trace only (`TRACE_ONLY_SETS`) until
-  the model learns them (below). Symbols' items are made once: checkWrite knows the item by identity, and
-  a fresh list each call made Check do nothing (found by the probe).
+- Write: Symbols' marks are written on the faint อ, as the tone marks. From memory: Symbols (the user
+  asked "are you sure the model doesn't understand the symbols?": it knew ◌็ ◌ั ◌์ ฯ of its 68, so
+  they're checked as the vowels' parts are; ฯ, ฯลฯ and ๆ, with no carrier, part by part among the
+  consonants and ฤ ฦ ฯ ๆ). At first ๆ was left out and Digits were Trace only, until the third model
+  (below, the user: "writing digits is very valuable and worth the effort"); now both are From memory
+  too, and `TRACE_ONLY_SETS` is empty. A digit is read among the ten digits only. With the old model
+  cached (no ๆ or digits in its header), Check says "Needs the newer handwriting model: reload the app"
+  rather than failing every drawing. Symbols' items are made once: checkWrite knows the item by
+  identity, and a fresh list each call made Check do nothing (found by the probe).
+- Checked (write_memory_probe.py, each guide drawn back From memory): Digits 10/10 pass, each failing
+  as the next digit's shape; Symbols 6/6 (with ๆ), each failing as the next.
 - Probe: learnthai-shots-out/write_memory_probe.py [SET]: each item's guide read off the pad in Trace,
   drawn back From memory and checked, then drawn as another item's shape (must fail).
 - Recognition: a symbol's wrong answers are symbols (glyphKind `mark`), a digit's digits.
@@ -7740,6 +7745,25 @@ retrain with the symbols, From memory for marks, then vowels), Trace first, afte
   hidden for the other sets, and writeMemory() is false there.
 - Checked in the app (each form's own part drawn as dots, as the app places it): 30/30 vowels and
   4/4 marks pass; with the อ traced too, 28/28 and 4/4; the อ alone, 0/28 and 0/4.
+
+## The handwriting model's third version: Thai digits and ๆ (2026-12-06)
+
+The user, on Symbols and Digits being Trace only: "yes please proceeed with all of this. writing digits
+is very valuable and worth the effort" (installs approved with it).
+- **Classes, 79:** the 68 as before, then ๐–๙ from Burapha-TH's digit set (its `digit-train`/`digit-test`
+  zips, beside the character ones; `folders()` reads both), then ๆ, which Burapha-TH doesn't have:
+  synthetic only (`SYNTH_ONLY`, 150 warped copies a font where the others get 20).
+- **`fresh`** trains from scratch (30 epochs, ~233 s each on the CPU) on the scans plus the fonts'
+  synthetic letters three times over, keeping the best epoch; `evalbin` scores an exported .bin
+  (`load_bin` rebuilds it in torch), so what ships is what's measured. `extend` (grow the old model)
+  wasn't used: the digits are a new kind of shape, and fresh did better than the old model everywhere.
+- **Scores** (test writers; asked as the app asks): consonants 97.5% first pick (old 97.3%), symbols
+  98.1% (old 97.8%), digits 99.1% (hardest ๔/๘ at 98%); all 44 consonants right in the three fonts;
+  ๐–๙ and ๆ right in all three against all 79 classes. data/write-model.bin is 468 KB.
+- **Training environment:** a conda env, `learnthai-train` (Python 3.12, torch CPU, scikit-image,
+  scipy); the system Python's venv has no ensurepip. Run as
+  `PYTHONNOUSERSITE=1 ~/miniconda3/envs/learnthai-train/bin/python -u tools/train_writing.py fresh`.
+  The second model is kept as write-model-v2.bin beside the data.
 
 ## Write: vowels and tone marks from memory; the model's 68 shapes (2026-10-15)
 

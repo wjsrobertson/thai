@@ -2970,9 +2970,10 @@ const surePct = (p) => ` · ${Math.round(p * 100)}%`;
 const TELL_APART = { band: 10, reach: 6, behind: 0.05, rival: 0.8 };
 const writeFont = (px) => `${px}px "Learn Thai Looped"`;
 const write = { strokes: [], drawing: false, result: null, back: [], shown: null }; // back: From memory's letters so far, for ‹; shown: the set and item drawn on (renderWrite)
-// From memory needs the handwriting model to know the item: not yet the digits, nor ๆ (writeItems leaves it
-// out From memory). Symbols' others it knows (2026-12-06: ◌็ ◌ั ◌์ ฯ, of its 68).
-const TRACE_ONLY_SETS = new Set(['digits']);
+// From memory needs the handwriting model to know the item. Since the third model (2026-12-06, the user:
+// "writing digits is very valuable") it knows every set's: the digits and ๆ too (tools/train_writing.py).
+// A set here would be Trace only.
+const TRACE_ONLY_SETS = new Set();
 const writeMemory = () => getPreferences().writeMode === 'memory' && !TRACE_ONLY_SETS.has(alphaSetNow());
 // Consonants a learner mixes up by their look: the Look-alike Letters topic's groups (its board, read
 // from decks.json, so the topic stays the source) and these, which it doesn't have. The Alphabet's
@@ -2992,7 +2993,7 @@ const writeShapes = new Map(); // letter -> { target, band, count, head }
 // อ. Each set keeps its place (prefs).
 const WRITE_CARRIER = 'อ';
 let writeToneItems = null;
-let writeSymbolItems = null, writeSymbolItemsKnown = null;
+let writeSymbolItems = null;
 function writeItems() {
   const set = alphaSetNow();
   if (set === 'vowels') return alphaPartCards('vowels'); // the set's part (ALPHA_PARTS)
@@ -3002,10 +3003,8 @@ function writeItems() {
   }
   // Symbols: a mark on the faint อ, as the tone marks; Digits: the ten (2026-12-06).
   if (set === 'symbols') {
-    // Made once (as the tone marks'): checkWrite knows the item by identity. From memory without ๆ,
-    // which the model hasn't.
-    writeSymbolItems ||= alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
-    return getPreferences().writeMode === 'memory' ? (writeSymbolItemsKnown ||= writeSymbolItems.filter((c) => c.thai !== 'ๆ')) : writeSymbolItems;
+    // Made once (as the tone marks'): checkWrite knows the item by identity.
+    return writeSymbolItems ||= alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
   }
   if (set === 'digits') return alphaSets.digits.cards.filter((c) => /^[๐-๙]$/.test(c.thai));
   return alphaPartCards('consonants');
@@ -3326,11 +3325,14 @@ function checkParts(c, shape, model) {
   };
   const rule = writeCheck().part;
   let least = 1; // the least sure part, for the feedback
-  // ฤ ฤๅ ฯ ฯลฯ have no carrier: each part, left to right, read among the consonants and ฤ ฦ ฯ (ฯ and
-  // ฯลฯ since 2026-12-06, Symbols' From memory); ๅ, which the model doesn't know, only has to be there.
+  // ฤ ฤๅ ฯ ฯลฯ ๆ and the digits have no carrier: each part, left to right, read among the consonants and
+  // ฤ ฦ ฯ ๆ, or a digit among the digits (Symbols and Digits, 2026-12-06); ๅ, which the model doesn't
+  // know, only has to be there.
   if (!shape.carrierBox) {
     const groups = splitParts(write.strokes, parts.length);
-    const among = [...model.letters].filter((ch) => alphaCards.some((a) => a.thai === ch) || 'ฤฦฯ'.includes(ch)).join('');
+    const among = alphaSetNow() === 'digits' ? [...model.letters].filter((ch) => /[๐-๙]/.test(ch)).join('')
+      : [...model.letters].filter((ch) => alphaCards.some((a) => a.thai === ch) || 'ฤฦฯๆ'.includes(ch)).join('');
+    if (parts.some((p) => !among.includes(p.ch) && /[๐-๙ๆ]/.test(p.ch))) return { pass: false, text: 'Needs the newer handwriting model: reload the app' }; // an older model, cached
     let least = 1;
     const detail = {};
     for (const [k, p] of parts.entries()) {
@@ -3594,6 +3596,7 @@ function drawWritePad() {
       : memory && alphaSetNow() === 'vowels' ? (at >= 0 ? 'Write this vowel round the faint อ' : 'Write this vowel')
       : memory && alphaSetNow() === 'tones' ? 'Write this tone mark on the faint อ'
       : memory && alphaSetNow() === 'symbols' ? (at >= 0 ? 'Write this mark on the faint อ' : 'Write this symbol')
+      : memory && alphaSetNow() === 'digits' ? 'Write this digit'
       : memory ? 'Write the letter for this picture'
       : shape.head ? `Trace it, starting at the ${eink ? 'ring' : 'green dot'}`
       : alphaSetNow() === 'tones' ? 'Trace the tone mark'

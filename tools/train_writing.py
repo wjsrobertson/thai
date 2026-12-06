@@ -13,6 +13,15 @@ never the images. The 44 consonants, about 900 training and 200 test samples eac
   python3 -u tools/train_writing.py eval      # the test split, and the letters in installed fonts
   python3 -u tools/train_writing.py export    # -> data/write-model.bin, for app.js (writeModel)
   python3 -u tools/train_writing.py extend    # the consonants' model given the 24 symbol classes too
+  python3 -u tools/train_writing.py fresh     # trains from nothing on Burapha-TH and synth together
+  python3 -u tools/train_writing.py evalbin [PATH]   # an exported model (data/write-model.bin) scored as eval does
+
+Since 2026-12-06 (the third model, the user's call: "writing digits is very valuable") it knows 79: the
+68, the ten digits (Burapha-TH's digit set, DATA/digit-train/ and digit-test/: 20210307-train.zip and
+-test.zip) and ๆ, which no dataset has: from the fonts only (synth). The second model's .pt was gone
+with the old DATA, so this one was trained afresh (`fresh`), its .bin scored against the second's
+(`evalbin`). Run it with PyTorch, SciPy and scikit-image: a conda env, `learnthai-train` (2026-12-06;
+the system Python has no pip), as PYTHONNOUSERSITE=1 ~/miniconda3/envs/learnthai-train/bin/python.
 
 Since 2026-10-15 (the second model) it knows all 68 of Burapha-TH's characters: the 44 consonants,
 ฤ ฦ, and the vowel symbols and marks (SYMBOLS), for From memory's vowels and tone marks; app.js
@@ -41,7 +50,10 @@ SIZE, INNER = 48, 40
 LETTERS = 'กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ'
 # The rest of Burapha-TH's characters, in its order: ฤ ฦ, ฯ, the vowel symbols, ็, the tone marks, ์.
 SYMBOLS = 'ฤฦฯะัาำิีึืุูเแโใไ็่้๊๋์'
-CLASSES = LETTERS + SYMBOLS
+# The ten digits (Burapha-TH's digit set, F0–F9) and ๆ (in no dataset: synth only), after the 68.
+DIGITS = '๐๑๒๓๔๕๖๗๘๙'
+SYNTH_ONLY = 'ๆ'
+CLASSES = LETTERS + SYMBOLS + DIGITS + SYNTH_ONLY
 
 
 def normalize(ink):
@@ -79,16 +91,20 @@ def scan_ink(path):
 
 
 def folders(split):
-    root = DATA / f'character-{split}' / split
-    by_code = {d.split('-')[2]: root / d for d in os.listdir(root)}
-    return [by_code[f'{0xA0 + ord(ch) - 0x0E00:02X}'] for ch in CLASSES]
+    """Each class's folder of scans (None for ๆ, which has none), by its TIS-620 code (๐ = F0)."""
+    by_code = {}
+    for kind in ['character', 'digit']:
+        root = DATA / f'{kind}-{split}' / split
+        if root.exists():
+            by_code.update({d.split('-')[2]: root / d for d in os.listdir(root)})
+    return [by_code.get(f'{0xA0 + ord(ch) - 0x0E00:02X}') for ch in CLASSES]
 
 
 def prep():
     from concurrent.futures import ProcessPoolExecutor
     arrays = {}
     for split in ['train', 'test']:
-        jobs = [(i, d / f) for i, d in enumerate(folders(split)) for f in sorted(os.listdir(d))]
+        jobs = [(i, d / f) for i, d in enumerate(folders(split)) if d for f in sorted(os.listdir(d))]
         with ProcessPoolExecutor() as pool:
             xs = list(pool.map(_prep_one, [p for _, p in jobs], chunksize=64))
         arrays[f'x_{split}'] = (np.stack(xs) * 255).astype(np.uint8)
@@ -196,6 +212,7 @@ SYNTH_FONTS = ['/usr/share/fonts/truetype/noto/NotoLoopedThai-Regular.ttf', '/us
                '/usr/share/fonts/truetype/freefont/FreeSerif.ttf', '/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf',
                '/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf']
 SYNTH_EACH = 20  # warped copies of each letter in each font
+SYNTH_EACH_ONLY = 150  # of ๆ, which has nothing else: about as many as a scanned class's
 
 
 def centre_line(ink, width, rng=None):
@@ -219,7 +236,8 @@ def centre_line(ink, width, rng=None):
 
 def synth():
     from concurrent.futures import ProcessPoolExecutor
-    jobs = [(f, i, k) for f in SYNTH_FONTS if Path(f).exists() for i in range(len(CLASSES)) for k in range(SYNTH_EACH)]
+    jobs = [(f, i, k) for f in SYNTH_FONTS if Path(f).exists() for i in range(len(CLASSES))
+            for k in range(SYNTH_EACH_ONLY if CLASSES[i] in SYNTH_ONLY else SYNTH_EACH)]
     with ProcessPoolExecutor() as pool:
         xs = list(pool.map(_synth_one, jobs, chunksize=16))
     np.savez_compressed(DATA / 'synth48.npz', x=(np.stack(xs) * 255).astype(np.uint8), y=np.array([i for _, i, _ in jobs], np.int64))
@@ -230,7 +248,7 @@ def _synth_one(job):
     f, i, k = job
     rng = np.random.default_rng(hash((f, i, k)) % 2 ** 32)
     ch = CLASSES[i]
-    return centre_line(font_ink(ch, f, big=ch in SYMBOLS), rng.uniform(2.0, 4.2), rng)
+    return centre_line(font_ink(ch, f, big=ch in SYMBOLS + SYNTH_ONLY), rng.uniform(2.0, 4.2), rng)
 
 
 def tune(epochs=int(os.environ.get('EPOCHS', 8)), lr=float(os.environ.get('LR', 1e-3))):
@@ -271,6 +289,42 @@ def tune(epochs=int(os.environ.get('EPOCHS', 8)), lr=float(os.environ.get('LR', 
             torch.save(model.state_dict(), DATA / 'write-model.pt')
 
 
+def fresh(epochs=int(os.environ.get('EPOCHS', 30))):
+    """A model from nothing on Burapha-TH and the synthetic letters together (those three times over,
+    as tune has them), saved at its best Burapha-TH test accuracy."""
+    import torch
+    import torch.nn.functional as F
+    torch.manual_seed(0)
+    torch.set_num_threads(os.cpu_count())
+    d = np.load(DATA / 'chars48.npz')
+    sy = np.load(DATA / 'synth48.npz')
+    xt = torch.tensor(np.concatenate([d['x_train']] + [sy['x']] * 3), dtype=torch.float32)[:, None] / 255
+    yt = torch.tensor(np.concatenate([d['y_train']] + [sy['y']] * 3))
+    xv = torch.tensor(d['x_test'], dtype=torch.float32)[:, None] / 255
+    yv = torch.tensor(d['y_test'])
+    model = net()
+    opt = torch.optim.AdamW(model.parameters(), 2e-3, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-3, total_steps=epochs * ((len(xt) + 255) // 256))
+    best = 0
+    for ep in range(epochs):
+        t0 = time.time()
+        model.train()
+        perm = torch.randperm(len(xt))
+        for i in range(0, len(xt), 256):
+            idx = perm[i:i + 256]
+            loss = F.cross_entropy(model(augment(xt[idx])), yt[idx], label_smoothing=0.05)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            sched.step()
+        acc = accuracy(model, xv, yv)
+        print(f'epoch {ep + 1}/{epochs}: loss {loss.item():.3f}, test accuracy {acc:.4f} ({time.time() - t0:.0f}s)', flush=True)
+        if acc > best:
+            best = acc
+            torch.save(model.state_dict(), DATA / 'write-model.pt')
+    print(f'best test accuracy {best:.4f}')
+
+
 def extend():
     """The consonants' model (44 outputs) given all 68: its weights kept, the new classes' rows of the
     last layer new; the consonants' model kept as write-model-v2.pt. Then `tune`."""
@@ -306,16 +360,18 @@ def font_ink(ch, font_path, big=False):
     return np.asarray(im, np.float32) / 255
 
 
-def eval_():
+def eval_(model=None):
     import torch
-    model = load()
+    model = model or load()
     d = np.load(DATA / 'chars48.npz')
     xv = torch.tensor(d['x_test'], dtype=torch.float32)[:, None] / 255
     yv = torch.tensor(d['y_test'])
     with torch.no_grad():
         logits = torch.cat([model(xv[i:i + 1024]) for i in range(0, len(xv), 1024)])
     # As app.js asks: among the consonants for a consonant, among the symbols for a symbol.
-    for name, lo, hi in [('consonants', 0, len(LETTERS)), ('symbols', len(LETTERS), len(CLASSES))]:
+    groups = [('consonants', 0, len(LETTERS)), ('symbols', len(LETTERS), len(LETTERS + SYMBOLS)),
+              ('digits', len(LETTERS + SYMBOLS), len(LETTERS + SYMBOLS + DIGITS))]
+    for name, lo, hi in groups:
         sel = (yv >= lo) & (yv < hi)
         if not sel.any() or logits.shape[1] < hi:
             continue
@@ -338,6 +394,40 @@ def eval_():
         ok = (q.argmax(1) == torch.arange(len(LETTERS))).float().mean().item()
         miss = [f'{ch}→{LETTERS[q[i].argmax()]}' for i, ch in enumerate(LETTERS) if q[i].argmax() != i]
         print(f'{Path(path).stem}: {ok:.2f}', ' '.join(miss))
+
+
+def load_bin(path=OUT):
+    """An exported model (BatchNorm folded in) as a torch model again, to score it as eval does."""
+    import torch
+    import torch.nn as nn
+    b = Path(path).read_bytes()
+    n = int.from_bytes(b[:4], 'little')
+    h = json.loads(b[4:4 + n])
+    w = np.frombuffer(b[4 + n:], np.float16).astype(np.float32)
+    get = (lambda t: torch.tensor(w[t['offset']:t['offset'] + int(np.prod(t['shape']))].reshape(t['shape'])))
+    mods = []
+    for L in h['layers']:
+        if L['type'] == 'conv':
+            c = nn.Conv2d(L['w']['shape'][1], L['w']['shape'][0], L['k'], padding=L['k'] // 2)
+            c.weight.data, c.bias.data = get(L['w']), get(L['b'])
+            mods.append(c)
+        elif L['type'] == 'relu':
+            mods.append(nn.ReLU())
+        elif L['type'] == 'pool':
+            mods.append(nn.MaxPool2d(2))
+        else:
+            if not any(isinstance(m, nn.Flatten) for m in mods):
+                mods.append(nn.Flatten())
+            d = nn.Linear(L['w']['shape'][1], L['w']['shape'][0])
+            d.weight.data, d.bias.data = get(L['w']), get(L['b'])
+            mods.append(d)
+    return nn.Sequential(*mods).eval(), h['letters']
+
+
+def evalbin():
+    model, letters = load_bin(sys.argv[2] if len(sys.argv) > 2 else OUT)
+    print(len(letters), 'classes')
+    eval_(model)
 
 
 def export():
@@ -388,4 +478,5 @@ def export():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    {'prep': prep, 'train': train, 'synth': synth, 'tune': tune, 'extend': extend, 'eval': eval_, 'export': export}.get(cmd, lambda: print(__doc__))()
+    {'prep': prep, 'train': train, 'synth': synth, 'tune': tune, 'extend': extend, 'eval': eval_, 'export': export,
+     'fresh': fresh, 'evalbin': evalbin}.get(cmd, lambda: print(__doc__))()
