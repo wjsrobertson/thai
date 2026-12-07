@@ -10748,3 +10748,17 @@ is a full-width card after the Alphabet: its title "Classifiers: N solid of 218 
 the everyday 16 (tier 1) as tiles tinted by strength like the Alphabet's letters, each opening its
 dialog; the other 202 as a bar by strength, with the same key; then how many are started on Cards and
 Quiz's rate over 30 days. Everyday and The rest each go to Classifiers' list. Probe: clf_progress_probe.py.
+
+## Listen's Meaning: wrong answers that sound like the line (2026-12-07)
+
+The user on The Dog and the Horse: "'The dog comes' is the obvious answer since there is nothing about
+a horse or other ma soundalike… story answers should be more related so they are harder". The wrong
+answers were lines of about the same length from other stories. Now `soundalikeLines` scores every
+story's lines against this one: 1 for a word in both, 2 for a soundalike (`storyWordSound`: the card's
+transliteration through looseTranslit and soundTranslit, so หมา, ม้า and มา meet), ½ for an English word in
+both, less ½ for each word it has besides, and ¾ for being in the same story. `meaningOptions` takes the
+best and one of the next three, so a repeat varies; only short of two such lines does it fall back to the
+old way. A line with the same Thai, or the same English bar its speaker and quotes (`bareEn`: Auntie's
+and Him's "What's your name?"), is never a wrong answer, as the ear can't tell them apart.
+For หมา|มา: The horse comes, and The dog and the horse come to see me or The dog is small. The horse is
+big. Probe: listen_meaning_probe.py (four stories' lines).

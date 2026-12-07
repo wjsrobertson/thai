@@ -8185,6 +8185,58 @@ function beginLine(run) {
 // run's stories, any story's; still too few (a speaker's line, the rest narration), others' lines with
 // this line's speaker put in front. Till 2026-12-06 it stopped at the run's stories: in My stories, The
 // Nosy Auntie's "Auntie: What's your name?" had no others to show (the user's screenshot).
+// A story word's sound with no tone or vowel length (soundTranslit of its card's transliteration), so
+// หมา maa and ม้า máa meet; words with no card, their Thai with no tone mark.
+let storyWordSounds = null;
+function storyWordSound(w) {
+  if (!storyWordSounds) {
+    storyWordSounds = new Map();
+    for (const x of state.decks) if (x.passage) for (const c of x.cards) {
+      if (c.translit && !storyWordSounds.has(c.thai)) storyWordSounds.set(c.thai, soundTranslit(looseTranslit(c.translit)));
+    }
+  }
+  return storyWordSounds.get(w) || w.replace(/[\u0E48-\u0E4B]/g, '');
+}
+const storyLineWords = new WeakMap(); // a passage line → its words (no speakers' labels)
+const passageWords = (l) => {
+  if (!storyLineWords.has(l)) storyLineWords.set(l, lineTokens(l.th).filter((t) => !t.label && t.w !== 'ๆ').map((t) => t.w));
+  return storyLineWords.get(l);
+};
+const EN_SMALL = new Set(['the', 'and', 'are', 'was', 'you', 'not', 'for', 'with', 'this', 'that', 'his', 'her', 'its']);
+// A line's English with no speaker or quotes: "Auntie: What's your name?" and Him: "What's your name?"
+// are the one answer to the ear, so never each other's wrong answer.
+const bareEn = (en) => en.replace(/^[^":]{1,24}: /, '').replace(/[^A-Za-z' ]/g, '').trim().toLowerCase();
+const enWords = (en) => new Set(en.toLowerCase().replace(/^[^":]{1,24}: /, '').match(/[a-z']{3,}/g)?.filter((w) => !EN_SMALL.has(w)) || []);
+// Other lines, by how alike they sound to `line`: a word in both 1, a soundalike (same sound, another
+// word) 2, as it's the harder to tell apart; an English word in both ½; less ½ for each other word, so
+// ม้า|มา comes before หมา|กับ|ม้า|มา|หา|ฉัน for หมา|มา. [{ en, score }], best first.
+function soundalikeLines(d, line, stories) {
+  const words = passageWords(line);
+  const own = new Set(words);
+  const sounds = new Set(words.map(storyWordSound));
+  const en = enWords(line.en);
+  const text = sentenceText(line.th).replace(/\s/g, '');
+  const bare = bareEn(line.en);
+  const out = [];
+  const met = new Set();
+  for (const x of stories) {
+    if (met.has(x)) continue;
+    met.add(x);
+    for (const l of x.passage) {
+      if (l === line || !l.en || bareEn(l.en) === bare) continue;
+      let score = 0;
+      const ws = new Set(passageWords(l));
+      for (const w of ws) score += own.has(w) ? 1 : sounds.has(storyWordSound(w)) ? 2 : 0;
+      if (!score) continue;
+      score -= 0.5 * [...ws].filter((w) => !own.has(w) && !sounds.has(storyWordSound(w))).length; // words it has besides
+      for (const w of enWords(l.en)) if (en.has(w)) score += 0.5;
+      if (sentenceText(l.th).replace(/\s/g, '') === text) continue; // the same Thai: as right as the answer
+      out.push({ en: l.en, score: score - Math.abs(l.en.length - line.en.length) / 100 + (x === d ? 0.75 : 0) + Math.random() / 10 });
+    }
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+
 function meaningOptions(run, d, line) {
   const speaker = (en) => /^[^":]{1,24}: /.test(en);
   const same = (en) => en.toLowerCase() === line.en.toLowerCase();
@@ -8193,9 +8245,20 @@ function meaningOptions(run, d, line) {
   const near = (pool) => shuffled([...new Set(pool)]).slice(0, 60)
     .sort((a, b) => Math.abs(a.length - line.en.length) - Math.abs(b.length - line.en.length));
   const linesOf = (srcs) => srcs.flatMap((src) => src.passage.map((l) => l.en).filter((en) => en && !same(en)));
+  // The closest-sounding lines first (2026-12-07, the user on The Dog and the Horse: "'The dog comes' is
+  // the obvious answer since there is nothing about a horse or other ma soundalike… story answers should
+  // be more related so they are harder"). Lines sharing the line's words, or words that differ only in
+  // tone or vowel length (หมา and ม้า), from this story, the run's and every story: the best of them
+  // and one more of the next few. Only short of two such lines, the old way: lines of about its length.
+  const close = soundalikeLines(d, line, [d, ...others, ...everyStory])
+    .filter((c) => !same(c.en) && speaker(c.en) === speaker(line.en));
   let wrong = [];
+  const seen = new Set();
+  const top = close.filter((c) => !seen.has(bareEn(c.en)) && seen.add(bareEn(c.en)));
+  if (top.length >= 2) return shuffled([line.en, top[0].en, shuffled(top.slice(1, 4))[0].en]);
+  if (top.length) wrong.push(top[0].en);
   for (const srcs of [others.length >= 2 ? others : everyStory, everyStory]) {
-    wrong = near(linesOf(srcs).filter((en) => speaker(en) === speaker(line.en))).slice(0, 2);
+    wrong = [...wrong.slice(0, top.length ? 1 : 0), ...near(linesOf(srcs).filter((en) => speaker(en) === speaker(line.en) && !wrong.includes(en)))].slice(0, 2);
     if (wrong.length === 2) break;
   }
   if (wrong.length < 2) {
