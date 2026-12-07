@@ -1814,8 +1814,10 @@ body { display: flex; flex-direction: column; }
 }
 .alpha-set-item + .alpha-set-item { border-top: 1px solid var(--border); }
 .alpha-set-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.alpha-set-text b { font-size: 17px; }
-.alpha-set-text span { color: var(--muted); font-size: 14px; }
+/* With Text size, as the topic picker's rows (.deck-row-name, .deck-row-desc) are (2026-12-07, the
+   user: "very small text relative to the rest of the app"); it was fixed at 17 and 14. */
+.alpha-set-text b { font-size: calc(17px * var(--fs, 1)); }
+.alpha-set-text span { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .alpha-set-check { color: var(--accent); font-weight: 700; visibility: hidden; }
 .alpha-set-item[aria-checked="true"] b { color: var(--accent); }
 .alpha-set-item[aria-checked="true"] .alpha-set-check { visibility: visible; }
@@ -1846,9 +1848,9 @@ body { display: flex; flex-direction: column; }
 .alpha-part[aria-checked="true"] { background: var(--panel-2); border-color: var(--accent); }
 .alpha-part[aria-checked="true"] .alpha-part-name::before { content: "▶ "; color: var(--accent); }
 .alpha-part-main { flex: 1; min-width: 0; }
-.alpha-part-name { display: block; font-size: 16px; font-weight: 500; }
-.alpha-part-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
-.alpha-part-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.alpha-part-name { display: block; font-size: calc(16px * var(--fs, 1)); font-weight: 500; }
+.alpha-part-desc { display: block; margin-top: 2px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.alpha-part-count { color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
 /* Vowels: the boards' grouped tiles, a short/long pair to a group. */
 /* The vowels in three sections (renderVowelGrid): a heading as the word dialog's tone table has, then
    the pairs, three to a row (the nine), one row (the diphthongs, the extras). */

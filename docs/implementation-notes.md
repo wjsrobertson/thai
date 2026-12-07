@@ -7746,6 +7746,17 @@ retrain with the symbols, From memory for marks, then vowels), Trace first, afte
 - Checked in the app (each form's own part drawn as dots, as the app places it): 30/30 vowels and
   4/4 marks pass; with the อ traced too, 28/28 and 4/4; the อ alone, 0/28 and 0/4.
 
+## The Alphabet's set menu with Text size (2026-12-07)
+
+The user: the Alphabet's "topic picker" has "very small text relative to the rest of the app". Its rows
+were fixed at 17/14px (sets) and 16/14px (parts) while the topic picker's follow Text size.
+- Now `calc(… * var(--fs, 1))` at the same sizes (styles.css .alpha-set-text, .alpha-part-*): 22.1/18.2px
+  at Largest, as the topic picker's .deck-row-name/-desc.
+- The menu was 300px wide, so at Larger its notes wrapped: now the bar's width on a phone (12 to 378 at
+  390), to 420px on a wide screen (toggleAlphaSets). It scrolls within the screen as before.
+- Probe: learnthai-shots-out/alpha_menu_size_probe.py (each text size at 390 x 664, 430 x 932 and
+  1280 x 800: the menu's sizes beside the topic picker's, nothing clipped or off screen).
+
 ## The handwriting model's third version: Thai digits and ๆ (2026-12-06)
 
 The user, on Symbols and Digits being Trace only: "yes please proceeed with all of this. writing digits

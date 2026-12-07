@@ -2768,7 +2768,10 @@ function toggleAlphaSets(open = els.alphaSetMenu.hidden) {
     r.setAttribute('aria-checked', s === set && r.dataset.alphaPart === (alphaPartNow(s)?.id || 'all') ? 'true' : 'false');
   });
   const b = els.deckButton;
-  Object.assign(els.alphaSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300)}px` });
+  // The bar's width on a phone, to 420 on a wide screen: at a larger text size its notes wrapped in 300
+  // (2026-12-07, with the menu's text following Text size).
+  const across = Math.min(els.alphaSetMenu.offsetParent.clientWidth - 2 * b.offsetLeft, 420);
+  Object.assign(els.alphaSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300, across)}px` });
   fitAlphaSetMenu();
   const on = els.alphaSetMenu.querySelector('.alpha-part[aria-checked="true"]') || [...els.alphaSetItems].find((x) => x.dataset.alphaSet === set);
   if (!TOUCH_SCREEN) on?.focus();
