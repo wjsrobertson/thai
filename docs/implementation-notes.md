@@ -7756,6 +7756,17 @@ were fixed at 17/14px (sets) and 16/14px (parts) while the topic picker's follow
   390), to 420px on a wide screen (toggleAlphaSets). It scrolls within the screen as before.
 - Probe: learnthai-shots-out/alpha_menu_size_probe.py (each text size at 390 x 664, 430 x 932 and
   1280 x 800: the menu's sizes beside the topic picker's, nothing clipped or off screen).
+- **Then the rest** (the user: "Are there any other such pieces of text that do not respect size
+  choice"). `learnthai-shots-out/fixed_text_wide.py` goes wider than fixed_text_probe.py: each page's
+  switches (Words' Cards, Test, Type, Listen; the Alphabet's sets, Cards, Write, From memory and its
+  menu; Classifiers' and Time's pages), a story, the More menu and Settings with every section open.
+  Now with Text size (mobile.css): the Tones page's tone and mark tiles' names (to 16px: five across at
+  390) and the tone chart's headings (to 15px; its rows' labels uncapped), Write's Trace | From memory
+  and Check, Type's Show (to 20px, in its 76), and Progress's weekday letters (to 14px, beside the
+  calendar's squares). Checked with `fixed_text_wide_fit.py`: nothing spills at Largest, 390 wide.
+- **Left fixed on purpose:** arrows, chevrons, ✕, ⟳ and the auto badge (icons); the big letters,
+  card text and Home's percentage (already large, sized by the screen); Write's letter line (gɔɔ gài,
+  g — chicken, mid class) at 14px, as its 52px row lines up with Cards' direction row.
 
 ## The handwriting model's third version: Thai digits and ๆ (2026-12-06)
 

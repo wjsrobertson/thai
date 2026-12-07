@@ -279,7 +279,7 @@ html { scroll-padding: 88px 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom,
 .type-box::placeholder { font-size: 16px; }
 .type-said { font-size: calc(20px * var(--fs, 1)); }
 .type-note { font-size: 12px; }
-.type-check { width: 76px; height: 56px; border-radius: 10px; font-size: 16px; }
+.type-check { width: 76px; height: 56px; border-radius: 10px; font-size: min(calc(16px * var(--fs, 1)), 20px); } /* with Text size, to 20: "Show" in its 76 (2026-12-07) */
 .type-hint { bottom: 14px; max-width: calc(100% - 184px); font-size: 14px; }
 
 /* Type with the keyboard up (html.type-kb, while the box has it: app.js, fitTypeKeyboard): the
@@ -369,6 +369,13 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .alpha-hint-text { font-size: calc(14px * var(--fs, 1)); }
 .pg-legend { font-size: calc(12px * var(--fs, 1)); }
 .setting-action { font-size: calc(16px * var(--fs, 1)); }
+/* More found 2026-12-07 (learnthai-shots-out/fixed_text_wide.py, the user: "any other such pieces of
+   text that do not respect size choice"): Write's switch and Check, the tone chart's rows, and
+   Progress's weekday letters (to 14: a row each beside the calendar's squares). */
+.write-mode .seg-btn { font-size: calc(16px * var(--fs, 1)); }
+#write-check { font-size: calc(17px * var(--fs, 1)); }
+.tone-chart tbody th { font-size: calc(14px * var(--fs, 1)); }
+.pg-cal-days { font-size: min(calc(11px * var(--fs, 1)), 14px); }
 /* A button with no twin shown beside it takes the row on a phone (2026-12-03, the user: "check for updates
    button takes up half the screen even though it has no twin button"): Check for updates (Reset app files
    only after a failed update), Install app, and Download all audio or Delete audio when only one shows.
@@ -418,7 +425,9 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
    has Read | Listen | Build, which sets the row's height as elsewhere. */
 .letter-big { font-size: 92px; }
 .letter-big.wide { font-size: 68px; }
-.tone-tile b, .mark-tile b { font-size: 13px; }
+/* With Text size, to 16: five tiles across at 390, "Falling" and its curve in each (2026-12-07, the
+   user: "any other such pieces of text that do not respect size choice"). */
+.tone-tile b, .mark-tile b, .tone-tile span, .mark-tile span { font-size: min(calc(13px * var(--fs, 1)), 16px); }
 .tone-tile .tone-curve { width: 46px; height: 26px; }
 @media (max-width: 360px) {
   .tone-tiles { gap: 5px; }
@@ -426,7 +435,7 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
   .tone-tile b { font-size: 12px; }
   .tone-tile .tone-curve { width: 38px; height: 22px; }
 }
-.tone-chart th { font-size: 12px; padding: 0 1px; }
+.tone-chart th { font-size: min(calc(12px * var(--fs, 1)), 15px); padding: 0 1px; } /* with Text size, to 15 (2026-12-07) */
 .letter-pic { width: 112px; height: 112px; }
 
 /* ---------- More: its tab and its list ---------- */
