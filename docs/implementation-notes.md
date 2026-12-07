@@ -10762,3 +10762,12 @@ old way. A line with the same Thai, or the same English bar its speaker and quot
 and Him's "What's your name?"), is never a wrong answer, as the ear can't tell them apart.
 For หมา|มา: The horse comes, and The dog and the horse come to see me or The dog is small. The horse is
 big. Probe: listen_meaning_probe.py (four stories' lines).
+
+## The new-version bar, roomier (2026-12-07)
+
+The user's screenshot: "the text is cramped up… no need to cramp it up so much". New and Current were two
+lines at 14 px beside Reload, kept to the button's 44 so the toast's place above the bar held. Now one
+column: "A new version is ready." (17 × Text size, bold), New and Current under it (15 × Text size, 1.4
+line height), then Reload the bar's width, 48 tall. About 166 tall at the default size, 185 at Largest.
+The toast above it goes by the bar's measured height (`--update-h`, set by showUpdateBar) rather than a
+fixed 64. Probe: update_bar_probe.py (390x664 and 430x844, sizes 0 and 2).

@@ -91,9 +91,9 @@ body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
 .toast { bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom, 0px)); }
 .update-bar { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom, 0px)); }
 /* The new-version bar the page's width, in its gutters (2026-10-19), and a toast above it: the bar's
-   12 over the tab bar, its 64 (8 + 44 + 8 and the border), and 12. */
+   12 over the tab bar, its height (--update-h, measured by showUpdateBar since 2026-12-07), and 12. */
 .update-bar { left: 12px; right: 12px; width: auto; }
-.update-bar:not([hidden]) ~ .toast { bottom: calc(var(--tabbar-h) + 88px + env(safe-area-inset-bottom, 0px)); }
+.update-bar:not([hidden]) ~ .toast { bottom: calc(var(--tabbar-h) + 24px + var(--update-h, 64px) + env(safe-area-inset-bottom, 0px)); }
 /* Over No and Yes (or Add) it took the next tap: a word's bookmark on a run's card, Select into's
    Change (2026-11-30). Above them while a run or One by one shows: their 18 or 16 under, 56, and 16. */
 html:has(#vocab-run:not([hidden]), #phrase-sort:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + 92px + env(safe-area-inset-bottom, 0px)); }

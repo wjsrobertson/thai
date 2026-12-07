@@ -15532,9 +15532,10 @@ function showUpdateBar(to) {
     els.updateNew.textContent = line(to.version, to.modified && Date.parse(to.modified));
     els.updateCurrent.textContent = line(APP_VERSION, runningStamp);
   }
-  els.updateTitle.hidden = known;
-  els.updateVersions.hidden = !known;
+  els.updateVersions.hidden = !known; // the heading always, over them (2026-12-07)
   els.updateBar.hidden = false;
+  // Its height, for the toast above it (styles.css): it grows with Text size.
+  document.documentElement.style.setProperty('--update-h', `${els.updateBar.offsetHeight}px`);
 }
 
 // Reset app files (2026-11-29): the worker unregistered and its saved files deleted, then a reload from
