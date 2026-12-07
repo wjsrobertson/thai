@@ -2062,6 +2062,18 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .letter-word-th { font-size: calc(22px * var(--fs, 1)); }
 .letter-word-en { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .letter-all { margin-top: 10px; }
+/* Words with a letter, vowel, tone or symbol (glyphWordsSection, 2026-12-07): the word, its matching part
+   in the accent; its transliteration over its meaning. */
+.glyph-words { margin-top: 6px; }
+/* The word and its transliteration on a line, the meaning under them from the left edge (not indented
+   by the word, which differs a row to the next). */
+.glyph-words .letter-word { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; row-gap: 2px; }
+.glyph-words .letter-word-meta { display: contents; }
+.glyph-words .letter-word-en { grid-column: 1 / -1; }
+.glyph-hit { color: var(--accent); font-weight: inherit; }
+.letter-word-tr { color: var(--accent); font-size: calc(15px * var(--fs, 1)); font-style: italic; }
+.glyph-words-more { display: block; }
+.glyph-words-more[hidden] { display: none; }
 
 /* Wordlist view */
 .stage[data-view="wordlist"] {

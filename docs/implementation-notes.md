@@ -7746,6 +7746,38 @@ retrain with the symbols, From memory for marks, then vowels), Trace first, afte
 - Checked in the app (each form's own part drawn as dots, as the app places it): 30/30 vowels and
   4/4 marks pass; with the อ traced too, 28/28 and 4/4; the อ alone, 0/28 and 0/4.
 
+## Words with a letter, vowel, tone or symbol (2026-12-07)
+
+The user (a screenshot of อิ's dialog): "at the bottom of vowels, consonants, tones symbols dialog screens
+please add a Words section which has 5 words the letter/symbol is used in, along with a load more button.
+Ideally… ordered in Thai-language use frequency order so the user is more likely to see words they can
+use or learn usefully."
+- **glyphWordsSection** (app.js): "Words with อิ", five words, **Show more** for ten more (how many a
+  dialog shows is kept, so ‹ back to it shows as many). Each row: the word with the matching part in
+  the accent, its transliteration, its meaning under them; a tap opens the word (‹ returns).
+- **Which words:** the Dictionary's words, not its phrases, one card a word (frequency.json's `lead`,
+  the everyday sense, or the most widely used). **Order:** frequency.json's (OpenSubtitles), then the
+  words it hasn't, by how many topics have them. Filled when frequency.json is in (cached offline).
+- **What matches** (glyphMatchers), by reading the word (spell.js `syllableReading`, now imported):
+  - a **vowel** by its syllables' vowels in whichever shape it's written: อะ finds จะ and ฉัน (อั),
+    and อั finds only those written so (syllableVowels). A hidden อะ or ออ (สบาย, บริษัท) isn't
+    written, so isn't counted; คน's hidden โอะ is, as โอะ's dialog says. ฤ and ฤๅ by their letters.
+    Lit: the vowel's letters and the consonant they sit on (vowelAt), not the onset or final.
+  - a **consonant** as a syllable's first or last consonant, not a vowel's part (อ in เอือ, ย in
+    เอีย): "Words with ก" replaces "Words that start with ก"; the Dictionary link stays, as "All 630
+    starting with ก in the Dictionary ›".
+  - a **tone** by each syllable's transliteration; it replaces the tone dialog's eight Read the Tone
+    chips. Lit: the syllable.
+  - a **tone mark** (its dialog) and a **symbol** (◌็ ◌ั ◌์ ๆ ฯ ฯลฯ: the word dialog of a Symbols
+    card, which now passes `home`, so a word from it closes back to it) by the character; ฯ not in ฯลฯ.
+  - Lit whole clusters (a consonant and its marks): a mark coloured apart from its consonant can be
+    drawn loose, with a dotted circle, in some browsers.
+- A word is read only when the list reaches it, and kept: the 9,222 cards take ~0.6 s in Node, so a
+  rare vowel (เอียะ: one word, ปอเปี๊ยะ) scans them all once. ฯลฯ has none: "None of the app's words
+  have it yet."
+- Probe: learnthai-shots-out/glyph_words_probe.py [NAME…] (14 dialogs: each list with the lit part in
+  [ ], Show more, a word opened and ‹ back; TS=2 for Largest).
+
 ## The Alphabet's set menu with Text size (2026-12-07)
 
 The user: the Alphabet's "topic picker" has "very small text relative to the rest of the app". Its rows
