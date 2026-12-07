@@ -3765,7 +3765,8 @@ html.dialog-kb .modal.confirm-modal {
 .pg-missed { color: var(--again); font-size: 13px; white-space: nowrap; }
 /* The Alphabet: the consonants 11 to a row, the vowels 10; each tinted (a faint wash of its strength). */
 .pg-tiles { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
-.pg-tiles.pg-vowels { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
+.pg-tiles.pg-vowels, .pg-tiles.pg-clfs { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
+.pg-tiles.pg-clfs + .pg-sub { margin-top: 6px; }
 /* A line over each grid: its name and how many are solid. */
 /* A heading that goes to its place (pgLink, 2026-12-02): the heading's own look, a › after it. */
 .pg-link { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin: 0; padding: 0; background: none; border: 0; border-radius: 6px; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
@@ -3775,7 +3776,8 @@ html.dialog-kb .modal.confirm-modal {
 .pg-sub b { color: var(--ink); font-weight: 600; }
 .pg-tiles + .pg-sub { margin-top: 16px; } /* as many as fit: เอียะ is wide */
 .pg-tiles button { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; color: var(--ink); font-size: calc(17px * var(--fs, 1)); }
-.pg-tiles.pg-vowels button { aspect-ratio: auto; min-height: 2.6em; font-size: calc(13px * var(--fs, 1)); white-space: nowrap; }
+.pg-tiles.pg-vowels button, .pg-tiles.pg-clfs button { aspect-ratio: auto; min-height: 2.6em; font-size: calc(13px * var(--fs, 1)); white-space: nowrap; }
+.pg-tiles.pg-clfs button { font-size: calc(15px * var(--fs, 1)); } /* Classifiers' everyday 16 (2026-12-07): a word each, not a letter */
 /* A lighter wash and an edge in the colour (2026-12-02, the user: Young's tiles "a shitty brown/yellow",
    "make the Young tile colour less muddy"). Amber at 40% into a dark panel is olive-brown (#6a5217 on
    Black): a dark yellow is brown however it's mixed (oklch looked the same), so the edge carries the

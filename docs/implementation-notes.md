@@ -10739,3 +10739,12 @@ lapses and the misses among their last 8 answers (`h`), the best the store allow
 after the change starts `miss` from that guess. It's one more field on an item, which backups carry
 whole, so no format change. Words that keep slipping still goes by lapses (slipping means forgetting
 over time). Probe: tone_rates_probe.py.
+
+## Classifiers, a Progress card of their own (2026-12-07)
+
+The user: "the classifiers section is important enough to warrant its own card". It was the third
+column of the stories' card (`progressMore`, which now has the two stories' columns). `progressClassifiers`
+is a full-width card after the Alphabet: its title "Classifiers: N solid of 218 ›" goes to Classifiers;
+the everyday 16 (tier 1) as tiles tinted by strength like the Alphabet's letters, each opening its
+dialog; the other 202 as a bar by strength, with the same key; then how many are started on Cards and
+Quiz's rate over 30 days. Everyday and The rest each go to Classifiers' list. Probe: clf_progress_probe.py.

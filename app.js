@@ -12367,8 +12367,8 @@ async function renderProgress() {
   if (state.view !== 'home' || setupPending()) return; // moved on while the files came
   const known = progressKnown();
   // Paired by height for a wide screen's two columns: the habit with the chart (which grows to fit),
-  // the flashcards with the tones, the slipping words with the Alphabet.
-  const panels = [progressTryNext(known), progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressMore(known)];
+  // the flashcards with the tones, the slipping words with the Alphabet; the classifiers full width.
+  const panels = [progressTryNext(known), progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressClassifiers(), progressMore(known)];
   box.replaceChildren(...panels.filter(Boolean));
 }
 
@@ -12741,6 +12741,56 @@ function linesRows() {
     built && ['Build', `${plural(built, 'line')} built this week`, () => pgGo(() => goStoryPage('build'))]].filter(Boolean);
 }
 
+// Classifiers, a card of their own (2026-12-07, the user: "the classifiers section is important enough
+// to warrant its own card"; it was a column of the stories' card). The everyday 16 as tiles tinted by
+// how well each is known, as the Alphabet's letters are; the rest as a bar by strength; Quiz's rate.
+function progressClassifiers() {
+  const clfs = clfData?.classifiers || [];
+  if (!clfs.length) return null;
+  const items = loadStore().items || {};
+  const tint = (c) => strengthOf(items[itemKeyOf(c.card, 'th-en')]);
+  const solid = (cs) => cs.filter((c) => tint(c) === 3).length;
+  const everyday = clfs.filter((c) => c.tier === 1);
+  const rest = clfs.filter((c) => c.tier !== 1);
+  const p = progressPanel(`Classifiers: ${fmtCount(solid(clfs))} solid of ${fmtCount(clfs.length)}`, 'pg-wide');
+  pgLink(p.firstChild, () => goTo('classifiers'));
+  const sub = (name, cs, go) => {
+    const h = pEl('h3', 'pg-sub');
+    h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(solid(cs))} of ${fmtCount(cs.length)} solid`);
+    return pgLink(h, go);
+  };
+  const g = pEl('div', 'pg-tiles pg-clfs');
+  for (const c of everyday) {
+    const t = pEl('button', `pg-s${tint(c)}`, c.thai);
+    t.type = 'button';
+    t.lang = 'th';
+    t.title = `${c.thai} (${c.counts}): ${['not started', 'learning', 'young', 'solid'][tint(c)]}`;
+    t.addEventListener('click', () => showClfPop(t, c));
+    g.append(t);
+  }
+  const n = [0, 0, 0, 0];
+  for (const c of rest) n[tint(c)] += 1;
+  const bar = pEl('div', 'pg-stack');
+  ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => {
+    if (!n[i]) return;
+    const seg = pEl('div', `pg-s${i}`, n[i] / rest.length > 0.07 ? fmtCount(n[i]) : '');
+    seg.style.width = `${(n[i] / rest.length) * 100}%`;
+    seg.title = `${label}: ${fmtCount(n[i])}`;
+    bar.append(seg);
+  });
+  const keys = pEl('div', 'pg-keys');
+  ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
+  const month = progressDays(30);
+  const qc = month.reduce((a, { d }) => a + (d.qc || 0), 0);
+  const qcok = month.reduce((a, { d }) => a + (d.qcok || 0), 0);
+  const started = clfs.filter((c) => items[itemKeyOf(c.card, 'th-en')]).length;
+  const facts = pEl('div', 'pg-week');
+  facts.append(pgFact(fmtCount(started), 'started on Cards'),
+    pgFact(qc ? `${pctOf(qcok, qc)}%` : '–', qc ? 'right on Quiz, 30 days' : 'Quiz: not tried yet'));
+  p.append(sub('Everyday', everyday, () => goClfPage('list')), g, sub('The rest', rest, () => goClfPage('list')), bar, keys, facts);
+  return p;
+}
+
 function progressMore(known) {
   const p = pEl('section', 'pg-panel pg-wide pg-three');
   const col = (title, big, sub, rows, go) => {
@@ -12772,23 +12822,12 @@ function progressMore(known) {
     const days = Math.round((endOfStudyDay() - endOfStudyDay(ts)) / DAY);
     return days === 0 ? 'today' : days === 1 ? 'yesterday' : days < 7 ? new Date(ts).toLocaleDateString('en-GB', { weekday: 'short' }) : new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   };
-  const items = loadStore().items || {};
-  const clfs = clfData?.classifiers || [];
-  const solidClf = (c) => strengthOf(items[itemKeyOf(c.card, 'th-en')]) === 3;
-  const everyday = clfs.filter((c) => c.tier === 1);
-  const month = progressDays(30);
-  const qc = month.reduce((a, { d }) => a + (d.qc || 0), 0);
-  const qcok = month.reduce((a, { d }) => a + (d.qcok || 0), 0);
   p.append(
     col('Stories you can read now', fmtCount(ready.length), 'every word known, or all but one',
       ready.slice(0, 3).map((s) => [s.story.name, s.story.group || '', openStory(s.story)]),
       () => { goTo('vocab'); openVocabStories('ready'); }), // Vocabulary's list of them
     col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : linesRows().length ? 'none to the end yet' : 'read one to its end, aloud or by eye',
       [...read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)]), ...linesRows()], () => goStoryPage('read')),
-    col('Classifiers', `${fmtCount(clfs.filter(solidClf).length)} of ${fmtCount(clfs.length)}`, 'solid on Cards', clfs.length ? [
-      ['Everyday', `${everyday.filter(solidClf).length} of ${everyday.length}`, () => pgGo(() => goClfPage('list'))],
-      ['Quiz, 30 days', qc ? `${pctOf(qcok, qc)}% right` : 'not yet', () => pgGo(() => goClfPage('quiz'))], // Quiz itself (2026-12-02)
-    ] : [], () => goTo('classifiers')),
   );
   return p;
 }
