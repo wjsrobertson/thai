@@ -10586,6 +10586,12 @@ function playSample(url, speed) {
     waveformOf(url); // for where the voice stops (tickPlayback); decoded once, then cached
     sampleAudio.onended = () => finish(true);
     sampleAudio.onerror = () => finish(false);
+    // The player emptied first (2026-12-07): the user heard a stray "tuk" landing on Stories' Listen from
+    // Phrases, likely a scrap of the last clip, which iOS Safari can play as one player changes source.
+    // Paused, its source removed and load() run, it holds nothing old when the new one starts.
+    sampleAudio.pause();
+    sampleAudio.removeAttribute('src');
+    sampleAudio.load();
     // Loading a new src resets playbackRate to defaultPlaybackRate, so set both.
     // Browsers preserve pitch by default when the rate changes.
     sampleAudio.defaultPlaybackRate = speed;

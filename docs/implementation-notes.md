@@ -10774,3 +10774,13 @@ fixed 64. Probe: update_bar_probe.py (390x664 and 430x844, sizes 0 and 2).
 
 Later the same day the user asked to drop the consonant dialog's "All 630 starting with ก in the
 Dictionary ›" button ("we don't need that"); the dialog ends with its Words section now.
+
+## The player emptied before each clip (2026-12-07)
+
+The user heard a stray "tuk" on arriving at Stories' Listen (The Dog and the Horse) from Phrases. Headless
+Chromium played only the line's clip (หมามา), whose recording is sound; the likely cause is iOS Safari
+playing a scrap of the last clip as the one shared player (`sampleAudio`) changes source. `playSample`
+now pauses it, removes its src and calls load() before setting the new one, so nothing old is held
+(the user: "sounds sensible anyway. please go ahead"). load() with no source sets the player empty without
+an error event, so the onerror fallback to the browser's voice isn't tripped. Probe: tuk_probe.py (what
+plays from Phrases to Stories, each clip by its text).
