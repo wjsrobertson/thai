@@ -661,6 +661,10 @@ function gradeItem(key, dir, g, { mode = 'recall', deckId = null, now = Date.now
   // For Progress (2026-12-01): the last 8 answers, right (1) or not (0), for Words that keep slipping;
   // when it first became solid (PROGRESS_SOLID days), for Words known over time.
   it.h = ((prev?.h || '') + (g > 1 ? '1' : '0')).slice(-8);
+  // Every wrong answer (2026-12-07): lapses count only a miss after a day or more away, so the Tones
+  // card showed 100% for tones the user had got wrong on the day (the user: "the tones show up at
+  // 100% each - although I got some wrong"). Items from before start from their best guess.
+  it.miss = itemMisses(prev || {}) + (g > 1 ? 0 : 1);
   if (!it.solidAt && (it.s || 0) >= PROGRESS_SOLID) it.solidAt = now;
   const store = loadStore();
   (store.items ||= {})[itemKey] = it;
@@ -677,6 +681,12 @@ function gradeItem(key, dir, g, { mode = 'recall', deckId = null, now = Date.now
   }
   saveStore(store);
   return it;
+}
+
+// An item's wrong answers. Items graded before `miss` was kept (2026-12-07): the more of its lapses
+// and the misses among its last 8 answers, the closest guess the store allows.
+function itemMisses(it) {
+  return it.miss ?? Math.max(it.lapses || 0, (it.h || '').split('0').length - 1);
 }
 
 // Study days: 4 am to 4 am local time.
@@ -12668,7 +12678,8 @@ function progressAlphabet() {
   return p;
 }
 
-// Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways).
+// Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways;
+// every wrong answer, not just lapses, since 2026-12-07).
 // Each tone's answers on the Tones flashcards: [{ tone, label, reps, miss, rate }] (rate null with none).
 const TONE_LABELS = [['mid', 'Mid'], ['low', 'Low'], ['falling', 'Falling'], ['high', 'High'], ['rising', 'Rising']];
 function toneRates(items = loadStore().items || {}) {
@@ -12681,7 +12692,7 @@ function toneRates(items = loadStore().items || {}) {
       const it = items[itemKeyOf(cardKey(c), dir)];
       if (!it) continue;
       t.reps += it.reps || 0;
-      t.miss += it.lapses || 0;
+      t.miss += itemMisses(it);
     }
   }
   return TONE_LABELS.map(([tone, label]) => ({ tone, label, ...by[tone], rate: by[tone].reps ? Math.max(0, 1 - by[tone].miss / by[tone].reps) : null }));

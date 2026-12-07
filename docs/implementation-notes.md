@@ -10728,3 +10728,14 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
   We may need to trim and reuse words — not yet though." Don't change the scheme until they pick
   it up. Options to raise then: play a sentence by chaining its word clips, trim the silence,
   drop clips for short sentences, prune stories that add no new words.
+
+## Progress's Tones card counts every wrong answer (2026-12-07)
+
+The user: "the tones show up at 100% each - although I got some wrong". The card's rate was 1 − lapses ÷
+answers, and FSRS counts a lapse only for a miss after a day or more away, so a tone missed and then
+got right on the same day stayed at 100%. Items now keep `miss`, every wrong answer (`gradeItem`), and
+the card uses `itemMisses(it)`. For items graded before `miss` existed it takes the larger of their
+lapses and the misses among their last 8 answers (`h`), the best the store allows; the first answer
+after the change starts `miss` from that guess. It's one more field on an item, which backups carry
+whole, so no format change. Words that keep slipping still goes by lapses (slipping means forgetting
+over time). Probe: tone_rates_probe.py.
