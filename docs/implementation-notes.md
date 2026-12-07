@@ -10771,3 +10771,6 @@ column: "A new version is ready." (17 × Text size, bold), New and Current under
 line height), then Reload the bar's width, 48 tall. About 166 tall at the default size, 185 at Largest.
 The toast above it goes by the bar's measured height (`--update-h`, set by showUpdateBar) rather than a
 fixed 64. Probe: update_bar_probe.py (390x664 and 430x844, sizes 0 and 2).
+
+Later the same day the user asked to drop the consonant dialog's "All 630 starting with ก in the
+Dictionary ›" button ("we don't need that"); the dialog ends with its Words section now.

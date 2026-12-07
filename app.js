@@ -4392,27 +4392,9 @@ function showLetterPop(anchor, c) {
   const parts = [hero, actions, facts];
   if (c.note) parts.push(noteText(Object.assign(document.createElement('p'), { className: 'letter-note' }), c.note));
   // Words with it, the most used first, and Show more (glyphWordsSection, 2026-12-07; until then five
-  // that start with it, by how many topics have them). The Dictionary's page of those that start with it
-  // stays, after them.
+  // that start with it, by how many topics have them). The button to the Dictionary's page of those that
+  // start with it went the same day (the user: "please remove the 'All 630 starting...' button").
   parts.push(glyphWordsSection(`letter:${c.thai}`, `Words with ${c.thai}`, glyphMatchers.consonant(c.thai)));
-  buildDictionary();
-  const words = dictEntries.filter((e) => e.first === c.thai);
-  if (words.length) {
-    const all = document.createElement('button');
-    all.type = 'button';
-    all.className = 'ghost letter-all';
-    all.textContent = `All ${words.length} starting with ${c.thai} in the Dictionary ›`;
-    all.addEventListener('click', () => {
-      hideWordPop();
-      state.dictLang = 'th';
-      setPreferences({ dictLang: 'th' });
-      state.dictLetter = c.thai;
-      state.dictQuery = '';
-      setView('dictionary');
-      window.scrollTo(0, 0);
-    });
-    parts.push(all);
-  }
   popEnter(() => showLetterPop(anchor, c), { home: true });
   els.wordModalBody.replaceChildren(...parts);
   showWordModal();
