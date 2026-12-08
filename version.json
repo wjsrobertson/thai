@@ -1,6 +1,6 @@
 {
-  "version": "1.0.589",
-  "date": "2026-12-08T09:53:08Z",
+  "version": "1.0.590",
+  "date": "2026-12-08T14:43:09Z",
   "files": {
     "": "5d0f485bf6a02072",
     "index.html": "5d0f485bf6a02072",
@@ -8,7 +8,7 @@
     "backup.js": "04e7467db1b4ff9c",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "8b9e677ab4e074ab",
+    "version.js": "433d71fc8c59eec4",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
     "typing.js": "f079d98d44f428b2",

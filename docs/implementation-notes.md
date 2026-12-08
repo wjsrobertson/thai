@@ -10719,9 +10719,6 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **More decks.** The user often asks for specific topics.
 - **Persist Test-mode locked answers across sessions?** They're session-only at the moment.
 - **English→Thai auto-play** in deck mode still gives away the answer (Today's review doesn't).
-- **Each noun's classifier on its card** ("counted with เล่ม"), as Thai dictionaries give it: offered
-  on 2026-10-18 with the classifier topics, not chosen yet. A field on noun cards and a line on the
-  card, common nouns first.
 - **Story audio keeps growing.** Every story sentence is its own recording, on top of each card's,
   so each new story adds about six. data/audio was 273 MB on 2026-10-08 and 412 MB (about 32K
   files) on 2026-10-18. The user (2026-10-08): "we need to do something about the story samples.
