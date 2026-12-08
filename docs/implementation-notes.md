@@ -10808,3 +10808,12 @@ Good Wishes (11 cards) gets 14, to 25: เดี๋ยวคุยกันน�
 (เจอกันพรุ่งนี้ in Making Plans, เดินทางปลอดภัยนะ and โชคดีนะ in Responses), added with the same Thai and
 English, so the same key and progress. ทัก in เดี๋ยวทักไปนะ is the chat sense, "to message (someone)",
 a new card in Phone Calls & Messages: Words (the greeting sense stays in its topics).
+
+## Settings: App split into Update and Reset (2026-12-08)
+
+The user: "split the App settings page into Update and Reset pages in settings. order Sync&Backup,
+Update, Reset, About". App held Install, Updates and, under a Reset heading, the four red buttons. Now
+Update (`data-cat="update"`: Install and Updates, both about the app itself) and Reset
+(`data-cat="reset"`: the four, unchanged), after Sync & Backup and before About. Start over's warning
+said to export a backup "under App", stale since backups moved; it now says "under Sync & Backup".
+Probe: settings_split_probe.py (the list's order, each page, search).

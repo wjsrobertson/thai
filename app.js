@@ -10061,7 +10061,7 @@ const AUDIO_PREFS = ['audioComplete', 'audioPruned', 'offlineSaved', 'oldAudioCa
 async function startOver() {
   const ok = await confirmDialog({
     title: 'Start over?',
-    message: "This deletes your progress, lists, known words and settings on this device, as on a new install. Downloaded audio stays.\nTo keep a copy, export a backup first (under App). This can't be undone.",
+    message: "This deletes your progress, lists, known words and settings on this device, as on a new install. Downloaded audio stays.\nTo keep a copy, export a backup first (under Sync & Backup). This can't be undone.",
     confirmLabel: 'Start over',
     danger: true,
   });
@@ -10454,7 +10454,7 @@ function audioSourceHelpText(source) {
   return "Neural voices, recorded. Anything missing uses the browser's voice.";
 }
 
-// Settings → App → About: how many of the cards' Thai and English have a recording (it was under
+// Settings → About: how many of the cards' Thai and English have a recording (it was under
 // Voice until the settings became a list, 2026-10-12).
 function recordingsText() {
   const coverage = (lang, field) => {
@@ -15426,7 +15426,7 @@ function bindEvents() {
 
 // ---------- install & offline ----------
 // sw.js caches the app files, and saves each audio clip as it's fetched (audio-store.js,
-// IndexedDB). Here: Settings → App (install), Settings → Audio → Offline audio
+// IndexedDB). Here: Settings → Update (install), Settings → Audio → Offline audio
 // ("Download all audio"), and keeping the saved clips in step with the manifest.
 
 const PUBLIC_URL = 'https://wjsrobertson.github.io/thai/';
@@ -15464,7 +15464,7 @@ window.addEventListener('appinstalled', () => {
 });
 
 function registerServiceWorker() {
-  renderUpdateRow(); // Settings → App → Updates: its line, with or without a worker
+  renderUpdateRow(); // Settings → Update → Updates: its line, with or without a worker
   if (!('serviceWorker' in navigator)) return; // also absent over plain http on a LAN address
   // The app opens from the saved copy; sw.js checks for a new version in the background and
   // says so when it has stored one with new code or looks, and a reload then shows it. New cards
@@ -15491,7 +15491,7 @@ function registerServiceWorker() {
   navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker failed:', e));
 }
 
-// Settings → App → Updates (2026-11-27, the user's request: a push could take a long time to reach the
+// Settings → Update → Updates (in App till 2026-12-08; 2026-11-27, the user's request: a push could take a long time to reach the
 // phone, even after restarting the app). The line says which version this is (the saved app.js's
 // date: the server's Last-Modified, a deploy's time on GitHub Pages); Check for updates asks the
 // server now. A new sw.js installs and takes over by itself (registration.update); otherwise the
@@ -15798,7 +15798,7 @@ async function syncOfflineAudio() {
   if (download) downloadAllAudio();
 }
 
-// ---------- backup (Settings → App → Backup) ----------
+// ---------- backup (Settings → Sync & Backup) ----------
 // Export and Load since 2026-10-07; since 2026-12-03 (docs/backup.md, the user: "forward and backwards
 // compatible for any changes we make") the file is backup.js's: sections, each versioned, read by any
 // version later or earlier, and a load merges into what's here (or replaces it) after a preview. What

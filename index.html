@@ -874,58 +874,6 @@
         </div>
       </details>
 
-      <details class="settings-cat" data-cat="app">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01" /></svg>App</summary>
-        <div class="setting-list">
-          <div class="setting-group" data-search="install app home screen iphone add pwa">
-            <div class="setting-row">
-              <span class="setting-label">Install</span>
-              <span class="setting-help" id="install-help"></span>
-            </div>
-            <div class="setting-actions" id="install-actions" hidden>
-              <button type="button" id="install-btn" class="setting-action" data-icon="install">Install app</button>
-            </div>
-          </div>
-          <!-- Check for updates (2026-11-27, the user's request): checkForUpdate. -->
-          <div class="setting-group" data-search="update updates upgrade new version check install latest refresh reload">
-            <div class="setting-row">
-              <span class="setting-label">Updates</span>
-              <span class="setting-help" id="update-help" role="status"></span>
-            </div>
-            <div class="setting-actions">
-              <button type="button" id="update-check" class="setting-action" data-icon="refresh">Check for updates</button>
-              <!-- Shown when an update couldn't be installed (2026-11-29): clears the app's saved files, not your progress or audio. -->
-              <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
-            </div>
-          </div>
-          <!-- Dev features went (2026-12-03, the user's call: "we don't have any dev features"); nothing had
-               been behind it since Time came out, 2026-10-22. -->
-        </div>
-        <!-- Reset in App, under its own heading, last (2026-12-03, the user's call: "move Reset back inside
-             App"); a section of its own till then. -->
-        <p class="setting-list-head">Reset</p>
-        <!-- A red button each, with what it does under it; each asks first. Buttons since 2026-12-03 (the
-             user: "these are clickable but don't look clickable"); red rows of text till then. -->
-        <div class="setting-list">
-          <div class="setting-group setting-reset" data-search="reset progress wipe delete everything study history">
-            <button type="button" id="reset-all" class="setting-action danger" data-icon="reset">Reset all progress</button>
-            <span class="setting-help">Wipes your study history on every topic, and Home's days studied and stories read. Settings, lists and Vocabulary answers stay.</span>
-          </div>
-          <div class="setting-group setting-reset" data-search="reset vocabulary known words clear yes no answers">
-            <button type="button" id="reset-vocab" class="setting-action danger" data-icon="trash">Clear vocabulary</button>
-            <span class="setting-help">Forgets which words you said you know on the Vocabulary page.</span>
-          </div>
-          <div class="setting-group setting-reset" data-search="reset settings defaults default restore options">
-            <button type="button" id="reset-settings" class="setting-action danger" data-icon="reset">Reset settings</button>
-            <span class="setting-help">Every setting back to its default. Progress and your lists stay.</span>
-          </div>
-          <div class="setting-group setting-reset" data-search="start over reset everything all clear erase delete wipe fresh new install progress lists vocabulary settings">
-            <button type="button" id="start-over" class="setting-action danger" data-icon="restart">Start over</button>
-            <span class="setting-help">Deletes everything: progress, your lists, known words and settings, as on a new install. Downloaded audio stays.</span>
-          </div>
-        </div>
-      </details>
-
       <!-- Sync (2026-12-03, the user's call: "Sync deserves its own section in settings rather than in
            App. Between App and Reset"); Sync & Backup the same day. -->
       <details class="settings-cat" data-cat="sync">
@@ -973,7 +921,63 @@
         </div>
       </details>
 
-      <!-- About (2026-12-03, the user's call: its own section, not a part of App). Last, after Sync. -->
+      <!-- Update and Reset, App split in two (2026-12-08, the user: "split the App settings page into Update
+           and Reset pages… order Sync&Backup, Update, Reset, About"). Install stays with Updates: both are
+           about the app itself. -->
+      <details class="settings-cat" data-cat="update">
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5M12 8v5l3 2" /></svg>Update</summary>
+        <div class="setting-list">
+          <div class="setting-group" data-search="install app home screen iphone add pwa">
+            <div class="setting-row">
+              <span class="setting-label">Install</span>
+              <span class="setting-help" id="install-help"></span>
+            </div>
+            <div class="setting-actions" id="install-actions" hidden>
+              <button type="button" id="install-btn" class="setting-action" data-icon="install">Install app</button>
+            </div>
+          </div>
+          <!-- Check for updates (2026-11-27, the user's request): checkForUpdate. -->
+          <div class="setting-group" data-search="update updates upgrade new version check install latest refresh reload">
+            <div class="setting-row">
+              <span class="setting-label">Updates</span>
+              <span class="setting-help" id="update-help" role="status"></span>
+            </div>
+            <div class="setting-actions">
+              <button type="button" id="update-check" class="setting-action" data-icon="refresh">Check for updates</button>
+              <!-- Shown when an update couldn't be installed (2026-11-29): clears the app's saved files, not your progress or audio. -->
+              <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
+            </div>
+          </div>
+          <!-- Dev features went (2026-12-03, the user's call: "we don't have any dev features"); nothing had
+               been behind it since Time came out, 2026-10-22. -->
+        </div>
+      </details>
+
+      <details class="settings-cat" data-cat="reset">
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5" /></svg>Reset</summary>
+        <!-- A red button each, with what it does under it; each asks first. Buttons since 2026-12-03 (the
+             user: "these are clickable but don't look clickable"); red rows of text till then. -->
+        <div class="setting-list">
+          <div class="setting-group setting-reset" data-search="reset progress wipe delete everything study history">
+            <button type="button" id="reset-all" class="setting-action danger" data-icon="reset">Reset all progress</button>
+            <span class="setting-help">Wipes your study history on every topic, and Home's days studied and stories read. Settings, lists and Vocabulary answers stay.</span>
+          </div>
+          <div class="setting-group setting-reset" data-search="reset vocabulary known words clear yes no answers">
+            <button type="button" id="reset-vocab" class="setting-action danger" data-icon="trash">Clear vocabulary</button>
+            <span class="setting-help">Forgets which words you said you know on the Vocabulary page.</span>
+          </div>
+          <div class="setting-group setting-reset" data-search="reset settings defaults default restore options">
+            <button type="button" id="reset-settings" class="setting-action danger" data-icon="reset">Reset settings</button>
+            <span class="setting-help">Every setting back to its default. Progress and your lists stay.</span>
+          </div>
+          <div class="setting-group setting-reset" data-search="start over reset everything all clear erase delete wipe fresh new install progress lists vocabulary settings">
+            <button type="button" id="start-over" class="setting-action danger" data-icon="restart">Start over</button>
+            <span class="setting-help">Deletes everything: progress, your lists, known words and settings, as on a new install. Downloaded audio stays.</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- About (2026-12-03, the user's call: its own section, not a part of App). Last, after Reset. -->
       <details class="settings-cat" data-cat="about">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM12 16v-5M12 8h.01" /></svg>About</summary>
         <!-- The app's name and version first, as most apps' About (2026-12-03, the user's call); the version
