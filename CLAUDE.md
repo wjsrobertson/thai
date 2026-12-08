@@ -19,6 +19,11 @@ Used mostly on an iPhone (installed to the home screen, or in Safari) and in Fir
   otherwise at the time); push only when asked.
 - It's in development: topic ids, card keys and the store's shape can change freely, **but saved
   progress must follow every change** (the next section).
+- **Check before suggesting.** Before proposing a feature, fix or improvement, confirm in the code
+  (and the app, headless, if needed) that it isn't already built and that the issue still happens. The
+  notes' backlog and earlier session notes go stale. The user's call (2026-12-08), after suggestions
+  for things the app already had (Stories → Build, nouns' classifiers, most-missed words) and a
+  From memory issue that no longer happened.
 - No installs (`sudo`, `npm`/`pip install`, `apt`, `npx … install`) without asking each time. If a
   tool is missing, say so rather than installing it.
 - Reusable dev tools (builders, checkers, merge scripts) go in `tools/`, never a session scratchpad:
