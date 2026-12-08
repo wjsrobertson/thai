@@ -1365,7 +1365,22 @@ function speakingSide(dir, back) {
 // speaker is pressed: learning to recognise letters, the sound would give the answer away. Listen
 // always plays, as there the sound is the question (and its A is hidden).
 function autoPlayOn() {
+  if (arrivingQuiet()) return false;
   return state.direction === 'listen' || getPreferences().autoPlay !== false;
+}
+
+// Nothing plays by itself on arriving at a page from another (2026-12-08, the user: from Phrases, Stories'
+// Listen said หิว and Words' list said the hidden card's สีน้ำเงิน; "we should not trigger any playing when
+// navigating in from other sections"). setView opens a quiet spell when the tab changes (Words, Phrases,
+// Stories, Vocab, More; a page within one, Words' list to Cards, still plays as before); the page's own auto-play (a card's,
+// Listen's line, Time's quiz) waits for the next tap or key, which ends it. A safety limit of 4 s, as an
+// arrival's late drawing (a story loading) comes well inside it.
+let arriveQuietUntil = 0;
+let arriveQuietAt = 0;
+const arrivingQuiet = () => performance.now() < arriveQuietUntil;
+for (const type of ['pointerdown', 'keydown']) {
+  // After the tab's own press (setView runs on its click, which follows): the next one ends the spell.
+  document.addEventListener(type, () => { if (arrivingQuiet() && performance.now() - arriveQuietAt > 50) arriveQuietUntil = 0; }, true);
 }
 
 function renderAutoBadges() {
@@ -4602,6 +4617,12 @@ function setView(view, { section = state.kind } = {}) {
   const leaving = state.view;
   const leavingSection = state.section;
   const leavingKind = state.kind;
+  const leavingPage = pageNow();
+  // Quiet from the start, as switchKind and useSection below can draw a card that says itself; kept only
+  // if the tab changes (below).
+  const quietBefore = [arriveQuietUntil, arriveQuietAt];
+  arriveQuietAt = performance.now();
+  arriveQuietUntil = arriveQuietAt + 4000;
   if (view !== 'flashcards' && ownSection(section)) section = state.kind;
   if (!ownSection(section)) switchKind(section); // before useSection, whose first visit loads the kind's choice
   // Stories is one view, 'reading', its Read | Listen | Build within it (storyPage, 2026-12-01); Words and
@@ -4625,6 +4646,7 @@ function setView(view, { section = state.kind } = {}) {
   els.stage.dataset.view = view;
   els.stage.dataset.kind = state.kind;
   const page = pageNow();
+  if (page === leavingPage) [arriveQuietUntil, arriveQuietAt] = quietBefore; // the same tab: as it was
   els.tabs.forEach((t) => {
     t.setAttribute('aria-selected', t.dataset.view === page ? 'true' : 'false');
   });
@@ -8466,7 +8488,7 @@ function renderStoryPractice() {
     if (over > 0) window.scrollBy({ top: over, behavior: SCROLL_BEHAVIOR() });
   });
   practicePreload(run);
-  if (!run.ended && run.autoPlay && kind === 'listen') { // Build starts from the English: its ▶ when you want it
+  if (!run.ended && run.autoPlay && kind === 'listen' && !arrivingQuiet()) { // Build starts from the English: its ▶ when you want it
     run.autoPlay = false;
     playPracticeLine(box.querySelector('.sp-play'));
   }
@@ -10768,7 +10790,7 @@ const svgEl = (tag, attrs = {}) => {
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
   return e;
 };
-const timeSaysOnChange = () => getPreferences().autoPlay !== false; // Quiz's questions; Explore always says its time
+const timeSaysOnChange = () => getPreferences().autoPlay !== false && !arrivingQuiet(); // Quiz's questions; Explore always says its time
 let clockParts = null; // Explore's clock's hands and rim, once drawn (drawClock)
 
 // A point on the clock: `deg` clockwise from 12, `r` from the middle (the face is 0 0 200 200).

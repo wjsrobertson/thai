@@ -10784,3 +10784,16 @@ now pauses it, removes its src and calls load() before setting the new one, so n
 (the user: "sounds sensible anyway. please go ahead"). load() with no source sets the player empty without
 an error event, so the onerror fallback to the browser's voice isn't tripped. Probe: tuk_probe.py (what
 plays from Phrases to Stories, each clip by its text).
+
+## Nothing plays by itself on arriving from another tab (2026-12-08)
+
+The user, on the iPhone after the player fix above: Phrases → Stories' Listen said หิว, and Phrases →
+Words' list said สีน้ำเงิน, the card Words' Cards would show though the list was on screen; "we should
+not trigger any playing when navigating in from other sections". So it wasn't a scrap of an old clip:
+pages were auto-playing as they were drawn on arrival. setView now opens a quiet spell (`arrivingQuiet`)
+from its start, as switchKind and useSection can draw a card, kept only if the tab changes (pageNow:
+Words, Phrases, Stories, Vocab, More); a change within a tab (Words' list to Cards) plays as before. While
+it lasts, `autoPlayOn` is false (every card's auto-play goes through it), Listen doesn't play its line
+and Time's quiz doesn't say its time. The next tap or key ends it (a 4 s limit otherwise); nothing is
+played late. Probe: tuk_probe.py (Phrases → Stories and → Words quiet; Listen's ▶ still plays; the
+code before played หมามา arriving on Stories).
