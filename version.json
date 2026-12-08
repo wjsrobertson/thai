@@ -1,6 +1,6 @@
 {
-  "version": "1.0.587",
-  "date": "2026-12-08T05:51:37Z",
+  "version": "1.0.588",
+  "date": "2026-12-08T09:04:20Z",
   "files": {
     "": "8456d09d01ba6f5e",
     "index.html": "8456d09d01ba6f5e",
@@ -8,7 +8,7 @@
     "backup.js": "04e7467db1b4ff9c",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "b75f7f17b8dfdc1b",
+    "version.js": "de0d8b4c3dcebb49",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
     "typing.js": "f079d98d44f428b2",
@@ -16,8 +16,8 @@
     "styles.css": "8e8ca9d76eff725b",
     "mobile.css": "17b02243bf4c966d",
     "app.webmanifest": "f9151c350f39e368",
-    "data/decks.json": "f17c819be0cbf31f",
-    "data/audio/manifest.json": "c02b5da2876f4326",
+    "data/decks.json": "a4cb9d4ecf13bbe0",
+    "data/audio/manifest.json": "fdd8df1ebdac37f1",
     "data/audio/timings.json": "a7e502de4d3c64c5",
     "audio-store.js": "11fe1df4751adaf9",
     "data/frequency.json": "4a3539cb09b224ba",

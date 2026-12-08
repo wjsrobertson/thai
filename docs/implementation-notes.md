@@ -10797,3 +10797,14 @@ it lasts, `autoPlayOn` is false (every card's auto-play goes through it), Listen
 and Time's quiz doesn't say its time. The next tap or key ends it (a 4 s limit otherwise); nothing is
 played late. Probe: tuk_probe.py (Phrases → Stories and → Words quiet; Listen's ▶ still plays; the
 code before played หมามา arriving on Stories).
+
+## Sign-offs and parting wishes (2026-12-08)
+
+The user asked whether "talk later" was in the app (it wasn't; only ไว้คุยกันต่อ, a meeting's "let's
+discuss it another time"), then: "consider similar phrases we are missing. then add them". Catching Up &
+Good Wishes (11 cards) gets 14, to 25: เดี๋ยวคุยกันนะ (talk to you later), ไว้ค่อยคุยกันนะ, เดี๋ยวทักไปนะ,
+ไว้ติดต่อกันนะ, เจอกันพรุ่งนี้, กลับบ้านดี ๆ นะ, ขับรถดี ๆ นะ, ถึงแล้วบอกด้วยนะ, เดินทางปลอดภัยนะ, โชคดีนะ,
+ฝากความคิดถึงด้วยนะ, คิดถึงนะ, ขอให้สนุกนะ, พักผ่อนเยอะ ๆ นะ. Three were already cards elsewhere
+(เจอกันพรุ่งนี้ in Making Plans, เดินทางปลอดภัยนะ and โชคดีนะ in Responses), added with the same Thai and
+English, so the same key and progress. ทัก in เดี๋ยวทักไปนะ is the chat sense, "to message (someone)",
+a new card in Phone Calls & Messages: Words (the greeting sense stays in its topics).

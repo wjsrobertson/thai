@@ -50,7 +50,21 @@
         { "thai": "หายไว ๆ นะ", "translit": "hǎai wai wai ná", "english": "get well soon", "note": "หาย = to get better (it also means to disappear).", "words": ["หาย::to disappear / get better / be lost", "ไว ๆ::quickly / soon", "นะ::softener / \"you know?\""] },
         { "thai": "เสียใจด้วย", "translit": "sǐa-jai dûai", "english": "I'm sorry (to hear that)", "note": "Sympathy, for bad news or a death; an apology is ขอโทษ.", "words": ["เสียใจ::sorry / sad", "ด้วย::too / also / with / please"] },
         { "thai": "ดีใจด้วย", "translit": "dii-jai dûai", "english": "I'm happy for you", "note": "For good news; ยินดีด้วย is more formal.", "words": ["ดีใจ::happy / glad", "ด้วย::too / also / with / please"] },
-        { "thai": "ทานให้อร่อยนะ", "translit": "thaan hâi à-rɔ̀i ná", "english": "enjoy your meal", "note": "Staff or a host, as the food comes. Friends: กินให้อร่อยนะ.", "words": ["ทาน::to eat (polite)", "ให้::to give / let / for", "อร่อย::delicious", "นะ::softener / \"you know?\""] }
+        { "thai": "ทานให้อร่อยนะ", "translit": "thaan hâi à-rɔ̀i ná", "english": "enjoy your meal", "note": "Staff or a host, as the food comes. Friends: กินให้อร่อยนะ.", "words": ["ทาน::to eat (polite)", "ให้::to give / let / for", "อร่อย::delicious", "นะ::softener / \"you know?\""] },
+        { "thai": "เดี๋ยวคุยกันนะ", "translit": "dǐao khui gan ná", "english": "talk to you later", "note": "Ending a call or a chat, to talk again soon (today, or in a bit). ไว้ค่อยคุยกันนะ puts it off to another time.", "words": ["เดี๋ยว::in a moment / wait", "คุย::to chat / talk", "กัน::together / each other", "นะ::softener / \"you know?\""] },
+        { "thai": "ไว้ค่อยคุยกันนะ", "translit": "wái khɔ̂i khui gan ná", "english": "let's talk another time", "words": ["ไว้::(keep / for later)", "ค่อย::then (and only then) / gradually", "คุย::to chat / talk", "กัน::together / each other", "นะ::softener / \"you know?\""] },
+        { "thai": "เดี๋ยวทักไปนะ", "translit": "dǐao thák pai ná", "english": "I'll message you", "note": "ทัก here is to message someone, on LINE or a chat app.", "words": ["เดี๋ยว::in a moment / wait", "ทัก::to message (someone)", "ไป::to go", "นะ::softener / \"you know?\""] },
+        { "thai": "ไว้ติดต่อกันนะ", "translit": "wái tìt-tɔ̀ɔ gan ná", "english": "let's keep in touch", "words": ["ไว้::(keep / for later)", "ติดต่อ::to contact", "กัน::together / each other", "นะ::softener / \"you know?\""] },
+        { "thai": "เจอกันพรุ่งนี้", "translit": "jəə gan phrûng-níi", "english": "see you tomorrow", "words": ["เจอ::to meet / find / run into", "กัน::together / each other", "พรุ่งนี้::tomorrow"] },
+        { "thai": "กลับบ้านดี ๆ นะ", "translit": "glàp-bâan dii dii ná", "english": "get home safely", "words": ["กลับบ้าน::to go home", "ดี ๆ::properly / nicely", "นะ::softener / \"you know?\""] },
+        { "thai": "ขับรถดี ๆ นะ", "translit": "khàp-rót dii dii ná", "english": "drive safely", "words": ["ขับรถ::to drive (a car)", "ดี ๆ::properly / nicely", "นะ::softener / \"you know?\""] },
+        { "thai": "ถึงแล้วบอกด้วยนะ", "translit": "thʉ̌ng lɛ́ɛo bɔ̀ɔk dûai ná", "english": "let me know when you get there", "words": ["ถึง::to arrive / reach / until", "แล้ว::already / and then", "บอก::to tell / say", "ด้วย::too / also / with / please", "นะ::softener / \"you know?\""] },
+        { "thai": "เดินทางปลอดภัยนะ", "translit": "dəən-thaang plɔ̀ɔt-phai ná", "english": "have a safe trip", "words": ["เดินทาง::to travel", "ปลอดภัย::safe", "นะ::softener / \"you know?\""] },
+        { "thai": "โชคดีนะ", "translit": "chôok dii ná", "english": "good luck!", "words": ["โชค::luck", "ดี::good", "นะ::softener / \"you know?\""] },
+        { "thai": "ฝากความคิดถึงด้วยนะ", "translit": "fàak khwaam-khít-thʉ̌ng dûai ná", "english": "send them my love / say hi for me", "note": "Name who it's for after คิดถึง: ฝากความคิดถึงถึงคุณแม่ด้วยนะ, give your mum my love.", "words": ["ฝาก::to leave (with someone) / deposit", "ความ::(noun-maker for states)", "คิดถึง::to miss (someone)", "ด้วย::too / also / with / please", "นะ::softener / \"you know?\""] },
+        { "thai": "คิดถึงนะ", "translit": "khít-thʉ̌ng ná", "english": "miss you", "words": ["คิดถึง::to miss (someone)", "นะ::softener / \"you know?\""] },
+        { "thai": "ขอให้สนุกนะ", "translit": "khɔ̌ɔ-hâi sà-nùk ná", "english": "have fun!", "words": ["ขอให้::may … / wishing you …", "สนุก::fun", "นะ::softener / \"you know?\""] },
+        { "thai": "พักผ่อนเยอะ ๆ นะ", "translit": "phák-phɔ̀n yə́ yə́ ná", "english": "get plenty of rest", "words": ["พักผ่อน::to rest / relax", "เยอะ::a lot / lots (casual)", "ๆ::repeat the word before", "นะ::softener / \"you know?\""] }
       ]
     },
     {
@@ -1199,6 +1213,7 @@
         { "thai": "โทรกลับ", "translit": "thoo glàp", "english": "to call back", "words": ["โทร::to call (phone)", "กลับ::to return / go back"] },
         { "thai": "ไลน์", "translit": "laai", "english": "LINE app", "note": "The chat app nearly everyone uses. ส่งไลน์ = to send a LINE message." },
         { "thai": "แอดไลน์", "translit": "ɛ̀t lai", "english": "to add (someone) on LINE", "words": ["แอด::to add (on an app)", "ไลน์::LINE app"] },
+        { "thai": "ทัก", "translit": "thák", "english": "to message (someone)", "note": "Short for ทักแชท or ทักไลน์: ทักมาได้เลย, message me any time. Also to greet someone (ทักทาย)." },
         { "thai": "อ่านแล้วไม่ตอบ", "translit": "àan lɛ́ɛo mâi tɔ̀ɔp", "english": "read but no reply (left on read)", "words": ["อ่าน::to read", "แล้ว::already / and then", "ไม่::not / no", "ตอบ::to answer"] },
         { "thai": "สัญญาณ", "translit": "sǎn-yaan", "english": "signal; alarm" },
         { "thai": "หลุด", "translit": "lùt", "english": "to come loose, slip off; to drop (a call)" },
