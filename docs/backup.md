@@ -98,7 +98,8 @@ Four parts:
     "lists":    { "v": 1, "…": "word, phrase, story and classifier lists" },
     "days":     { "v": 1, "…": "the day logs, per device" },
     "stories":  { "v": 1, "…": "read, practised, sorted" },
-    "settings": { "v": 1, "…": "settings and which settings migrations have run" }
+    "settings": { "v": 1, "…": "settings and which settings migrations have run" },
+    "typing":   { "v": 1, "…": "Typing's keys, stages and rounds (since 2026-12-09)" }
   },
   "sha256": "of `sections`, to catch a truncated or edited file"
 }
@@ -200,6 +201,7 @@ twice changes nothing:
 | days | Per day **per device**, the larger of each counter; the day's total is the sum over devices (see below) |
 | stories read, practised | Per story, the later one |
 | choices (sorted, try next) | Per entry, the later one; they gain a time where they don't have one |
+| typing (2026-12-09) | Each key the copy answered later; each stage first done the earlier, its best and rounds the larger; the rounds together by when, the last 100 |
 | settings | Not merged unless asked: each device keeps its own (E-ink on the Boox, Dark on the phone). *Also take its settings* copies them; settings migrations run on them as on start |
 | prefs (the page you were on, and so on) | Never: they belong to the device |
 

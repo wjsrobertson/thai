@@ -107,6 +107,12 @@ for (let i = 0; i < good.length; i++) {
   check("future: a key renamed in a version this one hasn't got, found by its description", !!fut.store.items['สามี::husband##th-en']);
   check('future: a card this version lacks, kept under its key', !!fut.store.items['ฟ้าผ่า::lightning (a card from 2027)##th-en']);
   check("future: another device's days kept apart", !!fut.store.dailyOthers?.['d-future01']);
+  const ty = load({}, texts['v2-2026-12-09-typing.json']).store;
+  check('typing: its keys, stages and rounds kept', ty.typing?.keys?.['ฉ']?.n === 6 && ty.typing.stages.top5.done > 0 && ty.typing.rounds.length === 3);
+  const tyLater = { typing: { keys: { 'ฉ': { n: 9, ok: 7, r: 0.8, at: Date.parse('2026-12-10T00:00:00Z') } }, stages: { top10: { done: Date.parse('2026-12-10T00:00:00Z'), best: 0.92, rounds: 2, at: Date.parse('2026-12-10T00:00:00Z') } }, rounds: [{ at: Date.parse('2026-12-10T00:00:00Z'), stage: 'top10', cpm: 40, acc: 0.92, words: 10 }] } };
+  const tyBoth = load(tyLater, texts['v2-2026-12-09-typing.json']).store.typing;
+  check('typing: a key answered later on this device stays', tyBoth.keys['ฉ'].n === 9 && tyBoth.keys['ณ'].n === 4);
+  check("typing: a stage's best the higher, its first done kept, the rounds together", tyBoth.stages.top10.best === 0.92 && !!tyBoth.stages.top10.done && tyBoth.stages.top5.done > 0 && tyBoth.rounds.length === 4);
   const both = load(load({}, texts['v1-2026-12-03.json']).store, texts['v3-2027-06-01-future.json']).store;
   check('future after v1: the later review of สามี wins', both.items['สามี::husband##th-en']?.reps === 12);
 }

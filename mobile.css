@@ -667,3 +667,14 @@ html.modal-open body { overflow: clip; }
 /* A Stories topic's Add all and Select into in halves, Read all across under them, as Words' (2026-11-27). */
 .list-actions.topic-actions > :is(.story-read-all, .clf-read-all) { grid-column: 1 / -1; }
 .list-actions.topic-actions > :is(.story-read-all, .clf-read-all):only-child, .list-actions.topic-actions > :first-child:nth-last-child(2) ~ :is(.story-read-all, .clf-read-all) { grid-column: auto; }
+
+/* Typing (2026-12-09): with the phone's keyboard up (html.type-kb, as Type's) the round fits the 357 px
+   Safari leaves: the word smaller, the gaps closer. */
+html.type-kb .ty-lesson { gap: 6px; }
+html.type-kb .ty-card { padding: 8px 12px; }
+html.type-kb .ty-word { font-size: min(calc(40px * var(--fs, 1)), 44px); line-height: 1.3; } /* capped: Largest text overran the 357 by a pixel */
+html.type-kb .ty-box { margin-top: 6px; font-size: min(calc(30px * var(--fs, 1)), 32px); }
+/* No pinned row over it, so 12 from the top, as Home's and Vocabulary's (the stage's own padding is 0
+   here; with the keyboard up it's 12 already). */
+.typing { padding-top: 12px; }
+html.type-kb .typing { padding-top: 0; }

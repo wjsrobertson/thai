@@ -120,6 +120,8 @@
       <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <!-- Typing (2026-12-09, the user's call, from the mock-up): learning the keys, word by word. -->
+      <button type="button" class="more-item" role="menuitem" data-view="typing"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg><span class="more-label">Typing</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item more-phone" role="menuitem" data-action="settings"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="more-label">Settings</span><span class="more-chevron" aria-hidden="true">›</span></button>
     </div>
   </div>
@@ -1058,6 +1060,34 @@
     <section class="progress home-only" id="progress-section" hidden>
       <!-- Its "Progress" title went on 2026-12-02 (the user: "we don't need it"). -->
       <div class="pg-grid" id="progress-body"></div>
+    </section>
+
+    <!-- Typing (renderTyping, 2026-12-09, the user's call: "looks cool, please implement", of the mock-up
+         "Typing section mock-up"): the path of stages (typing.js TYPING_STAGES, the user's order), the keys
+         tinted by how well each is typed, and a round of ten words; on a phone with its own keyboard, a
+         computer's keys typed as Thai by where they are. -->
+    <section class="typing typing-only" id="typing-section" hidden>
+      <div class="ty-home" id="ty-home"></div>
+      <div class="ty-lesson" id="ty-lesson" hidden>
+        <div class="ty-lhead">
+          <span class="ty-lname" id="ty-lname"></span>
+          <span class="ty-lcount" id="ty-lcount"></span>
+          <button type="button" class="ty-close" id="ty-close" aria-label="End the round" title="End the round (Esc)">✕</button>
+        </div>
+        <div class="ty-bar" aria-hidden="true"><i id="ty-barfill"></i></div>
+        <div class="ty-card" id="ty-card">
+          <button type="button" class="ty-word" id="ty-word" lang="th" title="Say it"></button>
+          <div class="ty-tr" id="ty-tr"></div>
+          <div class="ty-en" id="ty-en"></div>
+          <input type="text" class="ty-box" id="ty-box" lang="th" autocomplete="off" autocorrect="off"
+            autocapitalize="off" spellcheck="false" writingsuggestions="false" enterkeyhint="next"
+            aria-label="Type the word in Thai" aria-describedby="ty-hint">
+        </div>
+        <div class="ty-hint" id="ty-hint" role="status"></div>
+        <div class="ty-strip" id="ty-strip" aria-hidden="true"></div>
+        <div class="ty-kbd" id="ty-kbd" aria-hidden="true"></div>
+      </div>
+      <div class="ty-done" id="ty-done" hidden></div>
     </section>
 
     <!-- Time (renderTime; a spike, 2026-10-21: branch 2026-10-21-spike-time): Explore, a clock set by

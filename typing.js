@@ -33,7 +33,7 @@ const ROWS = [
 const MARK = /[ัิ-ฺ็-๎]/;
 const ABOVE_BELOW = '[ัิ-ฺ]';
 const TONE = '[่-์]';
-const onCircle = (ch) => (MARK.test(ch) ? '◌' + ch : ch);
+export const onCircle = (ch) => (MARK.test(ch) ? '◌' + ch : ch); // a mark on ◌, so it shows alone
 
 // Where a character's key is: its code, whether it needs shift, and its row (1–4, the iPhone's).
 const PLACE = new Map();
@@ -116,3 +116,54 @@ export function clusters(s) {
   }
   return out;
 }
+
+// ---------- The Typing section's path (2026-12-09, the user's order) ----------
+// "perhaps we need to learn the top 5 words used in thai before any of this", then the number row with
+// each other row ("number + home, number+2, number+4, number+any"), then "start to pull in the most
+// important rows from the shift page": the shifted layer's rows by the words they add to the base
+// layer (row 3 +12 of the top 200, row 1 +9, row 2 +3, row 4 +2). Rows are keyHint's (the iPhone's: row
+// 1 the number row, ฃ on row 3). "Base layer" and "shifted layer" are the user's terms.
+export const FIRST_WORDS = ['ไม่', 'ฉัน', 'จะ', 'ที่', 'คุณ', 'ได้', 'ว่า', 'ไป', 'เป็น', 'ผม'];
+const ALL_ROWS = [1, 2, 3, 4];
+export const TYPING_STAGES = [
+  { id: 'top5', name: 'First words: top 5', words: FIRST_WORDS.slice(0, 5) },
+  { id: 'top10', name: 'First words: top 10', words: FIRST_WORDS },
+  { id: 'rows13', name: 'Number row + home row', rows: [1, 3], uses: [1, 3] },
+  { id: 'rows12', name: 'Number row + row 2', rows: [1, 2], uses: [1, 2] },
+  { id: 'rows14', name: 'Number row + row 4', rows: [1, 4], uses: [1, 4] },
+  { id: 'base', name: 'All the base layer', rows: ALL_ROWS },
+  { id: 'shift3', name: 'Shifted layer: row 3', rows: ALL_ROWS, shifted: [3] },
+  { id: 'shift1', name: 'Shifted layer: row 1', rows: ALL_ROWS, shifted: [3, 1] },
+  { id: 'shift2', name: 'Shifted layer: row 2', rows: ALL_ROWS, shifted: [3, 1, 2] },
+  { id: 'shift4', name: 'Shifted layer: row 4', rows: ALL_ROWS, shifted: [3, 1, 2, 4] },
+];
+
+const isThai = (ch) => /[ก-๛]/.test(ch);
+// A key's place: { row, shift } (null for what no key types).
+export const keyPlace = (ch) => PLACE.get(ch) || null;
+// The Thai on a row of one layer.
+export const rowKeys = (row, shift = false) => [...PLACE].filter(([ch, p]) => p.row === row && p.shift === shift && isThai(ch)).map(([ch]) => ch);
+// The rows as the iPhone has them, each [code, …] left to right: a computer's without Backquote, ฃ
+// (Backslash) at the end of row 3. For drawing the keys.
+export const PHONE_ROWS = [ROWS[0].slice(1), ROWS[1].slice(0, -1), [...ROWS[2], 'Backslash'], ROWS[3]];
+export const COMPUTER_ROWS = ROWS;
+
+// What a stage types with: its words' letters, or its rows (and shifted rows).
+export function stageKeys(stage) {
+  if (stage.words) return new Set(stage.words.flatMap((w) => [...w]));
+  return new Set([...stage.rows.flatMap((r) => rowKeys(r)), ...(stage.shifted || []).flatMap((r) => rowKeys(r, true))]);
+}
+// Whether a word belongs in a stage: typed with its keys alone, using each of its paired rows (the
+// number row and the other), or, on the shifted layer, its newest row.
+export function stageFits(stage, word, keys = stageKeys(stage)) {
+  const chars = [...word];
+  if (!chars.length || !chars.every((ch) => keys.has(ch))) return false;
+  const on = (row, shift) => chars.some((ch) => { const p = PLACE.get(ch); return p && p.row === row && p.shift === shift; });
+  if (stage.uses && !stage.uses.every((r) => on(r, false))) return false;
+  if (stage.shifted && !on(stage.shifted.at(-1), true)) return false;
+  return true;
+}
+
+// A key's strength from its answers ({ n, r }: how many, and the recent share right): 0 not yet, 1
+// learning, 2 young, 3 solid, as Home's letter tiles.
+export const keyStrength = (k) => (!k?.n ? 0 : k.r >= 0.95 && k.n >= 15 ? 3 : k.r >= 0.85 && k.n >= 6 ? 2 : 1);

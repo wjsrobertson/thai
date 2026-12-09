@@ -4085,3 +4085,91 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .clock-rim:is(.period-tii, .period-thum, .period-midnight) { stroke: var(--ink); stroke-dasharray: 3 3; }
 :root[data-theme="eink"] .clock-rim.on { stroke: var(--ink); stroke-dasharray: none; }
 :root[data-theme="eink"] .clock-hand.minute { stroke-width: 3; }
+
+/* ---------- Typing (2026-12-09; app.js renderTyping, from the mock-up "Typing section mock-up") ---------- */
+.stage[data-view="typing"] .card-wrap,
+.stage[data-view="typing"] .flashcards-only,
+.stage[data-view="typing"] .wordlist-only,
+.stage[data-view="typing"] .deck-picker-bar,
+.stage:not([data-view="typing"]) .typing-only {
+  display: none !important;
+}
+.typing { max-width: var(--page-width); margin: 0 auto; }
+/* The path page: what's next across the top, then the path beside the keys from 900 wide. */
+.ty-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 900px) { .ty-home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .ty-next { grid-column: 1 / -1; } }
+.ty-home[hidden], .ty-lesson[hidden], .ty-done[hidden] { display: none; }
+.ty-next { flex-direction: row; align-items: center; gap: 14px; }
+.ty-next-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ty-next-text b { font-size: calc(18px * var(--fs, 1)); }
+.ty-next-words { color: var(--muted); font-size: calc(16px * var(--fs, 1)); overflow-wrap: anywhere; }
+.ty-go, .ty-btn2 { min-height: 48px; padding: 10px 20px; border-radius: 12px; font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
+.ty-go { flex: none; margin-left: auto; background: var(--accent); border: 0; color: var(--on-accent); }
+.ty-btn2 { background: var(--control); border: 1px solid var(--control-border); color: var(--ink); }
+.pg-title .ty-h-note { margin-left: 8px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 400; }
+.ty-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.ty-step { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--ink); font-size: calc(15px * var(--fs, 1)); text-align: left; }
+.ty-steps li:first-child .ty-step { border-top: 0; }
+@media (hover: hover) { .ty-step:hover { background: var(--panel-2); } }
+.ty-dot { width: 18px; height: 18px; border: 2px solid var(--control-border); border-radius: 50%; }
+.ty-dot.done { background: var(--good); border-color: var(--good); }
+.ty-dot.now { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 9px var(--accent); }
+.ty-step-name { display: flex; flex-direction: column; min-width: 0; }
+.ty-step-sub { color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
+.ty-step-end { color: var(--muted); font-size: calc(14px * var(--fs, 1)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ty-layer { align-self: flex-start; margin-bottom: 12px; }
+/* The keys as the iPhone has them, tinted as Home's letter tiles are. */
+.ty-keys { display: grid; gap: 4px; margin: 4px 0 10px; }
+.ty-krow { display: flex; justify-content: center; gap: 4px; }
+.ty-keys span { display: grid; flex: 1 1 0; place-items: center; max-width: 40px; aspect-ratio: 4 / 5; min-width: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; color: var(--ink); font-size: calc(16px * var(--fs, 1)); }
+.ty-keys .pg-s1 { background: color-mix(in srgb, var(--again) 26%, var(--panel)); border-color: var(--again); }
+.ty-keys .pg-s2 { background: color-mix(in srgb, var(--hard) 26%, var(--panel)); border-color: var(--hard); }
+.ty-keys .pg-s3 { background: color-mix(in srgb, var(--good) 26%, var(--panel)); border-color: var(--good); }
+/* A round. */
+.ty-lesson { display: flex; flex-direction: column; gap: 10px; max-width: 760px; margin: 0 auto; }
+.ty-lhead { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
+.ty-lname { min-width: 0; overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.ty-lcount { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ty-close { width: 44px; height: 44px; flex: none; background: none; border: 0; color: var(--muted); font-size: 20px; }
+.ty-bar { height: 6px; overflow: hidden; background: var(--panel-2); border-radius: 3px; }
+.ty-bar i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+.ty-card { display: flex; flex-direction: column; align-items: center; padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+.ty-word { padding: 0 8px; background: none; border: 0; color: var(--ink); font-size: calc(48px * var(--fs, 1)); line-height: 1.35; }
+.ty-tr { min-height: 1.3em; color: var(--accent); font-size: calc(17px * var(--fs, 1)); font-style: italic; }
+.ty-en { min-height: 1.3em; color: var(--ink); font-size: calc(16px * var(--fs, 1)); }
+.ty-box { width: min(100%, 360px); margin-top: 10px; padding: 4px 8px; background: var(--control); border: 0; border-bottom: 3px solid var(--accent); border-radius: 8px 8px 0 0; color: var(--good); font: inherit; font-size: calc(34px * var(--fs, 1)); line-height: 1.35; text-align: center; caret-color: var(--accent); }
+.ty-box:focus { outline: none; background: var(--panel-2); }
+.ty-card.ty-right .ty-box { border-bottom-color: var(--good); }
+.ty-card.ty-slip { animation: tySlip .35s; }
+@keyframes tySlip { 0% { border-color: var(--again); box-shadow: 0 0 0 3px var(--again); } 100% { border-color: var(--border); box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .ty-card.ty-slip { animation: none; border-color: var(--again); } }
+.ty-hint { min-height: 1.4em; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-align: center; }
+.ty-strip { display: flex; justify-content: center; gap: 3px; }
+.ty-strip span { display: grid; flex: 1 1 0; place-items: center; max-width: 30px; height: 30px; background: var(--panel-2); border-radius: 6px; font-size: 16px; }
+.ty-strip .ty-lit { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.ty-strip .ty-strip-shift { flex: none; width: 30px; margin-right: 6px; }
+.ty-strip[hidden], .ty-kbd[hidden] { display: none; }
+/* A computer's keyboard, its next key lit; ⇧ outlined when it's wanted; bumps on ด and ◌่. */
+.ty-kbd { display: grid; gap: 6px; width: 100%; margin-top: 6px; }
+.ty-kbd .ty-krow { justify-content: stretch; gap: 6px; }
+.ty-k { position: relative; display: grid; flex: 1 1 0; place-items: center; min-width: 0; height: clamp(34px, 5vw, 50px); background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; font-size: clamp(14px, 1.8vw, 19px); }
+.ty-k sup { position: absolute; top: 2px; left: 5px; color: var(--muted); font-size: .62em; }
+.ty-k-side { color: var(--muted); font-size: 12px; }
+.ty-k.w15 { flex-grow: 1.5; } .ty-k.w18 { flex-grow: 1.8; } .ty-k.w23 { flex-grow: 2.3; }
+.ty-k.ty-bump::after { content: ""; position: absolute; bottom: 5px; width: 12px; height: 2px; background: var(--muted); border-radius: 1px; }
+.ty-k.ty-lit { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ty-k.ty-lit sup { color: var(--on-accent); }
+.ty-k.ty-shift { outline: 3px solid var(--accent); outline-offset: -1px; color: var(--ink); }
+/* A round's end. */
+.ty-done { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: 0 auto; }
+.ty-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.ty-facts .pg-fact { padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.ty-facts .pg-fact b { font-size: calc(32px * var(--fs, 1)); letter-spacing: -.02em; }
+.ty-words { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ty-words button { min-height: 48px; padding: 4px; background: var(--panel-2); border: 1px solid transparent; border-radius: 10px; color: var(--ink); font-size: calc(19px * var(--fs, 1)); }
+.ty-words .ty-wslip { border: 2px dashed var(--again); }
+.ty-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ty-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; background: color-mix(in srgb, var(--again) 14%, var(--panel)); border: 1px solid var(--again); border-radius: 10px; font-size: calc(20px * var(--fs, 1)); }
+.ty-chip small { color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
+.ty-acts { display: grid; gap: 8px; }
+.ty-acts .ty-go { margin-left: 0; }

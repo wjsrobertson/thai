@@ -27,6 +27,8 @@ const SECTIONS = {
   stories: { v: 1, parts: ['storiesRead', 'storyPractice', 'storyChoices'] },
   choices: { v: 1, parts: ['wordChoices', 'phraseChoices', 'trySets', 'tryDone', 'reviewWords'] },
   settings: { v: 1, parts: ['settings', 'settingsMigrations'] },
+  // The Typing section (2026-12-09): each key's answers, each stage's best, the rounds' speed.
+  typing: { v: 1, parts: ['typing'] },
 };
 const DEVICE_PARTS = new Set(['prefs', 'held']);
 const MAPPED = new Set(Object.values(SECTIONS).flatMap((s) => s.parts));
@@ -219,6 +221,39 @@ function fromV1(raw) {
 
 // ---------- merging ----------
 
+// The Typing section's part (2026-12-09): { keys: { ch: { n, ok, r, at } }, stages: { id: { done, best,
+// rounds, at } }, rounds: [{ at, stage, cpm, acc, words }] }. Each key the copy answered later (a tie,
+// the one with more answers, then either: they're the same); each stage first done the earlier, the
+// best and the rest the larger; the rounds together, by when, the last TYPING_ROUNDS. Fields it doesn't
+// know are kept, as everywhere.
+const TYPING_ROUNDS = 100; // as app.js
+function mergeTyping(mine, theirs) {
+  const out = isObj(mine) ? clone(mine) : {};
+  for (const [k, v] of Object.entries(theirs)) if (!(k in out)) out[k] = clone(v);
+  const keys = isObj(out.keys) ? out.keys : (out.keys = {});
+  for (const [ch, k] of Object.entries(isObj(theirs.keys) ? theirs.keys : {})) {
+    if (!isObj(k)) continue;
+    const h = keys[ch];
+    if (!isObj(h) || (k.at || 0) > (h.at || 0) || ((k.at || 0) === (h.at || 0) && (k.n || 0) > (h.n || 0))) keys[ch] = clone(k);
+  }
+  const stages = isObj(out.stages) ? out.stages : (out.stages = {});
+  for (const [id, st] of Object.entries(isObj(theirs.stages) ? theirs.stages : {})) {
+    if (!isObj(st)) continue;
+    const m = isObj(stages[id]) ? stages[id] : {};
+    const merged = { ...clone(st), ...m };
+    const done = [m.done, st.done].filter((t) => typeof t === 'number');
+    if (done.length) merged.done = Math.min(...done);
+    for (const f of ['best', 'rounds', 'at']) if (typeof m[f] === 'number' || typeof st[f] === 'number') merged[f] = Math.max(m[f] || 0, st[f] || 0);
+    stages[id] = merged;
+  }
+  const byWhen = new Map();
+  for (const rd of [...(Array.isArray(out.rounds) ? out.rounds : []), ...(Array.isArray(theirs.rounds) ? theirs.rounds : [])]) {
+    if (isObj(rd)) byWhen.set(`${rd.at}:${rd.stage}`, byWhen.get(`${rd.at}:${rd.stage}`) || clone(rd));
+  }
+  out.rounds = [...byWhen.values()].sort((a, b) => (a.at || 0) - (b.at || 0) || String(a.stage).localeCompare(String(b.stage))).slice(-TYPING_ROUNDS);
+  return out;
+}
+
 // The newer of two copies of one item: reviewed later, or on a tie answered more (app.js newerItem).
 const newerItem = (a, b) => ((a.last || 0) - (b.last || 0) || (a.reps || 0) - (b.reps || 0)) > 0;
 
@@ -385,6 +420,9 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
     const words = (store.reviewWords ||= {});
     for (const [k, at] of Object.entries(s.choices.reviewWords)) { const m = mapKey(k); words[m] = Math.min(at, words[m] ?? at); }
   }
+
+  // Typing: each key the later answered (mergeTyping).
+  if (isObj(s.typing?.typing)) store.typing = mergeTyping(store.typing, s.typing.typing);
 
   // Settings: this device's own unless asked. Taken, the file's settings migrations come with them
   // (so the ones it hasn't had run on the next start), and this store's other migrations stay.

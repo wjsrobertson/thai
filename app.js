@@ -1,6 +1,6 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
-import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters } from './typing.js';
+import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -91,6 +91,22 @@ const els = {
   moreMenu: document.getElementById('more-menu'), // its list
   moreItems: document.querySelectorAll('.more-item'),
   timeSection: document.getElementById('time-section'),
+  typingSection: document.getElementById('typing-section'), // Typing (2026-12-09): its path, a round, a round's end
+  tyHome: document.getElementById('ty-home'),
+  tyLesson: document.getElementById('ty-lesson'),
+  tyDone: document.getElementById('ty-done'),
+  tyLname: document.getElementById('ty-lname'),
+  tyLcount: document.getElementById('ty-lcount'),
+  tyClose: document.getElementById('ty-close'),
+  tyBarfill: document.getElementById('ty-barfill'),
+  tyCard: document.getElementById('ty-card'),
+  tyWord: document.getElementById('ty-word'),
+  tyTr: document.getElementById('ty-tr'),
+  tyEn: document.getElementById('ty-en'),
+  tyBox: document.getElementById('ty-box'),
+  tyHint: document.getElementById('ty-hint'),
+  tyStrip: document.getElementById('ty-strip'),
+  tyKbd: document.getElementById('ty-kbd'),
   vocabSection: document.getElementById('vocab-section'),
   vocabHome: document.getElementById('vocab-home'),
   vocabTotal: document.getElementById('vocab-total'), // "You know 18 words
@@ -2458,7 +2474,7 @@ const KEYBOARD_FIELDS = 'input[type=text], input[type=search], input[type=number
 function syncKeyboardUp(field) {
   const up = TOUCH_SCREEN && !!field?.matches?.(KEYBOARD_FIELDS);
   // Type's box and a dialog's are held still instead (holdStill).
-  const closes = up && field !== els.typeBox && field !== els.confirmInput;
+  const closes = up && field !== els.typeBox && field !== els.confirmInput && field !== els.tyBox;
   document[closes ? 'addEventListener' : 'removeEventListener']('touchstart', dragStart, { passive: true });
   document[closes ? 'addEventListener' : 'removeEventListener']('touchmove', dragClosesKeyboard, { passive: false });
   if (up === document.documentElement.classList.contains('kb')) return;
@@ -4669,6 +4685,9 @@ function setView(view, { section = state.kind } = {}) {
   if (view === 'dictionary') renderDictionary();
   els.timeSection.hidden = view !== 'time';
   if (view === 'time') renderTimeSection();
+  els.typingSection.hidden = view !== 'typing';
+  if (view === 'typing') renderTyping();
+  else if (document.activeElement === els.tyBox) els.tyBox.blur(); // a phone's keyboard goes with the page
   els.clfSection.hidden = view !== 'classifiers';
   if (clfData) paintClfSwitch();
   if (view === 'classifiers') renderClf();
@@ -6080,6 +6099,7 @@ function answerTyped(typed, a = null) {
   setFlipped(true);
   if (state.direction === 'en-th' && autoPlayOn()) speak(cardSay(c));
   saveTypedAnswer(c, a.right);
+  if (!empty) noteTypedKeys(typed, c.thai, a); // Typing's keys (2026-12-09)
   requeueRecognition(c, a.right);
   if (state.pickerOpen) renderDeckPicker();
   const s = getSettings();
@@ -6211,7 +6231,7 @@ function fitTypeKeyboard() {
 // closed (2026-10-21).
 let heldY = 0;
 function holdStill(e) {
-  if (e.target === els.typeBox || e.target === els.confirmInput) return;
+  if (e.target === els.typeBox || e.target === els.confirmInput || e.target === els.tyBox) return;
   const back = e.target.closest?.('.face-body');
   if (back && back.scrollHeight > back.clientHeight) return;
   e.preventDefault();
@@ -6232,6 +6252,458 @@ function fitDialogKeyboard() {
   const kb = vv ? Math.max(0, document.documentElement.clientHeight - vv.height) : 0;
   document.documentElement.style.setProperty('--kb-h', `${Math.round(kb)}px`);
   holdTop();
+}
+
+// ---------- Typing (2026-12-09) ----------
+// The user's call, of the mock-up "Typing section mock-up": "looks cool, please implement. add a card to
+// the progress/home page too". More → Typing: a path of stages in the user's order (typing.js
+// TYPING_STAGES): the 10 most used words, the number row with each other row, the whole base layer, then
+// the shifted layer's rows by the words they add. A round is ten words from the stage's, the most used
+// first and those with weak keys more often. Each letter is checked as it's typed: a wrong one is taken
+// back out, so the box only ever holds what's right, and counted against the key that was wanted
+// (once a letter); ํ + า, and เ + เ, are let through on their way to ำ and แ. A stage is done with a round
+// of TYPING_PASS right first time. Every key's answers are kept (store.typing.keys, backup.js's `typing`
+// section), from Flashcards' Type and Stories' too (noteTypedKeys), and tint the keys here and on Home.
+const TYPING_ROUND = 10;
+const TYPING_PASS = 0.9;
+const TYPING_ROUNDS_KEPT = 100; // as backup.js
+const TY_STRENGTH = ['Not yet', 'Learning', 'Young', 'Solid'];
+
+// The keys' answers, [[letter, right]], into store.typing.keys: { n, ok, r (the recent share right,
+// each answer a fifth of it), at }.
+function saveKeyAnswers(list) {
+  const these = list.filter(([ch]) => keyPlace(ch));
+  if (!these.length) return;
+  const store = loadStore();
+  const t = (store.typing ||= {});
+  const keys = (t.keys ||= {});
+  const now = Date.now();
+  for (const [ch, ok] of these) {
+    const k = (keys[ch] ||= { n: 0, ok: 0 });
+    k.n += 1;
+    if (ok) k.ok += 1;
+    k.r = Math.round((k.r == null ? +ok : k.r + 0.2 * (+ok - k.r)) * 1000) / 1000;
+    k.at = now;
+  }
+  saveStore(store);
+}
+// A typed answer elsewhere (Flashcards' Type, Stories' Listen → Type): right, its letters; wrong, those
+// before the slip, and the one wanted there missed.
+function noteTypedKeys(typed, thai, a) {
+  if (a.right) return saveKeyAnswers([...tidy(typed)].map((ch) => [ch, true]));
+  const want = [...tidy(thai)];
+  saveKeyAnswers([...want.slice(0, a.at).map((ch) => [ch, true]), ...(want[a.at] ? [[want[a.at], false]] : [])]);
+}
+
+// A stage's words, the most used first (frequency.json's, with a card, not slang alone).
+let tyPools = {};
+function typingPool(stage) {
+  if (stage.words) return stage.words;
+  if (tyPools[stage.id]) return tyPools[stage.id];
+  const keys = stageKeys(stage);
+  const idx = vocabIndex();
+  const words = (vocabFreq?.words || []).filter((w) => {
+    const e = idx.get(w);
+    return e && !e.cards.every(vocabSlangOnly) && stageFits(stage, w, keys);
+  });
+  if (vocabFreq) tyPools[stage.id] = words;
+  return words;
+}
+const tyStageAt = (id) => TYPING_STAGES.findIndex((s) => s.id === id);
+// The stage to do next: the first not done.
+function typingNextStage(t = loadStore().typing) {
+  return TYPING_STAGES.find((s) => !t?.stages?.[s.id]?.done) || TYPING_STAGES.at(-1);
+}
+
+// A round's words: a stage of words, each (twice, for the top 5) shuffled; else ten of its 60 most used,
+// a word with a weak or new key more likely. `focus`: the keys to practise, words with one of them.
+function typingRoundWords(stage, focus = null) {
+  const has = (w) => !focus || [...w].some((ch) => focus.has(ch));
+  if (stage.words) {
+    let ws = stage.words.filter(has);
+    if (!ws.length) ws = stage.words;
+    const out = [];
+    while (out.length < TYPING_ROUND) out.push(...shuffled(ws));
+    return out.slice(0, TYPING_ROUND);
+  }
+  const keys = loadStore().typing?.keys || {};
+  const weak = (w) => Math.max(...[...w].map((ch) => (keys[ch]?.n ? 1 - keys[ch].r : 0.5)));
+  const bag = typingPool(stage).filter(has).slice(0, 60).map((w, i) => ({ w, wt: (1 + 3 * weak(w)) / Math.sqrt(1 + i / 10) }));
+  const out = [];
+  while (out.length < TYPING_ROUND && bag.length) {
+    let x = Math.random() * bag.reduce((a, b) => a + b.wt, 0);
+    let j = 0;
+    while (j < bag.length - 1 && (x -= bag[j].wt) > 0) j++;
+    out.push(bag.splice(j, 1)[0].w);
+  }
+  return out;
+}
+
+function startTyping(stage, focus = null) {
+  const words = typingRoundWords(stage, focus);
+  if (!words.length) return toast('No words for that yet');
+  state.typingRun = { stage, focus, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
+  tyNewWord();
+  renderTyping();
+  els.tyBox.focus({ preventScroll: true }); // in the tap, so a phone's keyboard opens
+}
+function tyNewWord() {
+  const run = state.typingRun;
+  run.w = { start: 0, best: 0, missed: new Set(), finished: false };
+  els.tyBox.value = '';
+}
+// Out of a round: its keys are kept, the round isn't.
+function endTyping() {
+  state.typingRun = null;
+  if (document.activeElement === els.tyBox) els.tyBox.blur();
+  renderTyping();
+  window.scrollTo(0, 0);
+}
+
+async function renderTyping() {
+  if (!vocabFreq) await loadVocabFreq();
+  if (state.view !== 'typing') return;
+  const run = state.typingRun;
+  els.tyHome.hidden = !!run;
+  els.tyLesson.hidden = !run || run.done;
+  els.tyDone.hidden = !run?.done;
+  if (!run) renderTypingHome();
+  else if (run.done) renderTypingDone();
+  else renderTypingLesson();
+}
+
+// The keys of one layer as the iPhone has them, tinted by strength.
+function tyKeyTiles(shift) {
+  const keys = loadStore().typing?.keys || {};
+  const box = pEl('div', 'ty-keys');
+  box.lang = 'th';
+  for (const row of PHONE_ROWS) {
+    const r = pEl('div', 'ty-krow');
+    for (const code of row) {
+      const ch = KEDMANEE[code][shift ? 1 : 0];
+      const k = keys[ch];
+      const s = keyStrength(k);
+      const t = pEl('span', `pg-s${s}`, onCircle(ch));
+      t.title = `${onCircle(ch)}: ${TY_STRENGTH[s].toLowerCase()}${k?.n ? `, ${plural(k.n, 'time')} typed` : ''}`;
+      r.append(t);
+    }
+    box.append(r);
+  }
+  return box;
+}
+function tyKeyLegend() {
+  const keys = pEl('div', 'pg-keys');
+  TY_STRENGTH.forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
+  return keys;
+}
+// The last round's speed and the rounds' share right in the last 30 days.
+function typingFacts(t) {
+  const rounds = t?.rounds || [];
+  const last = rounds.at(-1);
+  const month = rounds.filter((r) => r.at >= Date.now() - 30 * DAY);
+  const acc = month.length ? month.reduce((a, r) => a + r.acc * (r.words || 1), 0) / month.reduce((a, r) => a + (r.words || 1), 0) : null;
+  return { last, prev: rounds.at(-2), acc };
+}
+
+function renderTypingHome() {
+  const t = loadStore().typing;
+  const next = typingNextStage(t);
+  const box = els.tyHome;
+  // What's next, Try next's shape: the stage, a few of its words, Go.
+  const go = pEl('section', 'pg-panel ty-next');
+  const txt = pEl('div', 'ty-next-text');
+  txt.append(pEl('b', '', next.name));
+  const some = pEl('span', 'ty-next-words', typingPool(next).slice(0, next.words ? 10 : 6).join(' '));
+  some.lang = 'th';
+  txt.append(some);
+  const goBtn = pEl('button', 'ty-go', t?.stages?.[next.id]?.rounds ? 'Again' : 'Go');
+  goBtn.type = 'button';
+  goBtn.addEventListener('click', () => startTyping(next));
+  go.append(txt, goBtn);
+  // The path.
+  const path = pEl('section', 'pg-panel ty-path');
+  const f = typingFacts(t);
+  const h = pEl('h2', 'pg-title', 'The path');
+  if (f.last) h.append(pEl('span', 'ty-h-note', `last round ${f.last.cpm} letters a minute`));
+  const list = pEl('ol', 'ty-steps');
+  for (const s of TYPING_STAGES) {
+    const st = t?.stages?.[s.id];
+    const li = pEl('li');
+    const b = pEl('button', 'ty-step');
+    b.type = 'button';
+    const dot = pEl('span', `ty-dot${st?.done ? ' done' : s === next ? ' now' : ''}`);
+    const name = pEl('span', 'ty-step-name', s.name);
+    const sub = pEl('span', 'ty-step-sub', s.words ? s.words.join(' ') : plural(typingPool(s).length, 'word'));
+    if (s.words) sub.lang = 'th';
+    name.append(sub);
+    const right = pEl('span', 'ty-step-end', st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : '');
+    b.append(dot, name, right);
+    b.setAttribute('aria-label', `${s.name}${st?.done ? ', done' : s === next ? ', next' : ''}`);
+    b.addEventListener('click', () => startTyping(s));
+    li.append(b);
+    list.append(li);
+  }
+  path.append(h, list, pEl('p', 'pg-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% or more right first time. Any stage can be tried.`));
+  // The keys, Base or Shifted.
+  const keys = pEl('section', 'pg-panel ty-keys-panel');
+  const kh = pEl('h2', 'pg-title', 'Your keys');
+  const seg = pEl('div', 'segmented ty-layer');
+  seg.setAttribute('role', 'radiogroup');
+  seg.setAttribute('aria-label', 'Keyboard layer');
+  const shift = getPreferences().typingLayer === 'shifted';
+  for (const [val, label] of [['base', 'Base layer'], ['shifted', 'Shifted layer']]) {
+    const sb = pEl('button', 'seg-btn', label);
+    sb.type = 'button';
+    sb.setAttribute('role', 'radio');
+    sb.setAttribute('aria-checked', String((val === 'shifted') === shift));
+    sb.addEventListener('click', () => { setPreferences({ typingLayer: val }); renderTypingHome(); });
+    seg.append(sb);
+  }
+  const fl = f.acc == null ? 'From every word typed here, on Flashcards’ Type and in Stories.' : `${Math.round(f.acc * 100)}% right first time in the last 30 days. From every word typed here, on Flashcards’ Type and in Stories.`;
+  keys.append(kh, seg, tyKeyTiles(shift), tyKeyLegend(), pEl('p', 'pg-note', fl));
+  box.replaceChildren(go, path, keys);
+}
+
+function renderTypingLesson() {
+  const run = state.typingRun;
+  const word = run.words[run.i];
+  const shown = vocabWordCard(word);
+  els.tyLname.textContent = run.focus ? `Practise: ${[...run.focus].map(onCircle).join(' ')}` : run.stage.name;
+  els.tyLcount.textContent = `${run.i + 1} of ${run.words.length}`;
+  els.tyBarfill.style.width = `${(run.i / run.words.length) * 100}%`;
+  els.tyWord.textContent = word;
+  els.tyWord.setAttribute('aria-label', `${word}: say it`);
+  els.tyTr.textContent = shown?.card.translit || '';
+  els.tyEn.textContent = shown?.meanings[0] || ''; // the first meaning: two ran long (ที่)
+  els.tyCard.classList.remove('ty-right', 'ty-slip');
+  // The keys: a computer's drawn whole, its next key lit; a phone's own keyboard can't be lit, so its row
+  // is drawn as a strip over it, the key lit there (the mock-up's).
+  els.tyKbd.hidden = TOUCH_SCREEN;
+  els.tyStrip.hidden = !TOUCH_SCREEN;
+  if (!TOUCH_SCREEN && !els.tyKbd.childElementCount) drawTypingKeyboard();
+  tyShowNext();
+}
+function drawTypingKeyboard() {
+  const side = (label, cls, code = '') => { const k = pEl('span', `ty-k ty-k-side ${cls}`, label); if (code) k.dataset.code = code; return k; };
+  const lead = [side('tab', 'w15'), side('caps', 'w18'), side('⇧ shift', 'w23', 'ShiftLeft')];
+  const tail = [side('⌫', 'w15'), null, side('return', 'w18'), side('⇧ shift', 'w23', 'ShiftRight')];
+  els.tyKbd.replaceChildren(...COMPUTER_ROWS.map((row, i) => {
+    const r = pEl('div', 'ty-krow');
+    if (i > 0) r.append(lead[i - 1]);
+    for (const code of row) {
+      const k = pEl('span', `ty-k${code === 'KeyF' || code === 'KeyJ' ? ' ty-bump' : ''}`);
+      k.dataset.code = code;
+      k.append(pEl('sup', '', onCircle(KEDMANEE[code][1])), onCircle(KEDMANEE[code][0]));
+      r.append(k);
+    }
+    if (tail[i]) r.append(tail[i]);
+    return r;
+  }));
+}
+// Where the next letter is: in words (keyHint), lit on the drawn keys or the phone's strip.
+function tyShowNext() {
+  const run = state.typingRun;
+  const want = [...run.words[run.i]][run.w.best];
+  const p = want && keyPlace(want);
+  els.tyHint.textContent = p ? `${onCircle(want)}: ${keyHint(want)}` : '';
+  if (!TOUCH_SCREEN) {
+    els.tyKbd.querySelectorAll('.ty-lit, .ty-shift').forEach((k) => k.classList.remove('ty-lit', 'ty-shift'));
+    if (p) {
+      els.tyKbd.querySelector(`[data-code="${p.code}"]`)?.classList.add('ty-lit');
+      if (p.shift) els.tyKbd.querySelectorAll('[data-code^="Shift"]').forEach((k) => k.classList.add('ty-shift'));
+    }
+    return;
+  }
+  if (!p) return els.tyStrip.replaceChildren();
+  els.tyStrip.replaceChildren(...PHONE_ROWS[p.row - 1].map((code) => {
+    const k = pEl('span', code === p.code ? 'ty-lit' : '', onCircle(KEDMANEE[code][p.shift ? 1 : 0]));
+    return k;
+  }));
+  if (p.shift) els.tyStrip.prepend(pEl('span', 'ty-lit ty-strip-shift', '⇧'));
+}
+
+// Each change in the box: what's right stays; a wrong letter is taken out and counted against the key
+// wanted (once a letter); a word typed is done.
+function onTyInput() {
+  const run = state.typingRun;
+  if (!run || run.done) return;
+  const box = els.tyBox;
+  const target = [...run.words[run.i]];
+  if (run.w.finished) { // typed in the pause after a word: kept for nothing
+    box.value = run.words[run.i];
+    return;
+  }
+  const v = [...box.value.replace(/ํา/g, 'ำ').replace(/เเ/g, 'แ')];
+  let p = 0;
+  while (p < v.length && p < target.length && v[p] === target[p]) p++;
+  const rest = v.slice(p).join('');
+  const want = target[p];
+  const onItsWay = (rest === 'ํ' && want === 'ำ') || (rest === 'เ' && want === 'แ'); // half of ำ or แ
+  if (!run.w.start && v.length) run.w.start = performance.now();
+  const answers = [];
+  for (let q = run.w.best; q < p; q++) {
+    run.letters += 1;
+    if (!run.w.missed.has(q)) {
+      run.hits += 1;
+      answers.push([target[q], true]);
+    }
+  }
+  run.w.best = Math.max(run.w.best, p);
+  let value = v.join('');
+  if (rest && !onItsWay) {
+    if (want && !run.w.missed.has(p)) {
+      run.w.missed.add(p);
+      run.misses += 1;
+      answers.push([want, false]);
+      run.slipped.set(want, (run.slipped.get(want) || 0) + 1);
+      run.wordSlip.add(run.i);
+    }
+    value = target.slice(0, p).join('');
+    tyFlash();
+  }
+  if (box.value !== value) box.value = value;
+  saveKeyAnswers(answers);
+  if (p === target.length && !rest) tyWordDone();
+  else tyShowNext();
+}
+function tyFlash() {
+  const c = els.tyCard;
+  c.classList.remove('ty-slip');
+  void c.offsetWidth; // so it plays again
+  c.classList.add('ty-slip');
+}
+function tyWordDone() {
+  const run = state.typingRun;
+  run.w.finished = true;
+  run.ms += performance.now() - (run.w.start || performance.now());
+  bumpDay('ty', !run.w.missed.size);
+  els.tyCard.classList.add('ty-right');
+  els.tyHint.textContent = '✓';
+  const seq = ++run.seq;
+  setTimeout(() => {
+    if (state.typingRun !== run || run.seq !== seq) return;
+    run.i += 1;
+    if (run.i >= run.words.length) return finishTyping();
+    tyNewWord();
+    renderTypingLesson();
+  }, 350);
+}
+
+// The round's end: its speed and share right saved; the stage's best, and done at TYPING_PASS.
+function finishTyping() {
+  const run = state.typingRun;
+  run.done = true;
+  run.cpm = run.ms > 0 ? Math.round(run.letters / (run.ms / 60000)) : 0;
+  run.acc = run.hits + run.misses ? run.hits / (run.hits + run.misses) : 1;
+  const store = loadStore();
+  const t = (store.typing ||= {});
+  run.prev = t.rounds?.at(-1)?.cpm ?? null;
+  const now = Date.now();
+  t.rounds = [...(t.rounds || []), { at: now, stage: run.focus ? 'keys' : run.stage.id, cpm: run.cpm, acc: Math.round(run.acc * 1000) / 1000, words: run.words.length }].slice(-TYPING_ROUNDS_KEPT);
+  if (!run.focus) {
+    const st = ((t.stages ||= {})[run.stage.id] ||= {});
+    st.rounds = (st.rounds || 0) + 1;
+    st.best = Math.max(st.best || 0, Math.round(run.acc * 1000) / 1000);
+    st.at = now;
+    run.passed = run.acc >= TYPING_PASS;
+    if (run.passed && !st.done) st.done = now;
+  }
+  saveStore(store);
+  if (document.activeElement === els.tyBox) els.tyBox.blur(); // the phone's keyboard goes, so the end shows
+  renderTyping();
+  window.scrollTo(0, 0);
+}
+
+function renderTypingDone() {
+  const run = state.typingRun;
+  const box = els.tyDone;
+  const head = pEl('div', 'ty-lhead');
+  head.append(pEl('span', 'ty-lname', run.focus ? 'Practising keys' : run.stage.name));
+  const facts = pEl('div', 'ty-facts');
+  const up = run.prev != null && run.prev !== run.cpm ? `, ${run.cpm > run.prev ? 'up' : 'down'} from ${run.prev}` : '';
+  facts.append(pgFact(String(run.cpm), `letters a minute${up}`), pgFact(`${Math.round(run.acc * 100)}%`, 'keys right first time'));
+  // The words, those that slipped marked.
+  const wp = pEl('section', 'pg-panel');
+  wp.append(pEl('h2', 'pg-title', `The ${run.words.length} words`));
+  if (run.wordSlip.size) wp.firstChild.append(pEl('span', 'ty-h-note', `${run.wordSlip.size} slipped`));
+  const grid = pEl('div', 'ty-words');
+  run.words.forEach((w, i) => {
+    const b = pEl('button', run.wordSlip.has(i) ? 'ty-wslip' : '', w);
+    b.type = 'button';
+    b.lang = 'th';
+    if (run.wordSlip.has(i)) b.setAttribute('aria-label', `${w}, slipped`);
+    const shown = vocabWordCard(w);
+    if (shown) b.addEventListener('click', () => showWordPop(b, shown.card));
+    grid.append(b);
+  });
+  wp.append(grid);
+  const parts = [head, facts, wp];
+  // The keys behind the slips.
+  const slipped = [...run.slipped.keys()];
+  if (slipped.length) {
+    const kp = pEl('section', 'pg-panel');
+    kp.append(pEl('h2', 'pg-title', 'Keys that slipped'));
+    const chips = pEl('div', 'ty-chips');
+    for (const ch of slipped) {
+      const c = pEl('span', 'ty-chip', onCircle(ch));
+      c.lang = 'th';
+      c.append(pEl('small', '', keyHint(ch)));
+      chips.append(c);
+    }
+    kp.append(chips);
+    parts.push(kp);
+  }
+  // What next.
+  const acts = pEl('div', 'ty-acts');
+  const btn = (label, cls, go) => { const b = pEl('button', cls, label); b.type = 'button'; b.addEventListener('click', go); acts.append(b); return b; };
+  const after = TYPING_STAGES[tyStageAt(run.stage.id) + 1];
+  if (slipped.length) btn(`Practise ${slipped.length === 1 ? 'that key' : `those ${slipped.length} keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped)));
+  if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(after));
+  else btn(run.focus ? `Back to ${run.stage.name}` : 'Again', slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(run.stage));
+  btn('The path', 'ty-btn2', endTyping);
+  const note = run.focus ? '' : run.passed ? `Stage done: ${Math.round(run.acc * 100)}% right first time.` : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage.`;
+  if (note) acts.append(pEl('p', 'pg-note', note));
+  parts.push(acts);
+  box.replaceChildren(...parts);
+  acts.querySelector('button')?.focus({ preventScroll: true });
+}
+
+// Home's card: the speed, the share right, the stage, the weakest keys, the base layer's keys tinted.
+function progressTyping() {
+  const t = loadStore().typing;
+  const f = typingFacts(t);
+  const p = progressPanel(f.last ? `Typing: ${f.last.cpm} letters a minute` : 'Typing', 'pg-wide');
+  pgLink(p.firstChild, () => goTo('typing'));
+  const next = typingNextStage(t);
+  const done = TYPING_STAGES.filter((s) => t?.stages?.[s.id]?.done).length;
+  const facts = pEl('div', 'pg-week');
+  facts.append(
+    pgFact(f.last ? String(f.last.cpm) : '–', f.prev ? `letters a minute, ${f.last.cpm >= f.prev.cpm ? 'up' : 'down'} from ${f.prev.cpm}` : 'letters a minute'),
+    pgFact(f.acc == null ? '–' : `${Math.round(f.acc * 100)}%`, 'right first time, 30 days'),
+    pgFact(`${done} of ${TYPING_STAGES.length}`, `stages; next: ${next.name}`),
+  );
+  const keys = t?.keys || {};
+  const weakest = Object.entries(keys).filter(([, k]) => k.n >= 5 && keyStrength(k) < 3).sort((a, b) => a[1].r - b[1].r).slice(0, 4);
+  p.append(facts, tyKeyTiles(false), tyKeyLegend());
+  if (weakest.length) {
+    const w = pEl('p', 'pg-note');
+    w.append('Weakest: ');
+    const th = pEl('span', '', weakest.map(([ch]) => onCircle(ch)).join(' '));
+    th.lang = 'th';
+    w.append(th);
+    p.append(w);
+  } else if (!f.last) p.append(pEl('p', 'pg-note', 'Learn the keys a few at a time, from the 10 most used words.'));
+  return p;
+}
+
+// Typing's keys away from its box: Escape ends a round (at its end, Enter presses the first button, which has the focus).
+function handleTypingKey(e) {
+  const run = state.typingRun;
+  if (!run) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    endTyping();
+  }
 }
 
 // ---------- Review mode: a continuous stream ----------
@@ -8694,6 +9166,7 @@ function listenCard(run, d) {
         const thai = sentenceText(line.th);
         const right = sameThai(run.typed, thai);
         run.typedA = right ? { right, note: tidiedNote(run.typed) } : { right, ...firstWrong(run.typed, thai) };
+        noteTypedKeys(run.typed, thai, run.typedA); // Typing's keys (2026-12-09)
         practiceAnswered(run, right);
       }
       renderStoryPractice();
@@ -12099,7 +12572,7 @@ const PROGRESS_DAYS = 84;  // the calendar's and the chart's 12 weeks
 // Where the time went: the parts of the app, by what's on screen (progressPart).
 const PROGRESS_PARTS = [
   ['cards', 'Cards', 'var(--accent)'], ['vocab', 'Vocabulary', 'var(--good)'], ['stories', 'Stories', 'var(--easy)'],
-  ['quiz', 'Quizzes', 'var(--tone-high)'], ['write', 'Write', 'var(--again)'], ['other', 'Lists and browsing', 'var(--muted)'],
+  ['quiz', 'Quizzes', 'var(--tone-high)'], ['write', 'Write and Typing', 'var(--again)'], ['other', 'Lists and browsing', 'var(--muted)'],
 ];
 
 // A counter in today's log, and its right ones (store.daily: dayLog).
@@ -12153,6 +12626,7 @@ function progressPart() {
   if (state.vocabRun || state.view === 'vocab') return 'vocab';
   if (state.view === 'flashcards') return 'cards';
   if (state.view === 'alphabet' && getPreferences().alphaPage === 'write') return 'write';
+  if (state.view === 'typing') return 'write'; // the script by hand, as Write (2026-12-09)
   if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz')) return 'quiz';
   if (state.view === 'reading') return 'stories';
   return 'other';
@@ -12196,8 +12670,9 @@ function progressDays(n, daily = Backup.combinedDaily(loadStore())) { // this de
   return out;
 }
 // Stories' lines heard (sl) and built (sb) count too (2026-12-01).
-const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0);
-const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.wok || 0) + (d.slok || 0) + (d.sbok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0)];
+// `ty`/`tyok`: words typed in Typing, and those with no slip (2026-12-09).
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.wok || 0) + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
 const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
 // A day studied: an answer, a story read, or two minutes on anything but browsing.
 const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
@@ -12463,7 +12938,7 @@ async function renderProgress() {
   const known = progressKnown();
   // Paired by height for a wide screen's two columns: the habit with the chart (which grows to fit),
   // the flashcards with the tones, the slipping words with the Alphabet; the classifiers full width.
-  const panels = [progressTryNext(known), progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressClassifiers(), progressMore(known)];
+  const panels = [progressTryNext(known), progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressClassifiers(), progressTyping(), progressMore(known)];
   box.replaceChildren(...panels.filter(Boolean));
 }
 
@@ -15173,6 +15648,35 @@ function bindEvents() {
     document.removeEventListener('touchmove', holdStill, { passive: false });
     fitCardText();
   });
+  // Typing's box (2026-12-09): a computer's keys as Thai by where they are, Escape ends the round; with a
+  // phone's keyboard up the page is the round alone, held still, as Type's is (html.type-kb).
+  els.tyBox.addEventListener('input', onTyInput);
+  els.tyBox.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      endTyping();
+      return;
+    }
+    if (e.key === 'Enter') e.preventDefault();
+    if (typeThaiKey(e, els.tyBox)) onTyInput();
+  });
+  els.tyBox.addEventListener('focus', () => {
+    if (!typingOnPhone()) return;
+    heldY = 0;
+    document.documentElement.classList.add('type-kb');
+    document.addEventListener('touchmove', holdStill, { passive: false });
+    window.scrollTo(0, 0);
+  });
+  els.tyBox.addEventListener('blur', () => {
+    if (!document.documentElement.classList.contains('type-kb')) return;
+    document.documentElement.classList.remove('type-kb');
+    document.removeEventListener('touchmove', holdStill, { passive: false });
+  });
+  els.tyClose.addEventListener('click', endTyping);
+  els.tyClose.addEventListener('mousedown', (e) => e.preventDefault());
+  els.tyWord.addEventListener('mousedown', (e) => e.preventDefault()); // the keyboard stays up
+  els.tyWord.addEventListener('click', () => { if (state.typingRun) speak(state.typingRun.words[state.typingRun.i]); });
+  els.tyCard.addEventListener('click', (e) => { if (e.target !== els.tyWord && state.typingRun && !state.typingRun.done) els.tyBox.focus({ preventScroll: true }); });
   // A dialog's box (fitDialogKeyboard): held while it has the keyboard.
   els.confirmInput.addEventListener('focus', () => {
     if (!TOUCH_SCREEN) return;
@@ -15405,6 +15909,10 @@ function bindEvents() {
     }
     if (state.view === 'vocab') {
       handleVocabKey(e);
+      return;
+    }
+    if (state.view === 'typing') {
+      handleTypingKey(e);
       return;
     }
     if (state.view === 'classifiers') {

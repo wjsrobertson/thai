@@ -10853,3 +10853,64 @@ From a review of the app's typing (the user: "yes, fix those three").
   แดง typed เเดง ✓ with its note; นุ่่ม ✗ with "◌่ typed twice"; d k typing กา in both boxes; Stories'
   box's attributes, กา for หวัดดี ว่าไง: กา in red in the box, "ห: row 3, between ฟ and ก"; no
   script errors. A tidied right answer in Stories wasn't reached (the line had nothing to tidy).
+
+## Typing: a section of its own (2026-12-09)
+
+The user, of the mock-up artifact "Typing section mock-up": "looks cool, please implement. add a card to
+the progress/home page too". Before it, the same day: the order to learn the keys in (below), the terms
+**base layer** and **shifted layer** (the user's), and that the first stage is the most used words. A
+section for learning the keys was tried once before (2026-10-19, branch `2026-10-19-typing`, a lesson a
+row at a time) and set aside; this one starts from words and follows the user's order.
+- **Where:** More → Typing (`data-view="typing"`, `#typing-section`, `renderTyping`), after Time. Three
+  states in one section: the path (`#ty-home`), a round (`#ty-lesson`), a round's end (`#ty-done`).
+- **The path** (typing.js `TYPING_STAGES`, `stageKeys`, `stageFits`): First words top 5 (ไม่ ฉัน จะ ที่ คุณ,
+  11% of the words said), top 10 (+ ได้ ว่า ไป เป็น ผม, 17.9%), then the number row with the home row, with
+  row 2, with row 4 (a word must use both rows), all the base layer, then the shifted layer's rows 3, 1,
+  2, 4 (the order of the words each adds to the base layer: +12, +9, +3, +2 of the top 200; a word must
+  use the newest row). A stage's words are frequency.json's, most used first, with a card, not slang
+  alone (`typingPool`): 103, 75, 27, 4,522, then 723, 334, 349, 544. Any stage can be started; the next
+  is the first not done.
+- **A round** (`startTyping`, `typingRoundWords`): ten words. First words: the stage's own, shuffled
+  (the top 5 twice). Otherwise ten of the stage's 60 most used, a word with a weak or untried key more
+  likely. The word (tap: said), its transliteration and first meaning, and the box.
+  - **Each letter is checked as it's typed** (`onTyInput`): what's right stays, green; a wrong letter is
+    taken back out, the card flashes red (`.ty-slip`; reduced motion: an edge), and it counts against the
+    key wanted, once a letter. ํ + า and เ + เ are let through on their way to ำ and แ.
+  - **The next key:** in words (`keyHint`: "ค: row 1, between ◌ึ and ต"); on a computer the keyboard
+    is drawn, the key lit, ⇧ outlined when it's wanted, bumps on ด and ◌่; on a phone, whose own keys
+    can't be lit, that row is drawn as a strip with the key lit (the mock-up's idea).
+  - **A computer's keys** type Thai by where they are, whatever the layout (`typeThaiKey`, shared with
+    Type and Stories). **A phone's keyboard:** the box opens it in the tap (Go, a stage); while it's up
+    the page is held still with the tab bar hidden (`html.type-kb`, `holdStill`, as Type's), and the
+    round fits what Safari leaves (mobile.css).
+  - ✕ or Escape ends a round (its keys are kept, the round isn't).
+- **A round's end** (`finishTyping`, `renderTypingDone`): letters a minute (the time from each word's
+  first letter to its last, so a pause between words doesn't count; "up from" the round before), and the
+  share right first time; the ten words, those that slipped dashed in red (a tap opens the word); the
+  keys that slipped, each with where it is; **Practise those keys** (a round of the stage's words with
+  them), **Next: …** once the stage is done or **Again**, **The path**. **A stage is done** with a
+  round of 90% or more right first time (`TYPING_PASS`).
+- **Your keys:** the keyboard as the iPhone has it, Base layer | Shifted layer (`prefs.typingLayer`),
+  each key tinted as Home's letter tiles: from its answers (`keyStrength`: learning; young at 85% lately
+  over 6 or more; solid at 95% over 15 or more; "lately" is each answer a fifth of the share).
+- **Every typed answer counts toward the keys** (`noteTypedKeys`): Flashcards' Type and Stories' Listen →
+  Type too: right, each letter; wrong, those before the slip, and the one wanted there missed.
+- **Home's card** (`progressTyping`, wide, after Classifiers): "Typing: N letters a minute" (a link to
+  Typing), then the speed and "up from", the share right in 30 days, stages done and the next, the base
+  layer's keys tinted, the weakest keys. Before any round: "Learn the keys a few at a time, from the 10
+  most used words."
+- **Kept:** `store.typing` = { keys: { letter: { n, ok, r, at } }, stages: { id: { done, best, rounds, at } },
+  rounds: [{ at, stage, cpm, acc, words }] (the last 100; a Practise round's stage is `keys`) }. The day
+  log gains `ty`/`tyok` (words typed, and with no slip), counted as answers in the habit; time on Typing
+  is Write's part, now "Write and Typing".
+- **Backups:** a new section, `typing` (v1, backup.js `mergeTyping`): each key the copy answered later;
+  each stage first done the earlier, its best and rounds the larger; the rounds together. An older app
+  keeps the section whole and exports it again. Golden file `v2-2026-12-09-typing.json`, and checks in
+  tools/backup_check.mjs (kept, merged with a later key and stage).
+- **Checked** headless (`typing_section_probe.py`, `typing_phone_probe.py`, in the shots folder): at 1280 ×
+  800 in Dark and Light, the path, Go, a round typed with a computer's keys (a slip taken out, the key
+  lit, ⇧ outlined), its end (96%, one key slipped, the stage done), the store and the day log (`ty` 10,
+  `tyok` 9), Escape, Home's card; at 390 × 664 and 844 with touch, text typed as the iPhone sends it, the
+  strip, `html.type-kb` on and off, the keyboard's room (357) held: the strip's foot at 329 (Larger) and
+  338 (Largest; the word and box capped for it); no sideways scroll; no script errors. Not yet on the
+  iPhone itself.
