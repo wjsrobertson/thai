@@ -10831,3 +10831,25 @@ Forgot / Remembered. if swiping doesn't interfere with anything then add that to
 - Checked headless (`recall_labels_probe.py`, in the shots folder) at 390 × 664, 430 × 844 (Largest)
   and 1280 × 800: both labels on one line (179, 199, 444 wide), the button and ← each grade one answer,
   Settings' labels; no script errors.
+
+## Typing: เเ for แ, a mark typed twice, and Stories' box as Flashcards' (2026-12-09)
+
+From a review of the app's typing (the user: "yes, fix those three").
+- **เเ counts as แ** (`typing.js`, `tidy`): two เ look like แ in most fonts, so marked wrong it showed
+  "✗ เเม่" beside แม่ with nothing to see. Now right, as ํ + า for ำ is, with the note "แ is one key:
+  row 4, between ป and อ" (`tidiedNote`).
+- **A mark typed twice is named** (`firstWrong`): ที่่ stacks the second ◌่ on the first, so the red
+  showed nothing amiss and there was no note (the answer had run out). Now "◌่ typed twice: once is
+  enough", in the middle of a word too.
+- **Stories' Listen → Type box** (`listenCard`) as Flashcards' Type:
+  - the attributes that kept the iPhone's suggestion bar and corrections away (`autocorrect` off,
+    `writingsuggestions` false, `enterkeyhint` go); it had only `autocapitalize`.
+  - answered wrong, what was typed is drawn in the box's place with the slip in red (`typedSlip`,
+    `slipParts`, shared with `showTyped`), and the checker's note under it (`.sp-type-note`): the key
+    wanted, or the slip; a right answer that needed tidying gets its note too (`run.typedA`).
+  - the computer's keys as Thai through the same function as Flashcards' (`typeThaiKey`); it had its
+    own copy.
+- Checked headless (`typing_fix_probe.py`, in the shots folder) at 390 × 844: Type, Thai → English,
+  แดง typed เเดง ✓ with its note; นุ่่ม ✗ with "◌่ typed twice"; d k typing กา in both boxes; Stories'
+  box's attributes, กา for หวัดดี ว่าไง: กา in red in the box, "ห: row 3, between ฟ and ก"; no
+  script errors. A tidied right answer in Stories wasn't reached (the line had nothing to tidy).

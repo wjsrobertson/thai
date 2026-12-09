@@ -3892,7 +3892,11 @@ html.dialog-kb .modal.confirm-modal {
 .sp-next:disabled { opacity: .4; cursor: default; }
 .sp-next-chev { margin-left: 8px; font-size: 1.4em; font-weight: 400; line-height: 0; vertical-align: -.04em; } /* Next line ›: line-height 0, so the button keeps its height */
 .sp-read { width: 100%; min-height: 48px; font-size: calc(17px * var(--fs, 1)); }
-.sp-type { display: flex; align-items: center; gap: 8px; }
+.sp-type { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* Answered wrong: what was typed with the slip in red, in the box's place; a note under it (2026-12-09,
+   as Flashcards' Type shows them). */
+.sp-type-said { display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+.sp-type-note { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.25; color: var(--muted); }
 .sp-type-box { flex: 1; min-width: 0; min-height: 48px; padding: 6px 12px; background: var(--control); border: 1px solid var(--control-border); border-radius: 10px; color: var(--ink); font: inherit; font-size: calc(22px * var(--fs, 1)); }
 .sp-type-box.right { border-color: var(--good); }
 .sp-type-box.wrong { border-color: var(--again); }

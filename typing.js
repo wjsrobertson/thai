@@ -65,11 +65,14 @@ export function keyHint(ch) {
 // - only the Thai and the digits count, Thai digits as 0–9: not spaces (ช้า ๆ or ช้าๆ), zero-width
 //   spaces, the … of a pattern (ขอ … หน่อย), full stops (พ.ศ.), or the Latin in ฝุ่น PM2.5;
 // - ํ + า for ำ (the user's first น้ำ, 2026-10-19);
+// - เ + เ for แ: a common slip that looks the same in most fonts, so marked wrong it showed "✗ เเม่"
+//   beside แม่ with nothing to see (2026-12-09, the user's call, from a review of typing);
 // - a tone mark typed before a vowel above or below it (◌้ั for ◌ั้), or after ำ (นำ้ for น้ำ).
 const TIDY = [
   [/[๐-๙]/g, (d) => String(d.charCodeAt(0) - 0x0E50)],
   [/[^ก-๏0-9]/g, ''],
   [new RegExp(`ํ(${TONE}?)า`, 'g'), '$1ำ'],
+  [/เเ/g, 'แ'],
   [new RegExp(`(${TONE})(${ABOVE_BELOW})`, 'g'), '$2$1'],
   [new RegExp(`ำ(${TONE})`, 'g'), '$1ำ'],
 ];
@@ -81,6 +84,7 @@ export const sameThai = (typed, thai) => tidy(typed) !== '' && tidy(typed) === t
 // Why a right answer only matched once tidied, when it's worth saying ('' when it isn't).
 export function tidiedNote(typed) {
   if (/ํ/.test(typed)) return `ำ is one key: ${keyHint('ำ')}`;
+  if (/เเ/.test(typed)) return `แ is one key: ${keyHint('แ')}`;
   if (new RegExp(`${TONE}${ABOVE_BELOW}`).test(typed)) return 'The vowel first, then the tone mark';
   if (new RegExp(`ำ${TONE}`).test(typed)) return 'The tone mark first, then ำ';
   return '';
@@ -88,7 +92,7 @@ export function tidiedNote(typed) {
 
 // Where a wrong answer first goes wrong, both tidied: `at`, the code point in tidy(typed) (its
 // length if all of it was right, as far as it went), and a note: the usual slips, or where the
-// wanted key is.
+// wanted key is. A mark typed twice stacks on itself and can't be seen, so it's named (2026-12-09).
 export function firstWrong(typed, thai) {
   const a = [...tidy(typed)], b = [...tidy(thai)];
   let at = 0;
@@ -96,6 +100,7 @@ export function firstWrong(typed, thai) {
   const got = a[at] ?? '', want = b[at] ?? '';
   let note = '';
   if (/[A-Za-z]/.test(typed) && !/[A-Za-z]/.test(thai)) note = 'That’s not Thai: switch keyboards with 🌐';
+  else if (MARK.test(got) && got === a[at - 1]) note = `${onCircle(got)} typed twice: once is enough`;
   else if (got === 'า' && want === 'ำ') note = `ำ is one key: ${keyHint('ำ')}`;
   else if (want && PLACE.has(want)) note = `${onCircle(want)}: ${keyHint(want)}`;
   return { at, note };

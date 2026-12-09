@@ -6112,21 +6112,34 @@ function showTyped(a) {
     said.lang = 'th';
     said.textContent = `✓ ${a.typed.trim()}`;
   } else {
-    const parts = clusters(tidy(a.typed));
-    let k = 0;
-    for (let n = 0; k < parts.length && n + [...parts[k]].length <= a.at; k++) n += [...parts[k]].length;
-    const from = Math.max(0, k - 8); // a long answer: from a little before the slip
-    const bad = document.createElement('span');
-    bad.className = 'type-bad';
-    bad.textContent = k < parts.length ? parts.slice(k).join('') : '…'; // right as far as it went
     said.lang = 'th';
-    said.append(`✗ ${from ? '…' : ''}${parts.slice(from, k).join('')}`, bad);
+    said.append('✗ ', ...slipParts(a.typed, a.at));
   }
   const note = document.createElement('span');
   note.className = 'type-note';
   note.textContent = a.note || '';
   els.typeResult.replaceChildren(said, ...(a.note ? [note] : []));
   els.typeResult.hidden = false;
+}
+
+// A wrong answer, tidied, the rest in red from the letter (and its marks) where it went wrong: a
+// long one from a little before the slip; '…' in red when it was right as far as it went.
+function slipParts(typed, at) {
+  const parts = clusters(tidy(typed));
+  let k = 0;
+  for (let n = 0; k < parts.length && n + [...parts[k]].length <= at; k++) n += [...parts[k]].length;
+  const from = Math.max(0, k - 8);
+  const bad = document.createElement('span');
+  bad.className = 'type-bad';
+  bad.textContent = k < parts.length ? parts.slice(k).join('') : '…';
+  return [`${from ? '…' : ''}${parts.slice(from, k).join('')}`, bad];
+}
+// Stories' box once answered wrong: what was typed, as a box, with the slip marked (2026-12-09).
+function typedSlip(typed, at, cls) {
+  const box = popEl('div', `${cls} sp-type-said`);
+  box.lang = 'th';
+  box.append(...slipParts(typed, at));
+  return box;
 }
 
 // After every change: right, it's answered; the wrong keyboard (Latin letters), said at once.
@@ -6165,13 +6178,17 @@ function onTypeSubmit(e) {
 // Thai set up types it too. A Thai layout, already typing Thai, is left alone, as are Ctrl, Alt and
 // ⌘. Not on a phone, whose keyboard is its own.
 function onTypeKey(e) {
-  if (TOUCH_SCREEN || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (typeThaiKey(e, els.typeBox)) onTypeInput();
+}
+// The key as Thai into `box`, if it's one to map: true when it was. Flashcards' Type and Stories'
+// Listen → Type share it (2026-12-09; Stories' had its own copy).
+function typeThaiKey(e, box) {
+  if (TOUCH_SCREEN || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return false;
   const pair = KEDMANEE[e.code];
-  if (!pair || e.key.length !== 1 || /[\u0E00-\u0E7F]/.test(e.key)) return;
+  if (!pair || e.key.length !== 1 || /[\u0E00-\u0E7F]/.test(e.key)) return false;
   e.preventDefault();
-  const box = els.typeBox;
   box.setRangeText(pair[e.shiftKey ? 1 : 0], box.selectionStart, box.selectionEnd, 'end');
-  onTypeInput();
+  return true;
 }
 
 // A phone's keyboard covers the page's foot (it left 390 × 357 of Safari's 664: the keyboard probe,
@@ -8172,7 +8189,7 @@ function practiseStory(kind, d) {
 function beginLine(run) {
   const d = storyById(run.ids[run.idx]);
   const line = d.passage[run.lines[run.pos]];
-  Object.assign(run, { picked: null, done: false, ok: null, typed: '', placed: [], marks: null, msg: '', tries: 0 });
+  Object.assign(run, { picked: null, done: false, ok: null, typed: '', typedA: null, placed: [], marks: null, msg: '', tries: 0 });
   if (run.kind === 'listen') {
     run.q = { meaning: meaningOptions(run, d, line), gap: gapQuestion(run, d, line) };
   } else {
@@ -8656,7 +8673,9 @@ function listenCard(run, d) {
     const row = popEl('div', 'sp-type sp-mid');
     const input = popEl('input', 'sp-type-box' + (run.done ? (run.ok ? ' right' : ' wrong') : ''));
     Object.assign(input, { type: 'text', lang: 'th', value: run.typed, autocomplete: 'off', spellcheck: false, readOnly: run.done });
-    input.setAttribute('autocapitalize', 'off');
+    // As Flashcards' box, which kept the iPhone's suggestions and corrections away (2026-12-09: this
+    // one had only autocapitalize).
+    for (const [k, v] of [['autocapitalize', 'off'], ['autocorrect', 'off'], ['writingsuggestions', 'false'], ['enterkeyhint', 'go']]) input.setAttribute(k, v);
     input.setAttribute('aria-label', 'What you heard, in Thai');
     input.placeholder = 'พิมพ์ที่นี่';
     const go = popEl('button', 'sp-type-go', 'Check');
@@ -8670,7 +8689,13 @@ function listenCard(run, d) {
       }
       if (!run.typed.trim()) { // empty: shows the answer, as a miss
         practiceAnswered(run, false);
-      } else practiceAnswered(run, sameThai(run.typed.replace(/\s/g, ''), sentenceText(line.th).replace(/\s/g, '')));
+      } else {
+        // Where it went wrong, or why a right one needed tidying, as Flashcards' Type says (2026-12-09).
+        const thai = sentenceText(line.th);
+        const right = sameThai(run.typed, thai);
+        run.typedA = right ? { right, note: tidiedNote(run.typed) } : { right, ...firstWrong(run.typed, thai) };
+        practiceAnswered(run, right);
+      }
       renderStoryPractice();
       if (!run.ok) playPracticeLine(); // as a picked answer: again only after a miss (2026-12-02)
     };
@@ -8681,17 +8706,14 @@ function listenCard(run, d) {
         check();
         return;
       }
-      // A computer's keys as Thai by where they are (Kedmanee), as Flashcards' Type (onTypeKey).
-      if (TOUCH_SCREEN || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-      const pair = KEDMANEE[e.code];
-      if (!pair || e.key.length !== 1 || /[\u0E00-\u0E7F]/.test(e.key)) return;
-      e.preventDefault();
-      input.setRangeText(pair[e.shiftKey ? 1 : 0], input.selectionStart, input.selectionEnd, 'end');
-      run.typed = input.value;
+      // A computer's keys as Thai by where they are (Kedmanee), as Flashcards' Type.
+      if (typeThaiKey(e, input)) run.typed = input.value;
     });
     input.addEventListener('input', () => { run.typed = input.value; });
     if (!run.done) row.append(input, go);
-    else row.append(input, popEl('span', 'sp-type-mark ' + (run.ok ? 'right' : 'wrong'), run.ok ? '✓' : '✗'));
+    else row.append(run.typedA && !run.typedA.right ? typedSlip(run.typed, run.typedA.at, input.className) : input,
+      popEl('span', 'sp-type-mark ' + (run.ok ? 'right' : 'wrong'), run.ok ? '✓' : '✗'));
+    if (run.done && run.typedA?.note) row.append(popEl('p', 'sp-type-note', run.typedA.note)); // under the box
     card.append(row);
   }
   if (run.done) card.append(...practiceReveal(run, d, line, { english: !(mode === 'meaning' || (mode === 'gap' && !gap)), thai: !(mode === 'gap' && gap) }));
