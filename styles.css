@@ -3248,7 +3248,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .review-card .flip-btn.reveal:hover { filter: brightness(1.08); }
 /* The grades are the size of Test mode's answer buttons (.learn-pill, in .learn-pills), three
    across like them (2026-10-08, the user's request). mobile.css matches the phone's pills. */
-.review-grades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; } /* Hard, Easy (three till 2026-11-28) */
+.review-grades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; } /* Forgot, Remembered (three till 2026-11-28; Hard, Easy till 2026-12-09) */
 .review-grades[hidden] { display: none; }
 .grade {
   display: flex;

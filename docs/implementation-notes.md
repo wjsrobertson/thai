@@ -10814,3 +10814,20 @@ Update (`data-cat="update"`: Install and Updates, both about the app itself) and
 (`data-cat="reset"`: the four, unchanged), after Sync & Backup and before About. Start over's warning
 said to export a backup "under App", stale since backups moved; it now says "under Sync & Backup".
 Probe: settings_split_probe.py (the list's order, each page, search).
+
+## Recall: Forgot and Remembered (2026-12-09)
+
+The user: Hard and Easy "are poor word choices from a user perspective"; of the options offered, "1.
+Forgot / Remembered. if swiping doesn't interfere with anything then add that too".
+- **Why:** the two grades answer "did you bring it back?", not "how hard was it?": Hard was the miss
+  (FSRS Again), so a word recalled with effort wasn't Hard at all. Now **Forgot** (FSRS Again, 1) and
+  **Remembered** (FSRS Good, 3); the buttons' tooltips "Forgot (←)" and "Remembered (→)".
+- **The swipe was there already** (since 2026-11-28, `bindYesNoSwipe` on `#review-card`): once the
+  card is turned, right is Remembered and left Forgot, the card lit green or red. Unchanged, as are the
+  keys (← or 1, → or 2, Enter).
+- **Settings → Scheduling** follows: "Forgot: wait (minutes)" and "Remembered: first wait (days)", and
+  their help; the search finds them by either name. Code and settings keys keep their names
+  (`waitAgainMin`, `waitEasyDays`, `.grade-again`, `.grade-easy`).
+- Checked headless (`recall_labels_probe.py`, in the shots folder) at 390 × 664, 430 × 844 (Largest)
+  and 1280 × 800: both labels on one line (179, 199, 444 wide), the button and ← each grade one answer,
+  Settings' labels; no script errors.

@@ -7453,13 +7453,13 @@ function handleReviewKey(e) {
       e.preventDefault();
       revealAnswer();
     }
-  } else if (e.key === '1' || e.key === 'ArrowLeft') { // Hard (FSRS Again), as a swipe left
+  } else if (e.key === '1' || e.key === 'ArrowLeft') { // Forgot (FSRS Again), as a swipe left
     gradeCurrent(1);
-  } else if (e.key === '2' || e.key === 'ArrowRight') { // Easy (FSRS Good), as a swipe right
+  } else if (e.key === '2' || e.key === 'ArrowRight') { // Remembered (FSRS Good), as a swipe right
     gradeCurrent(3);
   } else if (enter) {
     e.preventDefault();
-    gradeCurrent(3); // Easy (FSRS Good)
+    gradeCurrent(3); // Remembered (FSRS Good)
   }
 }
 
@@ -15257,7 +15257,7 @@ function bindEvents() {
   bindDialogSwipe();
   bindSettingsSwipe();
 
-  // Recall's card swipes once turned over (2026-11-28, the user's call): right Easy, left Hard (FSRS
+  // Recall's card swipes once turned over (2026-11-28, the user's call): right Remembered, left Forgot (FSRS
   // Again), as Vocabulary's Yes and No, and the only two grades since the same day. Before the turn it doesn't move.
   bindYesNoSwipe(els.reviewCard, { can: () => !!state.review?.revealed && !state.review.answered, alive: () => !!state.review, answer: (yes) => gradeCurrent(yes ? 3 : 1) });
   // ⟳ turns the card: to the answer first, then either way (as a tap on the card does).
