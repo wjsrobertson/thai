@@ -6444,24 +6444,8 @@ function renderTypingHome() {
     list.append(li);
   }
   path.append(h, list, pEl('p', 'pg-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% or more right first time. Any stage can be tried.`));
-  // The keys, Base or Shifted.
-  const keys = pEl('section', 'pg-panel ty-keys-panel');
-  const kh = pEl('h2', 'pg-title', 'Your keys');
-  const seg = pEl('div', 'segmented ty-layer');
-  seg.setAttribute('role', 'radiogroup');
-  seg.setAttribute('aria-label', 'Keyboard layer');
-  const shift = getPreferences().typingLayer === 'shifted';
-  for (const [val, label] of [['base', 'Base layer'], ['shifted', 'Shifted layer']]) {
-    const sb = pEl('button', 'seg-btn', label);
-    sb.type = 'button';
-    sb.setAttribute('role', 'radio');
-    sb.setAttribute('aria-checked', String((val === 'shifted') === shift));
-    sb.addEventListener('click', () => { setPreferences({ typingLayer: val }); renderTypingHome(); });
-    seg.append(sb);
-  }
-  const fl = f.acc == null ? 'From every word typed here, on Flashcards’ Type and in Stories.' : `${Math.round(f.acc * 100)}% right first time in the last 30 days. From every word typed here, on Flashcards’ Type and in Stories.`;
-  keys.append(kh, seg, tyKeyTiles(shift), tyKeyLegend(), pEl('p', 'pg-note', fl));
-  box.replaceChildren(go, path, keys);
+  // Your keys live on Home's card only (the user's call, 2026-12-09: not on Typing's page).
+  box.replaceChildren(go, path);
 }
 
 function renderTypingLesson() {
@@ -6684,7 +6668,26 @@ function progressTyping() {
   );
   const keys = t?.keys || {};
   const weakest = Object.entries(keys).filter(([, k]) => k.n >= 5 && keyStrength(k) < 3).sort((a, b) => a[1].r - b[1].r).slice(0, 4);
-  p.append(facts, tyKeyTiles(false), tyKeyLegend());
+  // Base layer | Shifted layer (prefs.typingLayer); a switch swaps the tiles in place.
+  const seg = pEl('div', 'segmented ty-layer');
+  seg.setAttribute('role', 'radiogroup');
+  seg.setAttribute('aria-label', 'Keyboard layer');
+  let tiles = tyKeyTiles(getPreferences().typingLayer === 'shifted');
+  for (const [val, label] of [['base', 'Base layer'], ['shifted', 'Shifted layer']]) {
+    const sb = pEl('button', 'seg-btn', label);
+    sb.type = 'button';
+    sb.setAttribute('role', 'radio');
+    sb.setAttribute('aria-checked', String((val === 'shifted') === (getPreferences().typingLayer === 'shifted')));
+    sb.addEventListener('click', () => {
+      setPreferences({ typingLayer: val });
+      for (const x of seg.children) x.setAttribute('aria-checked', String(x === sb));
+      const t2 = tyKeyTiles(val === 'shifted');
+      tiles.replaceWith(t2);
+      tiles = t2;
+    });
+    seg.append(sb);
+  }
+  p.append(facts, seg, tiles, tyKeyLegend());
   if (weakest.length) {
     const w = pEl('p', 'pg-note');
     w.append('Weakest: ');

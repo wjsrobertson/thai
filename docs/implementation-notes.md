@@ -10890,14 +10890,14 @@ row at a time) and set aside; this one starts from words and follows the user's 
   keys that slipped, each with where it is; **Practise those keys** (a round of the stage's words with
   them), **Next: …** once the stage is done or **Again**, **The path**. **A stage is done** with a
   round of 90% or more right first time (`TYPING_PASS`).
-- **Your keys:** the keyboard as the iPhone has it, Base layer | Shifted layer (`prefs.typingLayer`),
+- **Your keys** (on Home's card only; first on Typing's page too, under the path, taken off it the same day, the user: "I don't like the 'your keys' at the bottom of the page. progress page can have it, but not the typing main page"): the keyboard as the iPhone has it, Base layer | Shifted layer (`prefs.typingLayer`, the switch swapping the tiles in place),
   each key tinted as Home's letter tiles: from its answers (`keyStrength`: learning; young at 85% lately
   over 6 or more; solid at 95% over 15 or more; "lately" is each answer a fifth of the share).
 - **Every typed answer counts toward the keys** (`noteTypedKeys`): Flashcards' Type and Stories' Listen →
   Type too: right, each letter; wrong, those before the slip, and the one wanted there missed.
 - **Home's card** (`progressTyping`, wide, after Classifiers): "Typing: N letters a minute" (a link to
-  Typing), then the speed and "up from", the share right in 30 days, stages done and the next, the base
-  layer's keys tinted, the weakest keys. Before any round: "Learn the keys a few at a time, from the 10
+  Typing), then the speed and "up from", the share right in 30 days, stages done and the next, the keys
+  tinted, base or shifted layer, the weakest keys. Before any round: "Learn the keys a few at a time, from the 10
   most used words."
 - **Kept:** `store.typing` = { keys: { letter: { n, ok, r, at } }, stages: { id: { done, best, rounds, at } },
   rounds: [{ at, stage, cpm, acc, words }] (the last 100; a Practise round's stage is `keys`) }. The day
