@@ -10879,6 +10879,33 @@ row at a time) and set aside; this one starts from words and follows the user's 
   Now path rows 17 and 56 tall, second lines 15 (the Thai words 17), percentages 15; in a round the
   header and hint 16, the meaning 17; the keyboard's side labels 13; a round's end's key notes 15. With
   the phone's keyboard up the strip still ends inside Safari's 357: 331 at Larger, 342 at Largest.
+- **Messaging** (2026-12-10, the user: "maybe a section with words or phrases that are often used in
+  instant messaging? Or allow user to select a word or phrase from their lists or from a topic", then
+  "please go ahead"): a panel under the path, three sets of ten (typing.js `MESSAGING_SETS`): Replies
+  (ครับ ค่ะ โอเค ได้เลย ไม่เป็นไร ขอบคุณ จ้า จริงเหรอ ไม่รู้ รับทราบ), Asking (อยู่ไหน ทำอะไรอยู่ กินข้าวยัง
+  ถึงบ้านยัง ว่างไหม ไปไหน เป็นไงบ้าง ถึงไหนแล้ว กี่โมง เมื่อไหร่), Feelings and sign-offs (คิดถึง ฝันดี รักนะ
+  เจอกัน บ๊ายบาย รอแป๊บ ขอโทษ ดีใจด้วย ง่วง เดี๋ยวโทรกลับ). Each is a stage as the first words are (each
+  once a round, shuffled; done at 90%; Next goes to the next set), saved in `typing.stages` under
+  `msg-*` (backup.js's merge takes any stage id: no format change). Five had no card and were added
+  to Phone Calls & Messages (`conv-phone`): อยู่ไหน, ถึงบ้านยัง, รอแป๊บ, เจอกัน, ไม่รู้ (บ๊ายบาย had one, so
+  no บาย). 555 isn't there: a computer's Thai layout has no Arabic digits.
+- **From a topic or list:** Words or Phrases opens the topic picker in a mode of its own
+  (`openDeckPicker({ typing })`, `pickerFor: 'typing'`, as Vocabulary's "Go through"): a topic, a
+  group's or category's All, or one of your lists starts a round of it (`typingScopeStage`,
+  `startTypingScope`), not the topic. Its cards that can be typed (`typeable`: every letter on a key,
+  or a space; 46 of 9,482 can't, with digits, … or ◌), shown with their own meaning (`tyShown`); ten
+  in any order, those with weak keys likelier, fewer once they reach about 90 letters; the round counts
+  toward the keys only (`stage: 'own'`). Its end: "The N phrases" for phrases, Another round. A round's
+  end's last button is now Typing (The path before). Entry points on Words' topic bar were left out: its
+  buttons are tight on a phone and in the line-up checks.
+- **A space** (123 cards have one: เพื่อน ๆ, sayings): checked as a letter, its hint "a space: the space
+  bar", lit on the drawn keyboard (a space bar row under the letters) and as the phone's strip. Not a
+  key's answer.
+- **Long phrases:** the word 30 over 12 letters and 24 over 22 (with the phone's keyboard up 26/30 and
+  20/22), and the transliteration and meaning one line each there, ending in … (a phrase's wrapped past
+  Safari's 357 at Largest). The phone probe: ฝันลมๆ แล้งๆ's strip ends at 328 (Larger) and 338 (Largest);
+  เพื่อนกินหาง่าย เพื่อนตายหายาก's at 299 and 309.
+- The sets' Thai is kept whole on a line (`.ty-nowrap`): กี่โมง broke across two.
 - **A round** (`startTyping`, `typingRoundWords`): ten words. First words: the stage's own, shuffled
   (the top 5 twice). Otherwise ten of the stage's 60 most used, a word with a weak or untried key more
   likely. The word (tap: said), its transliteration and first meaning, and the box.

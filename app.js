@@ -1,6 +1,6 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
-import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS } from './typing.js';
+import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -1864,13 +1864,18 @@ function pickerModel(q) {
 
 // The picker picks the topic or list that List, Cards and Reading share.
 function pickerSelectedId() {
-  return state.pickerFor === 'vocab' ? null : state.currentDeckId; // Vocabulary's: nothing is "current"
+  return state.pickerFor === 'vocab' || state.pickerFor === 'typing' ? null : state.currentDeckId; // Vocabulary's and Typing's: nothing is "current"
 }
 
 function pickScope(id) {
   if (state.pickerFor === 'vocab') { // Vocabulary's "Go through a topic or list": a run, not the topic
     closeDeckPicker();
     startVocabRun(id);
+    return;
+  }
+  if (state.pickerFor === 'typing') { // Typing's "From a topic or list": a round of its words, not the topic
+    closeDeckPicker();
+    startTypingScope(id);
     return;
   }
   if (state.pickerFor === 'add') { // a list's Add words: One by one over the list (sortIntoList)
@@ -2524,7 +2529,7 @@ function setModalOpen(open) {
 // `addTo`: a list's id, for its Add words (openAddWords); with `stories`, a story list's (Add stories,
 // 2026-11-27).
 const addToName = () => ((state.addToStories ? storyListById(state.addTo) : listById(state.addTo))?.name || '');
-function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false } = {}) {
+function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false, typing = null } = {}) {
   state.pickerOpen = true;
   state.lastFocus = document.activeElement;
   els.deckPicker.hidden = false;
@@ -2534,7 +2539,7 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   els.deckPickerSearch.value = '';
   state.addTo = addTo;
   state.addToStories = !!addTo && stories;
-  state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : 'study';
+  state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : typing ? 'typing' : 'study'; // typing: 'words' or 'phrases'
   if (clf) { // Classifiers' sets (renderClfPicker), or My Classifiers (renderClfListsPane); the set chosen open
     const set = clfSet();
     els.deckPickerTitle.textContent = addTo ? `Add classifiers to '${clfListById(addTo)?.name || ''}'` : 'Choose classifiers';
@@ -2547,10 +2552,10 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   }
   // The section's kind; Add words', the list's; Vocabulary's, words. The tab of the current choice
   // (one of your lists: My Words; a topic: Topics); Add words' and Vocabulary's, Topics.
-  state.pickerOf = addTo ? (stories ? 'stories' : listKind(listById(addTo))) : vocab ? 'words' : state.kind;
+  state.pickerOf = addTo ? (stories ? 'stories' : listKind(listById(addTo))) : vocab ? 'words' : typing || state.kind;
   const nowScope = state.pickerFor === 'study' ? resolveScope(state.currentDeckId) : null;
   state.pickerPane = nowScope?.kind === 'list' || nowScope?.kind === 'stories' ? 'mine' : 'topics';
-  els.deckPickerTitle.textContent = addTo ? `Add ${stories ? 'stories' : kindNoun(state.pickerOf)} to '${addToName()}'` : vocab ? 'Go through a topic or list' : 'Choose a topic or list';
+  els.deckPickerTitle.textContent = addTo ? `Add ${stories ? 'stories' : kindNoun(state.pickerOf)} to '${addToName()}'` : vocab ? 'Go through a topic or list' : typing ? 'Type from a topic or list' : 'Choose a topic or list';
   renderPickerHead();
   // Every open starts from the current choice: its category and group open, the rest closed.
   const current = resolveScope(pickerSelectedId());
@@ -6309,7 +6314,6 @@ function typingPool(stage) {
   if (vocabFreq) tyPools[stage.id] = words;
   return words;
 }
-const tyStageAt = (id) => TYPING_STAGES.findIndex((s) => s.id === id);
 // The stage to do next: the first not done.
 function typingNextStage(t = loadStore().typing) {
   return TYPING_STAGES.find((s) => !t?.stages?.[s.id]?.done) || TYPING_STAGES.at(-1);
@@ -6319,6 +6323,26 @@ function typingNextStage(t = loadStore().typing) {
 // a word with a weak or new key more likely. `focus`: the keys to practise, words with one of them.
 function typingRoundWords(stage, focus = null) {
   const has = (w) => !focus || [...w].some((ch) => focus.has(ch));
+  const keys = loadStore().typing?.keys || {};
+  const weak = (w) => Math.max(...[...w].filter((ch) => ch !== ' ').map((ch) => (keys[ch]?.n ? 1 - keys[ch].r : 0.5)));
+  // A topic's or list's (typingScopeStage): its words in any order, those with weak keys more likely;
+  // ten, or fewer once they come to about 90 letters, so a round of long phrases doesn't drag.
+  if (stage.cardOf) {
+    let pool = [...stage.cardOf.keys()].filter(has);
+    if (!pool.length) pool = [...stage.cardOf.keys()];
+    const bag = shuffled(pool).map((w) => ({ w, wt: 1 + 3 * weak(w) }));
+    const out = [];
+    let letters = 0;
+    while (out.length < TYPING_ROUND && bag.length && (out.length < 3 || letters < 90)) {
+      let x = Math.random() * bag.reduce((a, b) => a + b.wt, 0);
+      let j = 0;
+      while (j < bag.length - 1 && (x -= bag[j].wt) > 0) j++;
+      const { w } = bag.splice(j, 1)[0];
+      out.push(w);
+      letters += [...w].length;
+    }
+    return out;
+  }
   if (stage.words) {
     let ws = stage.words.filter(has);
     if (!ws.length) ws = stage.words;
@@ -6326,8 +6350,6 @@ function typingRoundWords(stage, focus = null) {
     while (out.length < TYPING_ROUND) out.push(...shuffled(ws));
     return out.slice(0, TYPING_ROUND);
   }
-  const keys = loadStore().typing?.keys || {};
-  const weak = (w) => Math.max(...[...w].map((ch) => (keys[ch]?.n ? 1 - keys[ch].r : 0.5)));
   const bag = typingPool(stage).filter(has).slice(0, 60).map((w, i) => ({ w, wt: (1 + 3 * weak(w)) / Math.sqrt(1 + i / 10) }));
   const out = [];
   while (out.length < TYPING_ROUND && bag.length) {
@@ -6339,6 +6361,21 @@ function typingRoundWords(stage, focus = null) {
   return out;
 }
 
+// A topic or list as a stage of its own (Typing's "From a topic or list", the picker's typing mode): the
+// cards that can be typed here (typeable), one a Thai spelling. Its rounds count toward the keys, not
+// the path.
+function typingScopeStage(id) {
+  const scope = resolveScope(id);
+  if (!scope) return null;
+  const cardOf = new Map();
+  for (const c of scope.cards) if (!cardOf.has(c.thai) && typeable(c.thai)) cardOf.set(c.thai, c);
+  return { id: 'own', own: true, scope: id, name: scope.name, cardOf, skipped: scope.cards.length - cardOf.size };
+}
+function startTypingScope(id) {
+  const stage = typingScopeStage(id);
+  if (!stage?.cardOf.size) return toast('Nothing there can be typed here');
+  startTyping(stage);
+}
 function startTyping(stage, focus = null) {
   const words = typingRoundWords(stage, focus);
   if (!words.length) return toast('No words for that yet');
@@ -6416,36 +6453,66 @@ function renderTypingHome() {
   const h = pEl('h2', 'pg-title', 'The path');
   if (f.last) h.append(pEl('span', 'ty-h-note', `last round ${f.last.cpm} letters a minute`));
   const list = pEl('ol', 'ty-steps');
-  for (const s of TYPING_STAGES) {
-    const st = t?.stages?.[s.id];
+  list.append(...TYPING_STAGES.map((s) => tyStepRow(s, t, next)));
+  path.append(h, list, pEl('p', 'pg-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% or more right first time. Any stage can be tried.`));
+  // Messaging's sets, and a topic's or list's words (2026-12-10, the user's ideas: "words or phrases that
+  // are often used in instant messaging", "allow user to select a word or phrase from their lists or
+  // from a topic").
+  const msg = pEl('section', 'pg-panel ty-path');
+  const ml = pEl('ol', 'ty-steps');
+  ml.append(...MESSAGING_SETS.map((s) => tyStepRow(s, t, null, s.short)));
+  msg.append(pEl('h2', 'pg-title', 'Messaging'), ml);
+  const own = pEl('section', 'pg-panel ty-path');
+  const ol = pEl('ol', 'ty-steps');
+  for (const [kind, label, sub] of [['words', 'Words', 'a topic or one of your lists'], ['phrases', 'Phrases', 'a topic or one of your lists']]) {
     const li = pEl('li');
     const b = pEl('button', 'ty-step');
     b.type = 'button';
-    const dot = pEl('span', `ty-dot${st?.done ? ' done' : s === next ? ' now' : ''}`);
-    const name = pEl('span', 'ty-step-name', s.name);
-    const sub = pEl('span', 'ty-step-sub', s.words ? s.words.join(' ') : plural(typingPool(s).length, 'word'));
-    if (s.words) sub.lang = 'th';
-    name.append(sub);
-    const right = pEl('span', `ty-step-end${s === next && !st?.rounds ? ' now' : ''}`, st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : s === next ? 'Next' : '');
-    b.append(dot, name, right);
-    b.setAttribute('aria-label', `${s.name}${st?.done ? ', done' : s === next ? ', next' : ''}`);
-    b.addEventListener('click', () => startTyping(s));
+    const name = pEl('span', 'ty-step-name', label);
+    name.append(pEl('span', 'ty-step-sub', sub));
+    b.append(pEl('span', 'ty-dot ty-dot-none'), name, pEl('span', 'ty-step-end ty-chev', '›'));
+    b.setAttribute('aria-label', `${label} from ${sub}`);
+    b.addEventListener('click', () => openDeckPicker({ typing: kind }));
     li.append(b);
-    list.append(li);
+    ol.append(li);
   }
-  path.append(h, list, pEl('p', 'pg-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% or more right first time. Any stage can be tried.`));
+  own.append(pEl('h2', 'pg-title', 'From a topic or list'), ol, pEl('p', 'pg-note', 'Your rounds there count toward your keys, not the path.'));
   // Your keys live on Home's card only (the user's call, 2026-12-09: not on Typing's page).
-  box.replaceChildren(path);
+  box.replaceChildren(path, msg, own);
+}
+// A stage's row: its dot (done, next), its name and words, its best.
+function tyStepRow(s, t, next, label = s.name) {
+  const st = t?.stages?.[s.id];
+  const li = pEl('li');
+  const b = pEl('button', 'ty-step');
+  b.type = 'button';
+  const dot = pEl('span', `ty-dot${st?.done ? ' done' : s === next ? ' now' : ''}`);
+  const name = pEl('span', 'ty-step-name', label);
+  const sub = pEl('span', 'ty-step-sub', s.words ? '' : plural(typingPool(s).length, 'word'));
+  if (s.words) { // each word whole: a line broke inside กี่โมง
+    sub.lang = 'th';
+    s.words.forEach((w, i) => sub.append(...(i ? [' '] : []), pEl('span', 'ty-nowrap', w)));
+  }
+  name.append(sub);
+  const right = pEl('span', `ty-step-end${s === next && !st?.rounds ? ' now' : ''}`, st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : s === next ? 'Next' : '');
+  b.append(dot, name, right);
+  b.setAttribute('aria-label', `${s.name}${st?.done ? ', done' : s === next ? ', next' : ''}`);
+  b.addEventListener('click', () => startTyping(s));
+  li.append(b);
+  return li;
 }
 
 function renderTypingLesson() {
   const run = state.typingRun;
   const word = run.words[run.i];
-  const shown = vocabWordCard(word);
+  const shown = tyShown(run, word);
   els.tyLname.textContent = run.focus ? `Practise: ${[...run.focus].map(onCircle).join(' ')}` : run.stage.name;
   els.tyLcount.textContent = `${run.i + 1} of ${run.words.length}`;
   els.tyBarfill.style.width = `${(run.i / run.words.length) * 100}%`;
   els.tyWord.textContent = word;
+  const len = [...word].length; // a phrase smaller, a saying smaller still, so it fits
+  els.tyWord.classList.toggle('ty-long', len > 12 && len <= 22);
+  els.tyWord.classList.toggle('ty-longer', len > 22);
   els.tyWord.setAttribute('aria-label', `${word}: say it`);
   els.tyTr.textContent = shown?.card.translit || '';
   els.tyEn.textContent = shown?.meanings[0] || ''; // the first meaning: two ran long (ที่)
@@ -6456,6 +6523,11 @@ function renderTypingLesson() {
   els.tyStrip.hidden = !TOUCH_SCREEN;
   if (!TOUCH_SCREEN && !els.tyKbd.childElementCount) drawTypingKeyboard();
   tyShowNext();
+}
+// What a round shows for a word: a topic's or list's own card, else the word's (vocabWordCard).
+function tyShown(run, word) {
+  const own = run.stage.cardOf?.get(word);
+  return own ? { card: own, meanings: [own.english] } : vocabWordCard(word);
 }
 function drawTypingKeyboard() {
   const side = (label, cls, code = '') => { const k = pEl('span', `ty-k ty-k-side ${cls}`, label); if (code) k.dataset.code = code; return k; };
@@ -6472,14 +6544,14 @@ function drawTypingKeyboard() {
     }
     if (tail[i]) r.append(tail[i]);
     return r;
-  }));
+  }), Object.assign(pEl('div', 'ty-krow'), { innerHTML: '<span class="ty-k ty-k-side ty-space" data-code="Space">space</span>' }));
 }
 // Where the next letter is: in words (keyHint), lit on the drawn keys or the phone's strip.
 function tyShowNext() {
   const run = state.typingRun;
   const want = [...run.words[run.i]][run.w.best];
-  const p = want && keyPlace(want);
-  els.tyHint.textContent = p ? `${onCircle(want)}: ${keyHint(want)}` : '';
+  const p = want === ' ' ? { code: 'Space', row: 0, shift: false } : want && keyPlace(want);
+  els.tyHint.textContent = want === ' ' ? 'a space: the space bar' : p ? `${onCircle(want)}: ${keyHint(want)}` : '';
   if (!TOUCH_SCREEN) {
     els.tyKbd.querySelectorAll('.ty-lit, .ty-shift').forEach((k) => k.classList.remove('ty-lit', 'ty-shift'));
     if (p) {
@@ -6489,6 +6561,7 @@ function tyShowNext() {
     return;
   }
   if (!p) return els.tyStrip.replaceChildren();
+  if (p.code === 'Space') return els.tyStrip.replaceChildren(pEl('span', 'ty-lit ty-strip-space', 'space'));
   els.tyStrip.replaceChildren(...PHONE_ROWS[p.row - 1].map((code) => {
     const k = pEl('span', code === p.code ? 'ty-lit' : '', onCircle(KEDMANEE[code][p.shift ? 1 : 0]));
     return k;
@@ -6574,7 +6647,7 @@ function finishTyping() {
   run.prev = t.rounds?.at(-1)?.cpm ?? null;
   const now = Date.now();
   t.rounds = [...(t.rounds || []), { at: now, stage: run.focus ? 'keys' : run.stage.id, cpm: run.cpm, acc: Math.round(run.acc * 1000) / 1000, words: run.words.length }].slice(-TYPING_ROUNDS_KEPT);
-  if (!run.focus) {
+  if (!run.focus && !run.stage.own) {
     const st = ((t.stages ||= {})[run.stage.id] ||= {});
     st.rounds = (st.rounds || 0) + 1;
     st.best = Math.max(st.best || 0, Math.round(run.acc * 1000) / 1000);
@@ -6598,7 +6671,8 @@ function renderTypingDone() {
   facts.append(pgFact(String(run.cpm), `letters a minute${up}`), pgFact(`${Math.round(run.acc * 100)}%`, 'keys right first time'));
   // The words, those that slipped marked.
   const wp = pEl('section', 'pg-panel');
-  wp.append(pEl('h2', 'pg-title', `The ${run.words.length} words`));
+  const phrases = run.stage.cardOf && [...run.stage.cardOf.values()].some(isPhraseCard); // a topic's or list's
+  wp.append(pEl('h2', 'pg-title', `The ${run.words.length} ${phrases ? 'phrases' : 'words'}`));
   if (run.wordSlip.size) wp.firstChild.append(pEl('span', 'ty-h-note', `${run.wordSlip.size} slipped`));
   const grid = pEl('div', 'ty-words');
   run.words.forEach((w, i) => {
@@ -6606,7 +6680,7 @@ function renderTypingDone() {
     b.type = 'button';
     b.lang = 'th';
     if (run.wordSlip.has(i)) b.setAttribute('aria-label', `${w}, slipped`);
-    const shown = vocabWordCard(w);
+    const shown = tyShown(run, w);
     if (shown) b.addEventListener('click', () => showWordPop(b, shown.card));
     grid.append(b);
   });
@@ -6630,12 +6704,14 @@ function renderTypingDone() {
   // What next.
   const acts = pEl('div', 'ty-acts');
   const btn = (label, cls, go) => { const b = pEl('button', cls, label); b.type = 'button'; b.addEventListener('click', go); acts.append(b); return b; };
-  const after = TYPING_STAGES[tyStageAt(run.stage.id) + 1];
+  // The stage after: the path's next, or Messaging's; none after a topic or list.
+  const seq = TYPING_STAGES.includes(run.stage) ? TYPING_STAGES : MESSAGING_SETS.includes(run.stage) ? MESSAGING_SETS : [];
+  const after = seq[seq.indexOf(run.stage) + 1];
   if (slipped.length) btn(`Practise ${slipped.length === 1 ? 'that key' : `those ${slipped.length} keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped)));
   if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(after));
-  else btn(run.focus ? `Back to ${run.stage.name}` : 'Again', slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(run.stage));
-  btn('The path', 'ty-btn2', endTyping);
-  const note = run.focus ? '' : run.passed ? `Stage done: ${Math.round(run.acc * 100)}% right first time.` : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage.`;
+  else btn(run.focus ? `Back to ${run.stage.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(run.stage));
+  btn('Typing', 'ty-btn2', endTyping); // "The path" until 2026-12-10, when Typing had more than the path
+  const note = run.focus || run.stage.own ? '' : run.passed ? `Stage done: ${Math.round(run.acc * 100)}% right first time.` : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage.`;
   if (note) acts.append(pEl('p', 'pg-note', note));
   parts.push(acts);
   box.replaceChildren(...parts);

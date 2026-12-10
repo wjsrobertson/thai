@@ -673,6 +673,9 @@ html.modal-open body { overflow: clip; }
 html.type-kb .ty-lesson { gap: 6px; }
 html.type-kb .ty-card { padding: 8px 12px; }
 html.type-kb .ty-word { font-size: min(calc(40px * var(--fs, 1)), 44px); line-height: 1.3; } /* capped: Largest text overran the 357 by a pixel */
+html.type-kb .ty-word.ty-long { font-size: min(calc(26px * var(--fs, 1)), 30px); } /* a phrase, with the keyboard up */
+html.type-kb .ty-word.ty-longer { font-size: min(calc(20px * var(--fs, 1)), 22px); } /* a saying */
+html.type-kb :is(.ty-tr, .ty-en) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line each with the keyboard up: a phrase's transliteration wrapped past the 357 at Largest */
 html.type-kb .ty-box { margin-top: 6px; font-size: min(calc(30px * var(--fs, 1)), 32px); }
 /* No pinned row over it, so 12 from the top, as Home's and Vocabulary's (the stage's own padding is 0
    here; with the keyboard up it's 12 already). */

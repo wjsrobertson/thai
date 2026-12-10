@@ -1201,7 +1201,12 @@
         { "thai": "สายหลุด", "translit": "sǎai lùt", "english": "the call dropped", "words": ["สาย::late (morning) / line, cable", "หลุด::to come loose, slip off; to drop (a call)"] },
         { "thai": "ไม่รับสาย", "translit": "mâi ráp sǎai", "english": "not answering (the phone)", "words": ["ไม่::not / no", "รับ::to receive / pick up / accept", "สาย::late (morning) / line, cable"] },
         { "thai": "ขอเบอร์หน่อย", "translit": "khɔ̌ɔ bəə nɔ̀i", "english": "can I have your number?", "words": ["ขอ::to ask for / may I", "เบอร์::number (phone, size, ticket)", "หน่อย::a little / please (softener for requests)"] },
-        { "thai": "โทรหาหน่อย", "translit": "thoo hǎa nɔ̀i", "english": "give me a call", "words": ["โทร::to call (phone)", "หา::to look for", "หน่อย::a little / please (softener for requests)"] }
+        { "thai": "โทรหาหน่อย", "translit": "thoo hǎa nɔ̀i", "english": "give me a call", "words": ["โทร::to call (phone)", "หา::to look for", "หน่อย::a little / please (softener for requests)"] },
+        { "thai": "อยู่ไหน", "translit": "yùu nǎi", "english": "where are you?", "words": ["อยู่::to be at / stay / live", "ไหน::where / which"] },
+        { "thai": "ถึงบ้านยัง", "translit": "thʉ̌ng bâan yang", "english": "are you home yet?", "words": ["ถึง::to arrive / reach / until", "บ้าน::house / home", "ยัง::still / yet / not yet"] },
+        { "thai": "รอแป๊บ", "translit": "rɔɔ pɛ́p", "english": "wait a sec", "words": ["รอ::to wait", "แป๊บ::a moment, a sec"] },
+        { "thai": "เจอกัน", "translit": "jəə gan", "english": "see you", "words": ["เจอ::to meet / find / run into", "กัน::together / each other"] },
+        { "thai": "ไม่รู้", "translit": "mâi rúu", "english": "I don't know", "words": ["ไม่::not / no", "รู้::to know (information)"] }
       ]
     },
     {

@@ -4113,6 +4113,9 @@ html.dialog-kb .modal.confirm-modal {
 .ty-step-sub { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .ty-step-sub:lang(th) { font-size: calc(17px * var(--fs, 1)); }
 .ty-step-end.now { color: var(--accent); font-weight: 600; }
+.ty-dot-none { border-color: transparent; } /* From a topic or list's rows: no progress, the names in line */
+.ty-nowrap { white-space: nowrap; }
+.ty-step-end.ty-chev { font-size: calc(22px * var(--fs, 1)); line-height: 1; }
 .ty-step-end { color: var(--muted); font-size: calc(15px * var(--fs, 1)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ty-layer { align-self: flex-start; margin-bottom: 12px; }
 /* The keys as the iPhone has them, tinted as Home's letter tiles are. */
@@ -4132,6 +4135,8 @@ html.dialog-kb .modal.confirm-modal {
 .ty-bar i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
 .ty-card { display: flex; flex-direction: column; align-items: center; padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
 .ty-word { padding: 0 8px; background: none; border: 0; color: var(--ink); font-size: calc(48px * var(--fs, 1)); line-height: 1.35; }
+.ty-word.ty-long { font-size: calc(30px * var(--fs, 1)); } /* a phrase from a topic or list */
+.ty-word.ty-longer { font-size: calc(24px * var(--fs, 1)); } /* a saying */
 .ty-tr { min-height: 1.3em; color: var(--accent); font-size: calc(17px * var(--fs, 1)); font-style: italic; }
 .ty-en { min-height: 1.3em; color: var(--ink); font-size: calc(17px * var(--fs, 1)); }
 .ty-box { width: min(100%, 360px); margin-top: 10px; padding: 4px 8px; background: var(--control); border: 0; border-bottom: 3px solid var(--accent); border-radius: 8px 8px 0 0; color: var(--good); font: inherit; font-size: calc(34px * var(--fs, 1)); line-height: 1.35; text-align: center; caret-color: var(--accent); }
@@ -4144,6 +4149,8 @@ html.dialog-kb .modal.confirm-modal {
 .ty-strip { display: flex; justify-content: center; gap: 3px; }
 .ty-strip span { display: grid; flex: 1 1 0; place-items: center; max-width: 30px; height: 30px; background: var(--panel-2); border-radius: 6px; font-size: 16px; }
 .ty-strip .ty-lit { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.ty-strip .ty-strip-space { max-width: 200px; flex: 0 1 200px; font-size: 15px; } /* the space bar */
+.ty-k.ty-space { flex: 0 1 50%; margin: 0 auto; } /* the space bar, under the letters */
 .ty-strip .ty-strip-shift { flex: none; width: 30px; margin-right: 6px; }
 .ty-strip[hidden], .ty-kbd[hidden] { display: none; }
 /* A computer's keyboard, its next key lit; ⇧ outlined when it's wanted; bumps on ด and ◌่. */

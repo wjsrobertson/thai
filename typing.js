@@ -138,7 +138,20 @@ export const TYPING_STAGES = [
   { id: 'shift4', name: 'Shifted layer: row 4', rows: ALL_ROWS, shifted: [3, 1, 2, 4] },
 ];
 
+// Messaging (2026-12-10, the user's idea: "words or phrases that are often used in instant
+// messaging"): three sets of ten, typed as the first words are (each once a round, shuffled). Each has a
+// card; อยู่ไหน, ถึงบ้านยัง, รอแป๊บ, เจอกัน and ไม่รู้ were added to Phone Calls & Messages for them. 555
+// isn't here: a computer's Thai layout has no Arabic digits.
+export const MESSAGING_SETS = [
+  { id: 'msg-replies', short: 'Replies', name: 'Messaging: replies', words: ['ครับ', 'ค่ะ', 'โอเค', 'ได้เลย', 'ไม่เป็นไร', 'ขอบคุณ', 'จ้า', 'จริงเหรอ', 'ไม่รู้', 'รับทราบ'] },
+  { id: 'msg-asking', short: 'Asking', name: 'Messaging: asking', words: ['อยู่ไหน', 'ทำอะไรอยู่', 'กินข้าวยัง', 'ถึงบ้านยัง', 'ว่างไหม', 'ไปไหน', 'เป็นไงบ้าง', 'ถึงไหนแล้ว', 'กี่โมง', 'เมื่อไหร่'] },
+  { id: 'msg-signoffs', short: 'Feelings and sign-offs', name: 'Messaging: feelings and sign-offs', words: ['คิดถึง', 'ฝันดี', 'รักนะ', 'เจอกัน', 'บ๊ายบาย', 'รอแป๊บ', 'ขอโทษ', 'ดีใจด้วย', 'ง่วง', 'เดี๋ยวโทรกลับ'] },
+];
+
+
 const isThai = (ch) => /[ก-๛]/.test(ch);
+// Whether a word or phrase can be typed here: each letter on a key, or a space.
+export const typeable = (thai) => !!thai && [...thai].every((ch) => ch === ' ' || PLACE.has(ch));
 // A key's place: { row, shift } (null for what no key types).
 export const keyPlace = (ch) => PLACE.get(ch) || null;
 // The Thai on a row of one layer.
