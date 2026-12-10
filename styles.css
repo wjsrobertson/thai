@@ -1745,11 +1745,13 @@ body { display: flex; flex-direction: column; }
    Alphabet's Letters | Cards: beside the topic button, each page an icon with its name under it at
    the tab bar's 12.5px (the user's calls, 2026-10-14, after trying labelled buttons in a row of
    their own: the icons save that row, and the names keep them explicit). */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-icon { display: block; width: 20px; height: 20px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-icon { display: block; width: 20px; height: 20px; }
 .seg-glyph { font-size: 19px; font-weight: 600; line-height: 20px; text-align: center; } /* the Dictionary's ก and A */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
 .clf-switch { display: none; }
+.typing-switch { display: none; }
+.stage[data-view="typing"] .typing-switch { display: inline-flex; } /* Typing's Type | Keys (2026-12-10) */
 .stage:is([data-view="classifiers"], [data-section="classifiers"]) .clf-switch { display: inline-flex; } /* Classifiers' List | Flashcards | Quiz (2026-11-29), its Flashcards the Flashcards page */
 .study-switch { display: none; }
 .stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"]):not([data-section="alphabet"], [data-section="classifiers"]) .study-switch { display: inline-flex; }
@@ -1773,11 +1775,11 @@ body { display: flex; flex-direction: column; }
      space", the user, 2026-10-18). Every page but Home has a switch. */
   .stage:not([data-view="home"]) { padding-top: 16px; }
   .deck-picker-bar, .dict-top { position: relative; padding-top: 60px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) { position: absolute; top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-btn[aria-checked="true"] { font-weight: inherit; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-icon { width: 18px; height: 18px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-label { font-size: 16px; line-height: 1; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) { position: absolute; top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-btn[aria-checked="true"] { font-weight: inherit; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-icon { width: 18px; height: 18px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-label { font-size: 16px; line-height: 1; }
   .dict-switch .seg-glyph { font-size: 17px; line-height: 18px; }
 }
 .stage[data-view="alphabet"] .card-wrap,
@@ -4090,34 +4092,40 @@ html.dialog-kb .modal.confirm-modal {
 .stage[data-view="typing"] .card-wrap,
 .stage[data-view="typing"] .flashcards-only,
 .stage[data-view="typing"] .wordlist-only,
-.stage[data-view="typing"] .deck-picker-bar,
 .stage:not([data-view="typing"]) .typing-only {
   display: none !important;
 }
 .typing { max-width: var(--page-width); margin: 0 auto; }
-/* The path page: the path alone (2026-12-10), held to a readable width on a wide screen. */
-.ty-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; max-width: 720px; margin-inline: auto; }
-.ty-home[hidden], .ty-lesson[hidden], .ty-done[hidden] { display: none; }
+.ty-keys-page[hidden], .ty-lesson[hidden], .ty-done[hidden] { display: none; }
 .ty-go, .ty-btn2 { min-height: 48px; padding: 10px 20px; border-radius: 12px; font-size: calc(17px * var(--fs, 1)); font-weight: 600; }
 .ty-go { flex: none; background: var(--accent); border: 0; color: var(--on-accent); }
 .ty-btn2 { background: var(--control); border: 1px solid var(--control-border); color: var(--ink); }
-.pg-title .ty-h-note { margin-left: 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
-.ty-steps { display: grid; margin: 0; padding: 0; list-style: none; }
-.ty-step { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--ink); font-size: calc(17px * var(--fs, 1)); text-align: left; }
-.ty-steps li:first-child .ty-step { border-top: 0; }
-@media (hover: hover) { .ty-step:hover { background: var(--panel-2); } }
-.ty-dot { width: 18px; height: 18px; border: 2px solid var(--control-border); border-radius: 50%; }
-.ty-dot.done { background: var(--good); border-color: var(--good); }
-.ty-dot.now { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 9px var(--accent); }
-.ty-step-name { display: flex; flex-direction: column; min-width: 0; }
-.ty-step-sub { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-.ty-step-sub:lang(th) { font-size: calc(17px * var(--fs, 1)); }
-.ty-step-end.now { color: var(--accent); font-weight: 600; }
-.ty-dot-none { border-color: transparent; } /* From a topic or list's rows: no progress, the names in line */
 .ty-nowrap { white-space: nowrap; }
-.ty-step-end.ty-chev { font-size: calc(22px * var(--fs, 1)); line-height: 1; }
-.ty-step-end { color: var(--muted); font-size: calc(15px * var(--fs, 1)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-title .ty-h-note { margin-left: 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
 .ty-layer { align-self: flex-start; margin-bottom: 12px; }
+/* Keys (2026-12-10): the keyboard as a grid of keys to tap, as the Alphabet's letters are. */
+.ty-keys-page { display: flex; flex-direction: column; max-width: 640px; margin: 0 auto; }
+.ty-keys-page .ty-layer { align-self: center; }
+.ty-keys-big { gap: 6px; }
+.ty-keys-big .ty-krow { gap: 5px; }
+.ty-keys.ty-keys-big :is(span, button) { max-width: 56px; height: 48px; aspect-ratio: auto; padding: 0; border-radius: 8px; font: inherit; font-size: calc(20px * var(--fs, 1)); cursor: pointer; } /* a set height, as a phone keyboard's: by its 4:5 shape a button's 44 minimum height made it too wide for 12 in a row */
+@media (min-width: 700px) { .ty-keys.ty-keys-big :is(span, button) { height: 60px; } }
+.ty-keys button { display: grid; flex: 1 1 0; place-items: center; aspect-ratio: 4 / 5; min-width: 0; background: var(--panel-2); border: 1px solid var(--border); color: var(--ink); }
+.ty-keys .ty-in { outline: 2px solid var(--accent); outline-offset: 1px; } /* the choice's keys */
+.ty-keys .ty-chosen { box-shadow: 0 0 0 3px var(--accent); background: var(--accent); color: var(--on-accent); }
+.pg-keys .ty-in-key { background: none; outline: 2px solid var(--accent); outline-offset: -2px; }
+.ty-key-detail { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; margin-top: 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.ty-key-big { grid-row: span 2; font-size: calc(44px * var(--fs, 1)); line-height: 1.2; }
+.ty-key-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: calc(16px * var(--fs, 1)); }
+.ty-key-text span { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
+.ty-key-detail .ty-go { grid-column: 2; justify-self: start; }
+/* The picker's Typing tab (renderTypingPickerPane): the path, then Messaging. */
+.ty-pick-head { margin: 14px 4px 6px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.ty-pick-head:first-child { margin-top: 4px; }
+.ty-pick .ty-pick-words { white-space: normal; font-size: calc(16px * var(--fs, 1)); }
+.ty-pick-end.done { color: var(--good); }
+.ty-pick-end.now { color: var(--accent); font-weight: 600; }
+.ty-pick-note { margin: 14px 4px 4px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 /* The keys as the iPhone has them, tinted as Home's letter tiles are. */
 .ty-keys { display: grid; gap: 4px; margin: 4px 0 10px; }
 .ty-krow { display: flex; justify-content: center; gap: 4px; }
@@ -4130,7 +4138,6 @@ html.dialog-kb .modal.confirm-modal {
 .ty-lhead { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
 .ty-lname { min-width: 0; overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .ty-lcount { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ty-close { width: 44px; height: 44px; flex: none; background: none; border: 0; color: var(--muted); font-size: 20px; }
 .ty-bar { height: 6px; overflow: hidden; background: var(--panel-2); border-radius: 3px; }
 .ty-bar i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
 .ty-card { display: flex; flex-direction: column; align-items: center; padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }

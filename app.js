@@ -1,6 +1,6 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
-import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable } from './typing.js';
+import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -92,12 +92,12 @@ const els = {
   moreItems: document.querySelectorAll('.more-item'),
   timeSection: document.getElementById('time-section'),
   typingSection: document.getElementById('typing-section'), // Typing (2026-12-09): its path, a round, a round's end
-  tyHome: document.getElementById('ty-home'),
+  tyKeysPage: document.getElementById('ty-keys-page'), // Keys (2026-12-10)
+  typingPageButtons: [...document.querySelectorAll('[data-typing-page]')], // the bar's Type | Keys
   tyLesson: document.getElementById('ty-lesson'),
   tyDone: document.getElementById('ty-done'),
   tyLname: document.getElementById('ty-lname'),
   tyLcount: document.getElementById('ty-lcount'),
-  tyClose: document.getElementById('ty-close'),
   tyBarfill: document.getElementById('ty-barfill'),
   tyCard: document.getElementById('ty-card'),
   tyWord: document.getElementById('ty-word'),
@@ -1764,6 +1764,12 @@ function enterReview() {
 
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
+  if (state.view === 'typing') { // Typing's choice (2026-12-10): a stage, a set, a topic or list
+    els.deckButtonLabel.classList.remove('has-part');
+    els.deckButtonLabel.textContent = typingChoice().name;
+    els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.typing));
+    return;
+  }
   if (state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers')) { // its set (openClfPicker)
     els.deckButtonLabel.textContent = clfSetLabel(clfSet());
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.classifiers));
@@ -1826,7 +1832,7 @@ function pickerModel(q) {
   const cats = new Map();
   for (const d of state.decks) {
     if (d.passage) continue; // Reading's passages have their own page
-    if (!!d.phrases !== (pickerKind() === 'phrases')) continue; // the picker's kind: words or phrases (Stories' and Vocabulary's: words)
+    if (state.pickerFor !== 'typing' && !!d.phrases !== (pickerKind() === 'phrases')) continue; // the picker's kind: words or phrases (Stories' and Vocabulary's: words; Typing's: both)
     const cat = d.category || 'Uncategorized';
     // Names only: descriptions matched too until word search (2026-10-08), whose results they
     // pushed off a phone screen ("like" found nine topics).
@@ -1864,7 +1870,8 @@ function pickerModel(q) {
 
 // The picker picks the topic or list that List, Cards and Reading share.
 function pickerSelectedId() {
-  return state.pickerFor === 'vocab' || state.pickerFor === 'typing' ? null : state.currentDeckId; // Vocabulary's and Typing's: nothing is "current"
+  if (state.pickerFor === 'typing') return getPreferences().typingChoice?.startsWith('scope:') ? getPreferences().typingChoice.slice(6) : null; // Typing's choice
+  return state.pickerFor === 'vocab' ? null : state.currentDeckId; // Vocabulary's: nothing is "current"
 }
 
 function pickScope(id) {
@@ -1915,6 +1922,18 @@ function pickScope(id) {
 // the stories that use their words), then, searching, the cards of the kind it finds.
 const MY_TAB = { words: 'My Words', phrases: 'My Phrases', stories: 'My Stories' };
 function renderPickerHead() {
+  const typing = state.pickerFor === 'typing';
+  els.pickerTabs.forEach((b) => { if (b.dataset.pickerTab === 'typing') b.hidden = !typing; });
+  if (typing) { // Typing | Topics | My Lists (2026-12-10)
+    els.pickerTabs.forEach((b) => {
+      b.setAttribute('aria-checked', String(b.dataset.pickerTab === state.pickerPane));
+      if (b.dataset.pickerTab === 'topics') b.textContent = 'Topics';
+      if (b.dataset.pickerTab === 'mine') b.textContent = 'My Lists';
+    });
+    els.reviewByHelp.hidden = true;
+    els.deckPickerSearch.placeholder = state.pickerPane === 'typing' ? 'Search stages and sets' : state.pickerPane === 'mine' ? 'Search your lists' : 'Search topics';
+    return;
+  }
   // Classifiers' (2026-11-29): Classifiers | My Classifiers, as Topics | My Words.
   const clf = state.pickerFor === 'clf';
   els.pickerTabs.forEach((b) => { if (b.dataset.pickerTab === 'topics') b.textContent = clf ? 'Classifiers' : 'Topics'; });
@@ -1962,7 +1981,7 @@ const pickerKind = () => (state.pickerOf === 'phrases' ? 'phrases' : 'words');
 // in it (wordMatches).
 function renderListsPane(kind) {
   const q = state.pickerFilter.trim();
-  const lists = listsOfKind(kind).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo)
+  const lists = (kind === 'all' ? getLists() : listsOfKind(kind)).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo)
     && (!q || l.name.toLowerCase().includes(q.toLowerCase()) || resolveScope(listScopeId(l.id)).cards.some((c) => wordMatches(c, q))));
   const rows = lists.map((l) => {
     const id = listScopeId(l.id);
@@ -1976,6 +1995,7 @@ function renderListsPane(kind) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
     empty.textContent = q ? `No list matches "${q}".` : state.pickerFor === 'add' ? 'No other lists yet.'
+      : kind === 'all' ? 'No lists yet. Make one on Words or Phrases, from any topic, or with a bookmark.'
       : `No lists yet. Make one, then add ${kindNoun(kind)} to it from any topic, or with a ${kindNoun(kind, 1)}'s bookmark.`;
     rows.push(empty);
   }
@@ -2163,6 +2183,11 @@ function renderDeckPicker() {
   }
   const kind = pickerKind();
   const stories = state.pickerOf === 'stories';
+  if (state.pickerFor === 'typing' && state.pickerPane !== 'topics') {
+    if (state.pickerPane === 'typing') renderTypingPickerPane();
+    else renderListsPane('all'); // your word lists and phrase lists
+    return;
+  }
   if (state.pickerPane === 'mine') {
     if (stories) renderStoryListsPane();
     else renderListsPane(kind);
@@ -2187,7 +2212,7 @@ function renderDeckPicker() {
   }
 
   // A word's row opens its topic: not for Vocabulary, nor Stories. The picker's kind only.
-  const words = q && state.pickerFor !== 'vocab' && !stories ? wordSearch(q, { keep: (w) => (isPhraseCard(w.card) ? 'phrases' : 'words') === kind }) : null;
+  const words = q && state.pickerFor !== 'vocab' && state.pickerFor !== 'typing' && !stories ? wordSearch(q, { keep: (w) => (isPhraseCard(w.card) ? 'phrases' : 'words') === kind }) : null;
   if (words?.total) els.deckPickerTree.appendChild(wordHitsSection(words, kind));
   // Above the topics: a topic matching on its description ("cat" in "certificates") put them out of sight.
   const storyHits = q && stories ? storyTitleHits(q) : [];
@@ -2529,7 +2554,7 @@ function setModalOpen(open) {
 // `addTo`: a list's id, for its Add words (openAddWords); with `stories`, a story list's (Add stories,
 // 2026-11-27).
 const addToName = () => ((state.addToStories ? storyListById(state.addTo) : listById(state.addTo))?.name || '');
-function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false, typing = null } = {}) {
+function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false, typing = false } = {}) {
   state.pickerOpen = true;
   state.lastFocus = document.activeElement;
   els.deckPicker.hidden = false;
@@ -2539,7 +2564,7 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   els.deckPickerSearch.value = '';
   state.addTo = addTo;
   state.addToStories = !!addTo && stories;
-  state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : typing ? 'typing' : 'study'; // typing: 'words' or 'phrases'
+  state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : typing ? 'typing' : 'study';
   if (clf) { // Classifiers' sets (renderClfPicker), or My Classifiers (renderClfListsPane); the set chosen open
     const set = clfSet();
     els.deckPickerTitle.textContent = addTo ? `Add classifiers to '${clfListById(addTo)?.name || ''}'` : 'Choose classifiers';
@@ -2552,10 +2577,14 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   }
   // The section's kind; Add words', the list's; Vocabulary's, words. The tab of the current choice
   // (one of your lists: My Words; a topic: Topics); Add words' and Vocabulary's, Topics.
-  state.pickerOf = addTo ? (stories ? 'stories' : listKind(listById(addTo))) : vocab ? 'words' : typing || state.kind;
+  state.pickerOf = addTo ? (stories ? 'stories' : listKind(listById(addTo))) : vocab || typing ? 'words' : state.kind; // Typing's: words and phrases both (pickerModel)
   const nowScope = state.pickerFor === 'study' ? resolveScope(state.currentDeckId) : null;
   state.pickerPane = nowScope?.kind === 'list' || nowScope?.kind === 'stories' ? 'mine' : 'topics';
-  els.deckPickerTitle.textContent = addTo ? `Add ${stories ? 'stories' : kindNoun(state.pickerOf)} to '${addToName()}'` : vocab ? 'Go through a topic or list' : typing ? 'Type from a topic or list' : 'Choose a topic or list';
+  if (typing) { // Typing's (2026-12-10): Typing | Topics | My Lists, on the tab of the choice
+    const id = getPreferences().typingChoice || '';
+    state.pickerPane = id.startsWith('scope:list:') ? 'mine' : id.startsWith('scope:') ? 'topics' : 'typing';
+  }
+  els.deckPickerTitle.textContent = addTo ? `Add ${stories ? 'stories' : kindNoun(state.pickerOf)} to '${addToName()}'` : vocab ? 'Go through a topic or list' : typing ? 'Choose what to type' : 'Choose a topic or list';
   renderPickerHead();
   // Every open starts from the current choice: its category and group open, the rest closed.
   const current = resolveScope(pickerSelectedId());
@@ -6374,45 +6403,91 @@ function typingScopeStage(id) {
 function startTypingScope(id) {
   const stage = typingScopeStage(id);
   if (!stage?.cardOf.size) return toast('Nothing there can be typed here');
-  startTyping(stage);
+  chooseTyping(stage);
 }
-function startTyping(stage, focus = null) {
+// A round. `tap`: started in a tap (or on a computer), so the box can take the focus: a phone's
+// keyboard opens only in one, and focused outside one the page went to its keyboard-up layout
+// (html.type-kb) with no keyboard.
+function startTyping(stage, focus = null, { tap = true } = {}) {
   const words = typingRoundWords(stage, focus);
   if (!words.length) return toast('No words for that yet');
   state.typingRun = { stage, focus, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
   tyNewWord();
   renderTyping();
-  els.tyBox.focus({ preventScroll: true }); // in the tap, so a phone's keyboard opens
+  if (tap || !TOUCH_SCREEN) els.tyBox.focus({ preventScroll: true });
 }
 function tyNewWord() {
   const run = state.typingRun;
   run.w = { start: 0, best: 0, missed: new Set(), finished: false };
   els.tyBox.value = '';
 }
-// Out of a round: its keys are kept, the round isn't.
-function endTyping() {
-  state.typingRun = null;
-  if (document.activeElement === els.tyBox) els.tyBox.blur();
+
+// What's typed (prefs.typingChoice, the bar's button; 2026-12-10, the user's call: Typing as a section
+// like the others): a stage of the path or of Messaging by its id, or a topic or list ("scope:" + its
+// scope id). None yet: the path's next stage.
+const TY_SETS = () => [...TYPING_STAGES, ...MESSAGING_SETS];
+function typingChoice() {
+  const id = getPreferences().typingChoice;
+  if (id?.startsWith('scope:')) {
+    const st = typingScopeStage(id.slice(6));
+    if (st?.cardOf.size) return st;
+  }
+  return TY_SETS().find((s) => s.id === id) || typingNextStage();
+}
+const typingChoiceId = (stage) => (stage.own ? `scope:${stage.scope}` : stage.id);
+// A new choice: a round of it at once.
+function chooseTyping(stage, opts) {
+  setPreferences({ typingChoice: typingChoiceId(stage), typingPage: 'type' });
+  renderDeckButton();
+  paintTypingSwitch();
+  startTyping(stage, null, opts);
+}
+function paintTypingSwitch() {
+  const page = getPreferences().typingPage === 'keys' ? 'keys' : 'type';
+  els.typingPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.typingPage === page)));
+}
+function setTypingPage(page) {
+  setPreferences({ typingPage: page });
+  paintTypingSwitch();
+  if (page === 'keys' && document.activeElement === els.tyBox) els.tyBox.blur();
   renderTyping();
+  if (page === 'type' && state.typingRun && !state.typingRun.done) els.tyBox.focus({ preventScroll: true }); // in the tap
   window.scrollTo(0, 0);
 }
 
 async function renderTyping() {
   if (!vocabFreq) await loadVocabFreq();
   if (state.view !== 'typing') return;
-  const run = state.typingRun;
-  els.tyHome.hidden = !!run;
+  renderDeckButton();
+  paintTypingSwitch();
+  const keys = getPreferences().typingPage === 'keys';
+  // Type opens on a round of the choice: there's no menu before it (the path is in the picker).
+  if (!keys && !state.typingRun) {
+    const stage = typingChoice();
+    // The choice kept from the first round: otherwise the button, following "the next stage", moved on
+    // to Top 10 words at Top 5's end, over Top 5's results.
+    if (!getPreferences().typingChoice) setPreferences({ typingChoice: typingChoiceId(stage) });
+    const words = typingRoundWords(stage);
+    if (words.length) {
+      state.typingRun = { stage, focus: null, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
+      tyNewWord();
+      if (!TOUCH_SCREEN) setTimeout(() => state.view === 'typing' && els.tyBox.focus({ preventScroll: true }), 0);
+    }
+  }
+  const run = keys ? null : state.typingRun;
+  els.tyKeysPage.hidden = !keys;
   els.tyLesson.hidden = !run || run.done;
   els.tyDone.hidden = !run?.done;
-  if (!run) renderTypingHome();
-  else if (run.done) renderTypingDone();
-  else renderTypingLesson();
+  if (keys) renderTypingKeys();
+  else if (run?.done) renderTypingDone();
+  else if (run) renderTypingLesson();
 }
 
-// The keys of one layer as the iPhone has them, tinted by strength.
-function tyKeyTiles(shift) {
+// The keys of one layer as the iPhone has them, tinted by strength. `pick`: Keys' (tiles you tap, the
+// choice's keys outlined, `chosen` marked); Home's card has plain tiles.
+function tyKeyTiles(shift, { pick = null, outline = null, chosen = null } = {}) {
   const keys = loadStore().typing?.keys || {};
-  const box = pEl('div', 'ty-keys');
+  const box = pEl('div', `ty-keys${pick ? ' ty-keys-big' : ''}`);
   box.lang = 'th';
   for (const row of PHONE_ROWS) {
     const r = pEl('div', 'ty-krow');
@@ -6420,17 +6495,24 @@ function tyKeyTiles(shift) {
       const ch = KEDMANEE[code][shift ? 1 : 0];
       const k = keys[ch];
       const s = keyStrength(k);
-      const t = pEl('span', `pg-s${s}`, onCircle(ch));
+      const t = pEl(pick ? 'button' : 'span', `pg-s${s}${outline?.has(ch) ? ' ty-in' : ''}${ch === chosen ? ' ty-chosen' : ''}`, onCircle(ch));
       t.title = `${onCircle(ch)}: ${TY_STRENGTH[s].toLowerCase()}${k?.n ? `, ${plural(k.n, 'time')} typed` : ''}`;
+      if (pick) {
+        t.type = 'button';
+        t.setAttribute('aria-label', t.title);
+        t.setAttribute('aria-pressed', String(ch === chosen));
+        t.addEventListener('click', () => pick(ch));
+      }
       r.append(t);
     }
     box.append(r);
   }
   return box;
 }
-function tyKeyLegend() {
+function tyKeyLegend(inLabel = null) {
   const keys = pEl('div', 'pg-keys');
   TY_STRENGTH.forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
+  if (inLabel) { const k = pEl('span', '', inLabel); k.prepend(pEl('i', 'ty-in-key')); keys.append(k); }
   return keys;
 }
 // The last round's speed and the rounds' share right in the last 30 days.
@@ -6442,71 +6524,89 @@ function typingFacts(t) {
   return { last, prev: rounds.at(-2), acc };
 }
 
-function renderTypingHome() {
+// Keys (2026-12-10, the user's call): the keyboard itself, as the Alphabet's letters are a grid, each
+// key tinted by how well it's known and the choice's keys outlined; a key tapped says where it is and
+// how it's going, with a round of words that use it.
+function renderTypingKeys() {
+  const shift = getPreferences().typingLayer === 'shifted';
+  const choice = typingChoice();
+  const t = loadStore().typing;
+  const chosen = state.typingKey && keyPlace(state.typingKey)?.shift === shift ? state.typingKey : null;
+  const seg = pEl('div', 'segmented ty-layer');
+  seg.setAttribute('role', 'radiogroup');
+  seg.setAttribute('aria-label', 'Keyboard layer');
+  for (const [val, label] of [['base', 'Base layer'], ['shifted', 'Shifted layer']]) {
+    const sb = pEl('button', 'seg-btn', label);
+    sb.type = 'button';
+    sb.setAttribute('role', 'radio');
+    sb.setAttribute('aria-checked', String((val === 'shifted') === shift));
+    sb.addEventListener('click', () => { setPreferences({ typingLayer: val }); renderTypingKeys(); });
+    seg.append(sb);
+  }
+  const outline = choice.own ? null : stageKeys(choice);
+  const tiles = tyKeyTiles(shift, { pick: (ch) => { state.typingKey = ch; renderTypingKeys(); }, outline, chosen });
+  const parts = [seg, tiles, tyKeyLegend(outline ? choice.name : null)];
+  if (chosen) {
+    const k = t?.keys?.[chosen];
+    const s = keyStrength(k);
+    const d = pEl('section', 'ty-key-detail');
+    const big = pEl('span', 'ty-key-big', onCircle(chosen));
+    big.lang = 'th';
+    const txt = pEl('div', 'ty-key-text');
+    txt.append(pEl('b', '', keyHint(chosen)), pEl('span', '', k?.n ? `${TY_STRENGTH[s]}: typed ${plural(k.n, 'time')}, ${Math.round(k.r * 100)}% right lately` : 'Not typed yet'));
+    const go = pEl('button', 'ty-go', `Practise ${onCircle(chosen)}`);
+    go.type = 'button';
+    go.addEventListener('click', () => {
+      setPreferences({ typingPage: 'type' });
+      paintTypingSwitch();
+      startTyping(TYPING_ALL, new Set([chosen]));
+      window.scrollTo(0, 0);
+    });
+    d.append(big, txt, go);
+    parts.push(d);
+  } else {
+    const f = typingFacts(t);
+    parts.push(pEl('p', 'pg-note', `Tap a key for where it is and how it's going.${f.acc == null ? '' : ` ${Math.round(f.acc * 100)}% right first time in the last 30 days.`} Every word typed counts: here, on Cards' Type and in Stories.`));
+  }
+  els.tyKeysPage.replaceChildren(...parts);
+}
+
+// The picker's Typing tab: the path, then Messaging; a row each, its words or a few of them, its best.
+function renderTypingPickerPane() {
   const t = loadStore().typing;
   const next = typingNextStage(t);
-  const box = els.tyHome;
-  // The path alone: the next stage is marked on it (the suggestion above it, with Go, taken off
-  // 2026-12-10, the user's call, after Your keys went to Home's card).
-  const path = pEl('section', 'pg-panel ty-path');
-  const f = typingFacts(t);
-  const h = pEl('h2', 'pg-title', 'The path');
-  if (f.last) h.append(pEl('span', 'ty-h-note', `last round ${f.last.cpm} letters a minute`));
-  const list = pEl('ol', 'ty-steps');
-  list.append(...TYPING_STAGES.map((s) => tyStepRow(s, t, next)));
-  path.append(h, list, pEl('p', 'pg-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% or more right first time. Any stage can be tried.`));
-  // Messaging's sets, and a topic's or list's words (2026-12-10, the user's ideas: "words or phrases that
-  // are often used in instant messaging", "allow user to select a word or phrase from their lists or
-  // from a topic").
-  const msg = pEl('section', 'pg-panel ty-path');
-  const ml = pEl('ol', 'ty-steps');
-  ml.append(...MESSAGING_SETS.map((s) => tyStepRow(s, t, null, s.short)));
-  msg.append(pEl('h2', 'pg-title', 'Messaging'), ml);
-  const own = pEl('section', 'pg-panel ty-path');
-  const ol = pEl('ol', 'ty-steps');
-  for (const [kind, label, sub] of [['words', 'Words', 'a topic or one of your lists'], ['phrases', 'Phrases', 'a topic or one of your lists']]) {
-    const li = pEl('li');
-    const b = pEl('button', 'ty-step');
+  const nowId = getPreferences().typingChoice || next.id;
+  const q = state.pickerFilter.trim().toLowerCase();
+  const row = (s, label = s.name) => {
+    const st = t?.stages?.[s.id];
+    const b = pEl('button', `deck-row ty-pick${s.id === nowId ? ' current' : ''}`);
     b.type = 'button';
-    const name = pEl('span', 'ty-step-name', label);
-    name.append(pEl('span', 'ty-step-sub', sub));
-    b.append(pEl('span', 'ty-dot ty-dot-none'), name, pEl('span', 'ty-step-end ty-chev', '›'));
-    b.setAttribute('aria-label', `${label} from ${sub}`);
-    b.addEventListener('click', () => openDeckPicker({ typing: kind }));
-    li.append(b);
-    ol.append(li);
-  }
-  own.append(pEl('h2', 'pg-title', 'From a topic or list'), ol, pEl('p', 'pg-note', 'Your rounds there count toward your keys, not the path.'));
-  // Your keys live on Home's card only (the user's call, 2026-12-09: not on Typing's page).
-  box.replaceChildren(path, msg, own);
-}
-// A stage's row: its dot (done, next), its name and words, its best.
-function tyStepRow(s, t, next, label = s.name) {
-  const st = t?.stages?.[s.id];
-  const li = pEl('li');
-  const b = pEl('button', 'ty-step');
-  b.type = 'button';
-  const dot = pEl('span', `ty-dot${st?.done ? ' done' : s === next ? ' now' : ''}`);
-  const name = pEl('span', 'ty-step-name', label);
-  const sub = pEl('span', 'ty-step-sub', s.words ? '' : plural(typingPool(s).length, 'word'));
-  if (s.words) { // each word whole: a line broke inside กี่โมง
-    sub.lang = 'th';
-    s.words.forEach((w, i) => sub.append(...(i ? [' '] : []), pEl('span', 'ty-nowrap', w)));
-  }
-  name.append(sub);
-  const right = pEl('span', `ty-step-end${s === next && !st?.rounds ? ' now' : ''}`, st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : s === next ? 'Next' : '');
-  b.append(dot, name, right);
-  b.setAttribute('aria-label', `${s.name}${st?.done ? ', done' : s === next ? ', next' : ''}`);
-  b.addEventListener('click', () => startTyping(s));
-  li.append(b);
-  return li;
+    const main = pEl('span', 'deck-row-main');
+    const desc = pEl('span', 'deck-row-desc ty-pick-words');
+    desc.lang = 'th';
+    (s.words || typingPool(s).slice(0, 6)).forEach((w, i) => desc.append(...(i ? [' '] : []), pEl('span', 'ty-nowrap', w)));
+    main.append(pEl('span', 'deck-row-name', label), desc);
+    const end = pEl('span', `deck-row-count ty-pick-end${st?.done ? ' done' : s === next && !st?.rounds ? ' now' : ''}`, st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : s === next ? 'Next' : '');
+    b.append(main, end);
+    b.addEventListener('click', () => { closeDeckPicker(); chooseTyping(s); });
+    return b;
+  };
+  const group = (title, sets, label) => {
+    const shown = sets.filter((s) => !q || [s.name, title, ...(s.words || [])].some((x) => x.toLowerCase().includes(q)));
+    if (!shown.length) return [];
+    return [pEl('h3', 'ty-pick-head', title), ...shown.map((s) => row(s, label(s)))];
+  };
+  const rows = [...group('The path', TYPING_STAGES, (s) => s.name), ...group('Messaging', MESSAGING_SETS, (s) => s.short)];
+  if (!rows.length) rows.push(Object.assign(pEl('div', 'modal-empty'), { textContent: `Nothing matches "${state.pickerFilter.trim()}".` }));
+  else rows.push(pEl('p', 'ty-pick-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% right first time; any can be tried. Topics and My Lists: a round of their words, for the keys only.`));
+  els.deckPickerTree.replaceChildren(...rows);
 }
 
 function renderTypingLesson() {
   const run = state.typingRun;
   const word = run.words[run.i];
   const shown = tyShown(run, word);
-  els.tyLname.textContent = run.focus ? `Practise: ${[...run.focus].map(onCircle).join(' ')}` : run.stage.name;
+  els.tyLname.textContent = run.focus ? `Practise: ${[...run.focus].map(onCircle).join(' ')}` : ''; // the stage is on the bar's button
   els.tyLcount.textContent = `${run.i + 1} of ${run.words.length}`;
   els.tyBarfill.style.width = `${(run.i / run.words.length) * 100}%`;
   els.tyWord.textContent = word;
@@ -6664,8 +6764,8 @@ function finishTyping() {
 function renderTypingDone() {
   const run = state.typingRun;
   const box = els.tyDone;
-  const head = pEl('div', 'ty-lhead');
-  head.append(pEl('span', 'ty-lname', run.focus ? 'Practising keys' : run.stage.name));
+  const head = pEl('div', 'ty-lhead'); // the stage is on the bar's button; a key's practice says so
+  if (run.focus) head.append(pEl('span', 'ty-lname', `Practised: ${[...run.focus].map(onCircle).join(' ')}`));
   const facts = pEl('div', 'ty-facts');
   const up = run.prev != null && run.prev !== run.cpm ? `, ${run.cpm > run.prev ? 'up' : 'down'} from ${run.prev}` : '';
   facts.append(pgFact(String(run.cpm), `letters a minute${up}`), pgFact(`${Math.round(run.acc * 100)}%`, 'keys right first time'));
@@ -6685,7 +6785,7 @@ function renderTypingDone() {
     grid.append(b);
   });
   wp.append(grid);
-  const parts = [head, facts, wp];
+  const parts = [...(run.focus ? [head] : []), facts, wp];
   // The keys behind the slips.
   const slipped = [...run.slipped.keys()];
   if (slipped.length) {
@@ -6708,9 +6808,11 @@ function renderTypingDone() {
   const seq = TYPING_STAGES.includes(run.stage) ? TYPING_STAGES : MESSAGING_SETS.includes(run.stage) ? MESSAGING_SETS : [];
   const after = seq[seq.indexOf(run.stage) + 1];
   if (slipped.length) btn(`Practise ${slipped.length === 1 ? 'that key' : `those ${slipped.length} keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped)));
-  if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(after));
-  else btn(run.focus ? `Back to ${run.stage.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length ? 'ty-btn2' : 'ty-go', () => startTyping(run.stage));
-  btn('Typing', 'ty-btn2', endTyping); // "The path" until 2026-12-10, when Typing had more than the path
+  if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => chooseTyping(after));
+  // Again, or after a key's practice the choice again (Keys' is of every key). Typing (to the menu) went
+  // with the menu (2026-12-10): another stage is the bar's button.
+  const back = run.focus ? typingChoice() : run.stage;
+  btn(run.focus ? `Back to ${back.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length || (run.passed && after) ? 'ty-btn2' : 'ty-go', () => startTyping(back));
   const note = run.focus || run.stage.own ? '' : run.passed ? `Stage done: ${Math.round(run.acc * 100)}% right first time.` : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage.`;
   if (note) acts.append(pEl('p', 'pg-note', note));
   parts.push(acts);
@@ -6767,11 +6869,12 @@ function progressTyping() {
 
 // Typing's keys away from its box: Escape ends a round (at its end, Enter presses the first button, which has the focus).
 function handleTypingKey(e) {
+  // Away from the box, in a round: a letter key goes back to it (on a computer), so typing carries on.
   const run = state.typingRun;
-  if (!run) return;
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    endTyping();
+  if (!run || run.done || TOUCH_SCREEN || getPreferences().typingPage === 'keys') return;
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== els.tyBox && !(e.key === ' ' && e.target.closest?.('button'))) {
+    els.tyBox.focus({ preventScroll: true });
+    if (typeThaiKey(e, els.tyBox)) onTyInput();
   }
 }
 
@@ -7557,7 +7660,8 @@ const PAGE_ICONS = {
   alphabet: 'M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6',
   mylist: 'M6 3h12v18l-6-4.5L6 21z', // a bookmark: one of your lists (2026-10-20)
   phrases: 'M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5zM8.5 10h7M8.5 13.5h4.5', // a speech bubble: Phrases (2026-11-22)
-  classifiers: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6', // three boxes and a +, as More's row (2026-11-29)
+  classifiers: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6',
+  typing: 'M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6', // More's Typing row (2026-12-10) // three boxes and a +, as More's row (2026-11-29)
 };
 // Adding to a list: a bookmark (2026-11-22, the user's call: the story bookmark "for letter/words/
 // phrases too, everything instead of the (=) icon which looks more like reload"; it was Home's 🔁 as
@@ -15523,7 +15627,7 @@ function bindEvents() {
   // Deck picker
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
-  els.deckButton.addEventListener('click', () => (state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
   buildAlphaParts();
   document.addEventListener('click', (e) => {
@@ -15721,9 +15825,9 @@ function bindEvents() {
   // phone's keyboard up the page is the round alone, held still, as Type's is (html.type-kb).
   els.tyBox.addEventListener('input', onTyInput);
   els.tyBox.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape') { // the keys away from the box (the round stays: there's no menu to end it to)
       e.preventDefault();
-      endTyping();
+      els.tyBox.blur();
       return;
     }
     if (e.key === 'Enter') e.preventDefault();
@@ -15741,8 +15845,7 @@ function bindEvents() {
     document.documentElement.classList.remove('type-kb');
     document.removeEventListener('touchmove', holdStill, { passive: false });
   });
-  els.tyClose.addEventListener('click', endTyping);
-  els.tyClose.addEventListener('mousedown', (e) => e.preventDefault());
+  els.typingPageButtons.forEach((b) => b.addEventListener('click', () => setTypingPage(b.dataset.typingPage)));
   els.tyWord.addEventListener('mousedown', (e) => e.preventDefault()); // the keyboard stays up
   els.tyWord.addEventListener('click', () => { if (state.typingRun) speak(state.typingRun.words[state.typingRun.i]); });
   els.tyCard.addEventListener('click', (e) => { if (e.target !== els.tyWord && state.typingRun && !state.typingRun.done) els.tyBox.focus({ preventScroll: true }); });

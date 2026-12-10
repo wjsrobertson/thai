@@ -330,7 +330,7 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .ghost, .deck-button { font-size: calc(16px * var(--fs, 1)); }
 /* The switch's labels only to 14px (Larger's): beyond that the topic beside it was cut to "Con…"
    on the Alphabet at 390 wide. */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .story-switch) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
 /* A list's or a topic's row of buttons (Select into, Add all, Read all…): 16px, 15px in Stories' bar on a
    desktop; as the others here. */
 :is(.list-actions, .reading-bar-right .list-actions) .ghost { font-size: calc(16px * var(--fs, 1)); }
@@ -418,9 +418,9 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
 
 /* Study's and the Alphabet's switches share the topic button's row: the button takes what's left
    (.deck-button above; not styles.css's 220px, with three icons beside it). */
-.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .story-switch) { flex: none; } /* over .deck-picker-bar .segmented's flex: 1 */
+.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch) { flex: none; } /* over .deck-picker-bar .segmented's flex: 1 */
 .dict-switch .seg-btn { min-width: 50px; min-height: 44px; padding: 2px 6px; }
-.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .story-switch) .seg-btn { flex: none; min-width: 50px; min-height: 44px; padding: 2px 6px; }
+.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch) .seg-btn { flex: none; min-width: 50px; min-height: 44px; padding: 2px 6px; }
 /* Stories had no switch from 2026-11-22, its topic button made the switch's height; since 2026-12-01 it
    has Read | Listen | Build, which sets the row's height as elsewhere. */
 .letter-big { font-size: 92px; }

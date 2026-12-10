@@ -10950,3 +10950,35 @@ row at a time) and set aside; this one starts from words and follows the user's 
   strip, `html.type-kb` on and off, the keyboard's room (357) held: the strip's foot at 329 (Larger) and
   338 (Largest; the word and box capped for it); no sideways scroll; no script errors. Not yet on the
   iPhone itself.
+
+## Typing: a section like the others (2026-12-10)
+
+The user: "The layout of the Typing section bothers me - it does not match the feel of the rest of the
+app", then, of the ideas offered (a bar and picker like the other sections, a keyboard-first Keys view,
+Vocabulary-style rows, trims): "please go ahead and do all of this". The menu page (the path, Messaging,
+From a topic or list, in bordered panels) is gone.
+- **The bar** (as the Alphabet's and Classifiers'): the topic button names the choice
+  (`prefs.typingChoice`: a stage's or set's id, or `scope:` + a topic's or list's scope id; none yet,
+  the path's next stage, kept from the first round) with the keyboard icon (`PAGE_ICONS.typing`), and
+  `.typing-switch`, **Type | Keys** (`prefs.typingPage`). It hides with the phone's keyboard up, as
+  Cards' Type's does.
+- **Type** opens on a round of the choice, at once (`renderTyping`); on a phone the box waits for a tap
+  (focused outside one, the page took its keyboard-up layout with no keyboard). A round's end is in
+  place: Practise those keys, Next: … (which makes it the choice), Again / Another round / Back to …;
+  its stage's name isn't repeated over it. The ✕ and the round's Typing button went with the menu;
+  Escape leaves the box, and on a computer a letter key typed away from it goes back to it.
+- **The picker** (`openDeckPicker({ typing: true })`, "Choose what to type"): **Typing | Topics | My
+  Lists**. Typing (`renderTypingPickerPane`): The path, then Messaging, a row each with its words (a
+  row stage's six most used), ✓ and its best, or Next; the choice is the row marked current. Topics:
+  word and phrase topics both (a category's or group's All is its words). My Lists: your word and phrase
+  lists. It opens on the choice's tab.
+- **Keys** (`renderTypingKeys`): the keyboard as the iPhone has it, Base layer | Shifted layer, each
+  key a button tinted by strength, the choice's keys outlined (a path stage's or set's; the legend names
+  it). A key tapped: where it is (`keyHint`), how it's going, and Practise it: a round of words using it
+  from every key (`TYPING_ALL`). Keys are 48 tall (60 from 700 wide) with their width shrinking, as a
+  phone keyboard's: their 4:5 shape turned a button's 44 minimum height into a width too wide for 12.
+- **Shorter names** (they're on the button): Top 5 words, Top 10 words, Number + home row, Number + row
+  2, Number + row 4, Base layer, Shifted row 3 / 1 / 2 / 4. Word counts went from the rows; the 90% and
+  "any can be tried" are a line under the picker's Typing tab and at a round's end.
+- Home's card is as it was. Checked headless: a computer (1280×800, Dark and Light) and a phone (390×664,
+  390×844, touch, the keyboard's room; Larger and Largest: the strip ends at 331 and 342 of 357).

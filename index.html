@@ -137,6 +137,7 @@
            the section's kind (2026-11-22). Under them, Add words' line: where they go. -->
       <div class="review-by" id="review-by">
         <div class="segmented" role="radiogroup" aria-label="What to show">
+          <button type="button" role="radio" class="seg-btn" data-picker-tab="typing" aria-checked="false" hidden>Typing</button> <!-- Typing's path and Messaging (2026-12-10) -->
           <button type="button" role="radio" class="seg-btn" data-picker-tab="topics" aria-checked="true">Topics</button>
           <button type="button" role="radio" class="seg-btn" data-picker-tab="mine" aria-checked="false">My Words</button>
         </div>
@@ -342,6 +343,12 @@
         <button type="button" role="radio" class="seg-btn" data-alpha-page="letters" aria-checked="true" aria-label="Letters" title="Letters"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Letters</span></button>
         <button type="button" role="radio" class="seg-btn" data-alpha-page="cards" aria-checked="false" aria-label="Cards" title="Cards"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button> <!-- "Cards" till 2026-11-27 (the user's call) -->
         <button type="button" role="radio" class="seg-btn" data-alpha-page="write" aria-checked="false" aria-label="Write" title="Trace the letters"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg><span class="seg-label">Write</span></button>
+      </div>
+      <!-- Typing's two pages (2026-12-10, the user's call: Typing as a section like the others, its choice on
+           the topic button): a round, straight away; and the keys, each tinted by how well it's known. -->
+      <div class="segmented typing-switch" role="radiogroup" aria-label="Typing page">
+        <button type="button" role="radio" class="seg-btn" data-typing-page="type" aria-checked="true" aria-label="Type" title="Type a round"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M9 20h6M12 4v16" /></svg><span class="seg-label">Type</span></button>
+        <button type="button" role="radio" class="seg-btn" data-typing-page="keys" aria-checked="false" aria-label="Keys" title="How well you know each key"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg><span class="seg-label">Keys</span></button>
       </div>
       <!-- Classifiers' three pages (2026-11-29), as Words' List | Flashcards: its list, its cards, its quiz. -->
       <div class="segmented clf-switch" role="radiogroup" aria-label="Classifiers page">
@@ -1067,12 +1074,11 @@
          tinted by how well each is typed, and a round of ten words; on a phone with its own keyboard, a
          computer's keys typed as Thai by where they are. -->
     <section class="typing typing-only" id="typing-section" hidden>
-      <div class="ty-home" id="ty-home"></div>
+      <div class="ty-keys-page" id="ty-keys-page" hidden></div> <!-- Keys (renderTypingKeys) -->
       <div class="ty-lesson" id="ty-lesson" hidden>
         <div class="ty-lhead">
           <span class="ty-lname" id="ty-lname"></span>
           <span class="ty-lcount" id="ty-lcount"></span>
-          <button type="button" class="ty-close" id="ty-close" aria-label="End the round" title="End the round (Esc)">✕</button>
         </div>
         <div class="ty-bar" aria-hidden="true"><i id="ty-barfill"></i></div>
         <div class="ty-card" id="ty-card">

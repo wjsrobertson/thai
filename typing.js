@@ -126,17 +126,21 @@ export function clusters(s) {
 export const FIRST_WORDS = ['ไม่', 'ฉัน', 'จะ', 'ที่', 'คุณ', 'ได้', 'ว่า', 'ไป', 'เป็น', 'ผม'];
 const ALL_ROWS = [1, 2, 3, 4];
 export const TYPING_STAGES = [
-  { id: 'top5', name: 'First words: top 5', words: FIRST_WORDS.slice(0, 5) },
-  { id: 'top10', name: 'First words: top 10', words: FIRST_WORDS },
-  { id: 'rows13', name: 'Number row + home row', rows: [1, 3], uses: [1, 3] },
-  { id: 'rows12', name: 'Number row + row 2', rows: [1, 2], uses: [1, 2] },
-  { id: 'rows14', name: 'Number row + row 4', rows: [1, 4], uses: [1, 4] },
-  { id: 'base', name: 'All the base layer', rows: ALL_ROWS },
-  { id: 'shift3', name: 'Shifted layer: row 3', rows: ALL_ROWS, shifted: [3] },
-  { id: 'shift1', name: 'Shifted layer: row 1', rows: ALL_ROWS, shifted: [3, 1] },
-  { id: 'shift2', name: 'Shifted layer: row 2', rows: ALL_ROWS, shifted: [3, 1, 2] },
-  { id: 'shift4', name: 'Shifted layer: row 4', rows: ALL_ROWS, shifted: [3, 1, 2, 4] },
+  { id: 'top5', name: 'Top 5 words', words: FIRST_WORDS.slice(0, 5) },
+  { id: 'top10', name: 'Top 10 words', words: FIRST_WORDS },
+  { id: 'rows13', name: 'Number + home row', rows: [1, 3], uses: [1, 3] },
+  { id: 'rows12', name: 'Number + row 2', rows: [1, 2], uses: [1, 2] },
+  { id: 'rows14', name: 'Number + row 4', rows: [1, 4], uses: [1, 4] },
+  { id: 'base', name: 'Base layer', rows: ALL_ROWS },
+  { id: 'shift3', name: 'Shifted row 3', rows: ALL_ROWS, shifted: [3] },
+  { id: 'shift1', name: 'Shifted row 1', rows: ALL_ROWS, shifted: [3, 1] },
+  { id: 'shift2', name: 'Shifted row 2', rows: ALL_ROWS, shifted: [3, 1, 2] },
+  { id: 'shift4', name: 'Shifted row 4', rows: ALL_ROWS, shifted: [3, 1, 2, 4] },
 ];
+// Names shortened 2026-12-10 (the user's call, with Typing redone as a section like the others: they show
+// on the bar's button). Every key, base and shifted layers, for practising one key from Keys (its
+// words needn't use a newest row).
+export const TYPING_ALL = { id: 'all', name: 'Every key', rows: ALL_ROWS, shiftedAll: true };
 
 // Messaging (2026-12-10, the user's idea: "words or phrases that are often used in instant
 // messaging"): three sets of ten, typed as the first words are (each once a round, shuffled). Each has a
@@ -164,7 +168,7 @@ export const COMPUTER_ROWS = ROWS;
 // What a stage types with: its words' letters, or its rows (and shifted rows).
 export function stageKeys(stage) {
   if (stage.words) return new Set(stage.words.flatMap((w) => [...w]));
-  return new Set([...stage.rows.flatMap((r) => rowKeys(r)), ...(stage.shifted || []).flatMap((r) => rowKeys(r, true))]);
+  return new Set([...stage.rows.flatMap((r) => rowKeys(r)), ...(stage.shiftedAll ? ALL_ROWS : stage.shifted || []).flatMap((r) => rowKeys(r, true))]);
 }
 // Whether a word belongs in a stage: typed with its keys alone, using each of its paired rows (the
 // number row and the other), or, on the shifted layer, its newest row.
