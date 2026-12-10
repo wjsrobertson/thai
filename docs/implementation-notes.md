@@ -10960,7 +10960,7 @@ From a topic or list, in bordered panels) is gone.
 - **The bar** (as the Alphabet's and Classifiers'): the topic button names the choice
   (`prefs.typingChoice`: a stage's or set's id, or `scope:` + a topic's or list's scope id; none yet,
   the path's next stage, kept from the first round) with the keyboard icon (`PAGE_ICONS.typing`), and
-  `.typing-switch`, **Type | Keys** (`prefs.typingPage`). It hides with the phone's keyboard up, as
+  `.typing-switch`, **Type | Keys** (`prefs.typingPage`; Type's icon a text box with its caret: an I-beam read as the letter I, the user's call). It hides with the phone's keyboard up, as
   Cards' Type's does.
 - **Type** opens on a round of the choice, at once (`renderTyping`); on a phone the box waits for a tap
   (focused outside one, the page took its keyboard-up layout with no keyboard). A round's end is in
