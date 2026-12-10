@@ -6409,18 +6409,8 @@ function renderTypingHome() {
   const t = loadStore().typing;
   const next = typingNextStage(t);
   const box = els.tyHome;
-  // What's next, Try next's shape: the stage, a few of its words, Go.
-  const go = pEl('section', 'pg-panel ty-next');
-  const txt = pEl('div', 'ty-next-text');
-  txt.append(pEl('b', '', next.name));
-  const some = pEl('span', 'ty-next-words', typingPool(next).slice(0, next.words ? 10 : 6).join(' '));
-  some.lang = 'th';
-  txt.append(some);
-  const goBtn = pEl('button', 'ty-go', t?.stages?.[next.id]?.rounds ? 'Again' : 'Go');
-  goBtn.type = 'button';
-  goBtn.addEventListener('click', () => startTyping(next));
-  go.append(txt, goBtn);
-  // The path.
+  // The path alone: the next stage is marked on it (the suggestion above it, with Go, taken off
+  // 2026-12-10, the user's call, after Your keys went to Home's card).
   const path = pEl('section', 'pg-panel ty-path');
   const f = typingFacts(t);
   const h = pEl('h2', 'pg-title', 'The path');
@@ -6436,7 +6426,7 @@ function renderTypingHome() {
     const sub = pEl('span', 'ty-step-sub', s.words ? s.words.join(' ') : plural(typingPool(s).length, 'word'));
     if (s.words) sub.lang = 'th';
     name.append(sub);
-    const right = pEl('span', 'ty-step-end', st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : '');
+    const right = pEl('span', `ty-step-end${s === next && !st?.rounds ? ' now' : ''}`, st?.done ? `✓ ${Math.round(st.best * 100)}%` : st?.rounds ? `${Math.round(st.best * 100)}%` : s === next ? 'Next' : '');
     b.append(dot, name, right);
     b.setAttribute('aria-label', `${s.name}${st?.done ? ', done' : s === next ? ', next' : ''}`);
     b.addEventListener('click', () => startTyping(s));
@@ -6445,7 +6435,7 @@ function renderTypingHome() {
   }
   path.append(h, list, pEl('p', 'pg-note', `A stage is done with a round of ${Math.round(TYPING_PASS * 100)}% or more right first time. Any stage can be tried.`));
   // Your keys live on Home's card only (the user's call, 2026-12-09: not on Typing's page).
-  box.replaceChildren(go, path);
+  box.replaceChildren(path);
 }
 
 function renderTypingLesson() {

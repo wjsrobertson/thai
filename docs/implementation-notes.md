@@ -10869,7 +10869,16 @@ row at a time) and set aside; this one starts from words and follows the user's 
   2, 4 (the order of the words each adds to the base layer: +12, +9, +3, +2 of the top 200; a word must
   use the newest row). A stage's words are frequency.json's, most used first, with a card, not slang
   alone (`typingPool`): 103, 75, 27, 4,522, then 723, 334, 349, 544. Any stage can be started; the next
-  is the first not done.
+  is the first not done, marked on the path (an accent dot, "Next").
+- **Typing's page is the path alone** (2026-12-10, the user's calls): Your keys moved to Home's card
+  ("I don't like the 'your keys' at the bottom of the page. progress page can have it, but not the
+  typing main page"), then the suggestion across the top with Go ("I think we can remove the top
+  suggestion too"); a stage is started from its row. 720 wide at most, centred.
+- **Text sizes raised** the same day (the user: "Are the fonts correctly sized in this section? they
+  seem a bit small"): they were under the style guide's body 16 (path rows 15, their second lines 13).
+  Now path rows 17 and 56 tall, second lines 15 (the Thai words 17), percentages 15; in a round the
+  header and hint 16, the meaning 17; the keyboard's side labels 13; a round's end's key notes 15. With
+  the phone's keyboard up the strip still ends inside Safari's 357: 331 at Larger, 342 at Largest.
 - **A round** (`startTyping`, `typingRoundWords`): ten words. First words: the stage's own, shuffled
   (the top 5 twice). Otherwise ten of the stage's 60 most used, a word with a weak or untried key more
   likely. The word (tap: said), its transliteration and first meaning, and the box.
