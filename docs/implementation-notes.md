@@ -11036,3 +11036,15 @@ first; the words after came as they fell, with runs of three to five.
   order follow it. **🔀** and **Recognition**'s random order: spread after the shuffle.
 - Over all 2,041 cards (`tone_runs.py`, in the shots folder): 18 runs of three in Browse, 9 to 12 with 🔀, none
   longer. Comebacks in Recognition and Recall aren't spread: a missed card keeps its turn.
+
+## Cards: a vowel under the word cut off on the iPhone (2026-12-12)
+
+The user's screenshot (installed, Recognition): เตะสูง with the foot of its ◌ู gone, with room to spare. The
+front's word is a layer of its own (positioned, in a face with `backface-visibility: hidden`), and iOS sizes the
+layer by the line and the font's stated descent, which the marks go past: the cut was 31px under the
+baseline, the vowel 39. **`.card .face > .thai`** now has padding that holds the marks (.25em above, .35em
+below) and as much negative margin, so the word's size and place are as they were; `fitText` leaves the
+padding out, and the corner buttons sit over the box. Recall's front too.
+Checked in WebKit on Linux (`webkit_card.py`, in the shots folder: webkit2gtk offscreen, no install needed; it
+doesn't make the crop itself, so the proof is the marks being inside the box) and Chromium. The iPhone
+is still to confirm it.

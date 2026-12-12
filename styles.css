@@ -2380,6 +2380,12 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* While the word is spelt aloud: the part being read, lit until the next one (in the pop-up, or on a
    Flashcards or Recall card's face, behind its text). */
 .card .face > .thai, .card .face-body { position: relative; z-index: 1; }
+/* The front's word is a layer of its own, which an iPhone crops a little under the line: the ◌ู of เตะสูง lost
+   its foot (2026-12-12, the user's screenshot). The marks above and below hang out of a line this tight, so
+   the box is made to hold them, the margins taking the room back: nothing moves, and fitText leaves it out.
+   The corner buttons stay over the box, which can reach them. */
+.card .face > .thai { padding: .25em 0 .35em; margin: -.25em 0 -.35em; }
+.card .front > .face-overlay { z-index: 2; }
 .pop-reading {
   position: absolute;
   border-radius: 6px;

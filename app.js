@@ -1217,8 +1217,10 @@ function fitText(el) {
   const width = face.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const lineAt = (px) => (parseFloat(getComputedStyle(el).lineHeight) || px * 1.15);
   // Against the face's room: a word with nowhere to break (ขอบคุณ) widens its own box past the card.
-  const fits = () => el.scrollWidth <= width + 1 && el.offsetWidth <= width + 1 && el.offsetHeight <= room + 1;
-  const oneLine = (px) => el.offsetHeight <= lineAt(px) * 1.5;
+  // Its lines' height, without the padding that holds the marks (.card .face > .thai).
+  const tall = () => { const t = getComputedStyle(el); return el.offsetHeight - parseFloat(t.paddingTop) - parseFloat(t.paddingBottom); };
+  const fits = () => el.scrollWidth <= width + 1 && el.offsetWidth <= width + 1 && tall() <= room + 1;
+  const oneLine = (px) => tall() <= lineAt(px) * 1.5;
   if (fits() && oneLine(base)) {
     let lo = base, hi = Math.min(CARD_TEXT_MAX, room / 1.15);
     for (let i = 0; i < 9 && hi - lo > 1; i++) {
