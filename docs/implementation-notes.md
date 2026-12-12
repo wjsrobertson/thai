@@ -11000,3 +11000,14 @@ tapped, only said itself; a round's end already opened its words.
 - **Checked** headless (`ty_word_dialog.py`, in the shots folder): 1280 × 800 (✕, Escape, the backdrop), 390 ×
   664 and 844 with touch (✕, the backdrop, a swipe down), a letter typed before each; then the round
   carried on to its end at 100%. Not yet on the iPhone itself.
+
+## Card backs: a tap near the words opens the dialog (2026-12-12)
+
+The user, of Browse's English and transliteration side: "sometimes it does, sometimes it flips the card".
+A tap had to land on the line's own box, as small as 30 × 20 for a short word's transliteration on a phone
+(the 8px of reach did nothing, as the tap's target had to be the line too); 5px off it turned the card.
+- **`tapCardBack`** (was `tapCardText`, and `tapCardThai`'s `back`): the back's Thai, transliteration and
+  English, each with 24px either side and 14 above and below, so there's no gap between them and
+  each is at least 44 tall. The rest of the card still turns it. Browse and Recall alike; Recognition's and
+  Type's backs are Browse's card.
+- The front's Thai is as it was: a tap on a letter says its name.

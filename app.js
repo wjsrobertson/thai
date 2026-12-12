@@ -10451,26 +10451,28 @@ function partAt(el, x, y, reach = 30) {
   return bestDist <= reach ? best : null;
 }
 
-// A tap on a card's Thai (2026-10-09, the user's request), instead of turning the card. `el` is the
-// Thai showing (cardThaiShown, recallThaiShown): the large Thai of the Thai → English front, or on
-// the back (`back`) the English → Thai answer or the smaller Thai repeated on the Thai → English and
-// Listen backs; or null. `card` is the card it belongs to. On the front, a letter, vowel or tone mark
-// says its name and lights up, as in the word dialog. On the back, the Thai opens the word dialog
-// (showWordPop; 2026-10-11, the user's request), where its letters can be tapped too. True if the tap
-// was on the Thai.
+// A tap on the large Thai of a Thai → English front (2026-10-09, the user's request), instead of turning
+// the card: a letter, vowel or tone mark says its name and lights up, as in the word dialog. `el` is the
+// Thai showing (cardThaiShown, recallThaiShown) or null. True if the tap was on the Thai. (A back's Thai
+// opens the dialog: tapCardBack.)
 const CARD_TAP_REACH = 8;
 
-// A tap on a card back's transliteration or English (`els`; on an English → Thai back, its Thai
-// answer) opens the word dialog for `card` (2026-10-11, the user's request). Only on the text itself:
-// the lines run the card's width, and a tap beside them still turns the card. True if it opened.
-function tapCardText(els, e, card) {
+// A tap on a card back's words (`els`: its Thai, transliteration and English) opens the dialog for `card`
+// (2026-10-11, the user's request). Not only on the letters (2026-12-12, the user: "sometimes it does,
+// sometimes it flips the card"): the tap had to land on the line itself, as small as 30 x 20 for a short
+// word's transliteration, and a few px off it turned the card. Each line now reaches BACK_TAP_X and
+// BACK_TAP_Y round its text, at least 44 tall (style guide) and with no gap between the lines. The rest
+// of the card still turns it. True if it opened.
+const BACK_TAP_X = 24;
+const BACK_TAP_Y = 14;
+function tapCardBack(els, e, card) {
   if (!card) return false;
   const on = els.some((el) => {
-    if (!el || el.hidden || !el.textContent || !el.contains(e.target)) return false;
+    if (!el || el.hidden || !el.textContent) return false;
     const range = document.createRange();
     range.selectNodeContents(el);
-    const r = CARD_TAP_REACH;
-    return [...range.getClientRects()].some((b) => e.clientX >= b.left - r && e.clientX <= b.right + r && e.clientY >= b.top - r && e.clientY <= b.bottom + r);
+    return [...range.getClientRects()].some((b) => e.clientX >= b.left - BACK_TAP_X && e.clientX <= b.right + BACK_TAP_X
+      && e.clientY >= b.top - BACK_TAP_Y && e.clientY <= b.bottom + BACK_TAP_Y);
   });
   if (on) showCardDialog(card);
   return on;
@@ -10486,14 +10488,10 @@ function showCardDialog(card) {
   return showWordPop(null, card);
 }
 
-function tapCardThai(el, e, card, { back = false } = {}) {
+function tapCardThai(el, e, card) {
   if (!el || !el.contains(e.target)) return false;
   const hit = tappedPart(el, card, e.clientX, e.clientY, CARD_TAP_REACH);
   if (!hit) return false;
-  if (back && card) {
-    showCardDialog(card);
-    return true;
-  }
   speak(hit.say, 'sp');
   flashPart(el.closest('.face'), hit.boxes);
   return true;
@@ -15751,8 +15749,8 @@ function bindEvents() {
     if (e.target.closest('.spell-btn')) return;
     if (e.target.closest('.flip-btn')) return;
     if (e.target.closest('.listen-btn')) return;
-    if (state.showingBack && tapCardText([els.translit, els.english], e, currentCard())) return; // the word dialog: not a turn
-    if (tapCardThai(cardThaiShown(), e, currentCard(), { back: state.showingBack })) return; // the Thai: not a turn
+    if (state.showingBack && tapCardBack([els.backThai, els.translit, els.english], e, currentCard())) return; // the word dialog: not a turn
+    if (!state.showingBack && tapCardThai(cardThaiShown(), e, currentCard())) return; // the Thai: not a turn
     flipCard();
   });
 
@@ -16010,8 +16008,8 @@ function bindEvents() {
   els.reviewCard.addEventListener('click', (e) => {
     const r = state.review;
     if (!r || e.target.closest('button')) return;
-    if (r.flipped && tapCardText([els.reviewTranslit, els.reviewMain], e, state.cardIndex.get(r.current?.key)?.card)) return; // the word dialog
-    if (tapCardThai(recallThaiShown(), e, state.cardIndex.get(r.current?.key)?.card, { back: r.flipped })) return; // the Thai: not a turn
+    if (r.flipped && tapCardBack([els.reviewBackThai, els.reviewTranslit, els.reviewMain], e, state.cardIndex.get(r.current?.key)?.card)) return; // the word dialog
+    if (!r.flipped && tapCardThai(recallThaiShown(), e, state.cardIndex.get(r.current?.key)?.card)) return; // the Thai: not a turn
     if (!r.revealed) revealAnswer();
     else turnReviewCard();
   });
