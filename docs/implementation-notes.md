@@ -11023,3 +11023,16 @@ words and the keys that slipped.
   6 slipped keys". Next and Again share a row under it.
 - The words are as wide as each needs: in five equal columns ต่างหาก broke in two and made its row tall.
 - The first button has the focus on a computer only, for Enter: on the iPhone it drew a blue ring.
+
+## Alphabet → Tones: few of one tone in a row (2026-12-12)
+
+The user, in Browse: "I went through about 5 mid tones and no others ... it should be unlikely to get 3+ but
+it might be possible on a rare occasion". Read the Tone's 25, which come first, are in fives by tone, mid
+first; the words after came as they fell, with runs of three to five.
+- **`spreadTones`** keeps an order but for a third of a tone in a row, which waits for the next card of
+  another tone; one in ten is let through, so two alike don't give the third away.
+- **Browse** (`addToneDrill`): the 25 mixed, still before the words; the same order each visit, as the mix
+  and the rare third go by the card. The set's own order, so Recall's new cards and Recognition's list
+  order follow it. **🔀** and **Recognition**'s random order: spread after the shuffle.
+- Over all 2,041 cards (`tone_runs.py`, in the shots folder): 18 runs of three in Browse, 9 to 12 with 🔀, none
+  longer. Comebacks in Recognition and Recall aren't spread: a missed card keeps its turn.

@@ -1022,7 +1022,8 @@ function buildQueue(cards) {
   if (getSettings().testOrder === 'deck') return all;
   const isNew = (i) => cards[i].dueAt === 0;
   const queue = shuffled(all);
-  return [...queue.filter(isNew), ...queue.filter((i) => !isNew(i))];
+  const order = [...queue.filter(isNew), ...queue.filter((i) => !isNew(i))];
+  return cards[0]?.alphaSet === 'tones' ? spreadTones(order, { tone: (i) => toneOfTranslit(cards[i].translit) }) : order;
 }
 
 // ---------- what Cards goes through: every word in its scope ----------
@@ -1538,7 +1539,13 @@ function goRandom() {
   if (answeringMode() || state.queue.length < 2) return;
   let bag = state.randomBag;
   if (bag?.queue !== state.queue || !bag.left.some((p) => p !== state.pos)) {
-    bag = state.randomBag = { queue: state.queue, left: shuffled(state.queue.map((_, p) => p).filter((p) => p !== state.pos)) };
+    let left = shuffled(state.queue.map((_, p) => p).filter((p) => p !== state.pos));
+    const at = (p) => state.cards[state.queue[p]];
+    if (at(state.pos)?.alphaSet === 'tones') { // few of one tone running, as ‹ › (drawn from the end)
+      const tone = (p) => toneOfTranslit(at(p).translit);
+      left = spreadTones(left, { tone, before: [tone(state.pos)] }).reverse();
+    }
+    bag = state.randomBag = { queue: state.queue, left };
   }
   let pos = bag.left.pop();
   if (pos === state.pos) pos = bag.left.pop(); // reached with ‹ › since: the next one instead
@@ -2771,6 +2778,35 @@ function addToneDrill() {
     scope.deckOf.set(cardKey(c), deck);
     state.cardIndex.set(cardKey(c), { card: c, deckIds: [scope.id] });
   }
+  // The 25, in fives by tone, mixed among themselves, so they still come first, then the words. Browse's
+  // order is the same each visit, so the mix and the rare third go by the card, not at random.
+  const mix = (c) => [...c.thai].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7);
+  const rare = (c) => mix(c) % 10 === 0;
+  const tone = (c) => toneOfTranslit(c.translit);
+  const first = spreadTones(scope.cards.slice(0, have.size).sort((x, y) => mix(x) * 7919 % 9973 - mix(y) * 7919 % 9973), { rare });
+  const rest = spreadTones(scope.cards.slice(have.size), { rare, before: first.slice(-2).map(tone) });
+  scope.cards.splice(0, scope.cards.length, ...first, ...rest); // in place: the deck's array too
+}
+
+// Tones' cards in an order that rarely says one tone three times running (2026-12-12, the user: "I went
+// through about 5 mid tones and no others ... it should be unlikely to get 3+ but it might be possible on
+// a rare occasion"; Read the Tone's 25 are in fives, mid first, and the words after fell as they came).
+// `cards` stay in order but for a third of a tone in a row, which waits for the next card of another
+// tone; one time in ten (`rare`) it's let through, so two alike don't give the third away. `before`:
+// the tones just shown. With only one tone left, they come as they are.
+function spreadTones(cards, { tone = (c) => toneOfTranslit(c.translit), rare = () => Math.random() < 0.1, before = [] } = {}) {
+  const left = cards.slice();
+  const out = [];
+  const tones = before.slice(-2);
+  while (left.length) {
+    const [a, b] = tones.slice(-2);
+    let i = 0;
+    if (b && a === b && tone(left[0]) === b && !rare(left[0])) i = Math.max(0, left.findIndex((c) => tone(c) !== b));
+    const [c] = left.splice(i, 1);
+    out.push(c);
+    tones.push(tone(c));
+  }
+  return out;
 }
 
 // Why a syllable has its tone, from toneBreakdown's reading of it: "High class + ไม้โท: falling."
