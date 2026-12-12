@@ -4176,11 +4176,14 @@ html.dialog-kb .modal.confirm-modal {
 .ty-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .ty-facts .pg-fact { padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
 .ty-facts .pg-fact b { font-size: calc(32px * var(--fs, 1)); letter-spacing: -.02em; }
-.ty-words { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.ty-words button { min-height: 48px; padding: 4px; background: var(--panel-2); border: 1px solid transparent; border-radius: 10px; color: var(--ink); font-size: calc(19px * var(--fs, 1)); }
+.ty-words { display: flex; flex-wrap: wrap; gap: 6px; } /* each as wide as its word: five equal columns broke a long one in two */
+.ty-words button { flex: 1 1 auto; min-width: 56px; max-width: 100%; min-height: 48px; padding: 4px 12px; background: var(--panel-2); border: 1px solid transparent; border-radius: 10px; color: var(--ink); font-size: calc(19px * var(--fs, 1)); }
 .ty-words .ty-wslip { border: 2px dashed var(--again); }
 .ty-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ty-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; background: color-mix(in srgb, var(--again) 14%, var(--panel)); border: 1px solid var(--again); border-radius: 10px; font-size: calc(20px * var(--fs, 1)); }
 .ty-chip small { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-.ty-acts { display: grid; gap: 8px; }
-.ty-acts .ty-go { margin-left: 0; }
+.ty-verdict { margin: 0; color: var(--muted); font-size: calc(16px * var(--fs, 1)); text-align: center; }
+.ty-verdict.done { color: var(--good); font-weight: 600; }
+.ty-acts { display: flex; flex-wrap: wrap; gap: 8px; } /* the primary a row of its own, the others beside each other */
+.ty-acts .ty-go { flex: 1 0 100%; }
+.ty-acts .ty-btn2 { flex: 1 1 auto; }

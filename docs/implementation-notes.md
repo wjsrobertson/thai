@@ -11011,3 +11011,15 @@ A tap had to land on the line's own box, as small as 30 × 20 for a short word's
   each is at least 44 tall. The rest of the card still turns it. Browse and Recall alike; Recognition's and
   Type's backs are Browse's card.
 - The front's Thai is as it was: a tap on a letter says its name.
+
+## Typing: a round's end, the buttons above the details (2026-12-12)
+
+The user, with a screenshot: "The button should be above the fold ... immediate summary should be before the
+button and the user can scroll for details if they desire". Practise, Next and Again came last, under the
+words and the keys that slipped.
+- **The order now** (`renderTypingDone`): the two figures, one line (✓ Stage done, or what finishes it;
+  none for a topic, a list or a key's practice), the buttons, then Keys that slipped and the words.
+- **Practise names its keys** ("Practise ◌้"), as their panel is now under it: up to four, then "Practise
+  6 slipped keys". Next and Again share a row under it.
+- The words are as wide as each needs: in five equal columns ต่างหาก broke in two and made its row tall.
+- The first button has the focus on a computer only, for Enter: on the iPhone it drew a blue ring.

@@ -6803,11 +6803,11 @@ function renderTypingDone() {
     grid.append(b);
   });
   wp.append(grid);
-  const parts = [...(run.focus ? [head] : []), facts, wp];
-  // The keys behind the slips.
+  // The keys behind the slips, and where they are.
+  let kp = null;
   const slipped = [...run.slipped.keys()];
   if (slipped.length) {
-    const kp = pEl('section', 'pg-panel');
+    kp = pEl('section', 'pg-panel');
     kp.append(pEl('h2', 'pg-title', 'Keys that slipped'));
     const chips = pEl('div', 'ty-chips');
     for (const ch of slipped) {
@@ -6817,25 +6817,25 @@ function renderTypingDone() {
       chips.append(c);
     }
     kp.append(chips);
-    parts.push(kp);
   }
-  // What next.
+  // What next. A slip's button names its keys: they're listed below it, maybe out of sight.
   const acts = pEl('div', 'ty-acts');
   const btn = (label, cls, go) => { const b = pEl('button', cls, label); b.type = 'button'; b.addEventListener('click', go); acts.append(b); return b; };
   // The stage after: the path's next, or Messaging's; none after a topic or list.
   const seq = TYPING_STAGES.includes(run.stage) ? TYPING_STAGES : MESSAGING_SETS.includes(run.stage) ? MESSAGING_SETS : [];
   const after = seq[seq.indexOf(run.stage) + 1];
-  if (slipped.length) btn(`Practise ${slipped.length === 1 ? 'that key' : `those ${slipped.length} keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped)));
+  if (slipped.length) btn(`Practise ${slipped.length <= 4 ? slipped.map(onCircle).join(' ') : `${slipped.length} slipped keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped)));
   if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => chooseTyping(after));
   // Again, or after a key's practice the choice again (Keys' is of every key). Typing (to the menu) went
   // with the menu (2026-12-10): another stage is the bar's button.
   const back = run.focus ? typingChoice() : run.stage;
   btn(run.focus ? `Back to ${back.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length || (run.passed && after) ? 'ty-btn2' : 'ty-go', () => startTyping(back));
-  const note = run.focus || run.stage.own ? '' : run.passed ? `Stage done: ${Math.round(run.acc * 100)}% right first time.` : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage.`;
-  if (note) acts.append(pEl('p', 'pg-note', note));
-  parts.push(acts);
-  box.replaceChildren(...parts);
-  acts.querySelector('button')?.focus({ preventScroll: true });
+  const note = run.focus || run.stage.own ? '' : run.passed ? '✓ Stage done' : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage`;
+  // The summary, what next, then the details to scroll to (2026-12-12, the user's call: the buttons came
+  // last, under the fold). What slipped first, then every word.
+  box.replaceChildren(...(run.focus ? [head] : []), facts, ...(note ? [pEl('p', `ty-verdict${run.passed ? ' done' : ''}`, note)] : []), acts, ...(kp ? [kp] : []), wp);
+  // A computer's Enter goes on; on a phone the focus only drew a ring round the button.
+  if (!TOUCH_SCREEN) acts.querySelector('button')?.focus({ preventScroll: true });
 }
 
 // Home's card: the speed, the share right, the stage, the weakest keys, the base layer's keys tinted.
