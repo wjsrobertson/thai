@@ -6613,7 +6613,8 @@ function renderTypingLesson() {
   const len = [...word].length; // a phrase smaller, a saying smaller still, so it fits
   els.tyWord.classList.toggle('ty-long', len > 12 && len <= 22);
   els.tyWord.classList.toggle('ty-longer', len > 22);
-  els.tyWord.setAttribute('aria-label', `${word}: say it`);
+  els.tyWord.setAttribute('aria-label', `${word}: ${shown ? 'open it' : 'say it'}`);
+  els.tyWord.title = shown ? 'Open it' : 'Say it';
   els.tyTr.textContent = shown?.card.translit || '';
   els.tyEn.textContent = shown?.meanings[0] || ''; // the first meaning: two ran long (ที่)
   els.tyCard.classList.remove('ty-right', 'ty-slip');
@@ -6628,6 +6629,23 @@ function renderTypingLesson() {
 function tyShown(run, word) {
   const own = run.stage.cardOf?.get(word);
   return own ? { card: own, meanings: [own.english] } : vocabWordCard(word);
+}
+// The round's word tapped: its dialog (a phrase's its own), which says it (2026-12-12, the user's call;
+// until then a tap only said it). The round waits: the time in the dialog isn't counted in the speed. A
+// computer's box gets the focus back on the close; a phone's keyboard goes first, so the dialog has the
+// whole page and sits under the bar (showWordModal), and the box waits for a tap, as when Type opens.
+function openTypingWord() {
+  const run = state.typingRun;
+  if (!run || run.done) return;
+  const word = run.words[run.i];
+  const shown = tyShown(run, word);
+  if (!shown || run.w.finished) return speak(word); // no card, or just typed: the next is about to show
+  if (run.w.start) {
+    run.ms += performance.now() - run.w.start;
+    run.w.start = 0; // from the next letter (onTyInput)
+  }
+  if (typingOnPhone()) els.tyBox.blur();
+  showWordPop(null, shown.card);
 }
 function drawTypingKeyboard() {
   const side = (label, cls, code = '') => { const k = pEl('span', `ty-k ty-k-side ${cls}`, label); if (code) k.dataset.code = code; return k; };
@@ -15845,10 +15863,20 @@ function bindEvents() {
     document.documentElement.classList.remove('type-kb');
     document.removeEventListener('touchmove', holdStill, { passive: false });
   });
+  // A tap in the box can put the caret before the letters typed (coming back from a word's dialog, the tap is
+  // on them), and the next right letter was then a slip (2026-12-12). What's typed only grows: always its end.
+  // On the focus, once the tap has placed it: the page moving up then (html.type-kb) can leave the box with
+  // no click. And on a click (the card's, below), for a tap with the focus already there.
+  const tyCaretEnd = () => els.tyBox.setSelectionRange(els.tyBox.value.length, els.tyBox.value.length);
+  els.tyBox.addEventListener('focus', () => setTimeout(tyCaretEnd, 0));
   els.typingPageButtons.forEach((b) => b.addEventListener('click', () => setTypingPage(b.dataset.typingPage)));
-  els.tyWord.addEventListener('mousedown', (e) => e.preventDefault()); // the keyboard stays up
-  els.tyWord.addEventListener('click', () => { if (state.typingRun) speak(state.typingRun.words[state.typingRun.i]); });
-  els.tyCard.addEventListener('click', (e) => { if (e.target !== els.tyWord && state.typingRun && !state.typingRun.done) els.tyBox.focus({ preventScroll: true }); });
+  els.tyWord.addEventListener('mousedown', (e) => e.preventDefault()); // the box keeps the focus, for the dialog's close to give back
+  els.tyWord.addEventListener('click', openTypingWord);
+  els.tyCard.addEventListener('click', (e) => {
+    if (e.target === els.tyWord || !state.typingRun || state.typingRun.done) return;
+    els.tyBox.focus({ preventScroll: true });
+    tyCaretEnd();
+  });
   // A dialog's box (fitDialogKeyboard): held while it has the keyboard.
   els.confirmInput.addEventListener('focus', () => {
     if (!TOUCH_SCREEN) return;

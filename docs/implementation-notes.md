@@ -10982,3 +10982,21 @@ From a topic or list, in bordered panels) is gone.
   "any can be tried" are a line under the picker's Typing tab and at a round's end.
 - Home's card is as it was. Checked headless: a computer (1280×800, Dark and Light) and a phone (390×664,
   390×844, touch, the keyboard's room; Larger and Largest: the strip ends at 331 and 342 of 357).
+
+## Typing: a round's word opens its dialog (2026-12-12)
+
+The user: "is it possible to make it so that clicking on a word opens the word dialog?" A round's word,
+tapped, only said itself; a round's end already opened its words.
+- **`openTypingWord`**: the word's dialog, or the phrase's, which says it as it opens. A word with no card,
+  or one just typed (the next is 350 ms away), is only said.
+- **The round waits:** the letters typed stay, and the time in the dialog isn't in the letters a minute
+  (what's counted so far goes into `run.ms`, and the clock starts again at the next letter).
+- **Closing** lands on the round. On a computer the box has the focus again, so typing carries on. On a
+  phone the keyboard goes before the dialog opens (else it was placed as if the bar, hidden with the
+  keyboard up, weren't there), and the box waits for a tap, as when Type opens: a swipe's close may not
+  bring the keyboard back, which would leave the keyboard-up layout with no keyboard.
+- **The caret:** a tap in the box puts it after the letters typed. Tapping back into a word half typed could
+  put it before them, and the next right letter counted as a slip.
+- **Checked** headless (`ty_word_dialog.py`, in the shots folder): 1280 × 800 (✕, Escape, the backdrop), 390 ×
+  664 and 844 with touch (✕, the backdrop, a swipe down), a letter typed before each; then the round
+  carried on to its end at 100%. Not yet on the iPhone itself.
