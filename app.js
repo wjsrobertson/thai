@@ -695,7 +695,7 @@ function gradeItem(key, dir, g, { mode = 'recall', deckId = null, now = Date.now
     day.n = (day.n || 0) + 1;
     if (deckId) (day.nd ||= {})[deckId] = (day.nd?.[deckId] || 0) + 1;
   }
-  if (key.startsWith('abc:tones:')) { // each tone's answers by day (2026-12-13), for Progress's last 30 days
+  if (key.startsWith('abc:tones:')) { // each tone's answers by day (2026-12-13), for Progress's last 4 weeks
     const card = state.cardIndex.get(key)?.card;
     if (card) {
       const tone = toneOfTranslit(card.translit);
@@ -6565,11 +6565,11 @@ function tyKeyLegend(inLabel = null) {
   if (inLabel) { const k = pEl('span', '', inLabel); k.prepend(pEl('i', 'ty-in-key')); keys.append(k); }
   return keys;
 }
-// The last round's speed and the rounds' share right in the last 30 days.
+// The last round's speed and the rounds' share right in the last 4 weeks.
 function typingFacts(t) {
   const rounds = t?.rounds || [];
   const last = rounds.at(-1);
-  const month = rounds.filter((r) => r.at >= Date.now() - 30 * DAY);
+  const month = rounds.filter((r) => r.at >= Date.now() - RATE_DAYS * DAY);
   const acc = month.length ? month.reduce((a, r) => a + r.acc * (r.words || 1), 0) / month.reduce((a, r) => a + (r.words || 1), 0) : null;
   return { last, prev: rounds.at(-2), acc };
 }
@@ -6616,7 +6616,7 @@ function renderTypingKeys() {
     parts.push(d);
   } else {
     const f = typingFacts(t);
-    parts.push(pEl('p', 'pg-note', `Tap a key for where it is and how it's going.${f.acc == null ? '' : ` ${Math.round(f.acc * 100)}% right first time in the last 30 days.`} Every word typed counts: here, on Cards' Type and in Stories.`));
+    parts.push(pEl('p', 'pg-note', `Tap a key for where it is and how it's going.${f.acc == null ? '' : ` ${Math.round(f.acc * 100)}% right first time in the last 4 weeks.`} Every word typed counts: here, on Cards' Type and in Stories.`));
   }
   els.tyKeysPage.replaceChildren(...parts);
 }
@@ -6894,13 +6894,13 @@ function progressTyping() {
   const f = typingFacts(t);
   if (!f.last) return null;
   const p = progressPanel(f.last ? `Typing: ${f.last.cpm} letters a minute` : 'Typing', 'pg-wide');
-  pgLink(p.firstChild, () => goTo('typing'));
+  pgLink(p.firstChild, () => goTo('typing'), 'Typing');
   const next = typingNextStage(t);
   const done = TYPING_STAGES.filter((s) => t?.stages?.[s.id]?.done).length;
   const facts = pEl('div', 'pg-week');
   facts.append(
     pgFact(f.last ? String(f.last.cpm) : '–', f.prev ? `letters a minute, ${f.last.cpm >= f.prev.cpm ? 'up' : 'down'} from ${f.prev.cpm}` : 'letters a minute'),
-    pgFact(f.acc == null ? '–' : `${Math.round(f.acc * 100)}%`, 'right first time, 30 days'),
+    pgFact(f.acc == null ? '–' : `${Math.round(f.acc * 100)}%`, 'right first time, last 4 weeks'),
     pgFact(`${done} of ${TYPING_STAGES.length}`, `stages; next: ${next.name}`),
   );
   const keys = t?.keys || {};
@@ -6933,12 +6933,8 @@ function progressTyping() {
     w.append(th);
     p.append(w);
   }
-  const open = pEl('button', 'pg-btn pg-fold-only', 'Open Typing'); // folded on a phone, its heading isn't a link
-  open.type = 'button';
-  open.addEventListener('click', () => pgGo(() => goTo('typing')));
-  p.append(open);
   const base = [1, 2, 3, 4].flatMap((r) => rowKeys(r));
-  return pgFold(p, 'typing', { name: 'Typing', line: `${f.last.cpm} letters a minute, ${done} of ${TYPING_STAGES.length} stages done`, n: strengthCounts(base, (ch) => keyStrength(keys[ch])) });
+  return pgFold(p, 'typing', { name: 'Typing', what: 'keys', line: `${f.last.cpm} letters a minute, ${done} of ${TYPING_STAGES.length} stages done`, n: strengthCounts(base, (ch) => keyStrength(keys[ch])) });
 }
 
 // Typing's keys away from its box: Escape ends a round (at its end, Enter presses the first button, which has the focus).
@@ -13336,15 +13332,14 @@ function progressTryNext(known) {
     const row = (s) => {
       const b = pEl('button', 'pg-try-alt');
       b.type = 'button';
-      b.append(pEl('span', 'pg-try-alt-title', s.title), pEl('span', 'pg-try-alt-why', s.why), pEl('span', 'pg-try-chev', '›'));
+      b.append(pEl('span', 'pg-try-alt-title', s.title), pEl('span', 'pg-try-alt-why', s.why), pgOpen());
       b.addEventListener('click', start(s));
       return b;
     };
     or.append(...rest.slice(0, tryShown).map(row));
     // Show more (2026-12-13, the user's idea): the next ones under those there, till there are no more.
     if (rest.length > tryShown) {
-      const more = pEl('button', 'pg-try-more', 'Show more');
-      more.type = 'button';
+      const more = pgShow('Show more', 'pg-try-more');
       more.addEventListener('click', () => {
         const rows = rest.slice(tryShown, tryShown + TRY_MORE).map(row);
         tryShown += TRY_MORE;
@@ -13375,15 +13370,30 @@ function progressFig(cls, label, draw) {
   progressObservers.push(ro);
   return fig;
 }
-// A heading that takes you to its place in the app, with a › (2026-12-02, the user: "some deep links on
-// the home page would be cool"): its words in a button filling the heading. From the top of that page.
-function pgLink(h, go) {
-  const b = pEl('button', 'pg-link');
+// The way into the app's pages, one look all over Home (2026-12-13, the user: "sometimes there is a button,
+// sometimes an arrow. the arrow looks like the expand arrow, so I never know what is going to happen"):
+// an outlined Open at the right, on a heading (pgLink) or a row (pgOpen, the whole row tappable). What
+// unfolds in place is amber words and a ▾ (pgShow). It was a › on both, from 2026-12-02.
+const RATE_DAYS = 28; // how often you're right, all over Home and Typing: the last 4 weeks
+const pgOpen = () => pEl('span', 'pg-open', 'Open');
+function pgLink(h, go, what = h.querySelector('b')?.textContent || h.textContent) {
+  const row = pEl('div', `pg-head${h.matches('.pg-sub') ? ' pg-head-sub' : ''}`);
+  h.parentNode?.replaceChild(row, h);
+  const b = pEl('button', 'pg-open', 'Open');
   b.type = 'button';
-  b.append(...h.childNodes, pEl('span', 'pg-link-chev', '\u203a'));
-  b.addEventListener('click', () => pgGo(go));
-  h.replaceChildren(b);
-  return h;
+  b.setAttribute('aria-label', `Open ${what}`);
+  b.addEventListener('click', () => pgGo(go)); // from the top of that page
+  row.append(h, b);
+  return row;
+}
+// More of the page, here: "Show more ▾".
+function pgShow(text, cls = '') {
+  const b = pEl('button', `pg-show ${cls}`.trim());
+  b.type = 'button';
+  const caret = pEl('span', 'pg-show-caret', '▾');
+  caret.setAttribute('aria-hidden', 'true');
+  b.append(pEl('span', '', text), caret);
+  return b;
 }
 function pgGo(go) {
   Promise.resolve(go()).then(() => {
@@ -13402,6 +13412,9 @@ const pgFact = (big, small, extra = null) => {
   if (extra) f.append(extra);
   return f;
 };
+// Home's periods (2026-12-13, the user: "the times are inconsistent - sometimes 3 weeks, sometimes 30 days"),
+// all in weeks: what you did, this week; how often you're right, the last 4 weeks; the calendar and the
+// chart, 12 weeks. Solid's 3 weeks is how long a word's held, not a period: said once, under Cards' key.
 // A change against last week: ↑ 38 in green, ↓ 5 in the muted grey.
 const pgChange = (n, unit = '') => (n ? pEl('span', n > 0 ? 'pg-up' : 'pg-down', `${n > 0 ? '↑' : '↓'} ${fmtCount(Math.abs(n))}${unit}`) : null);
 
@@ -13431,25 +13444,26 @@ async function renderProgress() {
 }
 
 // A long panel that folds on a phone (2026-12-13, offered to the user, who wasn't sure: "I'd like to see
-// how it looks"): its name, a line of how it's going and a thin bar, the rest on a tap. Open ones are kept
-// (prefs.homeOpen). A wide screen has the room, so there it's as it was (mobile.css does the folding).
-// `n`: how many at each strength, for the bar.
-function pgFold(p, id, { name, line, n }) {
+// how it looks"): its name and Open, a line of how it's going and a thin bar, then "Show letters ▾" for the
+// rest. Open ones are kept (prefs.homeOpen). A wide screen has the room, so there it's whole, under its
+// longer heading (mobile.css does the folding). `n`: how many at each strength, for the bar; `what`: what it shows.
+function pgFold(p, id, { name, line, n, what }) {
   const body = pEl('div', 'pg-fold-body');
   body.id = `pg-fold-${id}`;
-  body.append(...[...p.children].slice(1)); // all but its heading
-  const h = pEl('h2', 'pg-title pg-fold-head');
-  const b = pEl('button', 'pg-fold-btn');
-  b.type = 'button';
-  b.setAttribute('aria-controls', body.id);
-  const bar = pEl('span', 'pg-fold-bar');
+  const [head, ...rest] = p.children;
+  body.append(...rest);
+  const h = head.querySelector('h2');
+  const full = pEl('span', 'pg-fold-full');
+  full.append(...h.childNodes);
+  h.append(full, pEl('span', 'pg-fold-only', name));
+  const bar = pEl('div', 'pg-fold-bar pg-fold-only');
   const all = n.reduce((a, x) => a + x, 0) || 1;
   [3, 2, 1].forEach((s) => { const i = pEl('i', `pg-s${s}`); i.style.width = `${(n[s] / all) * 100}%`; bar.append(i); });
-  const caret = pEl('span', 'pg-fold-caret', '▾');
-  caret.setAttribute('aria-hidden', 'true');
-  b.append(pEl('span', 'pg-fold-name', name), caret, pEl('span', 'pg-fold-line', line), bar);
+  const b = pgShow('', 'pg-fold-btn pg-fold-only');
+  b.setAttribute('aria-controls', body.id);
   const paint = (open) => {
     p.classList.toggle('open', open);
+    b.firstChild.textContent = `${open ? 'Hide' : 'Show'} ${what}`;
     b.setAttribute('aria-expanded', String(open));
   };
   b.addEventListener('click', () => {
@@ -13457,10 +13471,8 @@ function pgFold(p, id, { name, line, n }) {
     setPreferences({ homeOpen: { ...getPreferences().homeOpen, [id]: open } });
     paint(open);
   });
-  h.append(b);
   p.classList.add('pg-fold');
-  p.prepend(h);
-  p.append(body);
+  p.append(pEl('p', 'pg-fold-line pg-fold-only', line), bar, b, body);
   paint(!!getPreferences().homeOpen?.[id]);
   return p;
 }
@@ -13697,7 +13709,7 @@ function progressGrowth(known) {
     return `<svg aria-hidden="true">${grid.join('')}<path d="${line}L${x(days - 1)},${y(0)}L${x(0)},${y(0)}Z" class="pg-area pg-good"/><path d="${line}" class="pg-line pg-good"/>
       <circle cx="${x(days - 1)}" cy="${y(last)}" r="5" class="pg-dot-good"/><text x="${x(days - 1) + 8}" y="${y(last) + 4}" class="pg-strong">${fmtCount(last)}</text>
       ${note}<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" class="pg-axis"/>${xs}</svg>`;
-  }), pEl('p', 'pg-note', 'Words you’ve marked known in Vocabulary, and flashcards you’ve remembered for 3 weeks or more.'));
+  }), pEl('p', 'pg-note', 'Words you’ve marked known in Vocabulary, and flashcards that are solid.'));
   return p;
 }
 
@@ -13727,14 +13739,13 @@ function progressCards() {
   const total = sumOf(n.words) + sumOf(n.phrases);
   if (!total && !both['en-th']) return null;
   const p = progressPanel(`Cards: ${fmtCount(n.words[3] + n.phrases[3])} solid of ${fmtCount(total)}`);
-  pgLink(p.firstChild, () => setView('flashcards', { section: 'words' })); // Words' Flashcards, on the list or topic last on
-  const names = [['New', 'pg-s0', ''], ['Learning', 'pg-s1', ' (under a week)'], ['Young', 'pg-s2', ' (1–3 weeks)'], ['Solid', 'pg-s3', ' (3 weeks +)']];
+  const names = [['New', 'pg-s0'], ['Learning', 'pg-s1'], ['Young', 'pg-s2'], ['Solid', 'pg-s3']];
   for (const [kind, label] of [['words', 'Words'], ['phrases', 'Phrases']]) {
     const of = sumOf(n[kind]);
     if (!of) continue;
     const h = pEl('h3', 'pg-sub');
     h.append(pEl('b', '', label), ` \u00b7 ${fmtCount(n[kind][3])} of ${fmtCount(of)} solid`);
-    pgLink(h, () => setView('flashcards', { section: kind }));
+    const head = pgLink(h, () => setView('flashcards', { section: kind }), `${label}’ cards`); // on the list or topic last on
     const bar = pEl('div', 'pg-stack');
     names.forEach(([name, cls], i) => {
       if (!n[kind][i]) return;
@@ -13743,12 +13754,12 @@ function progressCards() {
       seg.title = `${name}: ${fmtCount(n[kind][i])}`;
       bar.append(seg);
     });
-    p.append(h, bar);
+    p.append(head, bar);
   }
   const keys = pEl('div', 'pg-keys');
-  names.forEach(([label, cls, more], i) => {
+  names.forEach(([label, cls], i) => {
     if (!n.words[i] && !n.phrases[i]) return;
-    const k = pEl('span', '', `${label}${more}`);
+    const k = pEl('span', '', label);
     k.prepend(pEl('i', cls));
     keys.append(k);
   });
@@ -13768,16 +13779,18 @@ function progressCards() {
     row.append(label, track, pEl('b', '', fmtCount(both[dir])));
     ways.append(row);
   }
-  const month = progressDays(30);
+  const month = progressDays(RATE_DAYS);
   const s = (f) => month.reduce((a, { d }) => a + (d[f] || 0), 0);
   const away = month.map(({ d }) => dayAway(d)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
   const studied = month.filter(({ d }) => daySeconds(d)).length;
   const mins = studied ? Math.round(month.reduce((a, { d }) => a + daySeconds(d), 0) / 60 / studied) : null;
+  const weeksHead = pEl('h3', 'pg-sub pg-sub-gap'); // the three figures' period, once
+  weeksHead.append(pEl('b', '', 'Last 4 weeks'));
   const week = pEl('div', 'pg-week');
-  week.append(pgFact(s('g') ? `${pctOf(s('ok'), s('g'))}%` : '–', 'right, 30 days'),
+  week.append(pgFact(s('g') ? `${pctOf(s('ok'), s('g'))}%` : '–', 'right'),
     pgFact(away[0] >= 5 ? `${pctOf(away[1], away[0])}%` : '–', 'remembered after a week away'),
     pgFact(mins == null ? '–' : `${mins} min`, 'a day, on average'));
-  p.append(keys, ways, week);
+  p.append(keys, pEl('p', 'pg-note', 'Solid: you’ll most likely still know it in 3 weeks.'), ways, weeksHead, week);
   return p;
 }
 
@@ -13845,6 +13858,7 @@ function progressAlphabet() {
   // One card, a line over each grid with its count (2026-12-01, the user: the vowels had "no summary
   // text"; one card still, so it keeps its place beside the slipping words on a wide screen).
   const p = progressPanel('Alphabet');
+  pgLink(p.firstChild, () => goTo('alphabet')); // folded on a phone too
   const sub = (name, cards, what = '') => {
     const h = pEl('h3', 'pg-sub');
     h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(solidOf(cards))} of ${cards.length}${what} solid`);
@@ -13866,18 +13880,18 @@ function progressAlphabet() {
   const keys = pEl('div', 'pg-keys');
   ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
   p.append(sub('Consonants', common, ' common'), grid(cons, 'pg-cons'), sub('Vowels', vowels), grid(vowels, 'pg-vowels'), keys);
-  return pgFold(p, 'alphabet', { name: 'Alphabet', line: `${fmtCount(solidOf(common))} of ${common.length} consonants and ${fmtCount(solidOf(vowels))} of ${vowels.length} vowels solid`,
+  return pgFold(p, 'alphabet', { name: 'Alphabet', what: 'letters', line: `${fmtCount(solidOf(common))} of ${common.length} consonants and ${fmtCount(solidOf(vowels))} of ${vowels.length} vowels solid`,
     n: strengthCounts([...common, ...vowels], tint) });
 }
 
 // Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways;
 // every wrong answer, not just lapses, since 2026-12-07).
 // Each tone's answers on the Tones flashcards: [{ tone, label, reps, miss, rate, ever, recent }] (rates null
-// with none). `rate` is the last 30 days' once there's enough of them (kept by day from 2026-12-13: dayLog's
+// with none). `rate` is the last 4 weeks' once there's enough of them (kept by day from 2026-12-13: dayLog's
 // tn), so getting better shows; till then, and always in `ever`, every answer's. `recent`: which it is, the
 // same for all five, so they can be compared.
 const TONE_LABELS = [['mid', 'Mid'], ['low', 'Low'], ['falling', 'Falling'], ['high', 'High'], ['rising', 'Rising']];
-const TONE_RECENT = 8; // a tone's answers in 30 days, for its share to mean something
+const TONE_RECENT = 8; // a tone's answers in those weeks, for its share to mean something
 function toneRates(items = loadStore().items || {}) {
   addToneDrill();
   const by = Object.fromEntries(TONE_LABELS.map(([t]) => [t, { reps: 0, miss: 0 }]));
@@ -13891,7 +13905,7 @@ function toneRates(items = loadStore().items || {}) {
       t.miss += itemMisses(it);
     }
   }
-  const month = progressDays(30);
+  const month = progressDays(RATE_DAYS);
   const sum = (f) => month.reduce((a, { d }) => a + (d.tn?.[f] || 0), 0);
   const recent = TONE_LABELS.every(([t]) => sum(t) >= TONE_RECENT);
   return TONE_LABELS.map(([tone, label]) => {
@@ -13910,7 +13924,7 @@ function progressTones() {
   if (!TONES.some(([t]) => by[t].reps)) return null;
   const recent = rates[0].recent;
   const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
-  pgLink(p.firstChild, () => openAlphaCards('tones'));
+  pgLink(p.firstChild, () => openAlphaCards('tones'), 'Tones');
   const rows = pEl('div', 'pg-tones');
   p.append(rows);
   for (const [t, label] of TONES) {
@@ -13931,29 +13945,29 @@ function progressTones() {
     row.append(name, bar, pEl('b', '', r == null ? '–' : `${Math.round(r * 100)}%`));
     rows.append(row);
   }
-  p.append(pEl('p', 'pg-note', recent ? 'How often you got each tone right on the Tones flashcards in the last 30 days. The line marks all time.' : 'How often you got each tone right on the Alphabet’s Tones flashcards.'));
+  p.append(pEl('p', 'pg-note', recent ? 'How often you got each tone right on the Tones flashcards in the last 4 weeks. The line marks all time.' : 'How often you got each tone right on the Alphabet’s Tones flashcards.'));
   return p;
 }
 
 // Stories you could read now (every word known, or all but one: Vocabulary's Ready), stories read, and
 // classifiers solid on Flashcards.
 
-// Listening to and building stories' lines, the time, and writing: how often each went right in the last 30
-// days, and the change from the 30 before (2026-12-13: the answers were kept but shown nowhere; Classifiers'
+// Listening to and building stories' lines, the time, and writing: how often each went right in the last 4
+// weeks, and the change from the 4 before (2026-12-13: the answers were kept but shown nowhere; Classifiers'
 // Quiz and Typing have it on their own panels). Only those practised; a row opens its page.
 const PRACTICE_MIN = 5; // answers for a share, and 20 each side for a change
 function progressPractice() {
-  const days = progressDays(60);
+  const days = progressDays(RATE_DAYS * 2);
   const write1 = { wr: 0, wrok: 1 };
   const sum = (arr, f) => arr.reduce((a, { d }) => a + (f in write1 ? dayWrite(d)[write1[f]] : d[f] || 0), 0);
-  const [prev, cur] = [days.slice(0, 30), days.slice(30)];
+  const [prev, cur] = [days.slice(0, RATE_DAYS), days.slice(RATE_DAYS)];
   const quizTime = () => { setPreferences({ timePage: 'quiz' }); goTo('time'); };
   const write = () => { setPreferences({ alphaPage: 'write' }); goTo('alphabet'); };
   const rows = [['sl', 'Listen', 'line', () => goStoryPage('listen')], ['sb', 'Build', 'line', () => goStoryPage('build')],
     ['qt', 'Time', 'answer', quizTime], ['wr', 'Write', 'letter', write]]
     .map(([f, name, unit, go]) => ({ f, name, unit, go, n: sum(cur, f), ok: sum(cur, `${f}ok`), n0: sum(prev, f), ok0: sum(prev, `${f}ok`) })).filter((r) => r.n);
   if (!rows.length) return null;
-  const p = progressPanel('Practice, last 30 days', 'pg-wide');
+  const p = progressPanel('Practice, last 4 weeks', 'pg-wide');
   const list = pEl('div', 'pg-prac-rows');
   for (const r of rows) {
     const b = pEl('button', 'pg-prac');
@@ -13969,11 +13983,11 @@ function progressPractice() {
     val.append(pEl('b', '', enough ? `${pctOf(r.ok, r.n)}%` : '–'));
     const change = r.n >= 20 && r.n0 >= 20 && pgChange(pctOf(r.ok, r.n) - pctOf(r.ok0, r.n0), '%');
     if (change) val.append(change);
-    b.append(name, bar, val, pEl('span', 'pg-link-chev', '\u203a'));
+    b.append(name, bar, val, pgOpen());
     b.addEventListener('click', () => pgGo(r.go));
     list.append(b);
   }
-  p.append(list, pEl('p', 'pg-note', rows.some((r) => r.n >= 20 && r.n0 >= 20) ? 'How often you got each right, and the change from the 30 days before.' : 'How often you got each right.'));
+  p.append(list, pEl('p', 'pg-note', rows.some((r) => r.n >= 20 && r.n0 >= 20) ? 'How often you got each right, and the change from the 4 weeks before.' : 'How often you got each right.'));
   return p;
 }
 
@@ -13990,11 +14004,11 @@ function progressClassifiers() {
   const everyday = clfs.filter((c) => c.tier === 1);
   const rest = clfs.filter((c) => c.tier !== 1);
   const p = progressPanel(`Classifiers: ${fmtCount(solid(clfs))} solid of ${fmtCount(clfs.length)}`, 'pg-wide');
-  pgLink(p.firstChild, () => goTo('classifiers'));
-  const sub = (name, cs, go) => {
+  pgLink(p.firstChild, () => goTo('classifiers'), 'Classifiers');
+  const sub = (name, cs) => { // no Open of their own: both were the list, the panel's own
     const h = pEl('h3', 'pg-sub');
     h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(solid(cs))} of ${fmtCount(cs.length)} solid`);
-    return pgLink(h, go);
+    return h;
   };
   const g = pEl('div', 'pg-tiles pg-clfs');
   for (const c of everyday) {
@@ -14017,15 +14031,15 @@ function progressClassifiers() {
   });
   const keys = pEl('div', 'pg-keys');
   ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
-  const month = progressDays(30);
+  const month = progressDays(RATE_DAYS);
   const qc = month.reduce((a, { d }) => a + (d.qc || 0), 0);
   const qcok = month.reduce((a, { d }) => a + (d.qcok || 0), 0);
   const started = clfs.filter((c) => items[itemKeyOf(c.card, 'th-en')]).length;
   const facts = pEl('div', 'pg-week');
   facts.append(pgFact(fmtCount(started), 'started on Cards'),
-    pgFact(qc ? `${pctOf(qcok, qc)}%` : '–', qc ? 'right on Quiz, 30 days' : 'Quiz: not tried yet'));
-  p.append(sub('Everyday', everyday, () => goClfPage('list')), g, sub('The rest', rest, () => goClfPage('list')), bar, keys, facts);
-  return pgFold(p, 'classifiers', { name: 'Classifiers', line: `${fmtCount(solid(everyday))} of the ${everyday.length} everyday ones solid, ${fmtCount(solid(clfs))} of all ${fmtCount(clfs.length)}`, n: strengthCounts(everyday, tint) });
+    pgFact(qc ? `${pctOf(qcok, qc)}%` : '–', qc ? 'right on Quiz, last 4 weeks' : 'Quiz: not tried yet'));
+  p.append(sub('Everyday', everyday), g, sub('The rest', rest), bar, keys, facts);
+  return pgFold(p, 'classifiers', { name: 'Classifiers', what: 'classifiers', line: `${fmtCount(solid(everyday))} of the ${everyday.length} everyday ones solid, ${fmtCount(solid(clfs))} of all ${fmtCount(clfs.length)}`, n: strengthCounts(everyday, tint) });
 }
 
 function progressMore(known) {
@@ -14034,8 +14048,7 @@ function progressMore(known) {
     const c = pEl('div', 'pg-mini');
     const b = pEl('b', '', big);
     const h = pEl('h2', 'pg-title', title);
-    if (go) pgLink(h, go);
-    c.append(h, b, pEl('span', 'pg-note', sub));
+    c.append(go ? pgLink(h, go) : h, b, pEl('span', 'pg-note', sub));
     if (rows.length) {
       const ul = pEl('ul');
       for (const [a, z, onClick] of rows) {

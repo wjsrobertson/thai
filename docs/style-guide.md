@@ -58,6 +58,10 @@ In the app (mobile.css "Tap targets at least 44px tall", 2026-10-13):
   ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action)). The drawing pad is
   `touch-action: none`, so a finger draws rather than scrolls.
 
+**Going and unfolding look different** (Home, 2026-12-13, the user's call): what goes to another page is an
+outlined button, *Open*; what unfolds in place is accent words with a ▾, *Show letters*. Never a ›
+beside a ▾, nor a ▾ turned on its side: they can't be told apart.
+
 **Known small targets:** words in a story's lines and the Thai in notes (inline text, which WCAG
 exempts) and the topic picker's "All of" rows (44 tall, narrower than 44 when short).
 

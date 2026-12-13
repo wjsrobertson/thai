@@ -3781,13 +3781,20 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles.pg-vowels, .pg-tiles.pg-clfs { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
 .pg-tiles.pg-clfs + .pg-sub { margin-top: 6px; }
 /* A line over each grid: its name and how many are solid. */
-/* A heading that goes to its place (pgLink, 2026-12-02): the heading's own look, a › after it. */
-.pg-link { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin: 0; padding: 0; background: none; border: 0; border-radius: 6px; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
-.pg-link-chev { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 1.3em; font-weight: 400; line-height: 1; }
-@media (hover: hover) { .pg-link:hover, .pg-link:hover .pg-link-chev { color: var(--accent); } }
+/* The way into the app's pages (pgLink, pgOpen, 2026-12-13): an outlined Open at the right, on a heading
+   or a row. What unfolds here (pgShow) is amber words and a ▾: never a ›, which looked like either. */
+.pg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.pg-head > :is(.pg-title, .pg-sub) { min-width: 0; margin: 0; }
+.pg-head-sub { margin-bottom: 8px; }
+.pg-open { position: relative; flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 4px 12px; background: transparent; border: 1px solid var(--control-border); border-radius: 9px; color: var(--ink); font-size: calc(14px * var(--fs, 1)); font-weight: 500; letter-spacing: 0; line-height: 1.2; }
+.pg-open::after { content: ""; position: absolute; inset: -6px -8px; } /* 44 and more to tap */
+@media (hover: hover) { button.pg-open:hover, button:hover > .pg-open { border-color: var(--accent); } }
+.pg-show { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 4px; background: none; border: 0; border-radius: 0; color: var(--accent); font-size: calc(15px * var(--fs, 1)); text-align: left; }
+.pg-show-caret { width: 1em; height: 1em; line-height: 1; text-align: center; transition: transform .15s; }
+.pg-show[aria-expanded="true"] .pg-show-caret { transform: rotate(180deg); }
 .pg-sub { margin: 0 0 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
 .pg-sub b { color: var(--ink); font-weight: 600; }
-.pg-tiles + .pg-sub { margin-top: 16px; } /* as many as fit: เอียะ is wide */
+.pg-tiles + :is(.pg-sub, .pg-head-sub), .pg-stack + .pg-head-sub { margin-top: 16px; } /* as many as fit: เอียะ is wide */
 .pg-tiles button { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; color: var(--ink); font-size: calc(17px * var(--fs, 1)); }
 .pg-tiles.pg-vowels button, .pg-tiles.pg-clfs button { aspect-ratio: auto; min-height: 2.6em; font-size: calc(13px * var(--fs, 1)); white-space: nowrap; }
 .pg-tiles.pg-clfs button { font-size: calc(15px * var(--fs, 1)); } /* Classifiers' everyday 16 (2026-12-07): a word each, not a letter */
@@ -3805,7 +3812,7 @@ html.dialog-kb .modal.confirm-modal {
 .pg-bar { position: relative; height: 12px; overflow: hidden; background: var(--panel-2); border-radius: 6px; }
 .pg-bar i { display: block; height: 100%; border-radius: 6px; }
 .pg-tone b { text-align: right; font-variant-numeric: tabular-nums; }
-/* Over every answer, a line on the last 30 days' bar (2026-12-13). */
+/* Over every answer, a line on the last 4 weeks' bar (2026-12-13). */
 .pg-bar .pg-bar-mark { position: absolute; top: 0; width: 3px; margin-left: -1px; background: var(--ink); border-radius: 0; box-shadow: 0 0 0 1px var(--panel); }
 /* Understand and Say on Cards, and Practice's rows (2026-12-13): a name with what it is under it, a bar, the figure. */
 .pg-ways { margin-top: 16px; }
@@ -3819,11 +3826,12 @@ html.dialog-kb .modal.confirm-modal {
 @media (hover: hover) { .pg-prac:hover { background: var(--panel-2); } }
 .pg-prac-val { min-width: 3em; font-variant-numeric: tabular-nums; text-align: right; }
 .pg-prac-val > span { display: block; margin: 0; }
-.pg-prac .pg-link-chev { margin: 0; padding: 0; }
+.pg-sub-gap { margin: 18px 0 0; }
+.pg-sub-gap + .pg-week { margin-top: 8px; }
 .pg-to-come { margin: 4px 0 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-align: center; }
 .pg-milestone { color: var(--ink); }
 /* A panel that folds on a phone (pgFold): here, a wide screen, its own heading and all of it. */
-.pg-fold-head, .pg-fold-only { display: none; }
+.pg-fold-only { display: none; }
 .pg-fold-body { display: flex; flex-direction: column; }
 /* Stories and classifiers: three columns that wrap. */
 .pg-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 18px; }
@@ -3843,9 +3851,9 @@ html.dialog-kb .modal.confirm-modal {
 @media (hover: hover) { .pg-try-alt:hover { background: var(--panel-2); } }
 .pg-try-alt-title { grid-column: 1; font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
 .pg-try-alt-why { grid-column: 1; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
-.pg-try-more { min-height: 44px; padding: 8px 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--accent); font-size: calc(15px * var(--fs, 1)); text-align: left; } /* Show more (2026-12-13) */
+.pg-try-more { border-top: 1px solid var(--border); } /* Show more (2026-12-13) */
 @media (hover: hover) { .pg-try-more:hover { background: var(--panel-2); } }
-.pg-try-chev { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); font-size: 22px; }
+.pg-try-alt .pg-open { grid-column: 2; grid-row: 1 / span 2; }
 @media (min-width: 900px) { .pg-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 28px; } .pg-try > :not(.pg-try-or) { grid-column: 1; } .pg-try-or { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; } }
 .pg-try .pg-btn { justify-self: start; } /* its own width in the wide screen's grid */
 
@@ -3998,7 +4006,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .topbar { border-bottom: 2px solid var(--ink); }
 :root[data-theme="eink"] :is(.modal-panel, .toast) { border: 2px solid var(--ink); }
 /* Controls: a 2px edge. */
-:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-link, .pg-slip, .pg-prac, .pg-fold-btn, .ps-word, .home-link, [class*="close"]) { border-width: 2px; }
+:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-show, .pg-slip, .pg-prac, .pg-try-alt, .ps-word, .home-link, [class*="close"]) { border-width: 2px; }
 /* Faded things (a used answer, an obsolete letter, a disabled button): a fade is a grey, which the
    fast modes drop; dotted instead, the text left readable. */
 :root[data-theme="eink"] :is(.learn-pill.dimmed, .dict-letter:disabled, .sp-next:disabled, .reading-entry.unsaved .reading-item-main, .wordtable tbody tr.row-removed td) { opacity: 1; color: var(--muted); border-style: dotted; }
@@ -4106,6 +4114,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .pg-dots i { width: 10px; height: 10px; }
 :root[data-theme="eink"] .pg-dots i.x { background: var(--bg); border: 2px solid var(--ink); }
 /* The tones' bars: one black bar each (the names say which). */
+:root[data-theme="eink"] .pg-open { border: 2px solid var(--ink); }
 :root[data-theme="eink"] .pg-fold-bar { border: 1.5px solid var(--ink); background: var(--bg); }
 :root[data-theme="eink"] .pg-fold-bar .pg-s3 { background: var(--ink); }
 :root[data-theme="eink"] .pg-fold-bar .pg-s2 { background: var(--eink-hatch); }

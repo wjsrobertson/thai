@@ -4605,6 +4605,30 @@ panels, but... I'd like to see how it looks".
   new one; nothing past a panel's edge, folded or open; each Practice row to its page; a Tones answer
   counted; no script errors. On a phone 4,707px tall folded, 6,150 open (5,210 before, with less on it).
 
+### One way in, one way to unfold, and periods in weeks (2026-12-13)
+
+The user: "sometimes there is a button, sometimes an arrow. the arrow looks like the expand arrow, so I never
+know what is going to happen when I click it (on phone). Also, the times are inconsistent - sometimes 3
+weeks, sometimes 30 days". A closed fold's ▾ was turned on its side, so it looked just like the › that went
+to a page.
+
+- **Goes to a page:** an outlined **Open** at the right, on a panel's or part's heading (`pgLink`; only the
+  button is tappable) and on Try next's and Practice's rows (`pgOpen`; the whole row is). No › on Home. A
+  button that starts something says what: Refresh them, Mark more in Vocabulary, Practise these 6.
+- **Unfolds here:** amber words and a ▾ (`pgShow`): Show more, Show letters / Hide letters, Show classifiers,
+  Show keys. It stays put, over what it shows. A folded panel has its Open in its heading, so there's no need
+  to unfold it to go there (Typing's Open Typing button went).
+- Fewer ways to one place: Cards' heading (its Words went there too) and Classifiers' Everyday and The rest
+  (both the List) have no Open of their own.
+- **Periods, all in weeks:** what you did, *this week*; how often you're right, *the last 4 weeks*
+  (`RATE_DAYS`, 28: Cards, Tones, Practice, the Quiz, Typing and its Keys page; they were 30 days); the
+  calendar and the chart, *12 weeks*. Solid's 3 weeks isn't a period but how long a word's held, so it's said
+  once, under Cards' key; the key's "(1–3 weeks)" and the chart's "for 3 weeks or more" went. What counts as
+  solid is unchanged, and so is everything stored.
+- Checked headless (`home3_probe.py`, `home3_open.py`, in the shots folder): at 390 (Larger, Largest, E-ink)
+  and 1280, folded and open, nothing past a panel's edge; every Open tapped just outside its edge (46 tall to
+  tap) and where it went; folds kept; no script errors.
+
 ## Resetting what Home shows (2026-12-01)
 
 The user: "Is there a way to clear progress in settings? I think their should be". There was: Settings →

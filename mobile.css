@@ -379,18 +379,16 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 /* The day tapped, on a line of its own: beside the key it wrapped, and the page moved from day to day. */
 .pg-legend { flex-wrap: wrap; }
 .pg-cal-day { flex: 0 0 100%; margin: 0 0 2px; }
-/* Home's long panels fold (pgFold, 2026-12-13): the name and its ▾, how it's going, a thin bar of the
-   strengths; the rest, and the fold's own way in, on a tap. */
-.pg-fold > .pg-title:not(.pg-fold-head) { display: none; }
-.pg-fold > .pg-fold-head { display: block; margin: 0; }
+/* Home's long panels fold (pgFold, 2026-12-13): the name and Open, how it's going, a thin bar of the
+   strengths, then "Show letters ▾", which stays put over what it shows. */
+.pg-fold-full { display: none; }
+.pg-fold span.pg-fold-only { display: inline; }
 .pg-fold:not(.open) > .pg-fold-body { display: none; }
+.pg-fold > .pg-head { margin-bottom: 4px; }
+.pg-fold-line { display: block; margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
+.pg-fold-bar { display: flex; height: 8px; margin: 10px 0 4px; overflow: hidden; background: var(--panel-2); border-radius: 4px; }
+.pg-fold-btn { display: flex; width: 100%; margin-bottom: -10px; padding-left: 0; }
 .pg-fold-body { margin-top: 18px; }
-.pg-fold-only { display: inline-flex; }
-.pg-fold-btn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ink); font: inherit; letter-spacing: inherit; text-align: left; }
-.pg-fold-caret { width: 1em; height: 1em; line-height: 1; color: var(--muted); text-align: center; transition: transform .15s; }
-.pg-fold:not(.open) .pg-fold-caret { transform: rotate(-90deg); }
-.pg-fold-line { grid-column: 1 / -1; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; letter-spacing: 0; }
-.pg-fold-bar { grid-column: 1 / -1; display: flex; height: 8px; margin-top: 6px; overflow: hidden; background: var(--panel-2); border-radius: 4px; }
 /* A button with no twin shown beside it takes the row on a phone (2026-12-03, the user: "check for updates
    button takes up half the screen even though it has no twin button"): Check for updates (Reset app files
    only after a failed update), Install app, and Download all audio or Delete audio when only one shows.
