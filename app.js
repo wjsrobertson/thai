@@ -4730,6 +4730,7 @@ function setView(view, { section = state.kind } = {}) {
   toggleAlphaSets(false);
   const entering = view === 'flashcards' && (!wasCards || section !== leavingSection);
   state.view = view;
+  if (view !== 'home') tryShown = TRY_ROWS; // Try next's Show more folds on leaving Home
   if (view !== 'home') state.leftHome = true; // Home lights More from now on (markMore)
   els.stage.dataset.view = view;
   els.stage.dataset.kind = state.kind;
@@ -12948,10 +12949,17 @@ const strengthOf = (it) => (!it ? 0 : (it.s || 0) >= PROGRESS_SOLID ? 3 : (it.s 
 // something today". One suggestion with its reason, and two more under it: no counts of what's due,
 // nothing about what wasn't done. Each is from what the app keeps; the kinds take turns (one started
 // today, or that part studied today, goes down the list), and each is a few minutes' worth.
+// 2026-12-13, the user: "it was added before some features / pages", "an option to load more suggestions
+// too in case the user doesn't fancy any of the existing ones", and "targeted at what the user knows...
+// no use suggesting typing if they can't read letters at all". So every section has its suggestions,
+// each with what it needs known first (tryLetters, the numbers, words), and Show more adds three at a time.
 
 // Opens Flashcards on a set of words (try:<name>), afresh; or of phrases, on Phrases' (kind 'phrases',
-// 2026-12-02: fading phrases).
+// 2026-12-02: fading phrases). The topic or list it takes the place of is kept (prefs.tryFrom), for
+// "Carry on with" it (2026-12-13: a set started here used to hide that suggestion).
 function openTrySet(name, label, keys, kind = 'words') {
+  const from = state.kindScopes[kind];
+  if (from && !from.startsWith('try:')) setPreferences({ tryFrom: { ...getPreferences().tryFrom, [kind]: from } });
   const store = loadStore();
   (store.trySets ||= {})[name] = { label, keys: [...keys], kind };
   saveStore(store);
@@ -12961,19 +12969,61 @@ function openTrySet(name, label, keys, kind = 'words') {
   window.scrollTo(0, 0);
 }
 
-// The suggestions there are now, best first: { kind, title, why, go, label, score }.
+// What of the script you can read. A letter is held when its card is young or better (a week's memory or
+// more), on the Alphabet's Cards or in a Thai Script topic, either direction, or its key is in Typing.
+// reads: most of the common consonants and a good part of the vowels; or, for someone who could read
+// before the app, 20 lines built right from Thai tiles, or five rounds typed.
+function tryLetters(store) {
+  const items = store.items || {};
+  const keys = store.typing?.keys || {};
+  const strength = (c) => Math.max(keyStrength(keys[c.thai]), ...[cardKey(c), `${c.thai}::${c.english}`]
+    .flatMap((k) => ['th-en', 'en-th'].map((dir) => strengthOf(items[itemKeyOf(k, dir)]))));
+  const cons = (alphaSets.consonants?.cards || []).filter((c) => !RARE_CONSONANTS.has(c.thai));
+  const vowels = alphaSets.vowels?.cards || [];
+  const nine = ALPHA_PARTS.vowels.find((p) => p.id === 'nine');
+  const held = (cards) => cards.filter((c) => strength(c) >= 2).length;
+  const heldCons = new Set(cons.filter((c) => strength(c) >= 2).map((c) => c.thai));
+  const built = Object.values(Backup.combinedDaily(store)).reduce((a, d) => a + (d.sbok || 0), 0);
+  const typed = (store.typing?.rounds || []).length;
+  return {
+    strength, cons, vowels, heldCons, heldVowels: held(vowels),
+    nine: vowels.filter(nine.has), heldNine: held(vowels.filter(nine.has)),
+    reads: (heldCons.size >= cons.length * 0.7 && held(vowels) >= vowels.length * 0.4) || built >= 20 || typed >= 5,
+  };
+}
+
+// The topic of a kind to start after `d`: the next in its group not begun, then in its category, then
+// any (not Thai Script's, which the Alphabet has, nor a dialect's or slang's).
+function tryNextTopic(d, begun) {
+  const aside = (x) => VOCAB_ASIDE.has(x.category) || x.category === 'Slang & Swearing';
+  const all = state.decks.filter((x) => !x.passage && !!x.phrases === !!d.phrases && x.cards.length);
+  const after = all.slice(all.indexOf(d) + 1).filter((x) => !begun(x));
+  return after.find((x) => x.category === d.category && x.group === d.group)
+    || after.find((x) => x.category === d.category) || after.find((x) => !aside(x)) || null;
+}
+
+// The suggestions there are now, best first: { kind, area, title, why, go, label, score }. `area` is the
+// part of the app: each one already listed from an area puts its others down, so the first few differ.
 function trySuggestions(known) {
   const store = loadStore();
   const items = store.items || {};
   const today = progressDays(1)[0].d;
   const startedToday = (kind) => store.tryDone?.[kind] && dayKey(store.tryDone[kind]) === dayKey();
+  // A little turn-taking day to day, so ties don't always fall the same way.
+  const jitter = (kind) => [...dayKey() + kind].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7) % 7;
   const out = [];
-  const add = (kind, score, s) => out.push({ kind, score: score - (startedToday(kind) ? 40 : 0), ...s });
+  const add = (kind, area, score, s) => out.push({ kind, area, score: score + jitter(kind) - (startedToday(kind) ? 40 : 0), ...s });
+  const started = (key) => !!items[itemKeyOf(key, 'th-en')];
+  const letters = tryLetters(store);
+  const cardsToday = today.t?.cards > 600 ? 15 : 0;
+  const names = (cards) => cards.slice(0, 3).map((c) => c.thai).join(', ');
 
-  // Words you keep missing.
-  const slips = slipList();
-  if (slips.length >= 3) add('slipping', 80 - (today.t?.cards > 600 ? 15 : 0), {
-    title: `Practise ${slips.length} slipping words`, why: `You’ve missed ${slips.slice(0, 3).map((e) => e.card.thai).join(', ')} more than once.`,
+  // ----- Cards -----
+
+  // Words you keep missing: those missed in their last few answers (one since got right isn't slipping).
+  const slips = slipList().filter((e) => !e.h || e.h.slice(-4).includes('0'));
+  if (slips.length >= 3) add('slipping', 'cards', 80 - cardsToday, {
+    title: `Practise ${slips.length} slipping words`, why: `You’ve missed ${names(slips.map((e) => e.card))} more than once.`,
     label: 'Practise them', go: () => practiseSlips(slips.map((e) => e.key)),
   });
 
@@ -12989,87 +13039,242 @@ function trySuggestions(known) {
   const phraseOf = (e) => isPhraseCard(state.cardIndex.get(e.key).card);
   const fading = faded.filter((e) => !phraseOf(e)).slice(0, 20);
   const fadingPhrases = faded.filter(phraseOf).slice(0, 20);
-  if (fading.length >= 5) add('fading', 75 - (today.t?.cards > 600 ? 15 : 0), {
+  if (fading.length >= 5) add('fading', 'cards', 75 - cardsToday, {
     title: `Refresh ${fading.length} fading words`, why: 'The words you’re most likely to be forgetting, before they go.',
     label: 'Refresh them', go: () => openTrySet('fading', 'Fading words', fading.map((e) => e.key)),
   });
-  if (fadingPhrases.length >= 5) add('fading-phrases', 72 - (today.t?.cards > 600 ? 15 : 0), {
+  if (fadingPhrases.length >= 5) add('fading-phrases', 'cards', 72 - cardsToday, {
     title: `Refresh ${fadingPhrases.length} fading phrases`, why: 'The phrases you’re most likely to be forgetting, before they go.',
     label: 'Refresh them', go: () => openTrySet('fading-phrases', 'Fading phrases', fadingPhrases.map((e) => e.key), 'phrases'),
   });
 
-  // A story you can read now and haven't.
-  const readIds = store.storiesRead || {};
-  const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
-  const story = vocabStorySets(knownMapNow).ready.find((x) => !readIds[x.story.id]);
-  if (story) add('story', 70 - ((today.sr || 0) ? 30 : 0), {
-    title: `Read “${story.story.name}”`, why: story.missing.length ? `You know all its words but ${story.missing[0]}.` : 'You know every word in it now.',
-    label: 'Read it', go: () => showStoryPop(null, story.story),
+  // Where you were on Words and on Phrases: a topic or list part-way through, or not begun; or, all of it
+  // started, the next topic not begun. On a set of Try next's, the topic or list before it.
+  for (const kind of ['words', 'phrases']) {
+    const at = state.kindScopes[kind];
+    const scope = resolveScope(at?.startsWith('try:') ? getPreferences().tryFrom?.[kind] : at);
+    if (!scope || scope.kind === 'try' || !scope.cards.length) continue;
+    const down = kind === 'phrases' ? (known.size < 30 ? 25 : 6) : 0; // phrases once there are some words to make them of
+    const n = scope.cards.filter((c) => started(cardKey(c))).length;
+    const tag = kind === 'phrases' ? '-phrases' : '';
+    if (n && n < scope.cards.length) add(`carry${tag}`, 'cards', 65 - down, {
+      title: `Carry on with ${scope.label}`, why: `${fmtCount(n)} of its ${fmtCount(scope.cards.length)} ${kindNoun(kind, scope.cards.length)} started.`,
+      label: 'Carry on', go: () => {
+        setView('flashcards', { section: kind });
+        if (state.currentDeckId !== scope.id) selectDeck(scope.id);
+        window.scrollTo(0, 0);
+      },
+    });
+    if (scope.kind !== 'topic' || (n && n < scope.cards.length)) continue;
+    const d = scope.decks[0];
+    const next = n ? tryNextTopic(d, (x) => x.cards.some((c) => started(cardKey(c)))) : d;
+    if (next) add(`topic${tag}`, 'cards', (known.size < 30 ? 70 : 45) - down, {
+      title: `Start ${next.name}`,
+      why: n ? `${next.category === d.category ? `Next in ${next.group || next.category}, after` : 'A new topic, after'} ${d.name}.` : `${plural(next.cards.length, kindNoun(kind, 1))} you haven’t started.`,
+      label: 'Open it', go: () => { setView('wordlist', { section: kind }); selectDeck(next.id); window.scrollTo(0, 0); },
+    });
+  }
+
+  // The most used words you've said in Vocabulary that you don't know, not yet on Cards.
+  const cardOfWord = (w) => vocabWordCard(w)?.card;
+  const fresh = (vocabFreq?.words || []).filter((w) => store.known?.[w] === 0 && !known.has(w)).map(cardOfWord)
+    .filter((c) => c && !isPhraseCard(c) && state.cardIndex.has(cardKey(c)) && !started(cardKey(c))).slice(0, 10);
+  if (fresh.length >= 5) add('new-words', 'cards', 62 - cardsToday, {
+    title: `Learn ${fresh.length} new words`, why: `Common ones you’ve said you don’t know: ${names(fresh)}…`,
+    label: 'Learn them', go: () => openTrySet('new-words', 'New words', fresh.map(cardKey)),
   });
 
-  // A story you've read but not listened to (2026-12-01, with Stories' Listen).
+  // Phrases made only of words you know, not turned down in Vocabulary nor started: the shortest first.
+  const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
+  const phrases = vocabPhraseSets(knownMapNow).known.filter((p) => store.phraseChoices?.[cardKey(p.card)] !== 0 && !started(cardKey(p.card)))
+    .sort((a, b) => a.words.length - b.words.length || a.card.thai.length - b.card.thai.length).slice(0, 10);
+  if (phrases.length >= 5) add('ready-phrases', 'cards', 61 - cardsToday, {
+    title: `Learn ${phrases.length} phrases from your words`, why: `You know every word in them: ${phrases[0].card.thai}, “${phrases[0].card.english}”.`,
+    label: 'Learn them', go: () => openTrySet('ready-phrases', 'Phrases from your words', phrases.map((p) => cardKey(p.card)), 'phrases'),
+  });
+
+  // ----- Stories -----
+
+  // Stories you can read now and haven't, not turned down in Vocabulary: the best one, then two others.
+  const readIds = store.storiesRead || {};
+  const wanted = (d) => store.storyChoices?.[d.id] !== 0;
+  const sets = vocabStorySets(knownMapNow);
+  sets.ready.filter((x) => !readIds[x.story.id] && wanted(x.story)).slice(0, 3).forEach((x, i) => add('story', 'stories', 70 - i * 15 - ((today.sr || 0) ? 30 : 0), {
+    title: `Read “${x.story.name}”`, why: x.missing.length ? `You know all its words but ${x.missing[0]}.` : 'You know every word in it now.',
+    label: 'Read it', go: () => showStoryPop(null, x.story),
+  }));
+  // One a few words short: those words first.
+  const almost = sets.almost.find((x) => !readIds[x.story.id] && wanted(x.story) && x.missing.every(cardOfWord));
+  if (almost) add('story-words', 'stories', 52, {
+    title: `Learn ${plural(almost.missing.length, 'word')} for “${almost.story.name}”`, why: `${names(almost.missing.map(cardOfWord))}: then you’ll know all its words.`,
+    label: 'Learn them', go: () => openTrySet('story-words', `Words for “${almost.story.name}”`, almost.missing.map((w) => cardKey(cardOfWord(w)))),
+  });
+
+  // A story you've read but not listened to (2026-12-01, with Stories' Listen); one read or heard but not
+  // built (its tiles are Thai, so once you read it); and one with lines missed last time.
   const heard = store.storyPractice?.listen || {};
-  const readNotHeard = Object.entries(readIds).filter(([id]) => !heard[id] && storyById(id) && practiceLines('listen', storyById(id)).length)
-    .sort((a, b) => b[1] - a[1])[0];
-  if (readNotHeard) {
-    const d = storyById(readNotHeard[0]);
-    add('listen', 58 - ((today.sl || 0) ? 25 : 0), {
-      title: `Listen to “${d.name}”`, why: 'You’ve read it. Now follow it by ear, a line at a time.',
-      label: 'Listen', go: () => practiseStory('listen', d),
+  const built = store.storyPractice?.build || {};
+  const latest = (from, not, kind) => Object.entries(from).map(([id, v]) => ({ d: storyById(id), at: v?.at || (typeof v === 'number' ? v : 0) }))
+    .filter(({ d }) => d && !not[d.id] && practiceLines(kind, d).length).sort((a, b) => b.at - a.at)[0]?.d;
+  const toHear = latest(readIds, heard, 'listen');
+  if (toHear) add('listen', 'stories', 58 - ((today.sl || 0) ? 25 : 0), {
+    title: `Listen to “${toHear.name}”`, why: 'You’ve read it. Now follow it by ear, a line at a time.',
+    label: 'Listen', go: () => practiseStory('listen', toHear),
+  });
+  const toBuild = letters.reads && latest({ ...readIds, ...heard }, built, 'build');
+  if (toBuild) add('build', 'stories', 57 - ((today.sb || 0) ? 25 : 0), {
+    title: `Build “${toBuild.name}”`, why: `You’ve ${heard[toBuild.id] ? 'heard' : 'read'} it. Now put its lines together, word by word.`,
+    label: 'Build it', go: () => practiseStory('build', toBuild),
+  });
+  for (const [kind, rec] of [['listen', heard], ['build', built]]) {
+    if (kind === 'build' && !letters.reads) continue;
+    const d = latest(Object.fromEntries(Object.entries(rec).filter(([, v]) => v?.r?.includes(0))), {}, kind);
+    if (!d) continue;
+    const n = rec[d.id].r.filter((r) => r === 0).length;
+    add(`${kind}-again`, 'stories', 48 - ((today[kind === 'listen' ? 'sl' : 'sb'] || 0) ? 25 : 0), {
+      title: `${kind === 'listen' ? 'Listen to' : 'Build'} “${d.name}” again`, why: `You missed ${plural(n, 'line')} last time.`,
+      label: kind === 'listen' ? 'Listen' : 'Build it', go: () => practiseStory(kind, d),
     });
   }
 
-  // Where you were on Words: a topic or list part-way through.
-  const scope = resolveScope(state.kindScopes.words);
-  if (scope && scope.kind !== 'try' && scope.cards.length) {
-    const started = scope.cards.filter((c) => items[itemKeyOf(cardKey(c), 'th-en')]).length;
-    if (started && started < scope.cards.length) add('carry', 65, {
-      title: `Carry on with ${scope.label}`, why: `${fmtCount(started)} of its ${plural(scope.cards.length, 'word')} started.`,
-      label: 'Carry on', go: () => { setView('flashcards', { section: 'words' }); window.scrollTo(0, 0); },
-    });
-    // Or, all of it started: the next topic in its group not begun.
-    if (scope.kind === 'topic' && started === scope.cards.length) {
-      const d = scope.decks[0];
-      const group = state.decks.filter((x) => !x.passage && x.category === d.category && x.group === d.group && !!x.phrases === !!d.phrases);
-      const next = group.slice(group.indexOf(d) + 1).find((x) => !x.cards.some((c) => items[itemKeyOf(cardKey(c), 'th-en')]));
-      if (next) add('topic', 45, {
-        title: `Start ${next.name}`, why: `Next in ${d.group || d.category}, after ${d.name}.`,
-        label: 'Open it', go: () => { setView('wordlist', { section: 'words' }); selectDeck(next.id); window.scrollTo(0, 0); },
-      });
-    }
-  }
+  // ----- Vocabulary -----
 
-  // The next most used words to mark in Vocabulary.
+  // The next most used words to mark; with none known yet, what marking them is for.
   const f = vocabFreq;
   if (f?.counts) {
     let gain = 0;
     let n = 0;
     for (let i = 0; i < f.words.length && n < 25; i++) if (!known.has(f.words[i]) && store.known?.[f.words[i]] !== 0) { gain += f.counts[i]; n += 1; }
-    if (n >= 5) add('mark', 60 - ((today.v || 0) >= 25 ? 30 : 0), {
-      title: `Mark ${n} more common words`, why: `Together they make up about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.`, // "Those you know add about…" till the user asked (2026-12-01)
+    if (n >= 5) add('mark', 'vocab', 60 - ((today.v || 0) >= 25 ? 30 : 0), {
+      title: known.size ? `Mark ${n} more common words` : 'Mark the words you know already',
+      why: known.size ? `Together they make up about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.` // "Those you know add about…" till the user asked (2026-12-01)
+        : 'Then stories, phrases and what’s suggested here can fit them.',
       label: 'Go through them', go: () => { goTo('vocab'); loadVocabFreq().then(() => startVocabRun(VOCAB_MOST_USED)); },
     });
   }
 
-  // A tone well behind the others.
-  const tones = toneRates(items);
-  const rated = tones.filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
-  if (rated.length > 1 && rated[1].rate - rated[0].rate >= 0.05) add('tone', 55, {
+  // ----- the Alphabet -----
+
+  // Consonants not yet solid: higher up while you can't read, as so much else waits on them.
+  const { cons } = letters;
+  const notSolid = cons.filter((c) => letters.strength(c) < 3).length;
+  const begun = cons.some((c) => letters.strength(c) > 0);
+  const wrote = (today.t?.write || 0) > 300 ? 15 : 0;
+  if (notSolid) add('letters', 'alphabet', (letters.reads ? 50 : 67) - wrote, {
+    title: begun ? `Learn ${notSolid} more consonants` : 'Start the consonants',
+    why: begun ? `${fmtCount(cons.length - notSolid)} of the ${cons.length} common ones are solid.` : `The ${cons.length} common ones: the first step to reading Thai.`,
+    label: 'Consonants flashcards', go: () => openAlphaCards('consonants', 'common'),
+  });
+  // The vowels, once some consonants are held: the nine first, then all of them.
+  const vowelsBegun = letters.vowels.some((c) => letters.strength(c) > 0);
+  const vowelsLeft = letters.vowels.filter((c) => letters.strength(c) < 3).length;
+  const nineDone = letters.heldNine >= letters.nine.length * 0.8;
+  if (vowelsLeft && (letters.heldCons.size >= 12 || vowelsBegun)) add('vowels', 'alphabet', (letters.reads ? 48 : 64) - wrote, {
+    title: vowelsBegun ? `Learn ${vowelsLeft} more vowels` : 'Start the vowels',
+    why: vowelsBegun ? `${fmtCount(letters.vowels.length - vowelsLeft)} of the ${letters.vowels.length} are solid.` : `You know ${letters.heldCons.size} consonants. With the nine main vowels you can read words.`,
+    label: 'Vowels flashcards', go: () => openAlphaCards('vowels', nineDone ? 'all' : 'nine'),
+  });
+  // A tone well behind the others; or, once you read, the tones not yet tried.
+  const rated = toneRates(items).filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
+  if (rated.length > 1 && rated[1].rate - rated[0].rate >= 0.05) add('tone', 'alphabet', 55, {
     title: `Work on the ${rated[0].label.toLowerCase()} tone`, why: `${rated[0].label}: ${Math.round(rated[0].rate * 100)}% right; the next lowest ${Math.round(rated[1].rate * 100)}%.`,
     label: 'Tones flashcards', go: () => openAlphaCards('tones'),
   });
-
-  // Consonants not yet solid.
-  const cons = (alphaSets.consonants?.cards || []).filter((c) => !RARE_CONSONANTS.has(c.thai));
-  const notSolid = cons.filter((c) => strengthOf(items[itemKeyOf(cardKey(c), 'th-en')]) < 3).length;
-  if (notSolid) add('letters', 50 - ((today.t?.write || 0) > 300 ? 15 : 0), {
-    title: `Learn ${notSolid} more consonants`, why: `${fmtCount(cons.length - notSolid)} of the ${cons.length} common ones are solid.`,
-    label: 'Consonants flashcards', go: () => openAlphaCards('consonants', notSolid < cons.length ? 'common' : null),
+  else if (!rated.length && letters.reads) add('tones-start', 'alphabet', 53, {
+    title: 'Read the tones', why: 'You can read the letters. Now tell a word’s tone from its spelling.',
+    label: 'Tones flashcards', go: () => openAlphaCards('tones'),
   });
+  if (letters.reads && !(alphaSets.digits?.cards || []).some((c) => letters.strength(c) > 0)) add('digits', 'alphabet', 40, {
+    title: 'Learn the Thai digits', why: '๐ to ๙, as you’ll see on signs and prices.',
+    label: 'Digits flashcards', go: () => openAlphaCards('digits'),
+  });
+  // Write: traced while the letters are new, from memory once a good few are held.
+  if (letters.heldCons.size >= 5) {
+    const memory = letters.heldCons.size >= 15;
+    add('write', 'write', 47 - ((today.w || 0) >= 10 ? 25 : 0), {
+      title: memory ? 'Write consonants from memory' : 'Trace the consonants',
+      why: memory ? `You know ${letters.heldCons.size} by sight. Can you draw them?` : 'Writing a letter helps you remember it.',
+      label: 'Write', go: () => {
+        setPreferences({ alphaPage: 'write', writeMode: memory ? 'memory' : 'trace' });
+        setAlphaSet('consonants', 'common');
+        goTo('alphabet');
+      },
+    });
+  }
 
-  // A little turn-taking day to day, so ties don't always fall the same way.
-  const seed = [...dayKey()].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7);
-  return out.map((s, i) => ({ ...s, score: s.score + ((seed + i * 13) % 7) })).sort((a, b) => b.score - a.score);
+  // ----- Typing -----
+
+  // The path's next stage, once you know its letters: a stage of words needs most of its own consonants
+  // held (and some vowels); a stage of rows, reading. Every stage done: the weakest keys.
+  const ty = store.typing;
+  const stage = typingNextStage(ty);
+  const allDone = !!ty?.stages?.[stage.id]?.done; // typingNextStage gives the last when none's left
+  const stageCons = stage.words ? cons.filter((c) => stage.words.some((w) => w.includes(c.thai))) : [];
+  const canType = letters.reads || (stage.words && letters.heldVowels >= 5 && stageCons.filter((c) => letters.heldCons.has(c.thai)).length >= stageCons.length * 0.8);
+  if (canType) {
+    const typedToday = (today.ty || 0) >= 10 ? 25 : 0;
+    const weak = Object.entries(ty?.keys || {}).filter(([, k]) => k.n >= 5 && keyStrength(k) < 3).sort((a, b) => a[1].r - b[1].r).slice(0, 4).map(([ch]) => ch);
+    const prev = TYPING_STAGES[TYPING_STAGES.indexOf(stage) - 1];
+    const type = (st, focus = null) => () => {
+      setPreferences({ typingPage: 'type' });
+      goTo('typing');
+      if (focus) startTyping(st, focus);
+      else chooseTyping(st);
+      window.scrollTo(0, 0);
+    };
+    if (!allDone) add('typing', 'typing', 56 - typedToday, {
+      title: ty?.rounds?.length ? `Type: ${stage.name}` : 'Start typing in Thai',
+      why: !ty?.rounds?.length ? `You know the letters. Find their keys with the ${stage.name.toLowerCase()}.` : prev ? `Next in Typing, after ${prev.name}.` : 'The first step in Typing.',
+      label: 'Type', go: type(stage),
+    });
+    else if (weak.length) add('typing', 'typing', 50 - typedToday, {
+      title: `Practise ${weak.length === 1 ? 'your weakest key' : `your ${weak.length} weakest keys`}`, why: `${weak.map(onCircle).join(' ')} slip most often.`,
+      label: 'Type', go: type(TYPING_ALL, new Set(weak)),
+    });
+  }
+
+  // ----- Classifiers and Time -----
+
+  // The everyday classifiers, once there are words to count; their Quiz once half are started.
+  const everyday = (clfData?.classifiers || []).filter((c) => c.tier === 1);
+  if (everyday.length && (known.size >= 50 || everyday.some((c) => started(c.card)))) {
+    const n = everyday.filter((c) => started(c.card)).length;
+    const left = everyday.filter((c) => strengthOf(items[itemKeyOf(c.card, 'th-en')]) < 3).length;
+    const open = (page) => () => { applyClfSet(CLF_EVERYDAY); goClfPage(page); window.scrollTo(0, 0); };
+    if (left) add('classifiers', 'classifiers', 54, {
+      title: n ? `Learn ${left} more everyday classifiers` : 'Start the everyday classifiers',
+      why: n ? `${fmtCount(everyday.length - left)} of the ${everyday.length} are solid.` : 'The words for counting things: คน for people, ตัว for animals.',
+      label: 'Classifiers flashcards', go: open('flashcards'),
+    });
+    if (n >= everyday.length / 2) add('classifiers-quiz', 'classifiers', 49 - ((today.qc || 0) >= 10 ? 25 : 0), {
+      title: 'Quiz yourself on classifiers', why: 'Three cars, two dogs: which word counts them?',
+      label: 'Start the quiz', go: open('quiz'),
+    });
+  }
+
+  // The time, once you know the numbers it's told with: Explore first, then its Quiz.
+  const numbers = ['หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า', 'สิบ'];
+  const numberKnown = (w) => known.has(w) || (vocabIndex().get(w)?.cards || []).some(({ card }) => strengthOf(items[itemKeyOf(cardKey(card), 'th-en')]) >= 2);
+  if (numbers.filter(numberKnown).length >= 8) {
+    const asked = Object.values(Backup.combinedDaily(store)).reduce((a, d) => a + (d.qt || 0), 0);
+    const quiz = asked > 0 || !!store.tryDone?.time;
+    add(quiz ? 'time-quiz' : 'time', 'time', 46 - ((today.qt || 0) >= 10 ? 25 : 0), {
+      title: quiz ? 'Quiz yourself on the time' : 'Learn to tell the time', why: quiz ? 'Read it, say it or hear it, and pick the right clock.' : 'You know the numbers. See how Thai splits up the day.',
+      label: quiz ? 'Start the quiz' : 'Open Time', go: () => { setPreferences({ timePage: quiz ? 'quiz' : 'explore' }); goTo('time'); },
+    });
+  }
+
+  // Best first, an area's others going down as it's listed, so the first few aren't all one thing.
+  const list = [];
+  const used = {};
+  while (out.length) {
+    const score = (s) => s.score - 12 * (used[s.area] || 0);
+    const best = out.reduce((a, b) => (score(b) > score(a) ? b : a));
+    out.splice(out.indexOf(best), 1);
+    used[best.area] = (used[best.area] || 0) + 1;
+    list.push(best);
+  }
+  return list;
 }
 
 // The Alphabet's Flashcards on a set (and part).
@@ -13079,6 +13284,9 @@ function openAlphaCards(set, part = null) {
   goTo('alphabet');
 }
 
+const TRY_ROWS = 2; // the suggestions under the main one, before Show more
+const TRY_MORE = 3; // and how many each Show more adds
+let tryShown = TRY_ROWS; // kept while on Home (a redraw doesn't fold it); setView starts it again
 function progressTryNext(known) {
   const list = trySuggestions(known);
   if (!list.length) return null;
@@ -13097,12 +13305,26 @@ function progressTryNext(known) {
   if (rest.length) {
     const or = pEl('div', 'pg-try-or');
     // No "Or" over them (2026-12-02, the user: "we don't need it"); the rule over each says enough.
-    for (const s of rest.slice(0, 2)) {
+    const row = (s) => {
       const b = pEl('button', 'pg-try-alt');
       b.type = 'button';
       b.append(pEl('span', 'pg-try-alt-title', s.title), pEl('span', 'pg-try-alt-why', s.why), pEl('span', 'pg-try-chev', '›'));
       b.addEventListener('click', start(s));
-      or.append(b);
+      return b;
+    };
+    or.append(...rest.slice(0, tryShown).map(row));
+    // Show more (2026-12-13, the user's idea): the next ones under those there, till there are no more.
+    if (rest.length > tryShown) {
+      const more = pEl('button', 'pg-try-more', 'Show more');
+      more.type = 'button';
+      more.addEventListener('click', () => {
+        const rows = rest.slice(tryShown, tryShown + TRY_MORE).map(row);
+        tryShown += TRY_MORE;
+        more.before(...rows);
+        if (!TOUCH_SCREEN) rows[0].focus({ preventScroll: true }); // a keyboard goes on from the first new one
+        if (tryShown >= rest.length) more.remove();
+      });
+      or.append(more);
     }
     p.append(or);
   }

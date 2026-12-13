@@ -3818,8 +3818,10 @@ html.dialog-kb .modal.confirm-modal {
 @media (hover: hover) { .pg-try-alt:hover { background: var(--panel-2); } }
 .pg-try-alt-title { grid-column: 1; font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
 .pg-try-alt-why { grid-column: 1; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.pg-try-more { min-height: 44px; padding: 8px 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--accent); font-size: calc(15px * var(--fs, 1)); text-align: left; } /* Show more (2026-12-13) */
+@media (hover: hover) { .pg-try-more:hover { background: var(--panel-2); } }
 .pg-try-chev { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); font-size: 22px; }
-@media (min-width: 900px) { .pg-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; } .pg-try > :not(.pg-try-or) { grid-column: 1; } .pg-try-or { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; } }
+@media (min-width: 900px) { .pg-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 28px; } .pg-try > :not(.pg-try-or) { grid-column: 1; } .pg-try-or { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; } }
 .pg-try .pg-btn { justify-self: start; } /* its own width in the wide screen's grid */
 
 /* ---------- Stories: Listen and Build (2026-12-01, renderStoryPractice) ----------

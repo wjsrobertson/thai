@@ -4536,6 +4536,39 @@ today", then "yes build it, streak as a quiet line".
   under it); words opened on Words with the 8 words only, phrases on Phrases with the 8 phrases only;
   no script errors.
 
+### Try next for the whole app, by what you know, with Show more (2026-12-13)
+
+The user: "it was added before some features / pages in the app. Can you review it…", "an option to load
+more suggestions too in case the user doesn't fancy any of the existing ones", and "targeted at what the
+user knows... no use suggesting typing if they can't read letters at all".
+
+- **What the review found:** nothing for Build, Typing, Classifiers, Time, Write, vowels, the digits or
+  Phrases' topics; nothing looked at whether you can read. A story turned down in Vocabulary was still
+  offered; a word missed long ago and right ever since still counted as slipping; starting a set (Fading
+  words) took the topic's place, so "Carry on with" it went; and a topic not begun was never offered.
+- **What you can read** (`tryLetters`): a letter is held when its card is young or better (Alphabet or Thai
+  Script topic, either direction) or its key is. `reads` is 70% of the 35 common consonants and 40% of the
+  vowels; or, for someone who read before the app, 20 lines built right or five rounds typed.
+- **New kinds, and what each needs first:**
+  - vowels: 12 consonants held, or vowels begun; the nine first. Tones, digits: reads.
+  - Write: 5 consonants held to trace, 15 from memory.
+  - Typing, its path's next stage: reads, or for the two stages of words, 80% of those words' own
+    consonants and 5 vowels held. Every stage done: the weakest keys.
+  - Build: reads, and a story read or heard. A story with lines missed, again.
+  - The everyday classifiers: 50 words known, or one begun; their Quiz: half of them begun.
+  - Time: 8 of the numbers 1–10 known; Explore first, then Quiz.
+  - New words (ones you've said No to in Vocabulary, most used first), phrases made of your words, words for
+    a story 2 or 3 short, Phrases' topic: each a set of 10 at most, or the topic.
+- **The consonants** are higher up (67, not 50) till you read, and always open on Common.
+- **The order:** each suggestion has an area, and every one already listed from an area puts its others
+  down 12, so the first three aren't all Cards. The day's jitter goes by kind, not by place in the list.
+- **`prefs.tryFrom`** keeps the topic or list a set took the place of, for Carry on.
+- **Show more** under the rows adds three at a time, till there are no more; it folds on leaving Home.
+- Checked headless (`try2_probe.py`, `try2_more.py`, 390 × 664): a new learner, one with 200 words and no
+  letters (no typing, Build or Write offered), one with half the consonants, one who reads with no words,
+  and the made-up profile (19 suggestions); each suggestion of three of them opened, to its page; no
+  script errors. Text size Largest and 1280 × 800 by eye.
+
 ## Resetting what Home shows (2026-12-01)
 
 The user: "Is there a way to clear progress in settings? I think their should be". There was: Settings →
