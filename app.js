@@ -1,6 +1,6 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
-import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL } from './typing.js';
+import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -688,12 +688,21 @@ function gradeItem(key, dir, g, { mode = 'recall', deckId = null, now = Date.now
   day.g = (day.g || 0) + 1;
   if (g > 1) day.ok = (day.ok || 0) + 1;
   if (prev?.last && now - prev.last >= 7 * DAY) { // remembered after a week away (Progress)
-    day.wa = (day.wa || 0) + 1;
-    if (g > 1) day.wok = (day.wok || 0) + 1;
+    day.aw = (day.aw || 0) + 1;
+    if (g > 1) day.awok = (day.awok || 0) + 1;
   }
   if (!prev) {
     day.n = (day.n || 0) + 1;
     if (deckId) (day.nd ||= {})[deckId] = (day.nd?.[deckId] || 0) + 1;
+  }
+  if (key.startsWith('abc:tones:')) { // each tone's answers by day (2026-12-13), for Progress's last 30 days
+    const card = state.cardIndex.get(key)?.card;
+    if (card) {
+      const tone = toneOfTranslit(card.translit);
+      day.tn ||= {};
+      day.tn[tone] = (day.tn[tone] || 0) + 1;
+      if (g > 1) day.tn[`${tone}ok`] = (day.tn[`${tone}ok`] || 0) + 1;
+    }
   }
   saveStore(store);
   return it;
@@ -720,9 +729,11 @@ function endOfStudyDay(ts = Date.now()) {
 // Today's counters in store.daily (g gradings, ok correct, n new items, nd new per deck; rv, due
 // reviews done, until Review's daily maximum went on 2026-10-08). Keeps the last 400 days (60 till
 // 2026-12-01, when Progress's streak and calendar came). Progress's own (bumpDay, noteStudyTime):
-// wa/wok gradings a week or more after the last and those right, v Vocabulary answers, qt/qtok and
-// qc/qcok Time's and Classifiers' quiz answers and those right, w/wok Write's checks, sr stories read,
-// t seconds by part ({ cards, vocab, stories, quiz, write, other }).
+// aw/awok gradings a week or more after the last and those right, v Vocabulary answers, qt/qtok and
+// qc/qcok Time's and Classifiers' quiz answers and those right, wr/wrok Write's checks (wa, w and
+// one wok for the two of them till 2026-12-13: dayAway, dayWrite), sr stories read,
+// t seconds by part ({ cards, vocab, stories, quiz, write, other }), tn the Tones flashcards' answers by
+// tone and those right ({ low, lowok, … }, from 2026-12-13).
 function dayLog(store, now = Date.now()) {
   store.daily ||= {};
   const key = dayKey(now);
@@ -3735,7 +3746,7 @@ async function checkWrite() {
       : { pass: false, text: 'Needs the handwriting model: try online' };
     els.writeFeedback.dataset.score = JSON.stringify(r.detail || {}); // for tuning
     write.result = { pass: r.pass, missed: new Uint8Array(WRITE_N * WRITE_N) };
-    bumpDay('w', r.pass); // Progress
+    bumpDay('wr', r.pass); // Progress
     els.writeFeedback.className = 'write-feedback ' + (r.pass ? 'good' : 'bad');
     els.writeFeedback.textContent = r.text;
     drawWritePad();
@@ -3787,7 +3798,7 @@ async function checkWrite() {
     text = pass ? '✓ Well done' : missed && off ? `Trace the ${red} parts; keep to the letter` : missed ? `Trace the ${red} parts too` : 'Keep your line on the letter';
   }
   write.result = { pass, missed: score.missed, on: score.on, cov: score.cov, f1: score.f1 };
-  bumpDay('w', pass); // Progress
+  bumpDay('wr', pass); // Progress
   els.writeFeedback.className = 'write-feedback ' + (pass ? 'good' : 'bad');
   els.writeFeedback.textContent = text;
   drawWritePad();
@@ -6881,6 +6892,7 @@ function renderTypingDone() {
 function progressTyping() {
   const t = loadStore().typing;
   const f = typingFacts(t);
+  if (!f.last) return null;
   const p = progressPanel(f.last ? `Typing: ${f.last.cpm} letters a minute` : 'Typing', 'pg-wide');
   pgLink(p.firstChild, () => goTo('typing'));
   const next = typingNextStage(t);
@@ -6920,8 +6932,13 @@ function progressTyping() {
     th.lang = 'th';
     w.append(th);
     p.append(w);
-  } else if (!f.last) p.append(pEl('p', 'pg-note', 'Learn the keys a few at a time, from the 10 most used words.'));
-  return p;
+  }
+  const open = pEl('button', 'pg-btn pg-fold-only', 'Open Typing'); // folded on a phone, its heading isn't a link
+  open.type = 'button';
+  open.addEventListener('click', () => pgGo(() => goTo('typing')));
+  p.append(open);
+  const base = [1, 2, 3, 4].flatMap((r) => rowKeys(r));
+  return pgFold(p, 'typing', { name: 'Typing', line: `${f.last.cpm} letters a minute, ${done} of ${TYPING_STAGES.length} stages done`, n: strengthCounts(base, (ch) => keyStrength(keys[ch])) });
 }
 
 // Typing's keys away from its box: Escape ends a round (at its end, Enter presses the first button, which has the focus).
@@ -12899,8 +12916,13 @@ function progressDays(n, daily = Backup.combinedDaily(loadStore())) { // this de
 }
 // Stories' lines heard (sl) and built (sb) count too (2026-12-01).
 // `ty`/`tyok`: words typed in Typing, and those with no slip (2026-12-09).
-const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
-const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.wok || 0) + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
+// Gradings a week or more after the last, and Write's checks: [how many, how many right]. Till 2026-12-13
+// both kept their right ones as `wok` (wa's, and bumpDay('w')'s), so each had the other's. A day with only
+// one of them is still right; one with both can't be told apart, so it's left out of the shares.
+const dayAway = (d) => [(d.aw || 0) + (d.w ? 0 : d.wa || 0), (d.awok || 0) + (d.w ? 0 : d.wa ? d.wok || 0 : 0)];
+const dayWrite = (d) => [(d.wr || 0) + (d.wa ? 0 : d.w || 0), (d.wrok || 0) + (d.wa ? 0 : d.w ? d.wok || 0 : 0)];
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
 const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
 // A day studied: an answer, a story read, or two minutes on anything but browsing.
 const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
@@ -12969,6 +12991,12 @@ function openTrySet(name, label, keys, kind = 'words') {
   window.scrollTo(0, 0);
 }
 
+// How well a letter is known, 0–3: its best card, on the Alphabet's Cards or in a Thai Script topic, either
+// direction. The Alphabet panel's tiles and Try next both go by it, so their counts agree (2026-12-13).
+const letterStrength = (c, items) => Math.max(...[cardKey(c), `${c.thai}::${c.english}`]
+  .flatMap((k) => ['th-en', 'en-th'].map((dir) => strengthOf(items[itemKeyOf(k, dir)]))));
+const commonConsonants = () => (alphaSets.consonants?.cards || []).filter((c) => !RARE_CONSONANTS.has(c.thai));
+
 // What of the script you can read. A letter is held when its card is young or better (a week's memory or
 // more), on the Alphabet's Cards or in a Thai Script topic, either direction, or its key is in Typing.
 // reads: most of the common consonants and a good part of the vowels; or, for someone who could read
@@ -12976,13 +13004,13 @@ function openTrySet(name, label, keys, kind = 'words') {
 function tryLetters(store) {
   const items = store.items || {};
   const keys = store.typing?.keys || {};
-  const strength = (c) => Math.max(keyStrength(keys[c.thai]), ...[cardKey(c), `${c.thai}::${c.english}`]
-    .flatMap((k) => ['th-en', 'en-th'].map((dir) => strengthOf(items[itemKeyOf(k, dir)]))));
-  const cons = (alphaSets.consonants?.cards || []).filter((c) => !RARE_CONSONANTS.has(c.thai));
+  const strength = (c) => letterStrength(c, items);
+  const held1 = (c) => strength(c) >= 2 || keyStrength(keys[c.thai]) >= 2;
+  const cons = commonConsonants();
   const vowels = alphaSets.vowels?.cards || [];
   const nine = ALPHA_PARTS.vowels.find((p) => p.id === 'nine');
-  const held = (cards) => cards.filter((c) => strength(c) >= 2).length;
-  const heldCons = new Set(cons.filter((c) => strength(c) >= 2).map((c) => c.thai));
+  const held = (cards) => cards.filter(held1).length;
+  const heldCons = new Set(cons.filter(held1).map((c) => c.thai));
   const built = Object.values(Backup.combinedDaily(store)).reduce((a, d) => a + (d.sbok || 0), 0);
   const typed = (store.typing?.rounds || []).length;
   return {
@@ -13020,8 +13048,8 @@ function trySuggestions(known) {
 
   // ----- Cards -----
 
-  // Words you keep missing: those missed in their last few answers (one since got right isn't slipping).
-  const slips = slipList().filter((e) => !e.h || e.h.slice(-4).includes('0'));
+  // Words you keep missing.
+  const slips = slipList();
   if (slips.length >= 3) add('slipping', 'cards', 80 - cardsToday, {
     title: `Practise ${slips.length} slipping words`, why: `You’ve missed ${names(slips.map((e) => e.card))} more than once.`,
     label: 'Practise them', go: () => practiseSlips(slips.map((e) => e.key)),
@@ -13191,7 +13219,7 @@ function trySuggestions(known) {
   // Write: traced while the letters are new, from memory once a good few are held.
   if (letters.heldCons.size >= 5) {
     const memory = letters.heldCons.size >= 15;
-    add('write', 'write', 47 - ((today.w || 0) >= 10 ? 25 : 0), {
+    add('write', 'write', 47 - ((today.w || 0) + (today.wr || 0) >= 10 ? 25 : 0), {
       title: memory ? 'Write consonants from memory' : 'Trace the consonants',
       why: memory ? `You know ${letters.heldCons.size} by sight. Can you draw them?` : 'Writing a letter helps you remember it.',
       label: 'Write', go: () => {
@@ -13387,9 +13415,57 @@ async function renderProgress() {
   const known = progressKnown();
   // Paired by height for a wide screen's two columns: the habit with the chart (which grows to fit),
   // the flashcards with the tones, the slipping words with the Alphabet; the classifiers full width.
-  const panels = [progressTryNext(known), progressHeadline(known), progressHabit(), progressGrowth(known), progressCards(), progressTones(), progressSlips(), progressAlphabet(), progressClassifiers(), progressTyping(), progressMore(known)];
-  box.replaceChildren(...panels.filter(Boolean));
+  // A panel with nothing to show yet is left out (2026-12-13: a new learner had a page of noughts), one
+  // line at the foot saying there's more to come.
+  const habit = progressHabit();
+  const panels = [progressTryNext(known), progressHeadline(known), habit, progressGrowth(known), progressCards(), progressTones(), progressPractice(), progressSlips(), progressAlphabet(), progressClassifiers(), progressTyping(), progressMore(known)].filter(Boolean);
+  if (!habit) panels.push(pEl('p', 'pg-wide pg-to-come', 'Your weeks, words, cards, letters and stories show here as you go.'));
+  // Half-width panels go in twos on a wide screen: one left without its pair takes the row.
+  let half = null;
+  for (const el of panels) {
+    if (!el.classList.contains('pg-wide')) half = half ? null : el;
+    else if (half) { half.classList.add('pg-wide'); half = null; }
+  }
+  if (half) half.classList.add('pg-wide');
+  box.replaceChildren(...panels);
 }
+
+// A long panel that folds on a phone (2026-12-13, offered to the user, who wasn't sure: "I'd like to see
+// how it looks"): its name, a line of how it's going and a thin bar, the rest on a tap. Open ones are kept
+// (prefs.homeOpen). A wide screen has the room, so there it's as it was (mobile.css does the folding).
+// `n`: how many at each strength, for the bar.
+function pgFold(p, id, { name, line, n }) {
+  const body = pEl('div', 'pg-fold-body');
+  body.id = `pg-fold-${id}`;
+  body.append(...[...p.children].slice(1)); // all but its heading
+  const h = pEl('h2', 'pg-title pg-fold-head');
+  const b = pEl('button', 'pg-fold-btn');
+  b.type = 'button';
+  b.setAttribute('aria-controls', body.id);
+  const bar = pEl('span', 'pg-fold-bar');
+  const all = n.reduce((a, x) => a + x, 0) || 1;
+  [3, 2, 1].forEach((s) => { const i = pEl('i', `pg-s${s}`); i.style.width = `${(n[s] / all) * 100}%`; bar.append(i); });
+  const caret = pEl('span', 'pg-fold-caret', '▾');
+  caret.setAttribute('aria-hidden', 'true');
+  b.append(pEl('span', 'pg-fold-name', name), caret, pEl('span', 'pg-fold-line', line), bar);
+  const paint = (open) => {
+    p.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', String(open));
+  };
+  b.addEventListener('click', () => {
+    const open = !p.classList.contains('open');
+    setPreferences({ homeOpen: { ...getPreferences().homeOpen, [id]: open } });
+    paint(open);
+  });
+  h.append(b);
+  p.classList.add('pg-fold');
+  p.prepend(h);
+  p.append(body);
+  paint(!!getPreferences().homeOpen?.[id]);
+  return p;
+}
+// How many of the cards at each strength: [not yet, learning, young, solid].
+const strengthCounts = (cards, of) => cards.reduce((n, c) => { n[of(c)] += 1; return n; }, [0, 0, 0, 0]);
 
 // How much everyday Thai your words make up: each word's share of the words in the subtitles
 // (frequency.json's counts), summed over those you know.
@@ -13408,11 +13484,20 @@ function progressHeadline(known) {
   let mine = 0;
   f.words.forEach((w, i) => { if (known.has(w)) mine += f.counts[i]; });
   const cover = mine / f.total;
+  if (!n) { // none yet: what it's for, not a big 0% (2026-12-13)
+    let first = 0;
+    for (let i = 0; i < Math.min(25, f.words.length); i++) first += f.counts[i];
+    const b = pEl('button', 'pg-btn pg-fill', 'Mark words you know');
+    b.type = 'button';
+    b.addEventListener('click', () => goTo('vocab'));
+    text.append(pEl('h2', 'pg-title', 'How much everyday Thai do you know?'),
+      pEl('p', 'pg-lead', `Just 25 words make up ${Math.round(first / f.total * 100)} of every 100 said in Thai films and TV. Mark the ones you know, and your share shows here.`), b);
+    p.append(text, progressHundred(0, first / f.total));
+    return p;
+  }
   const big = pEl('div', 'pg-big', `${Math.round(cover * 100)}%`);
   big.append(pEl('small', '', 'of everyday Thai'));
-  const lead = n
-    ? `Your ${plural(n, 'word')} make up ${Math.round(cover * 100)} of every 100 words said in Thai films and TV.`
-    : 'Mark the words you know in Vocabulary, and this is how much of everyday Thai they make up.';
+  const lead = `Your ${plural(n, 'word')} make up ${Math.round(cover * 100)} of every 100 words said in Thai films and TV.`;
   // The third fact is what this week added (2026-12-02); it was "77% at 500 words", the most used words'
   // share, and the chart under it their curve with you on it, which the user found confusing: "who
   // cares what 499 of the best words to know would mean". Words known over time is the Words known panel.
@@ -13429,9 +13514,28 @@ function progressHeadline(known) {
   let add = 0;
   let taken = 0;
   for (let i = 0; i < f.words.length && taken < 25; i++) if (!known.has(f.words[i])) { add += f.counts[i]; taken += 1; }
-  text.append(big, pEl('p', 'pg-lead', lead), facts, go);
+  const next = progressMilestone(known, mine);
+  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(next ? [pEl('p', 'pg-note pg-milestone', next)] : []), go);
   p.append(text, progressHundred(cover, add / f.total));
   return p;
+}
+
+// What's next (2026-12-13): how many more of the most used words take you to the next 5%, or the next 1%
+// where that's over 100 words away. Where it is, with no date on it: no pressure (the user's call on Try next).
+function progressMilestone(known, mine) {
+  const f = vocabFreq;
+  const now = Math.round(mine / f.total * 100);
+  const wordsTo = (pct) => {
+    let sum = mine;
+    let n = 0;
+    for (let i = 0; i < f.words.length && sum / f.total * 100 < pct; i++) if (!known.has(f.words[i])) { sum += f.counts[i]; n += 1; }
+    return sum / f.total * 100 >= pct ? n : Infinity;
+  };
+  for (const pct of [Math.floor(now / 5) * 5 + 5, now + 1]) {
+    const n = wordsTo(pct);
+    if (n <= 100 || (pct === now + 1 && n < Infinity)) return `The next ${n === 1 ? 'common word takes' : `${fmtCount(n)} common words take`} you to ${pct}%.`;
+  }
+  return '';
 }
 
 // Every 100 words said in Thai films and TV as 100 squares (2026-12-02, in place of the most used words'
@@ -13459,6 +13563,7 @@ function progressHundred(cover, add) {
 
 // The habit: the streak, 12 weeks of days, this week against last, where the time went.
 function progressHabit() {
+  if (!progressDays(400).some(({ d }) => dayScore(d) > 0)) return null; // nothing studied yet
   // The week first, the streak a quiet line under it (2026-12-01, the user's call with Try next: no
   // pressure to keep a run going; it was the heading, "18 days in a row", and a big 18).
   const { now, best } = progressStreaks();
@@ -13476,16 +13581,46 @@ function progressHabit() {
   const dows = pEl('div', 'pg-cal-days');
   for (const t of ['M', '', 'W', '', 'F', '', 'S']) dows.append(pEl('span', '', t));
   const grid = pEl('div', 'pg-cal-grid');
-  cells.forEach(({ ts, d }, i) => {
-    const c = pEl('i', `pg-l${level(dayScore(d))}${i === cells.length - 1 ? ' today' : ''}`);
+  // A day's own figures on a line under the calendar, today's till another is tapped (2026-12-13: they
+  // were only each square's title, which a phone never shows). ← → ↑ ↓ move through them too.
+  const dayLine = pEl('p', 'pg-cal-day');
+  dayLine.setAttribute('aria-live', 'polite');
+  const dayText = (i) => {
+    const { ts, d } = cells[i];
     const a = dayAnswers(d);
     const mins = Math.round(daySeconds(d) / 60);
-    c.title = `${new Date(ts - DAY_ROLLOVER_HOURS * HOUR).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}: ${a || mins || d.sr ? [a && plural(a, 'answer'), mins && `${mins} min`, d.sr && plural(d.sr, 'story')].filter(Boolean).join(', ') : 'nothing'}`;
+    const when = new Date(ts - DAY_ROLLOVER_HOURS * HOUR).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const what = [a && plural(a, 'answer'), mins && `${fmtCount(mins)} min`, d.sr && plural(d.sr, 'story')].filter(Boolean).join(', ') || (i === cells.length - 1 ? 'nothing yet' : 'nothing');
+    return [i === cells.length - 1 ? 'Today' : when, what];
+  };
+  let picked = cells.length - 1;
+  const pickDay = (i) => {
+    grid.children[picked]?.classList.remove('picked');
+    picked = Math.min(Math.max(i, 0), cells.length - 1);
+    if (picked !== cells.length - 1) grid.children[picked].classList.add('picked'); // today has its outline
+    const [when, what] = dayText(picked);
+    dayLine.replaceChildren(pEl('b', '', when), ` ${what}`);
+  };
+  cells.forEach(({ d }, i) => {
+    const c = pEl('i', `pg-l${level(dayScore(d))}${i === cells.length - 1 ? ' today' : ''}`);
+    c.title = dayText(i).join(': ');
     grid.append(c);
   });
+  grid.tabIndex = 0;
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'The last 12 weeks, a square a day. Arrow keys show each day.');
+  grid.addEventListener('click', (e) => { const c = e.target.closest('i'); if (c) pickDay([...grid.children].indexOf(c)); });
+  grid.addEventListener('keydown', (e) => {
+    const by = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    e.stopPropagation();
+    pickDay(picked + by);
+  });
+  pickDay(picked);
   cal.append(dows, grid);
   const legend = pEl('div', 'pg-legend');
-  legend.append('Less', ...[0, 1, 2, 3, 4].map((l) => pEl('i', `pg-l${l}`)), 'More');
+  legend.append(dayLine, 'Less', ...[0, 1, 2, 3, 4].map((l) => pEl('i', `pg-l${l}`)), 'More');
   // This week (the last 7 days) against the 7 before.
   const two = progressDays(14);
   const sum = (arr, fn) => arr.reduce((a, { d }) => a + fn(d), 0);
@@ -13528,11 +13663,8 @@ function progressHabit() {
 // Words known over time: the last 12 weeks (or since the first), each word on the day it became known.
 function progressGrowth(known) {
   const times = [...known.values()].filter(Boolean).sort((a, b) => a - b);
+  if (!known.size) return null;
   const p = progressPanel('Words known');
-  if (!known.size) {
-    p.append(pEl('p', 'pg-note', 'Mark words you know in Vocabulary, or learn them on Cards, and they climb here.'));
-    return p;
-  }
   const start = Math.max(Date.now() - (PROGRESS_DAYS - 1) * DAY, Math.min(times[0] || Date.now(), Date.now() - 13 * DAY));
   const days = Math.round((Date.now() - start) / DAY) + 1;
   const counts = [];
@@ -13570,43 +13702,82 @@ function progressGrowth(known) {
 }
 
 // Flashcards by how well they're held (the meaning's item): new (in your lists, not started), learning
-// (under a week), young (1–3 weeks), solid (3 weeks or more); and how they've gone.
+// (under a week), young (1–3 weeks), solid (3 weeks or more); and how they've gone. Words and phrases a
+// bar each, and not the Alphabet's cards, which the total had in it (its letters and tone syllables have
+// panels of their own); then both directions: those you understand (Thai → English solid) and those you
+// could say (English → Thai solid), which nothing here showed (all 2026-12-13, the user: "love all of it").
 function progressCards() {
   const store = loadStore();
   const items = store.items || {};
-  const n = [0, 0, 0, 0];
-  for (const [ik, it] of Object.entries(items)) if (ik.endsWith('##th-en')) n[strengthOf(it)] += 1;
-  const listed = new Set((store.lists || []).flatMap((l) => l.words || []));
-  for (const k of listed) if (!items[itemKeyOf(k, 'th-en')]) n[0] += 1;
-  const total = n.reduce((a, b) => a + b, 0);
-  const p = progressPanel(total ? `Cards: ${fmtCount(n[3])} solid of ${fmtCount(total)}` : 'Cards');
-  pgLink(p.firstChild, () => setView('flashcards', { section: 'words' })); // Words' Flashcards, on the list or topic last on
-  if (!total) {
-    p.append(pEl('p', 'pg-note', 'Cards you go through show here, by how well you remember them.'));
-    return p;
+  const phrase = (key) => isPhraseCard(state.cardIndex.get(key).card);
+  const n = { words: [0, 0, 0, 0], phrases: [0, 0, 0, 0] };
+  const both = { 'th-en': 0, 'en-th': 0 };
+  const seen = new Set();
+  for (const [ik, it] of Object.entries(items)) {
+    const [key, dir] = ik.split('##');
+    if (key.startsWith('abc:') || !state.cardIndex.has(key)) continue;
+    if (strengthOf(it) === 3 && dir in both) both[dir] += 1;
+    if (dir !== 'th-en') continue;
+    seen.add(key);
+    n[phrase(key) ? 'phrases' : 'words'][strengthOf(it)] += 1;
   }
+  const listed = new Set((store.lists || []).flatMap((l) => l.words || []));
+  for (const k of listed) if (!seen.has(k) && state.cardIndex.has(k)) n[phrase(k) ? 'phrases' : 'words'][0] += 1;
+  const sumOf = (arr) => arr.reduce((a, b) => a + b, 0);
+  const total = sumOf(n.words) + sumOf(n.phrases);
+  if (!total && !both['en-th']) return null;
+  const p = progressPanel(`Cards: ${fmtCount(n.words[3] + n.phrases[3])} solid of ${fmtCount(total)}`);
+  pgLink(p.firstChild, () => setView('flashcards', { section: 'words' })); // Words' Flashcards, on the list or topic last on
   const names = [['New', 'pg-s0', ''], ['Learning', 'pg-s1', ' (under a week)'], ['Young', 'pg-s2', ' (1–3 weeks)'], ['Solid', 'pg-s3', ' (3 weeks +)']];
-  const bar = pEl('div', 'pg-stack');
+  for (const [kind, label] of [['words', 'Words'], ['phrases', 'Phrases']]) {
+    const of = sumOf(n[kind]);
+    if (!of) continue;
+    const h = pEl('h3', 'pg-sub');
+    h.append(pEl('b', '', label), ` \u00b7 ${fmtCount(n[kind][3])} of ${fmtCount(of)} solid`);
+    pgLink(h, () => setView('flashcards', { section: kind }));
+    const bar = pEl('div', 'pg-stack');
+    names.forEach(([name, cls], i) => {
+      if (!n[kind][i]) return;
+      const seg = pEl('div', cls, n[kind][i] / of > 0.07 ? fmtCount(n[kind][i]) : '');
+      seg.style.width = `${(n[kind][i] / of) * 100}%`;
+      seg.title = `${name}: ${fmtCount(n[kind][i])}`;
+      bar.append(seg);
+    });
+    p.append(h, bar);
+  }
   const keys = pEl('div', 'pg-keys');
   names.forEach(([label, cls, more], i) => {
-    if (!n[i]) return;
-    const seg = pEl('div', cls, n[i] / total > 0.07 ? fmtCount(n[i]) : '');
-    seg.style.width = `${(n[i] / total) * 100}%`;
-    seg.title = `${label}: ${fmtCount(n[i])}`;
-    bar.append(seg);
+    if (!n.words[i] && !n.phrases[i]) return;
     const k = pEl('span', '', `${label}${more}`);
     k.prepend(pEl('i', cls));
     keys.append(k);
   });
+  // Both ways, on one scale.
+  const ways = pEl('div', 'pg-ways');
+  ways.append(pEl('h3', 'pg-sub', ''));
+  ways.firstChild.append(pEl('b', '', 'Both ways'), ' \u00b7 how many are solid');
+  const most = Math.max(both['th-en'], both['en-th'], 1);
+  for (const [dir, name, way] of [['th-en', 'Understand', 'Thai → English'], ['en-th', 'Say', 'English → Thai']]) {
+    const row = pEl('div', 'pg-way');
+    const label = pEl('span', 'pg-way-name', name);
+    label.append(pEl('small', '', way));
+    const track = pEl('span', 'pg-bar');
+    const fill = pEl('i', 'pg-s3');
+    fill.style.width = `${(both[dir] / most) * 100}%`;
+    track.append(fill);
+    row.append(label, track, pEl('b', '', fmtCount(both[dir])));
+    ways.append(row);
+  }
   const month = progressDays(30);
   const s = (f) => month.reduce((a, { d }) => a + (d[f] || 0), 0);
+  const away = month.map(({ d }) => dayAway(d)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
   const studied = month.filter(({ d }) => daySeconds(d)).length;
   const mins = studied ? Math.round(month.reduce((a, { d }) => a + daySeconds(d), 0) / 60 / studied) : null;
   const week = pEl('div', 'pg-week');
   week.append(pgFact(s('g') ? `${pctOf(s('ok'), s('g'))}%` : '–', 'right, 30 days'),
-    pgFact(s('wa') >= 5 ? `${pctOf(s('wok'), s('wa'))}%` : '–', 'remembered after a week away'),
+    pgFact(away[0] >= 5 ? `${pctOf(away[1], away[0])}%` : '–', 'remembered after a week away'),
     pgFact(mins == null ? '–' : `${mins} min`, 'a day, on average'));
-  p.append(bar, keys, week);
+  p.append(keys, ways, week);
   return p;
 }
 
@@ -13628,16 +13799,14 @@ function slipList() {
     byKey.set(key, e);
   }
   const slipping = (e) => (e.h ? (e.h.slice(-4).match(/0/g) || []).length : 1);
-  return [...byKey.values()].filter((e) => e.lapses >= 2)
+  // One got right in all its last 4 answers isn't slipping any more (2026-12-13).
+  return [...byKey.values()].filter((e) => e.lapses >= 2 && slipping(e))
     .sort((a, b) => slipping(b) - slipping(a) || b.lapses - a.lapses || b.last - a.last).slice(0, 6);
 }
 function progressSlips() {
   const list = slipList();
+  if (!list.length) return null;
   const p = progressPanel('Words that keep slipping');
-  if (!list.length) {
-    p.append(pEl('p', 'pg-note', 'None yet: words you miss on Cards more than once show here.'));
-    return p;
-  }
   for (const e of list) {
     const row = pEl('button', 'pg-slip');
     row.type = 'button';
@@ -13667,15 +13836,18 @@ function practiseSlips(keys) {
 // The Alphabet's letters, each tinted by how well it's held (its meaning's item).
 function progressAlphabet() {
   const items = loadStore().items || {};
-  const tint = (c) => strengthOf(items[itemKeyOf(cardKey(c), 'th-en')]);
+  const tint = (c) => letterStrength(c, items);
   const cons = alphaSets.consonants?.cards || [];
   const vowels = alphaSets.vowels?.cards || [];
+  if (![...cons, ...vowels].some(tint)) return null;
+  const common = commonConsonants(); // counted without the 9 rare and obsolete, as Try next does (2026-12-13)
+  const solidOf = (cards) => cards.filter((c) => tint(c) === 3).length;
   // One card, a line over each grid with its count (2026-12-01, the user: the vowels had "no summary
   // text"; one card still, so it keeps its place beside the slipping words on a wide screen).
   const p = progressPanel('Alphabet');
-  const sub = (name, cards) => {
+  const sub = (name, cards, what = '') => {
     const h = pEl('h3', 'pg-sub');
-    h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(cards.filter((c) => tint(c) === 3).length)} of ${cards.length} solid`);
+    h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(solidOf(cards))} of ${cards.length}${what} solid`);
     // The Alphabet on that set, on whichever of its pages you were last on.
     return pgLink(h, () => { setAlphaSet(name.toLowerCase()); goTo('alphabet'); });
   };
@@ -13693,14 +13865,19 @@ function progressAlphabet() {
   };
   const keys = pEl('div', 'pg-keys');
   ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
-  p.append(sub('Consonants', cons), grid(cons, 'pg-cons'), sub('Vowels', vowels), grid(vowels, 'pg-vowels'), keys);
-  return p;
+  p.append(sub('Consonants', common, ' common'), grid(cons, 'pg-cons'), sub('Vowels', vowels), grid(vowels, 'pg-vowels'), keys);
+  return pgFold(p, 'alphabet', { name: 'Alphabet', line: `${fmtCount(solidOf(common))} of ${common.length} consonants and ${fmtCount(solidOf(vowels))} of ${vowels.length} vowels solid`,
+    n: strengthCounts([...common, ...vowels], tint) });
 }
 
 // Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways;
 // every wrong answer, not just lapses, since 2026-12-07).
-// Each tone's answers on the Tones flashcards: [{ tone, label, reps, miss, rate }] (rate null with none).
+// Each tone's answers on the Tones flashcards: [{ tone, label, reps, miss, rate, ever, recent }] (rates null
+// with none). `rate` is the last 30 days' once there's enough of them (kept by day from 2026-12-13: dayLog's
+// tn), so getting better shows; till then, and always in `ever`, every answer's. `recent`: which it is, the
+// same for all five, so they can be compared.
 const TONE_LABELS = [['mid', 'Mid'], ['low', 'Low'], ['falling', 'Falling'], ['high', 'High'], ['rising', 'Rising']];
+const TONE_RECENT = 8; // a tone's answers in 30 days, for its share to mean something
 function toneRates(items = loadStore().items || {}) {
   addToneDrill();
   const by = Object.fromEntries(TONE_LABELS.map(([t]) => [t, { reps: 0, miss: 0 }]));
@@ -13714,7 +13891,13 @@ function toneRates(items = loadStore().items || {}) {
       t.miss += itemMisses(it);
     }
   }
-  return TONE_LABELS.map(([tone, label]) => ({ tone, label, ...by[tone], rate: by[tone].reps ? Math.max(0, 1 - by[tone].miss / by[tone].reps) : null }));
+  const month = progressDays(30);
+  const sum = (f) => month.reduce((a, { d }) => a + (d.tn?.[f] || 0), 0);
+  const recent = TONE_LABELS.every(([t]) => sum(t) >= TONE_RECENT);
+  return TONE_LABELS.map(([tone, label]) => {
+    const ever = by[tone].reps ? Math.max(0, 1 - by[tone].miss / by[tone].reps) : null;
+    return { tone, label, ...by[tone], ever, recent, rate: recent ? sum(`${tone}ok`) / sum(tone) : ever };
+  });
 }
 function progressTones() {
   const TONES = TONE_LABELS;
@@ -13724,12 +13907,12 @@ function progressTones() {
   const rated = TONES.filter(([t]) => by[t].reps >= 10);
   const weakest = rated.sort((a, b) => rate(by[a[0]]) - rate(by[b[0]]))[0];
   const gap = weakest && rated.length > 1 ? rate(by[rated[1][0]]) - rate(by[weakest[0]]) : 0;
+  if (!TONES.some(([t]) => by[t].reps)) return null;
+  const recent = rates[0].recent;
   const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
   pgLink(p.firstChild, () => openAlphaCards('tones'));
-  if (!TONES.some(([t]) => by[t].reps)) {
-    p.append(pEl('p', 'pg-note', 'Go through the Alphabet’s Tones on Cards, and how well you know each tone shows here.'));
-    return p;
-  }
+  const rows = pEl('div', 'pg-tones');
+  p.append(rows);
   for (const [t, label] of TONES) {
     const r = rate(by[t]);
     const row = pEl('div', 'pg-tone');
@@ -13740,24 +13923,58 @@ function progressTones() {
     fill.style.width = `${r == null ? 0 : Math.round(r * 100)}%`;
     fill.style.background = `var(--tone-${t})`;
     bar.append(fill);
+    if (recent && by[t].ever != null) { // a line where it stands over every answer
+      const mark = pEl('i', 'pg-bar-mark');
+      mark.style.left = `${Math.round(by[t].ever * 100)}%`;
+      bar.append(mark);
+    }
     row.append(name, bar, pEl('b', '', r == null ? '–' : `${Math.round(r * 100)}%`));
-    p.append(row);
+    rows.append(row);
   }
-  p.append(pEl('p', 'pg-note', 'How often you got each tone right on the Alphabet’s Tones flashcards.'));
+  p.append(pEl('p', 'pg-note', recent ? 'How often you got each tone right on the Tones flashcards in the last 30 days. The line marks all time.' : 'How often you got each tone right on the Alphabet’s Tones flashcards.'));
   return p;
 }
 
 // Stories you could read now (every word known, or all but one: Vocabulary's Ready), stories read, and
 // classifiers solid on Flashcards.
 
-// This week's lines heard and built as rows of Stories read, each to its page (2026-12-02; they were a
-// note on the end of its line, "; 12 lines heard, 3 built this week").
-function linesRows() {
-  const week = progressDays(7);
-  const heard = week.reduce((a, { d }) => a + (d.sl || 0), 0);
-  const built = week.reduce((a, { d }) => a + (d.sb || 0), 0);
-  return [heard && ['Listen', `${plural(heard, 'line')} heard this week`, () => pgGo(() => goStoryPage('listen'))],
-    built && ['Build', `${plural(built, 'line')} built this week`, () => pgGo(() => goStoryPage('build'))]].filter(Boolean);
+// Listening to and building stories' lines, the time, and writing: how often each went right in the last 30
+// days, and the change from the 30 before (2026-12-13: the answers were kept but shown nowhere; Classifiers'
+// Quiz and Typing have it on their own panels). Only those practised; a row opens its page.
+const PRACTICE_MIN = 5; // answers for a share, and 20 each side for a change
+function progressPractice() {
+  const days = progressDays(60);
+  const write1 = { wr: 0, wrok: 1 };
+  const sum = (arr, f) => arr.reduce((a, { d }) => a + (f in write1 ? dayWrite(d)[write1[f]] : d[f] || 0), 0);
+  const [prev, cur] = [days.slice(0, 30), days.slice(30)];
+  const quizTime = () => { setPreferences({ timePage: 'quiz' }); goTo('time'); };
+  const write = () => { setPreferences({ alphaPage: 'write' }); goTo('alphabet'); };
+  const rows = [['sl', 'Listen', 'line', () => goStoryPage('listen')], ['sb', 'Build', 'line', () => goStoryPage('build')],
+    ['qt', 'Time', 'answer', quizTime], ['wr', 'Write', 'letter', write]]
+    .map(([f, name, unit, go]) => ({ f, name, unit, go, n: sum(cur, f), ok: sum(cur, `${f}ok`), n0: sum(prev, f), ok0: sum(prev, `${f}ok`) })).filter((r) => r.n);
+  if (!rows.length) return null;
+  const p = progressPanel('Practice, last 30 days', 'pg-wide');
+  const list = pEl('div', 'pg-prac-rows');
+  for (const r of rows) {
+    const b = pEl('button', 'pg-prac');
+    b.type = 'button';
+    const name = pEl('span', 'pg-way-name', r.name);
+    name.append(pEl('small', '', plural(r.n, r.unit)));
+    const enough = r.n >= PRACTICE_MIN;
+    const bar = pEl('span', 'pg-bar');
+    const fill = pEl('i', 'pg-s3');
+    fill.style.width = enough ? `${pctOf(r.ok, r.n)}%` : '0';
+    bar.append(fill);
+    const val = pEl('span', 'pg-prac-val');
+    val.append(pEl('b', '', enough ? `${pctOf(r.ok, r.n)}%` : '–'));
+    const change = r.n >= 20 && r.n0 >= 20 && pgChange(pctOf(r.ok, r.n) - pctOf(r.ok0, r.n0), '%');
+    if (change) val.append(change);
+    b.append(name, bar, val, pEl('span', 'pg-link-chev', '\u203a'));
+    b.addEventListener('click', () => pgGo(r.go));
+    list.append(b);
+  }
+  p.append(list, pEl('p', 'pg-note', rows.some((r) => r.n >= 20 && r.n0 >= 20) ? 'How often you got each right, and the change from the 30 days before.' : 'How often you got each right.'));
+  return p;
 }
 
 // Classifiers, a card of their own (2026-12-07, the user: "the classifiers section is important enough
@@ -13769,6 +13986,7 @@ function progressClassifiers() {
   const items = loadStore().items || {};
   const tint = (c) => strengthOf(items[itemKeyOf(c.card, 'th-en')]);
   const solid = (cs) => cs.filter((c) => tint(c) === 3).length;
+  if (!clfs.some(tint) && !progressDays(400).some(({ d }) => d.qc)) return null;
   const everyday = clfs.filter((c) => c.tier === 1);
   const rest = clfs.filter((c) => c.tier !== 1);
   const p = progressPanel(`Classifiers: ${fmtCount(solid(clfs))} solid of ${fmtCount(clfs.length)}`, 'pg-wide');
@@ -13807,7 +14025,7 @@ function progressClassifiers() {
   facts.append(pgFact(fmtCount(started), 'started on Cards'),
     pgFact(qc ? `${pctOf(qcok, qc)}%` : '–', qc ? 'right on Quiz, 30 days' : 'Quiz: not tried yet'));
   p.append(sub('Everyday', everyday, () => goClfPage('list')), g, sub('The rest', rest, () => goClfPage('list')), bar, keys, facts);
-  return p;
+  return pgFold(p, 'classifiers', { name: 'Classifiers', line: `${fmtCount(solid(everyday))} of the ${everyday.length} everyday ones solid, ${fmtCount(solid(clfs))} of all ${fmtCount(clfs.length)}`, n: strengthCounts(everyday, tint) });
 }
 
 function progressMore(known) {
@@ -13833,20 +14051,23 @@ function progressMore(known) {
     return c;
   };
   const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
-  const ready = vocabStorySets(knownMapNow).ready;
+  // Not those read already, nor turned down in Vocabulary (2026-12-13), as Try next's.
+  const { storiesRead = {}, storyChoices: choices = {} } = loadStore();
+  const ready = vocabStorySets(knownMapNow).ready.filter((x) => !storiesRead[x.story.id] && choices[x.story.id] !== 0);
   const openStory = (d) => (btn) => showStoryPop(btn, d);
   const read = Object.entries(loadStore().storiesRead || {}).map(([id, ts]) => ({ d: storyById(id), ts })).filter((r) => r.d).sort((a, b) => b.ts - a.ts);
+  if (!ready.length && !read.length) return null;
   const weekAgo = Date.now() - 7 * DAY;
   const when = (ts) => {
     const days = Math.round((endOfStudyDay() - endOfStudyDay(ts)) / DAY);
     return days === 0 ? 'today' : days === 1 ? 'yesterday' : days < 7 ? new Date(ts).toLocaleDateString('en-GB', { weekday: 'short' }) : new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   };
   p.append(
-    col('Stories you can read now', fmtCount(ready.length), 'every word known, or all but one',
+    col('Stories you can read next', fmtCount(ready.length), 'not read yet; every word known, or all but one',
       ready.slice(0, 3).map((s) => [s.story.name, s.story.group || '', openStory(s.story)]),
       () => { goTo('vocab'); openVocabStories('ready'); }), // Vocabulary's list of them
-    col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : linesRows().length ? 'none to the end yet' : 'read one to its end, aloud or by eye',
-      [...read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)]), ...linesRows()], () => goStoryPage('read')),
+    col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : 'read one to its end, aloud or by eye',
+      read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)]), () => goStoryPage('read')),
   );
   return p;
 }

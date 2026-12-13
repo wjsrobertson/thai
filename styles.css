@@ -3742,6 +3742,10 @@ html.dialog-kb .modal.confirm-modal {
 .pg-l2 { background: color-mix(in srgb, var(--good) 55%, var(--panel-2)); }
 .pg-l3 { background: color-mix(in srgb, var(--good) 80%, var(--panel-2)); }
 .pg-l4 { background: var(--good); }
+.pg-cal-grid { cursor: pointer; }
+.pg-cal-grid i.picked { outline: 2px solid var(--accent); outline-offset: -1px; }
+.pg-cal-day { flex: 1; min-width: 0; margin: 0 8px 0 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.3; } /* the day tapped */
+.pg-cal-day b { margin-right: 4px; color: var(--ink); }
 .pg-legend { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 8px; color: var(--muted); font-size: 12px; }
 .pg-legend i { width: 12px; height: 12px; border-radius: 3px; }
 .pg-week { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
@@ -3795,11 +3799,32 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles .pg-s2 { background: color-mix(in srgb, var(--hard) 26%, var(--panel)); border-color: var(--hard); }
 .pg-tiles .pg-s3 { background: color-mix(in srgb, var(--good) 26%, var(--panel)); border-color: var(--good); }
 /* The tones: a bar each, in its colour. */
+.pg-tones { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; } /* the panel's height, beside Cards' */
 .pg-tone { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 8px 0; }
 .pg-tone-name { font-weight: 600; }
-.pg-bar { height: 12px; overflow: hidden; background: var(--panel-2); border-radius: 6px; }
+.pg-bar { position: relative; height: 12px; overflow: hidden; background: var(--panel-2); border-radius: 6px; }
 .pg-bar i { display: block; height: 100%; border-radius: 6px; }
 .pg-tone b { text-align: right; font-variant-numeric: tabular-nums; }
+/* Over every answer, a line on the last 30 days' bar (2026-12-13). */
+.pg-bar .pg-bar-mark { position: absolute; top: 0; width: 3px; margin-left: -1px; background: var(--ink); border-radius: 0; box-shadow: 0 0 0 1px var(--panel); }
+/* Understand and Say on Cards, and Practice's rows (2026-12-13): a name with what it is under it, a bar, the figure. */
+.pg-ways { margin-top: 16px; }
+.pg-way { display: grid; grid-template-columns: 8em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 8px 0; font-size: calc(15px * var(--fs, 1)); }
+.pg-way > b { text-align: right; font-variant-numeric: tabular-nums; }
+.pg-way-name { font-weight: 600; line-height: 1.25; }
+.pg-way-name small { display: block; color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-weight: 400; white-space: nowrap; }
+.pg-prac-rows { display: grid; column-gap: 28px; }
+@media (min-width: 900px) { .pg-prac-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pg-prac { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--ink); font-size: calc(15px * var(--fs, 1)); text-align: left; cursor: pointer; }
+@media (hover: hover) { .pg-prac:hover { background: var(--panel-2); } }
+.pg-prac-val { min-width: 3em; font-variant-numeric: tabular-nums; text-align: right; }
+.pg-prac-val > span { display: block; margin: 0; }
+.pg-prac .pg-link-chev { margin: 0; padding: 0; }
+.pg-to-come { margin: 4px 0 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-align: center; }
+.pg-milestone { color: var(--ink); }
+/* A panel that folds on a phone (pgFold): here, a wide screen, its own heading and all of it. */
+.pg-fold-head, .pg-fold-only { display: none; }
+.pg-fold-body { display: flex; flex-direction: column; }
 /* Stories and classifiers: three columns that wrap. */
 .pg-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 18px; }
 .pg-mini > b { display: block; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -3973,7 +3998,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .topbar { border-bottom: 2px solid var(--ink); }
 :root[data-theme="eink"] :is(.modal-panel, .toast) { border: 2px solid var(--ink); }
 /* Controls: a 2px edge. */
-:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-link, .pg-slip, .ps-word, .home-link, [class*="close"]) { border-width: 2px; }
+:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-link, .pg-slip, .pg-prac, .pg-fold-btn, .ps-word, .home-link, [class*="close"]) { border-width: 2px; }
 /* Faded things (a used answer, an obsolete letter, a disabled button): a fade is a grey, which the
    fast modes drop; dotted instead, the text left readable. */
 :root[data-theme="eink"] :is(.learn-pill.dimmed, .dict-letter:disabled, .sp-next:disabled, .reading-entry.unsaved .reading-item-main, .wordtable tbody tr.row-removed td) { opacity: 1; color: var(--muted); border-style: dotted; }
@@ -4081,6 +4106,11 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .pg-dots i { width: 10px; height: 10px; }
 :root[data-theme="eink"] .pg-dots i.x { background: var(--bg); border: 2px solid var(--ink); }
 /* The tones' bars: one black bar each (the names say which). */
+:root[data-theme="eink"] .pg-fold-bar { border: 1.5px solid var(--ink); background: var(--bg); }
+:root[data-theme="eink"] .pg-fold-bar .pg-s3 { background: var(--ink); }
+:root[data-theme="eink"] .pg-fold-bar .pg-s2 { background: var(--eink-hatch); }
+:root[data-theme="eink"] .pg-fold-bar .pg-s1 { background: none; }
+:root[data-theme="eink"] .pg-cal-grid i.picked { outline: 3px solid var(--ink); }
 :root[data-theme="eink"] .pg-bar { border: 1.5px solid var(--ink); background: var(--bg); }
 
 /* Vocabulary's bands: known black, not known hatched. Deck rows' bars, black in an outline. */
@@ -4111,6 +4141,8 @@ html.dialog-kb .modal.confirm-modal {
 .ty-nowrap { white-space: nowrap; }
 .pg-title .ty-h-note { margin-left: 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
 .ty-layer { align-self: flex-start; margin-bottom: 12px; }
+.pg-panel .ty-layer { margin-top: 16px; }
+.pg-panel .ty-keys { grid-template-columns: minmax(0, 1fr); } /* its rows as wide as the panel, not past its edge (2026-12-13) */
 /* Keys (2026-12-10): the keyboard as a grid of keys to tap, as the Alphabet's letters are. */
 .ty-keys-page { display: flex; flex-direction: column; max-width: 640px; margin: 0 auto; }
 .ty-keys-page .ty-layer { align-self: center; }

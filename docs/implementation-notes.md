@@ -4569,6 +4569,42 @@ user knows... no use suggesting typing if they can't read letters at all".
   and the made-up profile (19 suggestions); each suggestion of three of them opened, to its page; no
   script errors. Text size Largest and 1280 × 800 by eye.
 
+## Home reviewed: mistakes, gaps and folds (2026-12-13)
+
+The user asked for gaps and improvements, then of the list: "love all of it. not sure about folding the
+panels, but... I'd like to see how it looks".
+
+- **Mistakes:**
+  - Cards' total counted the Alphabet's letters and tone syllables (`abc:` items). Not now.
+  - Stories you can read *next* (it was "now") leaves out those read or turned down in Vocabulary.
+  - A word right in its last 4 answers leaves Words that keep slipping (`slipList`, Try next's too).
+  - Consonants are counted of the 35 common ones, and a letter's strength is one rule for the Alphabet's
+    tiles and Try next (`letterStrength`: its best card, Alphabet or Thai Script topic, either direction).
+  - Typing's keys ran 14px past the panel on a phone, and its switch touched the figures above.
+  - **`wok` was two counters:** right answers after a week away, and Write's passes (`bumpDay('w')`), so
+    "remembered after a week away" and the week's share right were off on days with both. They're `aw`/`awok`
+    and `wr`/`wrok` now; `dayAway` and `dayWrite` read old days too, leaving out a day with both (they can't
+    be told apart). Nothing stored is changed.
+- **Gaps:**
+  - Cards: Words and Phrases a bar each, and **Both ways**: how many are solid Thai → English (Understand)
+    and English → Thai (Say). Not "recall": Recall is a mode.
+  - **Practice, last 30 days** (`progressPractice`): Listen, Build, Time's Quiz and Write, each with its share
+    right (5 answers or more) and the change (20 or more in each month); a row opens its page. Stories read's
+    Listen and Build rows went, being there now.
+- **Improvements:**
+  - Alphabet, Classifiers and Typing **fold on a phone** (`pgFold`): name, a line, a thin bar of strengths.
+    Folded at first; `prefs.homeOpen` keeps those opened. A wide screen shows them whole (mobile.css folds).
+  - A panel with nothing to show is left out, and with no words known the headline asks rather than says 0%.
+    A half-width panel left without its pair takes the row.
+  - A day tapped in the calendar shows its figures on a line under it (arrow keys too).
+  - Tones: the last 30 days once every tone has 8 answers in them (`tn` in the day's log, from today), a line
+    on each bar for all time; till then all time, as before. Try next goes by the same figures.
+  - The headline's next step (`progressMilestone`): "The next 10 common words take you to 75%."; the next 1%
+    where 5% is over 100 words away. No date on it.
+- Checked headless (`home2_probe.py`): a made-up learner at Larger and Largest, in E-ink and at 1280, and a
+  new one; nothing past a panel's edge, folded or open; each Practice row to its page; a Tones answer
+  counted; no script errors. On a phone 4,707px tall folded, 6,150 open (5,210 before, with less on it).
+
 ## Resetting what Home shows (2026-12-01)
 
 The user: "Is there a way to clear progress in settings? I think their should be". There was: Settings →
@@ -4642,8 +4678,8 @@ wanted, but as its own feature, later).
   10 answers and is 5 points behind the next. **Stories and Classifiers** (`progressMore`): stories you could
   read now (Vocabulary's Ready, by the known words above), stories read (the last 3, each opens), and
   classifiers solid, the Everyday ones, and the quiz's last 30 days.
-- **Kept from now** (store.daily keeps 400 days, 60 before): `wa`/`wok` (gradings a week or more after the
-  last), `v` (Vocabulary answers), `qt`/`qtok`, `qc`/`qcok` (Time's and Classifiers' quizzes), `w`/`wok`
+- **Kept from now** (store.daily keeps 400 days, 60 before): `wa`/`wok` (`aw`/`awok` from 2026-12-13;
+  gradings a week or more after the last), `v` (Vocabulary answers), `qt`/`qtok`, `qc`/`qcok` (Time's and Classifiers' quizzes), `w`/`wok`
   (Write's checks), `sr` (stories read), `t` (seconds by part: `progressPart`, counted every 15 seconds
   the page is in view and was touched in the last 90, or a story is read aloud; written once a minute and on
   hiding; not on Progress or Settings). An item keeps `h` (its last 8 answers) and `solidAt`.
