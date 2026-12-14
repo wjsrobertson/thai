@@ -95,6 +95,7 @@ Four parts:
     "cards":    { "v": 1, "…": "the identity of every card referred to below" },
     "progress": { "v": 1, "…": "FSRS items" },
     "known":    { "v": 1, "…": "Vocabulary's answers" },
+    "knownSince": { "v": 1, "…": "when each word still known was first known (since 2026-12-14)" },
     "lists":    { "v": 1, "…": "word, phrase, story and classifier lists" },
     "days":     { "v": 1, "…": "the day logs, per device" },
     "stories":  { "v": 1, "…": "read, practised, sorted" },

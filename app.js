@@ -9982,6 +9982,9 @@ function showPhrasePop(anchor, card) {
   wordBox.append(big);
   const actions = playButton(cardSay(card), `Play ${card.thai}`);
   actions.prepend(reviewButton(key, card.thai));
+  const know = popEl('div', 'know-row');
+  know.append(knowButton(card.thai, 'phrase'));
+  actions.append(know);
   const parts = [wordBox, actions];
   if (card.note) parts.push(noteText(popEl('p', 'letter-note'), card.note));
   if (spans.length) parts.push(phraseWordList(words));
@@ -12710,6 +12713,9 @@ function vocabIndex() {
       e.cards.push(entry);
     }
   }
+  // Only in topics of phrases is a phrase too (13 isPhrase misses, as พูดช้าๆ): its dialog can mark it known
+  // since 2026-12-14, and it isn't to count as a word.
+  for (const e of vocabByThai.values()) if (!e.phrase && e.cards.every((x) => x.decks.every((d) => d.phrases))) e.phrase = true;
   return vocabByThai;
 }
 
@@ -12757,6 +12763,7 @@ function vocabWordCard(thai) {
 // Topics of phrases (`phrases: true` in decks.json: Small Talk, Sentence Patterns, Idioms…) are left
 // out, a group's or category's too (the user's call, 2026-11-14): they're sayings, not vocabulary.
 function vocabSource(id) {
+  if (id === VOCAB_CHECK_KNOWN) return knownCheckSrc; // Try next's Check words you know: its own 20
   if (id === VOCAB_STORY_WORDS) return storyCheckSrc; // Check new words (checkStoryWords): its words fixed when it began
   if (id === VOCAB_MOST_USED) {
     if (!vocabFreq) return null;
@@ -12940,13 +12947,13 @@ function progressStreaks() {
 }
 
 // The words you know: marked known in Vocabulary, or a word's card solid on Flashcards (its meaning
-// remembered for PROGRESS_SOLID days or more). Thai -> when (knownAt, or when it became solid).
+// remembered for PROGRESS_SOLID days or more). Thai -> when (knownSince or knownAt, or when it became solid).
 function progressKnown() {
   const store = loadStore();
   const index = vocabIndex();
   const out = new Map();
   for (const [thai, k] of Object.entries(store.known || {})) {
-    if (k === 1 && !index.get(thai)?.phrase) out.set(thai, store.knownAt?.[thai] || 0);
+    if (k === 1 && !index.get(thai)?.phrase) out.set(thai, store.knownSince?.[thai] || store.knownAt?.[thai] || 0); // when first known, not when last asked (markKnown)
   }
   for (const [ik, it] of Object.entries(store.items || {})) {
     if (!ik.endsWith('##th-en') || (it.s || 0) < PROGRESS_SOLID || ik.startsWith('abc:')) continue;
@@ -13110,12 +13117,22 @@ function trySuggestions(known) {
 
   // Phrases made only of words you know, not turned down in Vocabulary nor started: the shortest first.
   const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
-  const phrases = vocabPhraseSets(knownMapNow).known.filter((p) => store.phraseChoices?.[cardKey(p.card)] !== 0 && !started(cardKey(p.card)))
+  const phrases = vocabPhraseSets(knownMapNow).known.filter((p) => store.phraseChoices?.[cardKey(p.card)] !== 0 && store.known?.[p.card.thai] !== 1 && !started(cardKey(p.card)))
     .sort((a, b) => a.words.length - b.words.length || a.card.thai.length - b.card.thai.length).slice(0, 10);
   if (phrases.length >= 5) add('ready-phrases', 'cards', 61 - cardsToday, {
     title: `Learn ${phrases.length} phrases from your words`, why: `You know every word in them: ${phrases[0].card.thai}, “${phrases[0].card.english}”.`,
     label: 'Learn them', go: () => openTrySet('ready-phrases', 'Phrases from your words', phrases.map((p) => cardKey(p.card)), 'phrases'),
   });
+
+  // Words, and phrases, marked known in Vocabulary a while ago and never on Cards: nothing else asks about
+  // them again (2026-12-14, the user: "would a refresh known words be a good idea", "also phrases").
+  for (const [kind, noun, score] of [['words', 'word', 59], ['phrases', 'phrase', 56]]) {
+    const due = knownToCheck(kind, store);
+    if (due.length >= KNOWN_CHECK_MIN) add(`check-${kind}`, 'vocab', score - ((today.v || 0) >= 25 ? 30 : 0), {
+      title: `Check ${plural(due.length, noun)} you know`, why: 'You marked these a while ago. Do you still know them?',
+      label: 'Check them', go: () => checkKnown(kind, due),
+    });
+  }
 
   // ----- Stories -----
 
@@ -15487,15 +15504,16 @@ function handlePhraseSortKey(e) {
 // "I know this word" (2026-11-22, the user's request, "ideally not too cumbersome"): Vocabulary's
 // answer for a word, from its dialog, one tap either way; a phrase one word short moves over when its
 // word is known. It's the same answer a run gives (store.known, with its time).
-function knowButton(thai) {
+// A phrase's too (2026-12-14): its dialog had none, so a phrase could hardly be marked known.
+function knowButton(thai, noun = 'word') {
   const b = document.createElement('button');
   b.type = 'button';
   const paint = () => {
     const known = knownMap()[thai] === 1;
     b.className = 'know-btn' + (known ? ' known' : '');
-    b.textContent = known ? '✓ I know this word' : 'I know this word';
+    b.textContent = `${known ? '✓ ' : ''}I know this ${noun}`;
     b.setAttribute('aria-pressed', String(known));
-    b.title = known ? `Counted as a word you know (Vocabulary). Tap if you don't.` : `Count ${thai} as a word you know (Vocabulary)`;
+    b.title = known ? `Counted as a ${noun} you know (Vocabulary). Tap if you don't.` : `Count ${thai} as a ${noun} you know (Vocabulary)`;
   };
   paint();
   b.addEventListener('click', () => {
@@ -15507,8 +15525,7 @@ function knowButton(thai) {
 
 function setKnown(thai, yes) {
   const store = loadStore();
-  (store.known ||= {})[thai] = yes ? 1 : 0;
-  (store.knownAt ||= {})[thai] = Date.now();
+  markKnown(store, thai, yes);
   saveStore(store);
   if (state.view === 'vocab') renderVocab(); // a run's word, the counts, a phrase list
   if (state.view === 'home' && !setupPending()) renderProgress(); // Home is Progress: its counts
@@ -15520,6 +15537,51 @@ function setKnown(thai, yes) {
 // 'unknown' those you said No to, 'all' every one. An answer anywhere counts, so a word met in another
 // list meanwhile is done. A pass pauses as a run does, and is over when nothing's left (or Stop).
 const knownAtMap = () => loadStore().knownAt || {};
+
+// An answer kept: known or not, and when. knownAt is the last time of asking, which a pass goes by; a word
+// still known keeps when it was first known in knownSince (2026-12-14: going through a list again gave every
+// Yes today's date, so old words counted as this week's and jumped up the Words known chart).
+function markKnown(store, thai, yes) {
+  const at = store.knownAt?.[thai];
+  const still = yes && store.known?.[thai] === 1;
+  if (!still) delete store.knownSince?.[thai];
+  else if (at && !store.knownSince?.[thai]) (store.knownSince ||= {})[thai] = at;
+  (store.known ||= {})[thai] = yes ? 1 : 0;
+  (store.knownAt ||= {})[thai] = Date.now();
+}
+
+// Check words you know, and phrases (Try next, 2026-12-14): the 20 to ask about again. Marked known at least
+// 4 weeks ago, and each Yes since doubles the wait (as long again as it's been known); not one with a card
+// answered either way, which Fading words sees to. The longest ago first, and of one day's the least
+// common first: the commonest are marked first, and ไป needs no checking.
+const VOCAB_CHECK_KNOWN = 'check-known';
+const KNOWN_CHECK_AFTER = 28 * DAY;
+const KNOWN_CHECK_MAX = 20;
+const KNOWN_CHECK_MIN = 5;
+let knownCheckSrc = null;
+function knownToCheck(kind, store = loadStore()) {
+  const index = vocabIndex();
+  const items = store.items || {};
+  const now = Date.now();
+  const onCards = (e) => e.cards.some(({ card }) => ['th-en', 'en-th'].some((dir) => items[itemKeyOf(cardKey(card), dir)]));
+  const due = [];
+  for (const [thai, k] of Object.entries(store.known || {})) {
+    const e = k === 1 && index.get(thai);
+    if (!e || !!e.phrase !== (kind === 'phrases')) continue;
+    const at = store.knownAt?.[thai] || 0;
+    const since = store.knownSince?.[thai] || at;
+    if (now - at < Math.max(KNOWN_CHECK_AFTER, at - since) || onCards(e)) continue;
+    due.push({ thai, day: at ? endOfStudyDay(at) : 0 });
+  }
+  const rank = new Map((vocabFreq?.words || []).map((w, i) => [w, i]));
+  const place = (x) => rank.get(x.thai) ?? rank.size;
+  return due.sort((a, b) => a.day - b.day || place(b) - place(a)).slice(0, KNOWN_CHECK_MAX).map((x) => x.thai);
+}
+// A run of its own over them, "Do you still know it?", not a list to come back to.
+function checkKnown(kind, words) {
+  knownCheckSrc = { id: VOCAB_CHECK_KNOWN, name: kind === 'phrases' ? 'Phrases you know' : 'Words you know', words, shown: vocabWordCard };
+  return startVocabRun(VOCAB_CHECK_KNOWN, 'all');
+}
 const vocabPasses = () => getPreferences().vocabPasses || {};
 
 function vocabPassDue(pass, w, known, at) {
@@ -15794,7 +15856,7 @@ async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STORY_WORD
   }
   if (!dialog) closeVocabCheck();
   state.vocabRun = { id, src, history: [], thai: null, card: null, dialog };
-  if (id !== VOCAB_MOST_USED && id !== VOCAB_STORY_WORDS) { // Check new words isn't a list to come back to
+  if (![VOCAB_MOST_USED, VOCAB_STORY_WORDS, VOCAB_CHECK_KNOWN].includes(id)) { // Check new words isn't a list to come back to
     const recent = (getPreferences().vocabRecent || []).filter((x) => x !== id);
     setPreferences({ vocabRecent: [id, ...recent], vocabOpen: [...new Set([...(getPreferences().vocabOpen || []), vocabTreeCat(id)])] }); // its category open, to come back to
   }
@@ -15936,11 +15998,8 @@ function answerVocab(yes) {
   const run = state.vocabRun;
   if (!run?.thai) return;
   const store = loadStore();
-  store.known ||= {};
-  store.knownAt ||= {};
-  run.history.push({ thai: run.thai, prev: store.known[run.thai], prevAt: store.knownAt[run.thai] });
-  store.known[run.thai] = yes ? 1 : 0;
-  store.knownAt[run.thai] = Date.now();
+  run.history.push({ thai: run.thai, prev: store.known?.[run.thai], prevAt: store.knownAt?.[run.thai], prevSince: store.knownSince?.[run.thai] });
+  markKnown(store, run.thai, yes);
   const day = dayLog(store); // for Progress
   day.v = (day.v || 0) + 1;
   saveStore(store);
@@ -15960,6 +16019,7 @@ function undoVocab() {
   };
   put((store.known ||= {}), last.prev);
   put((store.knownAt ||= {}), last.prevAt);
+  put((store.knownSince ||= {}), last.prevSince);
   saveStore(store);
   renderVocabRun();
 }
@@ -15996,6 +16056,7 @@ async function resetVocab() {
   const store = loadStore();
   delete store.known;
   delete store.knownAt;
+  delete store.knownSince;
   saveStore(store);
   setPreferences({ vocabPasses: {} });
   if (state.vocabRun) state.vocabRun.history = [];

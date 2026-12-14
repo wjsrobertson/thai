@@ -22,6 +22,9 @@ export const READABLE_BY = 2;  // the oldest reader that can merge what it write
 const SECTIONS = {
   progress: { v: 1, parts: ['items'] },
   known: { v: 1, parts: ['known', 'knownAt'] },
+  // When each word still known was first known (2026-12-14; knownAt is when it was last asked). A section of
+  // its own, not a new version of `known`, which an older app would hold instead of merging.
+  knownSince: { v: 1, parts: ['knownSince'] },
   lists: { v: 1, parts: ['lists', 'storyLists', 'clfLists', 'listsGone', 'phraseListsMoved'] },
   days: { v: 1, parts: ['daily', 'dailyOthers'] },
   stories: { v: 1, parts: ['storiesRead', 'storyPractice', 'storyChoices'] },
@@ -361,8 +364,15 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
   const knownAt = (store.knownAt ||= {});
   for (const [w, v] of Object.entries(s.known?.known || {})) {
     const t = s.known.knownAt?.[w] || 0;
+    const [mineAt, mineSince, both] = [knownAt[w], store.knownSince?.[w], known[w] === 1 && v === 1];
     if (!(w in known)) { known[w] = v; if (t) knownAt[w] = t; report.known.added++; }
     else if (t > (knownAt[w] || 0)) { if (known[w] !== v) report.known.newer++; known[w] = v; knownAt[w] = t; }
+    // First known: the earlier where both know it, else the kept answer's own.
+    const theirSince = s.knownSince?.knownSince?.[w];
+    const took = knownAt[w] !== mineAt || mineAt === undefined;
+    const since = known[w] !== 1 ? 0 : both ? Math.min(...[mineSince || mineAt, theirSince || t].filter(Boolean)) : took ? theirSince : mineSince;
+    if (since && since < (knownAt[w] || 0)) (store.knownSince ||= {})[w] = since;
+    else delete store.knownSince?.[w];
   }
 
   // Lists.

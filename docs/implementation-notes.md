@@ -4569,6 +4569,31 @@ user knows... no use suggesting typing if they can't read letters at all".
   and the made-up profile (19 suggestions); each suggestion of three of them opened, to its page; no
   script errors. Text size Largest and 1280 × 800 by eye.
 
+### Check words you know, and phrases (2026-12-14)
+
+The user: "would a refresh known words be a good idea on the try next section", then "also phrases". Fading
+words goes by answers on Cards; a word only marked known in Vocabulary counted for good and never came back.
+
+- **Check *N* words you know** (59) and **phrases** (56), 5 to 20 of them (`knownToCheck`): marked known 4 weeks
+  ago or more, with no card answered either way. Each Yes doubles the wait (as long again as it's been
+  known). The longest ago first; of one day's, the least common first, as ไป needs no checking.
+- **The run** (`checkKnown`) is Vocabulary's own, going through all of a fixed set: "Do you still know it?". No
+  makes a word not known, for Learn new words to pick up. Not Flashcards: hundreds of words you know
+  would start there as new and crowd out those that need work. It isn't kept as a list to come back to.
+- **`store.knownSince`:** `knownAt` is when a word was last asked, so a Yes again (in any list gone through
+  again) made it one of this week's and moved it on the Words known chart. A word still known now keeps when
+  it was first known (`markKnown`), and Home dates it by that; Undo puts it back. Dates already
+  overwritten before this can't be recovered.
+- **Phrases could hardly be marked known** (only those in topics of words, or a list): a phrase's dialog has
+  "I know this phrase", as a word's has. One so marked isn't offered in Learn phrases from your words, and
+  `vocabIndex` takes one only in topics of phrases for a phrase, so it isn't counted as a word.
+- **Backups:** a section of its own, `knownSince` (v1): a new version of `known` would be held, not merged, by an
+  older app. Known on both, the earlier first known; a later No takes it away. Golden file
+  `v2-2026-12-14-known-since.json`, and checks in tools/backup_check.mjs.
+- Checked headless (`known_check_probe.py`, in the shots folder) at 390 × 664: one on Cards, one just marked and
+  one not due yet left out; 20 answered with a No and an Undo; this week's count unchanged after; a phrases'
+  run; the dialog's button both ways; no script errors.
+
 ## Home reviewed: mistakes, gaps and folds (2026-12-13)
 
 The user asked for gaps and improvements, then of the list: "love all of it. not sure about folding the

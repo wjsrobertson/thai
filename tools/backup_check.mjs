@@ -113,6 +113,16 @@ for (let i = 0; i < good.length; i++) {
   const tyBoth = load(tyLater, texts['v2-2026-12-09-typing.json']).store.typing;
   check('typing: a key answered later on this device stays', tyBoth.keys['ฉ'].n === 9 && tyBoth.keys['ณ'].n === 4);
   check("typing: a stage's best the higher, its first done kept, the rounds together", tyBoth.stages.top10.best === 0.92 && !!tyBoth.stages.top10.done && tyBoth.stages.top5.done > 0 && tyBoth.rounds.length === 4);
+  const ks = load({}, texts['v2-2026-12-14-known-since.json']).store;
+  check('known: when a word was first known kept, beside when it was last asked', ks.knownSince?.['กา'] < ks.knownAt['กา'] && !ks.knownSince['ไป']);
+  const [t1, t2, t3] = [1e12, 2e12, 3e12];
+  const kFile = (st) => JSON.stringify(Backup.exportFrom(st, ctxFor('d-other')));
+  const [kA, kB, kNo] = [{ known: { 'กา': 1 }, knownAt: { 'กา': t3 }, knownSince: { 'กา': t2 } }, { known: { 'กา': 1 }, knownAt: { 'กา': t1 } }, { known: { 'กา': 0 }, knownAt: { 'กา': 4e12 } }];
+  for (const [x, y] of [[kA, kB], [kB, kA]]) {
+    const m = load(x, kFile(y)).store;
+    check('known: on two devices, the earlier first known and the later asked', m.knownSince?.['กา'] === t1 && m.knownAt['กา'] === t3);
+  }
+  for (const [x, y] of [[kA, kNo], [kNo, kA]]) check('known: a later No takes first known away', load(x, kFile(y)).store.known['กา'] === 0 && !load(x, kFile(y)).store.knownSince?.['กา']);
   const both = load(load({}, texts['v1-2026-12-03.json']).store, texts['v3-2027-06-01-future.json']).store;
   check('future after v1: the later review of สามี wins', both.items['สามี::husband##th-en']?.reps === 12);
 }
