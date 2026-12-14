@@ -4604,7 +4604,11 @@ The user searched Dictionary for "reservoir" and found nothing, and asked what e
 - The new nouns are tagged (tools/specs/nouns.json) with classifiers for the word dialog: เสาไฟฟ้า and
   กังหันลม ต้น, หม้อแปลงไฟฟ้า ลูก, โกดัง หลัง, นั่งร้าน ชุด. ปล่องควัน has none: it's counted by ปล่อง, which has no card.
 - frequency.py also picked up words carded since it last ran, so Most used grew by 35, 10 of them these.
-- No story is written for them yet. Search doesn't forgive a misspelt English word ("Resev").
+- **13 stories** (the user's request, the same day; tools/specs/stories-2026-12-14-infrastructure.json), so
+  every word in both topics is in one: the app lists 9 under Water & Power and 7 under Roads. One new card,
+  ระยอง, in Thai Provinces & Cities.
+- **Search stays strict on English spelling.** "Resev" was the user's typo in the report, not a request: it
+  should find nothing.
 
 ## Home reviewed: mistakes, gaps and folds (2026-12-13)
 
