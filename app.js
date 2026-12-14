@@ -1278,11 +1278,11 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') fitToneWord(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') fitToneWord(); });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } });
 
 function renderCard() {
   renderReviewOnly();
@@ -4577,7 +4577,7 @@ function renderTonesPage() {
     ]]] : []),
     ['odd', 'When the rules don’t hold', [
       text('The rules give nearly every Thai word its tone. A few common words are said otherwise, and these are worth knowing by heart:'),
-      ...['เขา', 'ไหม', 'ก็'].map(odd).filter(Boolean),
+      (() => { const box = el('div', 'lesson-odds'); box.append(...['เขา', 'ไหม', 'ก็'].map(odd).filter(Boolean)); return box; })(),
       ...(loans.length ? [text('Words borrowed from English keep the tones Thai speakers gave them, often high on the last syllable, whatever the spelling says:'), chips(loans.map((c) => chip(c)))] : []),
     ]],
   ];
@@ -4596,6 +4596,7 @@ function renderTonesPage() {
       const on = inner.hidden;
       parts.forEach((p) => p.set(false));
       set(on);
+      fitLessonWords();
       setPreferences({ toneLearnOpen: on ? id : '' });
       stopAudio();
       if (on) h.scrollIntoView({ block: 'start' }); // its heading to the top (under the bar: scroll-margin)
@@ -4604,6 +4605,21 @@ function renderTonesPage() {
     return { sec, set };
   });
   els.alphaTones.replaceChildren(...parts.map((p) => p.sec));
+  fitLessonWords();
+}
+// The lesson's words, each set in columns as wide as its widest word and no wider (--w; measured, as a grid
+// can't repeat a column sized by its content). Stretched to fill the row till then, a short word's button
+// was half a phone's width (2026-12-14, the user: "short words take up a whole row though, be better if
+// they only took up half"). A shut section measures nothing: again when one opens.
+function fitLessonWords() {
+  for (const box of els.alphaTones.querySelectorAll('.lesson-words, .tone-pairs, .lesson-odds')) {
+    if (!box.offsetParent) continue;
+    box.style.removeProperty('--w');
+    box.classList.add('measuring');
+    const w = Math.max(0, ...[...box.querySelectorAll('.lesson-word')].map((b) => b.getBoundingClientRect().width));
+    box.classList.remove('measuring');
+    if (w) box.style.setProperty('--w', `${Math.ceil(w)}px`);
+  }
 }
 
 // ---------- Tones, a page of its own (2026-12-14) ----------

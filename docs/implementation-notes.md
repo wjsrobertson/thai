@@ -11511,3 +11511,8 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   "both top set and bottom set"): `.lesson-words` is a grid of equal columns (two on a phone), and the
   irregular words' rows (`.lesson-odd`) have the word in a column of one width, the reasons lined up beside.
   Headless at 390 × 844: no word cut short in any section.
+- Then the columns as wide as each set's widest word and no wider (`fitLessonWords` sets `--w`, measured when
+  the lesson is drawn, a section opens, or the window or fonts change): stretched over the row, "short words
+  take up a whole row though, be better if they only took up half" (the user). Three short words to a row on
+  a phone, the pairs and the irregular words narrower too. A section's Practise buttons are the page's width
+  on a phone, one under another (the user). Headless at 390 × 844: no word cut short, no script errors.

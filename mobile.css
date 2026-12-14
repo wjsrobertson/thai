@@ -700,3 +700,6 @@ html.type-kb .ty-box { margin-top: 6px; font-size: min(calc(30px * var(--fs, 1))
    here; with the keyboard up it's 12 already). */
 .typing { padding-top: 12px; }
 html.type-kb .typing { padding-top: 0; }
+/* Tones' Learn: a section's Practise buttons the page's width, one under another (2026-12-14, the user). */
+.lesson-practise-row { flex-direction: column; }
+.lesson-practise { width: 100%; min-height: 48px; }
