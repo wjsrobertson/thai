@@ -11555,3 +11555,4 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   transliteration under each has a line height of 1.5 (its tone accents were cut off at 1.2).
 - Checked headless (`tone_read_probe.py`, `tone_home_probe.py`, 390 × 844): the three kinds before and after
   an answer, the chips filling, Home's chart with cells logged; no script errors; `backup_check` passes.
+- Step by step asks "Which class is its first consonant?" ("its consonant" till the user asked, of a word of three, whether that meant the first).

@@ -5061,7 +5061,8 @@ function toneSteps(q) {
   if (!s) return [{ ask: 'Which tone is it?', options: TONE_ORDER, answer: q.tone, kind: 'tone' }];
   const cls = `${cap(CLASS_NAMES[s.cls])} class${s.clsWhy ? ` (${s.clsWhy})` : ''}`;
   return [
-    { ask: 'Which class is its consonant?', options: CHART_CLASSES, answer: s.cls, kind: 'cls', fact: cls },
+    { ask: 'Which class is its first consonant?', // "first": the user, 2026-12-14, of a word of three consonants, "does that mean which class is the first consonant?"
+      options: CHART_CLASSES, answer: s.cls, kind: 'cls', fact: cls },
     ...(s.mark ? [] : [{ ask: 'Live or dead?', options: TONE_STEP_ENDS.map(([id]) => id), answer: s.column, kind: 'end', fact: TONE_STEP_ENDS.find(([id]) => id === s.column)[1].toLowerCase() }]),
     { ask: s.mark ? `With ${MARK_NAMES[s.mark]}, which tone?` : 'So which tone?', options: TONE_ORDER, answer: s.tone, kind: 'tone' },
   ];
