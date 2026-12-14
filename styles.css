@@ -2779,29 +2779,39 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tones-quiz { display: flex; flex-direction: column; gap: 12px; }
 .tl-modes { display: flex; align-self: center; width: 100%; max-width: 420px; }
 .tl-modes .seg-btn { flex: 1 1 0; min-height: 44px; font-size: calc(15px * var(--fs, 1)); }
-.tl-q { justify-content: center; min-height: 220px; }
-.tl-say { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; width: 100%; max-width: 420px; }
-.tl-play { width: 56px; height: 56px; border: 1px solid var(--control-border); color: var(--accent); }
-.tl-play .speaker-icon { width: 30px; height: 30px; }
-.tl-th { min-height: calc(40px * 1.5 * var(--fs, 1)); font-size: calc(40px * var(--fs, 1)); line-height: 1.5; }
+.tl-q { position: relative; justify-content: center; min-height: 240px; }
+/* The speaker in the card's top right corner, as a flashcard's (.speak; the user's call, 2026-12-14: it was
+   beside the word, in the middle). */
+.tl-play { position: absolute; top: 14px; right: 14px; width: 72px; height: 72px; background: var(--control); border: 1px solid var(--control-line); color: var(--control-ink); }
+.tl-play .speaker-icon { width: 33px; height: 33px; }
+.tl-th { min-height: calc(40px * 1.3 * var(--fs, 1)); font-size: calc(40px * var(--fs, 1)); line-height: 1.3; }
 .tl-th .tl-hidden { color: var(--muted); }
+/* The lines are a set height, not a least one: Thai from another font (in the word, or the reason's ไม้โท)
+   made a line a pixel or two taller, and the centred word moved with it (2026-12-14). */
+.tl-q .tl-th { height: max(calc(40px * 1.3 * var(--fs, 1)), 62px); } /* 62: Read's Which word has a curve here */
+.tl-q #tl-tr { height: calc(18px * 1.4 * var(--fs, 1)); }
+.tl-q .tl-en { height: calc(16px * 1.4 * var(--fs, 1)); }
+.tl-q .tl-why { height: calc(14px * 1.35 * 2 * var(--fs, 1)); }
 /* Which word: the answers carry each word's sound and meaning, so the card has only the word and why. */
-.tones-quiz[data-mode="word"] :is(#tl-tr, .tl-en) { display: none; }
+.tones-quiz[data-mode="word"] :is(#tl-tr, .tl-en) { visibility: hidden; } /* their room kept, so the word is where Which tone has it */
 .tl-th .tl-curve { display: block; width: 110px; height: 62px; margin: 0 auto; } /* Read's Which word: the tone asked for */
 .tl-th .tl-tap { cursor: pointer; }
 .tl-en { min-height: calc(16px * 1.4 * var(--fs, 1)); color: var(--ink); font-size: calc(16px * var(--fs, 1)); line-height: 1.4; }
 .tl-why { min-height: calc(14px * 1.35 * 2 * var(--fs, 1)); color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.35; }
-/* The answers on a grid: the five tones in a row; a set's words two to a row, a set of five three. */
-.tl-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 8px; }
+/* The answers on a grid: the five tones in a row; a set's words two to a row, a set of five three.
+   One height whatever they are, two rows' worth (the user's report, 2026-12-14: on a phone the card was a
+   different size in Which tone and Which word, "jarring" to move between): a single row (the tones, a
+   class, a set of two) fills it. The words' text stops growing with Text size where two rows fit. */
+.tl-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; height: 140px; max-width: none; gap: 8px; }
 .tl-answers.tl-tone { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .tl-answers:is(.tl-cls, .tl-end) { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* Step by step's class, and live or dead */
 .tl-answers:is(.tl-cls, .tl-end) .learn-pill { font-size: calc(16px * var(--fs, 1)); }
 .tl-answers.tl-many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.tl-answers .learn-pill { flex-direction: column; gap: 2px; min-height: 64px; padding: 4px; }
+.tl-answers .learn-pill { flex-direction: column; gap: 2px; min-height: 0; padding: 4px; overflow: hidden; }
 .tl-answers.tl-tone .learn-pill { font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
-.tl-answers .tone-curve { width: 46px; height: 26px; }
-.tl-answers .tl-opt-th { font-size: calc(24px * var(--fs, 1)); line-height: 1.3; }
-.tl-answers .tl-opt-en { overflow: hidden; min-height: calc(14px * 1.2 * var(--fs, 1)); max-width: 100%; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.tl-answers .tone-curve { width: 54px; height: 30px; margin-bottom: 4px; }
+.tl-answers .tl-opt-th { font-size: min(calc(24px * var(--fs, 1)), 27px); line-height: 1.3; }
+.tl-answers .tl-opt-en { overflow: hidden; min-height: 1.2em; max-width: 100%; color: var(--muted); font-size: min(calc(14px * var(--fs, 1)), 15px); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 /* Right and wrong are filled (.learn-pill.correct, .wrong): the curve and words take the fill's ink, and a
    ✓ or ✗ in the corner says it too (style guide §5: never by colour alone). Once answered a word still plays on a tap,
    so the set can be compared by ear: the others fade less than .dimmed's, and stay tappable. */
@@ -2816,7 +2826,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 #tl-score:is(.tl-good, .tl-bad) { font-weight: 600; }
 #tl-score.tl-good { color: var(--good); }
 #tl-score.tl-bad { color: var(--again); }
-.tl-play.playing { color: var(--accent); border-color: var(--accent); }
+.tl-play.playing, .tl-play:hover { color: var(--accent); border-color: var(--accent); background: var(--control); }
 .tl-play[hidden] { display: none; }
 .tl-next { flex: none; }
 .tl-next:disabled { visibility: hidden; } /* its room kept, so the answers don't move when it comes */

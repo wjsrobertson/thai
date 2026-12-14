@@ -647,7 +647,8 @@ html.modal-open body { overflow: clip; }
 .stage[data-view="tones"]:has(.tones-quiz:not([hidden])) { display: flex; flex-direction: column; padding-bottom: 18px; }
 .stage[data-view="tones"]:has(.tones-quiz:not([hidden])) .tones-page { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
 .tones-quiz:not([hidden]), .tones-quiz .tl-q { flex: 1 0 auto; }
-.tl-q { min-height: 0; padding: 10px 12px; }
+.tl-q { min-height: 0; padding: 5px 12px; gap: 1px; } /* tight: at Largest on a 664 screen its five lines only just fit */
+.tl-play { top: 10px; right: 10px; } /* a flashcard's place */
 .tl-answers.tl-tone .learn-pill { font-size: min(calc(13px * var(--fs, 1)), 16px); }
 .tl-answers.tl-tone { gap: 6px; }
 .tl-modes .seg-btn { padding-inline: 4px; font-size: min(calc(14px * var(--fs, 1)), 16px); } /* Read's three fit a row */

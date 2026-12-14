@@ -11321,3 +11321,22 @@ draws what those topics teach, in order:
   chart cells, 46 chips, 7 headings, no rows to topics; no button under 44 tall, nothing past the right
   edge, no sideways scroll; a tone's row opens its dialog and Escape returns to the page; no script errors.
   The page is about 4,500 tall on a phone.
+
+**Then: the quizzes' card one size, the speaker in its corner.** The user: "tones/Listen - on phone - the
+cards do not fit the page nicely so it is jarring moving between Which tone and which word... also put the
+speaker icon on the top RHS as per cards". The answers were a row (the tones) or two (a set's words), and
+the card took what was left, so it changed size with the kind.
+- **The answers are one height, two rows' worth** (`.tl-answers`: 140, `grid-auto-rows: 1fr`): a single row
+  (the five tones, a class, a set of two) fills it, taller. The words' text stops growing with Text size
+  where two rows fit (27 and 15 px).
+- **The card's lines keep their room in every kind** (Which word's transliteration and meaning are hidden,
+  not removed), so the word is at one y too. Its lines are tighter (the word's line 1.3, the card's padding
+  5 and gap 1 on a phone) so the five lines and two rows fit 664 at Largest.
+- **The speaker** (`.tl-play`) is in the card's top right corner, 72 round, 10 in on a phone (14 on a wide
+  screen), in a flashcard's `.speak` colours; the word has the card's middle.
+- Checked headless (`tones_page_probe.py`; 390 × 664 at Larger and Largest, 390 × 763, 390 × 844,
+  1280 × 800): on Read and Listen, in every kind, before and after an answer and with sets of 2, 3, 4 and 5,
+  the card, the word, the speaker, the answers and Next are at the same y to the pixel (at 664: card
+  175–378, answers 390–530, Next 542–590, 18 over the tab bar); no scroll; no script errors.
+- The card's lines are a set height (`.tl-q .tl-th` and the three under it), not a least one: Thai from the
+  fallback font made a line a pixel or two taller and moved the centred word.
