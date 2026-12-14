@@ -2818,7 +2818,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tones-quiz { display: flex; flex-direction: column; gap: 12px; }
 .tl-modes { display: flex; align-self: center; width: 100%; max-width: 420px; }
 .tl-modes .seg-btn { flex: 1 1 0; min-height: 44px; font-size: calc(15px * var(--fs, 1)); }
-.tl-q { position: relative; justify-content: center; min-height: 240px; }
+.tl-q { position: relative; justify-content: center; min-height: max(240px, 36vh); } /* room for a large word on a wide screen (a phone's fills the page: mobile.css) */
 /* The speaker in the card's top right corner, as a flashcard's (.speak; the user's call, 2026-12-14: it was
    beside the word, in the middle). */
 .tl-play { position: absolute; top: 14px; right: 14px; width: 72px; height: 72px; background: var(--control); border: 1px solid var(--control-line); color: var(--control-ink); }

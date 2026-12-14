@@ -11479,3 +11479,4 @@ away with the topics later" (of the text no longer coming from the topics).
 - Checked headless (`tone_listen_probe.py`; 390 × 664 at Largest, 390 × 844, 1280 × 800): one layout in every
   kind, before and after answers (at 664: card 177–438, answers 450–590); Read's word 75 px at 664 and
   Largest, 150 at 844; the word 16 clear of the speaker; no script errors.
+- On a wide screen the card is at least 36% of the window tall, so the word is large there too (about 90 px at 1280 × 800; 48 in the 240 it had).
