@@ -635,6 +635,12 @@
   "phrase": "กะโหลกแปดใบ",
   "phrase_en": "eight skulls"
  },
+ "กังหันลม::wind turbine, windmill": {
+  "clf": "ต้น",
+  "english": "wind turbines",
+  "phrase": "กังหันลมสิบต้น",
+  "phrase_en": "ten wind turbines"
+ },
  "กันชน::bumper": {
   "clf": "อัน",
   "english": "bumpers",
@@ -2096,6 +2102,12 @@
   "english": "bunches of Chinese kale",
   "phrase": "คะน้าเจ็ดกำ",
   "phrase_en": "seven bunches of Chinese kale"
+ },
+ "คันกั้นน้ำ::flood bank, levee": {
+  "clf": "แห่ง",
+  "english": "flood banks",
+  "phrase": "คันกั้นน้ำสองแห่ง",
+  "phrase_en": "two flood banks"
  },
  "คันชัก::bow (of a violin)": {
   "clf": "คัน",
@@ -4131,6 +4143,12 @@
   "phrase": "ด่านตรวจหกจุด",
   "phrase_en": "six checkpoints"
  },
+ "ด่านเก็บเงิน::toll booth, toll plaza": {
+  "clf": "แห่ง",
+  "english": "toll booths",
+  "phrase": "ด่านเก็บเงินห้าแห่ง",
+  "phrase_en": "five toll booths"
+ },
  "ด้วง::beetle": {
   "clf": "ตัว",
   "english": "beetles",
@@ -4971,6 +4989,12 @@
   "phrase": "ถังน้ำมันเจ็ดใบ",
   "phrase_en": "seven fuel tanks"
  },
+ "ถังเก็บน้ำ::water storage tank": {
+  "clf": "ใบ",
+  "english": "water storage tanks",
+  "phrase": "ถังเก็บน้ำสองใบ",
+  "phrase_en": "two water storage tanks"
+ },
  "ถังแก๊ส::gas cylinder": {
   "clf": "ใบ",
   "english": "gas cylinders",
@@ -5353,6 +5377,18 @@
   "phrase": "ทางม้าลายสี่แห่ง",
   "phrase_en": "four zebra crossings"
  },
+ "ทางรถไฟ::railway line": {
+  "clf": "สาย",
+  "english": "railway lines",
+  "phrase": "ทางรถไฟสี่สาย",
+  "phrase_en": "four railway lines"
+ },
+ "ทางลอด::underpass": {
+  "clf": "แห่ง",
+  "english": "underpasses",
+  "phrase": "ทางลอดสองแห่ง",
+  "phrase_en": "two underpasses"
+ },
  "ทางลาด::ramp": {
   "clf": "แห่ง",
   "english": "ramps",
@@ -5634,6 +5670,12 @@
   "english": "sections (of a song)",
   "phrase": "สองท่อน",
   "phrase_en": "two sections (of a song)"
+ },
+ "ท่อระบายน้ำ::drain, drainpipe": {
+  "clf": "เส้น",
+  "english": "drainpipes",
+  "phrase": "ท่อระบายน้ำสามเส้น",
+  "phrase_en": "three drainpipes"
  },
  "ท่อแต่ง::modified (loud) exhaust": {
   "clf": "ใบ",
@@ -6097,6 +6139,12 @@
   "phrase": "สองนัย",
   "phrase_en": "two meanings"
  },
+ "นั่งร้าน::scaffolding": {
+  "clf": "ชุด",
+  "english": "sets of scaffolding",
+  "phrase": "นั่งร้านสองชุด",
+  "phrase_en": "two sets of scaffolding"
+ },
  "นาก::otter": {
   "clf": "ตัว",
   "english": "otters",
@@ -6252,6 +6300,12 @@
   "english": "wall clocks",
   "phrase": "นาฬิกาแขวนหกเรือน",
   "phrase_en": "six wall clocks"
+ },
+ "นิคมอุตสาหกรรม::industrial estate": {
+  "clf": "แห่ง",
+  "english": "industrial estates",
+  "phrase": "นิคมอุตสาหกรรมสามแห่ง",
+  "phrase_en": "three industrial estates"
  },
  "นิตยสาร::magazine": {
   "clf": "เล่ม",
@@ -6783,6 +6837,12 @@
   "phrase": "หกบ่อ",
   "phrase_en": "six ponds"
  },
+ "บ่อขยะ::rubbish dump, landfill": {
+  "clf": "แห่ง",
+  "english": "rubbish dumps",
+  "phrase": "บ่อขยะสี่แห่ง",
+  "phrase_en": "four rubbish dumps"
+ },
  "บ่อน::gambling den": {
   "clf": "แห่ง",
   "english": "gambling dens",
@@ -7246,6 +7306,10 @@
   "english": "leeches",
   "phrase": "ปลิงสองตัว",
   "phrase_en": "two leeches"
+ },
+ "ปล่องควัน::chimney, smokestack": {
+  "clf": null,
+  "why": "counted by ปล่อง, its own first part, which has no card"
  },
  "ปอด::lungs": {
   "clf": "ข้าง",
@@ -8176,6 +8240,12 @@
   "english": "sides, banks",
   "phrase": "สิบฝั่ง",
   "phrase_en": "ten sides, banks"
+ },
+ "ฝาย::weir, small dam": {
+  "clf": "แห่ง",
+  "english": "weirs",
+  "phrase": "ฝายสามแห่ง",
+  "phrase_en": "three weirs"
  },
  "ฝาแฝด::twin / twins": {
   "clf": "คู่",
@@ -9187,6 +9257,12 @@
   "phrase": "สามมหาสมุทร",
   "phrase_en": "three oceans"
  },
+ "มอเตอร์เวย์::motorway": {
+  "clf": "สาย",
+  "english": "motorways",
+  "phrase": "มอเตอร์เวย์สามสาย",
+  "phrase_en": "three motorways"
+ },
  "มอเตอร์ไซค์::motorbike": {
   "clf": "คัน",
   "english": "motorbikes",
@@ -9720,6 +9796,12 @@
   "english": "rubbish lorries",
   "phrase": "รถขยะห้าคัน",
   "phrase_en": "five rubbish lorries"
+ },
+ "รถขุด::excavator, digger": {
+  "clf": "คัน",
+  "english": "excavators",
+  "phrase": "รถขุดสามคัน",
+  "phrase_en": "three excavators"
  },
  "รถจักรยานยนต์::motorcycle (formal)": {
   "clf": "คัน",
@@ -11275,6 +11357,12 @@
   "phrase": "วงเล็บสามคู่",
   "phrase_en": "three pairs of brackets"
  },
+ "วงเวียน::roundabout": {
+  "clf": "แห่ง",
+  "english": "roundabouts",
+  "phrase": "วงเวียนสี่แห่ง",
+  "phrase_en": "four roundabouts"
+ },
  "วงแหวน::ring": {
   "clf": "วง",
   "english": "rings",
@@ -11663,6 +11751,12 @@
   "phrase": "ศาลพระภูมิเจ็ดหลัง",
   "phrase_en": "seven spirit houses"
  },
+ "ศาลากลาง::provincial hall": {
+  "clf": "แห่ง",
+  "english": "provincial halls",
+  "phrase": "ศาลากลางสองแห่ง",
+  "phrase_en": "two provincial halls"
+ },
  "ศาลเตี้ย::kangaroo court (lit. short court)": {
   "clf": null,
   "why": "figurative; not counted"
@@ -11836,6 +11930,12 @@
   "english": "stations",
   "phrase": "สิบสถานี",
   "phrase_en": "ten stations"
+ },
+ "สถานีดับเพลิง::fire station": {
+  "clf": "แห่ง",
+  "english": "fire stations",
+  "phrase": "สถานีดับเพลิงหกแห่ง",
+  "phrase_en": "six fire stations"
  },
  "สถานีตำรวจ::police station": {
   "clf": "แห่ง",
@@ -12130,6 +12230,18 @@
   "english": "bridges",
   "phrase": "สะพานสี่แห่ง",
   "phrase_en": "four bridges"
+ },
+ "สะพานลอย::footbridge (over a road)": {
+  "clf": "แห่ง",
+  "english": "footbridges",
+  "phrase": "สะพานลอยสามแห่ง",
+  "phrase_en": "three footbridges"
+ },
+ "สะพานแขวน::suspension bridge": {
+  "clf": "แห่ง",
+  "english": "suspension bridges",
+  "phrase": "สะพานแขวนสองแห่ง",
+  "phrase_en": "two suspension bridges"
  },
  "สะล้อ::Northern fiddle": {
   "clf": "คัน",
@@ -13409,6 +13521,12 @@
   "phrase": "หม้อหุงข้าวสิบใบ",
   "phrase_en": "ten rice cookers"
  },
+ "หม้อแปลงไฟฟ้า::transformer (electrical)": {
+  "clf": "ลูก",
+  "english": "transformers",
+  "phrase": "หม้อแปลงไฟฟ้าสองลูก",
+  "phrase_en": "two transformers"
+ },
  "หยด::drop / to drip": {
   "clf": "self",
   "english": "drops",
@@ -14537,6 +14655,12 @@
   "phrase": "อู่สามแห่ง",
   "phrase_en": "three garages"
  },
+ "อู่ต่อเรือ::shipyard": {
+  "clf": "แห่ง",
+  "english": "shipyards",
+  "phrase": "อู่ต่อเรือสองแห่ง",
+  "phrase_en": "two shipyards"
+ },
  "อ่างล้างจาน::kitchen sink": {
   "clf": "ใบ",
   "english": "kitchen sinks",
@@ -14554,6 +14678,12 @@
   "english": "bathtubs",
   "phrase": "อ่างอาบน้ำสี่ใบ",
   "phrase_en": "four bathtubs"
+ },
+ "อ่างเก็บน้ำ::reservoir": {
+  "clf": "แห่ง",
+  "english": "reservoirs",
+  "phrase": "อ่างเก็บน้ำสองแห่ง",
+  "phrase_en": "two reservoirs"
  },
  "อ่าว::bay": {
   "clf": "แห่ง",
@@ -14966,6 +15096,12 @@
   "english": "blenders",
   "phrase": "เครื่องปั่นเก้าเครื่อง",
   "phrase_en": "nine blenders"
+ },
+ "เครื่องปั่นไฟ::generator": {
+  "clf": "เครื่อง",
+  "english": "generators",
+  "phrase": "เครื่องปั่นไฟสามเครื่อง",
+  "phrase_en": "three generators"
  },
  "เครื่องปิ้งขนมปัง::toaster": {
   "clf": "เครื่อง",
@@ -16517,6 +16653,12 @@
   "phrase": "เสมียนเจ็ดคน",
   "phrase_en": "seven clerks"
  },
+ "เสาไฟฟ้า::electricity pole, pylon": {
+  "clf": "ต้น",
+  "english": "electricity poles",
+  "phrase": "เสาไฟฟ้าหกต้น",
+  "phrase_en": "six electricity poles"
+ },
  "เสียง::sound / voice": {
   "clf": "self",
   "english": "votes, voices",
@@ -16744,6 +16886,12 @@
   "english": "mines",
   "phrase": "เหมืองหกแห่ง",
   "phrase_en": "six mines"
+ },
+ "เหมืองหิน::quarry": {
+  "clf": "แห่ง",
+  "english": "quarries",
+  "phrase": "เหมืองหินสองแห่ง",
+  "phrase_en": "two quarries"
  },
  "เหยี่ยว::hawk": {
   "clf": "ตัว",
@@ -17677,6 +17825,12 @@
   "phrase": "แหล่งข่าวเก้าราย",
   "phrase_en": "nine sources"
  },
+ "แหล่งน้ำ::water source": {
+  "clf": "แห่ง",
+  "english": "water sources",
+  "phrase": "แหล่งน้ำสี่แห่ง",
+  "phrase_en": "four water sources"
+ },
  "แหวนหมั้น::engagement ring": {
   "clf": "วง",
   "english": "engagement rings",
@@ -17740,6 +17894,12 @@
   "english": "handlebars",
   "phrase": "แฮนด์สองอัน",
   "phrase_en": "two handlebars"
+ },
+ "โกดัง::warehouse": {
+  "clf": "หลัง",
+  "english": "warehouses",
+  "phrase": "โกดังแปดหลัง",
+  "phrase_en": "eight warehouses"
  },
  "โคม::basin / bowl": {
   "clf": "ใบ",
@@ -18069,6 +18229,12 @@
   "phrase": "เก้าโรง",
   "phrase_en": "nine halls, works"
  },
+ "โรงกลั่นน้ำมัน::oil refinery": {
+  "clf": "แห่ง",
+  "english": "oil refineries",
+  "phrase": "โรงกลั่นน้ำมันสี่แห่ง",
+  "phrase_en": "four oil refineries"
+ },
  "โรงงาน::factory": {
   "clf": "แห่ง",
   "english": "factories",
@@ -18129,11 +18295,23 @@
   "phrase": "โรงเรียนอนุบาลสี่แห่ง",
   "phrase_en": "four kindergartens"
  },
+ "โรงเลื่อย::sawmill": {
+  "clf": "แห่ง",
+  "english": "sawmills",
+  "phrase": "โรงเลื่อยสามแห่ง",
+  "phrase_en": "three sawmills"
+ },
  "โรงแรม::hotel": {
   "clf": "แห่ง",
   "english": "hotels",
   "phrase": "โรงแรมสองแห่ง",
   "phrase_en": "two hotels"
+ },
+ "โรงไฟฟ้า::power station / power plant": {
+  "clf": "แห่ง",
+  "english": "power stations",
+  "phrase": "โรงไฟฟ้าห้าแห่ง",
+  "phrase_en": "five power stations"
  },
  "โรตี::roti (sweet pancake)": {
   "clf": "แผ่น",

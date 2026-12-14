@@ -4594,6 +4594,18 @@ words goes by answers on Cards; a word only marked known in Vocabulary counted f
   one not due yet left out; 20 answered with a No and an Undo; this week's count unchanged after; a phrases'
   run; the dialog's button both ways; no script errors.
 
+## Two infrastructure topics (2026-12-14)
+
+The user searched Dictionary for "reservoir" and found nothing, and asked what else of its kind was missing
+("power station, dam, that kind of thing"). Dam, irrigation and tunnel had cards; the rest had none.
+- **Getting Around → Places**, after Town: **Water & Power: Dams, Pylons & Pipes** (`places-water-power`, 24)
+  and **Roads, Industry & Public Buildings** (`places-roads-industry`, 25). 36 cards are new; the other 13
+  (เขื่อน, ชลประทาน, ไฟฟ้า, สะพาน, โรงงาน…) are the cards the app had, word for word, so progress is shared.
+- The new nouns are tagged (tools/specs/nouns.json) with classifiers for the word dialog: เสาไฟฟ้า and
+  กังหันลม ต้น, หม้อแปลงไฟฟ้า ลูก, โกดัง หลัง, นั่งร้าน ชุด. ปล่องควัน has none: it's counted by ปล่อง, which has no card.
+- frequency.py also picked up words carded since it last ran, so Most used grew by 35, 10 of them these.
+- No story is written for them yet. Search doesn't forgive a misspelt English word ("Resev").
+
 ## Home reviewed: mistakes, gaps and folds (2026-12-13)
 
 The user asked for gaps and improvements, then of the list: "love all of it. not sure about folding the
