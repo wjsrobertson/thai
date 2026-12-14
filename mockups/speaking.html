@@ -27,8 +27,10 @@
   button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
   .sk { max-width: 430px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) 12px 0; box-sizing: border-box; }
   /* The pinned row, as the other sections': the name, then the page switch. */
-  .sk-top { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+  .sk-top { display: flex; align-items: center; gap: 4px; padding: 12px 0; }
   .sk-name { display: flex; align-items: center; gap: 6px; font-size: 18px; padding-left: 2px; flex: 1; min-width: 0; }
+  .sk-back { width: 44px; height: 44px; margin-left: -8px; display: grid; place-items: center; color: var(--accent); flex: none; }
+  .sk-back svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .sk-name svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .sk-pages { display: flex; border: 1px solid var(--control-border); border-radius: 12px; padding: 3px; }
   .sk-pages button { min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; background: none; border-radius: 9px; color: var(--button-ink); font-size: 15px; }
@@ -112,7 +114,9 @@
 <body>
 <div class="sk">
   <div class="sk-top">
-    <div class="sk-name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Speaking</div>
+    <!-- ‹ back to the app: an installed app has no back button of its own. -->
+    <a class="sk-back" href="../" aria-label="Back to Learn Thai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="sk-name">Speaking</div>
     <div class="sk-pages" role="radiogroup" aria-label="Speaking's pages">
       <button role="radio" data-page="say" aria-checked="true">Say</button>
       <button role="radio" data-page="five" aria-checked="false">Five</button>

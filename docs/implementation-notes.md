@@ -11613,3 +11613,13 @@ from styles.css and its clips from data/audio. The plan it draws is docs/speakin
   - A clip's last tenth of a second trails off or creaks well under its tone, and its first fifth is
     the consonant; both are trimmed or weighted down (`voiced`, `hearTone`).
 - **Not tried:** a real iPhone (it needs a push, for HTTPS), a real voice, the other themes.
+
+### In More, till it's built (2026-12-14)
+
+The user: "after you push, how can I see it from the version installed on my iphone". An installed app
+has no address bar, so More has **Speaking (mock-up)**, a `.more-item` with `data-href` (`pickMore`
+goes there; the page is inside the manifest's scope, so the installed app opens it in place, and the
+worker fetches it from the network as it does anything outside SHELL: it needs a connection). The
+mock-up's ‹ (`.sk-back`) comes back to the app, which starts again on Home. Checked headless at
+390 × 763 and 1280 × 800 (`learnthai-shots-out/more_speak_probe.py`): there and back. The row goes
+when Speaking is built or dropped.

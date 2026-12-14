@@ -5639,6 +5639,7 @@ function markMore() {
 
 function pickMore(b) {
   closeMore();
+  if (b.dataset.href) { location.href = b.dataset.href; return; } // a page outside the app: Speaking's mock-up (2026-12-14)
   if (b.dataset.action === 'settings') {
     if (state.settingsOpen) return;
     els.tabMore.focus({ preventScroll: true }); // where focus returns when Settings closes
