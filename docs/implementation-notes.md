@@ -11480,3 +11480,20 @@ away with the topics later" (of the text no longer coming from the topics).
   kind, before and after answers (at 664: card 177–438, answers 450–590); Read's word 75 px at 664 and
   Largest, 150 at 844; the word 16 clear of the speaker; no script errors.
 - On a wide screen the card is at least 36% of the window tall, so the word is large there too (about 90 px at 1280 × 800; 48 in the 240 it had).
+
+**Then: Home and the new Tones.** The user: "Does the progress/home page link in nicely with the new tones
+section? If it can be improved, please go ahead". It showed Read's and Listen's bars and linked only from the
+panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straight to Read's quiz.
+- **The panel** (`progressTones`): its three parts are headed Read, Listen and Cards, each with an Open to
+  that page of Tones (`openTonePage`), whether or not the others are there. Cards is new: a row a deck
+  (`toneDeckProgress`: answered of its cards, the darker part of the bar solid, three weeks or more), the
+  row a button to that deck (`openToneDeck`). Listen's note adds Same?'s share right (`tl.sd`, `tl.sdok`).
+  The panel shows once any of the three has an answer.
+- **Try next**: new to tones, "Learn how tones are written" opens the lesson (it was "Read the tones", the
+  quiz); reading tones with under 80% of the Consonant classes deck answered, "Learn the consonant classes
+  by heart" opens that deck; two tones mixed up five times by ear in 4 weeks, "Tell low from falling by ear"
+  opens Listen's Same?.
+- Checked headless (`tone_home_probe.py`, 390 × 844, after answers on Read, Listen, Same? and Cards): the
+  panel's three parts and six deck rows, nothing past its edge; Open Read, Open Listen, Open Cards and a
+  deck's row land where they say; the classes and by-ear suggestions are among Try next's; no script
+  errors. The suggestions' own buttons weren't pressed (the probe didn't find them by their text).

@@ -14090,9 +14090,22 @@ function trySuggestions(known) {
     title: `Work on the ${rated[0].label.toLowerCase()} tone`, why: `${rated[0].label}: ${Math.round(rated[0].rate * 100)}% right; the next lowest ${Math.round(rated[1].rate * 100)}%.`,
     label: 'Read the tones', go: () => openTonePage('read'),
   });
+  // New to tones: the lesson first (Read's quiz till 2026-12-14, when Learn became one).
   else if (!rated.length && letters.reads) add('tones-start', 'alphabet', 53, {
-    title: 'Read the tones', why: 'You can read the letters. Now tell a word’s tone from its spelling.',
-    label: 'Read the tones', go: () => openTonePage('read'),
+    title: 'Learn how tones are written', why: 'You can read the letters. A word’s tone is in its spelling: three steps give it.',
+    label: 'Tones lesson', go: () => openTonePage('learn'),
+  });
+  // Reading tones, but the classes not yet by heart: every word's tone starts with its consonant's class.
+  const classDeck = toneDeckProgress(items).find((d) => d.set === 'class');
+  if (rated.length && classDeck && classDeck.begun < classDeck.n * 0.8) add('tones-classes', 'alphabet', 51, {
+    title: 'Learn the consonant classes by heart', why: classDeck.begun ? `You’ve answered ${fmtCount(classDeck.begun)} of the ${classDeck.n}. A word’s tone starts with its first letter’s class.` : 'A word’s tone starts with its first letter’s class: mid, high or low.',
+    label: 'Consonant classes cards', go: () => openToneDeck('class'),
+  });
+  // Two tones mixed up by ear again and again: Same? sets them side by side.
+  const [mixed, mixedTimes] = Object.entries(toneEar().x).sort((a, b) => b[1] - a[1])[0] || [];
+  if (mixedTimes >= 5) add('tones-mix', 'alphabet', 50, {
+    title: `Tell ${mixed.replace('+', ' from ')} by ear`, why: `You’ve mixed them up ${fmtCount(mixedTimes)} times on Listen in the last 4 weeks.`,
+    label: 'Same or different', go: () => openTonePage('listen', 'same'),
   });
   // Tones by ear, once you've read some: Listen not yet tried much in the last 4 weeks (2026-12-14).
   const heardLately = progressDays(RATE_DAYS).reduce((a, { d }) => a + TONE_LABELS.reduce((n, [t]) => n + (d.tl?.[t] || 0), 0), 0);
@@ -14195,9 +14208,23 @@ function trySuggestions(known) {
 
 // The Alphabet's Flashcards on a set (and part).
 // Tones on one of its pages (Home's links and suggestions).
-function openTonePage(page) {
-  setPreferences({ tonePage: page });
+function openTonePage(page, mode = null) { // mode: a Read or Listen kind to open on
+  setPreferences({ tonePage: page, ...(mode ? { toneQuizModes: { ...getPreferences().toneQuizModes, [page]: mode } } : {}) });
   goTo('tones');
+}
+// Tones' Cards on one of its decks of facts.
+function openToneDeck(set) {
+  setPreferences({ tonePage: 'cards', toneDeck: set });
+  delete sectionEngines.tones;
+  goTo('tones');
+}
+// Tones' decks of facts, as Home shows and suggests them: [{ set, label, n, begun, solid }] (a card is begun
+// once answered, solid when remembered three weeks or more).
+function toneDeckProgress(items = loadStore().items || {}) {
+  return Object.values(toneFactDecks()).map((s) => {
+    const tints = s.cards.map((c) => letterStrength(c, items));
+    return { set: s.set, label: s.label, n: s.cards.length, begun: tints.filter((t) => t > 0).length, solid: tints.filter((t) => t === 3).length };
+  });
 }
 
 function openAlphaCards(set, part = null) {
@@ -14831,8 +14858,10 @@ function progressTones() {
   const heard = (f) => month.reduce((a, { d }) => a + (d.tl?.[f] || 0), 0);
   const ear = Object.fromEntries(TONES.map(([t]) => [t, heard(t) ? heard(`${t}ok`) / heard(t) : null]));
   const read = TONES.some(([t]) => by[t].reps);
-  const listened = TONES.some(([t]) => ear[t] != null);
-  if (!read && !listened) return null;
+  const listened = TONES.some(([t]) => ear[t] != null) || heard('sd') > 0;
+  const decks = toneDeckProgress();
+  const carded = decks.some((d) => d.begun);
+  if (!read && !listened && !carded) return null;
   const recent = rates[0].recent;
   const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
   pgLink(p.firstChild, () => goTo('tones'), 'Tones'); // on its page last used
@@ -14858,17 +14887,39 @@ function progressTones() {
     }
     return rows;
   };
-  // Reading a word's tone, and hearing it: a heading each when there are both.
+  // Reading a word's tone, hearing it, and the facts by heart: a heading each, which opens that page of
+  // Tones (2026-12-14: Home had nothing of Cards' decks or Same?, and only the panel's title was a link).
+  const sub = (name, go, gap) => { const h = pEl('h3', 'pg-sub'); h.append(pEl('b', '', name)); p.append(h); pgLink(h, go, `Tones’ ${name}`); if (gap) h.parentNode.classList.add('pg-sub-gap'); };
   if (read) {
-    if (listened) p.append(pEl('h3', 'pg-sub', 'Read'));
+    sub('Read', () => openTonePage('read'), false);
     p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null),
       pEl('p', 'pg-note', recent ? 'How often you read each tone right on Tones’ Read in the last 4 weeks. The line marks all time.' : 'How often you read each tone right on Tones’ Read.'));
   }
   if (listened) {
-    if (read) p.append(pEl('h3', 'pg-sub pg-sub-gap', 'By ear'));
+    sub('Listen', () => openTonePage('listen'), read);
+    const same = heard('sd') ? ` Same or different: ${Math.round(heard('sdok') / heard('sd') * 100)}% of ${fmtCount(heard('sd'))} right.` : '';
     // What's mixed up most by ear (tl.x), once it's happened a few times.
     const [mix, times] = Object.entries(toneEar().x).sort((a, b) => b[1] - a[1])[0] || [];
-    p.append(bars((t) => ear[t]), pEl('p', 'pg-note', `How often you got each tone right on Tones’ Listen in the last 4 weeks.${times >= 3 ? ` You mix up ${mix.replace('+', ' and ')} most (${fmtCount(times)} times).` : ''}`));
+    p.append(bars((t) => ear[t]), pEl('p', 'pg-note', `How often you got each tone right on Tones’ Listen in the last 4 weeks.${times >= 3 ? ` You mix up ${mix.replace('+', ' and ')} most (${fmtCount(times)} times).` : ''}${same}`));
+  }
+  if (carded) { // Cards' decks: how far through each, and how much of it has stuck; a row opens its deck
+    sub('Cards', () => openTonePage('cards'), read || listened);
+    const rows = pEl('div', 'pg-tones pg-decks');
+    for (const d of decks) {
+      const row = pEl('button', 'pg-tone pg-deck');
+      row.type = 'button';
+      row.title = `${d.label}: ${d.begun} of ${d.n} answered, ${d.solid} solid`;
+      const bar = pEl('span', 'pg-bar');
+      const begun = pEl('i', 'pg-bar-begun');
+      begun.style.width = `${Math.round(d.begun / d.n * 100)}%`;
+      const solid = pEl('i', 'pg-bar-solid');
+      solid.style.width = `${Math.round(d.solid / d.n * 100)}%`;
+      bar.append(begun, solid);
+      row.append(pEl('span', 'pg-tone-name', d.label), bar, pEl('b', '', `${d.begun}/${d.n}`));
+      row.addEventListener('click', () => pgGo(() => openToneDeck(d.set)));
+      rows.append(row);
+    }
+    p.append(rows, pEl('p', 'pg-note', 'How many of each deck you’ve answered on Tones’ Cards. The darker part is remembered for three weeks or more.'));
   }
   return p;
 }

@@ -3975,6 +3975,12 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tones { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; } /* the panel's height, beside Cards' */
 .pg-tone { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 8px 0; }
 .pg-tone-name { font-weight: 600; }
+/* Tones' decks of facts: a row a deck, a button to it; its bar's lighter part answered, the darker solid. */
+.pg-decks { flex: none; }
+.pg-deck { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.6em; width: 100%; min-height: 44px; margin: 0; padding: 0; background: transparent; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pg-deck .pg-tone-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-deck .pg-bar i { position: absolute; top: 0; left: 0; background: var(--accent); }
+.pg-deck .pg-bar .pg-bar-begun { opacity: .4; }
 .pg-bar { position: relative; height: 12px; overflow: hidden; background: var(--panel-2); border-radius: 6px; }
 .pg-bar i { display: block; height: 100%; border-radius: 6px; }
 .pg-tone b { text-align: right; font-variant-numeric: tabular-nums; }
