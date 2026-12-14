@@ -11575,3 +11575,41 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   row as the base and what changes in the other two (high: live rises; low: a mark one step later, dead by
   the vowel's length), the five cells that differ from the mid row's ringed in the chart (`.tone-differs`),
   and the order to practise in, with a button to each. It replaces "Two to know first".
+
+## Speaking: a mock-up (2026-12-14), `mockups/speaking.html`
+
+The user, after a review of what the app lacks: "Speaking could be next. Can you cook up a really cool
+speaking section mock up. bear in mind this must be able to run as a web app installed on iphone".
+A page on its own, not part of the app: nothing links to it, it isn't in the worker's SHELL, and it
+saves only the voice's middle (localStorage `learnthai-mock:speaking`). It takes its colours and fonts
+from styles.css and its clips from data/audio. The plan it draws is docs/speaking.md.
+
+- **Four pages**, each with the same foot (‹, your take, the microphone, the two together, ›):
+  - **Say:** a word, its tone's shape as a band, the recording's own curve dashed, and your voice drawn
+    over them as you speak. Then what it heard, in words ("Heard falling"), never a score.
+  - **Five:** one syllable through the five tones (คา ข่า ค่า ค้า ขา). A wrong tone is another word, and
+    it says which ("Heard falling: that's ค่า, value").
+  - **Shadow:** a story line's melody across the screen, word by word in each tone's colour (the
+    words placed by data/audio/timings.json), a playhead while it plays, and your take laid over it.
+    A line is measured from its own middle, each word against its neighbours.
+  - **Voice:** say มา มา มา, and low, mid and high are measured from your own middle (the doc's
+    calibration). Until it's set, a level take is "mid or low?" and the page says so.
+- **What an installed iPhone app can do, and all it uses:** `getUserMedia`, an `AnalyserNode` read
+  each frame, YIN in plain JS on sound thinned to about 16 kHz (`pitchAt`), `MediaRecorder` for
+  playing a take back, `decodeAudioData` for the clips' own curves. No speech recognition (Safari's
+  doesn't run in a home-screen app). The microphone's tracks are stopped after each take, as an iPhone
+  plays quietly while one is open. It needs HTTPS or localhost: anywhere else (the phone on the LAN's
+  http), or with `?demo`, the microphone button plays a made-up take.
+- **Checked headless** (`learnthai-shots-out/speak_probe.py`): the four pages at 390 × 664, 763 and
+  430 × 844, nothing under the tab bar, no sideways scroll, no script errors; and real takes, with a
+  clip pitched up 1.6× as Chromium's microphone (`mic`): recorded, drawn live, heard and played back.
+- **Found, for the real thing:**
+  - The tracker follows the clips well, and a live take's curve matches the clip it came from.
+  - **The tone guess is rough.** Against 200 one-syllable clips (`test`) it names the card's tone for
+    about half. Rising and high are confused (both end in a climb), and the recorded voice's low and
+    mid words both start above its middle and fall, so on its clips they can't be told apart by these
+    shapes. The shapes (`SHAPES`) are the textbook's; they need real voices, the user's first, before
+    "Heard: …" can be trusted. Until then the curves are the feature and the verdict a hint.
+  - A clip's last tenth of a second trails off or creaks well under its tone, and its first fifth is
+    the consonant; both are trimmed or weighted down (`voiced`, `hearTone`).
+- **Not tried:** a real iPhone (it needs a push, for HTTPS), a real voice, the other themes.

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Speaking: a mock-up</title>
+<!-- A mock-up of a Speaking section (2026-12-14, the user's request: "cook up a really cool speaking
+     section mock up… must be able to run as a web app installed on iphone"). Not part of the app: nothing
+     links here, it isn't in the service worker's SHELL, and it saves nothing but your voice's middle
+     (localStorage "learnthai-mock:speaking"). The plan it draws is docs/speaking.md.
+     Everything here is what an installed iPhone web app can do: getUserMedia, an AnalyserNode read
+     each frame, a pitch tracker in plain JS, MediaRecorder for playing your take back. No speech
+     recognition (Safari's doesn't run in a home-screen app) and nothing leaves the phone.
+     The microphone needs HTTPS or localhost; anywhere else the mic button plays a made-up take. -->
+<script>
+  try {
+    var s = (JSON.parse(localStorage.getItem('learnthai:v1')) || {}).settings || {};
+    if (['charcoal', 'light', 'night', 'black', 'eink'].includes(s.theme)) document.documentElement.dataset.theme = s.theme;
+    if (s.thaiFont === 'loopless') document.documentElement.dataset.thaiFont = 'loopless';
+  } catch (e) {}
+  var th = new URLSearchParams(location.search).get('theme'); if (th) document.documentElement.dataset.theme = th;
+</script>
+<link rel="stylesheet" href="../styles.css" /><!-- the theme tokens and the Thai fonts only -->
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: block; background: var(--bg); color: var(--ink); font: 16px/1.4 var(--thai-font), -apple-system, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+  .sk { max-width: 430px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) 12px 0; box-sizing: border-box; }
+  /* The pinned row, as the other sections': the name, then the page switch. */
+  .sk-top { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+  .sk-name { display: flex; align-items: center; gap: 6px; font-size: 18px; padding-left: 2px; flex: 1; min-width: 0; }
+  .sk-name svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sk-pages { display: flex; border: 1px solid var(--control-border); border-radius: 12px; padding: 3px; }
+  .sk-pages button { min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; background: none; border-radius: 9px; color: var(--button-ink); font-size: 15px; }
+  .sk-pages button[aria-checked=true] { background: var(--panel-2); color: var(--accent); }
+  .sk-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .sk-page[hidden] { display: none; }
+
+  /* The word. */
+  .sk-word { display: flex; align-items: center; gap: 12px; padding: 4px 6px; min-height: 76px; }
+  .sk-thai { font-size: 52px; line-height: 1.25; min-width: 96px; text-align: center; }
+  .sk-says { flex: 1; min-width: 0; }
+  .sk-tr { font-style: italic; font-size: 22px; }
+  .sk-en { color: var(--muted); font-size: 15px; }
+  .sk-tone { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+  .sk-tone svg, .sk-glyph { width: 26px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  [data-tone=mid] { --tone: var(--tone-mid); } [data-tone=low] { --tone: var(--tone-low); } [data-tone=falling] { --tone: var(--tone-falling); }
+  [data-tone=high] { --tone: var(--tone-high); } [data-tone=rising] { --tone: var(--tone-rising); }
+  .sk-tr, .sk-tone { color: var(--tone, var(--accent)); }
+  .sk-round { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 1px solid var(--control-line); background: var(--control); color: var(--control-ink); display: grid; place-items: center; }
+  .sk-round svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .sk-round:disabled { opacity: .35; }
+  .sk-round.lit { color: var(--accent); border-color: var(--accent); }
+
+  /* The stage: your voice's range top to bottom, the tone's shape as a ribbon, your take over it. */
+  .sk-stage { position: relative; flex: 1; min-height: 150px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+  .sk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sk-key { position: absolute; left: 10px; right: 10px; bottom: 6px; display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--muted); pointer-events: none; }
+  .sk-key i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .sk-key .k-shape i { border-color: var(--tone, var(--muted)); opacity: .45; border-top-width: 7px; }
+  .sk-key .k-clip i { border-top: 2px dashed var(--muted); }
+  .sk-key .k-you i { border-color: var(--accent); }
+
+  /* What it heard: a symbol and words, never a score (docs/speaking.md). A fixed height, so nothing jumps. */
+  .sk-heard { min-height: 48px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 16px; padding: 0 4px; }
+  .sk-heard b { color: var(--tone); }
+  .sk-heard .ok { color: var(--good); font-weight: 700; }
+  .sk-heard small { color: var(--muted); font-size: 14px; }
+  .sk-heard a { color: var(--accent); }
+
+  /* The foot: ‹, your take, the microphone, the two together, ›. */
+  .sk-foot { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 12px; }
+  .sk-mic { position: relative; width: 76px; height: 76px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+  .sk-mic svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; position: relative; }
+  .sk-mic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); opacity: .28; transform: scale(calc(1 + var(--level, 0) * .55)); transition: transform .08s linear; }
+  .sk-mic.on { background: var(--again); } .sk-mic.on::before { background: var(--again); }
+  .sk-mic .stop { display: none; } .sk-mic.on .stop { display: block; } .sk-mic.on .wave { display: none; }
+  @media (prefers-reduced-motion: reduce) { .sk-mic::before { transition: none; transform: none; } }
+
+  /* The fake tab bar, so the page is the height it would be in the app. */
+  .sk-tabbar { height: calc(56px + env(safe-area-inset-bottom, 0px)); margin: 0 -12px; border-top: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-around; color: var(--muted); font-size: 13px; }
+  .sk-tabbar span { padding-top: 18px; } .sk-tabbar .cur { color: var(--accent); }
+
+  /* Five tones: one syllable, five words. */
+  .sk-five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .sk-five button { min-height: 92px; border: 1px solid var(--control-border); border-radius: 12px; background: var(--panel); padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; color: var(--ink); position: relative; }
+  .sk-five .t { font-size: 26px; line-height: 1.3; } .sk-five .r { font-style: italic; font-size: 14px; color: var(--tone); } .sk-five .e { font-size: 12px; color: var(--muted); }
+  .sk-five .sk-glyph { color: var(--tone); }
+  .sk-five button[aria-current=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .sk-five button.done { background: color-mix(in srgb, var(--tone) 16%, var(--panel)); border-color: var(--tone); }
+  .sk-five button.done::after { content: "✓"; position: absolute; top: 2px; right: 6px; color: var(--good); font-weight: 700; font-size: 14px; }
+  .sk-lead { color: var(--muted); font-size: 15px; padding: 0 6px; margin: 0; }
+
+  /* Shadow: a line's melody, word by word. */
+  .sk-line-en { color: var(--muted); font-size: 15px; text-align: center; margin: 0; min-height: 22px; }
+  .sk-words { display: flex; padding: 0; margin: 0; position: absolute; left: 0; right: 0; bottom: 8px; pointer-events: none; }
+  .sk-words div { position: absolute; bottom: 0; text-align: center; transform: translateX(-50%); white-space: nowrap; }
+  .sk-words .t { font-size: 22px; display: block; line-height: 1.3; } .sk-words .r { font-style: italic; font-size: 13px; color: var(--tone); }
+  .sk-words .now .t { color: var(--accent); }
+
+  /* Voice: where your middle is. */
+  .sk-voice-num { text-align: center; padding: 2px 0; }
+  .sk-voice-num b { font-size: 34px; font-weight: 700; } .sk-voice-num span { color: var(--muted); font-size: 15px; display: block; }
+  .sk-range { position: relative; height: 64px; margin: 0 6px; }
+  .sk-range .bar { position: absolute; left: 0; right: 0; top: 26px; height: 10px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); }
+  .sk-range .mine { position: absolute; top: 26px; height: 12px; border-radius: 6px; background: var(--accent); opacity: .55; }
+  .sk-range .pin { position: absolute; top: 14px; width: 3px; height: 36px; border-radius: 2px; background: var(--accent); transform: translateX(-50%); }
+  .sk-range .tick { position: absolute; top: 46px; font-size: 12px; color: var(--muted); transform: translateX(-50%); }
+  .sk-range .tn { position: absolute; top: 0; font-size: 12px; font-weight: 600; color: var(--tone); transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="sk">
+  <div class="sk-top">
+    <div class="sk-name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Speaking</div>
+    <div class="sk-pages" role="radiogroup" aria-label="Speaking's pages">
+      <button role="radio" data-page="say" aria-checked="true">Say</button>
+      <button role="radio" data-page="five" aria-checked="false">Five</button>
+      <button role="radio" data-page="shadow" aria-checked="false">Shadow</button>
+      <button role="radio" data-page="voice" aria-checked="false">Voice</button>
+    </div>
+  </div>
+
+  <!-- Say: one word, its tone's shape, your voice drawn over it as you speak. -->
+  <section class="sk-page" data-page="say">
+    <div class="sk-word" id="say-word">
+      <div class="sk-thai" id="say-thai"></div>
+      <div class="sk-says"><div class="sk-tr" id="say-tr"></div><div class="sk-en" id="say-en"></div><div class="sk-tone" id="say-tone"></div></div>
+      <button class="sk-round" id="say-listen" aria-label="Hear it"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    </div>
+    <div class="sk-stage" id="say-stage"><canvas id="say-canvas"></canvas>
+      <div class="sk-key"><span class="k-shape" id="say-key-shape"><i></i>the tone</span><span class="k-clip"><i></i>the recording</span><span class="k-you"><i></i>you</span></div>
+    </div>
+    <div class="sk-heard" id="say-heard" role="status"></div>
+  </section>
+
+  <!-- Five: one syllable through the five tones; a wrong tone is another word, and it says which. -->
+  <section class="sk-page" data-page="five" hidden>
+    <p class="sk-lead">One syllable, five tones, five words. Say each in turn.</p>
+    <div class="sk-five" id="five-tiles"></div>
+    <div class="sk-stage"><canvas id="five-canvas"></canvas></div>
+    <div class="sk-heard" id="five-heard" role="status"></div>
+  </section>
+
+  <!-- Shadow: a story line's melody across the screen; say it along and yours is laid over it. -->
+  <section class="sk-page" data-page="shadow" hidden>
+    <p class="sk-line-en" id="sh-en"></p>
+    <div class="sk-stage"><canvas id="sh-canvas"></canvas><div class="sk-words" id="sh-words"></div></div>
+    <div class="sk-heard" id="sh-heard" role="status"></div>
+  </section>
+
+  <!-- Voice: say มา three times, and low, mid and high are measured from your own middle. -->
+  <section class="sk-page" data-page="voice" hidden>
+    <p class="sk-lead">A tone is high or low <em>for your voice</em>. Say <b lang="th">มา มา มา</b> as you'd ordinarily speak, to find your middle.</p>
+    <div class="sk-voice-num" id="v-num"></div>
+    <div class="sk-range" id="v-range"></div>
+    <div class="sk-stage"><canvas id="v-canvas"></canvas></div>
+    <div class="sk-heard" id="v-heard" role="status"></div>
+  </section>
+
+  <div class="sk-foot">
+    <button class="sk-round" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="sk-round" id="mine" aria-label="Hear your take" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></button>
+    <button class="sk-mic" id="mic" aria-label="Record"><svg class="wave" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button>
+    <button class="sk-round" id="both" aria-label="Hear the recording, then yours" disabled><svg viewBox="0 0 24 24"><path d="M4 8v8M8 5v14M12 9v6M16 6v12M20 10v4"/></svg></button>
+    <button class="sk-round" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="sk-tabbar" aria-hidden="true"><span>Words</span><span>Phrases</span><span>Stories</span><span>Vocab</span><span class="cur">More</span></div>
+</div>
+
+<script type="module">
+// ---------- What's practised (the cards' own Thai and transliteration; clips by the manifest) ----------
+const WORDS = [
+  ['มา', 'maa', 'to come', 'mid'], ['ใหม่', 'mài', 'new', 'low'], ['ไม่', 'mâi', 'not', 'falling'], ['ม้า', 'máa', 'horse', 'high'],
+  ['หมา', 'mǎa', 'dog', 'rising'], ['ไกล', 'glai', 'far', 'mid'], ['ใกล้', 'glâi', 'near', 'falling'], ['ข้าว', 'khâao', 'rice', 'falling'], ['น้ำ', 'náam', 'water', 'high'],
+].map(([thai, tr, en, tone]) => ({ thai, tr, en, tone }));
+const FIVE = [['คา', 'khaa', 'stuck', 'mid'], ['ข่า', 'khàa', 'galangal', 'low'], ['ค่า', 'khâa', 'value', 'falling'], ['ค้า', 'kháa', 'to trade', 'high'], ['ขา', 'khǎa', 'leg', 'rising']]
+  .map(([thai, tr, en, tone]) => ({ thai, tr, en, tone }));
+const LINES = [
+  { en: 'Have you eaten yet?', words: [['กิน', 'gin', 'mid'], ['ข้าว', 'khâao', 'falling'], ['หรือ', 'rʉ̌ʉ', 'rising'], ['ยัง', 'yang', 'mid']] },
+  { en: 'Foam pours out and fills the room.', words: [['ฟอง', 'fɔɔng', 'mid'], ['ล้น', 'lón', 'high'], ['ออก', 'ɔ̀ɔk', 'low'], ['มา', 'maa', 'mid'], ['เต็ม', 'tem', 'mid'], ['ห้อง', 'hɔ̂ng', 'falling']] },
+];
+const TONES = ['mid', 'low', 'falling', 'high', 'rising'];
+// Each tone's shape, in semitones from the speaker's middle, start to end. Measured from the app's own
+// clips (window.selfTest below prints them), then widened a little: a learner's range is narrower.
+const SHAPES = { mid: [0.8, 0.3, -0.3, -1.0, -1.8], low: [-1.0, -2.5, -4.0, -5.0, -5.5], falling: [3.0, 4.0, 3.5, 0, -5.0], high: [0.5, -0.3, 0, 2.5, 5.0], rising: [-1.5, -3.0, -2.5, 1.0, 4.0] };
+const HINT = {
+  mid: 'Level, at your ordinary pitch.', low: 'Start under your middle and stay down.', falling: 'Start high, climb a touch, then drop right through.',
+  high: 'Start at your middle and climb to the top.', rising: 'Dip low first, then climb.',
+};
+const N = 24; // points in a take, once it's stretched to the tone's length
+const $ = (id) => document.getElementById(id);
+const css = (name, el = document.documentElement) => getComputedStyle(el).getPropertyValue(name).trim();
+const lerpShape = (pts, n = N) => Array.from({ length: n }, (_, i) => { const x = (i / (n - 1)) * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(x)); return pts[k] + (pts[k + 1] - pts[k]) * (x - k); });
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
+const st = (f, ref) => 12 * Math.log2(f / ref);
+
+// ---------- The pitch tracker: YIN, on sound thinned to about 16 kHz ----------
+// One window of `x` from `off`: the pitch in Hz, or 0 where there's no clear one (breath, ส, silence).
+function pitchAt(x, off, sr) {
+  const W = Math.round(sr * 0.04), lo = Math.floor(sr / 480), hi = Math.ceil(sr / 70);
+  if (off + W + hi > x.length) return 0;
+  let e = 0; for (let j = 0; j < W; j++) e += x[off + j] * x[off + j];
+  if (Math.sqrt(e / W) < 0.004) return 0;
+  const d = new Float32Array(hi + 1); let run = 0, best = 0, bestV = 1;
+  for (let tau = 1; tau <= hi; tau++) {
+    let s = 0; for (let j = 0; j < W; j++) { const v = x[off + j] - x[off + j + tau]; s += v * v; }
+    run += s; d[tau] = run ? (s * tau) / run : 1;
+  }
+  for (let tau = lo; tau < hi; tau++) {
+    if (d[tau] < 0.12 && d[tau] <= d[tau + 1]) { best = tau; bestV = d[tau]; break; } // the first dip: no octave below
+    if (d[tau] < bestV) { best = tau; bestV = d[tau]; }
+  }
+  if (bestV > 0.4 || best <= lo) return 0;
+  const a = d[best - 1], b = d[best], c = d[best + 1], shift = a + c - 2 * b ? (a - c) / (2 * (a + c - 2 * b)) : 0;
+  return sr / (best + shift);
+}
+// Thinned by averaging neighbours (a rough low-pass, enough under 500 Hz).
+function thin(x, sr) {
+  const k = Math.max(1, Math.round(sr / 16000)), out = new Float32Array(Math.floor(x.length / k));
+  for (let i = 0; i < out.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += x[i * k + j]; out[i] = s / k; }
+  return [out, sr / k];
+}
+// A whole recording's track: [{ t (seconds), f }], every 10 ms.
+function trackOf(samples, rate) {
+  const [x, sr] = thin(samples, rate), hop = Math.round(sr * 0.01), out = [];
+  for (let off = 0; off + hop < x.length; off += hop) { const f = pitchAt(x, off, sr); out.push({ t: off / sr, f }); }
+  return out;
+}
+// The voiced part of a track, tidied: strays an octave off dropped, the ends trimmed, smoothed.
+function voiced(track, from = 0, to = Infinity) {
+  let pts = track.filter((p) => p.f && p.t >= from && p.t <= to);
+  if (pts.length < 5) return [];
+  const mid = median(pts.map((p) => p.f));
+  pts = pts.filter((p) => Math.abs(st(p.f, mid)) < 9);
+  pts = pts.map((p, i) => ({ t: p.t, f: median(pts.slice(Math.max(0, i - 2), i + 3).map((q) => q.f)) }));
+  // The end loses more: a syllable's last tenth of a second trails off or creaks, well under its tone.
+  return pts.slice(Math.floor(pts.length * 0.08), pts.length - Math.floor(pts.length * 0.1));
+}
+// A take as N semitone values from `ref`, start to end.
+function contour(pts, ref) {
+  if (pts.length < 4) return null;
+  const t0 = pts[0].t, span = pts[pts.length - 1].t - t0 || 1; let k = 0;
+  return Array.from({ length: N }, (_, i) => {
+    const t = t0 + (i / (N - 1)) * span;
+    while (k < pts.length - 2 && pts[k + 1].t < t) k++;
+    const a = pts[k], b = pts[k + 1], u = Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t || 1)));
+    return st(a.f + (b.f - a.f) * u, ref);
+  });
+}
+// Which tone a contour is nearest: its shape (the middle taken out) and its height both count; with no
+// voice set, only the shape can (mid and low can't be told apart: docs/speaking.md).
+function hearTone(c, withHeight = true) {
+  // The first fifth is the consonant letting go (ม, น carry the pitch before them), and a tone shows
+  // most in its second half: so the start is left out and the end counts double.
+  const from = Math.floor(N * 0.2), wt = (i) => 0.6 + 1.4 * ((i - from) / (N - 1 - from));
+  const mean = (a) => { let s = 0, n = 0; for (let i = from; i < N; i++) { s += a[i] * wt(i); n += wt(i); } return s / n; };
+  const scores = TONES.map((tone) => {
+    const s = lerpShape(SHAPES[tone]), mc = mean(c), ms = mean(s);
+    const shape = Math.sqrt(mean(c.map((v, i) => (v - mc - (s[i] - ms)) ** 2)));
+    return [tone, shape + (withHeight ? 0.6 * Math.abs(mc - ms) : 0)];
+  }).sort((a, b) => a[1] - b[1]);
+  return { tone: scores[0][0], sure: scores[1][1] - scores[0][1] > 0.35, scores };
+}
+
+// ---------- Sound: the app's clips, the microphone, your take ----------
+let ctx = null;
+const audio = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
+let manifest = null, timings = null;
+const clips = new Map(); // thai → { buffer, track, pts, ref }
+async function clip(thai) {
+  if (clips.has(thai)) return clips.get(thai);
+  manifest ||= (await (await fetch('../data/audio/manifest.json')).json()).th.files;
+  const buf = await (await fetch('../data/audio/' + manifest[thai])).arrayBuffer();
+  const buffer = await new Promise((ok, no) => audio().decodeAudioData(buf, ok, no)); // the callback form: older iPhones
+  const track = trackOf(buffer.getChannelData(0), buffer.sampleRate);
+  const c = { buffer, track, pts: voiced(track) };
+  clips.set(thai, c);
+  return c;
+}
+// The recorded voice's own middle: its มา, a mid tone, so its curves sit where a learner's will.
+let clipRef = 0;
+async function loadRef() { if (!clipRef) clipRef = median((await clip('มา')).pts.map((p) => p.f)); return clipRef; }
+let playing = null;
+function play(buffer, onTime) {
+  return new Promise((done) => {
+    playing?.stop(); const src = audio().createBufferSource(); src.buffer = buffer; src.connect(audio().destination);
+    const t0 = audio().currentTime; let raf = 0;
+    const tick = () => { onTime?.(audio().currentTime - t0); raf = requestAnimationFrame(tick); };
+    src.onended = () => { cancelAnimationFrame(raf); onTime?.(-1); if (playing === src) playing = null; done(); };
+    playing = src; src.start(); if (onTime) tick();
+  });
+}
+
+const store = { get ref() { return +localStorage.getItem('learnthai-mock:speaking') || 0; }, set ref(v) { localStorage.setItem('learnthai-mock:speaking', String(v)); } };
+// ?demo: the made-up take even where there's a microphone (for screenshots).
+let canMic = !!navigator.mediaDevices?.getUserMedia && window.isSecureContext && !new URLSearchParams(location.search).has('demo');
+let take = null; // the last take: { pts, buffer }
+let rec = null;  // while recording
+
+// Record till the voice stops (or 5 s, or the button again). `live(points, level)` each frame.
+async function record(live, { longest = 5, quiet = 0.7 } = {}) {
+  const mic = $('mic'); mic.classList.add('on'); mic.setAttribute('aria-label', 'Stop');
+  const pts = []; let stopNow = false; rec = { stop: () => { stopNow = true; } };
+  let buffer = null;
+  try {
+    if (!canMic) return await pretend(live, pts, () => stopNow);
+    await audio().resume();
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (err) { if (err.name !== 'NotFoundError') throw err; canMic = false; return await pretend(live, pts, () => stopNow); } // a desktop with nothing plugged in
+    const src = audio().createMediaStreamSource(stream), an = audio().createAnalyser(); an.fftSize = 4096; src.connect(an);
+    const chunks = [], mr = window.MediaRecorder ? new MediaRecorder(stream) : null;
+    if (mr) { mr.ondataavailable = (e) => chunks.push(e.data); mr.start(); }
+    const raw = new Float32Array(an.fftSize), t0 = performance.now(); let last = 0, lastT = -1;
+    await new Promise((done) => {
+      const tick = () => {
+        const t = (performance.now() - t0) / 1000;
+        an.getFloatTimeDomainData(raw);
+        const [x, sr] = thin(raw, audio().sampleRate), need = Math.round(sr * 0.04) + Math.ceil(sr / 70) + 1;
+        const f = pitchAt(x, x.length - need, sr);
+        let e = 0; for (let i = raw.length - 1024; i < raw.length; i++) e += raw[i] * raw[i];
+        mic.style.setProperty('--level', Math.min(1, Math.sqrt(e / 1024) * 8).toFixed(2));
+        if (f && t - lastT > 0.008) { pts.push({ t, f }); last = t; lastT = t; }
+        live(pts, t);
+        if (stopNow || t > longest || (pts.length > 6 && t - last > quiet)) return done();
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    if (mr) { await new Promise((ok) => { mr.onstop = ok; mr.stop(); }); try { buffer = await new Promise(async (ok, no) => audio().decodeAudioData(await new Blob(chunks).arrayBuffer(), ok, no)); } catch { /* no playback of this take */ } }
+    stream.getTracks().forEach((t) => t.stop()); src.disconnect(); // the iPhone plays quietly while a microphone is open
+  } catch (err) {
+    rec = null; mic.classList.remove('on'); mic.style.setProperty('--level', 0);
+    throw err;
+  }
+  rec = null; mic.classList.remove('on'); mic.setAttribute('aria-label', 'Record'); mic.style.setProperty('--level', 0);
+  return { pts: voiced(pts.map((p) => ({ ...p }))), buffer };
+}
+// No microphone here (not HTTPS, or a browser without one): a made-up take, so the page can be seen.
+let pretendShape = null;
+async function pretend(live, pts, stopped) {
+  const mic = $('mic'), ref = store.ref || 120, shape = lerpShape(pretendShape || SHAPES.mid, 60), t0 = performance.now();
+  await new Promise((done) => {
+    const tick = () => {
+      const t = (performance.now() - t0) / 1000, i = Math.floor((t - 0.25) / 0.011);
+      if (i >= 0 && i < shape.length && pts.length <= i) pts.push({ t, f: ref * 2 ** ((shape[i] * 0.8 + Math.sin(i * 1.7) * 0.25 + 0.5) / 12) });
+      mic.style.setProperty('--level', i >= 0 && i < shape.length ? (0.5 + 0.4 * Math.sin(t * 30)).toFixed(2) : 0);
+      live(pts, t);
+      if (stopped() || i > shape.length + 20) return done();
+      requestAnimationFrame(tick);
+    };
+    tick();
+  });
+  rec = null; mic.classList.remove('on'); mic.style.setProperty('--level', 0);
+  return { pts: voiced(pts), buffer: null };
+}
+
+// ---------- Drawing ----------
+// A stage: semitones −7…+7 top to bottom is your voice's range; x is the syllable, start to end.
+function stage(canvas, range = 7.5, foot = 30) {
+  const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(r.width * dpr) || canvas.height !== Math.round(r.height * dpr)) { canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); }
+  const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  const pad = { l: 56, r: 14, t: 14, b: foot }, w = r.width - pad.l - pad.r, h = r.height - pad.t - pad.b;
+  const s = { g, w: r.width, h: r.height, pad, x: (u) => pad.l + u * w, y: (semi) => pad.t + h * (1 - (Math.max(-range, Math.min(range, semi)) + range) / (2 * range)) };
+  g.font = '12px system-ui, sans-serif'; g.textBaseline = 'middle';
+  for (const [semi, name] of [[4, 'high'], [0, 'middle'], [-4, 'low']]) {
+    g.strokeStyle = css('--border'); g.globalAlpha = semi ? 0.35 : 0.8; g.lineWidth = 1; g.setLineDash(semi ? [2, 5] : []);
+    g.beginPath(); g.moveTo(pad.l, s.y(semi)); g.lineTo(r.width - pad.r, s.y(semi)); g.stroke();
+    g.globalAlpha = 1; g.setLineDash([]); g.fillStyle = css('--muted'); g.fillText(name, 8, s.y(semi));
+  }
+  return s;
+}
+function curve(s, vals, { color, width = 3, alpha = 1, dash = [], upTo = 1, head = false, x0 = 0, x1 = 1 }) {
+  const { g } = s, n = Math.max(2, Math.round(vals.length * upTo));
+  g.save(); g.strokeStyle = color; g.lineWidth = width; g.globalAlpha = alpha; g.setLineDash(dash); g.lineCap = g.lineJoin = 'round';
+  g.beginPath(); let px = 0, py = 0;
+  for (let i = 0; i < Math.min(n, vals.length); i++) { px = s.x(x0 + (i / (vals.length - 1)) * (x1 - x0)); py = s.y(vals[i]); i ? g.lineTo(px, py) : g.moveTo(px, py); }
+  g.stroke();
+  if (head) { g.setLineDash([]); g.globalAlpha = 1; g.shadowColor = color; g.shadowBlur = 14; g.fillStyle = color; g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill(); }
+  g.restore();
+}
+const toneColor = (tone) => css('--tone-' + tone);
+const ribbon = (s, tone, x0 = 0, x1 = 1) => curve(s, lerpShape(SHAPES[tone]), { color: toneColor(tone), width: 26, alpha: 0.2, x0, x1 });
+// Your points while they arrive: x by time (a syllable is about half a second), against `ref`.
+function liveCurve(s, pts, ref, span = 0.6) {
+  if (pts.length < 2) return;
+  const t0 = pts[0].t, len = Math.max(span, pts[pts.length - 1].t - t0);
+  const { g } = s; g.save(); g.strokeStyle = css('--accent'); g.lineWidth = 3.5; g.lineCap = g.lineJoin = 'round'; g.beginPath();
+  let px = 0, py = 0;
+  pts.forEach((p, i) => { px = s.x((p.t - t0) / len); py = s.y(st(p.f, ref)); i && p.t - pts[i - 1].t < 0.08 ? g.lineTo(px, py) : g.moveTo(px, py); });
+  g.stroke(); g.shadowColor = css('--accent'); g.shadowBlur = 16; g.fillStyle = css('--accent'); g.beginPath(); g.arc(px, py, 6.5, 0, 7); g.fill(); g.restore();
+}
+const glyph = (tone) => { const p = lerpShape(SHAPES[tone], 9).map((v, i) => `${i ? 'L' : 'M'}${(2 + i * 2.75).toFixed(1)} ${(8 - v * 1.5).toFixed(1)}`).join(''); return `<svg class="sk-glyph" viewBox="0 0 26 16" aria-hidden="true"><path d="${p}"/></svg>`; };
+// The middle to measure a take from: the voice that's been set, or else the take's own (shape only).
+const refFor = (pts) => store.ref || median(pts.map((p) => p.f)) || 120;
+
+// ---------- Say and Five: one word at a time ----------
+const state = { page: 'say', say: 0, five: 0, line: 0, fiveDone: new Set() };
+const wordNow = () => (state.page === 'five' ? FIVE[state.five] : WORDS[state.say]);
+const canvasNow = () => $(state.page === 'five' ? 'five-canvas' : 'say-canvas');
+let said = null; // the last take's contour and what it was heard as, for the word shown
+
+async function drawWord(livePts = null) {
+  const w = wordNow(), s = stage(canvasNow());
+  ribbon(s, w.tone);
+  const c = clips.get(w.thai), cc = c && clipRef && contour(c.pts, clipRef);
+  if (cc) curve(s, cc, { color: css('--muted'), width: 2, dash: [5, 5] });
+  if (livePts) liveCurve(s, livePts, refFor(livePts));
+  else if (said) curve(s, said.c, { color: css('--accent'), width: 3.5, head: true });
+}
+function showWord() {
+  said = null; take = null; $('mine').disabled = $('both').disabled = true;
+  const w = wordNow();
+  if (state.page === 'say') {
+    $('say-word').dataset.tone = $('say-key-shape').dataset.tone = w.tone;
+    $('say-thai').textContent = w.thai; $('say-tr').textContent = w.tr; $('say-en').textContent = w.en;
+    $('say-tone').innerHTML = glyph(w.tone) + w.tone + ' tone';
+    $('say-heard').innerHTML = `<small>${HINT[w.tone]}</small>`;
+  } else {
+    $('five-tiles').replaceChildren(...FIVE.map((f, i) => {
+      const b = document.createElement('button'); b.dataset.tone = f.tone; b.setAttribute('aria-current', i === state.five);
+      b.className = state.fiveDone.has(i) ? 'done' : '';
+      b.innerHTML = `<span class="t" lang="th">${f.thai}</span><span class="r">${f.tr}</span>${glyph(f.tone)}<span class="e">${f.en}</span>`;
+      b.onclick = () => { state.five = i; showWord(); play(clips.get(f.thai)?.buffer || null).catch(() => {}); };
+      return b;
+    }));
+    $('five-heard').innerHTML = `<small>${state.fiveDone.size === 5 ? 'All five. Tap one to hear it again.' : `Say <b lang="th" data-tone="${w.tone}">${w.thai}</b> (${w.tone}): ${HINT[w.tone].toLowerCase()}`}</small>`;
+  }
+  drawWord();
+  Promise.all([loadRef(), clip(w.thai)]).then(() => { if (wordNow() === w && !rec) drawWord(); }).catch(() => {});
+}
+function verdict(w, c, heardEl) {
+  const h = hearTone(c, !!store.ref), right = h.tone === w.tone;
+  // With no voice set, a level take could be mid or low: say so, don't guess.
+  const level = !store.ref && ['mid', 'low'].includes(h.tone) && ['mid', 'low'].includes(w.tone);
+  const other = state.page === 'five' && FIVE.find((f) => f.tone === h.tone);
+  let html;
+  if (level) html = `<span><span class="ok">✓</span> Level, as ${w.tone} is.</span><small>Mid or low? <a href="#" data-go="voice">Set your voice</a> and it can tell.</small>`;
+  else if (right) html = `<span><span class="ok">✓</span> Heard <b data-tone="${h.tone}">${h.tone}</b>${h.sure ? '' : ', just'}.</span><small>${other ? `That's ${other.thai}, ${other.en}.` : 'Hear the two together: the last button but one.'}</small>`;
+  else html = `<span>Heard <b data-tone="${h.tone}">${h.tone}</b>${other ? `: that's <span lang="th">${other.thai}</span>, ${other.en}` : ''}.</span><small>For ${w.tone}: ${HINT[w.tone].toLowerCase()}</small>`;
+  heardEl.innerHTML = html;
+  return right || level;
+}
+async function sayIt() {
+  const w = wordNow(); pretendShape = SHAPES[w.tone];
+  const heardEl = $(state.page === 'five' ? 'five-heard' : 'say-heard');
+  heardEl.innerHTML = `<small>${canMic ? 'Listening…' : 'No microphone here (it needs HTTPS): a made-up take.'}</small>`;
+  const got = await record((pts) => drawWord(pts), { longest: 3.5, quiet: 0.45 });
+  const c = contour(got.pts, refFor(got.pts));
+  if (!c) { heardEl.innerHTML = '<small>Didn\'t catch a voice. Closer to the phone, and hold the vowel a little.</small>'; drawWord(); return; }
+  take = got; said = { c }; $('mine').disabled = !got.buffer; $('both').disabled = false;
+  const right = verdict(w, c, heardEl);
+  if (state.page === 'five' && right) { state.fiveDone.add(state.five); const at = state.five; showFiveKeep(c, heardEl.innerHTML); if (at < 4) setTimeout(() => { if (state.page === 'five' && state.five === at && !rec) { state.five = at + 1; showWord(); } }, 1600); }
+  drawWord();
+}
+// Five's tiles redrawn after a right one, the take and the verdict kept on screen.
+function showFiveKeep(c, html) { const keep = take; showWord(); take = keep; said = { c }; $('five-heard').innerHTML = html; $('mine').disabled = !keep?.buffer; $('both').disabled = false; }
+
+// ---------- Shadow: a line's melody ----------
+let shTake = null;
+async function lineData() {
+  const L = LINES[state.line], thai = L.words.map((w) => w[0]).join('');
+  timings ||= (await (await fetch('../data/audio/timings.json')).json()).words;
+  const c = await clip(thai), tm = timings[thai] || [], end = c.buffer.duration;
+  const spans = L.words.map((w, i) => ({ thai: w[0], tr: w[1], tone: w[2], from: (tm[i * 3 + 1] ?? (i / L.words.length) * end * 1000) / 1000, to: (tm[i * 3 + 2] ?? ((i + 1) / L.words.length) * end * 1000) / 1000 }));
+  // A line is measured from its own middle: each word against its neighbours, as a listener hears it.
+  return { L, thai, c, spans, from: spans[0].from, to: spans[spans.length - 1].to, ref: median(c.pts.map((p) => p.f)) };
+}
+async function drawLine(at = -1, livePts = null) {
+  const d = await lineData(); await loadRef();
+  const s = stage($('sh-canvas'), 10.5, 78); // a line swings wider than a word said alone
+  const s2 = s; // the words sit under the curves, in the stage's foot
+  const u = (t) => (t - d.from) / (d.to - d.from);
+  const wordsEl = $('sh-words');
+  if (wordsEl.dataset.line !== d.thai) {
+    wordsEl.dataset.line = d.thai; $('sh-en').textContent = d.L.en;
+    wordsEl.replaceChildren(...d.spans.map((w) => { const el = document.createElement('div'); el.dataset.tone = w.tone; el.style.left = s.x(u((w.from + w.to) / 2)) + 'px'; el.innerHTML = `<span class="t" lang="th">${w.thai}</span><span class="r">${w.tr}</span>`; return el; }));
+  }
+  d.spans.forEach((w, i) => {
+    wordsEl.children[i].classList.toggle('now', at >= w.from && at <= w.to);
+    const pts = voiced(d.c.track, w.from - 0.02, w.to + 0.02), c = contour(pts, d.ref);
+    if (c) { const a = u(pts[0].t), b = u(pts[pts.length - 1].t); curve(s2, c, { color: toneColor(w.tone), width: 14, alpha: 0.22, x0: a, x1: b }); curve(s2, c, { color: toneColor(w.tone), width: 2.5, x0: a, x1: b }); }
+  });
+  if (at >= 0) { s.g.strokeStyle = css('--accent'); s.g.lineWidth = 2; s.g.beginPath(); s.g.moveTo(s.x(u(at)), 8); s.g.lineTo(s.x(u(at)), s.h - 74); s.g.stroke(); }
+  // Your take, stretched so its first and last sound sit on the line's.
+  const mine = livePts || shTake?.pts;
+  if (mine?.length > 1) {
+    const ref = median(mine.map((p) => p.f)), t0 = mine[0].t, len = livePts ? Math.max(d.to - d.from, mine[mine.length - 1].t - t0) : mine[mine.length - 1].t - t0;
+    const g = s.g; g.save(); g.strokeStyle = css('--accent'); g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.beginPath();
+    mine.forEach((p, i) => { const x = s.x((p.t - t0) / len), y = s2.y(st(p.f, ref)); i && p.t - mine[i - 1].t < 0.09 ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke(); g.restore();
+  }
+}
+async function shadowIt() {
+  const d = await lineData(); shTake = null;
+  pretendShape = d.spans.flatMap((w) => { const c = contour(voiced(d.c.track, w.from - 0.02, w.to + 0.02), d.ref); return c ? [c[2], c[8], c[14], c[20]] : SHAPES[w.tone]; });
+  $('sh-heard').innerHTML = `<small>${canMic ? 'Say the line…' : 'No microphone here (it needs HTTPS): a made-up take.'}</small>`;
+  const got = await record((pts) => drawLine(-1, pts), { longest: 7, quiet: 1.1 });
+  if (got.pts.length < 6) { $('sh-heard').innerHTML = '<small>Didn\'t catch a voice.</small>'; return drawLine(); }
+  shTake = take = got; $('mine').disabled = !got.buffer; $('both').disabled = false;
+  $('sh-heard').innerHTML = '<span>Your melody, over the line\'s.</span><small>Where yours leaves the band, that word\'s tone is the one to say again.</small>';
+  drawLine();
+}
+
+// ---------- Voice: your middle ----------
+function showVoice(livePts = null) {
+  const ref = store.ref, hz = (f) => `${Math.round(f)} Hz`, pos = (f) => `${Math.max(0, Math.min(100, (Math.log2(f / 60) / Math.log2(420 / 60)) * 100))}%`;
+  $('v-num').innerHTML = ref ? `<b>${hz(ref)}</b><span>your middle. Low is near ${hz(ref * 2 ** (-3.5 / 12))}, high near ${hz(ref * 2 ** (3 / 12))}.</span>` : '<b>—</b><span>not set yet</span>';
+  const ticks = [80, 120, 180, 270, 400].map((f) => `<span class="tick" style="left:${pos(f)}">${f}</span>`).join('');
+  $('v-range').innerHTML = `<div class="bar"></div>${ticks}` + (ref ? `<div class="mine" style="left:${pos(ref * 2 ** (-5 / 12))};width:calc(${pos(ref * 2 ** (5 / 12))} - ${pos(ref * 2 ** (-5 / 12))})"></div><div class="pin" style="left:${pos(ref)}"></div>`
+    + [['low', -3.5], ['mid', 0], ['high', 3.2]].map(([t, semi]) => `<span class="tn" data-tone="${t}" style="left:${pos(ref * 2 ** (semi * 1.6 / 12))}">${t}</span>`).join('') : '');
+  const s = stage($('v-canvas'));
+  if (livePts?.length > 1) liveCurve(s, livePts, ref || median(livePts.map((p) => p.f)), 2.4);
+}
+async function setVoice() {
+  pretendShape = [0.2, 0, -0.3, 0.1, -0.2, 0, -0.4];
+  $('v-heard').innerHTML = `<small>${canMic ? 'Say มา มา มา…' : 'No microphone here (it needs HTTPS): a made-up voice.'}</small>`;
+  const got = await record((pts) => showVoice(pts), { longest: 6, quiet: 1.3 });
+  if (got.pts.length < 12) { $('v-heard').innerHTML = '<small>Didn\'t catch enough. Three slow มา, at an ordinary pitch.</small>'; return showVoice(); }
+  store.ref = median(got.pts.map((p) => p.f)); take = got; $('mine').disabled = !got.buffer;
+  $('v-heard').innerHTML = '<span><span class="ok">✓</span> Set: low, mid and high start here.</span><small>Set it again any time. A cold moves it.</small>';
+  showVoice(got.pts);
+}
+
+// ---------- The page ----------
+function go(page) {
+  playing?.stop(); rec?.stop(); state.page = page; take = null; $('mine').disabled = $('both').disabled = true;
+  document.querySelectorAll('.sk-pages button').forEach((b) => b.setAttribute('aria-checked', b.dataset.page === page));
+  document.querySelectorAll('.sk-page').forEach((p) => { p.hidden = p.dataset.page !== page; });
+  $('prev').style.visibility = $('next').style.visibility = page === 'voice' ? 'hidden' : '';
+  $('both').style.visibility = page === 'voice' ? 'hidden' : '';
+  if (page === 'voice') { $('v-heard').innerHTML = `<small>${store.ref ? 'Tap the microphone to set it again.' : 'Tap the microphone, then say มา มา มา.'}</small>`; showVoice(); }
+  else if (page === 'shadow') { shTake = null; $('sh-heard').innerHTML = '<small>Hear the line (the last button but one), then say it along.</small>'; $('both').disabled = false; drawLine().catch(() => {}); }
+  else showWord();
+}
+function step(by) {
+  playing?.stop(); rec?.stop();
+  if (state.page === 'say') state.say = (state.say + by + WORDS.length) % WORDS.length;
+  else if (state.page === 'five') state.five = (state.five + by + 5) % 5;
+  else if (state.page === 'shadow') { state.line = (state.line + by + LINES.length) % LINES.length; shTake = null; return go('shadow'); }
+  showWord();
+}
+const lit = async (btn, job) => { btn.classList.add('lit'); try { await job(); } finally { btn.classList.remove('lit'); } };
+$('mic').onclick = () => {
+  if (rec) return rec.stop();
+  audio(); playing?.stop();
+  const job = { say: sayIt, five: sayIt, shadow: shadowIt, voice: setVoice }[state.page];
+  job().catch((err) => { document.querySelector(`.sk-page[data-page=${state.page}] .sk-heard`).innerHTML = `<small>${err.name === 'NotAllowedError' ? 'The microphone is off for this app: Settings → Safari → Microphone, or tap again and Allow.' : 'No microphone: ' + err.message}</small>`; });
+};
+$('say-listen').onclick = () => lit($('say-listen'), async () => play((await clip(wordNow().thai)).buffer));
+$('mine').onclick = () => take?.buffer && lit($('mine'), () => play(take.buffer));
+$('both').onclick = () => lit($('both'), async () => {
+  if (state.page === 'shadow') { const d = await lineData(); await play(d.c.buffer, (t) => drawLine(t)); if (shTake?.buffer) await play(shTake.buffer); return; }
+  await play((await clip(wordNow().thai)).buffer); if (take?.buffer) await play(take.buffer);
+});
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+document.querySelector('.sk-pages').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.page); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); } });
+addEventListener('resize', () => go(state.page));
+document.fonts?.ready.then(() => go(new URLSearchParams(location.search).get('page') || 'say'));
+
+// For checking the tracker against the app's clips (headless): each word's heard tone, and each tone's
+// mean contour. words: [[thai, tone], …].
+window.selfTest = async (words) => {
+  await loadRef(); const sums = {}, out = { right: 0, n: 0, wrong: [], shapes: {} };
+  for (const [thai, tone] of words) {
+    let c; try { c = contour((await clip(thai)).pts, clipRef); } catch { continue; }
+    if (!c) continue;
+    const h = hearTone(c).tone; out.n++; h === tone ? out.right++ : out.wrong.push(`${thai} ${tone}→${h}`);
+    (sums[tone] ||= []).push(c);
+  }
+  for (const [tone, cs] of Object.entries(sums)) out.shapes[tone] = [0, 6, 12, 17, 23].map((i) => +(cs.reduce((s, c) => s + c[i], 0) / cs.length).toFixed(1));
+  return out;
+};
+window.mock = { state, store, go, hearTone, contour, clip };
+</script>
+</body>
+</html>
