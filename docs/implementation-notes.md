@@ -11459,3 +11459,5 @@ away with the topics later" (of the text no longer coming from the topics).
   scroll; a letter's dialog closes back to the page with its section open (Escape, ✕); six practise
   buttons land on the deck or kind they name; coming back, Learn is on the section left; no script errors.
   The longest section is about 1,000 tall on a phone (4,500 for the page before).
+- The line over the lesson ("Tap a tone or a mark for more on it, and any Thai to hear it.") is gone (the
+  user: "this text is now out of place"): each section says what can be tapped in its own text.

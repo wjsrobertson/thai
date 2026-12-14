@@ -2754,7 +2754,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .stage:is([data-view="tones"], [data-section="tones"]) .deck-button-chevron { display: none; }
 .tones-page { max-width: var(--page-width); margin: 0 auto; }
 .tones-learn[hidden], .tones-quiz[hidden] { display: none; }
-.lesson-hint { margin: 0 0 12px; text-align: left; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.3; }
 /* Learn, a lesson on one page (renderTonesPage): headings, its text (the Thai in it plays: .say), and words
    to hear as chips. Kept to a reading width on a wide screen. */
 .tones-learn { max-width: 720px; }
