@@ -1327,6 +1327,10 @@ function renderCard() {
   if (thaiSide) {
     if (state.direction === 'listen') els.thai.replaceChildren(listenButton(cardSay(c)));
     else els.thai.textContent = c.front || c.thai; // a Tones rule card asks in words (c.front); its Thai is the back's example
+    if (c.frontCls && state.direction !== 'listen') { // its class in the class's colour, so the three look apart at a glance
+      const [head, ...rest] = c.front.split(', ');
+      els.thai.replaceChildren(Object.assign(document.createElement('span'), { className: `cls-${c.frontCls}`, textContent: head }), `, ${rest.join(', ')}`);
+    }
     els.thai.classList.toggle('front-en', !!c.front);
     els.translit.textContent = c.translit;
     els.english.textContent = c.english;
@@ -1339,6 +1343,11 @@ function renderCard() {
     els.english.classList.add('back-th');
   }
   els.card.classList.toggle('front-ask', !!c.front);
+  // A Tones fact card's back: its letter or example word large, as a front's is (2026-12-14: it was the
+  // answer's size, a 20 px word on a 500 px card). By its length; fitBack shrinks the back if it's then too tall.
+  const factCard = state.section === 'tones' && thaiSide;
+  els.card.classList.toggle('tone-fact', factCard);
+  els.backThai.style.setProperty('--bt', factCard ? `${Math.min(84, Math.floor(420 / Math.max(1, c.thai.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, '').length)))}px` : '');
   noteText(els.note, cardNote(c));
   showPic(els.cardPic, c);
   showCardTone(c);
@@ -4713,20 +4722,29 @@ function toneFactDecks() {
   const tones = TONE_ORDER.map((t) => `${cap(t)} tone`);
   const classes = CHART_CLASSES.map((k) => `${cap(CLASS_NAMES[k])} class`);
   const cards = {
-    class: alphaCards.map((c) => fact('class', c.thai, { thai: c.thai, translit: c.translit, english: `${cap(CLASS_NAMES[consonantClass(c.thai)])} class`,
-      note: c.english, ...(c.say ? { say: c.say } : {}), answers: classes })),
+    // The everyday letters first, the nine rare and obsolete after them (alphabet order till 2026-12-14: ฃ
+    // was the third card). The back names the class's other letters, the mid and high being worth knowing as
+    // sets: the rest are low.
+    class: [...alphaCards.filter((c) => !RARE_CONSONANTS.has(c.thai)), ...alphaCards.filter((c) => RARE_CONSONANTS.has(c.thai))].map((c) => {
+      const cls = consonantClass(c.thai);
+      const mates = alphaCards.filter((x) => consonantClass(x.thai) === cls).map((x) => x.thai);
+      return fact('class', c.thai, { thai: c.thai, translit: c.translit, english: `${cap(CLASS_NAMES[cls])} class`,
+        note: `${c.english}. ${cls === 'L' ? `Low class: the ${mates.length} that aren’t mid or high` : `${cap(CLASS_NAMES[cls])} class: ${mates.join(' ')}`}`, ...(c.say ? { say: c.say } : {}), answers: classes });
+    }),
     rule: TONE_CHART.flatMap(([column, , syls]) => syls.map((syl, i) => {
       if (!syl) return null;
       const cls = CHART_CLASSES[i], tone = tableTone(cls, column);
+      // The back gives the class's whole row of the chart: the answer among its neighbours.
+      const rowOf = TONE_CHART.filter(([, , s]) => s[i]).map(([col]) => `${TONE_RULE_FRONT[col]?.replace(', no mark', '') || `◌${col}`} ${tableTone(cls, col)}`).join(' · ');
       return fact('rule', `${cls}-${TONE_RULE_ID[column] || column}`, { thai: syl, translit: said.get(syl) || '', english: `${cap(tone)} tone`, curve: tone, answers: tones,
-        front: `${cap(CLASS_NAMES[cls])} class, ${TONE_RULE_FRONT[column] || `with ◌${column}`}` });
+        front: `${cap(CLASS_NAMES[cls])} class, ${TONE_RULE_FRONT[column] || `with ◌${column}`}`, frontCls: CLASS_NAMES[cls], note: `${cap(CLASS_NAMES[cls])} class: ${rowOf}` });
     }).filter(Boolean)),
     end: toneDeck('script-live-dead').filter((c) => /^(live|dead): /.test(c.english) && !c.thai.includes(' ')).map((c) => {
       const [kind, why] = c.english.split(': ');
       return fact('end', c.thai, { thai: c.thai, translit: c.translit, english: cap(kind), curve: toneOfTranslit(c.translit), of: c, note: c.note || '', front: cap(why), answers: ['Live', 'Dead'] });
     }),
     mark: (alphaSets.symbols?.cards || []).filter((c) => isToneMark(c.thai)), // Symbols' own cards: one progress
-    tone: TONE_ORDER.map((t) => fact('tone', t, { thai: TONE_THAI[t], translit: said.get(TONE_THAI[t]) || '', english: `${cap(t)} tone`, curve: t,
+    tone: TONE_ORDER.map((t) => fact('tone', t, { thai: TONE_THAI[t], translit: said.get(TONE_THAI[t]) || '', english: `${cap(t)} tone`, curve: t, answers: tones,
       note: toneCard(t)?.english.split(': ').slice(1).join(': ') || '' })),
     // Leading ห & อ's words, asked for the class that sets their tone: the letter's own (มา, low), or the
     // silent letter's (หมา, high; อย่า, mid; ขนม, ข's for นม). Its own cards asked for the meaning till
@@ -4742,12 +4760,15 @@ function toneFactDecks() {
     }),
   };
   toneFacts = {};
-  for (const [set, label, description] of TONE_DECKS) {
+  // Every deck's cards as one (2026-12-14): the same cards and keys, so one progress; mixed, the deck's name
+  // doesn't say what kind of answer is wanted.
+  cards.all = TONE_DECKS.flatMap(([set]) => cards[set] || []);
+  for (const [set, label, description] of [...TONE_DECKS, ['all', 'All, mixed', 'Every deck’s cards together']]) {
     const list = cards[set];
     if (!list.length) continue;
     const id = `tones:${set}`;
     const deck = { id, name: label, cards: list };
-    toneFacts[set] = { id, set, kind: 'alphabet', name: label, label, description, decks: [deck], cards: list, deckOf: new Map(list.map((c) => [cardKey(c), deck])) };
+    toneFacts[set] = { id, set, mixed: set === 'all', kind: 'alphabet', name: label, label, description, decks: [deck], cards: list, deckOf: new Map(list.map((c) => [cardKey(c), deck])) };
     for (const c of list) if (!state.cardIndex.has(cardKey(c))) state.cardIndex.set(cardKey(c), { card: c, deckIds: [id] });
   }
   return toneFacts;
@@ -4774,12 +4795,19 @@ function toggleToneDecks(open = els.toneDeckMenu.hidden) {
   els.toneDeckButton.setAttribute('aria-expanded', String(open));
   if (!open) return;
   const now = toneDeckNow();
+  // How far through each (2026-12-14): answered of its cards, the bar's darker part solid, as Home's rows.
+  const items = loadStore().items || {};
   els.toneDeckMenu.replaceChildren(...Object.values(toneFactDecks()).map((s) => {
+    const tints = s.cards.map((c) => letterStrength(c, items));
+    const begun = tints.filter((t) => t > 0).length, solid = tints.filter((t) => t === 3).length;
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-set-item' });
     b.setAttribute('role', 'menuitemradio');
     b.setAttribute('aria-checked', String(s.set === now));
     const text = Object.assign(document.createElement('span'), { className: 'alpha-set-text' });
-    text.append(Object.assign(document.createElement('b'), { textContent: `${s.label} · ${s.cards.length}` }), Object.assign(document.createElement('span'), { textContent: s.description }));
+    const bar = Object.assign(document.createElement('span'), { className: 'pg-bar tone-deck-bar' });
+    bar.append(Object.assign(document.createElement('i'), { className: 'pg-bar-begun', style: `width:${Math.round(begun / s.cards.length * 100)}%` }),
+      Object.assign(document.createElement('i'), { className: 'pg-bar-solid', style: `width:${Math.round(solid / s.cards.length * 100)}%` }));
+    text.append(Object.assign(document.createElement('b'), { textContent: `${s.label} · ${begun} of ${s.cards.length}` }), Object.assign(document.createElement('span'), { textContent: s.description }), bar);
     b.append(text, Object.assign(document.createElement('span'), { className: 'alpha-set-check', ariaHidden: 'true', textContent: '✓' }));
     b.addEventListener('click', () => setToneDeck(s.set));
     return b;
@@ -6882,10 +6910,10 @@ function buildLearnTrial(card, deckCards, seenOverride) {
   // Compose 3 options and shuffle deterministically. Tones' Read (Read the Tone's
   // syllables) answer with a tone: the right one and two others.
   // A Tones fact card with a fixed set of answers (a class, a tone, live or dead): the right one and up to two more.
-  const opts = side === 'en' && card.answers
-    ? [card.english, ...pick(card.answers.filter((t) => t !== card.english), Math.min(2, card.answers.length - 1))]
-      .map((text, i) => ({ text, isCorrect: i === 0 }))
-    : side === 'en' && card.alphaSet === 'tones'
+  // Every one of them, in their own order (2026-12-14; the right one and two more, shuffled, till then: three
+  // of the five tones made a guess right one time in three, and the answers moved about card to card).
+  if (side === 'en' && card.answers) return { side, fixed: true, options: card.answers.map((text) => ({ text, isCorrect: text === card.english })) };
+  const opts = side === 'en' && card.alphaSet === 'tones'
     ? [answerText(card, side), ...pick(Object.values(TONE_ANSWERS).filter((t) => t !== answerText(card, side)), 2)]
       .map((text, i) => ({ text, isCorrect: i === 0 }))
     : [card, ...distractors].map((c) => ({
@@ -6910,6 +6938,7 @@ function renderLearnPills() {
     return;
   }
   els.learnPills.hidden = false;
+  els.learnPills.classList.toggle('fact-pills', state.section === 'tones'); // one height in every Tones deck
 
   // If we've already answered this card in this session, reproduce that exact trial.
   const prior = state.learnAnswers.get(c.key);
@@ -6921,6 +6950,9 @@ function renderLearnPills() {
     btn.type = 'button';
     btn.className = 'learn-pill' + (trial.side === 'th' ? ' thai-pill' : '');
     btn.textContent = opt.text;
+    // A tone, drawn over its name as Read's answers are; a class in its colour.
+    const tone = trial.fixed && opt.text.match(/^(\w+) tone$/)?.[1].toLowerCase();
+    if (tone && TONE_ORDER.includes(tone)) { btn.replaceChildren(toneCurve(tone, { staff: false }), Object.assign(document.createElement('span'), { textContent: cap(tone) })); btn.classList.add('tone-pill', `tone-${tone}`); btn.dataset.answer = opt.text; }
     btn.addEventListener('click', () => handleLearnPick(btn, opt.isCorrect));
     els.learnPills.appendChild(btn);
   }
@@ -6932,9 +6964,9 @@ function renderLearnPills() {
     setFlipped(true); // show the back face (English/translit/note)
     const correctText = answerText(c, trial.side);
     for (const p of els.learnPills.querySelectorAll('.learn-pill')) {
-      if (p.textContent === correctText) {
+      if ((p.dataset.answer || p.textContent) === correctText) {
         p.classList.add('correct');
-      } else if (p.textContent === prior.pickedText && !prior.isCorrect) {
+      } else if ((p.dataset.answer || p.textContent) === prior.pickedText && !prior.isCorrect) {
         p.classList.add('wrong');
       } else if (!prior.isCorrect) {
         p.classList.add('dimmed');
@@ -6961,7 +6993,7 @@ function handleLearnPick(btn, isCorrect) {
     const trial = buildLearnTrial(c, distractorPool(c));
     const correctText = answerText(c, trial.side);
     for (const p of els.learnPills.querySelectorAll('.learn-pill')) {
-      if (p.textContent === correctText) {
+      if ((p.dataset.answer || p.textContent) === correctText) {
         p.classList.remove('dimmed');
         p.classList.add('correct');
       }
@@ -6970,7 +7002,7 @@ function handleLearnPick(btn, isCorrect) {
 
   // The answer, so a re-render (Settings opened over it, say) shows the card still answered.
   state.learnAnswers.set(c.key, {
-    pickedText: btn.textContent,
+    pickedText: btn.dataset.answer || btn.textContent,
     isCorrect,
     seedSeen: c.seen || 0, // remember the seen-count used to build this trial
   });
@@ -14237,7 +14269,7 @@ function openToneDeck(set) {
 // Tones' decks of facts, as Home shows and suggests them: [{ set, label, n, begun, solid }] (a card is begun
 // once answered, solid when remembered three weeks or more).
 function toneDeckProgress(items = loadStore().items || {}) {
-  return Object.values(toneFactDecks()).map((s) => {
+  return Object.values(toneFactDecks()).filter((s) => !s.mixed).map((s) => {
     const tints = s.cards.map((c) => letterStrength(c, items));
     return { set: s.set, label: s.label, n: s.cards.length, begun: tints.filter((t) => t > 0).length, solid: tints.filter((t) => t === 3).length };
   });

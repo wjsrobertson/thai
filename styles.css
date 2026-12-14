@@ -2738,6 +2738,19 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tone-deck-chevron { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; }
 .tone-deck-menu .alpha-set-text { padding-left: 0 !important; }
 /* A card that asks in words (a Tones rule): its Thai is the answer's example, so no speaker on the front. */
+/* A fact card's back: its letter or example word large (--bt, by its length: renderCard). */
+.card.tone-fact #card-back-thai { margin-bottom: 2px; font-size: min(var(--bt, 40px), 9vh); line-height: 1.25; }
+/* Tones' Recognition: every answer there is, in one order, the row one height in every deck (two, three
+   or five across); a tone drawn over its name, in its colour. */
+.learn-pills.fact-pills { flex-wrap: nowrap; gap: 8px; }
+.learn-pills.fact-pills .learn-pill { min-height: 76px; padding: 4px; font-size: calc(17px * var(--fs, 1)); } /* a least height, which fitPills fits the words to */
+.learn-pill.tone-pill { flex-direction: column; gap: 4px; font-size: min(calc(14px * var(--fs, 1)), 16px) !important; font-weight: 600; }
+.learn-pill.tone-pill .tone-curve { width: 46px; height: 26px; }
+.learn-pill.tone-pill:is(.correct, .wrong) :is(.tone-curve, span) { color: inherit; }
+/* The deck menu: how far through each. */
+.tone-deck-bar { display: block; width: 100%; height: 5px; margin-top: 6px; }
+.tone-deck-bar i { position: absolute; top: 0; left: 0; background: var(--accent); }
+.tone-deck-bar .pg-bar-begun { opacity: .4; }
 .card.front-ask .face.front :is(.speak, .auto-badge, .spell-btn) { display: none; } /* nor its spelling said */
 .tone-switch { display: none; }
 .stage:is([data-view="tones"], [data-section="tones"]) .tone-switch { display: inline-flex; } /* Learn | Read | Listen, its Read the Flashcards page */

@@ -11516,3 +11516,21 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   take up a whole row though, be better if they only took up half" (the user). Three short words to a row on
   a phone, the pairs and the irregular words narrower too. A section's Practise buttons are the page's width
   on a phone, one under another (the user). Headless at 390 × 844: no word cut short, no script errors.
+
+**Then: Tones' Cards, seven changes** (offered after going through the decks on a phone; the user: "all").
+- **The back's word is large** (`.card.tone-fact`, `--bt` by the word's length, at most 84 px and 9% of the
+  screen's height; `fitBack` shrinks the back if that's too tall): it was the answer's size, 20 px.
+- **Recognition gives every answer, in one order** (`buildLearnTrial`, a card with `answers`): five tones
+  drawn over their names (`.tone-pill`), three classes, live and dead; the right one and two others,
+  shuffled, till then. The row is 76 tall in every deck (`.fact-pills`). The five-tones deck has `answers`
+  too. Tone marks is Symbols' own cards and keeps its three of four.
+- **The back says more**: a chart card's note is its class's whole row; a consonant's names its class's
+  other letters (mid and high; "the 24 that aren't mid or high" for low).
+- **Consonant classes**: the everyday letters first, the nine rare and obsolete last. None removed, so no keys change.
+- **The deck menu** shows "3 of 44" and a bar for each deck (answered, the darker part solid).
+- **All, mixed**: a seventh deck of the six's 106 cards (the same cards and keys: one progress). Left out of
+  Home's rows (`mixed`).
+- **A chart card's front** has its class in the class's colour (`frontCls`).
+- Checked headless (`tone_cards_probe.py`, 390 × 664 and 844): seven decks, one layout in each before and
+  after an answer, backs fit at 844; at 664 three backs' notes run a line or two over and scroll. Keys
+  stored as before; no script errors. `backup_check` and `audit_decks --errors` pass.
