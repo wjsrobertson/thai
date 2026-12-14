@@ -11430,3 +11430,32 @@ please go ahead" (to the four I'd proposed building; a second voice and phrases 
   refused (`''' : ''`), which blanked the page till `err_probe.py` showed it: the probes' own error
   listener is added after load and misses a script that doesn't parse.
 - "Same? has two waveforms": one now, as the other kinds have, plain and lit once for each of the two words.
+
+**Then: Learn is a lesson in eight sections, one open at a time.** Asked what was wrong with Learn, I listed:
+one wall of five and a half screens with no way to jump; the method never shown on a word; nothing leading to
+the practice; 44 letters as a wall, none tappable; live or dead running long; text borrowed from the topics'
+`about` that repeated itself; nothing on exceptions. The user: "it is worth it, please implement. We may do
+away with the topics later" (of the text no longer coming from the topics).
+
+- **Sections** (`renderTonesPage`'s `sections`): 1 The five tones · 2 How to read a word's tone · 3 Step 1:
+  the consonant's class · 4 Step 2: the tone marks · 5 Step 3: live or dead · 6 The chart · 7 ห and อ in
+  front · 8 When the rules don't hold. Each heading is a button (`.lesson-head`, 52 tall); opening one shuts
+  the rest and brings its heading up, so the shut headings are the contents and the chart is a tap away.
+  The open one is remembered (`prefs.toneLearnOpen`; none, if it was shut).
+- **The text is the page's own.** The Thai in it and every example are still the topics' cards (looked up
+  by their Thai in `allDecks`), so no Thai was written for it.
+- **Worked examples** (section 2; `worked`): มา, สวย, จับ, ข้าว, each through the three questions to its tone
+  and curve, from `toneBreakdown`, so the page can't differ from Read's Step by step. The word says itself.
+- **Practise buttons** (`.lesson-practise`) at a section's end, all inside Tones: a Cards deck
+  (`prefs.toneDeck`), a Read kind (`prefs.toneQuizModes.read`), or Listen.
+- **The classes' letters** are buttons (44 square) to the letter's dialog, the nine rare and obsolete ones
+  (`RARE_CONSONANTS`, the Alphabet's Common) dimmed.
+- **Live or dead** is two short paragraphs, each with its examples as chips (their reason in the title).
+- **When the rules don't hold** (`odd`): เขา, ไหม and ก็ with what the spelling would give and what's said
+  (from `toneBreakdown`'s `rule` and `tone`), then four borrowed words the rules don't give, the first in
+  English Loan Endings that `toneBreakdown` marks as exceptions.
+- Checked headless (`tone_learn_probe.py`; 390 × 664 at Larger and Largest, 1280 × 800): eight headings,
+  one open at a time; each section opened: no button under 44, nothing past the right edge, no sideways
+  scroll; a letter's dialog closes back to the page with its section open (Escape, ✕); six practise
+  buttons land on the deck or kind they name; coming back, Learn is on the section left; no script errors.
+  The longest section is about 1,000 tall on a phone (4,500 for the page before).

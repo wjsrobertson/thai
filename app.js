@@ -4418,17 +4418,64 @@ function renderTonesPage() {
     const tl = c.translit.split(' ');
     return chips(c.thai.split(' ').map((th, i) => chip({ thai: th, translit: tl[i], english: `${toneOfTranslit(tl[i])} tone` })), 'tone-fives');
   });
-  // The classes' letters, in the alphabet's order.
+  // The classes' letters, in the alphabet's order: each a button to its dialog, the rare and obsolete
+  // ones (the Alphabet's Common leaves them out) dimmed.
   const classes = el('div', 'tone-classes');
   for (const cls of CHART_CLASSES) {
-    const letters = alphaCards.map((c) => c.thai).filter((ch) => consonantClass(ch) === cls);
+    const letters = alphaCards.filter((c) => consonantClass(c.thai) === cls);
     const row = el('div', 'tone-class');
-    row.append(el('b', `cls-${CLASS_NAMES[cls]}`, `${cap(CLASS_NAMES[cls])} · ${letters.length}`), thai('span', `tone-class-letters cls-${CLASS_NAMES[cls]}`, letters.join(' ')));
+    const grid = el('div', 'tone-class-letters');
+    grid.append(...letters.map((c) => {
+      const b = thai('button', `tone-letter cls-${CLASS_NAMES[cls]}${RARE_CONSONANTS.has(c.thai) ? ' rare' : ''}`, c.thai);
+      b.type = 'button';
+      b.title = `${c.thai} ${c.translit}: ${CLASS_NAMES[cls]} class${RARE_CONSONANTS.has(c.thai) ? ', rare' : ''}`;
+      b.addEventListener('click', () => showLetterPop(b, c));
+      return b;
+    }));
+    row.append(el('b', `cls-${CLASS_NAMES[cls]}`, `${cap(CLASS_NAMES[cls])} · ${letters.length}`), grid);
     classes.append(row);
   }
-  // Live and dead: Live & Dead Syllables' own words (its `about`), then its examples, each with why.
+  // A word of any topic, by its Thai (the examples below are the topics' words).
+  const word = (th) => { for (const d of allDecks) { const c = d.cards.find((x) => x.thai === th); if (c) return c; } return null; };
+  // The method on a word: its class, its mark or its ending, so its tone. From the rules' own reading of it
+  // (toneBreakdown), so the page can't say other than Read's Step by step does.
+  const worked = (th) => {
+    const c = word(th);
+    const syl = c && toneBreakdown(c.thai, c.translit);
+    if (syl?.length !== 1 || syl[0].exception) return null;
+    const x = syl[0];
+    const box = el('div', 'lesson-worked');
+    const say = thai('button', 'lesson-worked-word', c.thai);
+    say.type = 'button';
+    say.title = `Hear ${c.thai}`;
+    say.addEventListener('click', () => speak(cardSay(c)));
+    const steps = el('ol', 'lesson-steps');
+    const li = (...parts) => { const i = el('li', ''); i.append(...parts); return i; };
+    const end = { live: 'live: it ends in a sound you can hold', deadShort: 'dead, with a short vowel', deadLong: 'dead, with a long vowel' }[x.column];
+    steps.append(
+      li(thai('b', `cls-${CLASS_NAMES[x.cls]}`, x.clsLetter), ` is ${CLASS_NAMES[x.cls]} class${x.clsWhy ? ` (${x.clsWhy})` : ''}.`),
+      x.mark ? li('It has ', thai('b', '', `◌${x.mark}`), ' ', thai('span', '', MARK_NAMES[x.mark]), ', so the ending doesn’t matter.') : li('No tone mark.'),
+      ...(x.mark ? [] : [li(`The syllable is ${end}.`)]),
+    );
+    const curve = toneCurve(x.tone, { staff: false });
+    curve.classList.add(`tone-${x.tone}`);
+    const out = el('p', 'lesson-worked-tone');
+    out.append(curve, el('b', `tone-${x.tone}`, `${cap(x.tone)} tone`), el('span', `tone-${x.tone}`, c.translit), el('span', 'lesson-worked-en', c.english.replace(/^(live|dead|\w+ tone): .*$/, '').trim()));
+    box.append(say, steps, out);
+    return box;
+  };
+  // A word the rules don't give: what they'd say, and what's said.
+  const odd = (th) => {
+    const c = word(th);
+    const x = c && toneBreakdown(c.thai, c.translit)?.[0];
+    if (!x?.exception) return null;
+    const row = el('div', 'lesson-odd');
+    const why = el('span', 'lesson-odd-why', `Spelt as ${x.rule}, said ${x.tone}.`);
+    row.append(chip(c), why);
+    return row;
+  };
   const ld = toneDeckOf('script-live-dead');
-  const ending = (kind) => chips((ld?.cards || []).filter((c) => c.english.startsWith(`${kind}: `) && !c.thai.includes(' ')).map((c) => chip(c, c.english.slice(kind.length + 2))), 'tone-endings');
+  const ending = (kind) => chips((ld?.cards || []).filter((c) => c.english.startsWith(`${kind}: `) && !c.thai.includes(' ')).map((c) => Object.assign(chip(c), { title: `${c.thai} ${c.translit}: ${c.english}` })), 'tone-endings');
   const lead = toneDeckOf('script-leading');
   const pair = (a, b) => { const row = el('div', 'tone-pair'); row.append(chip(a), Object.assign(el('span', 'tone-pair-to', '→'), { ariaHidden: 'true' }), chip(b)); return row; };
   const pairs = el('div', 'tone-pairs');
@@ -4463,25 +4510,101 @@ function renderTonesPage() {
     tbody.append(tr);
   }
   table.append(thead, tbody);
-  const paras = (deck) => (deck?.about || '').split(/\n\n+/).filter(Boolean).map(text);
   const sub = (t) => el('p', 'tones-sub', t);
-  els.alphaTones.replaceChildren(
-    head('The five tones'), tones,
-    ...(fives.length ? [sub('All five on one syllable. Tap each to hear it:'), ...fives] : []),
-    head('What gives a word its tone'),
-    text('Three things, all in the spelling: the class of the consonant it starts with, a tone mark if it has one, and, with no mark, whether the syllable is live or dead.'),
-    head('1. The consonant’s class'), classes,
-    text('Every consonant is mid, high or low class. The names are only names: a low-class letter isn’t said low.'),
-    head('2. The tone marks'), marks,
-    text('A mark sits over the consonant and decides the tone on its own, by the class. ไม้ตรี and ไม้จัตวา go on mid-class letters only.'),
-    ...(ld ? [head('3. Live or dead'), ...paras(ld), sub('Live'), ending('live'), sub('Dead'), ending('dead')] : []),
-    head('The chart: class, then mark or ending'), table,
-    text('Two to know first: a high-class letter with no mark rises (ขา, สี, หู), and a dead syllable on a mid- or high-class letter is low (กัด, ขับ).'),
-    text('On a low-class letter a mark gives the tone one step higher than on a mid-class one: with ◌่ it’s falling, not low; with ◌้ high, not falling. So ไม่ is falling and ไม้ high, while ป่า is low and ป้า falling.'),
-    ...(lead ? [head('ห and อ in front'), ...paras(lead), pairs,
-      sub('อ in front of ย, four words:'), chips(TONE_LEAD_FOUR.map((t) => card('script-leading', t)).filter(Boolean).map((c) => chip(c))),
-      sub('A letter lending its class to the next syllable:'), chips(TONE_LEAD_TWO.map((t) => card('script-leading', t)).filter(Boolean).map((c) => chip(c)))] : []),
-  );
+  // "Practise this": on to the part of Tones that drills the section (a Cards deck, a Read kind, Listen).
+  const practise = (label, go) => {
+    const b = el('button', 'ghost lesson-practise', `${label} ›`);
+    b.type = 'button';
+    b.addEventListener('click', go);
+    return b;
+  };
+  const deckOf = (set, label) => practise(`Practise: ${label} cards`, () => { setPreferences({ toneDeck: set }); delete sectionEngines.tones; goTonePage('cards'); });
+  const readOf = (mode, label) => practise(`Practise: ${label}`, () => { setPreferences({ toneQuizModes: { ...getPreferences().toneQuizModes, read: mode } }); goTonePage('read'); });
+  const row = (...buttons) => { const r = el('div', 'lesson-practise-row'); r.append(...buttons); return r; };
+  const loans = toneDeck('script-loan-endings').filter((c) => { const x = toneBreakdown(c.thai, c.translit); return x?.length === 1 && x[0].exception; }).slice(0, 4);
+  // The lesson, a section at a time (2026-12-14: one page of everything till then, five and a half screens
+  // on a phone; asked what was wrong with Learn I listed that, no worked example, nothing leading to the
+  // practice, a wall of 44 letters, borrowed text that repeated itself, and no word on exceptions; the user:
+  // "it is worth it, please implement. We may do away with the topics later"). The text is this page's own
+  // now, not the topics' `about`; the Thai in it and the examples are still theirs. One section open at a
+  // time (prefs.toneLearnOpen), so its headings are the contents and the chart is a tap away.
+  const sections = [
+    ['tones', 'The five tones', [
+      text('Every Thai syllable is said on one of five tones, and the tone is part of the word: change it and it’s another word. Tap a tone for more on it.'),
+      tones,
+      ...(fives.length ? [sub('All five on one syllable. Tap each to hear it:'), ...fives] : []),
+      row(practise('Practise: Listen', () => goTonePage('listen')), deckOf('tone', 'The five tones')),
+    ]],
+    ['method', 'How to read a word’s tone', [
+      text('The tone is in the spelling. Ask three things, in this order:'),
+      (() => { const l = el('ol', 'lesson-steps lesson-method'); l.append(el('li', '', 'Which class is the first consonant: mid, high or low?'), el('li', '', 'Is there a tone mark? If so, the class and the mark give the tone.'), el('li', '', 'If not, is the syllable live or dead? The class and the ending give it.')); return l; })(),
+      sub('Four words, worked through. Tap one to hear it:'),
+      ...['มา', 'สวย', 'จับ', 'ข้าว'].map(worked).filter(Boolean),
+      row(readOf('steps', 'Step by step')),
+    ]],
+    ['class', 'Step 1: the consonant’s class', [
+      text('Every consonant belongs to one of three classes. The names are only names: a low-class letter isn’t said low. Learn the nine mid and the high ones; every other consonant is low. The dimmed letters are rare. Tap a letter for more on it.'),
+      classes,
+      row(deckOf('class', 'Consonant classes')),
+    ]],
+    ['marks', 'Step 2: the tone marks', [
+      text('A mark sits over the first consonant and decides the tone with its class, whatever the ending. ◌่ and ◌้ are the common two; ไม้ตรี and ไม้จัตวา go on mid-class letters only.'),
+      marks,
+      text('On a low-class letter a mark gives the tone one step on from a mid- or high-class one: ◌่ is falling, not low; ◌้ is high, not falling. So ไม่ is falling and ไม้ high, while ป่า is low and ป้า falling.'),
+      row(deckOf('mark', 'Tone marks')),
+    ]],
+    ...(ld ? [['ends', 'Step 3: live or dead', [
+      text('With no mark, the ending decides. Hum the end of the syllable: if the sound can go on, it’s live (คำเป็น); if it stops short, it’s dead (คำตาย).'),
+      text('Live: a long vowel, or a final -m, -n, -ng, -i or -o. ◌ำ, ไ, ใ and เ-า count, as they end in -m, -i and -o.'),
+      ending('live'),
+      text('Dead: a short vowel with nothing after it, or a final -k, -t or -p, however long the vowel.'),
+      ending('dead'),
+      row(deckOf('end', 'Live or dead')),
+    ]]] : []),
+    ['chart', 'The chart', [
+      text('All of it on one grid: find the class’s row, then the column for the mark or the ending. Tap a syllable to hear it.'),
+      table,
+      text('Two to know first: a high-class letter with no mark rises (ขา, สี, หู), and a dead syllable on a mid- or high-class letter is low (กัด, ขับ).'),
+      row(deckOf('rule', 'The chart'), readOf('tone', 'Which tone')),
+    ]],
+    ...(lead ? [['lead', 'ห and อ in front', [
+      text('The low-class letters ง ญ น ม ย ร ล ว have no high-class twin, so a silent ห is written in front to give them high-class tones.'),
+      pairs,
+      text('A silent อ does the same for ย in four words, making it mid class:'),
+      chips(TONE_LEAD_FOUR.map((t) => card('script-leading', t)).filter(Boolean).map((c) => chip(c))),
+      text('In a word of two syllables, a high- or mid-class letter with no vowel of its own lends its class to the low letter after it:'),
+      chips(TONE_LEAD_TWO.map((t) => card('script-leading', t)).filter(Boolean).map((c) => chip(c))),
+      row(deckOf('lead', 'ห and อ in front')),
+    ]]] : []),
+    ['odd', 'When the rules don’t hold', [
+      text('The rules give nearly every Thai word its tone. A few common words are said otherwise, and these are worth knowing by heart:'),
+      ...['เขา', 'ไหม', 'ก็'].map(odd).filter(Boolean),
+      ...(loans.length ? [text('Words borrowed from English keep the tones Thai speakers gave them, often high on the last syllable, whatever the spelling says:'), chips(loans.map((c) => chip(c)))] : []),
+    ]],
+  ];
+  const open = sections.some(([id]) => id === getPreferences().toneLearnOpen) ? getPreferences().toneLearnOpen : 'tones';
+  const parts = sections.map(([id, title, body], i) => {
+    const sec = el('section', 'lesson-sec');
+    const h = el('button', 'lesson-head');
+    h.type = 'button';
+    h.id = `lesson-${id}`;
+    h.append(el('span', 'lesson-head-n', `${i + 1}`), el('span', 'lesson-head-title', title), Object.assign(el('span', 'lesson-head-go', '›'), { ariaHidden: 'true' }));
+    const inner = el('div', 'lesson-body');
+    inner.append(...body.filter(Boolean));
+    const set = (on) => { inner.hidden = !on; h.setAttribute('aria-expanded', String(on)); };
+    set(id === open);
+    h.addEventListener('click', () => {
+      const on = inner.hidden;
+      parts.forEach((p) => p.set(false));
+      set(on);
+      setPreferences({ toneLearnOpen: on ? id : '' });
+      stopAudio();
+      if (on) h.scrollIntoView({ block: 'start' }); // its heading to the top (under the bar: scroll-margin)
+    });
+    sec.append(h, inner);
+    return { sec, set };
+  });
+  els.alphaTones.replaceChildren(...parts.map((p) => p.sec));
 }
 
 // ---------- Tones, a page of its own (2026-12-14) ----------
