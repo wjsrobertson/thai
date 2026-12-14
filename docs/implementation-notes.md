@@ -11397,13 +11397,6 @@ please go ahead" (to the four I'd proposed building; a second voice and phrases 
   the time (`pickTonePair`, `toneSayQuestion`: one, 450 ms, the other; a stop, a new question or leaving
   ends it between them: `tonePlayRun`). Same | Different. Answered, both words show in their tones' colours
   (26 px, to sit between the chips and the speaker), a tap says each.
-- **Two or three tones at a time** (Which tone): a chip in the card's corner, "5 tones", goes round 5, 2, 3
-  (`cycleToneLevel`, `prefs.toneListenLevel`; 5 as it was). The tones on offer (`toneOffer`) are the pair
-  you mix up most (the close pairs, mid+low, high+rising and falling+high, weigh double till there's
-  something to go by), and for three, the tone most mixed up with either; they stay ten questions, then are
-  chosen again, not the same pair. The five pills keep their places; those not on offer are greyed and
-  don't answer (nor do their keys) till the answer, when all five say their word. With two, the question
-  names them: "High or rising?".
 - **What you mix up is kept**: `tl.x` in the day log, `{ "mid+low": 3 }` (`tonePairKey`: the two tones in
   TONE_ORDER's order, whichever was said): a tone picked for another, a word of another tone, two different
   ones called the same. Same?'s answers are `tl.sd` and `tl.sdok`, apart from the tones'. Both are counters
@@ -11411,13 +11404,28 @@ please go ahead" (to the four I'd proposed building; a second voice and phrases 
   the backup format; `backup_check` passes.
 - **It leans to what you miss**: with all five, a tone comes up to three times as often as a sure one, by
   its share right by ear in the last 4 weeks (`toneEar`, from 5 answers); Same?'s different word is more
-  often of a tone you mix up with the first's; the tones on offer, above.
+  often of a tone you mix up with the first's.
 - **Slower**, a chip above it (`prefs.toneSlow`): Listen's words at three quarters of the Thai speed
   (`toneSay`, Stories' Listen's `SLOWER`), the question said again at once.
 - **Home**: By ear's note adds "You mix up high and rising most (8 times)." from three.
-- The chips are 44 tall, in the corner across from the speaker; nothing else moved.
 - Checked headless (`tone_listen_probe.py`; 390 × 664 at Larger and Largest, 1280 × 800; muted, so no sound
   was heard): the three kinds and the three levels, before and after answers: the card, the chips, the
   speaker, the answers and Next at the same y throughout; over 60 questions the word is never nearer than
   18 to the chips or 12 to the speaker; `tl`, `sd`, `sdok` and `x` logged; 1 and P; Read unchanged (no
   chips, five tones); Home's note; no script errors.
+
+**Then, the same day, the user's three calls on it:**
+- "I don't like the number of tones change option in which tone - please remove it and make it always 5":
+  the "5 tones" chip and its two- and three-tone rounds are gone (`toneOffer`, `prefs.toneListenLevel`,
+  which is left unread in a browser that set it). Same? is the easier rung.
+- "The slower button looks very out of place": the chip in the card's corner is a small round badge on the
+  speaker's lower edge, ¾ (`#tl-slow`; a flashcard's A badge's look, grey off and accent on, but not its
+  class: `renderAutoBadges` takes every `.auto-badge` for Auto-play's).
+- "instead of '? tap the speaker...' remove the text and put the waveform in the card": till it's answered
+  the card holds the word's waveform (`#tl-wave`, `listenButton` with its own play), lighting as it's said
+  and saying it again on a tap, and no text. Same? has two, plain: the same shape twice, or both lighting
+  at once, would give "same" away, so neither has its clip's shape and each lights in its turn.
+- Checked headless (`tone_listen_probe.py`, 390 × 664 at Largest and 1280 × 800): one layout throughout;
+  the word clear of the badge and the speaker; no script errors. `node --check` passed a line the browser
+  refused (`''' : ''`), which blanked the page till `err_probe.py` showed it: the probes' own error
+  listener is added after load and misses a script that doesn't parse.

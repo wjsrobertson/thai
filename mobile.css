@@ -652,7 +652,7 @@ html.modal-open body { overflow: clip; }
 .tones-quiz:not([hidden]), .tones-quiz .tl-q { flex: 1 0 auto; }
 .tl-q { min-height: 0; padding: 5px 12px; gap: 1px; } /* tight: at Largest on a 664 screen its five lines only just fit */
 .tl-play { top: 10px; right: 10px; } /* a flashcard's place */
-.tl-tools { top: 6px; left: 8px; gap: 3px; }
+.tl-slow { top: 73px; right: 48px; }
 .tl-answers.tl-tone .learn-pill { font-size: min(calc(13px * var(--fs, 1)), 16px); }
 .tl-answers.tl-tone { gap: 6px; }
 .tl-modes .seg-btn { padding-inline: 4px; font-size: min(calc(14px * var(--fs, 1)), 16px); } /* Read's three fit a row */

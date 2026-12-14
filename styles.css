@@ -2809,15 +2809,21 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-th .tl-curve { display: block; width: 110px; height: 62px; margin: 0 auto; } /* Read's Which word: the tone asked for */
 .tl-th .tl-tap { cursor: pointer; }
 .tl-th .tl-then { color: var(--muted); }
-.tones-quiz[data-mode="same"] .tl-th { font-size: calc(26px * var(--fs, 1)); line-height: 2; white-space: nowrap; } /* two words between the chips and the speaker; the line as tall as the others' */
-/* Listen's chips, in the corner across from the speaker; their text stops growing where they'd reach the word. */
-.tl-tools { position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.tl-tools[hidden] { display: none; }
-.tl-tools .tl-chip { min-height: 44px; padding: 0 10px; font-size: min(calc(14px * var(--fs, 1)), 15px); white-space: nowrap; }
-.tl-chip[hidden] { display: none; }
+.tones-quiz[data-mode="same"] .tl-th { font-size: calc(23px * var(--fs, 1)); line-height: 2.2; white-space: nowrap; } /* two words between the chips and the speaker; the line as tall as the others' */
+/* Listen's Slower: a flashcard's A badge (.auto-badge), on the speaker's lower edge, under the word's line and clear of it. */
+.tl-slow { position: absolute; top: 77px; right: 52px; z-index: 4; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 2px var(--panel); font: inherit; font-size: 16px; font-weight: 700; line-height: 30px; cursor: pointer; }
+.tl-slow[hidden] { display: none; }
+.tl-slow::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; } /* a 46 tap target */
+.tl-slow[aria-pressed="false"] { background: var(--panel-2); color: var(--muted); box-shadow: 0 0 0 1px var(--control-border), 0 0 0 3px var(--panel); }
+/* Listen's word till it's answered: its waveform, in the card's middle under the speaker (a Listen card's
+   .listen-wave, smaller: the card is short on a phone). Same?'s two side by side, finer. */
+.tl-wave { position: absolute; inset: 78px 0 6px; display: flex; align-items: center; justify-content: center; gap: 18px; pointer-events: none; }
+.tl-wave[hidden] { display: none; }
+.tl-wave .listen-wave { pointer-events: auto; height: 76px; padding: 0 8px; gap: 3px; }
+.tl-wave .listen-wave i { width: 4px; height: calc(5px + var(--h, .2) * 64px); }
+.tl-wave-pair .listen-wave { gap: 2px; }
+.tl-wave-pair .listen-wave i { width: 3px; }
 .tones-quiz[data-mode="same"] .tl-en { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-/* A tone not on offer (two or three at a time): there, so the five keep their places, but out of play. */
-.tl-answers .learn-pill.tl-off { opacity: .28; cursor: default; }
 /* Once answered, a tone's pill says a word with it: the word under its name, and the dimmed ones readable. */
 .tl-answers .tl-opt-alt { font-size: min(calc(17px * var(--fs, 1)), 20px); line-height: 1.3; color: var(--ink); }
 .tl-answers.locked .learn-pill.tl-hear { cursor: pointer; pointer-events: auto; }

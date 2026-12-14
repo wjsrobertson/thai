@@ -1200,11 +1200,11 @@
         <p class="clf-count" id="tl-score" role="status"></p>
         <div class="clf-q tl-q" id="tl-q">
           <!-- The speaker is in the card's corner, as a flashcard's; the word, a ? till it's answered, in the middle. -->
-          <!-- Listen's chips, in the card's other corner: Slower, and Which tone's tones on offer (cycleToneLevel). -->
-          <div class="tl-tools" id="tl-tools" hidden>
-            <button type="button" class="sp-chip tl-chip" id="tl-slow" aria-pressed="false" title="Say it slower">Slower</button>
-            <button type="button" class="sp-chip tl-chip" id="tl-level" title="How many tones to choose from: tap to change"></button>
-          </div>
+          <!-- Listen's Slower: a badge on the speaker's edge, as a flashcard's A is (its look, not its class: renderAutoBadges takes every .auto-badge for Auto-play's). A chip in the
+               card's other corner for an hour (2026-12-14; the user: "looks very out of place"). -->
+          <button type="button" class="tl-slow" id="tl-slow" aria-pressed="false" aria-label="Slower" title="Say it slower" hidden>¾</button>
+          <!-- Listen's word till it's answered: its waveform, a tap saying it again (renderToneQuiz). -->
+          <div class="tl-wave" id="tl-wave" hidden></div>
           <div class="tl-say">
             <button type="button" class="row-speak reader-play tl-play" id="tl-play" aria-label="Hear it again" title="Hear it again (P)"></button>
             <p class="tl-th" id="tl-th"></p>
