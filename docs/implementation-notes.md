@@ -11274,3 +11274,16 @@ section Card and be done with it". Both, so the switch is **Learn | Cards | Read
   Largest; the three kinds' names fit their switch (118 wide each); 1280 × 800; no script errors.
 - **Not done:** the two voices of the design (one voice is recorded); an answer's ✓ sits in its corner, over
   the end of the rising curve; `check_layout.py` has no check for the page (none asked for).
+
+**Then: Cards is Browse only.** The user: "I feel like EN-TH in Tones/cards is pointless and should be
+removed. I feel like the Recognition and recall / TH->EN, 🔊->EN is covered by the quizzes. This just leaves
+TH->EN browse really", then "cards can stay, but only keep browse". So Tones' Cards open in Browse, Thai
+first, whatever was saved (`sectionHasMode`, `sectionHasDirection`; no `SECTION_PREFS` entry, nothing
+remembered for it), and its two switches are hidden (`.stage[data-section="tones"]`), so the card takes
+their room (76 to 515 at 390 × 664, ‹ › where they always are). It's worked examples to flip through; Read
+and Listen are the drills. This replaces "No Type" above. What was graded on the tone cards before stays in
+the store and in Home's all-time tone figures (`toneRates`); nothing adds to it now. Try next's *Work on the
+… tone* opens Read. Not done: Read and Listen don't yet ask more of the tones you miss (offered).
+Checked headless (`tones_page_probe.py`, 390 × 664 and 1280 × 800): opened with Recognition saved for the
+Alphabet, Tones' Cards are on Browse with no switch rows, › moves on and stores nothing, the Alphabet's
+cards are still on Recognition; no script errors.

@@ -2724,7 +2724,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vocab-answers .grade { min-height: 64px; }
 
 /* ---------- Tones (renderTones, 2026-12-14) ---------- */
-.stage[data-section="tones"] .seg-btn[data-order="type"] { display: none; } /* its Cards have no Type: the answer is a tone (the user's call) */
+/* Its Cards are Browse only, Thai first (the user's call): neither switch has anything to choose. */
+.stage[data-section="tones"] .segmented.flashcards-only:is([aria-label="Card order"], [aria-label="Card direction"]) { display: none !important; }
 .tone-switch { display: none; }
 .stage:is([data-view="tones"], [data-section="tones"]) .tone-switch { display: inline-flex; } /* Learn | Read | Listen, its Read the Flashcards page */
 .stage[data-view="tones"] .card-wrap,

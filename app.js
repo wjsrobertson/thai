@@ -552,11 +552,9 @@ const SETTINGS_MIGRATIONS = [
   ['thai-speed-0.7', (s) => (s.thaiSpeed === 1 ? { thaiSpeed: 0.7 } : null)],
   ['text-size-larger', (s) => (s.textSize === 0 ? { textSize: 1 } : null)],
   // Tones left the Alphabet for a page of its own (2026-12-14, the user's call), its marks in Symbols: an
-  // Alphabet left on Tones opens on Symbols, and Tones' Cards keep the mode and direction they had there.
-  // Only this device's prefs; no setting changes.
+  // Alphabet left on Tones opens on Symbols. Only this device's prefs; no setting changes.
   ['tones-own-page', (s, store) => {
-    const p = store.prefs;
-    if (p?.alphaSet === 'tones') store.prefs = { ...p, alphaSet: 'symbols', toneOrderMode: p.alphaOrderMode, toneDirection: p.alphaDirection };
+    if (store.prefs?.alphaSet === 'tones') store.prefs = { ...store.prefs, alphaSet: 'symbols' };
     return null;
   }],
 ];
@@ -2795,10 +2793,13 @@ const onTones = () => state.view === 'tones' || state.section === 'tones'; // it
 // and features as Alphabet/Words/Phrases", its cards Words' Grammar → Classifiers cards, progress shared).
 const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones']); // Tones' Cards since 2026-12-14
 const ownSection = (s = state.section) => OWN_SECTIONS.has(s);
-const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'], tones: ['toneOrderMode', 'toneDirection'] };
-// Tones' Cards have no Type (2026-12-14, the user: "I feel type for example should not be there": a card's
-// answer is a tone, not a word to type). Its button is hidden there (styles.css).
-const sectionHasMode = (section, mode) => !(section === 'tones' && mode === 'type');
+const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'] };
+// Tones' Cards are Browse only, Thai first (2026-12-14, the user: "I feel type for example should not be
+// there", then "EN-TH in Tones/cards is pointless… Recognition and recall / TH->EN, 🔊->EN is covered by the
+// quizzes", "cards can stay, but only keep browse"): worked examples to flip through; Read and Listen
+// are the drills. Its two switches are hidden there (styles.css), and nothing is remembered for it.
+const sectionHasMode = (section, mode) => section !== 'tones' || mode === 'practice';
+const sectionHasDirection = (section, direction) => section !== 'tones' || direction === 'th-en';
 
 function buildAlphabet() {
   for (const [set, def] of Object.entries({ ...ALPHA_SETS, tones: TONES_SET })) {
@@ -4400,7 +4401,7 @@ function renderTonesPage() {
 // then "More after alphabet, might as well do listen now, both": the marks on this page too). Its switch,
 // Learn | Cards | Read | Listen. Learn is the Alphabet's old Tones page (renderTonesPage) and the topics
 // that go further. Cards is the Flashcards page with the tone cards (setView('flashcards', { section:
-// 'tones' })), as Classifiers' is, without Type. Read and Listen are quizzes in one frame (below).
+// 'tones' })), as Classifiers' is, Browse only (sectionHasMode). Read and Listen are quizzes in one frame (below).
 // Cards was called Read at first, with no quiz; the user, the same day: "I don't think copying the
 // flashcards to Read is the best way to handle this. some kind of quiz, or a few different kinds of quiz
 // might be better", then "quiz is a drill - also need to be able to browse/recog/recall in some way", "Or
@@ -4931,7 +4932,7 @@ function useSection(section) {
     const [mode, dir] = (SECTION_PREFS[section] || ['orderMode', 'direction']).map((k) => p[k]);
     Object.assign(state, {
       orderMode: ORDER_MODES.includes(mode) && sectionHasMode(section, mode) ? mode : 'practice',
-      direction: ['th-en', 'en-th', 'listen'].includes(dir) ? dir : 'th-en',
+      direction: ['th-en', 'en-th', 'listen'].includes(dir) && sectionHasDirection(section, dir) ? dir : 'th-en',
       cards: [], queue: [], pos: 0, showingBack: false, flashScopeId: null, relearn: new Map(), carry: [], trail: [], ahead: [],
       modeSnap: { practice: null, test: null, type: null }, learnAnswers: new Map(), review: null, reviewOnlySig: '',
     });
@@ -5666,7 +5667,7 @@ function discardModes() {
 }
 
 function setDirection(direction) {
-  if (!['en-th', 'th-en', 'listen'].includes(direction)) return;
+  if (!['en-th', 'th-en', 'listen'].includes(direction) || !sectionHasDirection(state.section, direction)) return;
   state.direction = direction;
   els.directionButtons.forEach((b) => {
     b.setAttribute('aria-checked', b.dataset.direction === direction ? 'true' : 'false');
@@ -13619,7 +13620,7 @@ function trySuggestions(known) {
   const rated = toneRates(items).filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
   if (rated.length > 1 && rated[1].rate - rated[0].rate >= 0.05) add('tone', 'alphabet', 55, {
     title: `Work on the ${rated[0].label.toLowerCase()} tone`, why: `${rated[0].label}: ${Math.round(rated[0].rate * 100)}% right; the next lowest ${Math.round(rated[1].rate * 100)}%.`,
-    label: 'Tones cards', go: () => openTonePage('cards'),
+    label: 'Read the tones', go: () => openTonePage('read'),
   });
   else if (!rated.length && letters.reads) add('tones-start', 'alphabet', 53, {
     title: 'Read the tones', why: 'You can read the letters. Now tell a word’s tone from its spelling.',
@@ -14393,7 +14394,7 @@ function progressTones() {
   if (read) {
     if (listened) p.append(pEl('h3', 'pg-sub', 'Read'));
     p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null),
-      pEl('p', 'pg-note', recent ? 'How often you read each tone right on Tones’ Cards and Read in the last 4 weeks. The line marks all time.' : 'How often you read each tone right on Tones’ Cards and Read.'));
+      pEl('p', 'pg-note', recent ? 'How often you read each tone right on Tones’ Read in the last 4 weeks. The line marks all time.' : 'How often you read each tone right on Tones’ Read.'));
   }
   if (listened) {
     if (read) p.append(pEl('h3', 'pg-sub pg-sub-gap', 'By ear'));
