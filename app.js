@@ -4837,7 +4837,8 @@ function toggleToneDecks(open = els.toneDeckMenu.hidden) {
 // means and why it has its tone, and is said. In the word kinds the answers then show each word's
 // transliteration, and a tap says that word, to compare them.
 const TONE_QUIZ_MODES = {
-  read: [['tone', 'Which tone', 'A word: which tone is it written with?'], ['steps', 'Step by step', 'The rule a step at a time: class, live or dead, tone'], ['word', 'Which word', 'A tone: which word is written with it?']],
+  // Step by step first (the user's order, 2026-12-14): it's the way in, the two after it the test.
+  read: [['steps', 'Step by step', 'The rule a step at a time: class, live or dead, tone'], ['tone', 'Which tone', 'A word: which tone is it written with?'], ['word', 'Which word', 'A tone: which word is written with it?']],
   listen: [['same', 'Same?', 'Two words are said: the same tone, or different?'], ['tone', 'Which tone', 'A word is said: which tone?'], ['word', 'Which word', 'A word is said: which of a set that differs only by tone?']],
 };
 const TONE_QUIZ_EACH = 120; // each tone's most-used words in play

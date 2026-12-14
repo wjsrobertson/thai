@@ -11565,3 +11565,4 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   that says the name (the user: "is that a tone marker name? I have no idea. why not show the symbol or at
   least make the thai text clickable so I can hear it"). Not the mark's dialog, tried first: its table of
   tones by class is the answer.
+- Read's kinds are in the order Step by step | Which tone | Which word (the user's order).
