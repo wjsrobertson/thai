@@ -11461,3 +11461,6 @@ away with the topics later" (of the text no longer coming from the topics).
   The longest section is about 1,000 tall on a phone (4,500 for the page before).
 - The line over the lesson ("Tap a tone or a mark for more on it, and any Thai to hear it.") is gone (the
   user: "this text is now out of place"): each section says what can be tapped in its own text.
+- Same?'s second word follows 250 ms after the first's voice stops (`speechOver`), not 450 ms after its clip
+  ends: a clip has a second or so of silence after the voice (the user: "the pause between words on Same? is
+  too long").

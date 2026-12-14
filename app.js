@@ -4882,8 +4882,14 @@ async function toneSayQuestion() {
   const run = tonePlayRun;
   const live = () => run === tonePlayRun && state.toneQuiz === quiz && quiz.seq === seq && state.view === 'tones' && tonePage() === 'listen';
   els.tlPlay.classList.add('pairing');
-  await first;
-  if (live()) await new Promise((r) => { setTimeout(r, isMuted() ? 0 : 450); });
+  // On to the second when the voice has stopped (speechOver: tickPlayback, from the clip's shape), not when
+  // the clip ends: each has a second or so of silence after it, and with the pause on top the gap was far
+  // too long to hold the first tone in the ear (the user, 2026-12-14: "the pause between words on Same? is
+  // too long"). Then a short gap.
+  let done = false;
+  first.then(() => { done = true; });
+  await new Promise((r) => { const t = setInterval(() => { if (done || speechOver || !live()) { clearInterval(t); r(); } }, 30); });
+  if (live()) await new Promise((r) => { setTimeout(r, isMuted() ? 0 : 250); });
   if (live()) {
     els.tlPlay.dataset.say = cardSay(q.pair[1]);
     turn(1);
