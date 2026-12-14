@@ -4518,6 +4518,11 @@ function renderTonesPage() {
     tbody.append(tr);
   }
   table.append(thead, tbody);
+  // The cells that differ from the mid row's are ringed: the chart is the mid row and three changes (below).
+  [...tbody.rows].forEach((tr, i) => TABLE_COLUMNS.forEach((column, j) => {
+    const t = tableTone(CHART_CLASSES[i], column);
+    if (i && t && t !== tableTone('M', column)) tr.cells[j + 1].classList.add('tone-differs');
+  }));
   const sub = (t) => el('p', 'tones-sub', t);
   // "Practise this": on to the part of Tones that drills the section (a Cards deck, a Read kind, Listen).
   const practise = (label, go) => {
@@ -4572,8 +4577,23 @@ function renderTonesPage() {
     ['chart', 'The chart', [
       text('All of it on one grid: find the class’s row, then the column for the mark or the ending. Tap a syllable to hear it.'),
       table,
-      text('Two to know first: a high-class letter with no mark rises (ขา, สี, หู), and a dead syllable on a mid- or high-class letter is low (กัด, ขับ).'),
-      row(deckOf('rule', 'The chart'), readOf('tone', 'Which tone')),
+      // How to learn it, not only what it is (2026-12-14, the user: "Is the best way to learn the tone grid
+      // documented in the app? what is the best way"; then "yes add it to the chart section"). "Two to know
+      // first" (high class rising, mid and high dead low) till then: the first of these says both.
+      sub('How to remember it'),
+      text('Don’t learn seventeen cells. Learn the mid row, then what changes in the other two (the ringed cells).'),
+      (() => {
+        const ol = el('ol', 'lesson-steps lesson-remember');
+        const li = (head, ...lines) => { const x = el('li', ''); x.append(el('b', '', head), ...lines.map((t) => el('span', '', t))); return x; };
+        ol.append(
+          li('Mid class is the base.', 'No mark, live: mid. The four marks give their tones in order: ◌่ low, ◌้ falling, ◌๊ high, ◌๋ rising. Dead: low.'),
+          li('High class: one change.', 'No mark, live: rising, not mid (ขา, สี, หู). The rest as the mid row.'),
+          li('Low class: two changes.', 'A mark lands one step later: ◌่ falling, ◌้ high. Dead goes by the vowel: short high, long falling. Those are the same two tones, so it’s one pattern twice.'),
+        );
+        return ol;
+      })(),
+      text('The class comes first: if you can’t tell it at a glance, the chart is no use. So the classes’ cards, then Step by step until the three questions are automatic, then Which tone for speed.'),
+      row(deckOf('class', 'Consonant classes'), readOf('steps', 'Step by step'), deckOf('rule', 'The chart'), readOf('tone', 'Which tone')),
     ]],
     ...(lead ? [['lead', 'ห and อ in front', [
       text('The low-class letters ง ญ น ม ย ร ล ว have no high-class twin, so a silent ห is written in front to give them high-class tones.'),

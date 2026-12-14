@@ -11570,3 +11570,8 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   answer they may run over Next's empty room, and the same on the left; if they're still too wide, or once
   Next is there, their text shrinks to fit. Headless at 390 × 844, 390 × 664 at Largest and 340 × 700: one
   line each (16 px, or 13.6 at 340 once answered).
+- Learn's chart section says how to learn it (the user: "Is the best way to learn the tone grid documented
+  in the app? what is the best way"; then "yes add it to the chart section"): "How to remember it", the mid
+  row as the base and what changes in the other two (high: live rises; low: a mark one step later, dead by
+  the vowel's length), the five cells that differ from the mid row's ringed in the chart (`.tone-differs`),
+  and the order to practise in, with a button to each. It replaces "Two to know first".
