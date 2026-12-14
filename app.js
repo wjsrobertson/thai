@@ -61,6 +61,21 @@ const els = {
   alphaHint: document.getElementById('alpha-hint'),
   alphaVowels: document.getElementById('alpha-vowels'),
   alphaTones: document.getElementById('alpha-tones'),
+  // Tones, a page of its own (2026-12-14): Learn (alphaTones, tonesMore) and Listen.
+  tonesSection: document.getElementById('tones-section'),
+  tonesLearn: document.getElementById('tones-learn'),
+  tonesMore: document.getElementById('tones-more'),
+  tonesListen: document.getElementById('tones-listen'),
+  tonePageButtons: [...document.querySelectorAll('[data-tone-page]')],
+  tlModeButtons: [...document.querySelectorAll('[data-tl-mode]')],
+  tlScore: document.getElementById('tl-score'),
+  tlPlay: document.getElementById('tl-play'),
+  tlTh: document.getElementById('tl-th'),
+  tlTr: document.getElementById('tl-tr'),
+  tlEn: document.getElementById('tl-en'),
+  tlWhy: document.getElementById('tl-why'),
+  tlAnswers: document.getElementById('tl-answers'),
+  tlNext: document.getElementById('tl-next'),
   alphaGlyphs: document.getElementById('alpha-glyphs'),
   alphaSetMenu: document.getElementById('alpha-set-menu'),
   alphaTop: document.querySelector('.alpha-top'),
@@ -464,6 +479,7 @@ const state = {
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
   clfReading: { active: false, token: 0, thai: null }, // its List's Read all (readAllClf)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
+  toneQuiz: null,           // Tones' Listen (nextToneQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
   vocabStoryShowDone: false, // the stories already sorted shown too (store.storyChoices)
@@ -535,6 +551,14 @@ const SETTINGS_MIGRATIONS = [
   // 2026-10-18: Thai plays at 0.7× and text is a step larger (Larger) by default (the user's call).
   ['thai-speed-0.7', (s) => (s.thaiSpeed === 1 ? { thaiSpeed: 0.7 } : null)],
   ['text-size-larger', (s) => (s.textSize === 0 ? { textSize: 1 } : null)],
+  // Tones left the Alphabet for a page of its own (2026-12-14, the user's call), its marks in Symbols: an
+  // Alphabet left on Tones opens on Symbols, and Tones' Read keeps the mode and direction its cards had
+  // there. Only this device's prefs; no setting changes.
+  ['tones-own-page', (s, store) => {
+    const p = store.prefs;
+    if (p?.alphaSet === 'tones') store.prefs = { ...p, alphaSet: 'symbols', toneOrderMode: p.alphaOrderMode, toneDirection: p.alphaDirection };
+    return null;
+  }],
 ];
 
 function migrateSettings() {
@@ -733,7 +757,7 @@ function endOfStudyDay(ts = Date.now()) {
 // qc/qcok Time's and Classifiers' quiz answers and those right, wr/wrok Write's checks (wa, w and
 // one wok for the two of them till 2026-12-13: dayAway, dayWrite), sr stories read,
 // t seconds by part ({ cards, vocab, stories, quiz, write, other }), tn the Tones flashcards' answers by
-// tone and those right ({ low, lowok, … }, from 2026-12-13).
+// tone and those right ({ low, lowok, … }, from 2026-12-13), tl the same for Tones' Listen (by ear, from 2026-12-14).
 function dayLog(store, now = Date.now()) {
   store.daily ||= {};
   const key = dayKey(now);
@@ -1712,6 +1736,7 @@ function resolveStoriesScope(id) {
 // so the picker is the same on all three pages.
 function flashScope() {
   if (state.section === 'alphabet') return alphaScope();
+  if (state.section === 'tones') return tonesScope();
   if (state.section === 'classifiers') return clfFlashScope();
   return currentScope();
 }
@@ -1721,6 +1746,10 @@ function flashScope() {
 function loadCards() {
   if (state.section === 'alphabet') { // the letters, every one (nothing to add first)
     state.cards = mergeProgressIntoCards(alphaScope().cards);
+    return;
+  }
+  if (state.section === 'tones') { // Tones' Read: its syllables and words, every one
+    state.cards = mergeProgressIntoCards(tonesScope().cards);
     return;
   }
   if (state.section === 'classifiers') { // the set's (or list's) classifiers, every one
@@ -1784,6 +1813,15 @@ function enterReview() {
 
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
+  // Tones has nothing to choose: the button is its name, not to be tapped or tabbed to (styles.css).
+  els.deckButton.tabIndex = onTones() ? -1 : 0;
+  els.deckButton.setAttribute('aria-disabled', String(onTones()));
+  if (onTones()) {
+    els.deckButtonLabel.classList.remove('has-part');
+    els.deckButtonLabel.textContent = 'Tones';
+    els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.tones));
+    return;
+  }
   if (state.view === 'typing') { // Typing's choice (2026-12-10): a stage, a set, a topic or list
     els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = typingChoice().name;
@@ -2684,15 +2722,19 @@ const ALPHA_SETS = {
   consonants: { label: 'Consonants', topics: ['script-consonants-all'], hint: 'Tap a letter to hear its name. Hold it for its details.' },
   // Vowels Before a Final too (2026-11-10, the user's call: ั was on the page only inside อัว).
   vowels: { label: 'Vowels', topics: ['script-vowels', 'script-diphthongs', 'script-closed-vowels'], hint: 'Tap a vowel to hear it. Hold it for its details.' },
-  tones: { label: 'Tones', topics: ['script-read-tone'], hint: 'Tap a tone or a mark to learn it, or a syllable in the chart to hear it.' },
   // Symbols and Digits (2026-12-06, the user's call: ๆ "isn't in the alphabet section"). Symbols: Tone Marks
-  // & Symbols' cards but the four tone marks (Tones has them). Digits: Thai Numerals' cards written in
+  // & Symbols' cards, the four tone marks too since 2026-12-14 (the user's call: Tones, the set that had
+  // them, became a page of its own), not its ไม้เอก word card. Digits: Thai Numerals' cards written in
   // digits (not its ๐–๙ overview); the ten, then the numbers (renderGlyphGrid's sections).
-  symbols: { label: 'Symbols', topics: ['script-marks'], has: (c) => /^(◌[็ั์]|ๆ|ฯ|ฯลฯ)$/.test(c.thai),
+  symbols: { label: 'Symbols', topics: ['script-marks'], has: (c) => /^(◌[่้๊๋็ั์]|ๆ|ฯ|ฯลฯ)$/.test(c.thai),
     hint: 'Tap a symbol to hear its name. Hold it for its details.' },
   digits: { label: 'Digits', topics: ['numbers-thai-numerals'], has: (c) => /^[๐-๙]/.test(c.thai) && !/^[๐-๙] [๐-๙]/.test(c.thai),
     hint: 'Tap a digit or number to hear it. Hold it for its details.' },
 };
+// Tones' Read (the Tones page, 2026-12-14; the Alphabet's third set till then): a scope built as the sets'
+// are, its cards still keyed abc:tones:… (cardKey), so their progress came with them.
+const TONES_SET = { label: 'Tones', topics: ['script-read-tone'] };
+const isToneMark = (thai) => /^[◌อ][่้๊๋]$/.test(thai); // a tone mark's card, or its Write item on the faint อ
 // The sets drawn as plain tiles (renderGlyphGrid). Which can be written From memory: TRACE_ONLY_SETS.
 const GLYPH_SETS = new Set(['symbols', 'digits']);
 // Every letter's picture (images/letters/, SVG; all 44 since 2026-10-14). A letter without one would show none.
@@ -2708,7 +2750,7 @@ const alphaSets = {}; // set -> a scope as resolveScope makes them, for the Card
 // A set's parts (2026-11-30, the user's call: the Alphabet had no way to drill a few, as lists do
 // elsewhere; ready-made groups, not lists of your own; Consonants just All | Common). Flashcards and
 // Write go over the part; Letters keeps every tile, those outside it faded (markAlphaPart).
-// prefs.alphaParts, { set: part id }; none, or 'all', is the whole set. Tones has none.
+// prefs.alphaParts, { set: part id }; none, or 'all', is the whole set.
 // The rare consonants: ฃ ฅ obsolete, the rest under 0.05% of the letters in the app's Thai (ฌ ฒ ฑ ฏ ฆ ฬ
 // ฎ, counted 2026-11-30); the next, ฐ and ฮ at 0.08% (รัฐบาล, ฮา), are kept. Common is the other 35.
 const RARE_CONSONANTS = new Set([...'ฃฅฌฒฑฏฆฬฎ']);
@@ -2738,22 +2780,23 @@ let alphaCards = [];  // the consonants: their grid, and their dialog's same-sou
 const alphaSetNow = () => (ALPHA_SETS[getPreferences().alphaSet] ? getPreferences().alphaSet : 'consonants');
 const alphaScope = () => {
   const set = alphaSetNow();
-  if (set === 'tones') addToneDrill();
   const part = alphaPartNow(set);
   if (!part) return alphaSets[set];
   const whole = alphaSets[set];
   return alphaPartScopes[`${set}:${part.id}`] ||= { ...whole, id: `${whole.id}:${part.id}`, name: alphaSetLabel(set), label: alphaSetLabel(set), cards: whole.cards.filter(part.has) };
 };
+const tonesScope = () => { addToneDrill(); return alphaSets.tones; };
 const onAlphabet = () => state.view === 'alphabet' || state.section === 'alphabet';
+const onTones = () => state.view === 'tones' || state.section === 'tones'; // its pages, and its Read on Flashcards
 // The sections with cards of their own on Flashcards, not a kind's (Words, Phrases, Stories): the
 // Alphabet's (2026-10-14), and Classifiers' (2026-11-29, the user's call: Flashcards "the same layout
 // and features as Alphabet/Words/Phrases", its cards Words' Grammar → Classifiers cards, progress shared).
-const OWN_SECTIONS = new Set(['alphabet', 'classifiers']);
+const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones']); // Tones' Read since 2026-12-14
 const ownSection = (s = state.section) => OWN_SECTIONS.has(s);
-const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'] };
+const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'], tones: ['toneOrderMode', 'toneDirection'] };
 
 function buildAlphabet() {
-  for (const [set, def] of Object.entries(ALPHA_SETS)) {
+  for (const [set, def] of Object.entries({ ...ALPHA_SETS, tones: TONES_SET })) {
     const cards = def.topics.flatMap((id) => state.decks.find((d) => d.id === id)?.cards || []).filter(def.has || (() => true))
       .map((c) => ({ ...c, alpha: true, alphaSet: set, pic: set === 'consonants' ? LETTER_PICS[c.thai] || null : null }));
     const id = `alphabet:${set}`;
@@ -2831,8 +2874,8 @@ function toneReason(s) {
 
 // The set menu, under the topic button on the Alphabet's pages. A set with parts is a heading that
 // opens and closes, its parts rows under it, as the topic picker's tree (2026-11-30, the user's call:
-// chips "look weird... more like topics"); built once (buildAlphaParts). Tones, without parts, is
-// picked by its row.
+// chips "look weird... more like topics"); built once (buildAlphaParts). A set without parts
+// (Symbols, Digits) is picked by its row.
 function buildAlphaParts() {
   for (const b of els.alphaSetItems) {
     const set = b.dataset.alphaSet;
@@ -2862,7 +2905,7 @@ const showAlphaParts = (b, open) => {
   b.setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
 };
-// A set's row: a heading opens or closes its parts; Tones is picked.
+// A set's row: a heading opens or closes its parts; one without parts is picked.
 function alphaSetRowTapped(b) {
   if (!b.classList.contains('has-parts')) return setAlphaSet(b.dataset.alphaSet);
   showAlphaParts(b, b.getAttribute('aria-expanded') !== 'true');
@@ -2945,7 +2988,7 @@ function renderAlphabet() {
   els.alphaWrite.hidden = !writing;
   els.alphaTop.hidden = writing;
   if (writing) {
-    for (const el of [els.alphaGrid, els.alphaVowels, els.alphaTones, els.alphaGlyphs]) el.hidden = true;
+    for (const el of [els.alphaGrid, els.alphaVowels, els.alphaGlyphs]) el.hidden = true;
     renderWrite();
     // Arriving (a tab, the page switch, another set): its name or sound, as moving to it does (the
     // user's call, 2026-10-15). Only straight after a tap: not when the app opens on Write.
@@ -2959,7 +3002,6 @@ function renderAlphabet() {
   els.alphaTop.classList.add('line-top');
   els.alphaGrid.hidden = set !== 'consonants';
   els.alphaVowels.hidden = set !== 'vowels';
-  els.alphaTones.hidden = set !== 'tones';
   els.alphaGlyphs.hidden = !GLYPH_SETS.has(set);
   if (GLYPH_SETS.has(set) && els.alphaGlyphs.dataset.set !== set) renderGlyphGrid(set);
   if (set === 'vowels') {
@@ -2967,7 +3009,6 @@ function renderAlphabet() {
     markAlphaPart(set); // before sizing: the tiles shown
     sizeVowelTiles();
   }
-  if (set === 'tones' && !els.alphaTones.childElementCount) renderTonesPage();
   if (set === 'consonants' && !els.alphaGrid.childElementCount) els.alphaGrid.replaceChildren(...alphaCards.map((c) => { // drawn once
     const f = letterFacts(c);
     const b = document.createElement('button');
@@ -3116,27 +3157,23 @@ const lookalikesOf = (ch) => {
 const writeShapes = new Map(); // letter -> { target, band, count, head }
 
 // What Write practises, by the Alphabet's set (2026-10-15, the user's call): the consonants; the
-// vowels, written round a faint อ that holds the consonant's place; the four tone marks, on a faint
+// vowels, written round a faint อ that holds the consonant's place; the marks (Symbols: the four tone marks among them), on a faint
 // อ. Each set keeps its place (prefs).
 const WRITE_CARRIER = 'อ';
-let writeToneItems = null;
 let writeSymbolItems = null;
 function writeItems() {
   const set = alphaSetNow();
   if (set === 'vowels') return alphaPartCards('vowels'); // the set's part (ALPHA_PARTS)
-  if (set === 'tones') {
-    return writeToneItems ||= (state.decks.find((d) => d.id === 'script-marks')?.cards || [])
-      .filter((c) => /^◌[่้๊๋]$/.test(c.thai)).map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c })); // card: for its dialog
-  }
-  // Symbols: a mark on the faint อ, as the tone marks; Digits: the ten (2026-12-06).
+  // Symbols: a mark on the faint อ, the tone marks among them (theirs was Tones' Write till 2026-12-14);
+  // Digits: the ten (2026-12-06).
   if (set === 'symbols') {
-    // Made once (as the tone marks'): checkWrite knows the item by identity.
+    // Made once: checkWrite knows the item by identity. card: for its dialog.
     return writeSymbolItems ||= alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
   }
   if (set === 'digits') return alphaSets.digits.cards.filter((c) => /^[๐-๙]$/.test(c.thai));
   return alphaPartCards('consonants');
 }
-const WRITE_INDEX_PREF = { consonants: 'writeIndex', vowels: 'writeVowelIndex', tones: 'writeToneIndex', symbols: 'writeSymbolIndex', digits: 'writeDigitIndex' };
+const WRITE_INDEX_PREF = { consonants: 'writeIndex', vowels: 'writeVowelIndex', symbols: 'writeSymbolIndex', digits: 'writeDigitIndex' };
 const writeIndexPref = () => WRITE_INDEX_PREF[alphaSetNow()] || 'writeIndex';
 const writeIndex = () => Math.min(Math.max(getPreferences()[writeIndexPref()] | 0, 0), writeItems().length - 1);
 const writeCard = () => writeItems()[writeIndex()];
@@ -3442,7 +3479,7 @@ function splitParts(strokes, n) {
 
 // { pass, text, detail } for a vowel's or tone mark's drawing (the set's form c.thai, its shape).
 function checkParts(c, shape, model) {
-  const tones = alphaSetNow() === 'tones';
+  const tones = isToneMark(c.thai); // a tone mark (in Symbols): read among the four, and its messages
   const parts = writeParts(c.thai);
   const read = (strokes, shapes) => {
     const probs = modelProbs(model, strokes);
@@ -3588,7 +3625,7 @@ function renderWrite() {
   say.append(speakerIcon());
   say.addEventListener('click', () => speakerPress(say, cardSay(c)));
   const details = Object.assign(document.createElement('button'), { type: 'button', className: 'ghost alpha-line-more', textContent: 'Details ›' });
-  details.addEventListener('click', () => (set === 'vowels' ? showVowelPop(details, c) : set === 'tones' ? showMarkPop(details, c.card)
+  details.addEventListener('click', () => (set === 'vowels' ? showVowelPop(details, c) : isToneMark(c.thai) ? showMarkPop(details, c.card)
     : GLYPH_SETS.has(set) ? showWordPop(details, c.card || c) : showLetterPop(details, c)));
   els.writeName.replaceChildren(slot, words, details, say); // the speaker at the right, Details before it (the user's call)
   fillAlphaText(words, c, set);
@@ -3721,12 +3758,10 @@ function drawWritePad() {
     // One short line (2026-10-15, the user's call: the feedback pushed the buttons under the tab bar).
     els.writeFeedback.textContent = write.strokes.length ? ''
       : memory && alphaSetNow() === 'vowels' ? (at >= 0 ? 'Write this vowel round the faint อ' : 'Write this vowel')
-      : memory && alphaSetNow() === 'tones' ? 'Write this tone mark on the faint อ'
       : memory && alphaSetNow() === 'symbols' ? (at >= 0 ? 'Write this mark on the faint อ' : 'Write this symbol')
       : memory && alphaSetNow() === 'digits' ? 'Write this digit'
       : memory ? 'Write the letter for this picture'
       : shape.head ? `Trace it, starting at the ${eink ? 'ring' : 'green dot'}`
-      : alphaSetNow() === 'tones' ? 'Trace the tone mark'
       : alphaSetNow() === 'symbols' ? (at >= 0 ? 'Trace the mark on the faint อ' : 'Trace the symbol')
       : alphaSetNow() === 'digits' ? 'Trace the digit'
       : at >= 0 ? 'Trace the vowel round the faint อ'
@@ -3911,7 +3946,9 @@ function renderGlyphGrid(set) {
   const cards = alphaSets[set].cards;
   const sections = set === 'digits'
     ? [{ title: 'The ten digits', cards: cards.filter((c) => /^[๐-๙]$/.test(c.thai)) }, { title: 'Numbers', cards: cards.filter((c) => !/^[๐-๙]$/.test(c.thai)), wide: true }]
-    : [{ title: 'Symbols', cards }];
+    : [{ title: 'Tone marks', cards: cards.filter((c) => isToneMark(c.thai)) }, { title: 'Other marks and signs', cards: cards.filter((c) => !isToneMark(c.thai)) }];
+  // A tone mark's dialog is its own (the tone it gives each class), as on the Tones page.
+  const open = (b, c) => (isToneMark(c.thai) ? showMarkPop(b, c) : showWordPop(b, c));
   els.alphaGlyphs.dataset.set = set;
   els.alphaGlyphs.replaceChildren(...sections.filter((x) => x.cards.length).map((x) => {
     const section = el('section', 'vowel-section');
@@ -3923,8 +3960,8 @@ function renderGlyphGrid(set) {
       b.title = `${c.translit}: ${c.english}`;
       b.dataset.say = cardSay(c); // lit while it plays (markSpeakers)
       b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => pickAlpha(els.alphaGlyphs, b, c, set, () => showWordPop(b, c)));
-      onLongPress(b, () => showWordPop(b, c));
+      b.addEventListener('click', () => pickAlpha(els.alphaGlyphs, b, c, set, () => open(b, c)));
+      onLongPress(b, () => open(b, c));
       return b;
     }));
     section.append(el('h3', 'vowel-head', x.title), grid);
@@ -3978,7 +4015,7 @@ function alphaLineText(c, set, short) {
     const what = rest.join(' — ');
     return what ? [span('alpha-line-row alpha-line-tr', sound), span('alpha-line-desc', trim(what))] : [c.english];
   }
-  if (set === 'tones' || set === 'symbols') return [span('alpha-line-row', c.say || ''), span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', c.english)];
+  if (set === 'symbols') return [span('alpha-line-row', c.say || ''), span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', c.english)];
   if (set === 'digits') return [span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', trim(c.english))];
   const name = CLASS_NAMES[letterFacts(c).cls];
   return [span('alpha-line-row alpha-line-tr', c.translit), span('alpha-line-row', trim(c.english)), ...(name ? [span(`alpha-line-row cls-${name}`, `${name} class`)] : [])];
@@ -4266,7 +4303,7 @@ function showVowelPop(anchor, c) {
   openPop(anchor, c.translit, c.english, items, () => showVowelPop(anchor, c));
 }
 
-// ---------- the Alphabet's tones ----------
+// ---------- the tones: Learn's tiles and chart (the Tones page; the Alphabet's Tones set till 2026-12-14) ----------
 
 const TONE_ORDER = ['mid', 'low', 'falling', 'high', 'rising'];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -4350,6 +4387,260 @@ function renderTonesPage() {
   const note = Object.assign(document.createElement('p'), { className: 'alpha-tones-note' });
   note.textContent = 'A syllable is dead when its vowel is short with no final, or it ends in -k, -t or -p; otherwise it is live. ไม้ตรี and ไม้จัตวา go on mid-class letters only.';
   els.alphaTones.replaceChildren(head('The five tones'), tones, head('The tone marks'), marks, head('The tone chart: class and mark'), table, note);
+}
+
+// ---------- Tones, a page of its own (2026-12-14) ----------
+// The user's call: tones weren't well served as the Alphabet's third set ("move the tone symbols into the
+// Alphabet/Symbols page, remove the Tones section from Alphabet and create a dedicated tones section";
+// then "More after alphabet, might as well do listen now, both": the marks on this page too). Its switch,
+// Learn | Read | Listen: Learn is the Alphabet's old Tones page (renderTonesPage) and the topics that go
+// further; Read is the Flashcards page with its cards (setView('flashcards', { section: 'tones' })), as
+// Classifiers' is; Listen is below.
+const tonePage = () => { const p = getPreferences().tonePage; return p === 'read' || p === 'listen' ? p : 'learn'; };
+const toneOnCards = () => state.view === 'flashcards' && state.section === 'tones';
+function paintToneSwitch() {
+  const page = toneOnCards() ? 'read' : tonePage() === 'listen' ? 'listen' : 'learn';
+  els.tonePageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tonePage === page)));
+}
+function goTonePage(page) {
+  setPreferences({ tonePage: page });
+  if (page === 'read') {
+    if (!toneOnCards()) setView('flashcards', { section: 'tones' });
+  } else if (state.view !== 'tones') setView('tones');
+  else {
+    stopAudio();
+    renderTones();
+  }
+  paintToneSwitch();
+  window.scrollTo(0, 0); // Learn scrolls; Listen and Read fit the screen
+}
+
+function renderTones() {
+  const listen = tonePage() === 'listen'; // Read is Flashcards': here with it last used, Learn
+  els.tonesLearn.hidden = listen;
+  els.tonesListen.hidden = !listen;
+  if (!listen) {
+    if (!els.alphaTones.childElementCount) renderTonesPage();
+    renderToneTopics();
+    return;
+  }
+  const mode = toneListenMode();
+  els.tlModeButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tlMode === mode)));
+  if (state.toneQuiz?.mode !== mode || !state.toneQuiz.q) nextToneQuestion();
+  else {
+    renderToneListen();
+    if (state.toneQuiz.picked === null) sayToneQuestion(); // back on a question not yet answered
+  }
+}
+
+// Under the chart: the Thai Script topics on tones, each a row to its List in Words (the topics stay
+// there; this page points to them). One that's hidden (Settings → Topics) is left out.
+const TONE_TOPICS = [
+  ['script-five-tones', 'How each of the five sounds'],
+  ['script-live-dead', 'Live and dead syllables, which the rules turn on'],
+  ['script-tone-rules', 'Class, mark and ending: how a spelling gives its tone'],
+  ['script-leading', 'ห or อ in front, lending its class'],
+  ['script-tone-pairs-common', 'Words that differ only by tone, the first of six topics'],
+];
+function renderToneTopics() {
+  const rows = TONE_TOPICS.map(([id, line]) => [state.decks.find((d) => d.id === id), line]).filter(([d]) => d).map(([d, line]) => {
+    const b = clfEl('button', 'deck-row');
+    b.type = 'button';
+    const main = clfEl('span', 'deck-row-main');
+    main.append(clfEl('span', 'deck-row-name', d.name), clfEl('span', 'deck-row-desc', line));
+    b.append(main, Object.assign(clfEl('span', 'deck-row-go', '›'), { ariaHidden: 'true' }));
+    b.title = `Open ${d.name} in ${d.phrases ? 'Phrases' : 'Words'}`;
+    b.addEventListener('click', () => {
+      setView('wordlist', { section: d.phrases ? 'phrases' : 'words' });
+      selectDeck(d.id);
+      window.scrollTo(0, 0);
+    });
+    return b;
+  });
+  els.tonesMore.replaceChildren(...(rows.length ? [Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: 'Go further, in Words' }), ...rows] : []));
+}
+
+// ---- Listen (the tone trainer of docs/review-design.md §5, built 2026-12-14) ----
+// A word is said and not shown. Which tone: one of the five (the one-syllable words of Read, the most
+// used of each tone, so the five come equally often). Which word: one of a Tone Pairs set, the words
+// that differ only by tone (their cards' `partners`), each with its meaning. Answered, the word shows
+// with how it's said, what it means and why it has its tone, and is said again; in Which word a tap on
+// any answer then says that word, to compare them. Next, not a timer: listening again takes as long as
+// it takes. A miss comes back three questions on. Its own score, not the cards' (no FSRS): the day's log
+// keeps each tone's answers (tl), for Home's Tones panel.
+const TONE_EAR_EACH = 120; // each tone's most-used words in play
+const toneListenMode = () => (getPreferences().toneListen === 'word' ? 'word' : 'tone');
+function setToneListenMode(mode) {
+  if (mode === toneListenMode()) return;
+  setPreferences({ toneListen: mode });
+  stopAudio();
+  renderTones();
+}
+// A word with a clip to play (the recorded voice), or any when the device's own voice says them.
+const toneHearable = (c) => getSettings().audioSource !== 'samples' || !!sampleUrl(cardSay(c), 'th');
+
+function pickToneWord(quiz) {
+  const by = Object.fromEntries(TONE_ORDER.map((t) => [t, []]));
+  for (const c of tonesScope().cards) {
+    const list = by[toneOfTranslit(c.translit)];
+    if (list.length < TONE_EAR_EACH && toneHearable(c)) list.push(c);
+  }
+  let tones = TONE_ORDER.filter((t) => by[t].length);
+  // Rarely one tone three times running, as Read (spreadTones).
+  const [a, b] = quiz.heard.slice(-2);
+  if (a && a === b && tones.length > 1 && Math.random() >= 0.1) tones = tones.filter((t) => t !== a);
+  if (!tones.length) return null;
+  const tone = tones[Math.floor(Math.random() * tones.length)];
+  const pool = by[tone].filter((c) => c.thai !== quiz.last);
+  const c = (pool.length ? pool : by[tone])[Math.floor(Math.random() * (pool.length || by[tone].length))];
+  // The word's own card (Read's is made from it, "mid tone — to come": addToneDrill), for its meaning
+  // and its dialog; Read the Tone's 25 may have none, and show as they are without the tone.
+  const english = c.english.split(' — ').slice(1).join(' — ') || c.english;
+  const own = state.cardIndex.get(`${c.thai}::${english}`)?.card;
+  return { card: own && !own.alpha ? own : { ...(vocabIndex().get(c.thai)?.cards[0]?.card || c), english }, say: cardSay(c), tone };
+}
+
+// The Tone Pairs sets, from the topics shown: a card and its partners, each set once.
+function toneSets() {
+  const seen = new Set();
+  const out = [];
+  for (const d of state.decks) {
+    if (d.group !== 'Tone Pairs') continue;
+    for (const c of d.cards) {
+      if (!c.partners?.length) continue;
+      const cards = [c, ...c.partners.map((k) => state.cardIndex.get(k)?.card).filter(Boolean)];
+      const id = cards.map(cardKey).sort().join('|');
+      if (cards.length < 2 || seen.has(id)) continue;
+      seen.add(id);
+      out.push(cards);
+    }
+  }
+  return out;
+}
+function pickToneSet(quiz) {
+  const sets = toneSets().map((set) => set.filter(toneHearable)).filter((set) => set.length > 1);
+  if (!sets.length) return null;
+  const fresh = sets.filter((set) => !set.some((c) => c.thai === quiz.last));
+  const set = (fresh.length ? fresh : sets)[Math.floor(Math.random() * (fresh.length || sets.length))];
+  const card = set[Math.floor(Math.random() * set.length)];
+  return { card, say: cardSay(card), tone: toneOfTranslit(card.translit), set };
+}
+
+// The question's word, unless the page was just arrived at from another tab (arrivingQuiet: the
+// speaker is there to tap).
+function sayToneQuestion() {
+  const q = state.toneQuiz?.q;
+  if (q && !arrivingQuiet()) speak(q.say);
+}
+
+function nextToneQuestion() {
+  const mode = toneListenMode();
+  const quiz = state.toneQuiz?.mode === mode ? state.toneQuiz : { mode, seq: 0, comebacks: [], right: 0, asked: 0, heard: [], last: null };
+  state.toneQuiz = quiz;
+  quiz.seq += 1;
+  quiz.comebacks.forEach((c) => { c.in -= 1; });
+  const back = quiz.comebacks.findIndex((c) => c.in <= 0);
+  const q = back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : mode === 'word' ? pickToneSet(quiz) : pickToneWord(quiz);
+  Object.assign(quiz, { q, options: !q ? [] : mode === 'word' ? shuffled(q.set) : TONE_ORDER, picked: null, wasRight: false, last: q?.card.thai || null });
+  if (q) quiz.heard = [...quiz.heard.slice(-1), q.tone];
+  renderToneListen();
+  sayToneQuestion();
+}
+
+// Why the word has its tone, from its spelling ("Low class + ไม้โท: high."), or just the tone for one
+// the rules don't give (a loanword, a spoken form).
+function toneWhy(card, tone) {
+  const syl = toneBreakdown(card.thai, card.translit);
+  return syl?.length === 1 && !syl[0].exception ? toneReason(syl[0]) : `${cap(tone)} tone.`;
+}
+
+function renderToneListen() {
+  const quiz = state.toneQuiz;
+  const { q, options, picked, mode } = quiz;
+  const answered = picked !== null;
+  const tally = quiz.asked ? ` · ${fmtCount(quiz.right)} of ${fmtCount(quiz.asked)} right` : '';
+  els.tlScore.className = `clf-count${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : ''}`;
+  els.tlPlay.hidden = !q;
+  els.tonesListen.dataset.mode = mode; // Which word's card: the word and why only (styles.css)
+  els.tlNext.disabled = !answered;
+  els.tlAnswers.className = `learn-pills tl-answers ${mode === 'word' ? 'tl-words' : 'tl-tones'}${mode === 'word' && options.length > 4 ? ' tl-many' : ''}${answered ? ' locked' : ''}`;
+  if (!q) { // nothing to play: the Tone Pairs topics hidden, or no recordings yet (offline, the first time)
+    els.tlScore.textContent = '';
+    els.tlTh.replaceChildren();
+    els.tlTr.textContent = '';
+    els.tlEn.textContent = mode === 'word' ? 'No tone pairs to hear.' : 'No words to hear.';
+    els.tlWhy.textContent = mode === 'word' ? 'The Tone Pairs topics are hidden (Settings → Topics), or their recordings haven’t loaded.' : 'Their recordings haven’t loaded.';
+    els.tlAnswers.replaceChildren();
+    return;
+  }
+  els.tlScore.textContent = (answered ? `${quiz.wasRight ? '✓' : '✗'} ${cap(q.tone)} tone${!quiz.wasRight && mode === 'tone' ? `, not ${options[picked]}` : ''}`
+    : mode === 'word' ? 'Which word did you hear?' : 'Which tone did you hear?') + tally;
+  els.tlPlay.dataset.say = q.say;
+  els.tlPlay.classList.toggle('playing', sayingNow(q.say));
+  if (answered) {
+    const w = clfThai('span', `tl-tap tone-${q.tone}`, q.card.thai); // the word, in its tone's colour: it opens its dialog
+    w.tabIndex = 0;
+    w.setAttribute('role', 'button');
+    w.title = `Open ${q.card.thai}`;
+    w.addEventListener('click', () => showWordPop(w, q.card));
+    w.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); showWordPop(w, q.card); } });
+    els.tlTh.replaceChildren(w);
+  } else els.tlTh.replaceChildren(Object.assign(clfEl('span', 'tl-hidden', '?'), { ariaHidden: 'true' })); // the word, not yet shown
+  els.tlTr.textContent = answered ? q.card.translit : '';
+  els.tlEn.textContent = answered ? q.card.english : '';
+  els.tlWhy.textContent = answered ? toneWhy(q.card, q.tone) : 'Tap the speaker to hear it again.';
+  els.tlAnswers.replaceChildren(...options.map((o, i) => {
+    const b = clfEl('button', 'learn-pill');
+    b.type = 'button';
+    const right = mode === 'word' ? o.translit === q.card.translit : o === q.tone; // two words said alike (ไม่, ไหม้) are both right
+    if (mode === 'word') {
+      b.append(clfThai('span', 'tl-opt-th', o.thai), clfEl('span', 'tl-opt-en', answered ? `${o.translit} · ${o.english}` : o.english));
+      b.title = answered ? `Hear ${o.thai} (${i + 1})` : `${o.english} (${i + 1})`;
+    } else {
+      const curve = toneCurve(o, { staff: false });
+      curve.classList.add(`tone-${o}`);
+      b.append(curve, clfEl('b', `tone-${o}`, cap(o)));
+      b.title = `${cap(o)} tone (${i + 1})`;
+    }
+    if (answered) b.classList.add(right ? 'correct' : i === picked ? 'wrong' : 'dimmed');
+    b.addEventListener('click', () => answerTone(i));
+    return b;
+  }));
+}
+
+function answerTone(i) {
+  const quiz = state.toneQuiz;
+  const o = quiz?.options[i];
+  if (!quiz?.q || o == null) return;
+  if (quiz.picked !== null) { // answered: in Which word, an answer's word, to compare by ear
+    if (quiz.mode === 'word') speak(cardSay(o));
+    return;
+  }
+  const right = quiz.mode === 'word' ? o.translit === quiz.q.card.translit : o === quiz.q.tone;
+  Object.assign(quiz, { picked: i, wasRight: right, asked: quiz.asked + 1, right: quiz.right + (right ? 1 : 0) });
+  if (!right && !quiz.comebacks.some((c) => c.q.card.thai === quiz.q.card.thai)) quiz.comebacks.push({ q: quiz.q, in: 3 });
+  // Each tone's answers by ear and those right, by day (Home's Tones panel), as Read's tn.
+  const store = loadStore();
+  const day = dayLog(store);
+  day.tl ||= {};
+  day.tl[quiz.q.tone] = (day.tl[quiz.q.tone] || 0) + 1;
+  if (right) day.tl[`${quiz.q.tone}ok`] = (day.tl[`${quiz.q.tone}ok`] || 0) + 1;
+  saveStore(store);
+  renderToneListen();
+  speak(quiz.q.say); // again, now it can be read
+}
+
+// Listen's keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.
+function handleToneKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT' || tonePage() !== 'listen' || !state.toneQuiz?.q) return;
+  const key = e.key.toLowerCase();
+  const answered = state.toneQuiz.picked !== null;
+  if (/^[1-5]$/.test(key)) answerTone(+key - 1);
+  else if (key === 'p') speak(state.toneQuiz.q.say);
+  else if (answered && (key === 'arrowright' || ((key === 'enter' || key === ' ') && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button'))) {
+    e.preventDefault();
+    nextToneQuestion();
+  }
 }
 
 // A tone's dialog: its curve, its Thai name, how it sounds (The Five Tones), what gives it in the
@@ -4640,6 +4931,7 @@ function goTo(view) {
   if (STUDY_KINDS.includes(view)) setView(kindPage(view), { section: view });
   else if (view === 'alphabet' && p.alphaPage === 'cards') setView('flashcards', { section: 'alphabet' });
   else if (view === 'classifiers' && p.clfPage === 'flashcards') goClfPage('flashcards'); // the page last on (2026-11-29)
+  else if (view === 'tones' && p.tonePage === 'read') setView('flashcards', { section: 'tones' }); // likewise
   else setView(view);
   if (pageNow() !== from) {
     window.scrollTo(0, 0);
@@ -4772,6 +5064,9 @@ function setView(view, { section = state.kind } = {}) {
   els.typingSection.hidden = view !== 'typing';
   if (view === 'typing') renderTyping();
   else if (document.activeElement === els.tyBox) els.tyBox.blur(); // a phone's keyboard goes with the page
+  els.tonesSection.hidden = view !== 'tones';
+  paintToneSwitch();
+  if (view === 'tones') renderTones();
   els.clfSection.hidden = view !== 'classifiers';
   if (clfData) paintClfSwitch();
   if (view === 'classifiers') renderClf();
@@ -5879,7 +6174,7 @@ function makeRng(seed) {
 // Where Recognition's wrong answers come from: the scope's words; a list of fewer than 3 words,
 // every topic's.
 function distractorPool(card) {
-  if (state.section === 'alphabet') return state.cards;
+  if (state.section === 'alphabet' || state.section === 'tones') return state.cards;
   if (state.section === 'classifiers') return state.cards.length >= 4 ? state.cards : mergeProgressIntoCards(clfFlashScope('all').cards); // a short list: every classifier's
   return state.cards.length >= 3 ? state.cards : mergeProgressIntoCards(resolveScope('all').cards);
 }
@@ -6002,7 +6297,7 @@ function buildLearnTrial(card, deckCards, seenOverride) {
     distractors.push(...pick(loose.length >= need ? loose : others, need));
   }
 
-  // Compose 3 options and shuffle deterministically. The Alphabet's Tones (Read the Tone's
+  // Compose 3 options and shuffle deterministically. Tones' Read (Read the Tone's
   // syllables) answer with a tone: the right one and two others.
   const opts = side === 'en' && card.alphaSet === 'tones'
     ? [answerText(card, side), ...pick(Object.values(TONE_ANSWERS).filter((t) => t !== answerText(card, side)), 2)]
@@ -7728,6 +8023,7 @@ const PAGE_ICONS = {
   dictionary: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
   group: 'M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z',
   alphabet: 'M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6',
+  tones: 'M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8', // a rising pitch curve on a line: More's Tones row (2026-12-14)
   mylist: 'M6 3h12v18l-6-4.5L6 21z', // a bookmark: one of your lists (2026-10-20)
   phrases: 'M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5zM8.5 10h7M8.5 13.5h4.5', // a speech bubble: Phrases (2026-11-22)
   classifiers: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6',
@@ -12875,7 +13171,7 @@ function progressPart() {
   if (state.view === 'flashcards') return 'cards';
   if (state.view === 'alphabet' && getPreferences().alphaPage === 'write') return 'write';
   if (state.view === 'typing') return 'write'; // the script by hand, as Write (2026-12-09)
-  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz')) return 'quiz';
+  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && tonePage() === 'listen')) return 'quiz';
   if (state.view === 'reading') return 'stories';
   return 'other';
 }
@@ -13219,11 +13515,17 @@ function trySuggestions(known) {
   const rated = toneRates(items).filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
   if (rated.length > 1 && rated[1].rate - rated[0].rate >= 0.05) add('tone', 'alphabet', 55, {
     title: `Work on the ${rated[0].label.toLowerCase()} tone`, why: `${rated[0].label}: ${Math.round(rated[0].rate * 100)}% right; the next lowest ${Math.round(rated[1].rate * 100)}%.`,
-    label: 'Tones flashcards', go: () => openAlphaCards('tones'),
+    label: 'Read the tones', go: () => openTonePage('read'),
   });
   else if (!rated.length && letters.reads) add('tones-start', 'alphabet', 53, {
     title: 'Read the tones', why: 'You can read the letters. Now tell a word’s tone from its spelling.',
-    label: 'Tones flashcards', go: () => openAlphaCards('tones'),
+    label: 'Read the tones', go: () => openTonePage('read'),
+  });
+  // Tones by ear, once you've read some: Listen not yet tried much in the last 4 weeks (2026-12-14).
+  const heardLately = progressDays(RATE_DAYS).reduce((a, { d }) => a + TONE_LABELS.reduce((n, [t]) => n + (d.tl?.[t] || 0), 0), 0);
+  if (toneRates(items).some((t) => t.reps) && heardLately < 20) add('tones-listen', 'alphabet', 52, {
+    title: 'Tell the tones by ear', why: 'You’ve read a word’s tone from its spelling. Now a word is said, not shown: pick its tone.',
+    label: 'Listen', go: () => openTonePage('listen'),
   });
   if (letters.reads && !(alphaSets.digits?.cards || []).some((c) => letters.strength(c) > 0)) add('digits', 'alphabet', 40, {
     title: 'Learn the Thai digits', why: '๐ to ๙, as you’ll see on signs and prices.',
@@ -13319,6 +13621,12 @@ function trySuggestions(known) {
 }
 
 // The Alphabet's Flashcards on a set (and part).
+// Tones on one of its pages (Home's links and suggestions).
+function openTonePage(page) {
+  setPreferences({ tonePage: page });
+  goTo('tones');
+}
+
 function openAlphaCards(set, part = null) {
   setAlphaSet(set, part);
   setPreferences({ alphaPage: 'cards' });
@@ -13938,31 +14246,48 @@ function progressTones() {
   const rated = TONES.filter(([t]) => by[t].reps >= 10);
   const weakest = rated.sort((a, b) => rate(by[a[0]]) - rate(by[b[0]]))[0];
   const gap = weakest && rated.length > 1 ? rate(by[rated[1][0]]) - rate(by[weakest[0]]) : 0;
-  if (!TONES.some(([t]) => by[t].reps)) return null;
+  // By ear (Tones' Listen, 2026-12-14): each tone's answers there in the last 4 weeks (dayLog's tl).
+  const month = progressDays(RATE_DAYS);
+  const heard = (f) => month.reduce((a, { d }) => a + (d.tl?.[f] || 0), 0);
+  const ear = Object.fromEntries(TONES.map(([t]) => [t, heard(t) ? heard(`${t}ok`) / heard(t) : null]));
+  const read = TONES.some(([t]) => by[t].reps);
+  const listened = TONES.some(([t]) => ear[t] != null);
+  if (!read && !listened) return null;
   const recent = rates[0].recent;
   const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
-  pgLink(p.firstChild, () => openAlphaCards('tones'), 'Tones');
-  const rows = pEl('div', 'pg-tones');
-  p.append(rows);
-  for (const [t, label] of TONES) {
-    const r = rate(by[t]);
-    const row = pEl('div', 'pg-tone');
-    const name = pEl('span', 'pg-tone-name', label);
-    name.style.color = `var(--tone-${t})`;
-    const bar = pEl('span', 'pg-bar');
-    const fill = pEl('i');
-    fill.style.width = `${r == null ? 0 : Math.round(r * 100)}%`;
-    fill.style.background = `var(--tone-${t})`;
-    bar.append(fill);
-    if (recent && by[t].ever != null) { // a line where it stands over every answer
-      const mark = pEl('i', 'pg-bar-mark');
-      mark.style.left = `${Math.round(by[t].ever * 100)}%`;
-      bar.append(mark);
+  pgLink(p.firstChild, () => goTo('tones'), 'Tones'); // on its page last used
+  const bars = (rateOf, everOf) => {
+    const rows = pEl('div', 'pg-tones');
+    for (const [t, label] of TONES) {
+      const r = rateOf(t);
+      const row = pEl('div', 'pg-tone');
+      const name = pEl('span', 'pg-tone-name', label);
+      name.style.color = `var(--tone-${t})`;
+      const bar = pEl('span', 'pg-bar');
+      const fill = pEl('i');
+      fill.style.width = `${r == null ? 0 : Math.round(r * 100)}%`;
+      fill.style.background = `var(--tone-${t})`;
+      bar.append(fill);
+      if (everOf?.(t) != null) { // a line where it stands over every answer
+        const mark = pEl('i', 'pg-bar-mark');
+        mark.style.left = `${Math.round(everOf(t) * 100)}%`;
+        bar.append(mark);
+      }
+      row.append(name, bar, pEl('b', '', r == null ? '–' : `${Math.round(r * 100)}%`));
+      rows.append(row);
     }
-    row.append(name, bar, pEl('b', '', r == null ? '–' : `${Math.round(r * 100)}%`));
-    rows.append(row);
+    return rows;
+  };
+  // Reading a word's tone, and hearing it: a heading each when there are both.
+  if (read) {
+    if (listened) p.append(pEl('h3', 'pg-sub', 'Read'));
+    p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null),
+      pEl('p', 'pg-note', recent ? 'How often you got each tone right on Tones’ Read in the last 4 weeks. The line marks all time.' : 'How often you got each tone right on Tones’ Read.'));
   }
-  p.append(pEl('p', 'pg-note', recent ? 'How often you got each tone right on the Tones flashcards in the last 4 weeks. The line marks all time.' : 'How often you got each tone right on the Alphabet’s Tones flashcards.'));
+  if (listened) {
+    if (read) p.append(pEl('h3', 'pg-sub pg-sub-gap', 'By ear'));
+    p.append(bars((t) => ear[t]), pEl('p', 'pg-note', 'How often you got each tone right on Tones’ Listen in the last 4 weeks.'));
+  }
   return p;
 }
 
@@ -16198,7 +16523,7 @@ function bindEvents() {
   // Deck picker
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
-  els.deckButton.addEventListener('click', () => (state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (onTones() ? null : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
   buildAlphaParts();
   document.addEventListener('click', (e) => {
@@ -16258,6 +16583,13 @@ function bindEvents() {
   }
 
   bindWritePad();
+  // Tones: Learn | Read | Listen, and Listen's buttons.
+  els.tonePageButtons.forEach((b) => b.addEventListener('click', () => goTonePage(b.dataset.tonePage)));
+  els.tlModeButtons.forEach((b) => b.addEventListener('click', () => setToneListenMode(b.dataset.tlMode)));
+  els.tlPlay.append(speakerIcon());
+  els.tlPlay.addEventListener('click', () => speakerPress(els.tlPlay, els.tlPlay.dataset.say));
+  els.tlNext.append(nextChev());
+  els.tlNext.addEventListener('click', () => nextToneQuestion());
   // The Alphabet: Letters | Cards | Write, and the grid's class colours.
   els.alphaPageButtons.forEach((b) => b.addEventListener('click', () => {
     const page = b.dataset.alphaPage;
@@ -16670,6 +17002,10 @@ function bindEvents() {
     }
     if (state.view === 'classifiers') {
       handleClfKey(e);
+      return;
+    }
+    if (state.view === 'tones') {
+      handleToneKey(e);
       return;
     }
     if (state.view === 'reading') {

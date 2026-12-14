@@ -117,6 +117,9 @@
     <div class="more-panel" role="menu" aria-labelledby="tab-more">
       <button type="button" class="more-item more-phone" role="menuitem" data-view="home"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span class="more-label">Home</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="alphabet"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6" /></svg><span class="more-label">Alphabet</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <!-- Tones (2026-12-14, the user's call: "a dedicated tones section", in More after the Alphabet; it was
+           the Alphabet's third set). Its icon a rising pitch curve on a line. -->
+      <button type="button" class="more-item" role="menuitem" data-view="tones"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8" /></svg><span class="more-label">Tones</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
@@ -321,10 +324,10 @@
       <div class="alpha-set-menu" id="alpha-set-menu" role="menu" aria-label="Alphabet sets" hidden>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="consonants" aria-checked="true"><span class="alpha-set-text"><b>Consonants</b><span>The 44 letters, each with a picture</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="tones" aria-checked="false"><span class="alpha-set-text"><b>Tones</b><span>The five tones, the marks, and reading a syllable's tone</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <!-- Tones was a set here till 2026-12-14 (the user's call): now a page of its own, its marks in Symbols. -->
         <!-- Symbols and Digits (2026-12-06, the user's call, after asking what ๆ was: "it isn't in the alphabet
              section"): ๆ ฯ ฯลฯ and the marks that aren't tone marks; the ten digits and numbers written in them. -->
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="symbols" aria-checked="false"><span class="alpha-set-text"><b>Symbols</b><span>The repeat and abbreviation signs, and the marks that aren't tone marks</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="symbols" aria-checked="false"><span class="alpha-set-text"><b>Symbols</b><span>The tone marks, the other marks, and the repeat and abbreviation signs</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="digits" aria-checked="false"><span class="alpha-set-text"><b>Digits</b><span>Thai's own 0 to 9, and numbers written in them</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
       </div>
       <!-- The Topics section's three pages (2026-10-14, the user's calls: one section, named Topics, with
@@ -355,6 +358,13 @@
         <button type="button" role="radio" class="seg-btn" data-clf-page="list" aria-checked="true" aria-label="List" title="The classifiers and what they count"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 10v9" /></svg><span class="seg-label">List</span></button>
         <button type="button" role="radio" class="seg-btn" data-clf-page="flashcards" aria-checked="false" aria-label="Cards" title="Cards"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button>
         <button type="button" role="radio" class="seg-btn" data-clf-page="quiz" aria-checked="false" aria-label="Quiz" title="Pick the classifier"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
+      </div>
+      <!-- Tones' three pages (2026-12-14): the tones, marks and chart; reading a word's tone (the Flashcards
+           page with its cards, section 'tones'); and telling tones by ear (renderToneListen). -->
+      <div class="segmented tone-switch" role="radiogroup" aria-label="Tones page">
+        <button type="button" role="radio" class="seg-btn" data-tone-page="learn" aria-checked="true" aria-label="Learn" title="The five tones, the marks and the chart"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
+        <button type="button" role="radio" class="seg-btn" data-tone-page="read" aria-checked="false" aria-label="Read" title="Tell a word's tone from its spelling"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Read</span></button>
+        <button type="button" role="radio" class="seg-btn" data-tone-page="listen" aria-checked="false" aria-label="Listen" title="Tell a word's tone by ear"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg><span class="seg-label">Listen</span></button>
       </div>
       <!-- Stories' three pages (2026-12-01, the user's call: "'Read | Listen | Build' … in the same place as
            'List | Flashcards'"): its list of stories, then hearing and building their lines
@@ -1169,6 +1179,37 @@
       </div>
     </section>
 
+    <!-- Tones (renderTones; 2026-12-14, the user's call: out of the Alphabet, where it was a set). Learn: the
+         five tones, the marks (Symbols has them too) and the chart, as the Alphabet's Tones page was, then
+         the topics that go further. Read is the Flashcards page with its cards (section 'tones'). Listen:
+         a word is said, unseen; which tone, or which word of a set that differs only by tone. -->
+    <section class="tones-page tones-only" id="tones-section" hidden>
+      <div class="tones-learn" id="tones-learn">
+        <p class="tones-hint">Tap a tone or a mark to learn it, or a syllable in the chart to hear it.</p>
+        <div class="alpha-tones" id="alpha-tones"></div> <!-- renderTonesPage -->
+        <div class="tones-more" id="tones-more"></div> <!-- the topics in Words (renderToneTopics) -->
+      </div>
+      <div class="tones-listen" id="tones-listen" hidden>
+        <div class="segmented tl-modes" role="radiogroup" aria-label="What to pick">
+          <button type="button" role="radio" class="seg-btn" data-tl-mode="tone" aria-checked="true">Which tone</button>
+          <button type="button" role="radio" class="seg-btn" data-tl-mode="word" aria-checked="false">Which word</button>
+        </div>
+        <p class="clf-count" id="tl-score" role="status"></p>
+        <div class="clf-q tl-q" id="tl-q">
+          <!-- The speaker keeps its place: the word, a ? till it's answered, is centred beside it. -->
+          <div class="tl-say">
+            <button type="button" class="row-speak reader-play tl-play" id="tl-play" aria-label="Hear it again" title="Hear it again (P)"></button>
+            <p class="tl-th" id="tl-th"></p>
+          </div>
+          <p class="clf-q-reveal" id="tl-tr"></p>
+          <p class="tl-en" id="tl-en"></p>
+          <p class="tl-why" id="tl-why"></p>
+        </div>
+        <div class="learn-pills tl-answers" id="tl-answers"></div>
+        <button type="button" class="sp-next tl-next" id="tl-next">Next</button>
+      </div>
+    </section>
+
     <!-- Vocabulary (renderVocab; 2026-11-14, the user's request): how many words you know. Its page
          (#vocab-home) has the count and the lists to go through; a run (#vocab-run) shows one word at a
          time, its sound playing, with No and Yes. An answer is kept per Thai word (store.known). -->
@@ -1276,7 +1317,6 @@
       </div>
       <div class="dict-grid alpha-grid" id="alpha-grid"></div>
       <div class="alpha-vowels" id="alpha-vowels" hidden></div> <!-- renderVowelGrid: three sections -->
-      <div class="alpha-tones" id="alpha-tones" hidden></div> <!-- renderTonesPage -->
       <div class="alpha-glyphs" id="alpha-glyphs" hidden></div> <!-- renderGlyphGrid: Symbols, Digits -->
       <!-- Write (2026-10-14): trace a consonant on the pad, then Check (renderWrite, checkWrite). -->
       <div class="alpha-write" id="alpha-write" hidden>

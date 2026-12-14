@@ -11182,3 +11182,64 @@ padding out, and the corner buttons sit over the box. Recall's front too.
 Checked in WebKit on Linux (`webkit_card.py`, in the shots folder: webkit2gtk offscreen, no install needed; it
 doesn't make the crop itself, so the proof is the marks being inside the box) and Chromium. The iPhone
 is still to confirm it.
+
+## Tones, a page of its own (2026-12-14)
+
+The user: "the tones support in the app isn't ideal. I think we should move the tone symbols into the
+Alphabet/Symbols page, remove the Tones section from Alphabet and create a dedicated tones section"; then,
+to where it goes, whether to build listening now, and whether the marks show in both places: "More after
+alphabet, might as well do listen now, both". The Alphabet's Tones set was three things under one name
+(the marks, the chart, a reading drill), and nothing in the app asked for a tone by ear
+(`review-design.md` §5's tone trainer was never built).
+
+- **Tones**, in More after the Alphabet (view `tones`, `#tones-section`, `renderTones`), with
+  Learn | Read | Listen (`.tone-switch`, `prefs.tonePage`). Nothing to choose, so the topic button is the
+  page's name: in its place and size (the switch stays where every section's is) but not a button
+  (`onTones`: no border, no ▾, out of the tab order, `aria-disabled`).
+  - **Learn:** the Alphabet's old Tones page as it was (`renderTonesPage`: the five tones, the four marks,
+    the chart), then *Go further, in Words*: a row each for The Five Tones, Live & Dead Syllables, Tone
+    Rules, Leading ห & อ and the first Tone Pairs topic (`TONE_TOPICS`, `renderToneTopics`; a hidden topic is
+    left out). The topics stay in Words; the page points to them.
+  - **Read:** the Flashcards page with the tone cards (`setView('flashcards', { section: 'tones' })`, a third
+    own section beside the Alphabet's and Classifiers': `OWN_SECTIONS`, `tonesScope`). The cards are the
+    same (`TONES_SET`, built by `buildAlphabet`, still `alphaSet: 'tones'`), so their keys are still
+    `abc:tones:…` and nothing saved moved. Its mode and direction are its own (`toneOrderMode`,
+    `toneDirection`).
+  - **Listen** (`nextToneQuestion`, `renderToneListen`, `answerTone`): a word is said, not shown (a ? in its
+    place).
+    - *Which tone:* one of the five. The words are Read's, the 120 most used of each tone with a recording
+      (`pickToneWord`), a tone picked first so the five come equally often, rarely three alike running.
+    - *Which word:* one of a Tone Pairs set (a card and its `partners`, from the topics shown: `toneSets`),
+      each answer the Thai and its meaning. Two said alike (ไม่, ไหม้) are both right. A set of five is
+      three to a row.
+    - Answered: the word in its tone's colour (a tap opens its dialog), how it's said, what it means, and
+      why it has its tone (`toneWhy`: `toneReason`, or just the tone for an exception); it's said again.
+      In Which word the answers then show each word's transliteration, and a tap says that word, to
+      compare them; the card drops its own transliteration and meaning there (the answers have them).
+    - **Next ›**, not a timer: listening again takes as long as it takes. Its room is kept while it's
+      hidden. A miss comes back three questions on. Keys: 1–5, P, → (Enter or Space off a button).
+    - Its own score, not the cards' (no FSRS): the day's log keeps each tone's answers and those right
+      (`tl`, as Read's `tn`; nested counters, which backups already merge). Time there counts as quiz.
+    - Arriving from another tab it doesn't play (`arrivingQuiet`); between Tones' pages it does.
+    - On a phone it fills the screen as the quizzes do: the card takes the height between.
+- **Symbols has the tone marks** (`ALPHA_SETS.symbols`: 10 cards), in two sections, *Tone marks* and *Other
+  marks and signs*. A tone mark's Details and long press open its own dialog (`showMarkPop`: the tone it
+  gives each class), there and on Write. Write's From memory reads a tone mark among the four, as before
+  (`isToneMark`, by the item, not the set). The marks hadn't been flashcards in the Alphabet (Tones' cards
+  were the syllables); now they are, as `abc:symbols:◌่`.
+- **The Alphabet's menu** has no Tones. `SETTINGS_MIGRATIONS` `tones-own-page`: an Alphabet left on Tones
+  opens on Symbols, and Tones' Read takes the mode and direction its cards had (prefs only, this device's).
+  `prefs.writeToneIndex` is no longer read.
+- **Home:** the Tones panel's heading goes to Tones on its page last used; with answers by ear it has two
+  sets of bars, *Read* and *By ear* (the last 4 weeks). Try next's two tone suggestions open Read, and a
+  new one, *Tell the tones by ear* (`tones-listen`), comes once Read has been tried and Listen has under
+  20 answers in 4 weeks.
+- **Checked headless** (`tones_page_probe.py`, in the shots folder; 390 × 664 at Larger and Largest,
+  390 × 844, 1280 × 800): the migration; More's row lit on all three pages; the switch at the same place on
+  each; Learn's 5 tiles, 4 marks, 17 chart cells and 5 rows; a mark's dialog and the heard word's close
+  back to their page (Escape); Read graded under `abc:tones:`; Listen's rows at the same y before and
+  after an answer, Next ending 18 over the tab bar at 664 in both modes and both sizes, no sideways
+  scroll; 1–5 and → ; the Alphabet's four sets, Symbols' two sections, a tone mark's line, dialog, card
+  and Write item; Home's panel with both sets of bars; no script errors.
+- **Not done:** the two voices of the design (one voice is recorded); Listen's ✓ sits in the answer's
+  corner, over the end of the rising curve; `check_layout.py` has no check for the page (none asked for).
