@@ -2013,6 +2013,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
    (2026-10-16, caught by tools/check_layout.py). */
 .card-pic { display: block; width: min(112px, 18vh); height: auto; aspect-ratio: 1; margin: 0 auto 6px; border-radius: 14px; }
 .card-pic[hidden] { display: none; }
+/* A tone card's curve on its back (showCardTone), as large as the tone's dialog has it on a tall card. */
+.card-tone { margin: 0 auto 8px; }
+.card-tone[hidden] { display: none; }
+.card-tone .tone-curve { display: block; width: min(150px, 24vh); height: min(84px, 13.5vh); margin: 0 auto; }
 /* No room for the picture over the words (fitBack): beside them, the words in a column to its right. */
 .card .face-body.pic-beside { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; column-gap: 16px; }
 .card .face-body.pic-beside::before, .card .face-body.pic-beside::after { display: none; }

@@ -91,6 +91,7 @@ const els = {
   studyPageButtons: document.querySelectorAll('[data-study-page]'),
   storyPageButtons: [...document.querySelectorAll('[data-story-page]')], // Stories' Read | Listen | Build (2026-12-01)
   cardPic: document.getElementById('card-pic'),
+  cardTone: document.getElementById('card-tone'),
   reviewPic: document.getElementById('review-pic'),
   dictEmpty: document.getElementById('dict-empty'),
   dictTable: document.getElementById('dict-table'),
@@ -1304,6 +1305,7 @@ function renderCard() {
     els.cardSpell.hidden = true;
     els.cardSpellFront.hidden = true;
     showPic(els.cardPic, null);
+    showCardTone(null);
     setFlipped(false);
     updateStats();
     renderTypeBar();
@@ -1334,6 +1336,7 @@ function renderCard() {
   }
   noteText(els.note, cardNote(c));
   showPic(els.cardPic, c);
+  showCardTone(c);
   renderSpelling();
   setFlipped(false);
   updateStats();
@@ -2976,6 +2979,19 @@ function showPic(img, card) {
   if (!card?.pic) return;
   img.src = picSrc(card.pic);
   img.alt = (card.english.split(' — ')[1] || '').replace(/ \(.*\)$/, '');
+}
+
+// A tone card's back (Tones' Cards): its tone's curve on the staff, in the tone's colour, over the
+// transliteration (2026-12-14, the user: "we should have the coloured tone image on the back").
+function showCardTone(card) {
+  const tone = card?.alphaSet === 'tones' ? toneOfTranslit(card.translit) : null;
+  els.cardTone.hidden = !tone;
+  if (!tone) { els.cardTone.replaceChildren(); return; }
+  const curve = toneCurve(tone);
+  curve.classList.add(`tone-${tone}`);
+  curve.setAttribute('role', 'img');
+  curve.setAttribute('aria-label', `${tone} tone`);
+  els.cardTone.replaceChildren(curve);
 }
 
 // A letter's facts, from its card: the sound it starts a syllable with and ends one with (its note

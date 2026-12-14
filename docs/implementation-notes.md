@@ -11287,3 +11287,9 @@ the store and in Home's all-time tone figures (`toneRates`); nothing adds to it 
 Checked headless (`tones_page_probe.py`, 390 × 664 and 1280 × 800): opened with Recognition saved for the
 Alphabet, Tones' Cards are on Browse with no switch rows, › moves on and stores nothing, the Alphabet's
 cards are still on Recognition; no script errors.
+
+**Then: the tone's curve on a card's back.** The user: "we should have the coloured tone image on the back".
+`showCardTone` (renderCard): on a tone card's back, between the Thai and the transliteration, the tone's
+curve on its staff in the tone's colour (`#card-tone`; up to 150 × 84, less on a short screen), named for a
+screen reader. Checked headless at 390 × 664 at Largest: ป่า's back shows the low curve and still fits
+(the back's body 263 of 263); no script errors.
