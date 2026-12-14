@@ -1928,9 +1928,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .alpha-tones-head { margin: 20px 0 10px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
 .alpha-tones-head:first-child { margin-top: 4px; }
 /* minmax(0, 1fr): the columns may be narrower than their content ("Falling" and its curve at 320px). */
-.tone-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .mark-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.tone-tile, .mark-tile {
+.mark-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1942,9 +1941,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   border-radius: 12px;
   color: var(--ink);
 }
-.tone-tile .tone-curve { width: 54px; height: 30px; margin-bottom: 2px; }
-.tone-tile b, .mark-tile b { font-size: 15px; }
-.tone-tile span, .mark-tile span { color: var(--muted); font-size: 13px; }
+.mark-tile b { font-size: 15px; }
+.mark-tile span { color: var(--muted); font-size: 13px; }
 .mark-tile .mark-glyph { color: var(--ink); font-size: 36px; line-height: 1.1; }
 /* The tone chart, as the word dialog's tone table: a row a class, a column per way of writing it. */
 .tone-chart { width: 100%; max-width: 720px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
@@ -1970,7 +1968,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tone-cell .cell-th { font-size: calc(20px * var(--fs, 1)); line-height: 1.3; }
 .tone-cell .tone-curve { width: 26px; height: 15px; }
 .tone-chart .tone-none { color: var(--muted); text-align: center; }
-.alpha-tones-note { margin: 12px 0 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 /* In the tone and vowel dialogs. */
 .tone-big { display: block; width: 190px; height: 106px; margin: 8px auto 4px; }
 .letter-big.wide { font-size: 76px; }
@@ -2745,12 +2742,38 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .stage:is([data-view="tones"], [data-section="tones"]) .deck-button-chevron { display: none; }
 .tones-page { max-width: var(--page-width); margin: 0 auto; }
 .tones-learn[hidden], .tones-quiz[hidden] { display: none; }
-.tones-hint { margin: 0 0 12px; text-align: left; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.3; }
-/* The topics that go further, rows as the topic picker's (.deck-row), each to its topic in Words. */
-.tones-more { display: flex; flex-direction: column; gap: 2px; max-width: 720px; }
-.tones-more .deck-row { grid-template-columns: 1fr auto; min-height: 44px; border-color: var(--border); margin-bottom: 6px; }
-.tones-more .deck-row-desc { white-space: normal; }
-.tones-more .deck-row-go { color: var(--muted); font-size: 20px; }
+.lesson-hint { margin: 0 0 12px; text-align: left; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.3; }
+/* Learn, a lesson on one page (renderTonesPage): headings, its text (the Thai in it plays: .say), and words
+   to hear as chips. Kept to a reading width on a wide screen. */
+.tones-learn { max-width: 720px; }
+.tones-text { margin: 10px 0 0; color: var(--ink); font-size: calc(16px * var(--fs, 1)); line-height: 1.5; }
+.tones-sub { margin: 14px 0 8px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.alpha-tones-head + .tones-text { margin-top: 0; }
+/* The five tones, a row each: the curve, its names and how it sounds, a word to hear it in. */
+.lesson-rows { display: flex; flex-direction: column; gap: 6px; }
+.lesson-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lesson-row .tone-curve { width: 54px; height: 30px; }
+.lesson-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lesson-row-name { display: flex; align-items: baseline; gap: 8px; font-size: calc(16px * var(--fs, 1)); }
+.lesson-row-name span { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.lesson-row-how { color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.3; }
+.lesson-row-word { font-size: calc(26px * var(--fs, 1)); line-height: 1.3; }
+/* Words to hear. */
+.lesson-words { gap: 8px; }
+.lesson-word { cursor: pointer; font: inherit; font-size: calc(15px * var(--fs, 1)); }
+.lesson-word .mark-glyph { line-height: 1.3; }
+.lesson-word [class^="tone-"]:not(.lesson-word-what) { font-style: italic; }
+.lesson-word-what { color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: left; }
+.tone-fives + .tone-fives { margin-top: 8px; }
+.tone-pairs { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+.tone-pair { display: inline-flex; align-items: center; gap: 6px; }
+.tone-pair-to { color: var(--muted); }
+/* The classes' letters. */
+.tone-classes { display: flex; flex-direction: column; gap: 8px; }
+.tone-class { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: baseline; gap: 10px; }
+.tone-class b { font-size: calc(15px * var(--fs, 1)); white-space: nowrap; }
+.tone-class-letters { font-size: calc(24px * var(--fs, 1)); line-height: 1.5; }
+.tones-learn .tone-chart { margin-bottom: 12px; }
 /* Listen: what to pick, the score, the card (a speaker; once answered the word, how it's said, what it
    means and why it has its tone, each line's room kept so nothing moves), the answers, Next. */
 .tones-quiz { display: flex; flex-direction: column; gap: 12px; }

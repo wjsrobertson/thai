@@ -61,10 +61,9 @@ const els = {
   alphaHint: document.getElementById('alpha-hint'),
   alphaVowels: document.getElementById('alpha-vowels'),
   alphaTones: document.getElementById('alpha-tones'),
-  // Tones, a page of its own (2026-12-14): Learn (alphaTones, tonesMore) and Listen.
+  // Tones, a page of its own (2026-12-14): Learn (alphaTones) and the quizzes.
   tonesSection: document.getElementById('tones-section'),
   tonesLearn: document.getElementById('tones-learn'),
-  tonesMore: document.getElementById('tones-more'),
   tonesQuiz: document.getElementById('tones-quiz'),
   tonePageButtons: [...document.querySelectorAll('[data-tone-page]')],
   tlModes: document.getElementById('tl-modes'),
@@ -4341,8 +4340,16 @@ const TONE_CHART = [
   ['deadLong', 'Dead, long', ['ตาก', 'ถาก', 'ทาก']],
 ];
 const CHART_CLASSES = ['M', 'H', 'L'];
-const fiveTones = () => state.decks.find((d) => d.id === 'script-five-tones')?.cards || [];
-const toneMarkCards = () => (state.decks.find((d) => d.id === 'script-marks')?.cards || []).filter((c) => '่้๊๋'.includes(c.thai.replace('◌', '')) && c.thai.length === 2);
+// The Thai Script topics Learn teaches from, hidden or not (allDecks: Settings → Topics can hide a topic
+// from Words; this page doesn't depend on that).
+const toneDeckOf = (id) => allDecks.find((d) => d.id === id) || null;
+const toneDeck = (id) => toneDeckOf(id)?.cards || [];
+// Leading ห & อ's examples, by their Thai: a low letter alone and with ห in front; อ's four; two syllables.
+const TONE_LEAD_PAIRS = [['มา', 'หมา'], ['นา', 'หนา'], ['มี', 'หมี'], ['ลาย', 'หลาย'], ['เงา', 'เหงา'], ['วาน', 'หวาน'], ['ไม้', 'ไหม้']];
+const TONE_LEAD_FOUR = ['อย่า', 'อยู่', 'อย่าง', 'อยาก'];
+const TONE_LEAD_TWO = ['ขนม', 'สนุก', 'อร่อย', 'ขยัน'];
+const fiveTones = () => toneDeck('script-five-tones');
+const toneMarkCards = () => toneDeck('script-marks').filter((c) => '่้๊๋'.includes(c.thai.replace('◌', '')) && c.thai.length === 2);
 // The Five Tones' card for a tone: its example word and description.
 const toneCard = (tone) => fiveTones().find((c) => c.english.startsWith(`${tone} tone`));
 
@@ -4366,16 +4373,56 @@ function chartCell(syl, cls, column) {
 
 function renderTonesPage() {
   const head = (text) => Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: text });
-  const tones = Object.assign(document.createElement('div'), { className: 'tone-tiles' });
-  for (const tone of TONE_ORDER) {
-    const b = document.createElement('button');
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const thai = (tag, className, text) => Object.assign(el(tag, className, text), { lang: 'th' });
+  const text = (t) => noteText(el('p', 'tones-text'), t); // its Thai plays on a tap
+  const card = (id, th) => toneDeck(id).find((c) => c.thai === th);
+  // A word to hear: its Thai, how it's said in its tone's colour, and (in its title, or beside it) what it is.
+  const chip = (c, label = '') => {
+    const b = el('button', 'mark-chip lesson-word');
     b.type = 'button';
-    b.className = 'tone-tile';
-    b.append(toneCurve(tone), Object.assign(document.createElement('b'), { className: `tone-${tone}`, textContent: cap(tone) }),
-      Object.assign(document.createElement('span'), { lang: 'th', textContent: TONE_THAI[tone].replace('เสียง', '') }));
+    b.title = `${c.thai} ${c.translit}: ${c.english}`;
+    b.append(thai('span', 'mark-glyph', c.thai), el('span', `tone-${toneOfTranslit(c.translit)}`, c.translit), ...(label ? [el('span', 'lesson-word-what', label)] : []));
+    b.addEventListener('click', () => speak(cardSay(c)));
+    return b;
+  };
+  const chips = (list, className = '') => { const row = el('div', `letter-chips lesson-words ${className}`.trim()); row.append(...list.filter(Boolean)); return row; };
+  // The five, a row each: its curve, its names, how it sounds (The Five Tones' cards) and a word to hear
+  // it in. The row opens the tone's dialog. Tiles till 2026-12-14, when the topics' teaching came onto the
+  // page (the user: Learn "is the only section that links out to the topics... we should inline this info").
+  const tones = el('div', 'lesson-rows');
+  for (const tone of TONE_ORDER) {
+    const c = toneCard(tone);
+    const b = el('button', 'lesson-row');
+    b.type = 'button';
+    const words = el('span', 'lesson-row-text');
+    const name = el('span', 'lesson-row-name');
+    name.append(el('b', `tone-${tone}`, cap(tone)), thai('span', '', TONE_THAI[tone]));
+    words.append(name, el('span', 'lesson-row-how', c ? c.english.split(': ').slice(1).join(': ') : ''));
+    b.append(toneCurve(tone), words, ...(c ? [thai('span', 'lesson-row-word', c.thai)] : []));
     b.addEventListener('click', () => showTonePop(b, tone));
     tones.append(b);
   }
+  // All five on one syllable, twice (The Five Tones' two rows of five): a word each, in tone order.
+  const fives = fiveTones().filter((c) => c.thai.split(' ').length === 5).map((c) => {
+    const tl = c.translit.split(' ');
+    return chips(c.thai.split(' ').map((th, i) => chip({ thai: th, translit: tl[i], english: `${toneOfTranslit(tl[i])} tone` })), 'tone-fives');
+  });
+  // The classes' letters, in the alphabet's order.
+  const classes = el('div', 'tone-classes');
+  for (const cls of CHART_CLASSES) {
+    const letters = alphaCards.map((c) => c.thai).filter((ch) => consonantClass(ch) === cls);
+    const row = el('div', 'tone-class');
+    row.append(el('b', `cls-${CLASS_NAMES[cls]}`, `${cap(CLASS_NAMES[cls])} · ${letters.length}`), thai('span', `tone-class-letters cls-${CLASS_NAMES[cls]}`, letters.join(' ')));
+    classes.append(row);
+  }
+  // Live and dead: Live & Dead Syllables' own words (its `about`), then its examples, each with why.
+  const ld = toneDeckOf('script-live-dead');
+  const ending = (kind) => chips((ld?.cards || []).filter((c) => c.english.startsWith(`${kind}: `) && !c.thai.includes(' ')).map((c) => chip(c, c.english.slice(kind.length + 2))), 'tone-endings');
+  const lead = toneDeckOf('script-leading');
+  const pair = (a, b) => { const row = el('div', 'tone-pair'); row.append(chip(a), Object.assign(el('span', 'tone-pair-to', '→'), { ariaHidden: 'true' }), chip(b)); return row; };
+  const pairs = el('div', 'tone-pairs');
+  pairs.append(...TONE_LEAD_PAIRS.map(([a, b]) => [card('script-leading', a), card('script-leading', b)]).filter(([a, b]) => a && b).map(([a, b]) => pair(a, b)));
   const marks = Object.assign(document.createElement('div'), { className: 'mark-tiles' });
   for (const c of toneMarkCards()) {
     const b = document.createElement('button');
@@ -4406,17 +4453,33 @@ function renderTonesPage() {
     tbody.append(tr);
   }
   table.append(thead, tbody);
-  const note = Object.assign(document.createElement('p'), { className: 'alpha-tones-note' });
-  note.textContent = 'A syllable is dead when its vowel is short with no final, or it ends in -k, -t or -p; otherwise it is live. ไม้ตรี and ไม้จัตวา go on mid-class letters only.';
-  els.alphaTones.replaceChildren(head('The five tones'), tones, head('The tone marks'), marks, head('The tone chart: class and mark'), table, note);
+  const paras = (deck) => (deck?.about || '').split(/\n\n+/).filter(Boolean).map(text);
+  const sub = (t) => el('p', 'tones-sub', t);
+  els.alphaTones.replaceChildren(
+    head('The five tones'), tones,
+    ...(fives.length ? [sub('All five on one syllable. Tap each to hear it:'), ...fives] : []),
+    head('What gives a word its tone'),
+    text('Three things, all in the spelling: the class of the consonant it starts with, a tone mark if it has one, and, with no mark, whether the syllable is live or dead.'),
+    head('1. The consonant’s class'), classes,
+    text('Every consonant is mid, high or low class. The names are only names: a low-class letter isn’t said low.'),
+    head('2. The tone marks'), marks,
+    text('A mark sits over the consonant and decides the tone on its own, by the class. ไม้ตรี and ไม้จัตวา go on mid-class letters only.'),
+    ...(ld ? [head('3. Live or dead'), ...paras(ld), sub('Live'), ending('live'), sub('Dead'), ending('dead')] : []),
+    head('The chart: class, then mark or ending'), table,
+    text('Two to know first: a high-class letter with no mark rises (ขา, สี, หู), and a dead syllable on a mid- or high-class letter is low (กัด, ขับ).'),
+    text('On a low-class letter a mark gives the tone one step higher than on a mid-class one: with ◌่ it’s falling, not low; with ◌้ high, not falling. So ไม่ is falling and ไม้ high, while ป่า is low and ป้า falling.'),
+    ...(lead ? [head('ห and อ in front'), ...paras(lead), pairs,
+      sub('อ in front of ย, four words:'), chips(TONE_LEAD_FOUR.map((t) => card('script-leading', t)).filter(Boolean).map((c) => chip(c))),
+      sub('A letter lending its class to the next syllable:'), chips(TONE_LEAD_TWO.map((t) => card('script-leading', t)).filter(Boolean).map((c) => chip(c)))] : []),
+  );
 }
 
 // ---------- Tones, a page of its own (2026-12-14) ----------
 // The user's call: tones weren't well served as the Alphabet's third set ("move the tone symbols into the
 // Alphabet/Symbols page, remove the Tones section from Alphabet and create a dedicated tones section";
 // then "More after alphabet, might as well do listen now, both": the marks on this page too). Its switch,
-// Learn | Cards | Read | Listen. Learn is the Alphabet's old Tones page (renderTonesPage) and the topics
-// that go further. Cards is the Flashcards page with the tone cards (setView('flashcards', { section:
+// Learn | Cards | Read | Listen. Learn is a lesson on one page (renderTonesPage: the Alphabet's old Tones
+// page, then with the Thai Script topics' teaching on it too). Cards is the Flashcards page with the tone cards (setView('flashcards', { section:
 // 'tones' })), as Classifiers' is, Browse only (sectionHasMode). Read and Listen are quizzes in one frame (below).
 // Cards was called Read at first, with no quiz; the user, the same day: "I don't think copying the
 // flashcards to Read is the best way to handle this. some kind of quiz, or a few different kinds of quiz
@@ -4450,7 +4513,6 @@ function renderTones() {
   els.tonesQuiz.hidden = page === 'learn';
   if (page === 'learn') {
     if (!els.alphaTones.childElementCount) renderTonesPage();
-    renderToneTopics();
     return;
   }
   const mode = toneQuizMode(page);
@@ -4468,33 +4530,6 @@ function renderTones() {
     renderToneQuiz();
     if (quiz.picked === null) sayToneQuestion(); // back on a question not yet answered
   }
-}
-
-// Under the chart: the Thai Script topics on tones, each a row to its List in Words (the topics stay
-// there; this page points to them). One that's hidden (Settings → Topics) is left out.
-const TONE_TOPICS = [
-  ['script-five-tones', 'How each of the five sounds'],
-  ['script-live-dead', 'Live and dead syllables, which the rules turn on'],
-  ['script-tone-rules', 'Class, mark and ending: how a spelling gives its tone'],
-  ['script-leading', 'ห or อ in front, lending its class'],
-  ['script-tone-pairs-common', 'Words that differ only by tone, the first of six topics'],
-];
-function renderToneTopics() {
-  const rows = TONE_TOPICS.map(([id, line]) => [state.decks.find((d) => d.id === id), line]).filter(([d]) => d).map(([d, line]) => {
-    const b = clfEl('button', 'deck-row');
-    b.type = 'button';
-    const main = clfEl('span', 'deck-row-main');
-    main.append(clfEl('span', 'deck-row-name', d.name), clfEl('span', 'deck-row-desc', line));
-    b.append(main, Object.assign(clfEl('span', 'deck-row-go', '›'), { ariaHidden: 'true' }));
-    b.title = `Open ${d.name} in ${d.phrases ? 'Phrases' : 'Words'}`;
-    b.addEventListener('click', () => {
-      setView('wordlist', { section: d.phrases ? 'phrases' : 'words' });
-      selectDeck(d.id);
-      window.scrollTo(0, 0);
-    });
-    return b;
-  });
-  els.tonesMore.replaceChildren(...(rows.length ? [Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: 'Go further, in Words' }), ...rows] : []));
 }
 
 // ---- Read and Listen: the quizzes ----

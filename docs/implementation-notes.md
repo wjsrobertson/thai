@@ -11293,3 +11293,31 @@ cards are still on Recognition; no script errors.
 curve on its staff in the tone's colour (`#card-tone`; up to 150 × 84, less on a short screen), named for a
 screen reader. Checked headless at 390 × 664 at Largest: ป่า's back shows the low curve and still fits
 (the back's body 263 of 263); no script errors.
+
+**Then: Learn is a lesson on one page, no links out.** The user: Learn "is the only section that links out
+to the topics. I don't think this is a good user experience. Perhaps we should inline this info". The five
+rows to topics in Words are gone (`TONE_TOPICS`, `renderToneTopics`, `#tones-more`), and `renderTonesPage`
+draws what those topics teach, in order:
+
+- **The five tones:** a row each, not a tile: its curve, its names, how it sounds and a word to hear it in
+  (The Five Tones' cards); the row opens the tone's dialog as the tile did. Then all five on one syllable,
+  twice (คา ข่า ค่า ค้า ขา, ไมล์ ใหม่ ไม่ ไม้ ไหม), a chip a word.
+- **What gives a word its tone**, then the three things, numbered: **the consonant's class** (the 9, 11 and
+  24 letters, in their colours, from the Alphabet's cards), **the tone marks** (the four tiles, as before),
+  **live or dead** (Live & Dead Syllables' `about`, then its examples as chips, each with why: "a short
+  vowel, but a final -n").
+- **The chart**, then the two defaults and the low-class shortcut (from Tone Rules' `about`, reworded; the
+  Thai in them is the topic's).
+- **ห and อ in front:** Leading ห & อ's `about`, its seven pairs (มา → หมา), อ's four words, and the four
+  two-syllable words (`TONE_LEAD_PAIRS`, `TONE_LEAD_FOUR`, `TONE_LEAD_TWO`, looked up by their Thai).
+- A chip says its word; Thai in the text plays on a tap (`noteText`). The text is the topics' own where it
+  could be, so the two don't drift; the topics stay in Words as they were.
+- The page reads from every topic, hidden or not (`toneDeckOf`, over `allDecks`): hiding Thai Script's topics
+  in Settings doesn't empty it.
+- Its classes are `.lesson-…`: `.tone-row`, `.tone-word` and `.tones-hint` are the word dialog's, and the
+  first draft's rows came out in its layout.
+- Tone Pairs has no section: Read's and Listen's Which word are where its sets are used.
+- Checked headless (`tones_page_probe.py`, 390 × 844, 390 × 664 at Largest, 1280 × 800): 5 rows, 4 marks, 17
+  chart cells, 46 chips, 7 headings, no rows to topics; no button under 44 tall, nothing past the right
+  edge, no sideways scroll; a tone's row opens its dialog and Escape returns to the page; no script errors.
+  The page is about 4,500 tall on a phone.
