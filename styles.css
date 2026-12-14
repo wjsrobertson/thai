@@ -2724,6 +2724,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vocab-answers .grade { min-height: 64px; }
 
 /* ---------- Tones (renderTones, 2026-12-14) ---------- */
+.stage[data-section="tones"] .seg-btn[data-order="type"] { display: none; } /* its Cards have no Type: the answer is a tone (the user's call) */
 .tone-switch { display: none; }
 .stage:is([data-view="tones"], [data-section="tones"]) .tone-switch { display: inline-flex; } /* Learn | Read | Listen, its Read the Flashcards page */
 .stage[data-view="tones"] .card-wrap,
@@ -2738,7 +2739,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .stage:is([data-view="tones"], [data-section="tones"]) .deck-button { pointer-events: none; background: transparent; border-color: transparent; }
 .stage:is([data-view="tones"], [data-section="tones"]) .deck-button-chevron { display: none; }
 .tones-page { max-width: var(--page-width); margin: 0 auto; }
-.tones-learn[hidden], .tones-listen[hidden] { display: none; }
+.tones-learn[hidden], .tones-quiz[hidden] { display: none; }
 .tones-hint { margin: 0 0 12px; text-align: left; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.3; }
 /* The topics that go further, rows as the topic picker's (.deck-row), each to its topic in Words. */
 .tones-more { display: flex; flex-direction: column; gap: 2px; max-width: 720px; }
@@ -2747,7 +2748,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tones-more .deck-row-go { color: var(--muted); font-size: 20px; }
 /* Listen: what to pick, the score, the card (a speaker; once answered the word, how it's said, what it
    means and why it has its tone, each line's room kept so nothing moves), the answers, Next. */
-.tones-listen { display: flex; flex-direction: column; gap: 12px; }
+.tones-quiz { display: flex; flex-direction: column; gap: 12px; }
 .tl-modes { display: flex; align-self: center; width: 100%; max-width: 420px; }
 .tl-modes .seg-btn { flex: 1 1 0; min-height: 44px; font-size: calc(15px * var(--fs, 1)); }
 .tl-q { justify-content: center; min-height: 220px; }
@@ -2757,19 +2758,22 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-th { min-height: calc(40px * 1.5 * var(--fs, 1)); font-size: calc(40px * var(--fs, 1)); line-height: 1.5; }
 .tl-th .tl-hidden { color: var(--muted); }
 /* Which word: the answers carry each word's sound and meaning, so the card has only the word and why. */
-.tones-listen[data-mode="word"] :is(#tl-tr, .tl-en) { display: none; }
+.tones-quiz[data-mode="word"] :is(#tl-tr, .tl-en) { display: none; }
+.tl-th .tl-curve { display: block; width: 110px; height: 62px; margin: 0 auto; } /* Read's Which word: the tone asked for */
 .tl-th .tl-tap { cursor: pointer; }
 .tl-en { min-height: calc(16px * 1.4 * var(--fs, 1)); color: var(--ink); font-size: calc(16px * var(--fs, 1)); line-height: 1.4; }
 .tl-why { min-height: calc(14px * 1.35 * 2 * var(--fs, 1)); color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.35; }
 /* The answers on a grid: the five tones in a row; a set's words two to a row, a set of five three. */
 .tl-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 8px; }
-.tl-answers.tl-tones { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tl-answers.tl-tone { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tl-answers:is(.tl-cls, .tl-end) { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* Step by step's class, and live or dead */
+.tl-answers:is(.tl-cls, .tl-end) .learn-pill { font-size: calc(16px * var(--fs, 1)); }
 .tl-answers.tl-many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tl-answers .learn-pill { flex-direction: column; gap: 2px; min-height: 64px; padding: 4px; }
-.tl-answers.tl-tones .learn-pill { font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
+.tl-answers.tl-tone .learn-pill { font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
 .tl-answers .tone-curve { width: 46px; height: 26px; }
 .tl-answers .tl-opt-th { font-size: calc(24px * var(--fs, 1)); line-height: 1.3; }
-.tl-answers .tl-opt-en { overflow: hidden; max-width: 100%; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.tl-answers .tl-opt-en { overflow: hidden; min-height: calc(14px * 1.2 * var(--fs, 1)); max-width: 100%; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 /* Right and wrong are filled (.learn-pill.correct, .wrong): the curve and words take the fill's ink, and a
    ✓ or ✗ in the corner says it too (style guide §5: never by colour alone). Once answered a word still plays on a tap,
    so the set can be compared by ear: the others fade less than .dimmed's, and stay tappable. */
@@ -2778,8 +2782,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-answers .learn-pill:is(.correct, .wrong)::after { position: absolute; top: 3px; right: 6px; font-size: 13px; font-weight: 700; line-height: 1; } /* in the corner: beside the name it wrapped at the largest text */
 .tl-answers .learn-pill.correct::after { content: "✓"; }
 .tl-answers .learn-pill.wrong::after { content: "✗"; }
-.tl-answers.tl-words.locked .learn-pill { pointer-events: auto; }
-.tl-answers.tl-words .learn-pill.dimmed { opacity: .6; pointer-events: auto; }
+.tl-answers.tl-word.locked .learn-pill { pointer-events: auto; }
+.tl-answers.tl-word .learn-pill.dimmed { opacity: .6; pointer-events: auto; }
 #tl-score { height: calc(14px * 1.4 * var(--fs, 1)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, one height: bold or not */
 #tl-score:is(.tl-good, .tl-bad) { font-weight: 600; }
 #tl-score.tl-good { color: var(--good); }

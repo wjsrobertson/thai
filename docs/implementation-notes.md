@@ -11241,5 +11241,36 @@ alphabet, might as well do listen now, both". The Alphabet's Tones set was three
   after an answer, Next ending 18 over the tab bar at 664 in both modes and both sizes, no sideways
   scroll; 1–5 and → ; the Alphabet's four sets, Symbols' two sections, a tone mark's line, dialog, card
   and Write item; Home's panel with both sets of bars; no script errors.
-- **Not done:** the two voices of the design (one voice is recorded); Listen's ✓ sits in the answer's
-  corner, over the end of the rising curve; `check_layout.py` has no check for the page (none asked for).
+
+
+**Then, the same day: Cards, and Read a quiz.** The user, on Read being the Flashcards page: "I don't think
+copying the flashcards to Read is the best way to handle this. some kind of quiz, or a few different kinds
+of quiz might be better. It feels a bit poked in"; then "I feel type for example should not be there",
+"quiz is a drill - also need to be able to browse/recog/recall in some way", "Or maybe we just call that
+section Card and be done with it". Both, so the switch is **Learn | Cards | Read | Listen** (`TONE_PAGES`):
+
+- **Cards** is what Read was above: the Flashcards page with the tone cards, named for what it is, with
+  Browse, Recognition and Recall. **No Type** (`sectionHasMode`; its button hidden by
+  `.stage[data-section="tones"]`): a card's answer is a tone, not a word to type. A saved Type there opens
+  on Browse.
+- **Read** is a quiz in Listen's frame (`#tones-quiz`, `renderToneQuiz`, one `state.toneQuiz` for the page
+  last on), its kinds on the second switch (`TONE_QUIZ_MODES`, `prefs.toneQuizModes` by page):
+  - *Which tone:* the word, which of the five.
+  - *Step by step* (`toneSteps`, from `toneBreakdown`): the consonant's class, then live or dead (not asked
+    under a tone mark, which decides on its own: two steps), then the tone. Each step says what it was
+    ("✗ High class (ห in front makes ม high class), not mid class") and moves on by itself, 0.7 s after a
+    right answer and 1.8 s after a wrong one; what's been found builds up under the word. Right only if
+    every step was ("✗ Mid tone, after a slip" when the tone was right and a step before it wasn't).
+  - *Which word:* a tone (its curve), which of a Tone Pairs set is written with it; the answers are the
+    spellings alone, and show their transliteration once answered.
+  - The word isn't said till it's answered (its sound would give the tone away), so the speaker is hidden
+    till then, its room kept.
+- Read's answers go in the day's log as `tq`, by tone, beside the cards' `tn` and Listen's `tl`. Home's
+  *Read* bars count the cards and the quiz together (`toneRates`).
+- Try next: *Work on the … tone* opens Cards; *Read the tones* opens the Read quiz.
+- Checked headless (`tones_page_probe.py`): Cards' modes are Browse, Recognition, Recall; the switch and
+  the page's name at the same place on all four pages; each Read kind's rows at the same y before and
+  after an answer and through the steps, Next ending 18 over the tab bar at 390 × 664 at Larger and
+  Largest; the three kinds' names fit their switch (118 wide each); 1280 × 800; no script errors.
+- **Not done:** the two voices of the design (one voice is recorded); an answer's ✓ sits in its corner, over
+  the end of the rising curve; `check_layout.py` has no check for the page (none asked for).

@@ -359,11 +359,12 @@
         <button type="button" role="radio" class="seg-btn" data-clf-page="flashcards" aria-checked="false" aria-label="Cards" title="Cards"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button>
         <button type="button" role="radio" class="seg-btn" data-clf-page="quiz" aria-checked="false" aria-label="Quiz" title="Pick the classifier"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
       </div>
-      <!-- Tones' three pages (2026-12-14): the tones, marks and chart; reading a word's tone (the Flashcards
-           page with its cards, section 'tones'); and telling tones by ear (renderToneListen). -->
+      <!-- Tones' four pages (2026-12-14): the tones, marks and chart; its cards (the Flashcards page with
+           them, section 'tones'); and two quizzes, a word's tone from its spelling and by ear (renderToneQuiz). -->
       <div class="segmented tone-switch" role="radiogroup" aria-label="Tones page">
         <button type="button" role="radio" class="seg-btn" data-tone-page="learn" aria-checked="true" aria-label="Learn" title="The five tones, the marks and the chart"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
-        <button type="button" role="radio" class="seg-btn" data-tone-page="read" aria-checked="false" aria-label="Read" title="Tell a word's tone from its spelling"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Read</span></button>
+        <button type="button" role="radio" class="seg-btn" data-tone-page="cards" aria-checked="false" aria-label="Cards" title="Cards: a word's tone from its spelling"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button>
+        <button type="button" role="radio" class="seg-btn" data-tone-page="read" aria-checked="false" aria-label="Read" title="Quiz: a word's tone from its spelling"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /></svg><span class="seg-label">Read</span></button>
         <button type="button" role="radio" class="seg-btn" data-tone-page="listen" aria-checked="false" aria-label="Listen" title="Tell a word's tone by ear"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg><span class="seg-label">Listen</span></button>
       </div>
       <!-- Stories' three pages (2026-12-01, the user's call: "'Read | Listen | Build' … in the same place as
@@ -1181,19 +1182,16 @@
 
     <!-- Tones (renderTones; 2026-12-14, the user's call: out of the Alphabet, where it was a set). Learn: the
          five tones, the marks (Symbols has them too) and the chart, as the Alphabet's Tones page was, then
-         the topics that go further. Read is the Flashcards page with its cards (section 'tones'). Listen:
-         a word is said, unseen; which tone, or which word of a set that differs only by tone. -->
+         the topics that go further. Cards is the Flashcards page with its cards (section 'tones'). Read and
+         Listen are quizzes in one frame (#tones-quiz): a word's tone from its spelling, and by ear. -->
     <section class="tones-page tones-only" id="tones-section" hidden>
       <div class="tones-learn" id="tones-learn">
         <p class="tones-hint">Tap a tone or a mark to learn it, or a syllable in the chart to hear it.</p>
         <div class="alpha-tones" id="alpha-tones"></div> <!-- renderTonesPage -->
         <div class="tones-more" id="tones-more"></div> <!-- the topics in Words (renderToneTopics) -->
       </div>
-      <div class="tones-listen" id="tones-listen" hidden>
-        <div class="segmented tl-modes" role="radiogroup" aria-label="What to pick">
-          <button type="button" role="radio" class="seg-btn" data-tl-mode="tone" aria-checked="true">Which tone</button>
-          <button type="button" role="radio" class="seg-btn" data-tl-mode="word" aria-checked="false">Which word</button>
-        </div>
+      <div class="tones-quiz" id="tones-quiz" hidden>
+        <div class="segmented tl-modes" id="tl-modes" role="radiogroup"></div> <!-- the quiz's kinds (renderTones) -->
         <p class="clf-count" id="tl-score" role="status"></p>
         <div class="clf-q tl-q" id="tl-q">
           <!-- The speaker keeps its place: the word, a ? till it's answered, is centred beside it. -->

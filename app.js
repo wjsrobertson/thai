@@ -65,9 +65,9 @@ const els = {
   tonesSection: document.getElementById('tones-section'),
   tonesLearn: document.getElementById('tones-learn'),
   tonesMore: document.getElementById('tones-more'),
-  tonesListen: document.getElementById('tones-listen'),
+  tonesQuiz: document.getElementById('tones-quiz'),
   tonePageButtons: [...document.querySelectorAll('[data-tone-page]')],
-  tlModeButtons: [...document.querySelectorAll('[data-tl-mode]')],
+  tlModes: document.getElementById('tl-modes'),
   tlScore: document.getElementById('tl-score'),
   tlPlay: document.getElementById('tl-play'),
   tlTh: document.getElementById('tl-th'),
@@ -479,7 +479,7 @@ const state = {
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
   clfReading: { active: false, token: 0, thai: null }, // its List's Read all (readAllClf)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
-  toneQuiz: null,           // Tones' Listen (nextToneQuestion)
+  toneQuiz: null,           // Tones' Read or Listen, the one last on (nextToneQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
   vocabStoryShowDone: false, // the stories already sorted shown too (store.storyChoices)
@@ -552,8 +552,8 @@ const SETTINGS_MIGRATIONS = [
   ['thai-speed-0.7', (s) => (s.thaiSpeed === 1 ? { thaiSpeed: 0.7 } : null)],
   ['text-size-larger', (s) => (s.textSize === 0 ? { textSize: 1 } : null)],
   // Tones left the Alphabet for a page of its own (2026-12-14, the user's call), its marks in Symbols: an
-  // Alphabet left on Tones opens on Symbols, and Tones' Read keeps the mode and direction its cards had
-  // there. Only this device's prefs; no setting changes.
+  // Alphabet left on Tones opens on Symbols, and Tones' Cards keep the mode and direction they had there.
+  // Only this device's prefs; no setting changes.
   ['tones-own-page', (s, store) => {
     const p = store.prefs;
     if (p?.alphaSet === 'tones') store.prefs = { ...p, alphaSet: 'symbols', toneOrderMode: p.alphaOrderMode, toneDirection: p.alphaDirection };
@@ -757,7 +757,8 @@ function endOfStudyDay(ts = Date.now()) {
 // qc/qcok Time's and Classifiers' quiz answers and those right, wr/wrok Write's checks (wa, w and
 // one wok for the two of them till 2026-12-13: dayAway, dayWrite), sr stories read,
 // t seconds by part ({ cards, vocab, stories, quiz, write, other }), tn the Tones flashcards' answers by
-// tone and those right ({ low, lowok, … }, from 2026-12-13), tl the same for Tones' Listen (by ear, from 2026-12-14).
+// tone and those right ({ low, lowok, … }, from 2026-12-13), tq and tl the same for Tones' Read and Listen quizzes
+// (from 2026-12-14).
 function dayLog(store, now = Date.now()) {
   store.daily ||= {};
   const key = dayKey(now);
@@ -1748,7 +1749,7 @@ function loadCards() {
     state.cards = mergeProgressIntoCards(alphaScope().cards);
     return;
   }
-  if (state.section === 'tones') { // Tones' Read: its syllables and words, every one
+  if (state.section === 'tones') { // Tones' Cards: its syllables and words, every one
     state.cards = mergeProgressIntoCards(tonesScope().cards);
     return;
   }
@@ -2731,8 +2732,9 @@ const ALPHA_SETS = {
   digits: { label: 'Digits', topics: ['numbers-thai-numerals'], has: (c) => /^[๐-๙]/.test(c.thai) && !/^[๐-๙] [๐-๙]/.test(c.thai),
     hint: 'Tap a digit or number to hear it. Hold it for its details.' },
 };
-// Tones' Read (the Tones page, 2026-12-14; the Alphabet's third set till then): a scope built as the sets'
-// are, its cards still keyed abc:tones:… (cardKey), so their progress came with them.
+// The tone words (the Alphabet's third set till 2026-12-14): a scope built as the sets' are, for Tones'
+// Cards, and the words its quizzes ask (pickToneWord). Their cards are still keyed abc:tones:… (cardKey),
+// so their progress came with them.
 const TONES_SET = { label: 'Tones', topics: ['script-read-tone'] };
 const isToneMark = (thai) => /^[◌อ][่้๊๋]$/.test(thai); // a tone mark's card, or its Write item on the faint อ
 // The sets drawn as plain tiles (renderGlyphGrid). Which can be written From memory: TRACE_ONLY_SETS.
@@ -2787,13 +2789,16 @@ const alphaScope = () => {
 };
 const tonesScope = () => { addToneDrill(); return alphaSets.tones; };
 const onAlphabet = () => state.view === 'alphabet' || state.section === 'alphabet';
-const onTones = () => state.view === 'tones' || state.section === 'tones'; // its pages, and its Read on Flashcards
+const onTones = () => state.view === 'tones' || state.section === 'tones'; // its pages, and its Cards on Flashcards
 // The sections with cards of their own on Flashcards, not a kind's (Words, Phrases, Stories): the
 // Alphabet's (2026-10-14), and Classifiers' (2026-11-29, the user's call: Flashcards "the same layout
 // and features as Alphabet/Words/Phrases", its cards Words' Grammar → Classifiers cards, progress shared).
-const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones']); // Tones' Read since 2026-12-14
+const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones']); // Tones' Cards since 2026-12-14
 const ownSection = (s = state.section) => OWN_SECTIONS.has(s);
 const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'], tones: ['toneOrderMode', 'toneDirection'] };
+// Tones' Cards have no Type (2026-12-14, the user: "I feel type for example should not be there": a card's
+// answer is a tone, not a word to type). Its button is hidden there (styles.css).
+const sectionHasMode = (section, mode) => !(section === 'tones' && mode === 'type');
 
 function buildAlphabet() {
   for (const [set, def] of Object.entries({ ...ALPHA_SETS, tones: TONES_SET })) {
@@ -4393,18 +4398,25 @@ function renderTonesPage() {
 // The user's call: tones weren't well served as the Alphabet's third set ("move the tone symbols into the
 // Alphabet/Symbols page, remove the Tones section from Alphabet and create a dedicated tones section";
 // then "More after alphabet, might as well do listen now, both": the marks on this page too). Its switch,
-// Learn | Read | Listen: Learn is the Alphabet's old Tones page (renderTonesPage) and the topics that go
-// further; Read is the Flashcards page with its cards (setView('flashcards', { section: 'tones' })), as
-// Classifiers' is; Listen is below.
-const tonePage = () => { const p = getPreferences().tonePage; return p === 'read' || p === 'listen' ? p : 'learn'; };
+// Learn | Cards | Read | Listen. Learn is the Alphabet's old Tones page (renderTonesPage) and the topics
+// that go further. Cards is the Flashcards page with the tone cards (setView('flashcards', { section:
+// 'tones' })), as Classifiers' is, without Type. Read and Listen are quizzes in one frame (below).
+// Cards was called Read at first, with no quiz; the user, the same day: "I don't think copying the
+// flashcards to Read is the best way to handle this. some kind of quiz, or a few different kinds of quiz
+// might be better", then "quiz is a drill - also need to be able to browse/recog/recall in some way", "Or
+// maybe we just call that section Card": so both, the cards named for what they are.
+const TONE_PAGES = ['learn', 'cards', 'read', 'listen'];
+const tonePage = () => (TONE_PAGES.includes(getPreferences().tonePage) ? getPreferences().tonePage : 'learn');
 const toneOnCards = () => state.view === 'flashcards' && state.section === 'tones';
 function paintToneSwitch() {
-  const page = toneOnCards() ? 'read' : tonePage() === 'listen' ? 'listen' : 'learn';
+  // Cards is the Flashcards page; on Tones' own page with Cards last used, Learn.
+  const page = toneOnCards() ? 'cards' : tonePage() === 'cards' ? 'learn' : tonePage();
   els.tonePageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tonePage === page)));
 }
 function goTonePage(page) {
   setPreferences({ tonePage: page });
-  if (page === 'read') {
+  clearTimeout(toneStepTimer);
+  if (page === 'cards') {
     if (!toneOnCards()) setView('flashcards', { section: 'tones' });
   } else if (state.view !== 'tones') setView('tones');
   else {
@@ -4412,24 +4424,32 @@ function goTonePage(page) {
     renderTones();
   }
   paintToneSwitch();
-  window.scrollTo(0, 0); // Learn scrolls; Listen and Read fit the screen
+  window.scrollTo(0, 0); // Learn scrolls; the others fit the screen
 }
 
 function renderTones() {
-  const listen = tonePage() === 'listen'; // Read is Flashcards': here with it last used, Learn
-  els.tonesLearn.hidden = listen;
-  els.tonesListen.hidden = !listen;
-  if (!listen) {
+  const page = tonePage() === 'cards' ? 'learn' : tonePage(); // Cards is Flashcards': here with it last used, Learn
+  els.tonesLearn.hidden = page !== 'learn';
+  els.tonesQuiz.hidden = page === 'learn';
+  if (page === 'learn') {
     if (!els.alphaTones.childElementCount) renderTonesPage();
     renderToneTopics();
     return;
   }
-  const mode = toneListenMode();
-  els.tlModeButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tlMode === mode)));
-  if (state.toneQuiz?.mode !== mode || !state.toneQuiz.q) nextToneQuestion();
+  const mode = toneQuizMode(page);
+  els.tlModes.setAttribute('aria-label', page === 'read' ? 'Read: what to work out' : 'Listen: what to pick');
+  els.tlModes.replaceChildren(...TONE_QUIZ_MODES[page].map(([id, label, title]) => {
+    const b = Object.assign(clfEl('button', 'seg-btn', label), { type: 'button', title });
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(id === mode));
+    b.addEventListener('click', () => setToneQuizMode(page, id));
+    return b;
+  }));
+  const quiz = state.toneQuiz;
+  if (quiz?.page !== page || quiz.mode !== mode || !quiz.q || quiz.stepPicked != null) nextToneQuestion();
   else {
-    renderToneListen();
-    if (state.toneQuiz.picked === null) sayToneQuestion(); // back on a question not yet answered
+    renderToneQuiz();
+    if (quiz.picked === null) sayToneQuestion(); // back on a question not yet answered
   }
 }
 
@@ -4460,41 +4480,59 @@ function renderToneTopics() {
   els.tonesMore.replaceChildren(...(rows.length ? [Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: 'Go further, in Words' }), ...rows] : []));
 }
 
-// ---- Listen (the tone trainer of docs/review-design.md §5, built 2026-12-14) ----
-// A word is said and not shown. Which tone: one of the five (the one-syllable words of Read, the most
-// used of each tone, so the five come equally often). Which word: one of a Tone Pairs set, the words
-// that differ only by tone (their cards' `partners`), each with its meaning. Answered, the word shows
-// with how it's said, what it means and why it has its tone, and is said again; in Which word a tap on
-// any answer then says that word, to compare them. Next, not a timer: listening again takes as long as
-// it takes. A miss comes back three questions on. Its own score, not the cards' (no FSRS): the day's log
-// keeps each tone's answers (tl), for Home's Tones panel.
-const TONE_EAR_EACH = 120; // each tone's most-used words in play
-const toneListenMode = () => (getPreferences().toneListen === 'word' ? 'word' : 'tone');
-function setToneListenMode(mode) {
-  if (mode === toneListenMode()) return;
-  setPreferences({ toneListen: mode });
+// ---- Read and Listen: the quizzes ----
+// One frame: what to work out (a switch), a line that asks and then says how it went, a card, the
+// answers, Next. Next, not a timer: looking or listening again takes as long as it takes. A miss comes
+// back three questions on. Their own score, not the cards' (no FSRS): the day's log keeps each tone's
+// answers and those right, Read's in tq and Listen's in tl, for Home's Tones panel.
+//
+// Read, a word's tone from its spelling (the words are the ones the rules give: addToneDrill):
+//   tone   the word; which of the five.
+//   steps  the rule, a step at a time: the consonant's class, live or dead (not asked under a tone mark,
+//          which decides on its own), then the tone. Right only if every step was.
+//   word   a tone; which of a Tone Pairs set is written with it.
+// Listen, by ear (the tone trainer of docs/review-design.md §5): the word is said and not shown.
+//   tone   which of the five (words with a recording).
+//   word   which of a Tone Pairs set was said, each with its meaning.
+// Answered, the word shows in its tone's colour (a tap opens its dialog) with how it's said, what it
+// means and why it has its tone, and is said. In the word kinds the answers then show each word's
+// transliteration, and a tap says that word, to compare them.
+const TONE_QUIZ_MODES = {
+  read: [['tone', 'Which tone', 'A word: which tone is it written with?'], ['steps', 'Step by step', 'The rule a step at a time: class, live or dead, tone'], ['word', 'Which word', 'A tone: which word is written with it?']],
+  listen: [['tone', 'Which tone', 'A word is said: which tone?'], ['word', 'Which word', 'A word is said: which of a set that differs only by tone?']],
+};
+const TONE_QUIZ_EACH = 120; // each tone's most-used words in play
+const toneQuizMode = (page) => {
+  const saved = getPreferences().toneQuizModes?.[page];
+  return TONE_QUIZ_MODES[page].some(([id]) => id === saved) ? saved : 'tone';
+};
+function setToneQuizMode(page, mode) {
+  if (mode === toneQuizMode(page)) return;
+  setPreferences({ toneQuizModes: { ...getPreferences().toneQuizModes, [page]: mode } });
   stopAudio();
+  clearTimeout(toneStepTimer);
   renderTones();
 }
 // A word with a clip to play (the recorded voice), or any when the device's own voice says them.
 const toneHearable = (c) => getSettings().audioSource !== 'samples' || !!sampleUrl(cardSay(c), 'th');
 
+// A word of a tone picked first, so the five come equally often; rarely one tone three times running.
+// Listen's must have a recording.
 function pickToneWord(quiz) {
   const by = Object.fromEntries(TONE_ORDER.map((t) => [t, []]));
   for (const c of tonesScope().cards) {
     const list = by[toneOfTranslit(c.translit)];
-    if (list.length < TONE_EAR_EACH && toneHearable(c)) list.push(c);
+    if (list.length < TONE_QUIZ_EACH && (quiz.page === 'read' || toneHearable(c))) list.push(c);
   }
   let tones = TONE_ORDER.filter((t) => by[t].length);
-  // Rarely one tone three times running, as Read (spreadTones).
   const [a, b] = quiz.heard.slice(-2);
   if (a && a === b && tones.length > 1 && Math.random() >= 0.1) tones = tones.filter((t) => t !== a);
   if (!tones.length) return null;
   const tone = tones[Math.floor(Math.random() * tones.length)];
   const pool = by[tone].filter((c) => c.thai !== quiz.last);
   const c = (pool.length ? pool : by[tone])[Math.floor(Math.random() * (pool.length || by[tone].length))];
-  // The word's own card (Read's is made from it, "mid tone — to come": addToneDrill), for its meaning
-  // and its dialog; Read the Tone's 25 may have none, and show as they are without the tone.
+  // The word's own card (the drill's is made from it, "mid tone — to come": addToneDrill), for its
+  // meaning and its dialog; Read the Tone's 25 may have none, and show as they are without the tone.
   const english = c.english.split(' — ').slice(1).join(' — ') || c.english;
   const own = state.cardIndex.get(`${c.thai}::${english}`)?.card;
   return { card: own && !own.alpha ? own : { ...(vocabIndex().get(c.thai)?.cards[0]?.card || c), english }, say: cardSay(c), tone };
@@ -4518,7 +4556,7 @@ function toneSets() {
   return out;
 }
 function pickToneSet(quiz) {
-  const sets = toneSets().map((set) => set.filter(toneHearable)).filter((set) => set.length > 1);
+  const sets = toneSets().map((set) => (quiz.page === 'read' ? set : set.filter(toneHearable))).filter((set) => set.length > 1);
   if (!sets.length) return null;
   const fresh = sets.filter((set) => !set.some((c) => c.thai === quiz.last));
   const set = (fresh.length ? fresh : sets)[Math.floor(Math.random() * (fresh.length || sets.length))];
@@ -4526,24 +4564,42 @@ function pickToneSet(quiz) {
   return { card, say: cardSay(card), tone: toneOfTranslit(card.translit), set };
 }
 
-// The question's word, unless the page was just arrived at from another tab (arrivingQuiet: the
-// speaker is there to tap).
-function sayToneQuestion() {
-  const q = state.toneQuiz?.q;
-  if (q && !arrivingQuiet()) speak(q.say);
+// Step by step's steps for a word, from the rules' reading of it (toneBreakdown).
+const TONE_STEP_ENDS = [['live', 'Live'], ['deadShort', 'Dead, short'], ['deadLong', 'Dead, long']];
+function toneSteps(q) {
+  const s = toneBreakdown(q.card.thai, q.card.translit)?.[0];
+  if (!s) return [{ ask: 'Which tone is it?', options: TONE_ORDER, answer: q.tone, kind: 'tone' }];
+  const cls = `${cap(CLASS_NAMES[s.cls])} class${s.clsWhy ? ` (${s.clsWhy})` : ''}`;
+  return [
+    { ask: 'Which class is its consonant?', options: CHART_CLASSES, answer: s.cls, kind: 'cls', fact: cls },
+    ...(s.mark ? [] : [{ ask: 'Live or dead?', options: TONE_STEP_ENDS.map(([id]) => id), answer: s.column, kind: 'end', fact: TONE_STEP_ENDS.find(([id]) => id === s.column)[1].toLowerCase() }]),
+    { ask: s.mark ? `With ${MARK_NAMES[s.mark]}, which tone?` : 'So which tone?', options: TONE_ORDER, answer: s.tone, kind: 'tone' },
+  ];
 }
 
+// Listen's word is said, unless the page was just arrived at from another tab (arrivingQuiet: the
+// speaker is there to tap). Read's is said only once it's answered.
+function sayToneQuestion() {
+  const quiz = state.toneQuiz;
+  if (quiz?.q && quiz.page === 'listen' && !arrivingQuiet()) speak(quiz.q.say);
+}
+
+let toneStepTimer = 0; // Step by step: on to the next step
 function nextToneQuestion() {
-  const mode = toneListenMode();
-  const quiz = state.toneQuiz?.mode === mode ? state.toneQuiz : { mode, seq: 0, comebacks: [], right: 0, asked: 0, heard: [], last: null };
+  const page = tonePage() === 'listen' ? 'listen' : 'read';
+  const mode = toneQuizMode(page);
+  clearTimeout(toneStepTimer);
+  const quiz = state.toneQuiz?.page === page && state.toneQuiz.mode === mode ? state.toneQuiz
+    : { page, mode, seq: 0, comebacks: [], right: 0, asked: 0, heard: [], last: null };
   state.toneQuiz = quiz;
   quiz.seq += 1;
   quiz.comebacks.forEach((c) => { c.in -= 1; });
   const back = quiz.comebacks.findIndex((c) => c.in <= 0);
   const q = back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : mode === 'word' ? pickToneSet(quiz) : pickToneWord(quiz);
-  Object.assign(quiz, { q, options: !q ? [] : mode === 'word' ? shuffled(q.set) : TONE_ORDER, picked: null, wasRight: false, last: q?.card.thai || null });
+  const steps = !q ? [] : mode === 'steps' ? toneSteps(q) : [{ options: mode === 'word' ? shuffled(q.set) : TONE_ORDER, kind: mode }];
+  Object.assign(quiz, { q, steps, step: 0, stepPicked: null, slipped: false, picked: null, wasRight: false, last: q?.card.thai || null });
   if (q) quiz.heard = [...quiz.heard.slice(-1), q.tone];
-  renderToneListen();
+  renderToneQuiz();
   sayToneQuestion();
 }
 
@@ -4554,55 +4610,88 @@ function toneWhy(card, tone) {
   return syl?.length === 1 && !syl[0].exception ? toneReason(syl[0]) : `${cap(tone)} tone.`;
 }
 
-function renderToneListen() {
+// Whether an answer is right at this step: a tone, a class or an ending by its id; a word by its sound
+// (Listen: two said alike, ไม่ and ไหม้, are both right) or its tone (Read).
+function toneOptionRight(quiz, o) {
+  const step = quiz.steps[quiz.step];
+  if (step.kind !== 'word') return o === (step.answer ?? quiz.q.tone);
+  return quiz.page === 'listen' ? o.translit === quiz.q.card.translit : toneOfTranslit(o.translit) === quiz.q.tone;
+}
+
+function renderToneQuiz() {
   const quiz = state.toneQuiz;
-  const { q, options, picked, mode } = quiz;
+  const { q, picked, mode, page } = quiz;
   const answered = picked !== null;
+  const step = quiz.steps[quiz.step];
+  const shown = answered ? picked : quiz.stepPicked; // the answer picked at this step, or null
   const tally = quiz.asked ? ` · ${fmtCount(quiz.right)} of ${fmtCount(quiz.asked)} right` : '';
   els.tlScore.className = `clf-count${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : ''}`;
-  els.tlPlay.hidden = !q;
-  els.tonesListen.dataset.mode = mode; // Which word's card: the word and why only (styles.css)
   els.tlNext.disabled = !answered;
-  els.tlAnswers.className = `learn-pills tl-answers ${mode === 'word' ? 'tl-words' : 'tl-tones'}${mode === 'word' && options.length > 4 ? ' tl-many' : ''}${answered ? ' locked' : ''}`;
-  if (!q) { // nothing to play: the Tone Pairs topics hidden, or no recordings yet (offline, the first time)
+  els.tonesQuiz.dataset.mode = mode; // the word kinds' card: no transliteration or meaning (styles.css)
+  const wordCard = mode !== 'word' || page === 'listen'; // the card holds a word; Read's Which word, a tone
+  // The speaker: Listen's always; Read's once the word's been answered (its sound would give it away).
+  els.tlPlay.style.visibility = q && wordCard && (page === 'listen' || answered) ? '' : 'hidden';
+  if (!q) { // nothing to ask: the Tone Pairs topics hidden, or no recordings yet (offline, the first time)
     els.tlScore.textContent = '';
     els.tlTh.replaceChildren();
     els.tlTr.textContent = '';
-    els.tlEn.textContent = mode === 'word' ? 'No tone pairs to hear.' : 'No words to hear.';
+    els.tlEn.textContent = mode === 'word' ? 'No tone pairs here.' : 'No words here.';
     els.tlWhy.textContent = mode === 'word' ? 'The Tone Pairs topics are hidden (Settings → Topics), or their recordings haven’t loaded.' : 'Their recordings haven’t loaded.';
     els.tlAnswers.replaceChildren();
     return;
   }
-  els.tlScore.textContent = (answered ? `${quiz.wasRight ? '✓' : '✗'} ${cap(q.tone)} tone${!quiz.wasRight && mode === 'tone' ? `, not ${options[picked]}` : ''}`
-    : mode === 'word' ? 'Which word did you hear?' : 'Which tone did you hear?') + tally;
+  const ask = step.ask || (page === 'listen' ? (mode === 'word' ? 'Which word did you hear?' : 'Which tone did you hear?')
+    : mode === 'word' ? `Which word has a ${q.tone} tone?` : 'Which tone is it?');
+  const said = (o) => (step.kind === 'tone' ? o : step.kind === 'cls' ? `${CLASS_NAMES[o]} class` : TONE_STEP_ENDS.find(([id]) => id === o)[1].toLowerCase());
+  els.tlScore.textContent = (answered
+    ? `${quiz.wasRight ? '✓' : '✗'} ${cap(q.tone)} tone${step.kind === 'tone' && step.options[picked] !== q.tone ? `, not ${step.options[picked]}`
+      : !quiz.wasRight && quiz.steps.length > 1 ? ', after a slip' : ''}` // Step by step: the tone right, a step before it not
+    : shown != null ? (toneOptionRight(quiz, step.options[shown]) ? `✓ ${cap(step.fact)}` : `✗ ${cap(step.fact)}, not ${said(step.options[shown])}`)
+    : quiz.steps.length > 1 ? `${quiz.step + 1} of ${quiz.steps.length}: ${ask}` : ask) + tally;
   els.tlPlay.dataset.say = q.say;
   els.tlPlay.classList.toggle('playing', sayingNow(q.say));
-  if (answered) {
-    const w = clfThai('span', `tl-tap tone-${q.tone}`, q.card.thai); // the word, in its tone's colour: it opens its dialog
-    w.tabIndex = 0;
-    w.setAttribute('role', 'button');
-    w.title = `Open ${q.card.thai}`;
-    w.addEventListener('click', () => showWordPop(w, q.card));
-    w.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); showWordPop(w, q.card); } });
+  if (!wordCard) { // Read's Which word: the tone asked for, its curve and name
+    const curve = toneCurve(q.tone);
+    curve.classList.add('tl-curve', `tone-${q.tone}`);
+    els.tlTh.replaceChildren(curve);
+  } else if (page === 'read' || answered) {
+    // The word: Read's from the start; in its tone's colour once answered, when a tap opens its dialog.
+    const w = clfThai('span', answered ? `tl-tap tone-${q.tone}` : '', q.card.thai);
+    if (answered) {
+      w.tabIndex = 0;
+      w.setAttribute('role', 'button');
+      w.title = `Open ${q.card.thai}`;
+      w.addEventListener('click', () => showWordPop(w, q.card));
+      w.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); showWordPop(w, q.card); } });
+    }
     els.tlTh.replaceChildren(w);
-  } else els.tlTh.replaceChildren(Object.assign(clfEl('span', 'tl-hidden', '?'), { ariaHidden: 'true' })); // the word, not yet shown
+  } else els.tlTh.replaceChildren(Object.assign(clfEl('span', 'tl-hidden', '?'), { ariaHidden: 'true' })); // Listen's word, not yet shown
   els.tlTr.textContent = answered ? q.card.translit : '';
   els.tlEn.textContent = answered ? q.card.english : '';
-  els.tlWhy.textContent = answered ? toneWhy(q.card, q.tone) : 'Tap the speaker to hear it again.';
-  els.tlAnswers.replaceChildren(...options.map((o, i) => {
+  // Under it: why, once answered; till then what the steps have found, or how to hear it again.
+  const found = quiz.steps.slice(0, quiz.step + (shown != null ? 1 : 0)).map((x) => x.fact).filter(Boolean);
+  els.tlWhy.textContent = answered ? (wordCard ? toneWhy(q.card, q.tone) : `${cap(q.tone)} tone, ${TONE_THAI[q.tone]}.`)
+    : found.length ? `${cap(found.join(', '))}.` : page === 'listen' ? 'Tap the speaker to hear it again.' : '';
+  const locked = shown != null;
+  els.tlAnswers.className = `learn-pills tl-answers tl-${step.kind}${step.kind === 'word' && step.options.length > 4 ? ' tl-many' : ''}${locked ? ' locked' : ''}`;
+  els.tlAnswers.replaceChildren(...step.options.map((o, i) => {
     const b = clfEl('button', 'learn-pill');
     b.type = 'button';
-    const right = mode === 'word' ? o.translit === q.card.translit : o === q.tone; // two words said alike (ไม่, ไหม้) are both right
-    if (mode === 'word') {
-      b.append(clfThai('span', 'tl-opt-th', o.thai), clfEl('span', 'tl-opt-en', answered ? `${o.translit} · ${o.english}` : o.english));
-      b.title = answered ? `Hear ${o.thai} (${i + 1})` : `${o.english} (${i + 1})`;
-    } else {
+    if (step.kind === 'word') {
+      // Listen's answers have each word's meaning; Read's only the spelling, which is the question.
+      const under = locked ? (page === 'listen' ? `${o.translit} · ${o.english}` : o.translit) : page === 'listen' ? o.english : '';
+      b.append(clfThai('span', 'tl-opt-th', o.thai), clfEl('span', 'tl-opt-en', under));
+      b.title = locked ? `Hear ${o.thai} (${i + 1})` : `${page === 'listen' ? o.english : o.thai} (${i + 1})`;
+    } else if (step.kind === 'tone') {
       const curve = toneCurve(o, { staff: false });
       curve.classList.add(`tone-${o}`);
       b.append(curve, clfEl('b', `tone-${o}`, cap(o)));
       b.title = `${cap(o)} tone (${i + 1})`;
+    } else {
+      b.append(clfEl('b', step.kind === 'cls' ? `cls-${CLASS_NAMES[o]}` : '', step.kind === 'cls' ? cap(CLASS_NAMES[o]) : TONE_STEP_ENDS.find(([id]) => id === o)[1]));
+      b.title = `${cap(said(o))} (${i + 1})`;
     }
-    if (answered) b.classList.add(right ? 'correct' : i === picked ? 'wrong' : 'dimmed');
+    if (locked) b.classList.add(toneOptionRight(quiz, o) ? 'correct' : i === shown ? 'wrong' : 'dimmed');
     b.addEventListener('click', () => answerTone(i));
     return b;
   }));
@@ -4610,33 +4699,48 @@ function renderToneListen() {
 
 function answerTone(i) {
   const quiz = state.toneQuiz;
-  const o = quiz?.options[i];
-  if (!quiz?.q || o == null) return;
-  if (quiz.picked !== null) { // answered: in Which word, an answer's word, to compare by ear
-    if (quiz.mode === 'word') speak(cardSay(o));
+  const step = quiz?.steps[quiz.step];
+  const o = step?.options[i];
+  if (!quiz?.q || o == null || quiz.stepPicked != null) return;
+  if (quiz.picked !== null) { // answered: in the word kinds, an answer's word, to compare them
+    if (step.kind === 'word') speak(cardSay(o));
     return;
   }
-  const right = quiz.mode === 'word' ? o.translit === quiz.q.card.translit : o === quiz.q.tone;
-  Object.assign(quiz, { picked: i, wasRight: right, asked: quiz.asked + 1, right: quiz.right + (right ? 1 : 0) });
-  if (!right && !quiz.comebacks.some((c) => c.q.card.thai === quiz.q.card.thai)) quiz.comebacks.push({ q: quiz.q, in: 3 });
-  // Each tone's answers by ear and those right, by day (Home's Tones panel), as Read's tn.
+  const right = toneOptionRight(quiz, o);
+  if (!right) quiz.slipped = true;
+  if (quiz.step < quiz.steps.length - 1) { // Step by step: what it was, then the next step (longer after a miss)
+    quiz.stepPicked = i;
+    renderToneQuiz();
+    const seq = quiz.seq;
+    toneStepTimer = setTimeout(() => {
+      if (state.toneQuiz !== quiz || quiz.seq !== seq || state.view !== 'tones') return;
+      Object.assign(quiz, { step: quiz.step + 1, stepPicked: null });
+      renderToneQuiz();
+    }, right ? 700 : 1800);
+    return;
+  }
+  const allRight = !quiz.slipped;
+  Object.assign(quiz, { picked: i, wasRight: allRight, asked: quiz.asked + 1, right: quiz.right + (allRight ? 1 : 0) });
+  if (!allRight && !quiz.comebacks.some((c) => c.q.card.thai === quiz.q.card.thai)) quiz.comebacks.push({ q: quiz.q, in: 3 });
+  // Each tone's answers and those right, by day (Home's Tones panel): Read's tq, Listen's tl.
   const store = loadStore();
-  const day = dayLog(store);
-  day.tl ||= {};
-  day.tl[quiz.q.tone] = (day.tl[quiz.q.tone] || 0) + 1;
-  if (right) day.tl[`${quiz.q.tone}ok`] = (day.tl[`${quiz.q.tone}ok`] || 0) + 1;
+  const log = (dayLog(store)[quiz.page === 'listen' ? 'tl' : 'tq'] ||= {});
+  log[quiz.q.tone] = (log[quiz.q.tone] || 0) + 1;
+  if (allRight) log[`${quiz.q.tone}ok`] = (log[`${quiz.q.tone}ok`] || 0) + 1;
   saveStore(store);
-  renderToneListen();
-  speak(quiz.q.say); // again, now it can be read
+  renderToneQuiz();
+  // Said: Listen's again, now it can be read; Read's for the first time; Which word's, the word with the tone.
+  speak(step.kind === 'word' && quiz.page === 'read' ? cardSay(step.options.find((x) => toneOptionRight(quiz, x))) : quiz.q.say);
 }
 
-// Listen's keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.
+// The quizzes' keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.
 function handleToneKey(e) {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT' || tonePage() !== 'listen' || !state.toneQuiz?.q) return;
+  const quiz = state.toneQuiz;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT' || !['read', 'listen'].includes(tonePage()) || !quiz?.q) return;
   const key = e.key.toLowerCase();
-  const answered = state.toneQuiz.picked !== null;
+  const answered = quiz.picked !== null;
   if (/^[1-5]$/.test(key)) answerTone(+key - 1);
-  else if (key === 'p') speak(state.toneQuiz.q.say);
+  else if (key === 'p' && (quiz.page === 'listen' || answered)) speak(quiz.q.say);
   else if (answered && (key === 'arrowright' || ((key === 'enter' || key === ' ') && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button'))) {
     e.preventDefault();
     nextToneQuestion();
@@ -4826,7 +4930,7 @@ function useSection(section) {
     const p = getPreferences();
     const [mode, dir] = (SECTION_PREFS[section] || ['orderMode', 'direction']).map((k) => p[k]);
     Object.assign(state, {
-      orderMode: ORDER_MODES.includes(mode) ? mode : 'practice',
+      orderMode: ORDER_MODES.includes(mode) && sectionHasMode(section, mode) ? mode : 'practice',
       direction: ['th-en', 'en-th', 'listen'].includes(dir) ? dir : 'th-en',
       cards: [], queue: [], pos: 0, showingBack: false, flashScopeId: null, relearn: new Map(), carry: [], trail: [], ahead: [],
       modeSnap: { practice: null, test: null, type: null }, learnAnswers: new Map(), review: null, reviewOnlySig: '',
@@ -4931,7 +5035,7 @@ function goTo(view) {
   if (STUDY_KINDS.includes(view)) setView(kindPage(view), { section: view });
   else if (view === 'alphabet' && p.alphaPage === 'cards') setView('flashcards', { section: 'alphabet' });
   else if (view === 'classifiers' && p.clfPage === 'flashcards') goClfPage('flashcards'); // the page last on (2026-11-29)
-  else if (view === 'tones' && p.tonePage === 'read') setView('flashcards', { section: 'tones' }); // likewise
+  else if (view === 'tones' && p.tonePage === 'cards') setView('flashcards', { section: 'tones' }); // likewise
   else setView(view);
   if (pageNow() !== from) {
     window.scrollTo(0, 0);
@@ -5505,7 +5609,7 @@ function rebuildCurrentQueue() {
 }
 
 function setOrderMode(mode) {
-  if (!ORDER_MODES.includes(mode) || mode === state.orderMode) return;
+  if (!ORDER_MODES.includes(mode) || mode === state.orderMode || !sectionHasMode(state.section, mode)) return;
   const leaving = state.orderMode;
   if (leaving !== 'review') state.modeSnap[leaving] = snapMode();
   state.orderMode = mode;
@@ -13171,7 +13275,7 @@ function progressPart() {
   if (state.view === 'flashcards') return 'cards';
   if (state.view === 'alphabet' && getPreferences().alphaPage === 'write') return 'write';
   if (state.view === 'typing') return 'write'; // the script by hand, as Write (2026-12-09)
-  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && tonePage() === 'listen')) return 'quiz';
+  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && ['read', 'listen'].includes(tonePage()))) return 'quiz';
   if (state.view === 'reading') return 'stories';
   return 'other';
 }
@@ -13515,7 +13619,7 @@ function trySuggestions(known) {
   const rated = toneRates(items).filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
   if (rated.length > 1 && rated[1].rate - rated[0].rate >= 0.05) add('tone', 'alphabet', 55, {
     title: `Work on the ${rated[0].label.toLowerCase()} tone`, why: `${rated[0].label}: ${Math.round(rated[0].rate * 100)}% right; the next lowest ${Math.round(rated[1].rate * 100)}%.`,
-    label: 'Read the tones', go: () => openTonePage('read'),
+    label: 'Tones cards', go: () => openTonePage('cards'),
   });
   else if (!rated.length && letters.reads) add('tones-start', 'alphabet', 53, {
     title: 'Read the tones', why: 'You can read the letters. Now tell a word’s tone from its spelling.',
@@ -14211,7 +14315,7 @@ function progressAlphabet() {
 
 // Each tone: how often it was named right on the Tones flashcards (its cards' answers, both ways;
 // every wrong answer, not just lapses, since 2026-12-07).
-// Each tone's answers on the Tones flashcards: [{ tone, label, reps, miss, rate, ever, recent }] (rates null
+// Each tone's answers on Tones' Cards and its Read quiz: [{ tone, label, reps, miss, rate, ever, recent }] (rates null
 // with none). `rate` is the last 4 weeks' once there's enough of them (kept by day from 2026-12-13: dayLog's
 // tn), so getting better shows; till then, and always in `ever`, every answer's. `recent`: which it is, the
 // same for all five, so they can be compared.
@@ -14230,8 +14334,15 @@ function toneRates(items = loadStore().items || {}) {
       t.miss += itemMisses(it);
     }
   }
+  // Tones' Read quiz too (2026-12-14: dayLog's tq, beside the cards' tn): every day kept, into reps and miss.
+  for (const { d } of progressDays(400)) {
+    for (const [tone] of TONE_LABELS) {
+      by[tone].reps += d.tq?.[tone] || 0;
+      by[tone].miss += (d.tq?.[tone] || 0) - (d.tq?.[`${tone}ok`] || 0);
+    }
+  }
   const month = progressDays(RATE_DAYS);
-  const sum = (f) => month.reduce((a, { d }) => a + (d.tn?.[f] || 0), 0);
+  const sum = (f) => month.reduce((a, { d }) => a + (d.tn?.[f] || 0) + (d.tq?.[f] || 0), 0);
   const recent = TONE_LABELS.every(([t]) => sum(t) >= TONE_RECENT);
   return TONE_LABELS.map(([tone, label]) => {
     const ever = by[tone].reps ? Math.max(0, 1 - by[tone].miss / by[tone].reps) : null;
@@ -14282,7 +14393,7 @@ function progressTones() {
   if (read) {
     if (listened) p.append(pEl('h3', 'pg-sub', 'Read'));
     p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null),
-      pEl('p', 'pg-note', recent ? 'How often you got each tone right on Tones’ Read in the last 4 weeks. The line marks all time.' : 'How often you got each tone right on Tones’ Read.'));
+      pEl('p', 'pg-note', recent ? 'How often you read each tone right on Tones’ Cards and Read in the last 4 weeks. The line marks all time.' : 'How often you read each tone right on Tones’ Cards and Read.'));
   }
   if (listened) {
     if (read) p.append(pEl('h3', 'pg-sub pg-sub-gap', 'By ear'));
@@ -16583,9 +16694,8 @@ function bindEvents() {
   }
 
   bindWritePad();
-  // Tones: Learn | Read | Listen, and Listen's buttons.
+  // Tones: Learn | Cards | Read | Listen, and the quizzes' buttons.
   els.tonePageButtons.forEach((b) => b.addEventListener('click', () => goTonePage(b.dataset.tonePage)));
-  els.tlModeButtons.forEach((b) => b.addEventListener('click', () => setToneListenMode(b.dataset.tlMode)));
   els.tlPlay.append(speakerIcon());
   els.tlPlay.addEventListener('click', () => speakerPress(els.tlPlay, els.tlPlay.dataset.say));
   els.tlNext.append(nextChev());
