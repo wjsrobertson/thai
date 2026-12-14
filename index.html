@@ -1199,9 +1199,6 @@
         <p class="clf-count" id="tl-score" role="status"></p>
         <div class="clf-q tl-q" id="tl-q">
           <!-- The speaker is in the card's corner, as a flashcard's; the word, a ? till it's answered, in the middle. -->
-          <!-- Listen's Slower: a badge on the speaker's edge, as a flashcard's A is (its look, not its class: renderAutoBadges takes every .auto-badge for Auto-play's). A chip in the
-               card's other corner for an hour (2026-12-14; the user: "looks very out of place"). -->
-          <button type="button" class="tl-slow" id="tl-slow" aria-pressed="false" aria-label="Slower" title="Say it slower" hidden>¾</button>
           <!-- Listen's word till it's answered: its waveform, a tap saying it again (renderToneQuiz). -->
           <div class="tl-wave" id="tl-wave" hidden></div>
           <div class="tl-say">
@@ -1210,10 +1207,15 @@
           </div>
           <p class="clf-q-reveal" id="tl-tr"></p>
           <p class="tl-en" id="tl-en"></p>
-          <p class="tl-why" id="tl-why"></p>
+          <!-- Why, and on to the next, in the card's last row: the answers are the page's last thing, at the
+               bottom, and the card has the room a Next under them took (2026-12-14, the user: "fix the answer
+               buttons to the bottom and make the card expand"). -->
+          <div class="tl-foot">
+            <p class="tl-why" id="tl-why"></p>
+            <button type="button" class="tl-next" id="tl-next" aria-label="Next" title="Next (→)"></button>
+          </div>
         </div>
         <div class="learn-pills tl-answers" id="tl-answers"></div>
-        <button type="button" class="sp-next tl-next" id="tl-next">Next</button>
       </div>
     </section>
 

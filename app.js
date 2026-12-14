@@ -73,7 +73,6 @@ const els = {
   tlScore: document.getElementById('tl-score'),
   tlPlay: document.getElementById('tl-play'),
   tlWave: document.getElementById('tl-wave'),
-  tlSlow: document.getElementById('tl-slow'),
   tlTh: document.getElementById('tl-th'),
   tlTr: document.getElementById('tl-tr'),
   tlEn: document.getElementById('tl-en'),
@@ -1279,11 +1278,11 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') fitToneWord(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') fitToneWord(); });
 
 function renderCard() {
   renderReviewOnly();
@@ -4859,14 +4858,13 @@ function toneEar() {
   }
   return out;
 }
-// Slower (prefs.toneSlow), as Stories' Listen has: Listen's words at three quarters of the Thai speed.
-const toneSlow = () => !!getPreferences().toneSlow;
+// (A Slower badge, prefs.toneSlow, for some hours on 2026-12-14; the user: "remove the 3/4 button - I don't
+// think it is worthwhile". Settings' Thai speed is what slows it.)
 let tonePlayRun = 0; // a newer play, or a stop, ends a pair half said
 function toneSay(text) {
   tonePlayRun += 1;
   stopAudio();
-  const speed = getSettings().thaiSpeed;
-  return speakAndWait(text, 'th', tonePage() === 'listen' && toneSlow() ? Math.max(0.5, speed * SLOWER) / speed : 1);
+  return speakAndWait(text, 'th');
 }
 // The question, said: its word, or Same?'s two, one after the other.
 async function toneSayQuestion() {
@@ -5018,6 +5016,28 @@ function toneOptionRight(quiz, o) {
   return quiz.page === 'listen' ? o.translit === quiz.q.card.translit : toneOfTranslit(o.translit) === quiz.q.tone;
 }
 
+// The card's word as large as its room allows, as a flashcard's is (fitText): the room is the card less
+// the lines kept under it for the answer, and less the speaker's width each side, so it stays centred and
+// clear of it (2026-12-14, the user: "the text in the main card is very small. it should be large and fit,
+// like on cards"; it was 40 px whatever the card's size). Same?'s two words are one line, sized together.
+const TONE_WORD_MAX = 150;
+function fitToneWord() {
+  const el = els.tlTh;
+  el.style.fontSize = '';
+  if (!el.offsetParent || !el.textContent) return;
+  const cs = getComputedStyle(el);
+  const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const h = el.clientHeight;
+  const base = parseFloat(cs.fontSize);
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const wide = (px) => { el.style.fontSize = `${px}px`; return range.getBoundingClientRect().width; };
+  let px = Math.min(TONE_WORD_MAX, h / 1.45); // a line and its marks, above and below
+  const at = wide(px);
+  if (at > w) px = Math.max(16, px * (w / at) * 0.98);
+  el.style.fontSize = `${Math.floor(Math.max(px, Math.min(base, px)))}px`;
+}
+
 function renderToneQuiz() {
   const quiz = state.toneQuiz;
   const { q, picked, mode, page } = quiz;
@@ -5028,8 +5048,6 @@ function renderToneQuiz() {
   els.tlScore.className = `clf-count${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : ''}`;
   els.tlNext.disabled = !answered;
   els.tonesQuiz.dataset.mode = mode; // the word kinds' card: no transliteration or meaning (styles.css)
-  els.tlSlow.hidden = page !== 'listen' || !q; // Listen's Slower, a badge on the speaker's edge
-  els.tlSlow.setAttribute('aria-pressed', String(toneSlow()));
   const wordCard = mode !== 'word' || page === 'listen'; // the card holds a word; Read's Which word, a tone
   // The speaker: Listen's always; Read's once the word's been answered (its sound would give it away).
   els.tlPlay.style.visibility = q && wordCard && (page === 'listen' || answered) ? '' : 'hidden';
@@ -5090,6 +5108,7 @@ function renderToneQuiz() {
     els.tlWave.dataset.for = waves.length ? `${quiz.seq}` : '';
   }
   els.tlWave.hidden = !waves.length;
+  fitToneWord();
   const both = (f) => (q.pair && !q.same ? q.pair.map(f).join(' · ') : f(q.card));
   els.tlTr.textContent = answered ? both((c) => c.translit) : '';
   els.tlEn.textContent = answered ? both((c) => c.english) : '';
@@ -17152,11 +17171,6 @@ function bindEvents() {
   els.tonePageButtons.forEach((b) => b.addEventListener('click', () => goTonePage(b.dataset.tonePage)));
   els.tlPlay.append(speakerIcon());
   els.tlPlay.addEventListener('click', toneSpeakerPress);
-  els.tlSlow.addEventListener('click', () => {
-    setPreferences({ toneSlow: !toneSlow() });
-    els.tlSlow.setAttribute('aria-pressed', String(toneSlow()));
-    if (state.toneQuiz?.q) toneSayQuestion(); // at the new speed
-  });
   els.tlNext.append(nextChev());
   els.tlNext.addEventListener('click', () => nextToneQuestion());
   // The Alphabet: Letters | Cards | Write, and the grid's class colours.

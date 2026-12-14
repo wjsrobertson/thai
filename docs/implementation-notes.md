@@ -11464,3 +11464,18 @@ away with the topics later" (of the text no longer coming from the topics).
 - Same?'s second word follows 250 ms after the first's voice stops (`speechOver`), not 450 ms after its clip
   ends: a clip has a second or so of silence after the voice (the user: "the pause between words on Same? is
   too long").
+
+**Then, the quizzes' card (the user's calls, 2026-12-14):**
+- "in listen, remove the 3/4 button - I don't think it is worthwhile": Slower is gone (`#tl-slow`,
+  `prefs.toneSlow`, left unread where it was set). Settings' Thai speed is what slows the voice.
+- "In Tones/Read - the text in the main card is very small. it should be large and fit, like on cards": the
+  word takes the card's room over the answer's lines and is sized to it (`fitToneWord`, to 150 px; 40 px
+  whatever the card's size till then), with the speaker's width kept clear each side so it stays in the
+  middle. Listen's word, once answered, and Same?'s two words (one line, sized together) the same.
+- "fix the answer buttons to the bottom and make the card expand": the answers are the page's last thing, 18
+  over the tab bar, and Next is a round button in the card's last row beside the reason (`.tl-foot`), its
+  room kept, so nothing moves when it comes. The card has the 60 a Next under the answers took. The reason
+  has three lines' room beside it.
+- Checked headless (`tone_listen_probe.py`; 390 × 664 at Largest, 390 × 844, 1280 × 800): one layout in every
+  kind, before and after answers (at 664: card 177–438, answers 450–590); Read's word 75 px at 664 and
+  Largest, 150 at 844; the word 16 clear of the speaker; no script errors.
