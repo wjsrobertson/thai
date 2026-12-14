@@ -11353,7 +11353,7 @@ cards, made in the app from what it already holds:
 | Live or dead | 14 | "A final -n" → Live, กิน | Live & Dead Syllables' cards |
 | Tone marks | 4 | ◌่ → mái èek, tone mark 1 | Symbols' own cards (one progress) |
 | The five tones | 5 | เสียงสามัญ → Mid tone, its curve | `TONE_THAI`, The Five Tones |
-| ห and อ in front | 25 | หมา → dog, and why | Leading ห & อ's own cards (one progress with Words) |
+| ห and อ in front | 22 | หมา → High class, and why | Leading ห & อ's words (its three cards of terms left out) |
 
 - **Picked** from a button under the bar (`#tone-deck-button`, where the direction switch is elsewhere; its
   menu is the Alphabet's sets' look, `toggleToneDecks`; closes on Escape, a tap outside, or a pick),
@@ -11379,3 +11379,8 @@ cards, made in the app from what it already holds:
   menu, each in Browse (front, back) and Recognition (choices, an answer); the deck button, the switch, the
   card and the pills at the same y in every deck; backs fit but Leading ห & อ's long notes (as in Words) and,
   at Largest, a tone mark's (as in Symbols); no script errors.
+- **ห and อ in front asks for the class** that sets the word's tone (มา low, หมา high, อย่า mid, ขนม high),
+  with the three classes to choose from. For its first hour it was the topic's own cards, asked for their
+  meaning (the user, of หวาน beside "leading o-ang (silent; makes yo-yak mid class)": "the answers are too
+  different, it is obviously not leading o-ang"). Its keys are `abc:tf-lead:<word>`, apart from Words'. The
+  meaning and the topic's note are the back's note; the back's dialog is the word's own (`of`).

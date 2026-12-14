@@ -2989,10 +2989,9 @@ function showPic(img, card) {
 // A tone card's back (Tones' Cards): its tone's curve on the staff, in the tone's colour, over the
 // transliteration (2026-12-14, the user: "we should have the coloured tone image on the back").
 function showCardTone(card) {
-  // .curve: a Tones fact card's. Leading ห & อ's one-syllable words there too (Words' own cards, so not on them):
+  // .curve: a Tones fact card's (the chart's, a tone's name, an example word of one syllable):
   // the user, 2026-12-14: "add the tone coloured picture to the back of the cards where appropriate".
-  const lead = state.section === 'tones' && card && !card.alpha && /^[^\s-]+$/.test(card.translit || '');
-  const tone = card?.curve || (lead || card?.alphaSet === 'tones' ? toneOfTranslit(card.translit) : null);
+  const tone = card?.curve || (card?.alphaSet === 'tones' ? toneOfTranslit(card.translit) : null);
   els.cardTone.hidden = !tone;
   if (!tone) { els.cardTone.replaceChildren(); return; }
   const curve = toneCurve(tone);
@@ -4556,7 +4555,7 @@ const TONE_DECKS = [
   ['end', 'Live or dead', 'An ending: live or dead'],
   ['mark', 'Tone marks', 'The four marks and their names'],
   ['tone', 'The five tones', 'Each tone’s Thai name and its shape'],
-  ['lead', 'ห and อ in front', 'A silent letter that changes the class'],
+  ['lead', 'ห and อ in front', 'Which class sets the tone: the letter’s own, or a silent one’s'],
 ];
 const TONE_RULE_FRONT = { live: 'live, no mark', deadShort: 'dead, short vowel', deadLong: 'dead, long vowel' };
 const TONE_RULE_ID = { '่': 'ek', '้': 'tho', '๊': 'tri', '๋': 'jattawa' };
@@ -4584,19 +4583,30 @@ function toneFactDecks() {
     }).filter(Boolean)),
     end: toneDeck('script-live-dead').filter((c) => /^(live|dead): /.test(c.english) && !c.thai.includes(' ')).map((c) => {
       const [kind, why] = c.english.split(': ');
-      return fact('end', c.thai, { thai: c.thai, translit: c.translit, english: cap(kind), curve: toneOfTranslit(c.translit), note: c.note || '', front: cap(why), answers: ['Live', 'Dead'] });
+      return fact('end', c.thai, { thai: c.thai, translit: c.translit, english: cap(kind), curve: toneOfTranslit(c.translit), of: c, note: c.note || '', front: cap(why), answers: ['Live', 'Dead'] });
     }),
     mark: (alphaSets.symbols?.cards || []).filter((c) => isToneMark(c.thai)), // Symbols' own cards: one progress
     tone: TONE_ORDER.map((t) => fact('tone', t, { thai: TONE_THAI[t], translit: said.get(TONE_THAI[t]) || '', english: `${cap(t)} tone`, curve: t,
       note: toneCard(t)?.english.split(': ').slice(1).join(': ') || '' })),
-    lead: state.decks.find((d) => d.id === 'script-leading')?.cards || [], // Leading ห & อ's own cards: one progress with Words
+    // Leading ห & อ's words, asked for the class that sets their tone: the letter's own (มา, low), or the
+    // silent letter's (หมา, high; อย่า, mid; ขนม, ข's for นม). Its own cards asked for the meaning till
+    // 2026-12-14, the same day (the user, of หวาน beside "leading o-ang (silent; makes yo-yak mid class)" and
+    // "to be at / stay / live": "the answers are too different, it is obviously not leading o-ang"): a
+    // meaning isn't a tone fact, and its three cards of terms stood out among the words. The terms are left out.
+    lead: toneDeck('script-leading').filter((c) => !c.thai.includes(' ') && c.thai !== 'อย่าอยู่อย่างอยาก').map((c) => {
+      const [a, b] = c.thai.replace(/^[เแโใไ]/, '');
+      const cls = a === 'ห' && 'งญนมยรลว'.includes(b) ? 'H' : a === 'อ' && (b === 'ย' || TONE_LEAD_TWO.includes(c.thai)) ? 'M' : consonantClass(a);
+      const one = /^[^\s-]+$/.test(c.translit || '');
+      return fact('lead', c.thai, { thai: c.thai, translit: c.translit, english: `${cap(CLASS_NAMES[cls])} class`, note: [c.english, c.note].filter(Boolean).join('. '),
+        answers: classes, of: c, ...(one ? { curve: toneOfTranslit(c.translit) } : {}), ...(c.say ? { say: c.say } : {}) });
+    }),
   };
   toneFacts = {};
   for (const [set, label, description] of TONE_DECKS) {
     const list = cards[set];
-    if (!list.length) continue; // Leading ห & อ hidden in Settings → Topics
+    if (!list.length) continue;
     const id = `tones:${set}`;
-    const deck = set === 'lead' ? state.decks.find((d) => d.id === 'script-leading') : { id, name: label, cards: list };
+    const deck = { id, name: label, cards: list };
     toneFacts[set] = { id, set, kind: 'alphabet', name: label, label, description, decks: [deck], cards: list, deckOf: new Map(list.map((c) => [cardKey(c), deck])) };
     for (const c of list) if (!state.cardIndex.has(cardKey(c))) state.cardIndex.set(cardKey(c), { card: c, deckIds: [id] });
   }
@@ -11106,6 +11116,7 @@ function showCardDialog(card) {
   if (card.alpha && card.alphaSet === 'consonants') return showLetterPop(null, alphaCards.find((a) => a.thai === card.thai) || card);
   if (card.alphaSet === 'tf-class') return showLetterPop(null, alphaCards.find((a) => a.thai === card.thai) || card); // Tones' Cards: a letter, a tone
   if (card.alphaSet === 'tf-tone') return showTonePop(null, card.fact);
+  if (card.of) return showWordPop(null, card.of); // an example word (Live or dead's, ห and อ's): its own card's dialog
   if (card.alpha && card.alphaSet === 'vowels') return showVowelPop(null, alphaSets.vowels.cards.find((v) => v.thai === card.thai) || card);
   return showWordPop(null, card);
 }
