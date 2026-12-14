@@ -14864,7 +14864,8 @@ function progressTones() {
   if (!read && !listened && !carded) return null;
   const recent = rates[0].recent;
   const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
-  pgLink(p.firstChild, () => goTo('tones'), 'Tones'); // on its page last used
+  // No Open on the title: each part under it has its own (2026-12-14, the user: "get rid of the Open next to
+  // Tones - just keep Read Open and Listen Open").
   const bars = (rateOf, everOf) => {
     const rows = pEl('div', 'pg-tones');
     for (const [t, label] of TONES) {

@@ -11497,3 +11497,6 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   panel's three parts and six deck rows, nothing past its edge; Open Read, Open Listen, Open Cards and a
   deck's row land where they say; the classes and by-ear suggestions are among Try next's; no script
   errors. The suggestions' own buttons weren't pressed (the probe didn't find them by their text).
+- The panel's title has no Open (the user: "get rid of the Open next to Tones - just keep Read Open and
+  Listen Open"); each part's own is the way in. Try next's rows were then pressed headless: the classes one
+  lands on the Consonant classes deck, the mixed-up pair's on Listen's Same?.
