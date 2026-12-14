@@ -11561,3 +11561,7 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   (Class, Ending, Tone; a mark's shows the mark), the one being asked ringed in the accent. The question
   over the card is larger (16, from 14) and in the ink while it's a question, in every kind and on Listen;
   "1 of 3:" is gone from it. Headless at 390 × 844 and, for Listen's layout, 390 × 664 at Largest.
+- A step that names a tone mark shows the mark too ("With ◌่ ไม้เอก, which tone?"), mark and name a button
+  that says the name (the user: "is that a tone marker name? I have no idea. why not show the symbol or at
+  least make the thai text clickable so I can hear it"). Not the mark's dialog, tried first: its table of
+  tones by class is the answer.

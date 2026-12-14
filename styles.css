@@ -2914,7 +2914,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-answers.tl-word .learn-pill.dimmed { opacity: .6; pointer-events: auto; }
 #tl-score { height: calc(min(16px * var(--fs, 1), 4.3vw + 4px) * 1.4); font-size: min(calc(16px * var(--fs, 1)), calc(4.3vw + 4px)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, one height: bold or not */
 #tl-score:is(.tl-good, .tl-bad) { font-weight: 600; }
-#tl-score.tl-asking { color: var(--ink); } /* the question, to be read: larger than the 14 it was, and not grey (2026-12-14) */
+#tl-score.tl-asking { color: var(--ink); }
+.tl-ask-mark { position: relative; display: inline; padding: 0 2px; background: none; border: 0; border-bottom: 1px dotted currentColor; border-radius: 0; color: var(--accent); font: inherit; cursor: pointer; }
+.tl-ask-mark b { font-weight: 400; }
+.tl-ask-mark::after { content: ''; position: absolute; inset: -12px -6px; } /* 44 and more to tap */ /* the question, to be read: larger than the 14 it was, and not grey (2026-12-14) */
 #tl-score.tl-good { color: var(--good); }
 #tl-score.tl-bad { color: var(--again); }
 .tl-play.playing, .tl-play:hover { color: var(--accent); border-color: var(--accent); background: var(--control); }

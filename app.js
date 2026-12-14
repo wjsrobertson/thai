@@ -5064,7 +5064,7 @@ function toneSteps(q) {
     { ask: 'Which class is its first consonant?', // "first": the user, 2026-12-14, of a word of three consonants, "does that mean which class is the first consonant?"
       options: CHART_CLASSES, answer: s.cls, kind: 'cls', fact: cls },
     ...(s.mark ? [] : [{ ask: 'Live or dead?', options: TONE_STEP_ENDS.map(([id]) => id), answer: s.column, kind: 'end', fact: TONE_STEP_ENDS.find(([id]) => id === s.column)[1].toLowerCase() }]),
-    { ask: s.mark ? `With ${MARK_NAMES[s.mark]}, which tone?` : 'So which tone?', options: TONE_ORDER, answer: s.tone, kind: 'tone' },
+    { ask: s.mark ? `With ◌${s.mark} (${MARK_NAMES[s.mark]}), which tone?` : 'So which tone?', mark: s.mark, options: TONE_ORDER, answer: s.tone, kind: 'tone' },
   ];
 }
 
@@ -5182,6 +5182,18 @@ function renderToneQuiz() {
     : shown != null ? (toneOptionRight(quiz, step.options[shown]) ? `✓ ${cap(step.fact)}` : `✗ ${cap(step.fact)}, not ${said(step.options[shown])}`)
     : ask) + tally; // ("1 of 3:" before a step's question till the steps were on the card, 2026-12-14)
   els.tlScore.classList.toggle('tl-asking', !answered && shown == null);
+  // A step that names a tone mark shows the mark with its name, a button that says the name (not the mark's
+  // dialog, whose table of tones is the answer) (the user, 2026-12-14, of "With ไม้เอก, which tone?": "is that a tone marker name? I have no idea. why
+  // not show the symbol or at least make the thai text clickable so I can hear it").
+  const markCard = !answered && shown == null && step.mark ? toneMarkCards().find((c) => c.thai === `◌${step.mark}`) : null;
+  if (markCard) {
+    const b = clfEl('button', 'tl-ask-mark');
+    b.type = 'button';
+    b.title = `Hear ${MARK_NAMES[step.mark]}${markCard.translit ? ` (${markCard.translit})` : ''}`;
+    b.append(clfThai('b', '', `◌${step.mark}`), clfThai('span', '', ` ${MARK_NAMES[step.mark]}`));
+    b.addEventListener('click', () => speak(cardSay(markCard)));
+    els.tlScore.replaceChildren('With ', b, `, which tone?${tally}`);
+  }
   if (!els.tlPlay.classList.contains('pairing')) els.tlPlay.dataset.say = q.say;
   els.tlPlay.classList.toggle('playing', sayingNow(els.tlPlay.dataset.say));
   if (!wordCard) { // Read's Which word: the tone asked for, its curve and name
