@@ -2776,8 +2776,11 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .lesson-word [class^="tone-"]:not(.lesson-word-what) { font-style: italic; }
 .lesson-word-what { color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: left; }
 .tone-fives + .tone-fives { margin-top: 8px; }
-.tone-pairs { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
-.tone-pair { display: inline-flex; align-items: center; gap: 6px; }
+/* In columns: every word the same width, the arrows in a line (2026-12-14, the user: sized by their words
+   they were "a bit higglety-pigglety"). */
+.tone-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px 24px; margin-top: 12px; }
+.tone-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; max-width: 380px; }
+.tone-pair .lesson-word { width: 100%; justify-content: flex-start; }
 .tone-pair-to { color: var(--muted); }
 /* The classes' letters, each a button to its dialog; the rare ones dimmed. */
 .tone-classes { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }

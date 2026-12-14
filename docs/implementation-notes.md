@@ -11505,3 +11505,5 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   heading its share right (Read's the weakest tone too, Listen's Same?, Cards' answered of 106), in place of
   the sentences under the bars; the tones' rows 2 apart, not 8 and spread over the panel's height; the decks
   two to a row, a name and count over a thin bar. 606 tall at 390 wide with all three parts (about 1,000).
+- Learn's ห and อ in front: the pairs (มา → หมา) are in columns, every word the same width and the arrows in a
+  line; each was as wide as its word (the user, with a screenshot: "a bit higglety-pigglety").
