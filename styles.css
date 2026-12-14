@@ -2866,6 +2866,14 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-th .tl-curve { display: block; width: 110px; height: 62px; margin: 0 auto; } /* Read's Which word: the tone asked for */
 .tl-th .tl-tap { cursor: pointer; }
 .tl-th .tl-then { color: var(--muted); white-space: pre; }
+/* Read's word worked through: a chip for its class, its mark or ending, its tone; those to come a "?". */
+.tl-trail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; }
+.tl-trail-to { color: var(--muted); }
+.tl-chip { display: inline-flex; align-items: baseline; padding: 3px 9px; border: 1px solid var(--control-border); border-radius: 999px; font-size: calc(14px * var(--fs, 1)); font-weight: 600; line-height: 1.4; white-space: pre; }
+.tl-chip:not([class*="cls-"], [class*="tone-"]) { color: var(--ink); }
+.tl-chip b { font-size: 1.3em; font-weight: 400; line-height: 1; }
+.tl-chip-todo { border-style: dashed; color: var(--muted); font-weight: 400; }
+.tl-th .tl-end-mark { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; text-decoration-color: var(--accent); }
 /* Listen's word till it's answered: its waveform, in the card's middle under the speaker (a Listen card's
    .listen-wave, smaller: the card is short on a phone). */
 .tl-wave { position: absolute; inset: 78px 0 6px; display: flex; align-items: center; justify-content: center; gap: 18px; pointer-events: none; }
@@ -2892,7 +2900,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-answers.tl-tone .learn-pill { font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
 .tl-answers .tone-curve { width: 54px; height: 30px; margin-bottom: 4px; }
 .tl-answers .tl-opt-th { font-size: min(calc(24px * var(--fs, 1)), 27px); line-height: 1.3; }
-.tl-answers .tl-opt-en { overflow: hidden; min-height: 1.2em; max-width: 100%; color: var(--muted); font-size: min(calc(14px * var(--fs, 1)), 15px); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.tl-answers .tl-opt-en { overflow: hidden; min-height: 1.5em; max-width: 100%; color: var(--muted); font-size: min(calc(14px * var(--fs, 1)), 15px); line-height: 1.5; /* 1.5: a tone's accent over a letter was cut off at 1.2 */ text-overflow: ellipsis; white-space: nowrap; }
 /* Right and wrong are filled (.learn-pill.correct, .wrong): the curve and words take the fill's ink, and a
    ✓ or ✗ in the corner says it too (style guide §5: never by colour alone). Once answered a word still plays on a tap,
    so the set can be compared by ear: the others fade less than .dimmed's, and stay tappable. */
@@ -4002,6 +4010,15 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tones { display: flex; flex-direction: column; } /* its rows close together (the user, 2026-12-14: "lots of dead space"); spread over the panel's height beside Cards' till then */
 .pg-tone { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 2px 0; }
 .pg-tone-name { font-weight: 600; }
+/* Read by the chart's cells: the chart, a class a row, each cell its % right, tinted as the Alphabet's tiles. */
+.pg-rules { display: grid; grid-template-columns: 3.6em repeat(7, minmax(0, 1fr)); gap: 3px; align-items: center; font-size: calc(13px * var(--fs, 1)); }
+.pg-rules-head { color: var(--muted); font-size: min(calc(12px * var(--fs, 1)), 14px); text-align: center; white-space: nowrap; }
+.pg-rules-cls { font-weight: 600; }
+.pg-rule { display: grid; place-items: center; min-height: 28px; border: 1px solid var(--border); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.pg-rule-none { border-color: transparent; }
+.pg-rule.pg-s1 { background: color-mix(in srgb, var(--again) 26%, var(--panel)); border-color: var(--again); }
+.pg-rule.pg-s2 { background: color-mix(in srgb, var(--hard) 26%, var(--panel)); border-color: var(--hard); }
+.pg-rule.pg-s3 { background: color-mix(in srgb, var(--good) 26%, var(--panel)); border-color: var(--good); }
 .pg-tones + .pg-note { margin-top: 4px; }
 /* Tones' decks of facts, two to a row: each a button to its deck, its name and count over a thin bar, the
    bar's lighter part answered, the darker solid. */

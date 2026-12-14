@@ -4857,7 +4857,59 @@ const toneHearable = (c) => getSettings().audioSource !== 'samples' || !!sampleU
 
 // A word of a tone picked first, so the five come equally often; rarely one tone three times running.
 // Listen's must have a recording.
+// ---- Read: the chart's cells ----
+// A word's cell of the chart, as a Tones chart card names it ("L-tho", "M-deadShort"), or null for a word
+// the rules don't give or one of more than a syllable.
+function toneRuleOf(card) {
+  const s = toneBreakdown(card.thai, card.translit);
+  return s?.length === 1 && !s[0].exception ? `${s[0].cls}-${TONE_RULE_ID[s[0].column] || s[0].column}` : null;
+}
+// Read's answers by cell over the last 4 weeks (dayLog's tq.r: "L-tho" and "L-thook"): { n, ok }.
+function toneRules() {
+  const n = {}, ok = {};
+  for (const { d } of progressDays(RATE_DAYS)) for (const [k, v] of Object.entries(d.tq?.r || {})) {
+    if (k.endsWith('ok')) ok[k.slice(0, -2)] = (ok[k.slice(0, -2)] || 0) + v;
+    else n[k] = (n[k] || 0) + v;
+  }
+  return { n, ok };
+}
+// Read's words by cell (each tone's most used, as before), worked out once for the words there are.
+let toneReadPool = null;
+function toneReadPools() {
+  const cards = tonesScope().cards;
+  if (toneReadPool?.size === cards.length) return toneReadPool.by;
+  const seen = Object.fromEntries(TONE_ORDER.map((t) => [t, 0])), by = {};
+  for (const c of cards) {
+    const t = toneOfTranslit(c.translit);
+    if (!(t in seen) || seen[t] >= TONE_QUIZ_EACH) continue;
+    seen[t] += 1;
+    (by[toneRuleOf(c) || 'other'] ||= []).push(c);
+  }
+  toneReadPool = { size: cards.length, by };
+  return by;
+}
+// Read asks by cell, not by tone (2026-12-14, the user's go-ahead): what's got wrong reading is a rule (low
+// class with ไม้โท), and each tone as often as the next asked the common cells over and over. A cell missed
+// comes up to four times as often as a sure one; one not yet met a little more than a sure one.
+function pickReadWord(quiz) {
+  const by = toneReadPools();
+  let ids = Object.keys(by);
+  if (!ids.length) return null;
+  if (ids.length > 2) ids = ids.filter((id) => id !== quiz.lastRule);
+  const { n, ok } = toneRules();
+  const id = weighted(ids, (r) => (r === 'other' ? 0.5 : (n[r] || 0) >= 4 ? 1 + 3 * (1 - (ok[r] || 0) / n[r]) : 1.5));
+  quiz.lastRule = id;
+  const pool = by[id].filter((c) => c.thai !== quiz.last);
+  return toneWordQ((pool.length ? pool : by[id])[Math.floor(Math.random() * (pool.length || by[id].length))], id === 'other' ? null : id);
+}
+// A question from a drill card: the word's own card for its meaning and dialog, what's said, its tone.
+function toneWordQ(c, rule = null) {
+  const english = c.english.split(' — ').slice(1).join(' — ') || c.english;
+  const own = state.cardIndex.get(`${c.thai}::${english}`)?.card;
+  return { card: own && !own.alpha ? own : { ...(vocabIndex().get(c.thai)?.cards[0]?.card || c), english }, say: cardSay(c), tone: toneOfTranslit(c.translit), rule };
+}
 function pickToneWord(quiz) {
+  if (quiz.page === 'read') return pickReadWord(quiz);
   const by = Object.fromEntries(TONE_ORDER.map((t) => [t, []]));
   for (const c of tonesScope().cards) {
     const list = by[toneOfTranslit(c.translit)];
@@ -5044,6 +5096,21 @@ function nextToneQuestion() {
   sayToneQuestion();
 }
 
+// A word in letters with their marks (clusters), the class's consonant coloured and, if asked, its ending
+// underlined: the final consonant, or with none the vowel's own letters (เ-า, ะ, ไ).
+function toneWordMarked(thai, s, ending) {
+  const clusters = thai.match(/[\u0e01-\u0e2e\u0e2f-\u0e30\u0e32\u0e33\u0e40-\u0e46][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]*|./gu) || [thai];
+  const at = clusters.findIndex((c) => c[0] === s.clsLetter[0]);
+  const last = s.final?.letter ? clusters.map((c) => c[0]).lastIndexOf(s.final.letter) : -1;
+  const w = clfThai('span', '', '');
+  clusters.forEach((c, i) => {
+    const vowel = /^[\u0e30\u0e32\u0e33\u0e40-\u0e44]/.test(c);
+    const end = ending && i !== at && (last > at ? i === last : vowel);
+    w.append(clfEl('span', [i === at ? `cls-${CLASS_NAMES[s.cls]}` : '', end ? 'tl-end-mark' : ''].join(' ').trim(), c));
+  });
+  return w;
+}
+
 // Why the word has its tone, from its spelling ("Low class + ไม้โท: high."), or just the tone for one
 // the rules don't give (a loanword, a spoken form).
 function toneWhy(card, tone) {
@@ -5162,8 +5229,28 @@ function renderToneQuiz() {
     : answered && page === 'listen' && mode === 'tone' ? `${toneWhy(q.card, q.tone)} Tap a tone to hear it.`
     : answered ? (wordCard ? toneWhy(q.card, q.tone) : `${cap(q.tone)} tone, ${TONE_THAI[q.tone]}.`)
     : found.length ? `${cap(found.join(', '))}.` : ''; // Listen: nothing till then; its waveform says it (tl-wave)
+  // Read's word worked through, in the reason's place: its class, its mark or ending, its tone, a chip each.
+  // Step by step fills them as they're found (those to come a "?"); Which tone has all three once answered
+  // (2026-12-14, the user's go-ahead: the steps found were one grey line under an empty card).
+  const s1 = page === 'read' && wordCard && q.rule ? toneBreakdown(q.card.thai, q.card.translit)?.[0] : null;
+  if (s1 && (answered || mode === 'steps')) {
+    const done = answered ? 3 : found.length;
+    const chip = (on, cls, ...kids) => { const c = clfEl('span', `tl-chip${on ? ` ${cls}` : ' tl-chip-todo'}`); c.append(...(on ? kids : ['?'])); return c; };
+    const parts = [chip(done > 0, `cls-${CLASS_NAMES[s1.cls]}`, clfThai('b', '', s1.clsLetter), ` ${cap(CLASS_NAMES[s1.cls])}`)];
+    if (s1.mark) parts.push(chip(true, '', clfThai('b', '', `◌${s1.mark}`)));
+    else parts.push(chip(done > 1, '', TONE_STEP_ENDS.find(([id]) => id === s1.column)[1]));
+    parts.push(chip(answered, `tone-${s1.tone}`, cap(s1.tone)));
+    const trail = clfEl('span', 'tl-trail');
+    trail.title = toneReason(s1);
+    parts.forEach((p, i) => trail.append(...(i ? [Object.assign(clfEl('span', 'tl-trail-to', '›'), { ariaHidden: 'true' })] : []), p));
+    els.tlWhy.replaceChildren(trail);
+  }
+  // The word itself, while its steps are being found: its consonant in its class's colour, and what makes it
+  // live or dead underlined. By whole letters with their marks, never a mark alone (a mark in a span of its
+  // own can part from its letter). Once answered the word is in its tone's colour, as before.
+  if (s1 && mode === 'steps' && !answered && found.length) els.tlTh.replaceChildren(toneWordMarked(q.card.thai, s1, found.length > 1 && !s1.mark));
   const locked = shown != null;
-  els.tlAnswers.className = `learn-pills tl-answers tl-${step.kind}${step.kind === 'word' && step.options.length > 4 ? ' tl-many' : ''}${locked ? ' locked' : ''}`;
+  els.tlAnswers.className = `learn-pills tl-answers tl-${step.kind}${step.kind === 'word' && (step.options.length > 4 || step.options.length === 3) ? ' tl-many' : ''}${locked ? ' locked' : ''}`;
   els.tlAnswers.replaceChildren(...step.options.map((o, i) => {
     const b = clfEl('button', 'learn-pill');
     b.type = 'button';
@@ -5225,6 +5312,12 @@ function answerTone(i) {
   const tone = step.kind === 'same' ? 'sd' : quiz.q.tone; // Same?'s answers apart (sd, sdok): they aren't a tone's
   log[tone] = (log[tone] || 0) + 1;
   if (allRight) log[`${tone}ok`] = (log[`${tone}ok`] || 0) + 1;
+  // Read's word, by its cell of the chart too (tq.r): what Read asks more of, and Home's chart.
+  if (quiz.page === 'read' && quiz.q.rule) {
+    const r = (log.r ||= {});
+    r[quiz.q.rule] = (r[quiz.q.rule] || 0) + 1;
+    if (allRight) r[`${quiz.q.rule}ok`] = (r[`${quiz.q.rule}ok`] || 0) + 1;
+  }
   // By ear, which two were mixed up (tl.x, "mid+low"): the tone picked for the one said, a word of another
   // tone, two different ones called the same. Weights what's asked (pickTonePair), and Home says it.
   const other = step.kind === 'tone' ? o : step.kind === 'word' ? toneOfTranslit(o.translit) : step.kind === 'same' && !quiz.q.same ? toneOfTranslit(quiz.q.pair[0].translit) : null;
@@ -14950,8 +15043,30 @@ function progressTones() {
   if (read) {
     const got = recent ? share(all((t) => readSum(`${t}ok`)), all(readSum)) : share(all((t) => by[t].reps - by[t].miss), all((t) => by[t].reps));
     sub('Read', () => openTonePage('read'), false, [got, weakest && gap >= 0.05 ? `${weakest[1].toLowerCase()} weakest` : ''].filter(Boolean).join(', '));
-    p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null));
-    if (recent) p.append(pEl('p', 'pg-note', 'The last 4 weeks; the line marks all time.'));
+    // By the chart's cells, once Read has logged some (tq.r, from 2026-12-14): the chart itself, each cell
+    // its share right, as what's missed reading is a rule. The five tones' bars till then.
+    const rules = toneRules();
+    if (Object.keys(rules.n).length) {
+      const grid = pEl('div', 'pg-rules');
+      grid.append(pEl('span', ''), ...TONE_CHART.map(([col, label]) => Object.assign(pEl('span', 'pg-rules-head', TONE_RULE_ID[col] ? `◌${col}` : label.replace('Dead, ', '').replace('No mark', 'live')), { lang: TONE_RULE_ID[col] ? 'th' : '', title: label })));
+      const cells = [];
+      CHART_CLASSES.forEach((cls, i) => {
+        grid.append(pEl('span', `pg-rules-cls cls-${CLASS_NAMES[cls]}`, cap(CLASS_NAMES[cls])));
+        for (const [col, label, syls] of TONE_CHART) {
+          const id = `${cls}-${TONE_RULE_ID[col] || col}`, n = rules.n[id] || 0, r = n ? (rules.ok[id] || 0) / n : null;
+          const cell = pEl('span', `pg-rule${!syls[i] ? ' pg-rule-none' : n < 3 ? '' : r < 0.6 ? ' pg-s1' : r < 0.85 ? ' pg-s2' : ' pg-s3'}`, !syls[i] ? '' : n ? `${Math.round(r * 100)}` : '·');
+          if (syls[i]) cell.title = `${cap(CLASS_NAMES[cls])} class, ${label}: ${n ? `${Math.round(r * 100)}% of ${n} right` : 'not asked yet'}`;
+          if (syls[i] && n >= 5) cells.push({ r, n, name: `${CLASS_NAMES[cls]} class, ${TONE_RULE_ID[col] ? label : label.toLowerCase()}`, th: !!TONE_RULE_ID[col] });
+          grid.append(cell);
+        }
+      });
+      p.append(grid);
+      const worst = cells.sort((a, b) => a.r - b.r)[0];
+      p.append(pEl('p', 'pg-note', worst && worst.r < 0.85 ? `Each rule’s % right in 4 weeks. Weakest: ${worst.name} (${Math.round(worst.r * 100)}% of ${worst.n}).` : 'Each rule’s % right on Read in the last 4 weeks.'));
+    } else {
+      p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null));
+      if (recent) p.append(pEl('p', 'pg-note', 'The last 4 weeks; the line marks all time.'));
+    }
   }
   if (listened) {
     sub('Listen', () => openTonePage('listen'), read, [share(all((t) => heard(`${t}ok`)), all(heard)), heard('sd') ? `Same? ${Math.round(heard('sdok') / heard('sd') * 100)}%` : ''].filter(Boolean).join(', '));

@@ -11534,3 +11534,24 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
 - Checked headless (`tone_cards_probe.py`, 390 × 664 and 844): seven decks, one layout in each before and
   after an answer, backs fit at 844; at 664 three backs' notes run a line or two over and scroll. Keys
   stored as before; no script errors. `backup_check` and `audit_decks --errors` pass.
+
+**Then: Tones' Read, four changes** (offered after going through its three kinds; the user: "1-4").
+- **By rule, not by tone.** Which tone and Step by step pick a cell of the chart, then a word in it
+  (`pickReadWord`, `toneReadPools`: each tone's 120 most-used words, grouped by `toneRuleOf`, "L-tho" as a
+  chart card's id). A cell missed in the last 4 weeks comes up to four times as often as a sure one, one not
+  yet met 1.5 times; never the same cell twice running. Each tone as often as the next till then. Answers
+  are logged by cell in the day's `tq.r` ("L-tho", "L-thook"; nested counters, so backups merge them with no
+  format change), beside the per-tone counts, which stay. Which word (a tone, three spellings) has no one
+  cell and logs none.
+- **Home** shows Read as the chart once there's a cell logged: a class a row, each cell its % right, tinted
+  under 60, under 85 and over (from 3 answers), and the weakest cell named (from 5). The five tones' bars
+  for a browser with only the older per-tone counts.
+- **The word worked through** (`.tl-trail`, in the reason's place): a chip for its class (the letter, in the
+  class's colour), its mark or its ending, its tone. Step by step fills them as they're found, "?" for those
+  to come, and marks the word: the consonant in its class's colour, then what makes it live or dead
+  underlined (`toneWordMarked`: by whole letters with their marks, as a mark in a span of its own can part
+  from its letter). Which tone has the three chips once answered. The sentence is the trail's title.
+- **Which word**: three answers are three across (a hole in a grid of two till then), and the
+  transliteration under each has a line height of 1.5 (its tone accents were cut off at 1.2).
+- Checked headless (`tone_read_probe.py`, `tone_home_probe.py`, 390 × 844): the three kinds before and after
+  an answer, the chips filling, Home's chart with cells logged; no script errors; `backup_check` passes.
