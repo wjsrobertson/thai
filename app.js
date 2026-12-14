@@ -72,6 +72,9 @@ const els = {
   tlModes: document.getElementById('tl-modes'),
   tlScore: document.getElementById('tl-score'),
   tlPlay: document.getElementById('tl-play'),
+  tlTools: document.getElementById('tl-tools'),
+  tlLevel: document.getElementById('tl-level'),
+  tlSlow: document.getElementById('tl-slow'),
   tlTh: document.getElementById('tl-th'),
   tlTr: document.getElementById('tl-tr'),
   tlEn: document.getElementById('tl-en'),
@@ -4670,7 +4673,7 @@ function toggleToneDecks(open = els.toneDeckMenu.hidden) {
 // transliteration, and a tap says that word, to compare them.
 const TONE_QUIZ_MODES = {
   read: [['tone', 'Which tone', 'A word: which tone is it written with?'], ['steps', 'Step by step', 'The rule a step at a time: class, live or dead, tone'], ['word', 'Which word', 'A tone: which word is written with it?']],
-  listen: [['tone', 'Which tone', 'A word is said: which tone?'], ['word', 'Which word', 'A word is said: which of a set that differs only by tone?']],
+  listen: [['same', 'Same?', 'Two words are said: the same tone, or different?'], ['tone', 'Which tone', 'A word is said: which tone?'], ['word', 'Which word', 'A word is said: which of a set that differs only by tone?']],
 };
 const TONE_QUIZ_EACH = 120; // each tone's most-used words in play
 const toneQuizMode = (page) => {
@@ -4695,11 +4698,13 @@ function pickToneWord(quiz) {
     const list = by[toneOfTranslit(c.translit)];
     if (list.length < TONE_QUIZ_EACH && (quiz.page === 'read' || toneHearable(c))) list.push(c);
   }
-  let tones = TONE_ORDER.filter((t) => by[t].length);
+  let tones = TONE_ORDER.filter((t) => by[t].length && (quiz.page === 'read' || toneOffer(quiz).includes(t)));
   const [a, b] = quiz.heard.slice(-2);
   if (a && a === b && tones.length > 1 && Math.random() >= 0.1) tones = tones.filter((t) => t !== a);
   if (!tones.length) return null;
-  const tone = tones[Math.floor(Math.random() * tones.length)];
+  // Listen, all five: a tone you miss by ear comes more often (up to three times a sure one's share).
+  const ear = quiz.page === 'listen' && toneLevel() === 5 ? toneEar() : null;
+  const tone = weighted(tones, (t) => (ear && ear.n[t] >= 5 ? 1 + 2 * (1 - ear.ok[t] / ear.n[t]) : 1));
   const pool = by[tone].filter((c) => c.thai !== quiz.last);
   const c = (pool.length ? pool : by[tone])[Math.floor(Math.random() * (pool.length || by[tone].length))];
   // The word's own card (the drill's is made from it, "mid tone — to come": addToneDrill), for its
@@ -4707,6 +4712,121 @@ function pickToneWord(quiz) {
   const english = c.english.split(' — ').slice(1).join(' — ') || c.english;
   const own = state.cardIndex.get(`${c.thai}::${english}`)?.card;
   return { card: own && !own.alpha ? own : { ...(vocabIndex().get(c.thai)?.cards[0]?.card || c), english }, say: cardSay(c), tone };
+}
+
+// ---- Listen: what's on offer, and what you mix up ----
+// The user's go-ahead (2026-12-14) to what Listen lacked: nothing to compare a miss with, five tones from the
+// first question, every tone as often as the next whatever you miss, no slower replay.
+const weighted = (list, w) => {
+  const ws = list.map(w);
+  let r = Math.random() * ws.reduce((a, b) => a + b, 0);
+  return list[Math.max(0, ws.findIndex((x) => (r -= x) < 0))] ?? list[list.length - 1];
+};
+// Two tones, as a key whichever was said: "mid+low" (in TONE_ORDER's order). dayLog's tl.x counts each pair
+// mixed up on Listen: a tone picked for another, two different ones called the same.
+const tonePairKey = (a, b) => [a, b].sort((x, y) => TONE_ORDER.indexOf(x) - TONE_ORDER.indexOf(y)).join('+');
+// The last 4 weeks by ear: each tone's answers and those right, and each pair's mix-ups.
+function toneEar() {
+  const out = { n: {}, ok: {}, x: {} };
+  for (const { d } of progressDays(RATE_DAYS)) {
+    for (const t of TONE_ORDER) {
+      out.n[t] = (out.n[t] || 0) + (d.tl?.[t] || 0);
+      out.ok[t] = (out.ok[t] || 0) + (d.tl?.[`${t}ok`] || 0);
+    }
+    for (const [k, n] of Object.entries(d.tl?.x || {})) out.x[k] = (out.x[k] || 0) + n;
+  }
+  return out;
+}
+// Which tone's level: 2, 3 or all 5 tones on offer (prefs.toneListenLevel; 5 as it always was). Two or three
+// are the ones you mix up most, the close pairs till there's something to go by; they stay for ten
+// questions, then are chosen again.
+const TONE_LEVELS = [5, 2, 3]; // the chip's round
+const TONE_CLOSE = ['mid+low', 'high+rising', 'falling+high'];
+const TONE_OFFER_RUN = 10;
+const toneLevel = () => (TONE_LEVELS.includes(getPreferences().toneListenLevel) ? getPreferences().toneListenLevel : 5);
+function toneOffer(quiz) {
+  const level = toneLevel();
+  if (level === 5) return TONE_ORDER;
+  if (quiz.offer?.length === level && quiz.offerLeft > 0) return quiz.offer;
+  const { x } = toneEar();
+  const pairs = TONE_ORDER.flatMap((a, i) => TONE_ORDER.slice(i + 1).map((b) => tonePairKey(a, b)));
+  const was = quiz.offer ? tonePairKey(...quiz.offer.slice(0, 2)) : null;
+  const pair = weighted(pairs.filter((k) => k !== was), (k) => (TONE_CLOSE.includes(k) ? 2 : 1) + 3 * (x[k] || 0)).split('+');
+  const rest = TONE_ORDER.filter((t) => !pair.includes(t));
+  const third = level === 3 ? [weighted(rest, (t) => 1 + 3 * pair.reduce((n, p) => n + (x[tonePairKey(t, p)] || 0), 0))] : [];
+  Object.assign(quiz, { offer: [...pair, ...third], offerLeft: TONE_OFFER_RUN });
+  return quiz.offer;
+}
+function cycleToneLevel() {
+  const level = TONE_LEVELS[(TONE_LEVELS.indexOf(toneLevel()) + 1) % TONE_LEVELS.length];
+  setPreferences({ toneListenLevel: level });
+  if (state.toneQuiz) Object.assign(state.toneQuiz, { offer: null, comebacks: [] });
+  nextToneQuestion();
+}
+// Slower (prefs.toneSlow), as Stories' Listen has: Listen's words at three quarters of the Thai speed.
+const toneSlow = () => !!getPreferences().toneSlow;
+let tonePlayRun = 0; // a newer play, or a stop, ends a pair half said
+function toneSay(text) {
+  tonePlayRun += 1;
+  stopAudio();
+  const speed = getSettings().thaiSpeed;
+  return speakAndWait(text, 'th', tonePage() === 'listen' && toneSlow() ? Math.max(0.5, speed * SLOWER) / speed : 1);
+}
+// The question, said: its word, or Same?'s two, one after the other.
+async function toneSayQuestion() {
+  const quiz = state.toneQuiz;
+  const q = quiz?.q;
+  if (!q) return;
+  if (!q.pair) { toneSay(q.say); return; }
+  const seq = quiz.seq;
+  els.tlPlay.dataset.say = cardSay(q.pair[0]);
+  const first = toneSay(cardSay(q.pair[0]));
+  const run = tonePlayRun;
+  const live = () => run === tonePlayRun && state.toneQuiz === quiz && quiz.seq === seq && state.view === 'tones' && tonePage() === 'listen';
+  els.tlPlay.classList.add('pairing');
+  await first;
+  if (live()) await new Promise((r) => { setTimeout(r, isMuted() ? 0 : 450); });
+  if (live()) {
+    els.tlPlay.dataset.say = cardSay(q.pair[1]);
+    toneSay(cardSay(q.pair[1]));
+    tonePlayRun = run; // the same play still
+    await 0;
+  }
+  if (run === tonePlayRun) els.tlPlay.classList.remove('pairing');
+}
+function toneSpeakerPress() {
+  if (tonePage() !== 'listen') return speakerPress(els.tlPlay, els.tlPlay.dataset.say);
+  if (els.tlPlay.classList.contains('playing') || els.tlPlay.classList.contains('pairing')) {
+    tonePlayRun += 1;
+    els.tlPlay.classList.remove('pairing');
+    stopAudio();
+  } else toneSayQuestion();
+}
+// Same?: two words of a Tone Pairs set, the same one twice half the time; a different one is more often
+// of a tone you mix up with the first's.
+function pickTonePair(quiz) {
+  const sets = toneSets().map((set) => set.filter(toneHearable)).filter((set) => set.length > 1);
+  if (!sets.length) return null;
+  const fresh = sets.filter((set) => !set.some((c) => c.thai === quiz.last));
+  const set = (fresh.length ? fresh : sets)[Math.floor(Math.random() * (fresh.length || sets.length))];
+  const tone = (c) => toneOfTranslit(c.translit);
+  const a = set[Math.floor(Math.random() * set.length)];
+  const others = set.filter((c) => tone(c) !== tone(a));
+  const { x } = toneEar();
+  const b = Math.random() < 0.5 || !others.length ? a : weighted(others, (c) => 1 + 3 * (x[tonePairKey(tone(a), tone(c))] || 0));
+  return { card: b, pair: [a, b], same: a === b, say: cardSay(b), tone: tone(b) };
+}
+// After an answer, each tone's pill says a word with it, to compare: the word's own set's (ข่า beside ข้า)
+// where the Tone Pairs have one, else The Five Tones' คา ข่า ค่า ค้า ขา. The tone asked: the word itself.
+function toneAlts(q) {
+  const set = toneSets().find((s) => s.some((c) => c.thai === q.card.thai)) || [];
+  const row = fiveTones().find((c) => c.thai.split(' ').length === 5 && c.thai.startsWith('คา'))?.thai.split(' ') || [];
+  return Object.fromEntries(TONE_ORDER.map((t, i) => {
+    if (t === q.tone) return [t, { thai: q.card.thai, say: q.say }];
+    const own = set.find((c) => toneOfTranslit(c.translit) === t && toneHearable(c));
+    const ref = row[i] && toneHearable({ thai: row[i] }) ? { thai: row[i], say: row[i] } : null;
+    return [t, own ? { thai: own.thai, say: cardSay(own) } : ref];
+  }));
 }
 
 // The Tone Pairs sets, from the topics shown: a card and its partners, each set once.
@@ -4752,7 +4872,7 @@ function toneSteps(q) {
 // speaker is there to tap). Read's is said only once it's answered.
 function sayToneQuestion() {
   const quiz = state.toneQuiz;
-  if (quiz?.q && quiz.page === 'listen' && !arrivingQuiet()) speak(quiz.q.say);
+  if (quiz?.q && quiz.page === 'listen' && !arrivingQuiet()) toneSayQuestion();
 }
 
 let toneStepTimer = 0; // Step by step: on to the next step
@@ -4766,8 +4886,15 @@ function nextToneQuestion() {
   quiz.seq += 1;
   quiz.comebacks.forEach((c) => { c.in -= 1; });
   const back = quiz.comebacks.findIndex((c) => c.in <= 0);
-  const q = back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : mode === 'word' ? pickToneSet(quiz) : pickToneWord(quiz);
-  const steps = !q ? [] : mode === 'steps' ? toneSteps(q) : [{ options: mode === 'word' ? shuffled(q.set) : TONE_ORDER, kind: mode }];
+  tonePlayRun += 1; // a pair half said stops here
+  els.tlPlay.classList.remove('pairing');
+  const offer = page === 'listen' && mode === 'tone' ? toneOffer(quiz) : TONE_ORDER;
+  if (page === 'listen' && mode === 'tone' && quiz.offerLeft) quiz.offerLeft -= 1;
+  let q = back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : null;
+  if (q && !offer.includes(q.tone)) q = null; // a miss from before the tones on offer changed
+  q ||= mode === 'word' ? pickToneSet(quiz) : mode === 'same' ? pickTonePair(quiz) : pickToneWord(quiz);
+  const steps = !q ? [] : mode === 'steps' ? toneSteps(q)
+    : [{ options: mode === 'word' ? shuffled(q.set) : mode === 'same' ? ['same', 'different'] : TONE_ORDER, kind: mode, offer }];
   Object.assign(quiz, { q, steps, step: 0, stepPicked: null, slipped: false, picked: null, wasRight: false, last: q?.card.thai || null });
   if (q) quiz.heard = [...quiz.heard.slice(-1), q.tone];
   renderToneQuiz();
@@ -4785,6 +4912,7 @@ function toneWhy(card, tone) {
 // (Listen: two said alike, ไม่ and ไหม้, are both right) or its tone (Read).
 function toneOptionRight(quiz, o) {
   const step = quiz.steps[quiz.step];
+  if (step.kind === 'same') return (o === 'same') === quiz.q.same;
   if (step.kind !== 'word') return o === (step.answer ?? quiz.q.tone);
   return quiz.page === 'listen' ? o.translit === quiz.q.card.translit : toneOfTranslit(o.translit) === quiz.q.tone;
 }
@@ -4799,6 +4927,11 @@ function renderToneQuiz() {
   els.tlScore.className = `clf-count${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : ''}`;
   els.tlNext.disabled = !answered;
   els.tonesQuiz.dataset.mode = mode; // the word kinds' card: no transliteration or meaning (styles.css)
+  // Listen's two chips in the card's corner: Slower, and Which tone's tones on offer (a tap: 5, 2, 3).
+  els.tlTools.hidden = page !== 'listen';
+  els.tlLevel.hidden = mode !== 'tone';
+  els.tlLevel.textContent = `${toneLevel()} tones`;
+  els.tlSlow.setAttribute('aria-pressed', String(toneSlow()));
   const wordCard = mode !== 'word' || page === 'listen'; // the card holds a word; Read's Which word, a tone
   // The speaker: Listen's always; Read's once the word's been answered (its sound would give it away).
   els.tlPlay.style.visibility = q && wordCard && (page === 'listen' || answered) ? '' : 'hidden';
@@ -4806,25 +4939,38 @@ function renderToneQuiz() {
     els.tlScore.textContent = '';
     els.tlTh.replaceChildren();
     els.tlTr.textContent = '';
-    els.tlEn.textContent = mode === 'word' ? 'No tone pairs here.' : 'No words here.';
-    els.tlWhy.textContent = mode === 'word' ? 'The Tone Pairs topics are hidden (Settings → Topics), or their recordings haven’t loaded.' : 'Their recordings haven’t loaded.';
+    els.tlEn.textContent = mode !== 'tone' && mode !== 'steps' ? 'No tone pairs here.' : 'No words here.';
+    els.tlWhy.textContent = mode !== 'tone' && mode !== 'steps' ? 'The Tone Pairs topics are hidden (Settings → Topics), or their recordings haven’t loaded.' : 'Their recordings haven’t loaded.';
     els.tlAnswers.replaceChildren();
     return;
   }
-  const ask = step.ask || (page === 'listen' ? (mode === 'word' ? 'Which word did you hear?' : 'Which tone did you hear?')
+  const few = step.kind === 'tone' && step.offer.length === 2;
+  const ask = step.ask || (page === 'listen' ? (mode === 'word' ? 'Which word did you hear?' : mode === 'same' ? 'The same tone, or different?'
+    : few ? `${cap(step.offer[0])} or ${step.offer[1]}?` : 'Which tone did you hear?')
     : mode === 'word' ? `Which word has a ${q.tone} tone?` : 'Which tone is it?');
   const said = (o) => (step.kind === 'tone' ? o : step.kind === 'cls' ? `${CLASS_NAMES[o]} class` : TONE_STEP_ENDS.find(([id]) => id === o)[1].toLowerCase());
-  els.tlScore.textContent = (answered
+  els.tlScore.textContent = (answered && mode === 'same' ? `${quiz.wasRight ? '✓' : '✗'} ${q.same ? 'The same' : 'Different'}`
+    : answered
     ? `${quiz.wasRight ? '✓' : '✗'} ${cap(q.tone)} tone${step.kind === 'tone' && step.options[picked] !== q.tone ? `, not ${step.options[picked]}`
       : !quiz.wasRight && quiz.steps.length > 1 ? ', after a slip' : ''}` // Step by step: the tone right, a step before it not
     : shown != null ? (toneOptionRight(quiz, step.options[shown]) ? `✓ ${cap(step.fact)}` : `✗ ${cap(step.fact)}, not ${said(step.options[shown])}`)
     : quiz.steps.length > 1 ? `${quiz.step + 1} of ${quiz.steps.length}: ${ask}` : ask) + tally;
-  els.tlPlay.dataset.say = q.say;
-  els.tlPlay.classList.toggle('playing', sayingNow(q.say));
+  if (!els.tlPlay.classList.contains('pairing')) els.tlPlay.dataset.say = q.say;
+  els.tlPlay.classList.toggle('playing', sayingNow(els.tlPlay.dataset.say));
   if (!wordCard) { // Read's Which word: the tone asked for, its curve and name
     const curve = toneCurve(q.tone);
     curve.classList.add('tl-curve', `tone-${q.tone}`);
     els.tlTh.replaceChildren(curve);
+  } else if (q.pair && answered) { // Same?'s two, each in its tone's colour; a tap says it
+    els.tlTh.replaceChildren(...q.pair.flatMap((c, i) => {
+      const w = clfThai('span', `tl-tap tone-${toneOfTranslit(c.translit)}`, c.thai);
+      w.tabIndex = 0;
+      w.setAttribute('role', 'button');
+      w.title = `Hear ${c.thai}`;
+      w.addEventListener('click', () => toneSay(cardSay(c)));
+      w.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); toneSay(cardSay(c)); } });
+      return i ? [clfEl('span', 'tl-then', ' · '), w] : [w];
+    }));
   } else if (page === 'read' || answered) {
     // The word: Read's from the start; in its tone's colour once answered, when a tap opens its dialog.
     const w = clfThai('span', answered ? `tl-tap tone-${q.tone}` : '', q.card.thai);
@@ -4837,11 +4983,14 @@ function renderToneQuiz() {
     }
     els.tlTh.replaceChildren(w);
   } else els.tlTh.replaceChildren(Object.assign(clfEl('span', 'tl-hidden', '?'), { ariaHidden: 'true' })); // Listen's word, not yet shown
-  els.tlTr.textContent = answered ? q.card.translit : '';
-  els.tlEn.textContent = answered ? q.card.english : '';
+  const both = (f) => (q.pair && !q.same ? q.pair.map(f).join(' · ') : f(q.card));
+  els.tlTr.textContent = answered ? both((c) => c.translit) : '';
+  els.tlEn.textContent = answered ? both((c) => c.english) : '';
   // Under it: why, once answered; till then what the steps have found, or how to hear it again.
   const found = quiz.steps.slice(0, quiz.step + (shown != null ? 1 : 0)).map((x) => x.fact).filter(Boolean);
-  els.tlWhy.textContent = answered ? (wordCard ? toneWhy(q.card, q.tone) : `${cap(q.tone)} tone, ${TONE_THAI[q.tone]}.`)
+  els.tlWhy.textContent = answered && q.pair ? (q.same ? `The same word twice: ${q.tone} tone. Tap it to hear it again.` : `${cap(toneOfTranslit(q.pair[0].translit))}, then ${q.tone}. Tap a word to hear it.`)
+    : answered && page === 'listen' && mode === 'tone' ? `${toneWhy(q.card, q.tone)} Tap a tone to hear it.`
+    : answered ? (wordCard ? toneWhy(q.card, q.tone) : `${cap(q.tone)} tone, ${TONE_THAI[q.tone]}.`)
     : found.length ? `${cap(found.join(', '))}.` : page === 'listen' ? 'Tap the speaker to hear it again.' : '';
   const locked = shown != null;
   els.tlAnswers.className = `learn-pills tl-answers tl-${step.kind}${step.kind === 'word' && step.options.length > 4 ? ' tl-many' : ''}${locked ? ' locked' : ''}`;
@@ -4858,6 +5007,13 @@ function renderToneQuiz() {
       curve.classList.add(`tone-${o}`);
       b.append(curve, clfEl('b', `tone-${o}`, cap(o)));
       b.title = `${cap(o)} tone (${i + 1})`;
+      // Listen: a tone not on offer waits, greyed; once answered each says a word with its tone (toneAlts).
+      if (page === 'listen' && !locked && !step.offer.includes(o)) { b.disabled = true; b.classList.add('tl-off'); }
+      const alt = page === 'listen' && locked ? (q.alts ||= toneAlts(q))[o] : null;
+      if (alt) { b.append(clfThai('span', 'tl-opt-alt', alt.thai)); b.title = `Hear ${alt.thai}, ${o} tone (${i + 1})`; b.classList.add('tl-hear'); }
+    } else if (step.kind === 'same') {
+      b.append(clfEl('b', '', o === 'same' ? 'Same' : 'Different'));
+      b.title = `${o === 'same' ? 'The same tone' : 'Different tones'} (${i + 1})`;
     } else {
       b.append(clfEl('b', step.kind === 'cls' ? `cls-${CLASS_NAMES[o]}` : '', step.kind === 'cls' ? cap(CLASS_NAMES[o]) : TONE_STEP_ENDS.find(([id]) => id === o)[1]));
       b.title = `${cap(said(o))} (${i + 1})`;
@@ -4873,10 +5029,12 @@ function answerTone(i) {
   const step = quiz?.steps[quiz.step];
   const o = step?.options[i];
   if (!quiz?.q || o == null || quiz.stepPicked != null) return;
-  if (quiz.picked !== null) { // answered: in the word kinds, an answer's word, to compare them
-    if (step.kind === 'word') speak(cardSay(o));
+  if (quiz.picked !== null) { // answered: an answer's word, to compare them (Listen's tones: toneAlts)
+    if (step.kind === 'word') (quiz.page === 'listen' ? toneSay : speak)(cardSay(o));
+    else if (step.kind === 'tone' && quiz.page === 'listen' && quiz.q.alts?.[o]) toneSay(quiz.q.alts[o].say);
     return;
   }
+  if (step.kind === 'tone' && quiz.page === 'listen' && !step.offer.includes(o)) return; // not on offer
   const right = toneOptionRight(quiz, o);
   if (!right) quiz.slipped = true;
   if (quiz.step < quiz.steps.length - 1) { // Step by step: what it was, then the next step (longer after a miss)
@@ -4896,12 +5054,21 @@ function answerTone(i) {
   // Each tone's answers and those right, by day (Home's Tones panel): Read's tq, Listen's tl.
   const store = loadStore();
   const log = (dayLog(store)[quiz.page === 'listen' ? 'tl' : 'tq'] ||= {});
-  log[quiz.q.tone] = (log[quiz.q.tone] || 0) + 1;
-  if (allRight) log[`${quiz.q.tone}ok`] = (log[`${quiz.q.tone}ok`] || 0) + 1;
+  const tone = step.kind === 'same' ? 'sd' : quiz.q.tone; // Same?'s answers apart (sd, sdok): they aren't a tone's
+  log[tone] = (log[tone] || 0) + 1;
+  if (allRight) log[`${tone}ok`] = (log[`${tone}ok`] || 0) + 1;
+  // By ear, which two were mixed up (tl.x, "mid+low"): the tone picked for the one said, a word of another
+  // tone, two different ones called the same. Weights what's asked (toneOffer, pickTonePair), and Home says it.
+  const other = step.kind === 'tone' ? o : step.kind === 'word' ? toneOfTranslit(o.translit) : step.kind === 'same' && !quiz.q.same ? toneOfTranslit(quiz.q.pair[0].translit) : null;
+  if (quiz.page === 'listen' && !allRight && other && other !== quiz.q.tone) {
+    const k = tonePairKey(quiz.q.tone, other);
+    (log.x ||= {})[k] = (log.x[k] || 0) + 1;
+  }
   saveStore(store);
   renderToneQuiz();
   // Said: Listen's again, now it can be read; Read's for the first time; Which word's, the word with the tone.
-  speak(step.kind === 'word' && quiz.page === 'read' ? cardSay(step.options.find((x) => toneOptionRight(quiz, x))) : quiz.q.say);
+  if (quiz.page === 'listen') toneSayQuestion();
+  else speak(step.kind === 'word' ? cardSay(step.options.find((x) => toneOptionRight(quiz, x))) : quiz.q.say);
 }
 
 // The quizzes' keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.
@@ -4911,7 +5078,7 @@ function handleToneKey(e) {
   const key = e.key.toLowerCase();
   const answered = quiz.picked !== null;
   if (/^[1-5]$/.test(key)) answerTone(+key - 1);
-  else if (key === 'p' && (quiz.page === 'listen' || answered)) speak(quiz.q.say);
+  else if (key === 'p' && (quiz.page === 'listen' || answered)) (quiz.page === 'listen' ? toneSayQuestion() : speak(quiz.q.say));
   else if (answered && (key === 'arrowright' || ((key === 'enter' || key === ' ') && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button'))) {
     e.preventDefault();
     nextToneQuestion();
@@ -14575,7 +14742,9 @@ function progressTones() {
   }
   if (listened) {
     if (read) p.append(pEl('h3', 'pg-sub pg-sub-gap', 'By ear'));
-    p.append(bars((t) => ear[t]), pEl('p', 'pg-note', 'How often you got each tone right on Tones’ Listen in the last 4 weeks.'));
+    // What's mixed up most by ear (tl.x), once it's happened a few times.
+    const [mix, times] = Object.entries(toneEar().x).sort((a, b) => b[1] - a[1])[0] || [];
+    p.append(bars((t) => ear[t]), pEl('p', 'pg-note', `How often you got each tone right on Tones’ Listen in the last 4 weeks.${times >= 3 ? ` You mix up ${mix.replace('+', ' and ')} most (${fmtCount(times)} times).` : ''}`));
   }
   return p;
 }
@@ -16877,7 +17046,13 @@ function bindEvents() {
   // Tones: Learn | Cards | Read | Listen, and the quizzes' buttons.
   els.tonePageButtons.forEach((b) => b.addEventListener('click', () => goTonePage(b.dataset.tonePage)));
   els.tlPlay.append(speakerIcon());
-  els.tlPlay.addEventListener('click', () => speakerPress(els.tlPlay, els.tlPlay.dataset.say));
+  els.tlPlay.addEventListener('click', toneSpeakerPress);
+  els.tlLevel.addEventListener('click', cycleToneLevel);
+  els.tlSlow.addEventListener('click', () => {
+    setPreferences({ toneSlow: !toneSlow() });
+    els.tlSlow.setAttribute('aria-pressed', String(toneSlow()));
+    if (state.toneQuiz?.q) toneSayQuestion(); // at the new speed
+  });
   els.tlNext.append(nextChev());
   els.tlNext.addEventListener('click', () => nextToneQuestion());
   // The Alphabet: Letters | Cards | Write, and the grid's class colours.

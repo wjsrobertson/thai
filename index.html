@@ -1200,6 +1200,11 @@
         <p class="clf-count" id="tl-score" role="status"></p>
         <div class="clf-q tl-q" id="tl-q">
           <!-- The speaker is in the card's corner, as a flashcard's; the word, a ? till it's answered, in the middle. -->
+          <!-- Listen's chips, in the card's other corner: Slower, and Which tone's tones on offer (cycleToneLevel). -->
+          <div class="tl-tools" id="tl-tools" hidden>
+            <button type="button" class="sp-chip tl-chip" id="tl-slow" aria-pressed="false" title="Say it slower">Slower</button>
+            <button type="button" class="sp-chip tl-chip" id="tl-level" title="How many tones to choose from: tap to change"></button>
+          </div>
           <div class="tl-say">
             <button type="button" class="row-speak reader-play tl-play" id="tl-play" aria-label="Hear it again" title="Hear it again (P)"></button>
             <p class="tl-th" id="tl-th"></p>

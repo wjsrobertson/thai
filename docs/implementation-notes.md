@@ -11384,3 +11384,40 @@ cards, made in the app from what it already holds:
   meaning (the user, of หวาน beside "leading o-ang (silent; makes yo-yak mid class)": "the answers are too
   different, it is obviously not leading o-ang"). Its keys are `abc:tf-lead:<word>`, apart from Words'. The
   meaning and the topic's note are the back's note; the back's dialog is the word's own (`of`).
+
+**Then: Listen trains the ear, not only tests it.** Asked what was wrong with Listen, I listed six things
+(nothing to compare a miss with; five tones from the first question; every tone as often as the next; words
+guessable from their ending; no slower replay; one voice, single words); the user: "this all sounds good.
+please go ahead" (to the four I'd proposed building; a second voice and phrases are left).
+
+- **Compare after an answer** (Which tone): each tone's pill then says a word with that tone, the word shown
+  under its name (`toneAlts`): the word's own Tone Pairs set's where there is one (ข่า beside ข้า), else The
+  Five Tones' คา ข่า ค่า ค้า ขา; the tone asked is the word itself. The why line says "Tap a tone to hear it."
+- **Same?**, a third kind, first in the row: two words of a Tone Pairs set are said, the same one twice half
+  the time (`pickTonePair`, `toneSayQuestion`: one, 450 ms, the other; a stop, a new question or leaving
+  ends it between them: `tonePlayRun`). Same | Different. Answered, both words show in their tones' colours
+  (26 px, to sit between the chips and the speaker), a tap says each.
+- **Two or three tones at a time** (Which tone): a chip in the card's corner, "5 tones", goes round 5, 2, 3
+  (`cycleToneLevel`, `prefs.toneListenLevel`; 5 as it was). The tones on offer (`toneOffer`) are the pair
+  you mix up most (the close pairs, mid+low, high+rising and falling+high, weigh double till there's
+  something to go by), and for three, the tone most mixed up with either; they stay ten questions, then are
+  chosen again, not the same pair. The five pills keep their places; those not on offer are greyed and
+  don't answer (nor do their keys) till the answer, when all five say their word. With two, the question
+  names them: "High or rising?".
+- **What you mix up is kept**: `tl.x` in the day log, `{ "mid+low": 3 }` (`tonePairKey`: the two tones in
+  TONE_ORDER's order, whichever was said): a tone picked for another, a word of another tone, two different
+  ones called the same. Same?'s answers are `tl.sd` and `tl.sdok`, apart from the tones'. Both are counters
+  inside `tl`, which backup.js already merges as it finds them (`maxCounters`, `addCounters`): no change to
+  the backup format; `backup_check` passes.
+- **It leans to what you miss**: with all five, a tone comes up to three times as often as a sure one, by
+  its share right by ear in the last 4 weeks (`toneEar`, from 5 answers); Same?'s different word is more
+  often of a tone you mix up with the first's; the tones on offer, above.
+- **Slower**, a chip above it (`prefs.toneSlow`): Listen's words at three quarters of the Thai speed
+  (`toneSay`, Stories' Listen's `SLOWER`), the question said again at once.
+- **Home**: By ear's note adds "You mix up high and rising most (8 times)." from three.
+- The chips are 44 tall, in the corner across from the speaker; nothing else moved.
+- Checked headless (`tone_listen_probe.py`; 390 × 664 at Larger and Largest, 1280 × 800; muted, so no sound
+  was heard): the three kinds and the three levels, before and after answers: the card, the chips, the
+  speaker, the answers and Next at the same y throughout; over 60 questions the word is never nearer than
+  18 to the chips or 12 to the speaker; `tl`, `sd`, `sdok` and `x` logged; 1 and P; Read unchanged (no
+  chips, five tones); Home's note; no script errors.
