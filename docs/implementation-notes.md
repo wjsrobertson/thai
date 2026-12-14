@@ -11507,3 +11507,7 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   two to a row, a name and count over a thin bar. 606 tall at 390 wide with all three parts (about 1,000).
 - Learn's ห and อ in front: the pairs (มา → หมา) are in columns, every word the same width and the arrows in a
   line; each was as wide as its word (the user, with a screenshot: "a bit higglety-pigglety").
+- The same for every row of words in Learn (the user: "same for these and others like them in the page",
+  "both top set and bottom set"): `.lesson-words` is a grid of equal columns (two on a phone), and the
+  irregular words' rows (`.lesson-odd`) have the word in a column of one width, the reasons lined up beside.
+  Headless at 390 × 844: no word cut short in any section.
