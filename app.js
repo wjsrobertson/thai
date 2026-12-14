@@ -14863,7 +14863,15 @@ function progressTones() {
   const carded = decks.some((d) => d.begun);
   if (!read && !listened && !carded) return null;
   const recent = rates[0].recent;
-  const p = progressPanel(weakest && gap >= 0.05 ? `Tones: ${weakest[1].toLowerCase()} is the one to work on` : 'Tones');
+  // The title says how much there's been; each part's heading its share right, so no sentences under the
+  // bars, and the rows close together (2026-12-14, the user: the panel "looks bulky and the Tones title is
+  // very bare - most cards have useful info here", "lots of dead space between elements").
+  const p = progressPanel('Tones');
+  const readSum = (f) => month.reduce((a, { d }) => a + (d.tn?.[f] || 0) + (d.tq?.[f] || 0), 0);
+  const all = (f) => TONES.reduce((a, [t]) => a + f(t), 0);
+  const lately = all(readSum) + all(heard) + heard('sd');
+  if (lately) p.firstChild.append(pEl('span', 'ty-h-note', `${fmtCount(lately)} answers in 4 weeks`));
+  const share = (ok, n) => (n ? `${Math.round(ok / n * 100)}% right` : '');
   // No Open on the title: each part under it has its own (2026-12-14, the user: "get rid of the Open next to
   // Tones - just keep Read Open and Listen Open").
   const bars = (rateOf, everOf) => {
@@ -14890,24 +14898,26 @@ function progressTones() {
   };
   // Reading a word's tone, hearing it, and the facts by heart: a heading each, which opens that page of
   // Tones (2026-12-14: Home had nothing of Cards' decks or Same?, and only the panel's title was a link).
-  const sub = (name, go, gap) => { const h = pEl('h3', 'pg-sub'); h.append(pEl('b', '', name)); p.append(h); pgLink(h, go, `Tones’ ${name}`); if (gap) h.parentNode.classList.add('pg-sub-gap'); };
+  const sub = (name, go, gap, what = '') => { const h = pEl('h3', 'pg-sub'); h.append(pEl('b', '', name), what ? ` \u00b7 ${what}` : ''); p.append(h); pgLink(h, go, `Tones’ ${name}`); if (gap) h.parentNode.classList.add('pg-sub-gap'); };
   if (read) {
-    sub('Read', () => openTonePage('read'), false);
-    p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null),
-      pEl('p', 'pg-note', recent ? 'How often you read each tone right on Tones’ Read in the last 4 weeks. The line marks all time.' : 'How often you read each tone right on Tones’ Read.'));
+    const got = recent ? share(all((t) => readSum(`${t}ok`)), all(readSum)) : share(all((t) => by[t].reps - by[t].miss), all((t) => by[t].reps));
+    sub('Read', () => openTonePage('read'), false, [got, weakest && gap >= 0.05 ? `${weakest[1].toLowerCase()} weakest` : ''].filter(Boolean).join(', '));
+    p.append(bars((t) => rate(by[t]), recent ? (t) => by[t].ever : null));
+    if (recent) p.append(pEl('p', 'pg-note', 'The last 4 weeks; the line marks all time.'));
   }
   if (listened) {
-    sub('Listen', () => openTonePage('listen'), read);
-    const same = heard('sd') ? ` Same or different: ${Math.round(heard('sdok') / heard('sd') * 100)}% of ${fmtCount(heard('sd'))} right.` : '';
+    sub('Listen', () => openTonePage('listen'), read, [share(all((t) => heard(`${t}ok`)), all(heard)), heard('sd') ? `Same? ${Math.round(heard('sdok') / heard('sd') * 100)}%` : ''].filter(Boolean).join(', '));
     // What's mixed up most by ear (tl.x), once it's happened a few times.
     const [mix, times] = Object.entries(toneEar().x).sort((a, b) => b[1] - a[1])[0] || [];
-    p.append(bars((t) => ear[t]), pEl('p', 'pg-note', `How often you got each tone right on Tones’ Listen in the last 4 weeks.${times >= 3 ? ` You mix up ${mix.replace('+', ' and ')} most (${fmtCount(times)} times).` : ''}${same}`));
+    p.append(bars((t) => ear[t]));
+    if (times >= 3) p.append(pEl('p', 'pg-note', `Mixed up most: ${mix.replace('+', ' and ')} (${fmtCount(times)} times).`));
   }
-  if (carded) { // Cards' decks: how far through each, and how much of it has stuck; a row opens its deck
-    sub('Cards', () => openTonePage('cards'), read || listened);
-    const rows = pEl('div', 'pg-tones pg-decks');
+  if (carded) { // Cards' decks, two to a row: how far through each (the darker part solid); one opens its deck
+    const sum = (f) => decks.reduce((a, d) => a + d[f], 0);
+    sub('Cards', () => openTonePage('cards'), read || listened, `${fmtCount(sum('begun'))} of ${sum('n')} answered${sum('solid') ? `, ${fmtCount(sum('solid'))} solid` : ''}`);
+    const rows = pEl('div', 'pg-decks');
     for (const d of decks) {
-      const row = pEl('button', 'pg-tone pg-deck');
+      const row = pEl('button', 'pg-deck');
       row.type = 'button';
       row.title = `${d.label}: ${d.begun} of ${d.n} answered, ${d.solid} solid`;
       const bar = pEl('span', 'pg-bar');
@@ -14916,11 +14926,13 @@ function progressTones() {
       const solid = pEl('i', 'pg-bar-solid');
       solid.style.width = `${Math.round(d.solid / d.n * 100)}%`;
       bar.append(begun, solid);
-      row.append(pEl('span', 'pg-tone-name', d.label), bar, pEl('b', '', `${d.begun}/${d.n}`));
+      const name = pEl('span', 'pg-deck-name', d.label.replace(/^Consonant c/, 'C')); // "Consonant classes" was cut short in half a phone's width
+      name.lang = /[\u0e00-\u0e7f]/.test(d.label) ? 'th' : '';
+      row.append(name, pEl('b', '', `${d.begun}/${d.n}`), bar);
       row.addEventListener('click', () => pgGo(() => openToneDeck(d.set)));
       rows.append(row);
     }
-    p.append(rows, pEl('p', 'pg-note', 'How many of each deck you’ve answered on Tones’ Cards. The darker part is remembered for three weeks or more.'));
+    p.append(rows);
   }
   return p;
 }

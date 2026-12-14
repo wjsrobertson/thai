@@ -3972,13 +3972,17 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles .pg-s2 { background: color-mix(in srgb, var(--hard) 26%, var(--panel)); border-color: var(--hard); }
 .pg-tiles .pg-s3 { background: color-mix(in srgb, var(--good) 26%, var(--panel)); border-color: var(--good); }
 /* The tones: a bar each, in its colour. */
-.pg-tones { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; } /* the panel's height, beside Cards' */
-.pg-tone { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 8px 0; }
+.pg-tones { display: flex; flex-direction: column; } /* its rows close together (the user, 2026-12-14: "lots of dead space"); spread over the panel's height beside Cards' till then */
+.pg-tone { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; margin: 2px 0; }
 .pg-tone-name { font-weight: 600; }
-/* Tones' decks of facts: a row a deck, a button to it; its bar's lighter part answered, the darker solid. */
-.pg-decks { flex: none; }
-.pg-deck { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.6em; width: 100%; min-height: 44px; margin: 0; padding: 0; background: transparent; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.pg-deck .pg-tone-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-tones + .pg-note { margin-top: 4px; }
+/* Tones' decks of facts, two to a row: each a button to its deck, its name and count over a thin bar, the
+   bar's lighter part answered, the darker solid. */
+.pg-decks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+.pg-deck { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3px 8px; min-height: 44px; margin: 0; padding: 4px 0; background: transparent; border: 0; border-radius: 0; color: var(--ink); font: inherit; font-size: calc(14px * var(--fs, 1)); text-align: left; cursor: pointer; }
+.pg-deck-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-deck b { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.pg-deck .pg-bar { grid-column: 1 / -1; height: 6px; }
 .pg-deck .pg-bar i { position: absolute; top: 0; left: 0; background: var(--accent); }
 .pg-deck .pg-bar .pg-bar-begun { opacity: .4; }
 .pg-bar { position: relative; height: 12px; overflow: hidden; background: var(--panel-2); border-radius: 6px; }
@@ -3998,7 +4002,8 @@ html.dialog-kb .modal.confirm-modal {
 @media (hover: hover) { .pg-prac:hover { background: var(--panel-2); } }
 .pg-prac-val { min-width: 3em; font-variant-numeric: tabular-nums; text-align: right; }
 .pg-prac-val > span { display: block; margin: 0; }
-.pg-sub-gap { margin: 18px 0 0; }
+.pg-sub-gap { margin: 14px 0 0; }
+.pg-head-sub.pg-sub-gap { margin-bottom: 4px; }
 .pg-sub-gap + .pg-week { margin-top: 8px; }
 .pg-to-come { margin: 4px 0 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-align: center; }
 .pg-milestone { color: var(--ink); }

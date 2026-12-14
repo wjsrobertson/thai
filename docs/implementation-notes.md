@@ -11500,3 +11500,8 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
 - The panel's title has no Open (the user: "get rid of the Open next to Tones - just keep Read Open and
   Listen Open"); each part's own is the way in. Try next's rows were then pressed headless: the classes one
   lands on the Consonant classes deck, the mixed-up pair's on Listen's Same?.
+- The panel made compact (the user: it "looks bulky and the Tones title is very bare - most cards have useful
+  info here", "lots of dead space between elements"): the title says how many answers in 4 weeks; each
+  heading its share right (Read's the weakest tone too, Listen's Same?, Cards' answered of 106), in place of
+  the sentences under the bars; the tones' rows 2 apart, not 8 and spread over the panel's height; the decks
+  two to a row, a name and count over a thin bar. 606 tall at 390 wide with all three parts (about 1,000).
