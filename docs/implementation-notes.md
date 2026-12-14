@@ -11429,3 +11429,4 @@ please go ahead" (to the four I'd proposed building; a second voice and phrases 
   the word clear of the badge and the speaker; no script errors. `node --check` passed a line the browser
   refused (`''' : ''`), which blanked the page till `err_probe.py` showed it: the probes' own error
   listener is added after load and misses a script that doesn't parse.
+- "Same? has two waveforms": one now, as the other kinds have, plain and lit once for each of the two words.

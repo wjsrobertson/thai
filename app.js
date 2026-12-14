@@ -4752,7 +4752,7 @@ async function toneSayQuestion() {
   if (!q) return;
   if (!q.pair) { toneSay(q.say); return; }
   const seq = quiz.seq;
-  const turn = (i) => [...els.tlWave.children].forEach((w, k) => { if (k === i) w.dataset.url = sampleUrl(cardSay(q.pair[i]), 'th') || ''; else delete w.dataset.url; });
+  const turn = (i) => { const w = els.tlWave.firstElementChild; if (w) w.dataset.url = sampleUrl(cardSay(q.pair[i]), 'th') || ''; }; // the one waveform lights for each
   els.tlPlay.dataset.say = cardSay(q.pair[0]);
   turn(0);
   const first = toneSay(cardSay(q.pair[0]));
@@ -4952,16 +4952,15 @@ function renderToneQuiz() {
   } else els.tlTh.replaceChildren(); // Listen's word, not yet shown: its waveform instead (below)
   // Listen, till it's answered: the word as a waveform in the card, as the Listen cards elsewhere have
   // (listenButton), a tap saying it again (the user, 2026-12-14: "instead of '? tap the speaker...' remove
-  // the text and put the waveform"). Same?'s two are plain (the same shape twice, or both lighting at once,
-  // would give "same" away): each lights in its turn (toneSayQuestion).
-  const waves = page !== 'listen' || answered ? [] : q.pair ? q.pair.map(() => listenButton(q.say, { play: toneSayQuestion, plain: true }))
-    : [listenButton(q.say, { play: toneSayQuestion })];
+  // the text and put the waveform"). Same? has one for its two words, as the other kinds have one (two for a
+  // few minutes; the user: "Same? has two waveforms"): plain, as neither word's shape is the question's, and
+  // lit once for each word as it's said (toneSayQuestion).
+  const waves = page !== 'listen' || answered ? [] : [listenButton(q.say, { play: toneSayQuestion, plain: !!q.pair })];
   if (waves.length || els.tlWave.childElementCount) { // (kept while a pair is half said and nothing's changed)
     if (!(waves.length && els.tlWave.dataset.for === `${quiz.seq}` && els.tlWave.childElementCount === waves.length)) els.tlWave.replaceChildren(...waves);
     els.tlWave.dataset.for = waves.length ? `${quiz.seq}` : '';
   }
   els.tlWave.hidden = !waves.length;
-  els.tlWave.classList.toggle('tl-wave-pair', waves.length > 1);
   const both = (f) => (q.pair && !q.same ? q.pair.map(f).join(' · ') : f(q.card));
   els.tlTr.textContent = answered ? both((c) => c.translit) : '';
   els.tlEn.textContent = answered ? both((c) => c.english) : '';

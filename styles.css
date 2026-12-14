@@ -2816,13 +2816,11 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-slow::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; } /* a 46 tap target */
 .tl-slow[aria-pressed="false"] { background: var(--panel-2); color: var(--muted); box-shadow: 0 0 0 1px var(--control-border), 0 0 0 3px var(--panel); }
 /* Listen's word till it's answered: its waveform, in the card's middle under the speaker (a Listen card's
-   .listen-wave, smaller: the card is short on a phone). Same?'s two side by side, finer. */
+   .listen-wave, smaller: the card is short on a phone). */
 .tl-wave { position: absolute; inset: 78px 0 6px; display: flex; align-items: center; justify-content: center; gap: 18px; pointer-events: none; }
 .tl-wave[hidden] { display: none; }
 .tl-wave .listen-wave { pointer-events: auto; height: 76px; padding: 0 8px; gap: 3px; }
 .tl-wave .listen-wave i { width: 4px; height: calc(5px + var(--h, .2) * 64px); }
-.tl-wave-pair .listen-wave { gap: 2px; }
-.tl-wave-pair .listen-wave i { width: 3px; }
 .tones-quiz[data-mode="same"] .tl-en { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 /* Once answered, a tone's pill says a word with it: the word under its name, and the dimmed ones readable. */
 .tl-answers .tl-opt-alt { font-size: min(calc(17px * var(--fs, 1)), 20px); line-height: 1.3; color: var(--ink); }
