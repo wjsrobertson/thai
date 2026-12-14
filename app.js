@@ -5263,6 +5263,11 @@ function renderToneQuiz() {
     trail.title = toneReason(s1);
     parts.forEach((p, i) => trail.append(...(i ? [Object.assign(clfEl('span', 'tl-trail-to', '›'), { ariaHidden: 'true' })] : []), p));
     els.tlWhy.replaceChildren(trail);
+    // One line: till Next is there it may run over Next's empty room and the like room on the left; then, or
+    // if that's still too little, its text shrinks to fit (the user, 2026-12-14, with a picture of three
+    // chips on two lines: "there is enough space for the sequence diagram to be on one line but it wraps").
+    const room = els.tlWhy.clientWidth + (answered ? 0 : 2 * (els.tlNext.offsetWidth + 8));
+    for (let px = parseFloat(getComputedStyle(trail).fontSize); px > 10 && trail.scrollWidth > room; px -= 0.5) trail.style.fontSize = `${px}px`;
   }
   // The word itself, while its steps are being found: its consonant in its class's colour, and what makes it
   // live or dead underlined. By whole letters with their marks, never a mark alone (a mark in a span of its

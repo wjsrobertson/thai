@@ -11566,3 +11566,7 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
   least make the thai text clickable so I can hear it"). Not the mark's dialog, tried first: its table of
   tones by class is the answer.
 - Read's kinds are in the order Step by step | Which tone | Which word (the user's order).
+- The step chips stay on one line (the user, with a picture of three on two lines): no wrapping; before an
+  answer they may run over Next's empty room, and the same on the left; if they're still too wide, or once
+  Next is there, their text shrinks to fit. Headless at 390 × 844, 390 × 664 at Largest and 340 × 700: one
+  line each (16 px, or 13.6 at 340 once answered).
