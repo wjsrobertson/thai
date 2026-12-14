@@ -11340,3 +11340,42 @@ the card took what was left, so it changed size with the kind.
   175–378, answers 390–530, Next 542–590, 18 over the tab bar); no scroll; no script errors.
 - The card's lines are a set height (`.tl-q .tl-th` and the three under it), not a least one: Thai from the
   fallback font made a line a pixel or two taller and moved the centred word.
+
+**Then: Cards are decks of facts, with Recognition.** The user asked "what things required to know for tones
+could be memorised in Cards", then "please go ahead". Cards had held the 2,000 words whose tone follows the
+rules: practice at applying them, which Read does. Now six small decks (`TONE_DECKS`, `toneFactDecks`), 109
+cards, made in the app from what it already holds:
+
+| Deck | Cards | Front → back | From |
+|---|---|---|---|
+| Consonant classes | 44 | ก → Mid class | the Alphabet's letters, `consonantClass` |
+| The chart | 17 | "Mid class, with ◌่" → Low tone, ก่า, its curve | `TONE_CHART`, `tableTone` |
+| Live or dead | 14 | "A final -n" → Live, กิน | Live & Dead Syllables' cards |
+| Tone marks | 4 | ◌่ → mái èek, tone mark 1 | Symbols' own cards (one progress) |
+| The five tones | 5 | เสียงสามัญ → Mid tone, its curve | `TONE_THAI`, The Five Tones |
+| ห and อ in front | 25 | หมา → dog, and why | Leading ห & อ's own cards (one progress with Words) |
+
+- **Picked** from a button under the bar (`#tone-deck-button`, where the direction switch is elsewhere; its
+  menu is the Alphabet's sets' look, `toggleToneDecks`; closes on Escape, a tap outside, or a pick),
+  remembered in `prefs.toneDeck`. On a wide screen it sits beside the order switch.
+- **Browse | Recognition** (`sectionHasMode`; `prefs.toneOrderMode`). No Recall or Type, no direction.
+- **A card that asks in words** (`front`: the chart's, the endings'): the Thai is the answer's example, so
+  the front has no speaker, no A and no spelling, and the example is said on the turn (`.front-ask`).
+- **Recognition's choices** where they're a fixed few (`answers`): the three classes, three of the five
+  tones, Live and Dead (two pills).
+- **Keys:** `abc:tf-<deck>:<fact>` (`abc:tf-class:ก`, `abc:tf-rule:M-ek`, `abc:tf-end:กิน`,
+  `abc:tf-tone:mid`): by what's asked, not the example, so an example can change. `abc:` keys pass through
+  backups as they are; `backup_check` passes. The words' old keys (`abc:tones:…`) are kept and still count
+  on Home (`toneRates`); the words are still Read's and Listen's (`tonesScope`). Nothing is orphaned.
+- A back's dialog: a letter's for a class card, the tone's for a tone's name (`showCardDialog`).
+- **The tone's curve, in its colour, on the back** of every card with one tone to show (the user: "add the
+  tone coloured picture to the back of the cards where appropriate"): the chart's, a tone's name, Live or
+  dead's example, and Leading ห & อ's one-syllable words (there only, not on the same cards in Words). Not a
+  class's or a mark's, which have no one tone. It's in the back's top band (`#card-tone`, now in the
+  overlay), between the place and the speaker, level with the speaker's middle: among the back's lines it
+  left no room for a note on a phone's card under the two rows.
+- No deck of irregular words: `tones.js` knows one (เขา); the rest of its exceptions are loanwords.
+- Checked headless (`tone_cards_probe.py`, 390 × 664 at Larger and Largest, 1280 × 800): six decks in the
+  menu, each in Browse (front, back) and Recognition (choices, an answer); the deck button, the switch, the
+  card and the pills at the same y in every deck; backs fit but Leading ห & อ's long notes (as in Words) and,
+  at Largest, a tone mark's (as in Symbols); no script errors.

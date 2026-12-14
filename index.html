@@ -386,6 +386,9 @@
       </div>
       <!-- The page's own controls, which scroll away with it. -->
       <div class="bar-rest">
+      <!-- Tones' Cards: which deck of facts (2026-12-14; toggleToneDecks), where the direction switch is elsewhere. -->
+      <button type="button" class="tone-deck-button" id="tone-deck-button" aria-haspopup="menu" aria-expanded="false" title="Choose a deck"><span id="tone-deck-label"></span><svg class="tone-deck-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div class="alpha-set-menu tone-deck-menu" id="tone-deck-menu" role="menu" aria-label="Tone decks" hidden></div>
       <div class="segmented flashcards-only" role="radiogroup" aria-label="Card direction">
         <button type="button" role="radio" class="seg-btn" data-direction="th-en" aria-checked="true"><span class="dir-long">Thai</span><span class="dir-short">TH</span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg><span class="dir-long">English</span><span class="dir-short">EN</span></button>
         <button type="button" role="radio" class="seg-btn" data-direction="en-th" aria-checked="false"><span class="dir-long">English</span><span class="dir-short">EN</span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg><span class="dir-long">Thai</span><span class="dir-short">TH</span></button>
@@ -458,6 +461,9 @@
           <div class="face back">
             <div class="face-overlay">
               <div class="pos-badge stat-pos">—</div>
+              <!-- The tone's curve, in its colour (Tones' cards: showCardTone): in the top band, between the
+                   place and the speaker, where it takes no room from the back's lines (2026-12-14). -->
+              <div class="card-tone" id="card-tone" hidden></div>
               <button type="button" class="speak speak-btn" aria-label="Play Thai audio" title="Play Thai audio"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path class="wave wave1" d="M15.5 8.5a5 5 0 0 1 0 7" /><path class="wave wave2" d="M18.5 5.5a9.5 9.5 0 0 1 0 13" /><path class="mute-x" d="M16 9l6 6M22 9l-6 6" /></svg></button>
               <!-- Auto-play on/off (renderAutoBadges): A on the speaker's edge. Off, the card keeps quiet
                    until its speaker is pressed, so the sound doesn't give the answer away. -->
@@ -469,7 +475,6 @@
               <!-- Thai → English: the Thai again, at the English's size, above the transliteration. -->
               <div class="english back-script" id="card-back-thai" hidden></div>
               <img class="card-pic" id="card-pic" alt="" hidden> <!-- a letter's picture (the Alphabet's cards) -->
-              <div class="card-tone" id="card-tone" hidden></div> <!-- the tone's curve, in its colour (Tones' cards: showCardTone) -->
               <div class="translit" id="card-translit"></div>
               <div class="english" id="card-english"></div>
               <div class="note" id="card-note"></div>

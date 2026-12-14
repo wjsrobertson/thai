@@ -216,6 +216,7 @@ html.scrolled .stage[data-view="wordlist"]:has(.adding-pin:not([hidden])) .secti
 html:has(.stage[data-view="wordlist"] .adding-pin:not([hidden])) { scroll-padding-top: 162px; }
 .bar-rest { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .bar-rest > * { margin-bottom: 12px; } /* under a row, none when they're all hidden */
+.tone-deck-button { width: 100%; height: 48px; margin-right: 0; padding: 0 14px; } /* Tones' Cards: its deck, a row of its own */
 html { scroll-padding: 88px 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 8px); }
 
 /* ---------- flashcard: full-width card, answer pills, then prev/next under the thumb ---------- */
@@ -250,6 +251,8 @@ html { scroll-padding: 88px 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom,
 .flip-btn, .spell-btn { bottom: 10px; }
 .spell-btn { left: 10px; font-size: 32px; }
 .speak { top: 10px; right: 10px; font-size: 33px; }
+.card-tone { top: 10px; height: 72px; }
+.card-tone .tone-curve { width: 84px; height: 47px; }
 /* Left of the speaker (top 10, right 10, 72 across), level with its middle, 12 px clear of it. */
 .auto-badge { top: 31px; right: 94px; width: 30px; height: 30px; font-size: 16px; line-height: 30px; }
 .flip-btn { right: 10px; font-size: 39px; }

@@ -65,6 +65,9 @@ const els = {
   tonesSection: document.getElementById('tones-section'),
   tonesLearn: document.getElementById('tones-learn'),
   tonesQuiz: document.getElementById('tones-quiz'),
+  toneDeckButton: document.getElementById('tone-deck-button'),
+  toneDeckLabel: document.getElementById('tone-deck-label'),
+  toneDeckMenu: document.getElementById('tone-deck-menu'),
   tonePageButtons: [...document.querySelectorAll('[data-tone-page]')],
   tlModes: document.getElementById('tl-modes'),
   tlScore: document.getElementById('tl-score'),
@@ -1014,7 +1017,8 @@ const cardSay = (card) => card.say || card.thai;
 function cardKey(card) {
   // The Alphabet's letters have their own progress (the user's call, 2026-10-14), apart from the
   // same letters' cards in Thai Script's topics: abc:ก.
-  if (card.alpha) return card.alphaSet === 'consonants' ? `abc:${card.thai}` : `abc:${card.alphaSet}:${card.thai}`;
+  // A Tones fact card (toneFactDecks) is keyed by what it asks, not its example: abc:tf-rule:M-live.
+  if (card.alpha) return card.alphaSet === 'consonants' ? `abc:${card.thai}` : `abc:${card.alphaSet}:${card.fact || card.thai}`;
   // Stable id per card; thai+english is unique enough for hand-curated decks.
   return `${card.thai}::${card.english}`;
 }
@@ -1321,8 +1325,8 @@ function renderCard() {
   els.backThai.hidden = !thaiSide;
   if (thaiSide) {
     if (state.direction === 'listen') els.thai.replaceChildren(listenButton(cardSay(c)));
-    else els.thai.textContent = c.thai;
-    els.thai.classList.remove('front-en');
+    else els.thai.textContent = c.front || c.thai; // a Tones rule card asks in words (c.front); its Thai is the back's example
+    els.thai.classList.toggle('front-en', !!c.front);
     els.translit.textContent = c.translit;
     els.english.textContent = c.english;
     els.english.classList.remove('back-th');
@@ -1333,6 +1337,7 @@ function renderCard() {
     els.english.textContent = c.thai;
     els.english.classList.add('back-th');
   }
+  els.card.classList.toggle('front-ask', !!c.front);
   noteText(els.note, cardNote(c));
   showPic(els.cardPic, c);
   showCardTone(c);
@@ -1348,7 +1353,7 @@ function renderCard() {
   fitCardText();
   renderAutoBadges();
   if (state.view === 'flashcards' && state.orderMode !== 'review' && !state.reading.active) { // Review mode hides this card
-    if ((state.direction !== 'en-th' || state.showingBack) && autoPlayOn()) speak(cardSay(c));
+    if (((state.direction !== 'en-th' && !c.front) || state.showingBack) && autoPlayOn()) speak(cardSay(c)); // c.front: its example would give the answer away
     else stopAudio(); // nothing to say yet, but don't carry on with the last card's word or spelling
   }
 }
@@ -1403,7 +1408,7 @@ function flipCard() {
   if (answeringMode() && !state.learnAnswers.has(c.key)) return;
   setFlipped(!state.showingBack);
   // Turning to the side that speaks says the word (speakingSide).
-  if (speakingSide(state.direction, state.showingBack) && autoPlayOn()) speak(cardSay(c));
+  if (speakingSide(c.front ? 'en-th' : state.direction, state.showingBack) && autoPlayOn()) speak(cardSay(c));
 }
 
 // The side of a card that says its Thai when turned to (or shown): Thai → English's front (the
@@ -1737,7 +1742,7 @@ function resolveStoriesScope(id) {
 // so the picker is the same on all three pages.
 function flashScope() {
   if (state.section === 'alphabet') return alphaScope();
-  if (state.section === 'tones') return tonesScope();
+  if (state.section === 'tones') return toneCardsScope();
   if (state.section === 'classifiers') return clfFlashScope();
   return currentScope();
 }
@@ -1749,8 +1754,8 @@ function loadCards() {
     state.cards = mergeProgressIntoCards(alphaScope().cards);
     return;
   }
-  if (state.section === 'tones') { // Tones' Cards: its syllables and words, every one
-    state.cards = mergeProgressIntoCards(tonesScope().cards);
+  if (state.section === 'tones') { // Tones' Cards: the deck of facts in use, every card
+    state.cards = mergeProgressIntoCards(toneCardsScope().cards);
     return;
   }
   if (state.section === 'classifiers') { // the set's (or list's) classifiers, every one
@@ -1820,6 +1825,7 @@ function renderDeckButton() {
   if (onTones()) {
     els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = 'Tones';
+    renderToneDeckButton(); // Cards' deck of facts, under the bar
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.tones));
     return;
   }
@@ -2795,12 +2801,12 @@ const onTones = () => state.view === 'tones' || state.section === 'tones'; // it
 // and features as Alphabet/Words/Phrases", its cards Words' Grammar → Classifiers cards, progress shared).
 const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones']); // Tones' Cards since 2026-12-14
 const ownSection = (s = state.section) => OWN_SECTIONS.has(s);
-const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'] };
-// Tones' Cards are Browse only, Thai first (2026-12-14, the user: "I feel type for example should not be
-// there", then "EN-TH in Tones/cards is pointless… Recognition and recall / TH->EN, 🔊->EN is covered by the
-// quizzes", "cards can stay, but only keep browse"): worked examples to flip through; Read and Listen
-// are the drills. Its two switches are hidden there (styles.css), and nothing is remembered for it.
-const sectionHasMode = (section, mode) => section !== 'tones' || mode === 'practice';
+const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'], tones: ['toneOrderMode', 'toneDirection'] };
+// Tones' Cards are Browse and Recognition, one way (2026-12-14). Browse only for a few hours, while its
+// cards were 2,000 words (the user: "type for example should not be there", "EN-TH in Tones/cards is
+// pointless", "only keep browse"); Recognition came back with the decks of facts (toneFactDecks: things to
+// know by heart are worth being tested on). No Recall or Type, and no direction switch (styles.css).
+const sectionHasMode = (section, mode) => section !== 'tones' || mode === 'practice' || mode === 'test';
 const sectionHasDirection = (section, direction) => section !== 'tones' || direction === 'th-en';
 
 function buildAlphabet() {
@@ -2983,7 +2989,10 @@ function showPic(img, card) {
 // A tone card's back (Tones' Cards): its tone's curve on the staff, in the tone's colour, over the
 // transliteration (2026-12-14, the user: "we should have the coloured tone image on the back").
 function showCardTone(card) {
-  const tone = card?.alphaSet === 'tones' ? toneOfTranslit(card.translit) : null;
+  // .curve: a Tones fact card's. Leading ห & อ's one-syllable words there too (Words' own cards, so not on them):
+  // the user, 2026-12-14: "add the tone coloured picture to the back of the cards where appropriate".
+  const lead = state.section === 'tones' && card && !card.alpha && /^[^\s-]+$/.test(card.translit || '');
+  const tone = card?.curve || (lead || card?.alphaSet === 'tones' ? toneOfTranslit(card.translit) : null);
   els.cardTone.hidden = !tone;
   if (!tone) { els.cardTone.replaceChildren(); return; }
   const curve = toneCurve(tone);
@@ -4530,6 +4539,106 @@ function renderTones() {
     renderToneQuiz();
     if (quiz.picked === null) sayToneQuestion(); // back on a question not yet answered
   }
+}
+
+// ---- Cards: decks of facts ----
+// What there is to know by heart about tones, a small deck each (2026-12-14, the user asked what "could be
+// memorised in Cards", then "please go ahead"). Till then Cards held the 2,000 words whose tone follows the
+// rules (addToneDrill): practice at applying the rules, which is Read's job; those words are still Read's and
+// Listen's, and their old answers still count on Home (toneRates). The cards are made here from what the
+// app already knows (the Alphabet's letters, the chart, the Thai Script topics), so nothing is in two places.
+// A card: `fact`, what it asks, for its key (cardKey); `front`, a question in words where the Thai would give
+// it away (renderCard); `answers`, Recognition's choices where they're a fixed few (buildLearnTrial);
+// `curve`, a tone to draw on the back (showCardTone).
+const TONE_DECKS = [
+  ['class', 'Consonant classes', 'Each letter: mid, high or low'],
+  ['rule', 'The chart', 'A class with a mark or an ending: which tone'],
+  ['end', 'Live or dead', 'An ending: live or dead'],
+  ['mark', 'Tone marks', 'The four marks and their names'],
+  ['tone', 'The five tones', 'Each tone’s Thai name and its shape'],
+  ['lead', 'ห and อ in front', 'A silent letter that changes the class'],
+];
+const TONE_RULE_FRONT = { live: 'live, no mark', deadShort: 'dead, short vowel', deadLong: 'dead, long vowel' };
+const TONE_RULE_ID = { '่': 'ek', '้': 'tho', '๊': 'tri', '๋': 'jattawa' };
+let toneFacts = null;
+function toneFactDecks() {
+  if (toneFacts) return toneFacts;
+  const fact = (set, id, c) => ({ pic: null, note: '', ...c, alpha: true, alphaSet: `tf-${set}`, fact: id });
+  // A chart syllable's transliteration: from a card of its own, or its place in a chant's row (กา ก่า ก้า).
+  const said = new Map();
+  for (const d of allDecks) for (const c of d.cards) {
+    const th = c.thai.split(' '), tl = (c.translit || '').split(' ');
+    if (th.length === 1) said.set(c.thai, c.translit || ''); // a card of its own wins (เสียงสามัญ sǐang sǎa-man)
+    else if (th.length === tl.length) th.forEach((t, i) => { if (!said.has(t)) said.set(t, tl[i]); });
+  }
+  const tones = TONE_ORDER.map((t) => `${cap(t)} tone`);
+  const classes = CHART_CLASSES.map((k) => `${cap(CLASS_NAMES[k])} class`);
+  const cards = {
+    class: alphaCards.map((c) => fact('class', c.thai, { thai: c.thai, translit: c.translit, english: `${cap(CLASS_NAMES[consonantClass(c.thai)])} class`,
+      note: c.english, ...(c.say ? { say: c.say } : {}), answers: classes })),
+    rule: TONE_CHART.flatMap(([column, , syls]) => syls.map((syl, i) => {
+      if (!syl) return null;
+      const cls = CHART_CLASSES[i], tone = tableTone(cls, column);
+      return fact('rule', `${cls}-${TONE_RULE_ID[column] || column}`, { thai: syl, translit: said.get(syl) || '', english: `${cap(tone)} tone`, curve: tone, answers: tones,
+        front: `${cap(CLASS_NAMES[cls])} class, ${TONE_RULE_FRONT[column] || `with ◌${column}`}` });
+    }).filter(Boolean)),
+    end: toneDeck('script-live-dead').filter((c) => /^(live|dead): /.test(c.english) && !c.thai.includes(' ')).map((c) => {
+      const [kind, why] = c.english.split(': ');
+      return fact('end', c.thai, { thai: c.thai, translit: c.translit, english: cap(kind), curve: toneOfTranslit(c.translit), note: c.note || '', front: cap(why), answers: ['Live', 'Dead'] });
+    }),
+    mark: (alphaSets.symbols?.cards || []).filter((c) => isToneMark(c.thai)), // Symbols' own cards: one progress
+    tone: TONE_ORDER.map((t) => fact('tone', t, { thai: TONE_THAI[t], translit: said.get(TONE_THAI[t]) || '', english: `${cap(t)} tone`, curve: t,
+      note: toneCard(t)?.english.split(': ').slice(1).join(': ') || '' })),
+    lead: state.decks.find((d) => d.id === 'script-leading')?.cards || [], // Leading ห & อ's own cards: one progress with Words
+  };
+  toneFacts = {};
+  for (const [set, label, description] of TONE_DECKS) {
+    const list = cards[set];
+    if (!list.length) continue; // Leading ห & อ hidden in Settings → Topics
+    const id = `tones:${set}`;
+    const deck = set === 'lead' ? state.decks.find((d) => d.id === 'script-leading') : { id, name: label, cards: list };
+    toneFacts[set] = { id, set, kind: 'alphabet', name: label, label, description, decks: [deck], cards: list, deckOf: new Map(list.map((c) => [cardKey(c), deck])) };
+    for (const c of list) if (!state.cardIndex.has(cardKey(c))) state.cardIndex.set(cardKey(c), { card: c, deckIds: [id] });
+  }
+  return toneFacts;
+}
+const toneDeckNow = () => { const d = toneFactDecks(); return d[getPreferences().toneDeck] ? getPreferences().toneDeck : Object.keys(d)[0]; };
+const toneCardsScope = () => toneFactDecks()[toneDeckNow()];
+function setToneDeck(set) {
+  toggleToneDecks(false);
+  if (!toneFactDecks()[set] || set === toneDeckNow()) return;
+  setPreferences({ toneDeck: set });
+  delete sectionEngines.tones; // its cards start afresh, as a new set's do on the Alphabet's
+  if (state.section === 'tones') { reloadFlashcards(); fitCardText(); }
+  renderToneDeckButton();
+}
+function renderToneDeckButton() {
+  if (state.section !== 'tones') return;
+  const s = toneCardsScope();
+  els.toneDeckLabel.textContent = s ? `${s.label} · ${s.cards.length}` : '';
+}
+// The decks' menu, under their button (the Alphabet's sets' look: .alpha-set-menu).
+function toggleToneDecks(open = els.toneDeckMenu.hidden) {
+  if (!open && els.toneDeckMenu.hidden) return;
+  els.toneDeckMenu.hidden = !open;
+  els.toneDeckButton.setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  const now = toneDeckNow();
+  els.toneDeckMenu.replaceChildren(...Object.values(toneFactDecks()).map((s) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-set-item' });
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', String(s.set === now));
+    const text = Object.assign(document.createElement('span'), { className: 'alpha-set-text' });
+    text.append(Object.assign(document.createElement('b'), { textContent: `${s.label} · ${s.cards.length}` }), Object.assign(document.createElement('span'), { textContent: s.description }));
+    b.append(text, Object.assign(document.createElement('span'), { className: 'alpha-set-check', ariaHidden: 'true', textContent: '✓' }));
+    b.addEventListener('click', () => setToneDeck(s.set));
+    return b;
+  }));
+  const b = els.toneDeckButton;
+  const bar = document.querySelector('.tabs');
+  const bottom = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight;
+  Object.assign(els.toneDeckMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 340)}px`, maxHeight: `${Math.max(200, bottom - b.getBoundingClientRect().bottom - 18)}px` });
+  if (!TOUCH_SCREEN) (els.toneDeckMenu.querySelector('[aria-checked="true"]') || els.toneDeckMenu.firstElementChild)?.focus();
 }
 
 // ---- Read and Listen: the quizzes ----
@@ -6455,7 +6564,11 @@ function buildLearnTrial(card, deckCards, seenOverride) {
 
   // Compose 3 options and shuffle deterministically. Tones' Read (Read the Tone's
   // syllables) answer with a tone: the right one and two others.
-  const opts = side === 'en' && card.alphaSet === 'tones'
+  // A Tones fact card with a fixed set of answers (a class, a tone, live or dead): the right one and up to two more.
+  const opts = side === 'en' && card.answers
+    ? [card.english, ...pick(card.answers.filter((t) => t !== card.english), Math.min(2, card.answers.length - 1))]
+      .map((text, i) => ({ text, isCorrect: i === 0 }))
+    : side === 'en' && card.alphaSet === 'tones'
     ? [answerText(card, side), ...pick(Object.values(TONE_ANSWERS).filter((t) => t !== answerText(card, side)), 2)]
       .map((text, i) => ({ text, isCorrect: i === 0 }))
     : [card, ...distractors].map((c) => ({
@@ -6548,7 +6661,7 @@ function handleLearnPick(btn, isCorrect) {
 
   // Flip the card to reveal the back face; in English → Thai that's the Thai, so say it now.
   setFlipped(true);
-  if (state.direction === 'en-th' && autoPlayOn()) speak(cardSay(c));
+  if ((state.direction === 'en-th' || c.front) && autoPlayOn()) speak(cardSay(c));
 
   // Saved now, so leaving during the pause loses nothing; then on to the next card, after Settings →
   // Flashcards' pause for a right answer, or the longer one for a wrong answer (to take in the right
@@ -10991,6 +11104,8 @@ function tapCardBack(els, e, card) {
 // vowel dialog; a Tones card's syllable keeps the word dialog, without Add to Cards (showWordPop).
 function showCardDialog(card) {
   if (card.alpha && card.alphaSet === 'consonants') return showLetterPop(null, alphaCards.find((a) => a.thai === card.thai) || card);
+  if (card.alphaSet === 'tf-class') return showLetterPop(null, alphaCards.find((a) => a.thai === card.thai) || card); // Tones' Cards: a letter, a tone
+  if (card.alphaSet === 'tf-tone') return showTonePop(null, card.fact);
   if (card.alpha && card.alphaSet === 'vowels') return showVowelPop(null, alphaSets.vowels.cards.find((v) => v.thai === card.thai) || card);
   return showWordPop(null, card);
 }
@@ -16686,11 +16801,13 @@ function bindEvents() {
   // Deck picker
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
+  els.toneDeckButton.addEventListener('click', () => toggleToneDecks());
   els.deckButton.addEventListener('click', () => (onTones() ? null : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
   buildAlphaParts();
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
+    if (!els.toneDeckMenu.hidden && !e.target.closest('#tone-deck-menu, #tone-deck-button')) toggleToneDecks(false);
   });
   els.addingDone.addEventListener('click', doneAdding);
   // A word or phrase list's (its id after "list:"); a story list's are on Read (storyListActions).
@@ -17100,6 +17217,14 @@ function bindEvents() {
       if (e.key === 'Escape') {
         e.preventDefault();
         closeDeckPicker();
+      }
+      return;
+    }
+    if (!els.toneDeckMenu.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        toggleToneDecks(false);
+        els.toneDeckButton.focus();
       }
       return;
     }

@@ -2011,9 +2011,12 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .card-pic { display: block; width: min(112px, 18vh); height: auto; aspect-ratio: 1; margin: 0 auto 6px; border-radius: 14px; }
 .card-pic[hidden] { display: none; }
 /* A tone card's curve on its back (showCardTone), as large as the tone's dialog has it on a tall card. */
-.card-tone { margin: 0 auto 8px; }
 .card-tone[hidden] { display: none; }
-.card-tone .tone-curve { display: block; width: min(150px, 24vh); height: min(84px, 13.5vh); margin: 0 auto; }
+/* In the back's top band, level with the speaker's middle and in the card's middle: the band is empty
+   there, so the back's lines keep all their room (2026-12-14; it was among them, and with a note under
+   it they no longer fitted a phone's card). */
+.card-tone { position: absolute; top: 18px; left: 0; right: 0; height: 108px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.card-tone .tone-curve { display: block; width: 150px; height: 84px; }
 /* No room for the picture over the words (fitBack): beside them, the words in a column to its right. */
 .card .face-body.pic-beside { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; column-gap: 16px; }
 .card .face-body.pic-beside::before, .card .face-body.pic-beside::after { display: none; }
@@ -2726,7 +2729,16 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 
 /* ---------- Tones (renderTones, 2026-12-14) ---------- */
 /* Its Cards are Browse only, Thai first (the user's call): neither switch has anything to choose. */
-.stage[data-section="tones"] .segmented.flashcards-only:is([aria-label="Card order"], [aria-label="Card direction"]) { display: none !important; }
+.stage[data-section="tones"] .segmented.flashcards-only[aria-label="Card direction"] { display: none !important; }
+.stage[data-section="tones"] .segmented[aria-label="Card order"] .seg-btn:is([data-order="review"], [data-order="type"]) { display: none; } /* Browse | Recognition */
+/* Its deck of facts, a button the bar's width where the direction switch is elsewhere; its menu is the
+   Alphabet's sets' (.alpha-set-menu). */
+.tone-deck-button { display: none; align-items: center; justify-content: space-between; gap: 8px; min-width: 260px; height: 36px; margin-right: 8px; vertical-align: top; padding: 0 12px; line-height: 1; white-space: nowrap; /* a set height: ห and อ's Thai made it 3 taller, and the card moved */ background: var(--panel); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; font-size: calc(16px * var(--fs, 1)); font-weight: 600; text-align: left; cursor: pointer; }
+.stage[data-view="flashcards"][data-section="tones"] .tone-deck-button { display: inline-flex; } /* beside the order switch on a wide screen; the bar's width on a phone (mobile.css) */
+.tone-deck-chevron { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; }
+.tone-deck-menu .alpha-set-text { padding-left: 0 !important; }
+/* A card that asks in words (a Tones rule): its Thai is the answer's example, so no speaker on the front. */
+.card.front-ask .face.front :is(.speak, .auto-badge, .spell-btn) { display: none; } /* nor its spelling said */
 .tone-switch { display: none; }
 .stage:is([data-view="tones"], [data-section="tones"]) .tone-switch { display: inline-flex; } /* Learn | Read | Listen, its Read the Flashcards page */
 .stage[data-view="tones"] .card-wrap,
