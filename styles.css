@@ -2872,7 +2872,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-chip { display: inline-flex; align-items: baseline; padding: 3px 9px; border: 1px solid var(--control-border); border-radius: 999px; font-size: calc(14px * var(--fs, 1)); font-weight: 600; line-height: 1.4; white-space: pre; }
 .tl-chip:not([class*="cls-"], [class*="tone-"]) { color: var(--ink); }
 .tl-chip b { font-size: 1.3em; font-weight: 400; line-height: 1; }
-.tl-chip-todo { border-style: dashed; color: var(--muted); font-weight: 400; }
+.tl-chip-todo { border-style: dashed; color: var(--muted) !important; font-weight: 400; }
+.tl-chip-now { border-style: solid; border-color: var(--accent); color: var(--accent) !important; font-weight: 600; }
 .tl-th .tl-end-mark { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; text-decoration-color: var(--accent); }
 /* Listen's word till it's answered: its waveform, in the card's middle under the speaker (a Listen card's
    .listen-wave, smaller: the card is short on a phone). */
@@ -2911,8 +2912,9 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-answers .learn-pill.wrong::after { content: "✗"; }
 .tl-answers.tl-word.locked .learn-pill { pointer-events: auto; }
 .tl-answers.tl-word .learn-pill.dimmed { opacity: .6; pointer-events: auto; }
-#tl-score { height: calc(14px * 1.4 * var(--fs, 1)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, one height: bold or not */
+#tl-score { height: calc(min(16px * var(--fs, 1), 4.3vw + 4px) * 1.4); font-size: min(calc(16px * var(--fs, 1)), calc(4.3vw + 4px)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, one height: bold or not */
 #tl-score:is(.tl-good, .tl-bad) { font-weight: 600; }
+#tl-score.tl-asking { color: var(--ink); } /* the question, to be read: larger than the 14 it was, and not grey (2026-12-14) */
 #tl-score.tl-good { color: var(--good); }
 #tl-score.tl-bad { color: var(--again); }
 .tl-play.playing, .tl-play:hover { color: var(--accent); border-color: var(--accent); background: var(--control); }

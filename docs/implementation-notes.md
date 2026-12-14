@@ -11556,3 +11556,8 @@ panel's title; nothing of Cards' decks or Same?, and a newcomer was sent straigh
 - Checked headless (`tone_read_probe.py`, `tone_home_probe.py`, 390 × 844): the three kinds before and after
   an answer, the chips filling, Home's chart with cells logged; no script errors; `backup_check` passes.
 - Step by step asks "Which class is its first consonant?" ("its consonant" till the user asked, of a word of three, whether that meant the first).
+- Step by step's three steps are on the card from the start (the user: "what is step by step? I don't
+  understand what it is asking"; then "yes put the three steps on the card"): the chips to come are named
+  (Class, Ending, Tone; a mark's shows the mark), the one being asked ringed in the accent. The question
+  over the card is larger (16, from 14) and in the ink while it's a question, in every kind and on Listen;
+  "1 of 3:" is gone from it. Headless at 390 × 844 and, for Listen's layout, 390 × 664 at Largest.

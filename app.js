@@ -5180,7 +5180,8 @@ function renderToneQuiz() {
     ? `${quiz.wasRight ? '✓' : '✗'} ${cap(q.tone)} tone${step.kind === 'tone' && step.options[picked] !== q.tone ? `, not ${step.options[picked]}`
       : !quiz.wasRight && quiz.steps.length > 1 ? ', after a slip' : ''}` // Step by step: the tone right, a step before it not
     : shown != null ? (toneOptionRight(quiz, step.options[shown]) ? `✓ ${cap(step.fact)}` : `✗ ${cap(step.fact)}, not ${said(step.options[shown])}`)
-    : quiz.steps.length > 1 ? `${quiz.step + 1} of ${quiz.steps.length}: ${ask}` : ask) + tally;
+    : ask) + tally; // ("1 of 3:" before a step's question till the steps were on the card, 2026-12-14)
+  els.tlScore.classList.toggle('tl-asking', !answered && shown == null);
   if (!els.tlPlay.classList.contains('pairing')) els.tlPlay.dataset.say = q.say;
   els.tlPlay.classList.toggle('playing', sayingNow(els.tlPlay.dataset.say));
   if (!wordCard) { // Read's Which word: the tone asked for, its curve and name
@@ -5236,11 +5237,15 @@ function renderToneQuiz() {
   const s1 = page === 'read' && wordCard && q.rule ? toneBreakdown(q.card.thai, q.card.translit)?.[0] : null;
   if (s1 && (answered || mode === 'steps')) {
     const done = answered ? 3 : found.length;
-    const chip = (on, cls, ...kids) => { const c = clfEl('span', `tl-chip${on ? ` ${cls}` : ' tl-chip-todo'}`); c.append(...(on ? kids : ['?'])); return c; };
-    const parts = [chip(done > 0, `cls-${CLASS_NAMES[s1.cls]}`, clfThai('b', '', s1.clsLetter), ` ${cap(CLASS_NAMES[s1.cls])}`)];
-    if (s1.mark) parts.push(chip(true, '', clfThai('b', '', `◌${s1.mark}`)));
-    else parts.push(chip(done > 1, '', TONE_STEP_ENDS.find(([id]) => id === s1.column)[1]));
-    parts.push(chip(answered, `tone-${s1.tone}`, cap(s1.tone)));
+    // A step to come is named (Class, Ending, Tone), the one being asked ringed, so the three are on the card
+    // from the start (the user, 2026-12-14: "what is step by step? I don't understand what it is asking";
+    // then "yes put the three steps on the card"). "?" in each till then.
+    const now = answered ? -1 : found.length; // the step being asked, counted in chips (a mark's chip is never asked)
+    const chip = (on, cls, name, at, ...kids) => { const c = clfEl('span', `tl-chip${on ? ` ${cls}` : ` tl-chip-todo${at === now ? ' tl-chip-now' : ''}`}`); c.append(...(on ? kids : [name])); return c; };
+    const parts = [chip(done > 0, `cls-${CLASS_NAMES[s1.cls]}`, 'Class', 0, clfThai('b', '', s1.clsLetter), ` ${cap(CLASS_NAMES[s1.cls])}`)];
+    if (s1.mark) parts.push(chip(true, '', '', -2, clfThai('b', '', `◌${s1.mark}`)));
+    else parts.push(chip(done > 1, '', 'Ending', 1, TONE_STEP_ENDS.find(([id]) => id === s1.column)[1]));
+    parts.push(chip(answered, `tone-${s1.tone}`, 'Tone', s1.mark ? 1 : 2, cap(s1.tone)));
     const trail = clfEl('span', 'tl-trail');
     trail.title = toneReason(s1);
     parts.forEach((p, i) => trail.append(...(i ? [Object.assign(clfEl('span', 'tl-trail-to', '›'), { ariaHidden: 'true' })] : []), p));
