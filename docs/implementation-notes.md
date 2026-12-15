@@ -12147,7 +12147,7 @@ better. Settings that call more frames voiced find a pitch in more syllables. Th
 of all syllables, and on C-COST's single words 1.5% without a pitch against 2.3%. With stay 0.95 and
 Beta(2, 8) as well, it reached 78.0%, but accuracy where there's a pitch slipped to 80.7%.
 
-The other side of that: frames heard as voiced inside C-COST's marked pauses. Measured on 8 speakers'
+The other side of that: frames heard as voiced inside C-COST's marked pauses. Measured on a sixth of the speakers'
 recordings, with a one-off scratch script, these were 2.2% with the app's settings, 3.2% with voice 0.9
 and 4.2% with all three. In a take, a stray voiced frame before or after the word stretches its span and
 bends its curve. So the paper's settings stay. The tools remain for trying the tracker against new data,
