@@ -12079,7 +12079,7 @@ Thai models there are speech to text). Three CC-licensed leads, all non-commerci
   lotus` tracks them (22,905 with a pitch, pYIN).
 - **Chulalongkorn Corpus of Spoken Thai** (CC BY-NC-SA 4.0, Zenodo 17366698, 6.2 GB): 49 speakers, with
   a list of 206 one-syllable words read in four orders (some three times), and transcriptions with tones
-  checked by phoneticians; the careful single words we've lacked. Downloading.
+  checked by phoneticians; the careful single words we've lacked. Read on 2026-12-16 (below).
 
 **The app's model on LOTUS** (`tools/speak_set_check.mjs lotus`: every speaker, room and microphone new
 to it): 77% (200 ms and over 82%, ending a phrase 83%); before a voice is known 67%. Against 64% on
@@ -12099,3 +12099,34 @@ speak_train_net.py --write`; the model lists its `sets`). Held out: real speech 
 BY-NC-SA 3.0); docs/licensing.md: the model is now non-commercial and share-alike, as write-model.bin is.
 Fake-microphone takes: low, falling, high (now sure, was "just") and rising right; mid heard as low, as
 before (that take falls); no script errors.
+
+### Careful single words: the Chulalongkorn corpus (C-COST) (2026-12-16)
+
+Following on from LOTUS, under the same go-ahead ("if you can improve things, please feel free to
+implement then push"). C-COST (Pittayaporn et al.; CC BY-NC-SA 4.0, Zenodo 17366698) is in
+~/Development/datasets/thai-speech/ccost: the 6.2 GB zip, with only its word-list recordings unzipped
+(ccost/wl, 177 recordings, 2.7 GB). Each speaker reads 206 one-syllable words one at a time, the list in
+two of four orders per recording. The TextGrids have the words, their canonical phones and the phones as
+a corrector placed them by hand, each vowel with its tone (_1 mid, _2 low, _3 falling, _4 high, _5
+rising).
+
+`tools/speech_ccost.py` takes each vowel and coda as the syllable's span, as for LOTUS. Its tone is the
+corrected one. It leaves out the 194 where that differs from the canonical tone (most likely a misread)
+and the 8 recordings graded C for quality. The result is 20,316 syllables from 46 speakers
+→ mfa/syllables-ccost.json, then `speech_tracks.mjs --set ccost` (19,842 with a pitch, pYIN).
+
+**The app's model on them** (`speak_set_check.mjs ccost`; all 46 speakers new to it): 73%. Low is
+weakest at 47%; rising 60%. These are the first numbers on what Speak actually asks
+for, one word said carefully, rather than syllables cut from sentences.
+
+**C-COST in training** (`SPEAK_SETS=lotus,ccost`; `--skip ccost` to compare): its held-out speakers go
+78% → 83% (low 47% → 58%, rising 75% → 86%). Real speech overall is 67% → 68% (200 ms+ 73% → 74%) and
+synthetic words stay at 81%. LOTUS, Gowajee and FLEURS hold within a point; LOTUS's high at 200 ms+
+drops 84% → 77% (a small group). The split is by speaker, not by word, but the features are only the
+pitch contour and dead or not, so knowing the 206 words gives little away. Written to
+data/speak-model.json (its `sets` now list ccost). speak.js matches Python (68%, 74%, 81%). Settings →
+About → Speaking credits it; docs/licensing.md notes it. Fake-microphone takes are as before: four of five
+right, and mid is heard as low because that take falls. No script errors.
+
+Low on single words (58%) is the weak spot now. The next thing to try is the features that would separate
+it from mid (the contour's end below the speaker's mid, creak), not more data.
