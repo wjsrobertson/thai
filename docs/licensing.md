@@ -40,7 +40,8 @@ isn't the GPL: no licence the user could choose would cover them.
   redistribute the recordings is unclear whatever the app's licence. They shouldn't be presented as GPL.
   If that ever matters, Azure Speech's own terms, or a voice with an open licence, would settle it.
 - **`data/speak-model.json`**, the tone guess (Tones → Speak). Since 2026-12-15 it's trained on real
-  speech, Gowajee (MIT; cite its techreport) and FLEURS (CC BY 4.0), both credited in Settings → About,
+  speech, Gowajee (MIT; cite its techreport), FLEURS (CC BY 4.0) and LOTUS (NECTEC; CC BY-NC-SA 3.0, so
+  the model is non-commercial and share-alike, as write-model.bin is), all credited in Settings → About,
   and on edge-tts clips (the app's voice and Premwadee's), a quarter of the weight, so it still inherits
   the recordings' uncertainty. Retrained on real speech alone, that would go. Common Voice is CC0, if it's
   ever used.

@@ -12091,3 +12091,11 @@ boundaries, not the model. Low is weakest (57% at 200 ms+).
 LOTUS's held-out speakers 78% → 79% (200 ms+ 83% → 85%); high better everywhere (Gowajee 51% → 59%);
 the synthetic words' mid 73% → 68%. Not written to the app's model yet: waiting for the Chulalongkorn
 words, to train on everything at once.
+
+**Written to the app (2026-12-15, the user: "if you can improve things, please feel free to implement then
+push"):** data/speak-model.json retrained with LOTUS (`SPEAK_SETS=lotus SPEAK_TRACKER=pyin
+speak_train_net.py --write`; the model lists its `sets`). Held out: real speech 66% (200 ms+ 72%), up from
+64% (69%); synthetic words 81%; speak.js matches. Settings → About → Speaking credits LOTUS (NECTEC, CC
+BY-NC-SA 3.0); docs/licensing.md: the model is now non-commercial and share-alike, as write-model.bin is.
+Fake-microphone takes: low, falling, high (now sure, was "just") and rising right; mid heard as low, as
+before (that take falls); no script errors.

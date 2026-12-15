@@ -91,10 +91,10 @@ if '--write' in sys.argv:
     for kind, key in (('height', 'height'), ('shape', 'own')):
         model[kind] = as_json(fit(X[key], y, synth))
     model['shape']['own'] = True  # speak.js: measure the curve from its own median first
-    out = {'note': 'speak.js hearTone: written by tools/speak_train_net.py from real speech (Gowajee, FLEURS) and synthetic one-syllable clips. Do not edit.',
+    out = {'note': 'speak.js hearTone: written by tools/speak_train_net.py from real speech (`sets`) and synthetic one-syllable clips. Do not edit.',
            'made': date.today().isoformat(), 'words': len(rows), 'heights': old['heights'], **model,
            # the tracker it was trained on, which the app then tracks with (speak.js trackOf); and the app's
            # voice's middle as that tracker hears it (speak_check.mjs --dump), for drawing its clips
-           'tracker': HOW, 'ref': round(json.load(open(os.path.join(MFA, f'synth{SFX}.json')))['ref'], 1)}
+           'tracker': HOW, 'sets': ['gowajee', 'fleurs', *[x for x in os.environ.get('SPEAK_SETS', '').split(',') if x]], 'ref': round(json.load(open(os.path.join(MFA, f'synth{SFX}.json')))['ref'], 1)}
     json.dump(out, open(path, 'w'), separators=(',', ':'))
     print('wrote', path, os.path.getsize(path) // 1024, 'KB')
