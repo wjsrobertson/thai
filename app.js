@@ -2,6 +2,7 @@ import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable,
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
+import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, lerpShape, hearTone, deadOf, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
 import * as Sync from './sync.js';
@@ -110,6 +111,26 @@ const els = {
   moreMenu: document.getElementById('more-menu'), // its list
   moreItems: document.querySelectorAll('.more-item'),
   timeSection: document.getElementById('time-section'),
+  speakingSection: document.getElementById('speaking-section'), // Speaking (2026-12-15)
+  speakPageButtons: document.querySelectorAll('[data-speak-page]'),
+  spFive: document.getElementById('sk-five'),
+  spWord: document.getElementById('sk-word'),
+  spThai: document.getElementById('sk-thai'),
+  spTr: document.getElementById('sk-tr'),
+  spEn: document.getElementById('sk-en'),
+  spTone: document.getElementById('sk-tone'),
+  spListen: document.getElementById('sk-listen'),
+  spVoice: document.getElementById('sk-voice'),
+  spVnum: document.getElementById('sk-vnum'),
+  spTakes: document.getElementById('sk-takes'),
+  spCanvas: document.getElementById('sk-canvas'),
+  spKey: document.getElementById('sk-key'),
+  spHeard: document.getElementById('sk-heard'),
+  spPrev: document.getElementById('sk-prev'),
+  spMine: document.getElementById('sk-mine'),
+  spMic: document.getElementById('sk-mic'),
+  spBoth: document.getElementById('sk-both'),
+  spNext: document.getElementById('sk-next'),
   typingSection: document.getElementById('typing-section'), // Typing (2026-12-09): its path, a round, a round's end
   tyKeysPage: document.getElementById('ty-keys-page'), // Keys (2026-12-10)
   typingPageButtons: [...document.querySelectorAll('[data-typing-page]')], // the bar's Type | Keys
@@ -410,6 +431,7 @@ const DEFAULT_SETTINGS = {
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
   // devFeatures went 2026-12-03 (nothing behind it) and came back 2026-12-15 (the user's call): Speaking's
   // mock-up in More shows only with it on. A store's old true (from before 2026-12-03) turns it on again.
+  speakVoiceHz: 0,                // Speaking → Voice: your middle, in Hz (0: not set); low and high are measured from it
   devFeatures: false,             // Settings → Update → Dev features: work in progress shows (applyDevFeatures)
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
@@ -1831,9 +1853,16 @@ function enterReview() {
 
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
-  // Tones has nothing to choose: the button is its name, not to be tapped or tabbed to (styles.css).
-  els.deckButton.tabIndex = onTones() ? -1 : 0;
-  els.deckButton.setAttribute('aria-disabled', String(onTones()));
+  // Tones and Speaking have nothing to choose: the button is the name, not to be tapped or tabbed to (styles.css).
+  const nameOnly = onTones() || state.view === 'speaking';
+  els.deckButton.tabIndex = nameOnly ? -1 : 0;
+  els.deckButton.setAttribute('aria-disabled', String(nameOnly));
+  if (state.view === 'speaking') {
+    els.deckButtonLabel.classList.remove('has-part');
+    els.deckButtonLabel.textContent = 'Speaking';
+    els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.speaking));
+    return;
+  }
   if (onTones()) {
     els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = 'Tones';
@@ -5814,6 +5843,10 @@ function setView(view, { section = state.kind } = {}) {
   els.typingSection.hidden = view !== 'typing';
   if (view === 'typing') renderTyping();
   else if (document.activeElement === els.tyBox) els.tyBox.blur(); // a phone's keyboard goes with the page
+  els.speakingSection.hidden = view !== 'speaking';
+  paintSpeakSwitch();
+  if (view === 'speaking') renderSpeaking();
+  else if (leaving === 'speaking') spStopAll(); // the microphone closes with the page
   els.tonesSection.hidden = view !== 'tones';
   paintToneSwitch();
   if (view === 'tones') renderTones();
@@ -8006,6 +8039,456 @@ function handleTypingKey(e) {
   }
 }
 
+// ---------- Speaking (2026-12-15) ----------
+// The user: "make the speaking section real… we can work through it like we did for tones, using the mock
+// up as a starting part" (mockups/speaking.html). speak.js tracks the pitch and guesses the tone (its model
+// trained on the app's own one-syllable clips: tools/speak_check.mjs); this is the page.
+// - Say: the most used one-syllable words of each tone (Tones' own, as Listen's), a tone at a time in turn.
+// - Five: Tone Pairs' sets, one syllable through its tones; a wrong tone is another word, and it says which.
+// - Voice: your middle (settings.speakVoiceHz), so low and high are yours. Till it's set the guess goes by
+//   shape alone (the model's `shape`), and between mid and low it can't tell (docs/speaking.md).
+// No score (docs/speaking.md): the curves are the feature, "Heard falling" a hint. A take is kept only while
+// it's on screen; nothing leaves the device. Shadow (a story line's melody) waits for syllable timings.
+const SPEAK_PAGES = ['say', 'five', 'voice'];
+const speakPage = () => (SPEAK_PAGES.includes(getPreferences().speakPage) ? getPreferences().speakPage : 'say');
+const SPEAK_HINT = {
+  mid: 'Level, at your ordinary pitch.', low: 'Start under your middle and stay down.', falling: 'Start high, climb a touch, then drop right through.',
+  high: 'Start at your middle and climb to the top.', rising: 'Dip low first, then climb.',
+};
+const speakVoice = () => +getSettings().speakVoiceHz || 0;
+let speakModel = null; // data/speak-model.json (loadSpeakModel)
+let spCtx = null;
+const spAudio = () => (spCtx ||= new (window.AudioContext || window.webkitAudioContext)());
+// say: Say's words, in turn; five: Five's sets; take: the last take ({ pts, buffer }); said: its contour;
+// rec: while recording ({ stop }); clips: a word's clip, decoded and tracked, by what's said.
+const sp = { say: [], sayAt: 0, five: [], fiveAt: 0, wordAt: 0, fiveDone: new Set(), take: null, said: null, rec: null, clips: new Map(), playing: null };
+
+async function loadSpeakModel() {
+  if (speakModel) return speakModel;
+  try { speakModel = await (await fetch('data/speak-model.json')).json(); } catch { speakModel = null; }
+  return speakModel;
+}
+// A word to say: its own card (for its meaning and dialog), what's said, its tone, and whether it's dead.
+function spWord(c) {
+  const english = c.english.split(' — ').slice(1).join(' — ') || c.english;
+  const own = state.cardIndex.get(`${c.thai}::${english}`)?.card;
+  const card = c.alpha ? (own && !own.alpha ? own : { ...(vocabIndex().get(c.thai)?.cards[0]?.card || c), english }) : c;
+  return { card, say: cardSay(c), tone: toneOfTranslit(c.translit), dead: deadOf(c.translit) };
+}
+// Say's words: each tone's 60 most used of one syllable (what the model knows) with a voice to hear,
+// shuffled, then dealt a tone at a time, the five in a new order each round.
+function spSayWords() {
+  if (sp.say.length) return sp.say;
+  const by = Object.fromEntries(TONE_ORDER.map((t) => [t, []]));
+  for (const c of tonesScope().cards) {
+    const tone = toneOfTranslit(c.translit);
+    if (/[\s-]/.test((c.translit || '').trim()) || by[tone].length >= 60 || !toneHearable(c)) continue;
+    by[tone].push(spWord(c));
+  }
+  const piles = TONE_ORDER.map((t) => shuffled(by[t]));
+  for (let i = 0; piles.some((p) => p.length > i); i++) for (const p of shuffled(piles)) if (p[i]) sp.say.push(p[i]);
+  return sp.say;
+}
+// Five's sets: Tone Pairs' of three or more words, the fives first, each in the tones' order.
+function spFiveSets() {
+  if (sp.five.length) return sp.five;
+  sp.five = toneSets().filter((s) => s.length >= 3).sort((a, b) => b.length - a.length)
+    .map((s) => s.map(spWord).sort((a, b) => TONE_ORDER.indexOf(a.tone) - TONE_ORDER.indexOf(b.tone)));
+  return sp.five;
+}
+const spWordNow = () => (speakPage() === 'five' ? spFiveSets()[sp.fiveAt]?.[sp.wordAt] : spSayWords()[sp.sayAt]) || null;
+
+// A word's clip, decoded and tracked (its dashed curve), or null where there's none (the device's voice).
+async function spClip(say) {
+  if (sp.clips.has(say)) return sp.clips.get(say);
+  const url = sampleUrl(say, 'th');
+  let c = null;
+  if (url) {
+    try {
+      const raw = await (await fetch(url)).arrayBuffer();
+      const buffer = await new Promise((ok, no) => spAudio().decodeAudioData(raw, ok, no)); // the callback form: older iPhones
+      c = { pts: voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate)) };
+    } catch { c = null; }
+  }
+  sp.clips.set(say, c);
+  return c;
+}
+function spPlayTake() {
+  if (!sp.take?.buffer || mutedNotice()) return Promise.resolve();
+  return new Promise((done) => {
+    sp.playing?.stop();
+    const src = spAudio().createBufferSource();
+    src.buffer = sp.take.buffer;
+    src.connect(spAudio().destination);
+    src.onended = () => { if (sp.playing === src) sp.playing = null; done(); };
+    sp.playing = src;
+    spAudio().resume().then(() => src.start());
+  });
+}
+function spStopAll() {
+  sp.rec?.stop();
+  sp.playing?.stop();
+  sp.playing = null;
+  stopAudio();
+}
+
+// Record till the voice stops (or `longest` seconds, or the button again), drawing as it goes: `live(pts)`
+// each frame. { pts (voiced), buffer (to play back, if MediaRecorder could) }. The iPhone plays quietly
+// while a microphone is open, so the tracks stop after each take.
+async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
+  const mic = els.spMic;
+  let stopNow = false;
+  sp.rec = { stop: () => { stopNow = true; } };
+  const done = () => { sp.rec = null; mic.classList.remove('on'); mic.setAttribute('aria-label', 'Record'); mic.style.setProperty('--level', 0); };
+  mic.classList.add('on');
+  mic.setAttribute('aria-label', 'Stop');
+  const pts = [];
+  let buffer = null, stream = null, src = null;
+  try {
+    await spAudio().resume();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    src = spAudio().createMediaStreamSource(stream);
+    const an = spAudio().createAnalyser();
+    an.fftSize = 4096;
+    src.connect(an);
+    const chunks = [], mr = window.MediaRecorder ? new MediaRecorder(stream) : null;
+    if (mr) { mr.ondataavailable = (e) => chunks.push(e.data); mr.start(); }
+    const raw = new Float32Array(an.fftSize), t0 = performance.now();
+    let last = 0;
+    await new Promise((resolve) => {
+      const tick = () => {
+        const t = (performance.now() - t0) / 1000;
+        an.getFloatTimeDomainData(raw);
+        const [x, sr] = thin(raw, spAudio().sampleRate), need = Math.round(sr * 0.04) + Math.ceil(sr / 70) + 1;
+        const f = pitchAt(x, x.length - need, sr);
+        let e = 0;
+        for (let i = raw.length - 1024; i < raw.length; i++) e += raw[i] * raw[i];
+        mic.style.setProperty('--level', Math.min(1, Math.sqrt(e / 1024) * 8).toFixed(2));
+        if (f && (!pts.length || t - pts[pts.length - 1].t > 0.008)) { pts.push({ t, f }); last = t; }
+        live(pts);
+        if (stopNow || t > longest || (pts.length > 6 && t - last > quiet) || state.view !== 'speaking') return resolve();
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    if (mr) {
+      await new Promise((ok) => { mr.onstop = ok; mr.stop(); });
+      try {
+        const bytes = await new Blob(chunks).arrayBuffer();
+        buffer = await new Promise((ok, no) => spAudio().decodeAudioData(bytes, ok, no));
+      } catch { /* no playback of this take */ }
+    }
+  } finally {
+    stream?.getTracks().forEach((tr) => tr.stop());
+    src?.disconnect();
+    done();
+  }
+  // The take read again from its recording, as the model's clips were (trackOf every 10 ms over the whole);
+  // the frames read live, which only draw it as it comes, where there's no recording.
+  const whole = buffer ? voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate)) : [];
+  return { pts: whole.length >= 5 ? whole : voiced(pts), buffer };
+}
+// Why there's no take: the microphone refused, missing, or not allowed here.
+function spMicError(err) {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return 'The microphone needs the app over HTTPS (as installed), not this address.';
+  if (err?.name === 'NotAllowedError') return 'The microphone is off for this app. Allow it when asked, or in the phone’s Settings → Safari → Microphone.';
+  if (err?.name === 'NotFoundError') return 'No microphone found.';
+  return `The microphone didn’t start (${err?.message || err}).`;
+}
+
+// ---- Drawing: a stage, semitones from your middle top to bottom, the syllable start to end ----
+const spCss = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function spStage(range = 7.5) {
+  const canvas = els.spCanvas, r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(r.width * dpr) || canvas.height !== Math.round(r.height * dpr)) {
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+  }
+  const g = canvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, r.width, r.height);
+  const pad = { l: 56, r: 14, t: 14, b: 30 }, w = r.width - pad.l - pad.r, h = r.height - pad.t - pad.b;
+  const s = { g, w: r.width, h: r.height, x: (u) => pad.l + u * w, y: (semi) => pad.t + h * (1 - (Math.max(-range, Math.min(range, semi)) + range) / (2 * range)) };
+  g.font = '12px system-ui, sans-serif';
+  g.textBaseline = 'middle';
+  for (const [semi, name] of [[4, 'high'], [0, 'middle'], [-4, 'low']]) {
+    g.strokeStyle = spCss('--border');
+    g.globalAlpha = semi ? 0.35 : 0.8;
+    g.lineWidth = 1;
+    g.setLineDash(semi ? [2, 5] : []);
+    g.beginPath(); g.moveTo(pad.l, s.y(semi)); g.lineTo(r.width - pad.r, s.y(semi)); g.stroke();
+    g.globalAlpha = 1;
+    g.setLineDash([]);
+    g.fillStyle = spCss('--muted');
+    g.fillText(name, 8, s.y(semi));
+  }
+  return s;
+}
+function spCurve(s, vals, { color, width = 3, alpha = 1, dash = [], head = false }) {
+  const { g } = s;
+  g.save();
+  g.strokeStyle = color; g.lineWidth = width; g.globalAlpha = alpha; g.setLineDash(dash); g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  let px = 0, py = 0;
+  vals.forEach((v, i) => { px = s.x(i / (vals.length - 1)); py = s.y(v); if (i) g.lineTo(px, py); else g.moveTo(px, py); });
+  g.stroke();
+  if (head) { g.setLineDash([]); g.globalAlpha = 1; g.shadowColor = color; g.shadowBlur = 14; g.fillStyle = color; g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill(); }
+  g.restore();
+}
+// Your points while they come: x by time (a syllable is about half a second), against `ref`.
+function spLive(s, pts, ref, span = 0.6) {
+  if (pts.length < 2) return;
+  const t0 = pts[0].t, len = Math.max(span, pts[pts.length - 1].t - t0), { g } = s, color = spCss('--accent');
+  g.save();
+  g.strokeStyle = color; g.lineWidth = 3.5; g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  let px = 0, py = 0;
+  pts.forEach((p, i) => { px = s.x((p.t - t0) / len); py = s.y(semitones(p.f, ref)); if (i && p.t - pts[i - 1].t < 0.08) g.lineTo(px, py); else g.moveTo(px, py); });
+  g.stroke();
+  g.shadowColor = color; g.shadowBlur = 16; g.fillStyle = color;
+  g.beginPath(); g.arc(px, py, 6.5, 0, 7); g.fill();
+  g.restore();
+}
+// A tone's shape as a small line (the word's tone, Five's tiles), as Tones' curves are drawn.
+const spGlyph = (tone) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 26 16');
+  svg.setAttribute('class', 'sk-glyph');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', lerpShape(SPEAK_SHAPES[tone], 9).map((v, i) => `${i ? 'L' : 'M'}${(2 + i * 2.75).toFixed(1)} ${(8 - v * 1.2).toFixed(1)}`).join(''));
+  svg.append(path);
+  return svg;
+};
+// The middle a take is measured from: your voice, once set; till then the take's own.
+const spRefFor = (pts) => speakVoice() || median(pts.map((p) => p.f)) || 120;
+
+function spDrawWord(livePts = null) {
+  const w = spWordNow();
+  const s = spStage();
+  if (!w) return;
+  spCurve(s, lerpShape(SPEAK_SHAPES[w.tone]), { color: spCss(`--tone-${w.tone}`), width: 26, alpha: 0.2 });
+  const c = sp.clips.get(w.say), cc = c && speakModel?.ref && contour(c.pts, speakModel.ref);
+  if (cc) spCurve(s, cc, { color: spCss('--muted'), width: 2, dash: [5, 5] });
+  if (livePts) spLive(s, livePts, spRefFor(livePts));
+  else if (sp.said) spCurve(s, sp.said, { color: spCss('--accent'), width: 3.5, head: true });
+}
+const spHeard = (...kids) => els.spHeard.replaceChildren(...kids);
+const spSmall = (text) => Object.assign(document.createElement('small'), { textContent: text });
+const spToneName = (tone) => { const b = document.createElement('b'); b.dataset.tone = tone; b.textContent = tone; return b; };
+
+function spShowWord() {
+  sp.said = null;
+  sp.take = null;
+  els.spMine.disabled = els.spBoth.disabled = true;
+  const w = spWordNow();
+  const five = speakPage() === 'five';
+  els.spFive.hidden = !five;
+  if (five) {
+    const set = spFiveSets()[sp.fiveAt] || [];
+    els.spFive.style.setProperty('--n', set.length);
+    els.spFive.replaceChildren(...set.map((x, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.tone = x.tone;
+      b.className = sp.fiveDone.has(i) ? 'done' : '';
+      b.setAttribute('aria-current', String(i === sp.wordAt));
+      b.setAttribute('aria-label', `${x.card.thai}, ${x.tone}${sp.fiveDone.has(i) ? ', said' : ''}`);
+      b.append(Object.assign(document.createElement('span'), { className: 't', lang: 'th', textContent: x.card.thai }), spGlyph(x.tone));
+      b.addEventListener('click', () => { spStopAll(); sp.wordAt = i; spShowWord(); speakAndWait(x.say, 'th'); });
+      return b;
+    }));
+  }
+  if (!w) { spHeard(spSmall('Nothing to say here: Settings → Topics may hide Thai Script’s tone topics.')); spDrawWord(); return; }
+  els.speakingSection.dataset.tone = w.tone; // the word's colours, and the key's band
+  els.spThai.textContent = w.card.thai;
+  els.spTr.textContent = w.card.translit || '';
+  els.spEn.textContent = w.card.english || '';
+  els.spTone.replaceChildren(spGlyph(w.tone), `${w.tone} tone`);
+  spHeard(spSmall(five && sp.fiveDone.size === (spFiveSets()[sp.fiveAt] || []).length ? 'All of them. Tap one to hear it again, or › for the next set.' : SPEAK_HINT[w.tone]));
+  spDrawWord();
+  Promise.all([loadSpeakModel(), spClip(w.say)]).then(() => { if (spWordNow() === w && !sp.rec) spDrawWord(); });
+}
+
+// What it heard, in words: never a score (docs/speaking.md). True if it was the tone asked for (or, with no
+// voice set, level for a level one).
+function spVerdict(w, c) {
+  const model = speakModel?.[speakVoice() ? 'height' : 'shape'];
+  if (!model) { spHeard(spSmall('Couldn’t load what tells the tones apart. Your curve is over the tone’s.')); return false; }
+  const h = hearTone(c, { model, dead: w.dead });
+  spKeepTake(w, h);
+  const right = h.tone === w.tone;
+  const level = !speakVoice() && ['mid', 'low'].includes(h.tone) && ['mid', 'low'].includes(w.tone);
+  const set = speakPage() === 'five' ? spFiveSets()[sp.fiveAt] || [] : [];
+  const other = set.find((x) => x.tone === h.tone && x !== w);
+  const line = document.createElement('span');
+  if (level) {
+    line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), `Level, as ${w.tone} is.`);
+    const more = spSmall('Mid or low? ');
+    const go = Object.assign(document.createElement('button'), { type: 'button', className: 'sk-link', textContent: 'Set your voice' });
+    go.addEventListener('click', () => goSpeakPage('voice'));
+    more.append(go, ' and it can tell.');
+    spHeard(line, more);
+  } else if (right) {
+    line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), 'Heard ', spToneName(h.tone), h.sure ? '.' : ', just.');
+    spHeard(line, spSmall(h.sure ? 'Hear yours after the recording: right of the microphone.' : `Nearly ${h.second}, though.`));
+  } else {
+    line.append('Heard ', spToneName(h.tone));
+    if (other) { line.append(': that’s '); line.append(Object.assign(document.createElement('span'), { lang: 'th', textContent: other.card.thai }), `, ${other.card.english}`); }
+    line.append('.');
+    spHeard(line, spSmall(`For ${w.tone}: ${SPEAK_HINT[w.tone].toLowerCase()}`));
+  }
+  return right || level;
+}
+// The takes kept for tuning the guess on a real voice (2026-12-15: the model knows only the recorded one):
+// each one's word, tone, what was heard, and its curve as numbers, never the sound. This device's only
+// (localStorage, not the store or backups), the last 400; Voice's Copy takes hands them over.
+const SPEAK_TAKES_KEY = 'learnthai:speak-takes';
+const spTakes = () => { try { return JSON.parse(localStorage.getItem(SPEAK_TAKES_KEY)) || []; } catch { return []; } };
+function spKeepTake(w, h) {
+  const pts = sp.lastPts;
+  if (!pts?.length) return;
+  const own = median(pts.map((p) => p.f));
+  const takes = spTakes();
+  takes.push({
+    at: new Date().toISOString(), thai: w.card.thai, tl: w.card.translit, tone: w.tone, dead: w.dead, heard: h.tone,
+    p: Object.fromEntries(Object.entries(h.p).map(([k, v]) => [k, +v.toFixed(3)])), voice: speakVoice(), own: +own.toFixed(1),
+    secs: +(pts[pts.length - 1].t - pts[0].t).toFixed(2), c: contour(pts, own).map((v) => +v.toFixed(2)), // from its own middle
+  });
+  try { localStorage.setItem(SPEAK_TAKES_KEY, JSON.stringify(takes.slice(-400))); } catch { /* full: not kept */ }
+}
+async function spSay() {
+  const w = spWordNow();
+  if (!w) return;
+  await loadSpeakModel();
+  spHeard(spSmall('Listening…'));
+  const got = await spRecord((pts) => spDrawWord(pts));
+  if (spWordNow() !== w) return;
+  const c = contour(got.pts, spRefFor(got.pts));
+  if (!c) { spHeard(spSmall('Didn’t catch a voice. Closer to the phone, and hold the vowel a little.')); spDrawWord(); return; }
+  sp.take = got;
+  sp.said = c;
+  sp.lastPts = got.pts;
+  els.spMine.disabled = !got.buffer;
+  els.spBoth.disabled = false;
+  const right = spVerdict(w, c);
+  spDrawWord();
+  if (speakPage() === 'five' && right) {
+    const at = sp.wordAt, set = spFiveSets()[sp.fiveAt];
+    const heard = [...els.spHeard.childNodes];
+    sp.fiveDone.add(at);
+    const keep = { take: sp.take, said: sp.said };
+    spShowWord(); // the tile ticked
+    Object.assign(sp, keep);
+    els.spMine.disabled = !keep.take.buffer;
+    els.spBoth.disabled = false;
+    spHeard(...heard);
+    spDrawWord();
+    const next = set.findIndex((_, i) => !sp.fiveDone.has(i));
+    if (next >= 0) setTimeout(() => { if (speakPage() === 'five' && sp.wordAt === at && !sp.rec && state.view === 'speaking') { sp.wordAt = next; spShowWord(); } }, 1600);
+  }
+}
+
+// ---- Voice: your middle ----
+function spShowVoice(livePts = null) {
+  const ref = speakVoice(), hz = (f) => `${Math.round(f)} Hz`;
+  els.spVnum.replaceChildren();
+  if (ref) els.spVnum.append(Object.assign(document.createElement('b'), { textContent: hz(ref) }), Object.assign(document.createElement('span'), { textContent: `your middle. Low is near ${hz(ref * 2 ** (-3.5 / 12))}, high near ${hz(ref * 2 ** (3 / 12))}.` }));
+  else els.spVnum.append(Object.assign(document.createElement('b'), { textContent: '–' }), Object.assign(document.createElement('span'), { textContent: 'not set yet' }));
+  const n = spTakes().length;
+  els.spTakes.hidden = !n;
+  els.spTakes.textContent = `Copy takes (${n})`;
+  const s = spStage();
+  const pts = livePts || sp.take?.pts;
+  if (pts?.length > 1) spLive(s, pts, ref || median(pts.map((p) => p.f)), 2.4);
+}
+async function spSetVoice() {
+  spHeard(spSmall('Say มา มา มา…'));
+  const got = await spRecord((pts) => spShowVoice(pts), { longest: 6, quiet: 1.3 });
+  if (got.pts.length < 12) { spHeard(spSmall('Didn’t catch enough. Three slow มา, at an ordinary pitch.')); spShowVoice(); return; }
+  setSettings({ speakVoiceHz: Math.round(median(got.pts.map((p) => p.f)) * 10) / 10 });
+  sp.take = got;
+  els.spMine.disabled = !got.buffer;
+  const line = document.createElement('span');
+  line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), 'Set: low, mid and high are measured from here.');
+  spHeard(line, spSmall('Set it again any time. A cold moves it.'));
+  spShowVoice();
+}
+
+// ---- The page ----
+function paintSpeakSwitch() {
+  els.speakPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.speakPage === speakPage())));
+}
+function goSpeakPage(page) {
+  setPreferences({ speakPage: page });
+  paintSpeakSwitch();
+  if (state.view !== 'speaking') setView('speaking');
+  else renderSpeaking();
+  window.scrollTo(0, 0);
+}
+function renderSpeaking() {
+  spStopAll();
+  const page = speakPage();
+  const voice = page === 'voice';
+  sp.take = null;
+  sp.said = null;
+  els.spMine.disabled = els.spBoth.disabled = true;
+  els.spWord.hidden = voice;
+  els.spFive.hidden = page !== 'five';
+  els.spVoice.hidden = !voice;
+  els.spKey.hidden = voice;
+  for (const b of [els.spPrev, els.spNext, els.spBoth]) b.style.visibility = voice ? 'hidden' : '';
+  if (voice) {
+    spHeard(spSmall(speakVoice() ? 'Tap the microphone to set it again.' : 'Tap the microphone, then say มา มา มา.'));
+    spShowVoice();
+  } else spShowWord();
+}
+function spStep(by) {
+  spStopAll();
+  if (speakPage() === 'five') {
+    const n = spFiveSets().length;
+    if (!n) return;
+    sp.fiveAt = (sp.fiveAt + by + n) % n;
+    sp.wordAt = 0;
+    sp.fiveDone.clear();
+  } else {
+    const n = spSayWords().length;
+    if (!n) return;
+    sp.sayAt = (sp.sayAt + by + n) % n;
+  }
+  spShowWord();
+  const w = spWordNow();
+  if (w) speakAndWait(w.say, 'th');
+}
+function spMicTap() {
+  if (sp.rec) { sp.rec.stop(); return; }
+  spAudio();
+  sp.playing?.stop();
+  stopAudio();
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { spHeard(spSmall(spMicError())); return; }
+  (speakPage() === 'voice' ? spSetVoice() : spSay()).catch((err) => spHeard(spSmall(spMicError(err))));
+}
+function setupSpeaking() {
+  els.speakPageButtons.forEach((b) => b.addEventListener('click', () => goSpeakPage(b.dataset.speakPage)));
+  els.spMic.addEventListener('click', spMicTap);
+  els.spPrev.addEventListener('click', () => spStep(-1));
+  els.spNext.addEventListener('click', () => spStep(1));
+  els.spListen.addEventListener('click', () => { const w = spWordNow(); if (w) speakAndWait(w.say, 'th'); });
+  els.spThai.addEventListener('click', () => { const w = spWordNow(); if (w) showWordPop(els.spThai, w.card); });
+  els.spMine.addEventListener('click', () => spPlayTake());
+  els.spTakes.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(spTakes())); toast('Copied: paste them to Claude'); } catch { toast('Couldn’t copy'); }
+  });
+  els.spBoth.addEventListener('click', async () => {
+    const w = spWordNow();
+    if (!w) return;
+    sp.playing?.stop();
+    await speakAndWait(w.say, 'th');
+    await spPlayTake();
+  });
+  addEventListener('resize', () => { if (state.view === 'speaking' && !sp.rec) (speakPage() === 'voice' ? spShowVoice() : spDrawWord()); });
+}
+
 // ---------- Review mode: a continuous stream ----------
 // Since 2026-10-08 (the user's request) Review has no start or end: a stream of cards from the
 // words in Cards' scope (until 2026-10-20 the ones you'd added), in its direction, ordered to help recall. Every card is
@@ -8786,6 +9269,7 @@ const PAGE_ICONS = {
   dictionary: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
   group: 'M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z',
   alphabet: 'M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6',
+  speaking: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3', // a microphone: More's Speaking row (2026-12-15)
   tones: 'M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8', // a rising pitch curve on a line: More's Tones row (2026-12-14)
   mylist: 'M6 3h12v18l-6-4.5L6 21z', // a bookmark: one of your lists (2026-10-20)
   phrases: 'M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5zM8.5 10h7M8.5 13.5h4.5', // a speech bubble: Phrases (2026-11-22)
@@ -17414,7 +17898,7 @@ function bindEvents() {
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
   els.toneDeckButton.addEventListener('click', () => toggleToneDecks());
-  els.deckButton.addEventListener('click', () => (onTones() ? null : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (onTones() || state.view === 'speaking' ? null : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
   buildAlphaParts();
   document.addEventListener('click', (e) => {
@@ -17477,6 +17961,7 @@ function bindEvents() {
   bindWritePad();
   // Tones: Learn | Cards | Read | Listen, and the quizzes' buttons.
   els.tonePageButtons.forEach((b) => b.addEventListener('click', () => goTonePage(b.dataset.tonePage)));
+  setupSpeaking();
   els.tlPlay.append(speakerIcon());
   els.tlPlay.addEventListener('click', toneSpeakerPress);
   els.tlNext.append(nextChev());

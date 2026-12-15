@@ -11662,3 +11662,54 @@ menu's arrow keys don't land on it. Speaking's More row is `.dev-only`. A store 
 `devFeatures: true` from before 2026-12-03 turns it on again: the same name, meaning the same thing.
 Settings is a free-form backup section, so no upgrader step. Checked headless at 390 and 1280: More
 without Speaking, the switch on Update, on → html.dev and saved, after a reload More has Speaking.
+
+## Speaking, for real: a first version (2026-12-15)
+
+The user: "Can you please make the speaking section real. I'm not sure about the mock up, but we can work
+through it like we did for tones, using the mock up as a starting part. I suppose the hard part will be
+behind the scenes". More → **Speaking**, after Tones, still behind Dev features (`.dev-only`) till the user
+says it's ready; the mock-up's More row went (the page stays in mockups/ for reference).
+
+- **Behind the scenes: `speak.js`** (no page in it; app.js and the checker import it). The mock-up's YIN
+  tracker (`pitchAt`, `trackOf`, `voiced`, `contour`: semitones from a middle, stretched to 24 points),
+  and a new guess, `hearTone`: a softmax over each contour's features (`toneFeatures`: the 24 heights and
+  their slopes, the mean, the peak and dip and where they fall, dead or not), trained on the app's clips.
+  A dead syllable (`deadOf`: -k -t -p in the transliteration) is only ever low, falling or high.
+- **`tools/speak_check.mjs`** decodes the 2,100 one-syllable words with a clip (ffmpeg; tracks cached in
+  ~/.cache/learnthai), tone from the transliteration, trains on four fifths and tests on the fifth, five
+  times, and prints the confusion. `--write` writes **data/speak-model.json** (8 KB, in SHELL), two models:
+  `height` (from the speaker's middle: your voice set) and `shape` (from the take's own middle: not set),
+  and `ref`, the recorded voice's middle (133.1 Hz), to draw its clips on your scale. On words it hadn't
+  seen: height **83%** (mid 90, low 60, falling 94, high 85, rising 89; dead 90), shape **75%**. The
+  mock-up's fixed shapes had **53%** (low 20%: in this voice low and mid are nearly the same curve).
+  Rerun `--write` when the clips change much.
+- **The page** (`renderSpeaking`, `#speaking-section`, Say | Five | Voice, `prefs.speakPage`; the topic
+  button is its name, as Tones'): the word (a tap opens its dialog), its tone's band (the mock-up's
+  textbook `SHAPES`, not the clips' means, which would draw mid and low alike), the recording's own curve
+  dashed, and your voice drawn as you speak; then what it heard, in words, never a score.
+  - *Say*: each tone's 60 most used one-syllable words of Tones' own (with a voice to hear), shuffled and
+    dealt a tone at a time. *Five*: Tone Pairs' sets of three or more, fives first, in the tones' order; a
+    right one ticks and moves on, a wrong one says which word you said ("that's ค่า, value").
+    *Voice*: มา มา มา sets `settings.speakVoiceHz` (a setting, so backups carry it; free-form, no upgrader).
+    With it unset a level take is "Level, as mid is… Mid or low? Set your voice".
+  - The take is judged from its recording read whole (`trackOf` on MediaRecorder's sound), as the model's
+    clips were; the frames read live only draw it. A live-read take had heard ไม่ as mid.
+  - The microphone closes after each take and when the page goes (setView → `spStopAll`); it needs HTTPS
+    or localhost, and says so (`spMicError`), as it does when refused.
+- **Takes kept for tuning** (`spKeepTake`, localStorage `learnthai:speak-takes`, the last 400, this device
+  only, not the store): each take's word, tone, what was heard and its curve as numbers, never the
+  sound. Voice's **Copy takes (n)** copies them, for tuning the guess on a real voice.
+- **Found:** the model knows one synthetic voice. Fed that voice pitched up 1.5× through ffmpeg (a
+  slightly deeper fall at the end), ไม่ was heard as mid and หมา as low with a voice set, though both
+  were right unpitched, and right by shape alone. Over all words a deeper end or a bigger swing costs a
+  few points; a middle set a semitone off costs high and rising most (to about 65%). Augmenting the
+  training (exaggerated, shifted copies) and a compact set of 15 features were tried: no better. Real
+  takes are what's needed next.
+- **Not yet:** Shadow (a story line's melody: the timings are per word, not per syllable), progress
+  (nothing's counted; time there is "other"), the themes besides Dark, a real iPhone.
+- **Checked headless** (`learnthai-shots-out/speaking_probe.py`, clips pitched 1.5× as Chromium's
+  microphone): the three pages at 390 × 664 and 844, 430 × 844 and 1280 × 800, the foot 18 over the tab
+  bar, no scroll, no sideways scroll; › to another word; the word's dialog and Escape back; Voice set to
+  200.3 Hz from มา มา มา (the clip's 133.1 × 1.5); each tone's take heard right by shape (low as level),
+  and three of five with the voice set (falling and rising missed: the pitched copies, above); Five ticks
+  คา and moves to ข่า, and a falling take on คา says "that's ค่า, value"; takes kept; no script errors.

@@ -1,6 +1,12 @@
-# Speaking: an idea, parked (2026-12-01)
+# Speaking (an idea 2026-12-01; a mock-up 2026-12-14; built 2026-12-15)
 
-Not built. Written up so we can come back to it. The user: "Regarding the speaking feature... will it
+**Now:** a first version is built (More → Speaking, behind Settings → Update → Dev features): Say,
+Five and Voice, from mockups/speaking.html. speak.js has the pitch tracker and the tone guess; the guess
+is a small model trained on the app's own one-syllable clips (tools/speak_check.mjs, which also reports
+how well it does). See docs/implementation-notes.md, "Speaking, for real". Below is the plan as written
+before, kept for its reasoning.
+
+Written up so we can come back to it. The user: "Regarding the speaking feature... will it
 be possible to do low, mid, etc. for people with deep or high voices. We'd have to take into account
 relative pitch", then "write up the speech idea - we will come back to it".
 
