@@ -11859,3 +11859,21 @@ rest, 50/50) score the same as the balanced five-way network's probability for t
 most a point. Set to accept 90% of right takes, the five-way lets a wrong tone through from 2–3% (rising
 asked, falling said) to 29% (high asked, rising said); the pairs that slip most: high/rising, low/rising,
 mid/falling. Pair models with contrast-made features are the next thing to try there.
+
+### Pair models and speaker range (2026-12-15)
+
+The user: "yes, try pair models and speaker range normalisation". `tools/speech_pairs.py`, full set, held-out
+speakers, 3 seeds each:
+
+- **Range** (each speaker's curves also divided by their pitch spread, IQR/1.349): no change (five-way
+  70% all, 77% at 200 ms+, every tone within a point). Speakers' spreads are alike here: median 2.7
+  semitones, middle half 2.2–3.4.
+- **Pair models** (two tones only, plus contrast features: start, lowest and end heights, the dip's depth
+  and time in ms, the rise after it, the last third's movement, the peak's time) against the five-way's
+  own choice between the two (its two probabilities' ratio): at most 1–2 points. At 200 ms+: high/rising
+  89% (slip-through at 90% of the asked tone accepted: 12–13%), low/rising 90–91% (9–11%), mid/falling
+  89% (12%), mid/low 90% (10–11%).
+- **What matters for drills:** the same five-way network, asked "high or rising?" (the ratio), lets 13% of
+  risings through; asked "high, or anything?" (its high probability alone, speech_yesno.py), 29%. A drill
+  that knows the likely confusion (Five's sets, a pair drill) should ask the narrow question.
+- The plateau holds: what pairs and range add, the five-way network already has.
