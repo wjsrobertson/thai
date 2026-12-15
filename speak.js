@@ -106,8 +106,8 @@ export function hearTone(c, { model, dead = false }) {
   return { tone: first, p, sure: p[first] - p[second] > 0.3, second };
 }
 // The speaker's middle (Hz) as one take shows it: where its points sit, less how high its tone sits
-// (`heights`, the model file's, from the recorded voice: falling about 3.7 semitones over the middle,
-// high 2, mid, low and rising within half a semitone of it; its low is barely under its mid). Over a few
+// (`heights`, the model file's, from the voices it was trained on: falling about 3 semitones over the
+// middle, high 1, mid just under it, low and rising nearly 1 under). Over a few
 // takes the median of these is a speaker's middle to half a semitone (tools/speak_check.mjs; 2026-12-15).
 export function voiceFrom(pts, tone, heights) {
   if (pts.length < 4 || heights?.[tone] == null) return 0;
