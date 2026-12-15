@@ -7,7 +7,8 @@
 // syllable is its span of that track (voiced: the ends trimmed). Its contour is kept in semitones from
 // 100 Hz, so measuring from any middle is a subtraction later (a speaker's isn't known till all their
 // syllables are in). 8 jobs, not one a core: the user's call (2026-12-15), the box does other work.
-// Writes ~/Development/datasets/thai-speech/mfa/contours.json.
+// Writes ~/Development/datasets/thai-speech/mfa/contours.json: each syllable's contour, its span (the voiced
+// part's length, as the app measures a take's) and dur (the aligner's syllable).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
@@ -34,7 +35,7 @@ if (isMainThread) {
     wk.on('error', reject);
     wk.on('exit', resolve);
   })));
-  const kept = rows.map((r, k) => out[k] && { src: r.src, spk: r.spk, word: r.word, tone: r.tone, dead: r.dead, final: r.final, c: out[k] }).filter(Boolean);
+  const kept = rows.map((r, k) => out[k] && { src: r.src, spk: r.spk, word: r.word, tone: r.tone, dead: r.dead, final: r.final, dur: +(r.e - r.s).toFixed(3), ...out[k] }).filter(Boolean);
   writeFileSync(join(MFA, 'contours.json'), JSON.stringify(kept));
   console.log(`${kept.length} of ${rows.length} syllables with a pitch, from ${wavs.length} recordings`);
 } else {
@@ -45,8 +46,9 @@ if (isMainThread) {
       track = trackOf(new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), 16000);
     } catch { parentPort.postMessage([]); continue; }
     parentPort.postMessage(spans.map(([k, s, e]) => {
-      const c = contour(voiced(track, s, e), 100);
-      return [k, c && c.map((v) => +v.toFixed(2))];
+      const pts = voiced(track, s, e), c = contour(pts, 100);
+      // span: the voiced part's length (s), as the app measures a take's (spSay: its voiced points' first to last)
+      return [k, c && { c: c.map((v) => +v.toFixed(2)), span: +(pts[pts.length - 1].t - pts[0].t).toFixed(3) }];
     }));
   }
 }

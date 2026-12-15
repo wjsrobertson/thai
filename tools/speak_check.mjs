@@ -17,6 +17,8 @@
 // The clips are one synthetic voice (edge-tts, Niwat), not a learner's: what's right here is a floor
 // for the tracker, not proof the guess hears a person (docs/speaking.md).
 // Tracks are cached in ~/.cache/learnthai/speak-tracks.json (by clip), as decoding takes a while.
+// Since 2026-12-15 (later the same day) the app's model is written by tools/speak_train_net.py (a network on
+// real speech and these words); --write here would put the old linear model back. Use it for --dump.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
@@ -75,7 +77,7 @@ for (const v of VOICES) {
   let n = 0;
   words.forEach((w, i) => {
     const pts = ptsOf(v, w), c = contour(pts, ref), own = c && contour(pts, median(pts.map((p) => p.f)));
-    if (c) { rows.push({ ...w, i, voice: v, c, own }); n++; }
+    if (c) { rows.push({ ...w, i, voice: v, c, own, span: +(pts[pts.length - 1].t - pts[0].t).toFixed(3) }); n++; }
   });
   console.log(`${v}: ${n} words (of ${words.length}), its middle ${ref.toFixed(1)} Hz`);
 }
@@ -131,4 +133,4 @@ if (process.argv.includes('--shapes')) {
   }
 }
 const dump = arg('--dump');
-if (dump) writeFileSync(dump, JSON.stringify({ ref, rows: rows.map(({ thai, tl, tone, dead, voice, c }) => ({ thai, tl, tone, dead, voice, c: c.map((v) => +v.toFixed(2)) })) }));
+if (dump) writeFileSync(dump, JSON.stringify({ ref, rows: rows.map(({ thai, tl, tone, dead, voice, c, span }) => ({ thai, tl, tone, dead, voice, span, c: c.map((v) => +v.toFixed(2)) })) }));

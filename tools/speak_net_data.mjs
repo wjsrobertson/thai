@@ -1,0 +1,50 @@
+// The tone network's training data (2026-12-15; the user: "can we make the speech section the best we can in
+// the meantime ... as a baseline"). Each syllable's features exactly as the app makes them (speak.js
+// toneFeatures, and the voiced part's length), so what's trained is what the app computes. Real speech
+// (mfa/contours.json: Gowajee, FLEURS, read by speak.js's tracker) and the synthetic one-syllable words
+// (speak_check.mjs --dump: Niwat, Premwadee). Two kinds, as the app has: `height`, the curve from the
+// speaker's middle (their mid, live syllables' median; the synthetic voices' set the same way), and
+// `own`, from the syllable's own median (for before the learner's middle is known).
+//
+//   node tools/speak_net_data.mjs      → mfa/net-data.json (rows) and mfa/net-{height,own}.f32 (features)
+//
+// Held out for testing: a fifth of the real speakers (by hash) and a fifth of the synthetic words (by
+// hash of the word: held out in both voices).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { TONES, median, toneFeatures } from '../speak.js';
+
+const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
+const hash = (s) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+export const extra = (span) => [Math.min(span, 1)]; // speak.js netFeatures adds the same
+
+export function buildRows() {
+  const rows = [];
+  const real = JSON.parse(readFileSync(join(MFA, 'contours.json'), 'utf8'));
+  const bySpk = new Map();
+  for (const r of real) { if (!bySpk.has(r.spk)) bySpk.set(r.spk, []); bySpk.get(r.spk).push(r); }
+  for (const [spk, rs] of bySpk) {
+    const mids = rs.filter((r) => r.tone === 'mid' && !r.dead).map((r) => median(r.c));
+    if (mids.length < 5) continue;
+    const ref = median(mids), test = hash(spk) % 5 === 0;
+    for (const r of rs) rows.push({ src: r.src, tone: r.tone, dead: r.dead, span: r.span, dur: r.dur, test, c: r.c.map((v) => v - ref) });
+  }
+  for (const r of JSON.parse(readFileSync(join(MFA, 'synth.json'), 'utf8')).rows) {
+    rows.push({ src: 'synthetic', tone: r.tone, dead: r.dead, span: r.span, dur: r.span, test: hash(r.thai) % 5 === 0, c: r.c });
+  }
+  return rows;
+}
+const own = (c) => { const m = median(c); return c.map((v) => v - m); }; // speak.js does the same for an `own` model
+export { own };
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+const rows = buildRows();
+for (const kind of ['height', 'own']) {
+  const D = toneFeatures(rows[0].c, false).length + 1, X = new Float32Array(rows.length * D);
+  rows.forEach((r, i) => X.set([...toneFeatures(kind === 'own' ? own(r.c) : r.c, r.dead), ...extra(r.span)], i * D));
+  writeFileSync(join(MFA, `net-${kind}.f32`), Buffer.from(X.buffer));
+}
+writeFileSync(join(MFA, 'net-data.json'), JSON.stringify({ D: toneFeatures(rows[0].c, false).length + 1, rows: rows.map(({ c, ...r }) => ({ ...r, y: TONES.indexOf(r.tone) })) }));
+console.log(`${rows.length} rows (${rows.filter((r) => r.src === 'synthetic').length} synthetic), ${rows.filter((r) => r.test).length} held out`);
+}

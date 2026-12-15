@@ -8315,14 +8315,18 @@ function spShowWord() {
 
 // What it heard, in words: never a score (docs/speaking.md). True if it was the tone asked for (or, with no
 // voice set, level for a level one).
-function spVerdict(w, c) {
+function spVerdict(w, c, span) {
   const model = speakModel?.[speakVoice() ? 'height' : 'shape'];
   if (!model) { spHeard(spSmall('Couldn’t load what tells the tones apart. Your curve is over the tone’s.')); return false; }
-  const h = hearTone(c, { model, dead: w.dead });
+  const set = speakPage() === 'five' ? spFiveSets()[sp.fiveAt] || [] : [];
+  // Five chooses only between its set's tones: "high or rising?" is heard far better than "high, or any
+  // of the five?" (2026-12-15: on held-out real speakers, a rising let through as high 13% of the time,
+  // against 29%: docs/implementation-notes.md, "Pair models and speaker range").
+  const among = set.length ? [...new Set(set.map((x) => x.tone))] : undefined;
+  const h = hearTone(c, { model, dead: w.dead, span, among });
   spKeepTake(w, h);
   const right = h.tone === w.tone;
   const level = !speakVoice() && ['mid', 'low'].includes(h.tone) && ['mid', 'low'].includes(w.tone);
-  const set = speakPage() === 'five' ? spFiveSets()[sp.fiveAt] || [] : [];
   const other = set.find((x) => x.tone === h.tone && x !== w);
   const line = document.createElement('span');
   if (level) {
@@ -8366,12 +8370,17 @@ async function spSay() {
   if (spWordNow() !== w) return;
   const c = contour(got.pts, spRefFor(got.pts));
   if (!c) { spHeard(spSmall('Didn’t catch a voice. Closer to the phone, and hold the vowel a little.')); spDrawWord(); return; }
+  // Too short to tell: no verdict (2026-12-15, on real speech: syllables under 100 ms about half right,
+  // 100–150 ms two thirds, from 200 ms about 80%). The voiced part of a take, trimmed (voiced()), is a
+  // little shorter than the syllable: 0.12 s is about a 150 ms syllable.
+  const span = got.pts[got.pts.length - 1].t - got.pts[0].t;
+  if (span < 0.12) { spHeard(spSmall('Too quick to tell. Say it a little slower, holding the vowel.')); sp.take = got; sp.said = c; els.spMine.disabled = !got.buffer; spDrawWord(); return; }
   sp.take = got;
   sp.said = c;
   sp.lastPts = got.pts;
   els.spMine.disabled = !got.buffer;
   els.spBoth.disabled = false;
-  const right = spVerdict(w, c);
+  const right = spVerdict(w, c, span);
   spLearnVoice(got.pts, w.tone); // after the verdict, so a take doesn't judge itself
   spDrawWord();
   if (speakPage() === 'five' && right) {

@@ -77,11 +77,14 @@ export function contour(pts, ref) {
 }
 
 // ---------- The tone guess ----------
-// A softmax model over each contour's features (tools/speak_check.mjs --write trains it on the app's
-// one-syllable clips and writes data/speak-model.json). Two of it: `height`, for a take measured from
-// the speaker's middle (their voice set, on Voice), and `shape`, for one measured from its own middle
-// (no voice set: mid and low then differ only in shape, which is the hard part). 2026-12-15: on clips
-// it hadn't seen, 83% right (dead syllables 90%), where the mock-up's fixed shapes had 53%.
+// What hears the tone (data/speak-model.json), two of it: `height`, for a take measured from the speaker's
+// middle (once the app has learnt it), and `shape`, for one measured from its own median (before; mid
+// and low then differ only in shape, the hard part).
+// 2026-12-15, the first version: a softmax over toneFeatures, trained on two synthetic voices (82% on
+// their words; 44% on real speakers). The same day, a small network (one hidden layer), trained by
+// tools/speak_train_net.py on real speech (Gowajee, FLEURS: about 3,800 speakers, read by this tracker)
+// and the synthetic words, each tone weighted alike, with the take's voiced length as well
+// (docs/implementation-notes.md, "Speaking: a network trained on real speech"). hearTone reads either.
 export function toneFeatures(c, dead) {
   const slope = c.map((v, i) => (c[Math.min(N - 1, i + 1)] - c[Math.max(0, i - 1)]) / (i && i < N - 1 ? 2 : 1));
   const mean = c.reduce((a, v) => a + v, 0) / N;
@@ -96,10 +99,21 @@ export const deadOf = (tl) => /[ktp]$/.test((tl || '').normalize('NFD').replace(
 // A dead syllable (a short vowel, or -k -t -p) is low, high or falling: mid and rising come only on a
 // live one (the tone chart: tones.js). The few exceptions (loanwords) aren't worth a wrong guess.
 const DEAD_TONES = new Set(['low', 'falling', 'high']);
-// `c`: a contour (N semitones); `model`: one of the file's two. { tone, p: { tone: probability }, sure }.
-export function hearTone(c, { model, dead = false }) {
-  const x = toneFeatures(c, dead).map((v, i) => (v - model.mu[i]) / model.sd[i]);
-  const z = TONES.map((t, k) => (dead && !DEAD_TONES.has(t) ? -Infinity : model.w[k].reduce((a, w, i) => a + w * (i < x.length ? x[i] : 1), 0)));
+// `c`: a contour (N semitones); `model`: one of the file's two; `span`: the take's voiced length (s), for
+// a network; `among`: the only tones to choose between (Five: its set's), else all five.
+// { tone, p: { tone: probability }, sure, second }.
+export function hearTone(c, { model, dead = false, span = 0.4, among = TONES }) {
+  let z;
+  if (model.net) {
+    const m = median(c), cc = model.own ? c.map((v) => v - m) : c; // `own`: from the take's own median
+    const x = [...toneFeatures(cc, dead), Math.min(span, 1)].map((v, i) => (v - model.mu[i]) / model.sd[i]);
+    const h = model.b1.map((b, j) => Math.max(0, x.reduce((a, v, i) => a + v * model.W1[i][j], b)));
+    z = TONES.map((_, k) => h.reduce((a, v, j) => a + v * model.W2[j][k], model.b2[k]));
+  } else {
+    const x = toneFeatures(c, dead).map((v, i) => (v - model.mu[i]) / model.sd[i]);
+    z = TONES.map((t, k) => model.w[k].reduce((a, w, i) => a + w * (i < x.length ? x[i] : 1), 0));
+  }
+  z = z.map((v, k) => ((dead && !DEAD_TONES.has(TONES[k])) || !among.includes(TONES[k]) ? -Infinity : v));
   const top = Math.max(...z), e = z.map((v) => Math.exp(v - top)), sum = e.reduce((a, v) => a + v, 0);
   const p = Object.fromEntries(TONES.map((t, k) => [t, e[k] / sum]));
   const [first, second] = TONES.slice().sort((a, b) => p[b] - p[a]);

@@ -11877,3 +11877,35 @@ speakers, 3 seeds each:
   risings through; asked "high, or anything?" (its high probability alone, speech_yesno.py), 29%. A drill
   that knows the likely confusion (Five's sets, a pair drill) should ask the narrow question.
 - The plateau holds: what pairs and range add, the five-way network already has.
+
+### Speaking: a network trained on real speech (2026-12-15)
+
+The user: "can we make the speech section the best we can in the meantime, I'd like to try it out as a
+baseline", then "once speaking is ready, please push it (still under dev feature flag)". Built from what
+the experiments found, with the app's own tracker (pYIN not ported yet: the user's call).
+
+- **The model** (data/speak-model.json, 81 KB): a small network, one hidden layer of 64, both kinds
+  (`height`, from the learner's middle; `shape`, from the take's own median: `own: true`). Inputs:
+  speak.js's `toneFeatures` and the take's voiced length (`span`, s). Trained by
+  `tools/speak_train_net.py` on real speech (Gowajee, FLEURS: 215,769 syllables read by speak.js's
+  tracker, `tools/speech_tracks.mjs`, now with each syllable's span) and the synthetic words (a quarter
+  of the weight: half cost real speakers 2–4 points for 1 on the words), each tone weighted by its
+  rarity. Features are built in JS (`tools/speak_net_data.mjs`), so what's trained is what the app
+  computes; `tools/speak_net_check.mjs` runs the held-out syllables through speak.js's `hearTone` and
+  gets Python's numbers exactly.
+- **Held out** (a fifth of the speakers; a fifth of the words), `height`: real speech 63% (5-tone
+  average 62%; at 200 ms and over 67%), synthetic words 80%. The model it replaces: 44% on real speech.
+  `shape`: real 53% (62% at 200 ms+), synthetic 74%. Weakest: synthetic mid (58%; their mid falls
+  steeply, which a learner's shouldn't) and real high (51%).
+- **`hearTone`** reads a network (`net`) or the old linear model; new options `span` and `among` (the
+  only tones to choose between).
+- **Five** asks only about its set's tones (`among`): the narrow question was heard far better on real
+  speech (a rising let through as high 13%, against 29% for "high, or any of five?").
+- **Too quick to tell:** a take whose voiced part is under 0.12 s (a syllable of about 150 ms) gets "Too
+  quick to tell. Say it a little slower, holding the vowel." and no verdict: under 100 ms, real
+  syllables were heard about half right.
+- **Checked:** headless, fake microphone (`speaking_probe.py`): Say, voice unknown and known, each tone
+  (the fake mid take falls 7 semitones, so "falling" is fair); Five: a falling, a high and a rising take
+  on คา each named as ค่า, ค้า, ขา; no script errors. A hand-drawn level curve is heard as mid; a
+  hand-drawn straight low line too, which isn't a real take's shape, but low is the one to watch.
+- Still behind Dev features.
