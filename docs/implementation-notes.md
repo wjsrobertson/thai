@@ -11909,3 +11909,19 @@ the experiments found, with the app's own tracker (pYIN not ported yet: the user
   on คา each named as ค่า, ค้า, ขา; no script errors. A hand-drawn level curve is heard as mid; a
   hand-drawn straight low line too, which isn't a real take's shape, but low is the one to watch.
 - Still behind Dev features.
+
+### The ceiling check: XLS-R (2026-12-15)
+
+The user: "try the ceiling check". `tools/speech_ceiling.py`: XLS-R (facebook/wav2vec2-xls-r-300m, frozen,
+on the GPU: torch 2.14.1+cu130 in the `aligner` env), each syllable's frames averaged in thirds at layers
+6/12/18/24, the same small balanced network on top; the Gowajee slice the tracker tests used.
+
+- Held-out speakers: XLS-R layer 12 91% (200 ms+ 93%, high 86%) against Praat's features' 71% (80%).
+- **But held out by word as well** (`--words`: tested only on words never trained on, from speakers never
+  heard; 775 syllables): XLS-R 74–75% (200 ms+ 76%), Praat's features 70% (77%). The 91% was word
+  recognition: XLS-R hears the consonants and vowels, a Thai word's tone is fixed, and Gowajee repeats a
+  small vocabulary. A model like that would accept a word said in any tone. Our pitch model scores the
+  same either way (it can't recognise words).
+- So on this speech the ceiling is about where the pitch model is. What's left is the data: syllables cut
+  from sentences, not careful single words. Any model trained on speech that includes the word's sound
+  must be tested on held-out words.
