@@ -11962,3 +11962,9 @@ icon kept, so the corner isn't empty; the word only where it doesn't fit). `fitT
 label once laid out (renderDeckButton, a frame later), on resize, and on Dev features' switch; `.icon-only`
 hides it visually, kept for a screen reader. Checked headless: 390x844 with Speak, icon only on every tab;
 430x932, 1280x800 and Dev features off (four tabs), "Tones"; no script errors.
+
+**Fix, the same day (the user's report: "In Tones Learn/Read/Listen sections it seems to have a blank speak
+card and the mic icons"):** `.speak-page { display: flex }` beat the `hidden` attribute, so Speak's page
+showed under every Tones page. `.tones-speak[hidden] { display: none }` (styles.css, with Learn's and the
+quiz's). The probe had read the attribute, which said hidden; it now checks what's drawn (`offsetParent`):
+Speak and its microphone only on Speak, at 390x844 and 1280x800.
