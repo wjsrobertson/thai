@@ -17,11 +17,15 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { trackOf, voiced, contour } from '../speak.js';
+import { trackOf, voiced, contour, pyTune } from '../speak.js';
 
 // SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): tracks with it, and its files get -pyin.
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
 const HOW = process.env.SPEAK_TRACKER || 'yin', SFX = HOW === 'yin' ? '' : `-${HOW}`;
+// SPEAK_PYIN='{"stay":0.995}' (2026-12-16, tools/speak_pyin_tune.mjs): pYIN with other settings, its file
+// tagged SPEAK_TAG (contours-lotus-pyin-TAG.json), so the app's tracks aren't overwritten.
+if (process.env.SPEAK_PYIN) pyTune(JSON.parse(process.env.SPEAK_PYIN));
+const TAG = process.env.SPEAK_TAG ? `-${process.env.SPEAK_TAG}` : '';
 const SET = process.argv.includes('--set') ? `-${process.argv[process.argv.indexOf('--set') + 1]}` : '';
 
 if (isMainThread) {
@@ -42,7 +46,7 @@ if (isMainThread) {
     wk.on('exit', resolve);
   })));
   const kept = rows.map((r, k) => out[k] && { src: r.src, spk: r.spk, word: r.word, tone: r.tone, dead: r.dead, final: r.final, dur: +(r.e - r.s).toFixed(3), ...out[k] }).filter(Boolean);
-  writeFileSync(join(MFA, `contours${SET}${SFX}.json`), JSON.stringify(kept));
+  writeFileSync(join(MFA, `contours${SET}${SFX}${TAG}.json`), JSON.stringify(kept));
   console.log(`${kept.length} of ${rows.length} syllables with a pitch, from ${wavs.length} recordings`);
 } else {
   for (const { wav, spans } of workerData) {

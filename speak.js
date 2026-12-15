@@ -61,19 +61,25 @@ export function pitchAt(x, off, sr) {
 // keeps pitch near where it was and voicing as it was. In the tracker test on real Thai speech (2026-12-15)
 // librosa's pYIN beat our YIN by 2–3 points.
 const PY_S = Array.from({ length: 100 }, (_, k) => (k + 1) / 100); // the thresholds
-const PY_PRIOR = (() => { // a Beta(2, 11.33) prior over them (mean 0.15, the paper's middle choice), summing to 1
-  const w = PY_S.map((s) => s * (1 - s) ** 10.33), t = w.reduce((a, b) => a + b, 0);
-  return w.map((v) => v / t);
-})();
-const PY_NONE = 0.01; // where no dip is under a threshold, the deepest one, at this much of its weight
-const PY_LO = 70, PY_BIN = 10, PY_M = Math.ceil((1200 / PY_BIN) * Math.log2(480 / PY_LO)) + 1; // 10-cent bins, 70–480 Hz
-const PY_JUMP = 25; // the most bins pitch moves in a frame (2.5 semitones in 10 ms; the paper's 25)
-const PY_STAY = 0.99, PY_VOICE = 0.5; // keep voicing as it was; how far to trust a dip's probability
+// The settings below are the paper's (the app's); `let`, so the tools can try others with pyTune
+// (tools/speak_pyin_tune.mjs, 2026-12-16; the user: "have you tried pyin tuning"). The app never calls it.
+let PY_PRIOR; // a Beta(2, b) prior over the thresholds (b 11.33: mean 0.15, the paper's middle choice), summing to 1
+let PY_NONE = 0.01; // where no dip is under a threshold, the deepest one, at this much of its weight
+let PY_LO = 70, PY_HI = 480, PY_M; const PY_BIN = 10; // 10-cent bins, 70–480 Hz
+let PY_JUMP = 25; // the most bins pitch moves in a frame (2.5 semitones in 10 ms; the paper's 25)
+let PY_STAY = 0.99, PY_VOICE = 0.5; // keep voicing as it was; how far to trust a dip's probability
+export function pyTune({ beta = 11.33, none = 0.01, lo = 70, hi = 480, jump = 25, stay = 0.99, voice = 0.5 } = {}) {
+  const w = PY_S.map((s) => s * (1 - s) ** (beta - 1)), t = w.reduce((a, b) => a + b, 0);
+  PY_PRIOR = w.map((v) => v / t);
+  PY_NONE = none; PY_LO = lo; PY_HI = hi; PY_JUMP = jump; PY_STAY = stay; PY_VOICE = voice;
+  PY_M = Math.ceil((1200 / PY_BIN) * Math.log2(PY_HI / PY_LO)) + 1;
+}
+pyTune();
 const pyBin = (f) => Math.round((1200 / PY_BIN) * Math.log2(f / PY_LO));
 // A frame's candidates: [{ f, p }], each dip that some threshold would pick, with its probability.
 function pyCandidates(d, sr) {
   if (!d) return [];
-  const lo = Math.floor(sr / 480), hi = d.length - 1, dips = [];
+  const lo = Math.floor(sr / PY_HI), hi = d.length - 1, dips = [];
   for (let tau = Math.max(lo, 2); tau < hi; tau++) if (d[tau] < d[tau - 1] && d[tau] <= d[tau + 1]) dips.push(tau);
   if (!dips.length) return [];
   const p = new Map(), deepest = dips.reduce((a, b) => (d[b] < d[a] ? b : a));
@@ -82,7 +88,7 @@ function pyCandidates(d, sr) {
     const at = tau ?? deepest, w = tau ? PY_PRIOR[k] : PY_PRIOR[k] * PY_NONE;
     p.set(at, (p.get(at) || 0) + w);
   });
-  return [...p].map(([tau, v]) => ({ f: hzAt(d, tau, sr), p: v })).filter((c) => c.f >= PY_LO && c.f <= 480);
+  return [...p].map(([tau, v]) => ({ f: hzAt(d, tau, sr), p: v })).filter((c) => c.f >= PY_LO && c.f <= PY_HI);
 }
 // The likeliest path (Viterbi) through 2M states (each bin, voiced or not); a frame's pitch, or 0.
 function pyPath(frames) {

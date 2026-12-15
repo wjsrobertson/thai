@@ -12130,3 +12130,25 @@ right, and mid is heard as low because that take falls. No script errors.
 
 Low on single words (58%) is the weak spot now. The next thing to try is the features that would separate
 it from mid (the contour's end below the speaker's mid, creak), not more data.
+
+### pYIN's settings tried (2026-12-16)
+
+The user: "have you tried pyin tuning". speak.js's pYIN had only ever had the paper's settings. Its
+settings are now `let`, set by `pyTune()`, which only the tools call. The defaults produce identical
+tracks; that was checked on 30 s of a C-COST recording. `SPEAK_PYIN` / `SPEAK_TAG` in speech_tracks.mjs
+track with other settings into tagged files. `tools/speak_pyin_tune.mjs` tracks LOTUS's and C-COST's
+syllables (about 45,000, hand-timed, 2.6 minutes a setting at 8 jobs). Then `tools/speak_pyin_eval.py`
+trains the height network five times, each fifth of the speakers held out once.
+
+The app's settings: 81.1% right where there's a pitch, and 76.9% of all syllables (no pitch counts as
+wrong). Each setting moved both ways (Beta mean 0.1/0.2, stay 0.95/0.999, voice 0.3/0.7/0.9, jump 12/40,
+none 0.001/0.1) scored 80.3–81.2% where there's a pitch. That's within noise: no setting hears tones
+better. Settings that call more frames voiced find a pitch in more syllables. The best was voice 0.9: 77.7%
+of all syllables, and on C-COST's single words 1.5% without a pitch against 2.3%. With stay 0.95 and
+Beta(2, 8) as well, it reached 78.0%, but accuracy where there's a pitch slipped to 80.7%.
+
+The other side of that: frames heard as voiced inside C-COST's marked pauses. Measured on 8 speakers'
+recordings, with a one-off scratch script, these were 2.2% with the app's settings, 3.2% with voice 0.9
+and 4.2% with all three. In a take, a stray voiced frame before or after the word stretches its span and
+bends its curve. So the paper's settings stay. The tools remain for trying the tracker against new data,
+or once there are recordings of learners, the one thing this can't measure.
