@@ -1,14 +1,14 @@
 {
-  "version": "1.0.649",
-  "date": "2026-12-15T05:43:28Z",
+  "version": "1.0.650",
+  "date": "2026-12-15T05:55:38Z",
   "files": {
     "": "8977939bf00128e3",
     "index.html": "8977939bf00128e3",
-    "app.js": "1a862a53330ca67d",
+    "app.js": "ddb0a8c3b91fa2dc",
     "backup.js": "2fc6353f55e64601",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "868a6f14cc413c77",
+    "version.js": "66d4c7346144091d",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
     "typing.js": "485972a0ef9294b9",

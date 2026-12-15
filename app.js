@@ -6075,15 +6075,8 @@ function bindSettings() {
   els.syncUse.addEventListener('click', useTypedKey);
   // The camera off when the app goes to the background (a phone keeps it on otherwise): Scan again.
   document.addEventListener('visibilitychange', () => { if (document.hidden && syncOpen?.stream) stopScan('The camera stopped: try again.'); });
-  // Sync on leaving (what was just studied goes up) and on coming back after a minute or more.
-  let hiddenAt = 0;
-  document.addEventListener('visibilitychange', () => {
-    if (!syncLinked()) return;
-    if (document.hidden) {
-      hiddenAt = Date.now();
-      syncNow();
-    } else if (Date.now() - hiddenAt > MINUTE) syncNow();
-  });
+  // Syncing on leaving and on coming back went (2026-12-15, the user: "I'd like the app to not try to
+  // connect to nostr unless prompted"): Sync now, or linking, are the only times it connects.
   els.backupFile.addEventListener('change', () => {
     const file = els.backupFile.files?.[0];
     els.backupFile.value = ''; // so picking the same file again still fires
@@ -18990,8 +18983,16 @@ const syncKey = () => getPreferences().syncKey || null; // { words, check, made 
 // says when it last synced and with what (prefs.syncSeen, by device), and has Sync now.
 function renderSyncRow() {
   const p = getPreferences();
-  els.syncStatus.hidden = !p.syncLinked;
-  if (!p.syncLinked) return;
+  // Shown once linked, or once this device has shown its code: without a sync of its own it learns it's
+  // been linked only by a Sync now (2026-12-15: manual only).
+  els.syncStatus.hidden = !p.syncLinked && typeof p.syncShown !== 'number';
+  if (els.syncStatus.hidden) return;
+  if (!p.syncLinked) {
+    els.syncStatusText.textContent = 'Not linked yet: once the other device has scanned the code, Sync now.';
+    buttonLabel(els.syncNow, syncState.busy ? 'Syncing…' : 'Sync now');
+    els.syncNow.disabled = !!syncState.busy;
+    return;
+  }
   // Each device by name, newest first; two of a name (two iPhones) as "iPhone ×2".
   const counts = new Map();
   for (const d of Object.values(p.syncSeen || {}).sort((a, b) => b.at - a.at)) counts.set(d.name, (counts.get(d.name) || 0) + 1);
@@ -19084,6 +19085,7 @@ function closeSync() {
   clearInterval(o.poll);
   syncOpen = null;
   els.syncModal.hidden = true;
+  renderSyncRow(); // a code shown: Sync now, under it (manual only, 2026-12-15)
   setModalOpen(!!document.querySelector('.modal:not([hidden])')); // Settings, under it
   o.lastFocus?.focus?.({ preventScroll: true });
 }
@@ -19338,20 +19340,16 @@ function stopScan(note = '') {
 // only posts "here" while showing it, and looks for a day. Settings stay each device's own.
 // prefs: syncAt (last sync), syncFailed, syncSeen (each other device: { name, at }), syncPushed (what
 // was sent last, so an unchanged state isn't sent again).
-const SYNC_EVERY = 3 * MINUTE;
 const syncState = { busy: null, keys: null, keysFor: '' };
 const syncLinked = () => !!getPreferences().syncLinked;
 
-// On launch: sync if linked, or look if this device showed its code within the day (after that it
-// stops looking: the user's call, 2026-12-03). The timer runs from launch, so a device linked later in
-// the session syncs on it too.
-const SYNC_LOOK_FOR = DAY;
-function startSyncing() {
-  setInterval(() => { if (!document.hidden && syncLinked()) syncNow(); }, SYNC_EVERY);
-  const p = getPreferences();
-  const looking = typeof p.syncShown === 'number' && Date.now() - p.syncShown < SYNC_LOOK_FOR;
-  if (syncKey() && (p.syncLinked || looking)) syncNow();
-}
+// Manual only (2026-12-15, the user: "I'd like the app to not try to connect to nostr unless prompted.
+// I think this means manual sync only"): it connects on Sync now, and while linking (showing the code,
+// posting "here" and looking every few seconds while it shows; just after joining, a few looks for the
+// other's state), each a tap's doing. Till then it synced on launch, every 3 minutes while open, on
+// going to the background and on coming back after a minute; and a device that had shown its code
+// looked on launch for a day. That device now finds it's linked at its next Sync now (renderSyncRow
+// shows the button once the code's been shown).
 
 async function syncKeys() {
   const k = syncKey();
@@ -19486,7 +19484,6 @@ async function init() {
   migrateLeitnerToItems();
   followCardHistory(); // every start: what's saved under a card's old key moves to its key now
   launched.then(() => ensureSyncKey().catch((e) => console.warn('No sync code made this time:', e))); // Settings → Sync's code, made quietly
-  launched.then(startSyncing); // linked (or a code shown): sync now and every few minutes
   migrateLists(); // after the history, which fixes the old words in Cards it's made from
   migratePhraseLists(); // phrases out of word lists (2026-11-22)
 

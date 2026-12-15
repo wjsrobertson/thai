@@ -344,7 +344,9 @@ names.
 ## Sync: snapshots first, then diffs (planned 2026-12-03)
 
 **Snapshots built the same day** (implementation notes, "Sync over Nostr"): six relays, 30,000-character
-chunks, nothing sent till two devices are linked. Diffs aren't built.
+chunks, nothing sent till two devices are linked. Diffs aren't built. **Manual only since 2026-12-15**
+(the user: "I'd like the app to not try to connect to nostr unless prompted"): it connects on Sync now and
+while linking, never on its own (implementation notes, "Sync: manual only").
 
 The user asked whether sync would have to send everything or could send only what changed. It can do
 either, because the merge (above) is safe in any order and safe to repeat. A diff is just a small

@@ -11739,3 +11739,23 @@ a middle that low and high are measured from; each word said gives as good a one
   (moved from Voice).
 - Speaking is Say | Five; a saved `speakPage: 'voice'` opens Say. `speakVoiceHz` was never pushed, so it
   has no migration.
+
+## Sync: manual only (2026-12-15)
+
+The user: "the sync feature is really cool, but I'd like the app to not try to connect to nostr unless
+prompted. I think this means manual sync only. is this feasible?" It connected on its own in three ways:
+on launch (linked, or within a day of showing its code), every 3 minutes while open, and on going to the
+background and coming back after a minute. All three went (`startSyncing`, `SYNC_EVERY`,
+`SYNC_LOOK_FOR` and the visibilitychange handler).
+
+- It connects only on **Sync now**, and while linking, each a tap's doing: showing the code posts "here"
+  and looks every 4 seconds while it's open; scanning another's syncs and looks three times in the
+  minute after (12, 30, 60 s), for the other's state.
+- A device that showed its code and closed it before the other scanned used to find it was linked at its
+  next automatic sync. Now Settings → Sync shows Sync now once the code's been shown (`prefs.syncShown`),
+  with "Not linked yet: once the other device has scanned the code, Sync now." (`renderSyncRow`, also
+  on closing the code, `closeSync`). Its first Sync now finds the other's state and links it.
+- Making this device's code (`ensureSyncKey`) is local: no network.
+- Checked headless (`learnthai-shots-out/sync_manual_probe.py`, the WebSocket constructor counted): linked,
+  and code-shown-only: no WebSocket at launch, in 8 s idle, or on going to the background and back; the
+  row and its line; Sync now opens the six relays.
