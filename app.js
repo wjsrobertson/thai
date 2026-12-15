@@ -7956,10 +7956,10 @@ function progressTyping() {
   );
   const keys = t?.keys || {};
   const weakest = Object.entries(keys).filter(([, k]) => k.n >= 5 && keyStrength(k) < 3).sort((a, b) => a[1].r - b[1].r).slice(0, 4);
-  // The base layer, then "Show shifted layer ▾" for the other (2026-12-15, the user's call: as the
-  // Alphabet's panel folds, in place of a Base layer | Shifted layer switch). Each under a line as the
-  // Alphabet's sets are, its count solid and Open for Typing's Keys on that layer. Open is kept
-  // (prefs.homeOpen['typing-shifted']); prefs.typingLayer is the Keys page's own.
+  // Both layers, each under a line as the Alphabet's sets are, its count solid and Open for Typing's
+  // Keys on that layer (2026-12-15, the user's call: in place of a Base layer | Shifted layer switch;
+  // briefly a "Show shifted layer ▾" too, but opening the panel is choosing to see it, so both show).
+  // prefs.typingLayer is the Keys page's own.
   const layerKeys = (shift) => [1, 2, 3, 4].flatMap((r) => rowKeys(r, shift));
   const layer = (shift) => {
     const name = shift ? 'Shifted layer' : 'Base layer';
@@ -7971,22 +7971,7 @@ function progressTyping() {
     pgLink(h, () => { setPreferences({ typingPage: 'keys', typingLayer: shift ? 'shifted' : 'base' }); goTo('typing'); }, `Typing’s keys, ${name.toLowerCase()}`);
     return box;
   };
-  const shifted = layer(true);
-  shifted.id = 'pg-ty-shifted';
-  const more = pgShow('', 'pg-ty-more');
-  more.setAttribute('aria-controls', shifted.id);
-  const paintMore = (open) => {
-    shifted.hidden = !open;
-    more.firstChild.textContent = `${open ? 'Hide' : 'Show'} shifted layer`;
-    more.setAttribute('aria-expanded', String(open));
-  };
-  more.addEventListener('click', () => {
-    const open = shifted.hidden;
-    setPreferences({ homeOpen: { ...getPreferences().homeOpen, 'typing-shifted': open } });
-    paintMore(open);
-  });
-  paintMore(!!getPreferences().homeOpen?.['typing-shifted']);
-  p.append(facts, layer(false), more, shifted, tyKeyLegend());
+  p.append(facts, layer(false), layer(true), tyKeyLegend());
   if (weakest.length) {
     const w = pEl('p', 'pg-note');
     w.append('Weakest: ');
