@@ -11623,3 +11623,10 @@ worker fetches it from the network as it does anything outside SHELL: it needs a
 mock-up's ‹ (`.sk-back`) comes back to the app, which starts again on Home. Checked headless at
 390 × 763 and 1280 × 800 (`learnthai-shots-out/more_speak_probe.py`): there and back. The row goes
 when Speaking is built or dropped.
+
+## Progress: the tone rules grid in the chart's column order (2026-12-15)
+
+Home/Progress's Tones panel drew its by-rule grid in `TONE_CHART`'s order (live, the four marks, dead
+short, dead long), unlike the tone chart in Tones' Learn and the word dialog's tone table, which go live,
+dead short, dead long, then the marks (`TABLE_COLUMNS`, tones.js). The user's report: the grid now
+takes `TABLE_COLUMNS`'s order too, headings and cells alike.

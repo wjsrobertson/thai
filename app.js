@@ -15093,11 +15093,14 @@ function progressTones() {
     const rules = toneRules();
     if (Object.keys(rules.n).length) {
       const grid = pEl('div', 'pg-rules');
-      grid.append(pEl('span', ''), ...TONE_CHART.map(([col, label]) => Object.assign(pEl('span', 'pg-rules-head', TONE_RULE_ID[col] ? `◌${col}` : label.replace('Dead, ', '').replace('No mark', 'live')), { lang: TONE_RULE_ID[col] ? 'th' : '', title: label })));
+      // Columns in the tone table's order (live, dead short, dead long, then the marks), as the rest of
+      // the app has them (the user's report, 2026-12-15: this grid alone went live, the marks, dead).
+      const chart = TABLE_COLUMNS.map((col) => TONE_CHART.find(([c]) => c === col));
+      grid.append(pEl('span', ''), ...chart.map(([col, label]) => Object.assign(pEl('span', 'pg-rules-head', TONE_RULE_ID[col] ? `◌${col}` : label.replace('Dead, ', '').replace('No mark', 'live')), { lang: TONE_RULE_ID[col] ? 'th' : '', title: label })));
       const cells = [];
       CHART_CLASSES.forEach((cls, i) => {
         grid.append(pEl('span', `pg-rules-cls cls-${CLASS_NAMES[cls]}`, cap(CLASS_NAMES[cls])));
-        for (const [col, label, syls] of TONE_CHART) {
+        for (const [col, label, syls] of chart) {
           const id = `${cls}-${TONE_RULE_ID[col] || col}`, n = rules.n[id] || 0, r = n ? (rules.ok[id] || 0) / n : null;
           const cell = pEl('span', `pg-rule${!syls[i] ? ' pg-rule-none' : n < 3 ? '' : r < 0.6 ? ' pg-s1' : r < 0.85 ? ' pg-s2' : ' pg-s3'}`, !syls[i] ? '' : n ? `${Math.round(r * 100)}` : '·');
           if (syls[i]) cell.title = `${cap(CLASS_NAMES[cls])} class, ${label}: ${n ? `${Math.round(r * 100)}% of ${n} right` : 'not asked yet'}`;
