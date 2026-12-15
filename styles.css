@@ -2741,7 +2741,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* Its deck of facts, a button the bar's width where the direction switch is elsewhere; its menu is the
    Alphabet's sets' (.alpha-set-menu). */
 .tone-deck-button { display: none; align-items: center; justify-content: space-between; gap: 8px; min-width: 260px; height: 36px; margin-right: 8px; vertical-align: top; padding: 0 12px; line-height: 1; white-space: nowrap; /* a set height: ห and อ's Thai made it 3 taller, and the card moved */ background: var(--panel); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; font-size: calc(16px * var(--fs, 1)); font-weight: 600; text-align: left; cursor: pointer; }
-.stage[data-view="flashcards"][data-section="tones"] .tone-deck-button { display: inline-flex; } /* beside the order switch on a wide screen; the bar's width on a phone (mobile.css) */
+.stage[data-view="flashcards"][data-section="tones"] .tone-deck-button { display: inline-flex; }
+.stage[data-view="tones"]:has(.tones-speak:not([hidden])) .tone-deck-button { display: inline-flex; } /* Speak's sets (2026-12-15) */ /* beside the order switch on a wide screen; the bar's width on a phone (mobile.css) */
 .tone-deck-chevron { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; }
 .tone-deck-menu .alpha-set-text { padding-left: 0 !important; }
 /* A card that asks in words (a Tones rule): its Thai is the answer's example, so no speaker on the front. */

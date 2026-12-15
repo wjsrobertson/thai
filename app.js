@@ -4847,16 +4847,39 @@ function setToneDeck(set) {
   renderToneDeckButton();
 }
 function renderToneDeckButton() {
+  if (onSpeak()) { // Speak's set (2026-12-15), in the same button and menu
+    els.toneDeckLabel.textContent = `${speakSetNow().label} · ${spSayWords().length}`;
+    els.toneDeckButton.title = 'Choose what to say';
+    return;
+  }
+  els.toneDeckButton.title = 'Choose a deck';
   if (state.section !== 'tones') return;
   const s = toneCardsScope();
   els.toneDeckLabel.textContent = s ? `${s.label} · ${s.cards.length}` : '';
 }
-// The decks' menu, under their button (the Alphabet's sets' look: .alpha-set-menu).
+// Speak's sets as the menu's rows: each one's name and how many words, what it is.
+function spSetItems() {
+  const now = speakSetNow().id;
+  return spSets().map((x) => {
+    const n = x.id === sp.sayFor ? sp.say.length : x.words().length;
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-set-item' });
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', String(x.id === now));
+    const text = Object.assign(document.createElement('span'), { className: 'alpha-set-text' });
+    text.append(Object.assign(document.createElement('b'), { textContent: `${x.label} · ${n}` }), Object.assign(document.createElement('span'), { textContent: x.description }));
+    b.append(text, Object.assign(document.createElement('span'), { className: 'alpha-set-check', ariaHidden: 'true', textContent: '✓' }));
+    b.addEventListener('click', () => setSpeakSet(x.id));
+    return b;
+  });
+}
+// The decks' menu, under their button (the Alphabet's sets' look: .alpha-set-menu); on Speak, its sets.
 function toggleToneDecks(open = els.toneDeckMenu.hidden) {
   if (!open && els.toneDeckMenu.hidden) return;
   els.toneDeckMenu.hidden = !open;
   els.toneDeckButton.setAttribute('aria-expanded', String(open));
   if (!open) return;
+  if (onSpeak()) els.toneDeckMenu.replaceChildren(...spSetItems());
+  else {
   const now = toneDeckNow();
   // How far through each (2026-12-14): answered of its cards, the bar's darker part solid, as Home's rows.
   const items = loadStore().items || {};
@@ -4875,6 +4898,7 @@ function toggleToneDecks(open = els.toneDeckMenu.hidden) {
     b.addEventListener('click', () => setToneDeck(s.set));
     return b;
   }));
+  }
   const b = els.toneDeckButton;
   const bar = document.querySelector('.tabs');
   const bottom = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight;
@@ -8077,9 +8101,10 @@ let speakModel = null; // data/speak-model.json (loadSpeakModel)
 const spTracker = () => speakModel?.tracker || 'yin';
 let spCtx = null;
 const spAudio = () => (spCtx ||= new (window.AudioContext || window.webkitAudioContext)());
-// say: the words, in turn; take: the last take ({ pts, buffer }); said: its contour; rec: while recording
-// ({ stop }); clips: a word's clip, decoded and tracked, by what's said.
-const sp = { say: [], sayAt: 0, take: null, said: null, rec: null, clips: new Map(), playing: null };
+// say: the words, in turn (sayFor: the set they're from); pool: every word Speak has (spPool); take: the last
+// take ({ pts, buffer }); said: its contour; rec: while recording ({ stop }); clips: a word's clip, decoded
+// and tracked, by what's said.
+const sp = { say: [], sayFor: null, sayAt: 0, pool: null, take: null, said: null, rec: null, clips: new Map(), playing: null };
 
 async function loadSpeakModel() {
   if (speakModel) return speakModel;
@@ -8093,19 +8118,83 @@ function spWord(c) {
   const card = c.alpha ? (own && !own.alpha ? own : { ...(vocabIndex().get(c.thai)?.cards[0]?.card || c), english }) : c;
   return { card, say: cardSay(c), tone: toneOfTranslit(c.translit), dead: deadOf(c.translit) };
 }
-// The words: each tone's 60 most used of one syllable (what the model knows) with a voice to hear,
-// shuffled, then dealt a tone at a time, the five in a new order each round.
-function spSayWords() {
-  if (sp.say.length) return sp.say;
-  const by = Object.fromEntries(TONE_ORDER.map((t) => [t, []]));
+// Every word Speak has: Tones' one-syllable words (the drill's, the most used first) with a recording, by
+// tone and by Thai.
+function spPool() {
+  if (sp.pool) return sp.pool;
+  const by = Object.fromEntries(TONE_ORDER.map((t) => [t, []])), all = new Map();
   for (const c of tonesScope().cards) {
-    const tone = toneOfTranslit(c.translit);
-    if (/[\s-]/.test((c.translit || '').trim()) || by[tone].length >= 60 || !toneHearable(c)) continue;
-    by[tone].push(spWord(c));
+    if (/[\s-]/.test((c.translit || '').trim()) || all.has(c.thai) || !toneHearable(c)) continue;
+    const w = spWord(c);
+    by[w.tone].push(w);
+    all.set(c.thai, w);
   }
-  const piles = TONE_ORDER.map((t) => shuffled(by[t]));
-  for (let i = 0; piles.some((p) => p.length > i); i++) for (const p of shuffled(piles)) if (p[i]) sp.say.push(p[i]);
+  return (sp.pool = { by, all });
+}
+// Piles dealt a round at a time, each round's in a new order: a tone at a time in turn.
+function spDeal(piles) {
+  const out = [];
+  piles = piles.map((p) => shuffled(p));
+  for (let i = 0; piles.some((p) => p.length > i); i++) for (const p of shuffled(piles)) if (p[i]) out.push(p[i]);
+  return out;
+}
+const SPEAK_TONE_NAME = { mid: 'Mid', low: 'Low', falling: 'Falling', high: 'High', rising: 'Rising' };
+// Tone Pairs' sets as Speak's words (those it has), each in the tones' order.
+const spToneSets = () => toneSets().map((set) => set.map((c) => spPool().all.get(c.thai)).filter(Boolean))
+  .filter((set) => new Set(set.map((w) => w.tone)).size === set.length && set.length > 1)
+  .map((set) => set.sort((a, b) => TONE_ORDER.indexOf(a.tone) - TONE_ORDER.indexOf(b.tone)));
+// Two tones in turn: Tone Pairs' pairs of the two first (ขา / ข้า, said one after the other), then the
+// rest alternating. Each word knows the two (`among`: the model asks only "which of these?") and its pair.
+function spPairWords(a, b) {
+  const used = new Set(), pairs = [];
+  for (const set of spToneSets()) {
+    const x = set.find((w) => w.tone === a), y = set.find((w) => w.tone === b);
+    if (x && y && !used.has(x.card.thai) && !used.has(y.card.thai)) { used.add(x.card.thai); used.add(y.card.thai); pairs.push([x, y]); }
+  }
+  const among = [a, b], out = [];
+  for (const [x, y] of shuffled(pairs)) out.push({ ...x, among, partners: [y] }, { ...y, among, partners: [x] });
+  const rest = [a, b].map((t) => shuffled(spPool().by[t].filter((w) => !used.has(w.card.thai)).slice(0, 40)));
+  for (let i = 0; rest.some((p) => p.length > i); i++) for (const p of rest) if (p[i]) out.push({ ...p[i], among });
+  return out;
+}
+// Speak's sets (2026-12-15, the user: "1-6 + 5 tones please", from the list suggested: Mixed, a tone, two
+// tones that get confused, missed lately, my words, live or dead; and Five back, one syllable through its
+// tones). { id, label, description, words() }, in the menu's order.
+function spSets() {
+  const { by } = spPool();
+  const scope = state.kindScopes.words ? resolveScope(state.kindScopes.words) : null;
+  return [
+    { id: 'mixed', label: 'Mixed', description: 'Everyday one-syllable words, the five tones in turn.', words: () => spDeal(TONE_ORDER.map((t) => by[t].slice(0, 60))) },
+    { id: 'mine', label: 'My words', description: scope ? `One-syllable words from Words’ ${scope.name}.` : 'One-syllable words from the topic or list chosen on Words.',
+      words: () => spDeal(TONE_ORDER.map((t) => [...new Map((scope?.cards || []).map((c) => [c.thai, spPool().all.get(c.thai)]).filter(([, w]) => w?.tone === t)).values()])) },
+    { id: 'missed', label: 'Missed lately', description: 'Words it last heard as another tone, the latest first.', words: () => {
+      const last = new Map();
+      for (const t of spTakes()) last.set(t.thai, t); // the latest take of each word wins
+      return [...last.values()].reverse().filter((t) => t.heard !== t.tone).map((t) => spPool().all.get(t.thai)).filter(Boolean);
+    } },
+    ...TONE_ORDER.map((t) => ({ id: `tone-${t}`, label: `${SPEAK_TONE_NAME[t]} only`, description: SPEAK_HINT[t], words: () => shuffled(by[t].slice(0, 80)) })),
+    ...[['high', 'rising'], ['mid', 'low'], ['falling', 'high']].map(([a, b]) => ({ id: `pair-${a}-${b}`, label: `${SPEAK_TONE_NAME[a]} or ${b}`,
+      description: `The two in turn, real pairs first; it asks only which of the two.`, words: () => spPairWords(a, b) })),
+    { id: 'five', label: 'Five tones', description: 'One syllable through its tones (ขา ข่า ข้า), set by set.', words: () =>
+      spToneSets().filter((set) => set.length >= 3).sort((a, b) => b.length - a.length)
+        .flatMap((set) => set.map((w) => ({ ...w, among: set.map((x) => x.tone), partners: set.filter((x) => x !== w) }))) },
+    { id: 'live', label: 'Live syllables', description: 'Ending in a vowel or m, n, ng, y, w: held, any tone.', words: () => spDeal(TONE_ORDER.map((t) => by[t].filter((w) => !w.dead).slice(0, 40))) },
+    { id: 'dead', label: 'Dead syllables', description: 'Ending in -k, -t, -p: short; low, falling or high.', words: () => spDeal(TONE_ORDER.map((t) => by[t].filter((w) => w.dead).slice(0, 40))) },
+  ];
+}
+const speakSetNow = () => { const id = getPreferences().speakSet; return spSets().find((x) => x.id === id) || spSets()[0]; };
+function spSayWords() {
+  const set = speakSetNow();
+  if (sp.sayFor !== set.id) { sp.say = set.words(); sp.sayFor = set.id; sp.sayAt = 0; }
   return sp.say;
+}
+function setSpeakSet(id) {
+  toggleToneDecks(false);
+  if (id === speakSetNow().id && sp.say.length && id !== 'missed') return; // Missed lately: picked again, its latest
+  setPreferences({ speakSet: id });
+  sp.sayFor = null; // dealt afresh, from its first word
+  renderSpeaking();
+  renderToneDeckButton();
 }
 const spWordNow = () => spSayWords()[sp.sayAt] || null;
 
@@ -8298,7 +8387,18 @@ function spShowWord() {
   sp.take = null;
   els.spMine.disabled = els.spBoth.disabled = true;
   const w = spWordNow();
-  if (!w) { spHeard(spSmall('Nothing to say here: Settings → Topics may hide Thai Script’s tone topics.')); spDrawWord(); return; }
+  els.spListen.disabled = els.spThai.disabled = els.spMic.disabled = !w;
+  if (!w) { // an empty set (Missed lately, before anything's missed): no word, nothing to say
+    els.spThai.textContent = els.spTr.textContent = els.spEn.textContent = '';
+    els.spTone.replaceChildren();
+    delete els.speakingSection.dataset.tone;
+    const set = speakSetNow().id;
+    spHeard(spSmall(set === 'missed' ? 'Nothing missed yet: a word it hears as another tone comes here.'
+      : set === 'mine' ? 'No one-syllable words with a recording in Words’ topic or list. Choose another on Words, or another set here.'
+        : 'Nothing to say here: Settings → Topics may hide Thai Script’s tone topics.'));
+    spDrawWord();
+    return;
+  }
   els.speakingSection.dataset.tone = w.tone; // the word's colours, and the key's band
   els.spThai.textContent = w.card.thai;
   els.spTr.textContent = w.card.translit || '';
@@ -8314,7 +8414,11 @@ function spShowWord() {
 function spVerdict(w, c, span) {
   const model = speakModel?.[speakVoice() ? 'height' : 'shape'];
   if (!model) { spHeard(spSmall('Couldn’t load what tells the tones apart. Your curve is over the tone’s.')); return false; }
-  const h = hearTone(c, { model, dead: w.dead, span });
+  // Pairs and Five tones ask only about their tones (w.among): "high or rising?" is heard far better than
+  // "high, or any of the five?" (2026-12-15: on held-out real speakers, a rising let through as high 13% of
+  // the time, against 29%: docs/implementation-notes.md, "Pair models and speaker range").
+  const h = hearTone(c, { model, dead: w.dead, span, among: w.among });
+  const other = w.partners?.find((x) => x.tone === h.tone); // a wrong tone that's another word: which
   spKeepTake(w, h);
   const right = h.tone === w.tone;
   const level = !speakVoice() && ['mid', 'low'].includes(h.tone) && ['mid', 'low'].includes(w.tone);
@@ -8327,7 +8431,9 @@ function spVerdict(w, c, span) {
     line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), 'Heard ', spToneName(h.tone), h.sure ? '.' : ', just.');
     spHeard(line, spSmall(h.sure ? 'Hear yours after the recording: right of the microphone.' : `Nearly ${h.second}, though.`));
   } else {
-    line.append('Heard ', spToneName(h.tone), '.');
+    line.append('Heard ', spToneName(h.tone));
+    if (other) line.append(': that’s ', Object.assign(document.createElement('span'), { lang: 'th', textContent: other.card.thai }), `, ${other.card.english}`);
+    line.append('.');
     spHeard(line, spSmall(`For ${w.tone}: ${SPEAK_HINT[w.tone].toLowerCase()}`));
   }
   return right || level;
@@ -8383,6 +8489,7 @@ function renderSpeakSettings() {
 // ---- The page (renderTones shows it) ----
 function renderSpeaking() {
   spStopAll();
+  renderToneDeckButton();
   spShowWord();
 }
 function spStep(by) {

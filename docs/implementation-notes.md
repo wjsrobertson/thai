@@ -12012,3 +12012,34 @@ no code ported (docs/licensing.md):
 correctly"):** #sk-listen never had its icon; `setupSpeaking` appends `speakerIcon()`, as Listen's
 #tl-play gets its own (it shows muted, crossed, while sound is off, as every speaker does). Checked
 headless at 390x844 and 1280x800.
+
+### Speak's sets: what to say (2026-12-15)
+
+The user asked for a menu like Cards', then, from the list suggested: "1-6 + 5 tones please" (5 tones read
+as Five back: one syllable through its tones; option 2 already had each tone). Tones' Cards' deck button
+and menu (#tone-deck-button, #tone-deck-menu) are Speak's too: on Speak, `renderToneDeckButton` and
+`toggleToneDecks` show its sets (`spSets`, `spSetItems`); the choice is `prefs.speakSet` (Mixed when
+unset). Each is a filter on one pool (`spPool`: Tones' one-syllable words with a recording, the most
+used first), dealt afresh when chosen (`setSpeakSet`):
+
+| Set | Words |
+|---|---|
+| Mixed | each tone's 60, a round of the five at a time (as before) |
+| My words | the one-syllable words of the topic or list chosen on Words (`kindScopes.words`), by tone in rounds |
+| Missed lately | words whose latest kept take was heard as another tone, the latest first; picked again, refreshed |
+| Mid / Low / Falling / High / Rising only | that tone's 80, shuffled |
+| High or rising, Mid or low, Falling or high | Tone Pairs' pairs of the two first, one after the other (น้า, หนา), then 40 of each alternating |
+| Five tones | Tone Pairs' sets of three or more, the fives first, each in the tones' order |
+| Live / Dead syllables | 40 of each tone (dead: low, falling, high), in rounds |
+
+- **The question asked:** a pair's or a Five set's words carry `among` (their tones), so `hearTone`
+  chooses only between them (13% against 29% high/rising slip-through on real speakers), and `partners`:
+  a wrong tone that's another word of the set is named ("Heard rising: that's ขา, leg.").
+- **Empty** (Missed lately before a miss; My words on a topic without such words): no word, the
+  microphone off, and a line saying why.
+- Counts on a phone (390x844, the probe's topics): Mixed 300, Mid/Low/Falling/High/Rising 80 each, High
+  or rising 88, Mid or low 96, Falling or high 86, Five tones 46, Live 200, Dead 120.
+- **Checked** headless (`tones_speak_probe.py sets`): every set's first words; the menu closes on a pick;
+  the button only on Speak (Cards keeps its decks and title); takes still heard; 390x664's stage 191 px
+  tall with the button's row; no script errors. On a wide screen the button is where Cards' is, at the
+  bar's right.
