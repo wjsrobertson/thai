@@ -11954,3 +11954,11 @@ Tones, after Read and Listen". Still behind Dev features.
   dialog's Escape back to Speak; Dev features off on Speak, and a fresh load with Dev features off and
   Speak saved, both on Learn; takes through a fake microphone (rising, falling) heard right and kept; no
   script errors.
+
+### Tones' title: the icon alone where the word won't fit (2026-12-15)
+
+With Speak a fifth tab, a 390-wide phone cut "Tones" to "T…". The user, on getting rid of it: "do it" (the
+icon kept, so the corner isn't empty; the word only where it doesn't fit). `fitToneTitle()` measures the
+label once laid out (renderDeckButton, a frame later), on resize, and on Dev features' switch; `.icon-only`
+hides it visually, kept for a screen reader. Checked headless: 390x844 with Speak, icon only on every tab;
+430x932, 1280x800 and Dev features off (four tabs), "Tones"; no script errors.

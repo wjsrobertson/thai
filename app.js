@@ -1300,7 +1300,7 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } fitToneTitle(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
@@ -1849,17 +1849,29 @@ function enterReview() {
   renderToday();
 }
 
+// Tones' title: the icon alone where the word won't fit beside its tabs (2026-12-15, the user's call: with
+// Speak a fifth tab, a 390-wide phone cut it to "T…"; "getting rid of the title", and on its icon: "do it").
+// Only where it doesn't fit, so a wider screen keeps the word. Hidden, not removed: a screen reader still
+// says "Tones".
+function fitToneTitle() {
+  const l = els.deckButtonLabel;
+  l.classList.remove('icon-only');
+  if (onTones() && l.scrollWidth > l.clientWidth + 1) l.classList.add('icon-only');
+}
+
 // The topic button: what the page shows (Flashcards can be on Everything).
 function renderDeckButton() {
   // Tones has nothing to choose: the button is the name, not to be tapped or tabbed to (styles.css).
   const nameOnly = onTones();
   els.deckButton.tabIndex = nameOnly ? -1 : 0;
   els.deckButton.setAttribute('aria-disabled', String(nameOnly));
+  els.deckButtonLabel.classList.remove('icon-only');
   if (onTones()) {
     els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = 'Tones';
     renderToneDeckButton(); // Cards' deck of facts, under the bar
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.tones));
+    requestAnimationFrame(fitToneTitle); // once the page's switch is laid out beside it
     return;
   }
   if (state.view === 'typing') { // Typing's choice (2026-12-10): a stage, a set, a topic or list
@@ -6113,6 +6125,7 @@ function bindSettings() {
     applyDevFeatures();
     // Turned off on Tones → Speak (Settings is over it): Learn, as tonePage() now says (2026-12-15).
     if (state.view === 'tones' && getPreferences().tonePage === 'speak') { paintToneSwitch(); renderTones(); }
+    if (onTones()) fitToneTitle(); // the switch has a tab more or less beside it
   });
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
