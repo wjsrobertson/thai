@@ -25,7 +25,9 @@ Used mostly on an iPhone (installed to the home screen, or in Safari) and in Fir
   for things the app already had (Stories → Build, nouns' classifiers, most-missed words) and a
   From memory issue that no longer happened.
 - No installs (`sudo`, `npm`/`pip install`, `apt`, `npx … install`) without asking each time. If a
-  tool is missing, say so rather than installing it.
+  tool is missing, say so rather than installing it. One exception (the user's call, 2026-12-15): the
+  `aligner` conda env (speech tools: MFA, parselmouth, librosa, torch) may be updated without asking,
+  `conda install` or `pip install` run inside it. Anything outside it, ask first.
 - Reusable dev tools (builders, checkers, merge scripts) go in `tools/`, never a session scratchpad:
   the story builder was lost when one was wiped (2026-10-11). The scratchpad scripts the notes
   name are gone; don't go looking for them.
