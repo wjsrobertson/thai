@@ -4520,7 +4520,6 @@ html.dialog-kb .modal.confirm-modal {
 .sk-heard b { color: var(--tone); }
 .sk-heard .ok { color: var(--good); font-weight: 700; }
 .sk-heard small { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
-.sk-link { min-height: 0; padding: 0; background: none; border: 0; color: var(--accent); font: inherit; text-decoration: underline; }
 /* The foot: ‹, your take, the microphone, the two together, ›. */
 .sk-foot { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 0; }
 .sk-round { width: 56px; height: 56px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid var(--control-line); border-radius: 50%; background: var(--control); color: var(--control-ink); }
@@ -4543,10 +4542,3 @@ html.dialog-kb .modal.confirm-modal {
 .sk-five button[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .sk-five button.done { background: color-mix(in srgb, var(--tone) 16%, var(--panel)); border-color: var(--tone); }
 .sk-five button.done::after { content: "✓"; position: absolute; top: 2px; right: 6px; color: var(--good); font-size: 14px; font-weight: 700; }
-/* Voice: what to say, and where your middle is. */
-.sk-lead { margin: 0; padding: 0 4px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-.sk-lead b { color: var(--ink); }
-.sk-vnum { margin: 6px 0 0; text-align: center; }
-.sk-vnum b { display: block; font-size: calc(32px * var(--fs, 1)); }
-.sk-vnum span { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-.sk-takes { align-self: center; display: block; margin: 6px auto 0; }

@@ -110,8 +110,13 @@ for (const kind of ['height', 'shape']) {
   report(kind, heard);
   if (process.argv.includes('--write')) model[kind] = train(data);
 }
+// Each tone's typical height: the median of its words' mean contour, from the voice's middle. A take's own
+// middle and its tone's height give the speaker's middle (speak.js voiceFrom), so the app learns a voice
+// from the words said, with nothing to set (2026-12-15, the user's call: no Voice page).
+const heights = Object.fromEntries(TONES.map((t) => [t, +median(rows.filter((r) => r.tone === t).map((r) => r.c.reduce((a, v) => a + v, 0) / N)).toFixed(2)]));
+console.log('\neach tone\'s typical height (semitones from the middle):', heights);
 if (process.argv.includes('--write')) {
-  const out = { note: 'speak.js hearTone: written by tools/speak_check.mjs --write from the app\'s one-syllable clips. Do not edit.', made: new Date().toISOString().slice(0, 10), words: rows.length, ref: +ref.toFixed(1), ...model }; // ref: the recorded voice's middle (Hz), for drawing its clips
+  const out = { note: 'speak.js hearTone: written by tools/speak_check.mjs --write from the app\'s one-syllable clips. Do not edit.', made: new Date().toISOString().slice(0, 10), words: rows.length, ref: +ref.toFixed(1), heights, ...model }; // ref: the recorded voice's middle (Hz), for drawing its clips
   writeFileSync(join(ROOT, 'data/speak-model.json'), JSON.stringify(out) + '\n');
   console.log('\nwrote data/speak-model.json');
 }

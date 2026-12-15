@@ -2,7 +2,7 @@ import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable,
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
-import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, lerpShape, hearTone, deadOf, SHAPES as SPEAK_SHAPES } from './speak.js';
+import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
 import * as Sync from './sync.js';
@@ -120,9 +120,9 @@ const els = {
   spEn: document.getElementById('sk-en'),
   spTone: document.getElementById('sk-tone'),
   spListen: document.getElementById('sk-listen'),
-  spVoice: document.getElementById('sk-voice'),
-  spVnum: document.getElementById('sk-vnum'),
-  spTakes: document.getElementById('sk-takes'),
+  speakVoiceHelp: document.getElementById('speak-voice-help'),
+  speakVoiceReset: document.getElementById('speak-voice-reset'),
+  speakTakesCopy: document.getElementById('speak-takes-copy'),
   spCanvas: document.getElementById('sk-canvas'),
   spKey: document.getElementById('sk-key'),
   spHeard: document.getElementById('sk-heard'),
@@ -431,7 +431,7 @@ const DEFAULT_SETTINGS = {
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
   // devFeatures went 2026-12-03 (nothing behind it) and came back 2026-12-15 (the user's call): Speaking's
   // mock-up in More shows only with it on. A store's old true (from before 2026-12-03) turns it on again.
-  speakVoiceHz: 0,                // Speaking → Voice: your middle, in Hz (0: not set); low and high are measured from it
+  speakVoiceEst: [],              // Speaking: your middle (Hz) as each of your last 20 takes showed it; their median is it (speakVoice)
   devFeatures: false,             // Settings → Update → Dev features: work in progress shows (applyDevFeatures)
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
@@ -5982,6 +5982,7 @@ function renderSettings() {
   els.setVocabPhraseOrder.value = s.vocabPhraseOrder === 'shortest' ? 'shortest' : 'topic';
   els.setTopicWordGaps.checked = !!s.topicWordGaps;
   els.setDevFeatures.checked = s.devFeatures === true;
+  renderSpeakSettings();
   applyDevFeatures(); // as a restored backup's settings have it
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
@@ -8045,17 +8046,26 @@ function handleTypingKey(e) {
 // trained on the app's own one-syllable clips: tools/speak_check.mjs); this is the page.
 // - Say: the most used one-syllable words of each tone (Tones' own, as Listen's), a tone at a time in turn.
 // - Five: Tone Pairs' sets, one syllable through its tones; a wrong tone is another word, and it says which.
-// - Voice: your middle (settings.speakVoiceHz), so low and high are yours. Till it's set the guess goes by
-//   shape alone (the model's `shape`), and between mid and low it can't tell (docs/speaking.md).
+// - Your middle, so low and high are yours, is learnt from what you say (the user's call, the same day: no
+//   Voice page): each take's says where it is (voiceFrom), and the median of the last 20 is it
+//   (settings.speakVoiceEst). Till there are SPEAK_VOICE_MIN the guess goes by shape alone (the model's
+//   `shape`), and between mid and low it can't tell (docs/speaking.md).
 // No score (docs/speaking.md): the curves are the feature, "Heard falling" a hint. A take is kept only while
 // it's on screen; nothing leaves the device. Shadow (a story line's melody) waits for syllable timings.
-const SPEAK_PAGES = ['say', 'five', 'voice'];
+const SPEAK_PAGES = ['say', 'five'];
 const speakPage = () => (SPEAK_PAGES.includes(getPreferences().speakPage) ? getPreferences().speakPage : 'say');
 const SPEAK_HINT = {
   mid: 'Level, at your ordinary pitch.', low: 'Start under your middle and stay down.', falling: 'Start high, climb a touch, then drop right through.',
   high: 'Start at your middle and climb to the top.', rising: 'Dip low first, then climb.',
 };
-const speakVoice = () => +getSettings().speakVoiceHz || 0;
+const SPEAK_VOICE_MIN = 5; // takes before your middle is used (5: within half a semitone, mostly)
+const speakVoiceEst = () => (Array.isArray(getSettings().speakVoiceEst) ? getSettings().speakVoiceEst.filter((v) => v > 50 && v < 600) : []);
+const speakVoice = () => (speakVoiceEst().length >= SPEAK_VOICE_MIN ? median(speakVoiceEst()) : 0);
+// A take's say on where your middle is, kept (the last 20).
+function spLearnVoice(pts, tone) {
+  const hz = voiceFrom(pts, tone, speakModel?.heights);
+  if (hz > 50 && hz < 600) setSettings({ speakVoiceEst: [...speakVoiceEst(), Math.round(hz * 10) / 10].slice(-20) });
+}
 let speakModel = null; // data/speak-model.json (loadSpeakModel)
 let spCtx = null;
 const spAudio = () => (spCtx ||= new (window.AudioContext || window.webkitAudioContext)());
@@ -8324,11 +8334,8 @@ function spVerdict(w, c) {
   const line = document.createElement('span');
   if (level) {
     line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), `Level, as ${w.tone} is.`);
-    const more = spSmall('Mid or low? ');
-    const go = Object.assign(document.createElement('button'), { type: 'button', className: 'sk-link', textContent: 'Set your voice' });
-    go.addEventListener('click', () => goSpeakPage('voice'));
-    more.append(go, ' and it can tell.');
-    spHeard(line, more);
+    const left = SPEAK_VOICE_MIN - speakVoiceEst().length;
+    spHeard(line, spSmall(left > 1 ? `Mid or low? After ${left} more words it knows your voice, and can tell.` : 'Mid or low? After one more word it knows your voice, and can tell.'));
   } else if (right) {
     line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), 'Heard ', spToneName(h.tone), h.sure ? '.' : ', just.');
     spHeard(line, spSmall(h.sure ? 'Hear yours after the recording: right of the microphone.' : `Nearly ${h.second}, though.`));
@@ -8342,7 +8349,7 @@ function spVerdict(w, c) {
 }
 // The takes kept for tuning the guess on a real voice (2026-12-15: the model knows only the recorded one):
 // each one's word, tone, what was heard, and its curve as numbers, never the sound. This device's only
-// (localStorage, not the store or backups), the last 400; Voice's Copy takes hands them over.
+// (localStorage, not the store or backups), the last 400; Settings → Update → Speaking's Copy takes hands them over.
 const SPEAK_TAKES_KEY = 'learnthai:speak-takes';
 const spTakes = () => { try { return JSON.parse(localStorage.getItem(SPEAK_TAKES_KEY)) || []; } catch { return []; } };
 function spKeepTake(w, h) {
@@ -8372,6 +8379,7 @@ async function spSay() {
   els.spMine.disabled = !got.buffer;
   els.spBoth.disabled = false;
   const right = spVerdict(w, c);
+  spLearnVoice(got.pts, w.tone); // after the verdict, so a take doesn't judge itself
   spDrawWord();
   if (speakPage() === 'five' && right) {
     const at = sp.wordAt, set = spFiveSets()[sp.fiveAt];
@@ -8389,32 +8397,13 @@ async function spSay() {
   }
 }
 
-// ---- Voice: your middle ----
-function spShowVoice(livePts = null) {
-  const ref = speakVoice(), hz = (f) => `${Math.round(f)} Hz`;
-  els.spVnum.replaceChildren();
-  if (ref) els.spVnum.append(Object.assign(document.createElement('b'), { textContent: hz(ref) }), Object.assign(document.createElement('span'), { textContent: `your middle. Low is near ${hz(ref * 2 ** (-3.5 / 12))}, high near ${hz(ref * 2 ** (3 / 12))}.` }));
-  else els.spVnum.append(Object.assign(document.createElement('b'), { textContent: '–' }), Object.assign(document.createElement('span'), { textContent: 'not set yet' }));
-  const n = spTakes().length;
-  els.spTakes.hidden = !n;
-  els.spTakes.textContent = `Copy takes (${n})`;
-  const s = spStage();
-  const pts = livePts || sp.take?.pts;
-  if (pts?.length > 1) spLive(s, pts, ref || median(pts.map((p) => p.f)), 2.4);
+// Settings → Update's Speaking line: where your middle is, or how many words till it's known; the takes kept.
+function renderSpeakSettings() {
+  const n = speakVoiceEst().length, hz = speakVoice();
+  els.speakVoiceHelp.textContent = `${hz ? `Your voice's middle: ${Math.round(hz)} Hz, from your last ${n} words.` : `Learning your voice: ${n} of ${SPEAK_VOICE_MIN} words.`} ${plural(spTakes().length, 'take')} kept for tuning.`;
+  els.speakVoiceReset.disabled = !n;
+  els.speakTakesCopy.disabled = !spTakes().length;
 }
-async function spSetVoice() {
-  spHeard(spSmall('Say มา มา มา…'));
-  const got = await spRecord((pts) => spShowVoice(pts), { longest: 6, quiet: 1.3 });
-  if (got.pts.length < 12) { spHeard(spSmall('Didn’t catch enough. Three slow มา, at an ordinary pitch.')); spShowVoice(); return; }
-  setSettings({ speakVoiceHz: Math.round(median(got.pts.map((p) => p.f)) * 10) / 10 });
-  sp.take = got;
-  els.spMine.disabled = !got.buffer;
-  const line = document.createElement('span');
-  line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), 'Set: low, mid and high are measured from here.');
-  spHeard(line, spSmall('Set it again any time. A cold moves it.'));
-  spShowVoice();
-}
-
 // ---- The page ----
 function paintSpeakSwitch() {
   els.speakPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.speakPage === speakPage())));
@@ -8428,20 +8417,7 @@ function goSpeakPage(page) {
 }
 function renderSpeaking() {
   spStopAll();
-  const page = speakPage();
-  const voice = page === 'voice';
-  sp.take = null;
-  sp.said = null;
-  els.spMine.disabled = els.spBoth.disabled = true;
-  els.spWord.hidden = voice;
-  els.spFive.hidden = page !== 'five';
-  els.spVoice.hidden = !voice;
-  els.spKey.hidden = voice;
-  for (const b of [els.spPrev, els.spNext, els.spBoth]) b.style.visibility = voice ? 'hidden' : '';
-  if (voice) {
-    spHeard(spSmall(speakVoice() ? 'Tap the microphone to set it again.' : 'Tap the microphone, then say มา มา มา.'));
-    spShowVoice();
-  } else spShowWord();
+  spShowWord();
 }
 function spStep(by) {
   spStopAll();
@@ -8466,7 +8442,7 @@ function spMicTap() {
   sp.playing?.stop();
   stopAudio();
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { spHeard(spSmall(spMicError())); return; }
-  (speakPage() === 'voice' ? spSetVoice() : spSay()).catch((err) => spHeard(spSmall(spMicError(err))));
+  spSay().catch((err) => spHeard(spSmall(spMicError(err))));
 }
 function setupSpeaking() {
   els.speakPageButtons.forEach((b) => b.addEventListener('click', () => goSpeakPage(b.dataset.speakPage)));
@@ -8476,8 +8452,13 @@ function setupSpeaking() {
   els.spListen.addEventListener('click', () => { const w = spWordNow(); if (w) speakAndWait(w.say, 'th'); });
   els.spThai.addEventListener('click', () => { const w = spWordNow(); if (w) showWordPop(els.spThai, w.card); });
   els.spMine.addEventListener('click', () => spPlayTake());
-  els.spTakes.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(JSON.stringify(spTakes())); toast('Copied: paste them to Claude'); } catch { toast('Couldn’t copy'); }
+  els.speakTakesCopy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(spTakes())); toast(`Copied ${plural(spTakes().length, 'take')}: paste them to Claude`); } catch { toast('Couldn’t copy'); }
+  });
+  els.speakVoiceReset.addEventListener('click', () => {
+    setSettings({ speakVoiceEst: [] });
+    renderSpeakSettings();
+    toast('Speaking will learn your voice again');
   });
   els.spBoth.addEventListener('click', async () => {
     const w = spWordNow();
@@ -8486,7 +8467,7 @@ function setupSpeaking() {
     await speakAndWait(w.say, 'th');
     await spPlayTake();
   });
-  addEventListener('resize', () => { if (state.view === 'speaking' && !sp.rec) (speakPage() === 'voice' ? spShowVoice() : spDrawWord()); });
+  addEventListener('resize', () => { if (state.view === 'speaking' && !sp.rec) spDrawWord(); });
 }
 
 // ---------- Review mode: a continuous stream ----------

@@ -105,8 +105,15 @@ export function hearTone(c, { model, dead = false }) {
   const [first, second] = TONES.slice().sort((a, b) => p[b] - p[a]);
   return { tone: first, p, sure: p[first] - p[second] > 0.3, second };
 }
-// The contour a model reads: `height` from the speaker's middle, `shape` from the take's own.
-export const contourFor = (pts, ref) => contour(pts, ref || median(pts.map((p) => p.f)));
+// The speaker's middle (Hz) as one take shows it: where its points sit, less how high its tone sits
+// (`heights`, the model file's, from the recorded voice: falling about 3.7 semitones over the middle,
+// high 2, mid, low and rising within half a semitone of it; its low is barely under its mid). Over a few
+// takes the median of these is a speaker's middle to half a semitone (tools/speak_check.mjs; 2026-12-15).
+export function voiceFrom(pts, tone, heights) {
+  if (pts.length < 4 || heights?.[tone] == null) return 0;
+  const own = median(pts.map((p) => p.f)), c = contour(pts, own);
+  return own * 2 ** ((c.reduce((a, v) => a + v, 0) / N - heights[tone]) / 12);
+}
 
 // Each tone's shape for drawing (the band behind a take), in semitones from the middle, start to end:
 // the mock-up's (2026-12-14), the textbook's, a little declination left in. Not the clips' own means

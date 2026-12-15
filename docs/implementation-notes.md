@@ -11713,3 +11713,29 @@ says it's ready; the mock-up's More row went (the page stays in mockups/ for ref
   200.3 Hz from มา มา มา (the clip's 133.1 × 1.5); each tone's take heard right by shape (low as level),
   and three of five with the voice set (falling and rising missed: the pitched copies, above); Five ticks
   คา and moves to ข่า, and a falling take on คา says "that's ค่า, value"; takes kept; no script errors.
+
+### No Voice page: your middle learnt from what you say (2026-12-15)
+
+The user, asked whether the calibration page was needed: "yes, drop the Voice page". It was three มา for
+a middle that low and high are measured from; each word said gives as good a one.
+
+- Each tone sits at a typical height from the speaker's middle (the clips' median of each word's mean
+  contour, dead syllables too: falling +3.65 semitones, high +2.0, rising −0.1, mid −0.5, and low +0.1:
+  in the recorded voice a dead low sits high, as the model learnt it). speak_check
+  `--write` keeps them in the model file (`heights`), and `voiceFrom(pts, tone, heights)` turns a take
+  into the middle it implies: its own median pitch, less its tone's height.
+- `settings.speakVoiceEst`: those of the last 20 takes (after each verdict, so a take never judges
+  itself); `speakVoice()` is their median once there are `SPEAK_VOICE_MIN` (5). Tried on the clips, the
+  median of 5 random words' estimates is within 0.5 semitones half the time (within 1.2 nine times in
+  ten); of 10, 0.3; of 20, 0.2. Three มา were about as good as three or four words. A few wrong tones
+  don't move a median; saying most words wrong would.
+- The five test takes (มา ไข่ ไม่ ม้า หมา, pitched 1.5×) gave 174.5 Hz for a middle of 199.6: those five sit
+  low in the recorded voice (the unpitched clips give 118.3 for 133.1). Say's 60 most used of each tone
+  sit only 0.17 semitones low between them, and any five of them give it within 0.5 half the time.
+- Till then a take is judged by shape (the `shape` model), and a level one says "Mid or low? After 3
+  more words it knows your voice, and can tell."
+- Settings → Update → **Speaking** (`.dev-only`, under Dev features): your middle or how many words till
+  it's known, and the takes kept; **Reset my voice** (another speaker on the phone), and **Copy takes**
+  (moved from Voice).
+- Speaking is Say | Five; a saved `speakPage: 'voice'` opens Say. `speakVoiceHz` was never pushed, so it
+  has no migration.
