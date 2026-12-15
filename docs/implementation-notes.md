@@ -11925,3 +11925,8 @@ on the GPU: torch 2.14.1+cu130 in the `aligner` env), each syllable's frames ave
 - So on this speech the ceiling is about where the pitch model is. What's left is the data: syllables cut
   from sentences, not careful single words. Any model trained on speech that includes the word's sound
   must be tested on held-out words.
+
+### About: Speaking's data credited (2026-12-15)
+
+Settings → About → Speaking: the tone model (pushed today) is trained on Gowajee (MIT) and FLEURS
+(CC BY 4.0), whose terms ask for credit (docs/licensing.md); found missing while writing pYIN.
