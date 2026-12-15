@@ -11849,3 +11849,13 @@ So the tracker isn't the limit past pYIN's level; what's left is the data (sylla
 speech). pYIN is the one to port to speak.js: no model file (CREPE needs one, and a network run per
 take), a published method with librosa to check against, and its voicing probability free.
 Installed for this, in the `aligner` env: parselmouth, librosa (there already), torch (CPU), torchcrepe.
+
+### Yes/no tone models (2026-12-15)
+
+The user: "Have we tried single tone yes/no models?" `tools/speech_yesno.py`, on the full set (Praat's
+pitch, voicing strength, loudness; 44,468 held-out syllables): five yes/no networks (one tone against the
+rest, 50/50) score the same as the balanced five-way network's probability for the asked tone. AUC on
+200 ms and over: mid 93%, low 94–95%, falling 95%, high 92%, rising 96%; averaging the two kinds adds at
+most a point. Set to accept 90% of right takes, the five-way lets a wrong tone through from 2–3% (rising
+asked, falling said) to 29% (high asked, rising said); the pairs that slip most: high/rising, low/rising,
+mid/falling. Pair models with contrast-made features are the next thing to try there.
