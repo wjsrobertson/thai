@@ -3988,7 +3988,14 @@ html.dialog-kb .modal.confirm-modal {
 .pg-missed { color: var(--again); font-size: 13px; white-space: nowrap; }
 /* The Alphabet: the consonants 11 to a row, the vowels 10; each tinted (a faint wash of its strength). */
 .pg-tiles { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
-.pg-tiles.pg-vowels, .pg-tiles.pg-clfs { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
+.pg-tiles.pg-clfs { grid-template-columns: repeat(auto-fill, minmax(calc(42px * var(--fs, 1)), 1fr)); margin-bottom: 10px; }
+/* The vowels as the Alphabet has them (vowelGrid, 2026-12-15): rows of six tiles at most, a pair to a
+   group, the rows centred; one tile width throughout, so the columns line up, at most 72px on a wide screen. */
+.pg-tiles.pg-vowels { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; container-type: inline-size; }
+.pg-vsection { display: flex; flex-direction: column; gap: 4px; }
+.pg-vrow { display: flex; justify-content: center; gap: 10px; }
+.pg-vgroup { display: flex; gap: 4px; }
+.pg-vgroup button { flex: none; width: min(72px, calc((100cqw - 32px) / 6)); }
 .pg-tiles.pg-clfs + .pg-sub { margin-top: 6px; }
 /* A line over each grid: its name and how many are solid. */
 /* The way into the app's pages (pgLink, pgOpen, 2026-12-13): an outlined Open at the right, on a heading

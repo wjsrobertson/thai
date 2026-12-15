@@ -14976,21 +14976,46 @@ function progressAlphabet() {
     // The Alphabet on that set, on whichever of its pages you were last on.
     return pgLink(h, () => { setAlphaSet(name.toLowerCase()); goTo('alphabet'); });
   };
+  const tile = (c, cls) => {
+    const t = pEl('button', `pg-s${tint(c)}`, c.thai);
+    t.type = 'button';
+    t.lang = 'th';
+    t.title = `${c.thai}: ${['not started', 'learning', 'young', 'solid'][tint(c)]}`;
+    t.addEventListener('click', () => (cls === 'pg-vowels' ? showVowelPop(t, c) : showLetterPop(t, c)));
+    return t;
+  };
   const grid = (cards, cls) => {
     const g = pEl('div', `pg-tiles ${cls}`);
-    for (const c of cards) {
-      const t = pEl('button', `pg-s${tint(c)}`, c.thai);
-      t.type = 'button';
-      t.lang = 'th';
-      t.title = `${c.thai}: ${['not started', 'learning', 'young', 'solid'][tint(c)]}`;
-      t.addEventListener('click', () => (cls === 'pg-vowels' ? showVowelPop(t, c) : showLetterPop(t, c)));
-      g.append(t);
+    g.append(...cards.map((c) => tile(c, cls)));
+    return g;
+  };
+  // The vowels in the Alphabet's shape (the user's call, 2026-12-15: it was as many as fit a row, 6 on
+  // a phone, 18 on a laptop): its sections in order, a short/long pair to a group, the groups packed six
+  // tiles to a row (three pairs; the extras' 4 + 2; Before a final's two fours), a gap between sections.
+  const vowelGrid = () => {
+    const byThai = new Map(vowels.map((c) => [c.thai, c]));
+    const placed = new Set(VOWEL_GROUPS.flat());
+    const rest = vowels.filter((c) => !placed.has(c.thai)).map((c) => c.thai);
+    const g = pEl('div', 'pg-tiles pg-vowels');
+    for (const groups of [...VOWEL_SECTIONS.map((x) => x.groups), ...(rest.length ? [[rest]] : [])]) {
+      const section = pEl('div', 'pg-vsection');
+      let row = null, n = 0;
+      for (const group of groups) {
+        const cards = group.map((v) => byThai.get(v)).filter(Boolean);
+        if (!cards.length) continue;
+        if (!row || n + cards.length > 6) { row = pEl('div', 'pg-vrow'); section.append(row); n = 0; }
+        const gr = pEl('div', 'pg-vgroup');
+        gr.append(...cards.map((c) => tile(c, 'pg-vowels')));
+        row.append(gr);
+        n += cards.length;
+      }
+      if (section.childElementCount) g.append(section);
     }
     return g;
   };
   const keys = pEl('div', 'pg-keys');
   ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
-  p.append(sub('Consonants', common, ' common'), grid(cons, 'pg-cons'), sub('Vowels', vowels), grid(vowels, 'pg-vowels'), keys);
+  p.append(sub('Consonants', common, ' common'), grid(cons, 'pg-cons'), sub('Vowels', vowels), vowelGrid(), keys);
   return pgFold(p, 'alphabet', { name: 'Alphabet', what: 'letters', line: `${fmtCount(solidOf(common))} of ${common.length} consonants and ${fmtCount(solidOf(vowels))} of ${vowels.length} vowels solid`,
     n: strengthCounts([...common, ...vowels], tint) });
 }

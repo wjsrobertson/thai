@@ -11630,3 +11630,13 @@ Home/Progress's Tones panel drew its by-rule grid in `TONE_CHART`'s order (live,
 short, dead long), unlike the tone chart in Tones' Learn and the word dialog's tone table, which go live,
 dead short, dead long, then the marks (`TABLE_COLUMNS`, tones.js). The user's report: the grid now
 takes `TABLE_COLUMNS`'s order too, headings and cells alike.
+
+## Progress: the vowels in the Alphabet's shape (2026-12-15)
+
+Home/Progress's Alphabet panel drew its 38 vowels as many as fit a row (6 on a phone, 18 on a laptop),
+in card order. The user's call: the Alphabet's shape instead. `vowelGrid` (progressAlphabet) walks
+`VOWEL_SECTIONS` as the Alphabet does: a short/long pair to a group, groups packed six tiles to a row
+(three pairs a row; the extras' 4 + 2 on one; Before a final's two fours), 10px between sections, no
+headings (the panel is a summary). One tile width throughout (`100cqw` over six, at most 72px), so the
+columns line up and the rows are centred. A vowel no section names goes in a last section, as the
+Alphabet's Others. Checked headless at 390, 430 and 1280, and at text size 2: nothing overflows.
