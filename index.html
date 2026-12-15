@@ -120,10 +120,6 @@
       <!-- Tones (2026-12-14, the user's call: "a dedicated tones section", in More after the Alphabet; it was
            the Alphabet's third set). Its icon a rising pitch curve on a line. -->
       <button type="button" class="more-item" role="menuitem" data-view="tones"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8" /></svg><span class="more-label">Tones</span><span class="more-chevron" aria-hidden="true">›</span></button>
-      <!-- Speaking (2026-12-15, the user: "make the speaking section real… using the mock up as a starting
-           part"; mockups/speaking.html till then): your voice's pitch over a tone's. Behind Dev features
-           till it's ready (.dev-only). -->
-      <button type="button" class="more-item dev-only" role="menuitem" data-view="speaking"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><span class="more-label">Speaking</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
@@ -363,19 +359,16 @@
         <button type="button" role="radio" class="seg-btn" data-clf-page="flashcards" aria-checked="false" aria-label="Cards" title="Cards"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button>
         <button type="button" role="radio" class="seg-btn" data-clf-page="quiz" aria-checked="false" aria-label="Quiz" title="Pick the classifier"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
       </div>
-      <!-- Tones' four pages (2026-12-14): the tones, marks and chart; its cards (the Flashcards page with
+      <!-- Tones' four pages (2026-12-14; Speak, a fifth, 2026-12-15): the tones, marks and chart; its cards (the Flashcards page with
            them, section 'tones'); and two quizzes, a word's tone from its spelling and by ear (renderToneQuiz). -->
       <div class="segmented tone-switch" role="radiogroup" aria-label="Tones page">
         <button type="button" role="radio" class="seg-btn" data-tone-page="learn" aria-checked="true" aria-label="Learn" title="The five tones, the marks and the chart"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
         <button type="button" role="radio" class="seg-btn" data-tone-page="cards" aria-checked="false" aria-label="Cards" title="Cards: a word's tone from its spelling"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button>
         <button type="button" role="radio" class="seg-btn" data-tone-page="read" aria-checked="false" aria-label="Read" title="Quiz: a word's tone from its spelling"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /></svg><span class="seg-label">Read</span></button>
         <button type="button" role="radio" class="seg-btn" data-tone-page="listen" aria-checked="false" aria-label="Listen" title="Tell a word's tone by ear"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg><span class="seg-label">Listen</span></button>
-      </div>
-      <!-- Speaking's pages (2026-12-15): a word at a time; one syllable through the five tones. (Voice, your
-           middle, went the same day: it's learnt from what you say, speak.js voiceFrom.) -->
-      <div class="segmented speak-switch" role="radiogroup" aria-label="Speaking page">
-        <button type="button" role="radio" class="seg-btn" data-speak-page="say" aria-checked="true" aria-label="Say" title="Say a word, your pitch over its tone's"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><span class="seg-label">Say</span></button>
-        <button type="button" role="radio" class="seg-btn" data-speak-page="five" aria-checked="false" aria-label="Five" title="One syllable through the five tones"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8" /></svg><span class="seg-label">Five</span></button>
+        <!-- Speak (2026-12-15, the user: "remove the speaking section. Keep only the 'Say' part and add it as a
+             'Speak' subsection on Tones, after Read and Listen"): behind Dev features, as Speaking was. -->
+        <button type="button" role="radio" class="seg-btn dev-only" data-tone-page="speak" aria-checked="false" aria-label="Speak" title="Say a word, your pitch over its tone's"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><span class="seg-label">Speak</span></button>
       </div>
       <!-- Stories' three pages (2026-12-01, the user's call: "'Read | Listen | Build' … in the same place as
            'List | Flashcards'"): its list of stories, then hearing and building their lines
@@ -991,14 +984,14 @@
             <label class="setting-row">
               <span class="setting-label">Dev features</span>
               <input type="checkbox" id="setting-dev-features" />
-              <span class="setting-help">Shows work in progress: Speaking, in More.</span>
+              <span class="setting-help">Shows work in progress: Speak, in Tones.</span>
             </label>
           </div>
-          <!-- Speaking's (2026-12-15): your voice's middle, learnt from your takes, and the takes kept for tuning
-               the guess. Only with Dev features on, as Speaking is. -->
+          <!-- Speak's (2026-12-15): your voice's middle, learnt from your takes, and the takes kept for tuning
+               the guess. Only with Dev features on, as Speak is. -->
           <div class="setting-group dev-only" data-search="speaking voice pitch middle reset takes copy microphone tone">
             <div class="setting-row">
-              <span class="setting-label">Speaking</span>
+              <span class="setting-label">Speak</span>
               <span class="setting-help" id="speak-voice-help"></span>
             </div>
             <div class="setting-actions">
@@ -1254,29 +1247,28 @@
         </div>
         <div class="learn-pills tl-answers" id="tl-answers"></div>
       </div>
-    </section>
-
-    <!-- Speaking (2026-12-15; renderSpeaking): Say and Five show a word, its tone's shape as a band, the
-         recording's own curve dashed, and your voice drawn over them as you speak, then what it heard.
-         Low and high are measured from your own middle, learnt from the words you say. The pitch tracker and the tone guess are
-         speak.js; nothing leaves the device. -->
-    <section class="speak-page speaking-only" id="speaking-section" hidden>
-      <div class="sk-five" id="sk-five" hidden></div> <!-- Five: the set's words, one a tile -->
-      <div class="sk-word" id="sk-word">
-        <button type="button" class="sk-thai" id="sk-thai" lang="th" title="Details"></button>
-        <div class="sk-says"><p class="sk-tr" id="sk-tr"></p><p class="sk-en" id="sk-en"></p><p class="sk-tone" id="sk-tone"></p></div>
-        <button type="button" class="row-speak reader-play sk-listen" id="sk-listen" aria-label="Hear it" title="Hear it"></button>
-      </div>
-      <div class="sk-stage" id="sk-stage"><canvas id="sk-canvas"></canvas>
-        <p class="sk-key" id="sk-key"><span class="k-shape"><i></i>the tone</span><span class="k-clip"><i></i>the recording</span><span class="k-you"><i></i>you</span></p>
-      </div>
-      <div class="sk-heard" id="sk-heard" role="status"></div>
-      <div class="sk-foot">
-        <button type="button" class="sk-round" id="sk-prev" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-        <button type="button" class="sk-round" id="sk-mine" aria-label="Hear your take" title="Hear your take" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg></button>
-        <button type="button" class="sk-mic" id="sk-mic" aria-label="Record" title="Record"><svg class="wave" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></svg></button>
-        <button type="button" class="sk-round" id="sk-both" aria-label="Hear the recording, then yours" title="The recording, then yours" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8M8 5v14M12 9v6M16 6v12M20 10v4" /></svg></button>
-        <button type="button" class="sk-round" id="sk-next" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <!-- Speak (2026-12-15; renderSpeaking; Speaking, a page of its own in More with Say and Five, till the
+           user's call the same day): a word, its tone's shape as a band, the recording's own curve dashed,
+           and your voice drawn over them as you speak, then what it heard. Low and high are measured from
+           your own middle, learnt from the words you say. The pitch tracker and the tone guess are speak.js;
+           nothing leaves the device. -->
+      <div class="speak-page tones-speak" id="tones-speak" hidden>
+        <div class="sk-word" id="sk-word">
+          <button type="button" class="sk-thai" id="sk-thai" lang="th" title="Details"></button>
+          <div class="sk-says"><p class="sk-tr" id="sk-tr"></p><p class="sk-en" id="sk-en"></p><p class="sk-tone" id="sk-tone"></p></div>
+          <button type="button" class="row-speak reader-play sk-listen" id="sk-listen" aria-label="Hear it" title="Hear it"></button>
+        </div>
+        <div class="sk-stage" id="sk-stage"><canvas id="sk-canvas"></canvas>
+          <p class="sk-key" id="sk-key"><span class="k-shape"><i></i>the tone</span><span class="k-clip"><i></i>the recording</span><span class="k-you"><i></i>you</span></p>
+        </div>
+        <div class="sk-heard" id="sk-heard" role="status"></div>
+        <div class="sk-foot">
+          <button type="button" class="sk-round" id="sk-prev" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" class="sk-round" id="sk-mine" aria-label="Hear your take" title="Hear your take" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg></button>
+          <button type="button" class="sk-mic" id="sk-mic" aria-label="Record" title="Record"><svg class="wave" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></svg></button>
+          <button type="button" class="sk-round" id="sk-both" aria-label="Hear the recording, then yours" title="The recording, then yours" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8M8 5v14M12 9v6M16 6v12M20 10v4" /></svg></button>
+          <button type="button" class="sk-round" id="sk-next" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
       </div>
     </section>
 

@@ -1,9 +1,11 @@
 # Speaking (an idea 2026-12-01; a mock-up 2026-12-14; built 2026-12-15)
 
-**Now:** a first version is built (More → Speaking, behind Settings → Update → Dev features): Say,
-Five and Voice, from mockups/speaking.html. speak.js has the pitch tracker and the tone guess; the guess
-is a small model trained on the app's own one-syllable clips (tools/speak_check.mjs, which also reports
-how well it does). See docs/implementation-notes.md, "Speaking, for real". Below is the plan as written
+**Now:** Tones → Speak, behind Settings → Update → Dev features: a word at a time, your pitch over its
+tone's (Speaking's Say). It was a page of its own, More → Speaking, with Say, Five and (briefly) Voice,
+till the user's call on 2026-12-15: "remove the speaking section. Keep only the 'Say' part and add it as
+a 'Speak' subsection on Tones, after Read and Listen". speak.js has the pitch tracker and the tone guess,
+a small network trained on real speech and the app's clips (tools/speak_train_net.py). See
+docs/implementation-notes.md, "Speaking, for real" and the sections after it. Below is the plan as written
 before, kept for its reasoning.
 
 Written up so we can come back to it. The user: "Regarding the speaking feature... will it

@@ -11930,3 +11930,27 @@ on the GPU: torch 2.14.1+cu130 in the `aligner` env), each syllable's frames ave
 
 Settings → About → Speaking: the tone model (pushed today) is trained on Gowajee (MIT) and FLEURS
 (CC BY 4.0), whose terms ask for credit (docs/licensing.md); found missing while writing pYIN.
+
+### Speaking becomes Tones → Speak (2026-12-15)
+
+The user: "remove the speaking section. Keep only the 'Say' part and add it as a 'Speak' subsection on
+Tones, after Read and Listen". Still behind Dev features.
+
+- **Tones' switch:** Learn, Cards, Read, Listen, Speak. Speak (`.dev-only`) is a fifth tone page
+  (`TONE_PAGES`); `tonePage()` says Learn for a saved `speak` while Dev features are off, and turning
+  them off in Settings while on Speak re-renders Tones on Learn. With Dev features on, a 390-wide phone's
+  title shortens to "T…" beside the five buttons.
+- **The page:** Speaking's section moved into #tones-section as #tones-speak (`renderTones` shows it and
+  calls `renderSpeaking`). In mobile.css it fills down to the tab bar, as the quizzes do (the stage takes
+  the height left: 166–685 at 430x932, as before).
+- **Gone:** More's Speaking row, the Say | Five switch, Five (its tiles, its "that's ค่า" for a wrong
+  tone, its `among` question), the `speaking` view, `PAGE_ICONS.speaking`. `hearTone`'s `among` stays in
+  speak.js (unused for now). The `speakPage` preference is left unread.
+- **The microphone** closes off Speak: `spQuiet()` (the mic and a take playing, not the app's audio)
+  when Tones shows another page or the view leaves Tones; recording stops itself once `onSpeak()` is false.
+- Settings → Update: "Shows work in progress: Speak, in Tones."; the voice and takes row is "Speak".
+- **Checked** headless (`tones_speak_probe.py`, from speaking_probe.py): 390x664, 390x844, 430x932,
+  1280x800; More without Speaking; each tab and back; away to Home and back (Speak kept); the word
+  dialog's Escape back to Speak; Dev features off on Speak, and a fresh load with Dev features off and
+  Speak saved, both on Learn; takes through a fake microphone (rising, falling) heard right and kept; no
+  script errors.
