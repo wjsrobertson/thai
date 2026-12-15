@@ -22,7 +22,8 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TONES, N, median, trackOf, voiced, contour, hearTone, toneFeatures, deadOf } from '../speak.js';
+import { TONES, N, median, trackOf, voiced, contour, hearTone, deadOf } from '../speak.js';
+import { train } from './speak_train.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i < 0 ? dflt : process.argv[i + 1]; };
@@ -81,26 +82,7 @@ for (const v of VOICES) {
 if (fresh) save();
 const ref = refs.app || refs[VOICES[0]]; // for drawing the app's clips
 
-// A softmax over the features, by gradient descent, with a little L2. Standardised first (mu, sd).
-function train(data) {
-  const X = data.map((r) => toneFeatures(r.c, r.dead)), D = X[0].length;
-  const mu = Array.from({ length: D }, (_, i) => X.reduce((a, x) => a + x[i], 0) / X.length);
-  const sd = mu.map((m, i) => Math.sqrt(X.reduce((a, x) => a + (x[i] - m) ** 2, 0) / X.length) || 1);
-  const Z = X.map((x) => [...x.map((v, i) => (v - mu[i]) / sd[i]), 1]);
-  const Y = data.map((r) => TONES.indexOf(r.tone));
-  const w = TONES.map(() => new Array(D + 1).fill(0));
-  for (let it = 0; it < 800; it++) {
-    const g = TONES.map(() => new Array(D + 1).fill(0));
-    Z.forEach((z, n) => {
-      const e = w.map((wk) => wk.reduce((a, v, i) => a + v * z[i], 0)), top = Math.max(...e);
-      const ex = e.map((v) => Math.exp(v - top)), sum = ex.reduce((a, v) => a + v, 0);
-      ex.forEach((v, k) => { const d = v / sum - (k === Y[n] ? 1 : 0); for (let i = 0; i <= D; i++) g[k][i] += d * z[i]; });
-    });
-    w.forEach((wk, k) => wk.forEach((v, i) => { wk[i] -= 0.1 * (g[k][i] / Z.length + 0.01 * v); }));
-  }
-  const round = (a) => a.map((v) => +v.toFixed(4));
-  return { mu: round(mu), sd: round(sd), w: w.map(round) };
-}
+// The training: tools/speak_train.mjs.
 const asKind = (kind) => rows.map((r) => ({ ...r, c: kind === 'height' ? r.c : r.own }));
 const report = (kind, heard, what = 'on words it wasn\'t trained on') => {
   const right = heard.filter((r) => r.heard === r.tone).length;
@@ -149,4 +131,4 @@ if (process.argv.includes('--shapes')) {
   }
 }
 const dump = arg('--dump');
-if (dump) writeFileSync(dump, JSON.stringify({ ref, rows: rows.map(({ thai, tl, tone, dead, c }) => ({ thai, tl, tone, dead, c: c.map((v) => +v.toFixed(2)) })) }));
+if (dump) writeFileSync(dump, JSON.stringify({ ref, rows: rows.map(({ thai, tl, tone, dead, voice, c }) => ({ thai, tl, tone, dead, voice, c: c.map((v) => +v.toFixed(2)) })) }));

@@ -11783,3 +11783,36 @@ both (`voices` says which; `ref` is still Niwat's, to draw the app's clips), and
 both voices': mid −0.17, low −0.82, falling +3.04, high +0.91, rising −0.88 (low now under mid, as
 it's taught; in Niwat alone it sat a touch over). Two synthetic voices are still not people: Common
 Voice's Thai (CC0, ~8,000 speakers, sentences) is the next step if it's wanted.
+
+### Real speech: Gowajee and FLEURS (2026-12-15)
+
+The user: "grab as many of those free sourced data as you can, I can install any software needed"; then
+"use 8 (virtual) cores", and skip Wikimedia Commons (its servers throttle anonymous downloads, and the
+user's address is never to be sent). Common Voice (CC0) needs an account; not fetched.
+
+- **The sets,** in ~/Development/datasets/thai-speech/ (outside the repo, like Burapha-TH): Gowajee
+  (Chulalongkorn's smart-home commands, MIT, 183 speakers) and FLEURS (read sentences, CC BY 4.0, a
+  speaker per recording as it gives no ids).
+- **Aligned** by the Montreal Forced Aligner (`conda` env `aligner`, `thai_mfa` model and dictionary,
+  `--no_tokenization`: the transcripts come split into words, FLEURS's by the dictionary's words). Its
+  dictionary marks each vowel's tone, so every syllable comes out timed and toned:
+  `tools/speech_corpus.py prep | syllables`. 23,851 of 23,861 recordings; 280,000 syllables.
+- **Pitch** by speak.js's own tracker, a recording tracked whole and cut by syllable:
+  `tools/speech_tracks.mjs` (8 worker threads). 215,769 syllables from 3,837 speakers with a middle.
+- **Checked** by `tools/speech_check.mjs` (five folds by speaker); training shared with speak_check in
+  `tools/speak_train.mjs`.
+
+| | all | phrase-end |
+|---|---|---|
+| shipped model (two synthetic voices), on real speech | **44%** | 42% |
+| trained on real speech, unheard speakers | **60%** | 55% |
+| the same, content words only (no particles, function words) | 60% | 57% |
+| trained on real speech, heard in the synthetic single words | 51% (mid 2%) | |
+
+What it shows: the synthetic voices' 82% doesn't carry to people (44%); and running speech isn't what a
+drill hears. A syllable in a sentence carries too little of its citation tone for a guess that hears it
+alone (studies of continuous Thai without context report about the same), and a model trained on it
+hears careful single words badly. Particles weren't the cause (content words alone: the same).
+Content words said deliberately did better (Gowajee's numbers: สอง 75%, สี่ 76%, ห้า 70%; ราคา 90%).
+**data/speak-model.json is unchanged.** Real single words, said carefully, are the data a drill
+needs; none was got here.
