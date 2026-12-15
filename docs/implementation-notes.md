@@ -11640,3 +11640,12 @@ in card order. The user's call: the Alphabet's shape instead. `vowelGrid` (progr
 headings (the panel is a summary). One tile width throughout (`100cqw` over six, at most 72px), so the
 columns line up and the rows are centred. A vowel no section names goes in a last section, as the
 Alphabet's Others. Checked headless at 390, 430 and 1280, and at text size 2: nothing overflows.
+
+## Progress: Typing's shifted layer behind "Show shifted layer ▾" (2026-12-15)
+
+Home's Typing panel had a Base layer | Shifted layer switch over its keys. The user's call: fold it as
+the Alphabet's panel does. Now the base layer sits under a line as the Alphabet's sets do ("Base layer
+· 7 of 44 solid", Open for Typing's Keys on that layer), then "Show shifted layer ▾" (`pgShow`) opens
+the shifted layer under it, with its own line and Open. Whether it's open is kept in
+`prefs.homeOpen['typing-shifted']`; `prefs.typingLayer` is now only the Keys page's (Open sets it).
+Checked headless at 390 and 1280: shut, open, kept over a reload, Open → Keys on the shifted layer.

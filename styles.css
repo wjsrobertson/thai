@@ -4387,7 +4387,12 @@ html.dialog-kb .modal.confirm-modal {
 .ty-nowrap { white-space: nowrap; }
 .pg-title .ty-h-note { margin-left: 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
 .ty-layer { align-self: flex-start; margin-bottom: 12px; }
-.pg-panel .ty-layer { margin-top: 16px; }
+/* Home's layers (progressTyping, 2026-12-15): the base layer under its line, then Show shifted layer ▾
+   (left, as the Alphabet's fold), the shifted layer under it when open. */
+.ty-layer-box { margin-top: 16px; }
+.ty-layer-box[hidden] { display: none; }
+.pg-ty-more { align-self: flex-start; margin-top: 4px; padding-left: 0; }
+.pg-ty-more + .ty-layer-box { margin-top: 8px; }
 .pg-panel .ty-keys { grid-template-columns: minmax(0, 1fr); } /* its rows as wide as the panel, not past its edge (2026-12-13) */
 /* Keys (2026-12-10): the keyboard as a grid of keys to tap, as the Alphabet's letters are. */
 .ty-keys-page { display: flex; flex-direction: column; max-width: 640px; margin: 0 auto; }
