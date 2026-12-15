@@ -11823,3 +11823,29 @@ The user asked whether the app could be released under the GPL ("we won't switch
 the back pocket"). The write-up is docs/licensing.md: GPLv3 works (GPLv2 doesn't, because of jsQR's Apache
 2.0), with the handwriting model (Burapha-TH: non-commercial), the edge-tts recordings and the tone model
 trained on them marked as not covered. Nothing in the app changed.
+
+### Real speech: which tracker, which features (2026-12-15)
+
+The user doubted the 60%: "Are you sure something didn't go wrong along the way?" Each stage checked, on a
+slice of Gowajee (every 6th recording), a small network (numpy, 64 hidden), speakers held out:
+
+- **Labels and alignment are right:** each tone's median curve has its textbook shape on real speech.
+  Octave errors: 3% of syllables.
+- **The clean-up (`voiced()`) is about right:** switching off its trim or smoothing changes nothing;
+  dropping the stray filter costs 2–4 points; anything stricter (tighter strays, more smoothing or
+  trimming, only clearly pitched or loud frames, a fitted cubic) is the same or worse, high most of all.
+- **Length:** under 200 ms, a syllable is hard to judge (50–54% under 100 ms). From 200 ms accuracy
+  levels off (about 77%). Training only on long syllables gains nothing.
+- **The model:** a small network beats the linear softmax by 3–7 points. Balanced by tone (each tone's
+  errors weighted by its rarity), the five tones come out even: mid no longer wins by default.
+- **The tracker:** speak.js's YIN is 2–3 points behind Praat. Praat, pYIN (librosa) and CREPE (tiny) all
+  score the same (`tools/speech_trackers.py`, `tools/speech_score.py`; 17,767 syllables all read): with
+  voicing strength and loudness, 70–71% overall, 79–80% at 200 ms and over, a 5-tone average of 70–71%.
+  The 20 ms offset in speak.js's frame times (a window's start, not its middle) makes no difference.
+- **Praat's other measures** (full set, 238,459 syllables): voicing strength and loudness add about 3
+  points (high 7); harmonics-to-noise adds little; a 4× bigger network nothing.
+
+So the tracker isn't the limit past pYIN's level; what's left is the data (syllables cut from running
+speech). pYIN is the one to port to speak.js: no model file (CREPE needs one, and a network run per
+take), a published method with librosa to check against, and its voicing probability free.
+Installed for this, in the `aligner` env: parselmouth, librosa (there already), torch (CPU), torchcrepe.
