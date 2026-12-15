@@ -16,23 +16,28 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { TONES, median, toneFeatures } from '../speak.js';
 
+// SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): tracks with it, and its files get -pyin.
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
+const HOW = process.env.SPEAK_TRACKER || 'yin', SFX = HOW === 'yin' ? '' : `-${HOW}`;
+const sfx = (how) => (how === 'yin' ? '' : `-${how}`);
 const hash = (s) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 export const extra = (span) => [Math.min(span, 1)]; // speak.js netFeatures adds the same
 
-export function buildRows() {
-  const rows = [];
-  const real = JSON.parse(readFileSync(join(MFA, 'contours.json'), 'utf8'));
+// how: whose tracks (default SPEAK_TRACKER's). Each row has a key, the same syllable's under any tracker
+// (speaker, word, the aligner's span, and which of those it is), for comparing trackers on what both heard.
+export function buildRows(how = HOW) {
+  const rows = [], seen = new Map(), keyOf = (k) => { const n = seen.get(k) || 0; seen.set(k, n + 1); return `${k}|${n}`; };
+  const real = JSON.parse(readFileSync(join(MFA, `contours${sfx(how)}.json`), 'utf8'));
   const bySpk = new Map();
   for (const r of real) { if (!bySpk.has(r.spk)) bySpk.set(r.spk, []); bySpk.get(r.spk).push(r); }
   for (const [spk, rs] of bySpk) {
     const mids = rs.filter((r) => r.tone === 'mid' && !r.dead).map((r) => median(r.c));
     if (mids.length < 5) continue;
     const ref = median(mids), test = hash(spk) % 5 === 0;
-    for (const r of rs) rows.push({ src: r.src, tone: r.tone, dead: r.dead, span: r.span, dur: r.dur, test, c: r.c.map((v) => v - ref) });
+    for (const r of rs) rows.push({ key: keyOf(`${r.src}|${r.spk}|${r.word}|${r.dur}`), src: r.src, tone: r.tone, dead: r.dead, span: r.span, dur: r.dur, test, c: r.c.map((v) => v - ref) });
   }
-  for (const r of JSON.parse(readFileSync(join(MFA, 'synth.json'), 'utf8')).rows) {
-    rows.push({ src: 'synthetic', tone: r.tone, dead: r.dead, span: r.span, dur: r.span, test: hash(r.thai) % 5 === 0, c: r.c });
+  for (const r of JSON.parse(readFileSync(join(MFA, `synth${sfx(how)}.json`), 'utf8')).rows) {
+    rows.push({ key: keyOf(`${r.voice}|${r.thai}`), src: 'synthetic', tone: r.tone, dead: r.dead, span: r.span, dur: r.span, test: hash(r.thai) % 5 === 0, c: r.c });
   }
   return rows;
 }
@@ -43,8 +48,8 @@ const rows = buildRows();
 for (const kind of ['height', 'own']) {
   const D = toneFeatures(rows[0].c, false).length + 1, X = new Float32Array(rows.length * D);
   rows.forEach((r, i) => X.set([...toneFeatures(kind === 'own' ? own(r.c) : r.c, r.dead), ...extra(r.span)], i * D));
-  writeFileSync(join(MFA, `net-${kind}.f32`), Buffer.from(X.buffer));
+  writeFileSync(join(MFA, `net-${kind}${SFX}.f32`), Buffer.from(X.buffer));
 }
-writeFileSync(join(MFA, 'net-data.json'), JSON.stringify({ D: toneFeatures(rows[0].c, false).length + 1, rows: rows.map(({ c, ...r }) => ({ ...r, y: TONES.indexOf(r.tone) })) }));
+writeFileSync(join(MFA, `net-data${SFX}.json`), JSON.stringify({ D: toneFeatures(rows[0].c, false).length + 1, rows: rows.map(({ c, key, ...r }) => ({ ...r, y: TONES.indexOf(r.tone) })) }));
 console.log(`${rows.length} rows (${rows.filter((r) => r.src === 'synthetic').length} synthetic), ${rows.filter((r) => r.test).length} held out`);
 }

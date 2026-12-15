@@ -16,7 +16,9 @@ import { join } from 'node:path';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { trackOf, voiced, contour } from '../speak.js';
 
+// SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): tracks with it, and its files get -pyin.
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
+const HOW = process.env.SPEAK_TRACKER || 'yin', SFX = HOW === 'yin' ? '' : `-${HOW}`;
 
 if (isMainThread) {
   const i = process.argv.indexOf('--jobs'), JOBS = i < 0 ? 8 : +process.argv[i + 1];
@@ -36,14 +38,14 @@ if (isMainThread) {
     wk.on('exit', resolve);
   })));
   const kept = rows.map((r, k) => out[k] && { src: r.src, spk: r.spk, word: r.word, tone: r.tone, dead: r.dead, final: r.final, dur: +(r.e - r.s).toFixed(3), ...out[k] }).filter(Boolean);
-  writeFileSync(join(MFA, 'contours.json'), JSON.stringify(kept));
+  writeFileSync(join(MFA, `contours${SFX}.json`), JSON.stringify(kept));
   console.log(`${kept.length} of ${rows.length} syllables with a pitch, from ${wavs.length} recordings`);
 } else {
   for (const { wav, spans } of workerData) {
     let track;
     try {
       const raw = execFileSync('ffmpeg', ['-v', 'quiet', '-i', wav, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1 << 28 });
-      track = trackOf(new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), 16000);
+      track = trackOf(new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), 16000, HOW);
     } catch { parentPort.postMessage([]); continue; }
     parentPort.postMessage(spans.map(([k, s, e]) => {
       const pts = voiced(track, s, e), c = contour(pts, 100);

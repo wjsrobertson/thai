@@ -8071,6 +8071,10 @@ function spLearnVoice(pts, tone) {
   if (hz > 50 && hz < 600) setSettings({ speakVoiceEst: [...speakVoiceEst(), Math.round(hz * 10) / 10].slice(-20) });
 }
 let speakModel = null; // data/speak-model.json (loadSpeakModel)
+// The tracker the model was trained on, so a take is read as its training was (2026-12-15: pYIN, our own,
+// from the paper, heard real speakers 2 points better than YIN; docs/implementation-notes.md, "pYIN").
+// The live drawing stays YIN's, a frame at a time (pYIN weighs the whole take).
+const spTracker = () => speakModel?.tracker || 'yin';
 let spCtx = null;
 const spAudio = () => (spCtx ||= new (window.AudioContext || window.webkitAudioContext)());
 // say: the words, in turn; take: the last take ({ pts, buffer }); said: its contour; rec: while recording
@@ -8112,9 +8116,10 @@ async function spClip(say) {
   let c = null;
   if (url) {
     try {
+      await loadSpeakModel(); // its tracker
       const raw = await (await fetch(url)).arrayBuffer();
       const buffer = await new Promise((ok, no) => spAudio().decodeAudioData(raw, ok, no)); // the callback form: older iPhones
-      c = { pts: voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate)) };
+      c = { pts: voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate, spTracker())) };
     } catch { c = null; }
   }
   sp.clips.set(say, c);
@@ -8196,7 +8201,7 @@ async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
   }
   // The take read again from its recording, as the model's clips were (trackOf every 10 ms over the whole);
   // the frames read live, which only draw it as it comes, where there's no recording.
-  const whole = buffer ? voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate)) : [];
+  const whole = buffer ? voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate, spTracker())) : [];
   return { pts: whole.length >= 5 ? whole : voiced(pts), buffer };
 }
 // Why there's no take: the microphone refused, missing, or not allowed here.

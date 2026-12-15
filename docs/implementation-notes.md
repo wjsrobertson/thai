@@ -11968,3 +11968,41 @@ card and the mic icons"):** `.speak-page { display: flex }` beat the `hidden` at
 showed under every Tones page. `.tones-speak[hidden] { display: none }` (styles.css, with Learn's and the
 quiz's). The probe had read the attribute, which said hidden; it now checks what's drawn (`offsetParent`):
 Speak and its microphone only on Speak, at 390x844 and 1280x800.
+
+### pYIN, our own: the app's pitch tracker (2026-12-15)
+
+The user, asked about pYIN's licence: "let's try writing our own impl first. we can still cite the paper
+in about, out of politeness". speak.js now has pYIN written from the paper (Mauch & Dixon, ICASSP 2014),
+no code ported (docs/licensing.md):
+
+- **Each frame:** YIN's normalised difference (`diffAt`, shared with `pitchAt`, which is unchanged:
+  checked identical on a clip and a Gowajee recording). Every dip some threshold would pick, for 100
+  thresholds 0.01–1 under a Beta(2, 11.33) prior (mean 0.15), gets that threshold's weight; with no dip
+  under a threshold, the deepest gets 1% of it.
+- **The take:** a hidden Markov model over 10-cent bins, 70–480 Hz, each voiced or not; pitch moves at
+  most 25 bins (2.5 semitones) a 10 ms frame, triangular weights; voicing stays 99%; a dip's probability
+  trusted at 0.5. Viterbi picks the path; a voiced frame's pitch is its own candidate in the bin.
+  `trackOf(samples, rate, 'pyin')`. About 50 ms a second of sound.
+- **Tried with** `SPEAK_TRACKER=pyin` through the tools (speech_tracks.mjs, speak_check.mjs --dump,
+  speak_net_data.mjs, speak_train_net.py, speak_net_check.mjs; files `-pyin`), and
+  `tools/speak_tracker_compare.mjs`: each tracker's check model on the held-out syllables both found a
+  pitch in (42,605 real). pYIN found a pitch in 5% more (229,328 syllables against 215,769).
+
+  | held out, the same syllables | YIN | pYIN |
+  |---|---|---|
+  | real, all | 63% | 65% |
+  | real, 200 ms and over | 67% | 69% |
+  | synthetic words | 80% | 81% (mid 58 → 73) |
+  | `shape` (voice not yet known), real | 53% | 56% |
+
+  Low is its weaker tone (56% against 59%). The tracker test with librosa's pYIN had it 2–3 points
+  ahead of YIN; ours gets about that.
+- **The app uses it:** data/speak-model.json, retrained on pYIN's tracks (`--write`, share 0.25), has
+  `tracker: 'pyin'` and its own `ref` (the app's voice's middle as pYIN hears it, 134 Hz); app.js tracks
+  a take and a word's clip with `spTracker()`, the model's. The live drawing is still YIN's, a frame at a
+  time. speak.js's hearTone gets Python's numbers exactly (64%, 69% at 200 ms+, 81%: its own held-out
+  set, a little larger than the shared one).
+- **Checked:** a fake-microphone take of each tone, voice 200 Hz: low, falling, high ("just"), rising
+  right; mid heard as low, as with YIN (that take falls 7 semitones); no script errors.
+- Settings → About → Speaking: "Its pitch tracker is our own, written from pYIN (Mauch and Dixon, ICASSP
+  2014)."

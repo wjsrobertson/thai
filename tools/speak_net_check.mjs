@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { TONES, hearTone } from '../speak.js';
 import { buildRows } from './speak_net_data.mjs';
 
-const m = JSON.parse(readFileSync(join(homedir(), 'Development/datasets/thai-speech/mfa/net-check.json'), 'utf8'));
+const m = JSON.parse(readFileSync(join(homedir(), 'Development/datasets/thai-speech/mfa', `net-check${(process.env.SPEAK_TRACKER || 'yin') === 'yin' ? '' : '-' + process.env.SPEAK_TRACKER}.json`), 'utf8'));
 m.shape.own = true;
 const rows = buildRows().filter((r) => r.test);
 for (const kind of ['height', 'shape']) {

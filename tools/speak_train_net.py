@@ -21,13 +21,15 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MFA = os.path.expanduser('~/Development/datasets/thai-speech/mfa')
 TONES = ['mid', 'low', 'falling', 'high', 'rising']
-meta = json.load(open(os.path.join(MFA, 'net-data.json')))
+# SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): its files have -pyin; the model records it.
+HOW = os.environ.get('SPEAK_TRACKER', 'yin'); SFX = '' if HOW == 'yin' else '-' + HOW
+meta = json.load(open(os.path.join(MFA, f'net-data{SFX}.json')))
 D, rows = meta['D'], meta['rows']
 y = np.array([r['y'] for r in rows]); test = np.array([r['test'] for r in rows])
 synth = np.array([r['src'] == 'synthetic' for r in rows]); dur = np.array([r['dur'] for r in rows])
 dead = np.array([r['dead'] for r in rows])
 SHARE = float(sys.argv[sys.argv.index('--share') + 1]) if '--share' in sys.argv else 0.25
-X = {k: np.fromfile(os.path.join(MFA, f'net-{k}.f32'), dtype=np.float32).reshape(len(rows), D).astype(np.float64) for k in ('height', 'own')}
+X = {k: np.fromfile(os.path.join(MFA, f'net-{k}{SFX}.f32'), dtype=np.float32).reshape(len(rows), D).astype(np.float64) for k in ('height', 'own')}
 
 def softmax(z): z = z - z.max(1, keepdims=True); e = np.exp(z); return e / e.sum(1, keepdims=True)
 DEAD_MASK = np.array([0, 1, 1, 1, 0], bool)  # speak.js: a dead syllable is low, falling or high
@@ -74,7 +76,7 @@ if '--check' in sys.argv:
         report('real, 200 ms and over', p, test & ~synth & (dur >= .2))
         report('synthetic words', p, test & synth)
         out[kind] = as_json(m)
-    json.dump(out, open(os.path.join(MFA, 'net-check.json'), 'w'))
+    json.dump(out, open(os.path.join(MFA, f'net-check{SFX}.json'), 'w'))
 
 if '--write' in sys.argv:
     path = os.path.join(ROOT, 'data/speak-model.json')
@@ -84,6 +86,9 @@ if '--write' in sys.argv:
         model[kind] = as_json(fit(X[key], y, synth))
     model['shape']['own'] = True  # speak.js: measure the curve from its own median first
     out = {'note': 'speak.js hearTone: written by tools/speak_train_net.py from real speech (Gowajee, FLEURS) and synthetic one-syllable clips. Do not edit.',
-           'made': date.today().isoformat(), 'words': len(rows), 'ref': old['ref'], 'heights': old['heights'], **model}
+           'made': date.today().isoformat(), 'words': len(rows), 'heights': old['heights'], **model,
+           # the tracker it was trained on, which the app then tracks with (speak.js trackOf); and the app's
+           # voice's middle as that tracker hears it (speak_check.mjs --dump), for drawing its clips
+           'tracker': HOW, 'ref': round(json.load(open(os.path.join(MFA, f'synth{SFX}.json')))['ref'], 1)}
     json.dump(out, open(path, 'w'), separators=(',', ':'))
     print('wrote', path, os.path.getsize(path) // 1024, 'KB')

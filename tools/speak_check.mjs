@@ -30,7 +30,9 @@ import { train } from './speak_train.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i < 0 ? dflt : process.argv[i + 1]; };
 const COUNT = +arg('--n', 3000);
-const CACHE = join(homedir(), '.cache/learnthai/speak-tracks.json');
+// SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): tracks with it, and its files get -pyin.
+const HOW = process.env.SPEAK_TRACKER || 'yin';
+const CACHE = join(homedir(), `.cache/learnthai/speak-tracks${HOW === 'yin' ? '' : `-${HOW}`}.json`);
 
 const TONE_OF = { '̀': 'low', '̂': 'falling', '́': 'high', '̌': 'rising' };
 export const toneOfTranslit = (tl) => TONE_OF[(tl || '').normalize('NFD').match(/[̀̂́̌]/)?.[0]] || 'mid';
@@ -60,7 +62,7 @@ function trackFor(path) {
   if (cache[file]) return cache[file];
   const raw = execFileSync('ffmpeg', ['-v', 'quiet', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1 << 26 });
   const x = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
-  const tr = trackOf(x, 16000).map((p) => [+p.t.toFixed(3), Math.round(p.f * 10) / 10]);
+  const tr = trackOf(x, 16000, HOW).map((p) => [+p.t.toFixed(3), Math.round(p.f * 10) / 10]);
   cache[file] = tr;
   if (++fresh % 200 === 0) { process.stderr.write(`  ${fresh} decoded\n`); save(); }
   return tr;

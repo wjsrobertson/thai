@@ -18,28 +18,116 @@ export const lerpShape = (pts, n = N) => Array.from({ length: n }, (_, i) => {
 });
 
 // ---------- The tracker: YIN, on sound thinned to about 16 kHz ----------
-// One 40 ms window of `x` from `off`: the pitch in Hz, or 0 where there's no clear one (breath, ส, silence).
-export function pitchAt(x, off, sr) {
-  const W = Math.round(sr * 0.04), lo = Math.floor(sr / 480), hi = Math.ceil(sr / 70);
-  if (off < 0 || off + W + hi > x.length) return 0;
+// One 40 ms window of `x` from `off`: YIN's normalised difference (d[tau], low where the sound repeats
+// after tau samples), or null where it's too quiet to have a pitch.
+function diffAt(x, off, sr) {
+  const W = Math.round(sr * 0.04), hi = Math.ceil(sr / 70);
+  if (off < 0 || off + W + hi > x.length) return null;
   let e = 0;
   for (let j = 0; j < W; j++) e += x[off + j] * x[off + j];
-  if (Math.sqrt(e / W) < 0.004) return 0;
+  if (Math.sqrt(e / W) < 0.004) return null;
   const d = new Float32Array(hi + 1);
-  let run = 0, best = 0, bestV = 1;
+  let run = 0;
   for (let tau = 1; tau <= hi; tau++) {
     let s = 0;
     for (let j = 0; j < W; j++) { const v = x[off + j] - x[off + j + tau]; s += v * v; }
     run += s;
     d[tau] = run ? (s * tau) / run : 1;
   }
+  return d;
+}
+// The period at a dip, between samples (a parabola through it and its neighbours), as Hz.
+const hzAt = (d, tau, sr) => { const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a + c - 2 * b; return sr / (tau + (den ? (a - c) / (2 * den) : 0)); };
+// One 40 ms window of `x` from `off`: the pitch in Hz, or 0 where there's no clear one (breath, ส, silence).
+export function pitchAt(x, off, sr) {
+  const d = diffAt(x, off, sr);
+  if (!d) return 0;
+  const lo = Math.floor(sr / 480), hi = d.length - 1;
+  let best = 0, bestV = 1;
   for (let tau = lo; tau < hi; tau++) {
     if (d[tau] < 0.12 && d[tau] <= d[tau + 1]) { best = tau; bestV = d[tau]; break; } // the first dip: no octave below
     if (d[tau] < bestV) { best = tau; bestV = d[tau]; }
   }
   if (bestV > 0.4 || best <= lo) return 0;
-  const a = d[best - 1], b = d[best], c = d[best + 1], den = a + c - 2 * b;
-  return sr / (best + (den ? (a - c) / (2 * den) : 0));
+  return hzAt(d, best, sr);
+}
+
+// ---------- pYIN: YIN with every threshold weighed, then the likeliest path through the take ----------
+// Written from the paper (Mauch & Dixon, "pYIN: a fundamental frequency estimator using probabilistic
+// threshold distributions", ICASSP 2014), not ported from any code (the user's call, 2026-12-15: our own
+// first; the paper's cited in Settings → About). YIN takes the first dip under one threshold (0.12 here),
+// so a frame near it can flip an octave; pYIN tries a hundred thresholds, weighted by a prior, which
+// gives each dip a probability, and then a hidden Markov model picks the path through the frames that
+// keeps pitch near where it was and voicing as it was. In the tracker test on real Thai speech (2026-12-15)
+// librosa's pYIN beat our YIN by 2–3 points.
+const PY_S = Array.from({ length: 100 }, (_, k) => (k + 1) / 100); // the thresholds
+const PY_PRIOR = (() => { // a Beta(2, 11.33) prior over them (mean 0.15, the paper's middle choice), summing to 1
+  const w = PY_S.map((s) => s * (1 - s) ** 10.33), t = w.reduce((a, b) => a + b, 0);
+  return w.map((v) => v / t);
+})();
+const PY_NONE = 0.01; // where no dip is under a threshold, the deepest one, at this much of its weight
+const PY_LO = 70, PY_BIN = 10, PY_M = Math.ceil((1200 / PY_BIN) * Math.log2(480 / PY_LO)) + 1; // 10-cent bins, 70–480 Hz
+const PY_JUMP = 25; // the most bins pitch moves in a frame (2.5 semitones in 10 ms; the paper's 25)
+const PY_STAY = 0.99, PY_VOICE = 0.5; // keep voicing as it was; how far to trust a dip's probability
+const pyBin = (f) => Math.round((1200 / PY_BIN) * Math.log2(f / PY_LO));
+// A frame's candidates: [{ f, p }], each dip that some threshold would pick, with its probability.
+function pyCandidates(d, sr) {
+  if (!d) return [];
+  const lo = Math.floor(sr / 480), hi = d.length - 1, dips = [];
+  for (let tau = Math.max(lo, 2); tau < hi; tau++) if (d[tau] < d[tau - 1] && d[tau] <= d[tau + 1]) dips.push(tau);
+  if (!dips.length) return [];
+  const p = new Map(), deepest = dips.reduce((a, b) => (d[b] < d[a] ? b : a));
+  PY_S.forEach((s, k) => {
+    const tau = dips.find((t) => d[t] < s);
+    const at = tau ?? deepest, w = tau ? PY_PRIOR[k] : PY_PRIOR[k] * PY_NONE;
+    p.set(at, (p.get(at) || 0) + w);
+  });
+  return [...p].map(([tau, v]) => ({ f: hzAt(d, tau, sr), p: v })).filter((c) => c.f >= PY_LO && c.f <= 480);
+}
+// The likeliest path (Viterbi) through 2M states (each bin, voiced or not); a frame's pitch, or 0.
+function pyPath(frames) {
+  const M = PY_M, T = frames.length;
+  if (!T) return [];
+  const tw = Array.from({ length: PY_JUMP + 1 }, (_, k) => PY_JUMP + 1 - k), tsum = tw[0] + 2 * tw.slice(1).reduce((a, b) => a + b, 0);
+  const lt = tw.map((v) => Math.log(v / tsum)), ls = Math.log(PY_STAY), lw = Math.log(1 - PY_STAY);
+  const obs = (cs) => { // log probabilities: voiced bins, then the unvoiced
+    const v = new Float64Array(M).fill(-30), tot = cs.reduce((a, c) => a + c.p, 0);
+    const pb = new Float64Array(M);
+    for (const c of cs) { const b = pyBin(c.f); if (b >= 0 && b < M) pb[b] += c.p; }
+    for (let b = 0; b < M; b++) if (pb[b]) v[b] = Math.log(PY_VOICE * pb[b]);
+    return { v, u: Math.log(Math.max(1e-13, (1 - PY_VOICE * tot) / M)) };
+  };
+  let o = obs(frames[0]), V = new Float64Array(2 * M);
+  for (let b = 0; b < M; b++) { V[b] = o.v[b]; V[M + b] = o.u; }
+  const back = [];
+  for (let t = 1; t < T; t++) {
+    o = obs(frames[t]);
+    const W = new Float64Array(2 * M), from = new Int32Array(2 * M);
+    for (let b = 0; b < M; b++) {
+      let bv = -Infinity, fv = 0, bu = -Infinity, fu = 0;
+      for (let k = -PY_JUMP; k <= PY_JUMP; k++) {
+        const a = b + k;
+        if (a < 0 || a >= M) continue;
+        const l = lt[Math.abs(k)], fromV = V[a], fromU = V[M + a];
+        if (fromV + l + ls > bv) { bv = fromV + l + ls; fv = a; } // voiced to voiced
+        if (fromU + l + lw > bv) { bv = fromU + l + lw; fv = M + a; }
+        if (fromU + l + ls > bu) { bu = fromU + l + ls; fu = M + a; } // to unvoiced
+        if (fromV + l + lw > bu) { bu = fromV + l + lw; fu = a; }
+      }
+      W[b] = bv + o.v[b]; from[b] = fv; W[M + b] = bu + o.u; from[M + b] = fu;
+    }
+    back.push(from); V = W;
+  }
+  let s = 0;
+  for (let i = 1; i < 2 * M; i++) if (V[i] > V[s]) s = i;
+  const path = new Int32Array(T);
+  path[T - 1] = s;
+  for (let t = T - 1; t > 0; t--) path[t - 1] = back[t - 1][path[t]];
+  return Array.from(path, (st_, t) => { // a voiced frame: its own candidate in the bin, else the bin's middle
+    if (st_ >= M) return 0;
+    const c = frames[t].filter((q) => pyBin(q.f) === st_).sort((a, b) => b.p - a.p)[0];
+    return c ? c.f : PY_LO * 2 ** ((st_ * PY_BIN) / 1200);
+  });
 }
 // Thinned by averaging neighbours (a rough low-pass, enough under 500 Hz).
 export function thin(x, sr) {
@@ -47,9 +135,16 @@ export function thin(x, sr) {
   for (let i = 0; i < out.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += x[i * k + j]; out[i] = s / k; }
   return [out, sr / k];
 }
-// A whole recording's track: [{ t (seconds), f }], every 10 ms.
-export function trackOf(samples, rate) {
+// A whole recording's track: [{ t (seconds), f }], every 10 ms. how: 'yin' (each frame alone) or 'pyin'
+// (the whole take weighed together; the tools try it with SPEAK_TRACKER=pyin).
+export function trackOf(samples, rate, how = 'yin') {
   const [x, sr] = thin(samples, rate), hop = Math.round(sr * 0.01), out = [];
+  if (how === 'pyin') {
+    const offs = [], frames = [];
+    for (let off = 0; off + hop < x.length; off += hop) { offs.push(off); frames.push(pyCandidates(diffAt(x, off, sr), sr)); }
+    const f = pyPath(frames);
+    return offs.map((off, i) => ({ t: off / sr, f: f[i] }));
+  }
   for (let off = 0; off + hop < x.length; off += hop) out.push({ t: off / sr, f: pitchAt(x, off, sr) });
   return out;
 }

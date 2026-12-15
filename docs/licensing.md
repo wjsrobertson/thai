@@ -39,10 +39,14 @@ isn't the GPL: no licence the user could choose would cover them.
   edge-tts. edge-tts uses Edge's read-aloud service, not a licensed Azure Speech account, so the right to
   redistribute the recordings is unclear whatever the app's licence. They shouldn't be presented as GPL.
   If that ever matters, Azure Speech's own terms, or a voice with an open licence, would settle it.
-- **`data/speak-model.json`**, the tone guess (Speaking). Today it's trained only on edge-tts clips (the
-  app's voice and Premwadee's), so it inherits the recordings' uncertainty. If it's retrained on real
-  speech: Gowajee (MIT; cite its techreport) and FLEURS (CC BY 4.0) both allow it, with credit in
-  Settings → Credits. Common Voice is CC0, if it's ever used.
+- **`data/speak-model.json`**, the tone guess (Tones → Speak). Since 2026-12-15 it's trained on real
+  speech, Gowajee (MIT; cite its techreport) and FLEURS (CC BY 4.0), both credited in Settings → About,
+  and on edge-tts clips (the app's voice and Premwadee's), a quarter of the weight, so it still inherits
+  the recordings' uncertainty. Retrained on real speech alone, that would go. Common Voice is CC0, if it's
+  ever used.
+- **speak.js's pYIN** (2026-12-15) is our own code, written from the paper (Mauch & Dixon, ICASSP 2014),
+  not ported, so it's ours to license; the paper is cited in About out of politeness (the user's call).
+  librosa's `pyin` (ISC) and the authors' Vamp plugin (GPL) were not used.
 
 ## Which GPL
 
