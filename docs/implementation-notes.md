@@ -11961,7 +11961,8 @@ With Speak a fifth tab, a 390-wide phone cut "Tones" to "T…". The user, on get
 icon kept, so the corner isn't empty; the word only where it doesn't fit). `fitToneTitle()` measures the
 label once laid out (renderDeckButton, a frame later), on resize, and on Dev features' switch; `.icon-only`
 hides it visually, kept for a screen reader. Checked headless: 390x844 with Speak, icon only on every tab;
-430x932, 1280x800 and Dev features off (four tabs), "Tones"; no script errors.
+430x932, 1280x800 and Dev features off (four tabs), "Tones"; no script errors. The icon alone is centred
+in its room (`.deck-button:has(.icon-only)`), not at the left (the user: "it looks weird off to the side").
 
 **Fix, the same day (the user's report: "In Tones Learn/Read/Listen sections it seems to have a blank speak
 card and the mic icons"):** `.speak-page { display: flex }` beat the `hidden` attribute, so Speak's page
