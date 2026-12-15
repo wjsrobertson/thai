@@ -4697,12 +4697,10 @@ function fitLessonWords() {
 // flashcards to Read is the best way to handle this. some kind of quiz, or a few different kinds of quiz
 // might be better", then "quiz is a drill - also need to be able to browse/recog/recall in some way", "Or
 // maybe we just call that section Card": so both, the cards named for what they are.
-// Speak (2026-12-15, the user's call): Speaking's Say, here, behind Dev features; with them off, Learn.
+// Speak (2026-12-15, the user's call): Speaking's Say, here; behind Dev features till the same day (the
+// user: "please make speak a non-dev feature (always on)").
 const TONE_PAGES = ['learn', 'cards', 'read', 'listen', 'speak'];
-const tonePage = () => {
-  const p = getPreferences().tonePage;
-  return TONE_PAGES.includes(p) && (p !== 'speak' || getSettings().devFeatures === true) ? p : 'learn';
-};
+const tonePage = () => (TONE_PAGES.includes(getPreferences().tonePage) ? getPreferences().tonePage : 'learn');
 const onSpeak = () => state.view === 'tones' && tonePage() === 'speak';
 const toneOnCards = () => state.view === 'flashcards' && state.section === 'tones';
 function paintToneSwitch() {
@@ -6143,9 +6141,6 @@ function bindSettings() {
   els.setDevFeatures.addEventListener('change', () => {
     setSettings({ devFeatures: els.setDevFeatures.checked });
     applyDevFeatures();
-    // Turned off on Tones → Speak (Settings is over it): Learn, as tonePage() now says (2026-12-15).
-    if (state.view === 'tones' && getPreferences().tonePage === 'speak') { paintToneSwitch(); renderTones(); }
-    if (onTones()) fitToneTitle(); // the switch has a tab more or less beside it
   });
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });

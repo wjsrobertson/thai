@@ -1,6 +1,6 @@
 # Speaking (an idea 2026-12-01; a mock-up 2026-12-14; built 2026-12-15)
 
-**Now:** Tones → Speak, behind Settings → Update → Dev features: a word at a time, your pitch over its
+**Now:** Tones → Speak, for everyone since 2026-12-15 (behind Dev features till then): a word at a time, your pitch over its
 tone's (Speaking's Say). It was a page of its own, More → Speaking, with Say, Five and (briefly) Voice,
 till the user's call on 2026-12-15: "remove the speaking section. Keep only the 'Say' part and add it as
 a 'Speak' subsection on Tones, after Read and Listen". speak.js has the pitch tracker and the tone guess,

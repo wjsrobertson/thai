@@ -12051,3 +12051,12 @@ this is the wrong place for it". Each deck's row is its name and size ("Consonan
 button says) and what it asks; the "begun of n" count and the bar under it are gone (`.tone-deck-bar`
 too). The ✓ stays: it marks the deck in use, as the Alphabet's sets menu and Speak's do, not progress.
 Progress keeps its tone decks (toneDeckProgress). Checked headless at 390x844; no script errors.
+
+### Speak for everyone (2026-12-15)
+
+The user: "please make speak a non-dev feature (always on) and push". Tones' Speak tab and Settings →
+Update's Speak row (your voice, Copy takes) lose `.dev-only`; `tonePage()` no longer sends a saved Speak
+to Learn. Dev features stays, with nothing behind it ("Shows work in progress, when there is some"); it
+went once before when empty (2026-12-03), so it can go again if the user says. Tones' title is now its
+icon alone on a 390-wide phone (five tabs) whatever the setting. Checked headless with Dev features off:
+Speak shown and kept across a reload, a fake-microphone take heard (falling), no script errors.
