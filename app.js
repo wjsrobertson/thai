@@ -8406,6 +8406,7 @@ function setupSpeaking() {
   els.spMic.addEventListener('click', spMicTap);
   els.spPrev.addEventListener('click', () => spStep(-1));
   els.spNext.addEventListener('click', () => spStep(1));
+  els.spListen.append(speakerIcon()); // the word's speaker, top right (2026-12-15, the user: it showed empty)
   els.spListen.addEventListener('click', () => { const w = spWordNow(); if (w) speakAndWait(w.say, 'th'); });
   els.spThai.addEventListener('click', () => { const w = spWordNow(); if (w) showWordPop(els.spThai, w.card); });
   els.spMine.addEventListener('click', () => spPlayTake());

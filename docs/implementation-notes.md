@@ -12007,3 +12007,8 @@ no code ported (docs/licensing.md):
   right; mid heard as low, as with YIN (that take falls 7 semitones); no script errors.
 - Settings → About → Speaking: "Its pitch tracker is our own, written from pYIN (Mauch and Dixon, ICASSP
   2014)."
+
+**Fix (the user: "the Speak page is meant to have a speaker on the top right hand side- it doesn't display
+correctly"):** #sk-listen never had its icon; `setupSpeaking` appends `speakerIcon()`, as Listen's
+#tl-play gets its own (it shows muted, crossed, while sound is off, as every speaker does). Checked
+headless at 390x844 and 1280x800.
