@@ -1,7 +1,10 @@
 // Each aligned syllable's pitch, by speak.js's own tracker (2026-12-15, Speaking: real voices to train and
 // test the tone guess on; tools/speech_corpus.py makes mfa/syllables.json, this reads it).
 //
-//   node tools/speech_tracks.mjs [--jobs 8]
+//   node tools/speech_tracks.mjs [--jobs 8] [--set lotus]
+//
+// --set NAME (2026-12-15): another set's syllables (mfa/syllables-NAME.json, e.g. tools/speech_lotus.py's)
+// → mfa/contours-NAME.json (-pyin after it with SPEAK_TRACKER=pyin).
 //
 // Each recording is decoded once (ffmpeg, 16 kHz) and tracked whole, as the app tracks a take, and each
 // syllable is its span of that track (voiced: the ends trimmed). Its contour is kept in semitones from
@@ -19,10 +22,11 @@ import { trackOf, voiced, contour } from '../speak.js';
 // SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): tracks with it, and its files get -pyin.
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
 const HOW = process.env.SPEAK_TRACKER || 'yin', SFX = HOW === 'yin' ? '' : `-${HOW}`;
+const SET = process.argv.includes('--set') ? `-${process.argv[process.argv.indexOf('--set') + 1]}` : '';
 
 if (isMainThread) {
   const i = process.argv.indexOf('--jobs'), JOBS = i < 0 ? 8 : +process.argv[i + 1];
-  const rows = JSON.parse(readFileSync(join(MFA, 'syllables.json'), 'utf8'));
+  const rows = JSON.parse(readFileSync(join(MFA, `syllables${SET}.json`), 'utf8'));
   const byWav = new Map();
   rows.forEach((r, k) => { if (!byWav.has(r.wav)) byWav.set(r.wav, []); byWav.get(r.wav).push(k); });
   const wavs = [...byWav.keys()], out = new Array(rows.length).fill(null);
@@ -38,7 +42,7 @@ if (isMainThread) {
     wk.on('exit', resolve);
   })));
   const kept = rows.map((r, k) => out[k] && { src: r.src, spk: r.spk, word: r.word, tone: r.tone, dead: r.dead, final: r.final, dur: +(r.e - r.s).toFixed(3), ...out[k] }).filter(Boolean);
-  writeFileSync(join(MFA, `contours${SFX}.json`), JSON.stringify(kept));
+  writeFileSync(join(MFA, `contours${SET}${SFX}.json`), JSON.stringify(kept));
   console.log(`${kept.length} of ${rows.length} syllables with a pitch, from ${wavs.length} recordings`);
 } else {
   for (const { wav, spans } of workerData) {

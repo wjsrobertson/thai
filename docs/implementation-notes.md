@@ -12060,3 +12060,34 @@ to Learn. Dev features stays, with nothing behind it ("Shows work in progress, w
 went once before when empty (2026-12-03), so it can go again if the user says. Tones' title is now its
 icon alone on a 390-wide phone (five tabs) whatever the setting. Checked headless with Dev features off:
 Speak shown and kept across a reload, a fake-microphone take heard (falling), no script errors.
+
+### More real speech: LOTUS, and the search for single words (2026-12-15)
+
+The user: "can you have a search on the net - see if anything shows up. search on hugging face etc. too",
+then "worth trying out all the CC licensed sources you mentioned lotus, UCLA, Chulalongkorn". No open
+set of single Thai words with tones turned up on Hugging Face or elsewhere; nor a Thai tone model (the
+Thai models there are speech to text). Three CC-licensed leads, all non-commercial:
+
+- **UCLA Phonetics Lab Archive** (CC BY-NC 2.0): 11 word lists, about 100 words each, 1971–1994. Its
+  server gives Git LFS pointers, not audio, and the two GitHub copies of the archive have no Thai: a dead
+  end. Its word lists (text) are in ~/Development/datasets/thai-speech/ucla.
+- **LOTUS** (NECTEC 2005, CC BY-NC-SA 3.0; github.com/korakot/corpus release v1.0, 571 MB): only its
+  read sentences ("PD"), but with phones timed by hand and each syllable's tone in its sentence list.
+  24 speakers, each recorded on two microphones in two rooms; `tools/speech_lotus.py` reads the
+  close-talk ones, both rooms as one speaker, matching the labels to the sentence list's syllables
+  (1,559 of 1,680 recordings; 24,781 syllables) → mfa/syllables-lotus.json. `speech_tracks.mjs --set
+  lotus` tracks them (22,905 with a pitch, pYIN).
+- **Chulalongkorn Corpus of Spoken Thai** (CC BY-NC-SA 4.0, Zenodo 17366698, 6.2 GB): 49 speakers, with
+  a list of 206 one-syllable words read in four orders (some three times), and transcriptions with tones
+  checked by phoneticians; the careful single words we've lacked. Downloading.
+
+**The app's model on LOTUS** (`tools/speak_set_check.mjs lotus`: every speaker, room and microphone new
+to it): 77% (200 ms and over 82%, ending a phrase 83%); before a voice is known 67%. Against 64% on
+Gowajee and FLEURS: part of that gap was those sets' recordings (phones, laptops) and the aligner's
+boundaries, not the model. Low is weakest (57% at 200 ms+).
+
+**LOTUS in training** (`SPEAK_SETS=lotus` for speak_net_data.mjs; `--skip lotus` in speak_train_net.py
+--check leaves it out of training but tests on it; each source's held-out speakers now reported):
+LOTUS's held-out speakers 78% → 79% (200 ms+ 83% → 85%); high better everywhere (Gowajee 51% → 59%);
+the synthetic words' mid 73% → 68%. Not written to the app's model yet: waiting for the Chulalongkorn
+words, to train on everything at once.

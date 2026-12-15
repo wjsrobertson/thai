@@ -27,7 +27,12 @@ export const extra = (span) => [Math.min(span, 1)]; // speak.js netFeatures adds
 // (speaker, word, the aligner's span, and which of those it is), for comparing trackers on what both heard.
 export function buildRows(how = HOW) {
   const rows = [], seen = new Map(), keyOf = (k) => { const n = seen.get(k) || 0; seen.set(k, n + 1); return `${k}|${n}`; };
+  // SPEAK_SETS=lotus,… (2026-12-15): other sets' syllables too (speech_tracks.mjs --set NAME), their speakers
+  // held out by the same hash.
   const real = JSON.parse(readFileSync(join(MFA, `contours${sfx(how)}.json`), 'utf8'));
+  for (const set of (process.env.SPEAK_SETS || '').split(',').filter(Boolean)) {
+    for (const r of JSON.parse(readFileSync(join(MFA, `contours-${set}${sfx(how)}.json`), 'utf8'))) real.push(r);
+  }
   const bySpk = new Map();
   for (const r of real) { if (!bySpk.has(r.spk)) bySpk.set(r.spk, []); bySpk.get(r.spk).push(r); }
   for (const [spk, rs] of bySpk) {
