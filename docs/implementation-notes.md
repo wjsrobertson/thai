@@ -11759,3 +11759,27 @@ background and coming back after a minute. All three went (`startSyncing`, `SYNC
 - Checked headless (`learnthai-shots-out/sync_manual_probe.py`, the WebSocket constructor counted): linked,
   and code-shown-only: no WebSocket at launch, in 8 s idle, or on going to the background and back; the
   row and its line; Sync now opens the six relays.
+
+### A second voice: Premwadee (2026-12-15)
+
+The user asked whether the tone guess was as good as it could be; it had heard one voice. edge-tts has
+one other Thai voice, th-TH-PremwadeeNeural (female; her middle 168 Hz to Niwat's 133). The user: "yes,
+try the second voice". `tools/speak_voices.py` makes her clips of the same 2,109 one-syllable words
+(gen_audio.py's respellings and retries; 3 came back empty) into ~/.cache/learnthai/voices/, for
+training only: never shipped. `speak_check.mjs --voices app,th-TH-PremwadeeNeural` reads both, each from
+its own middle, a held-out word held out in both; `--cross` trains on one and tests on the other.
+
+| trained on → heard in | height (voice known) | shape |
+|---|---|---|
+| Niwat → Niwat (held out) | 83% | 75% |
+| Niwat → Premwadee | **73%** (high 23%: heard as low) | 70% |
+| Premwadee → Niwat | **56%** | 57% |
+| both → both (held out) | **82%** (Niwat 80, Premwadee 84) | 76% |
+
+A guess that has heard one voice doesn't carry to another: the shipped one would have heard a new
+voice at about 70%, its high mostly as low. Trained on both, nothing collapses (mid 89, low 62, falling
+96, high 76, rising 92), at the cost of 3 points on Niwat's own. data/speak-model.json is now trained on
+both (`voices` says which; `ref` is still Niwat's, to draw the app's clips), and its tones' heights are
+both voices': mid −0.17, low −0.82, falling +3.04, high +0.91, rising −0.88 (low now under mid, as
+it's taught; in Niwat alone it sat a touch over). Two synthetic voices are still not people: Common
+Voice's Thai (CC0, ~8,000 speakers, sentences) is the next step if it's wanted.
