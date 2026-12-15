@@ -12043,3 +12043,11 @@ used first), dealt afresh when chosen (`setSpeakSet`):
   the button only on Speak (Cards keeps its decks and title); takes still heard; 390x664's stage 191 px
   tall with the button's row; no script errors. On a wide screen the button is where Cards' is, at the
   bar's right.
+
+### Tones → Cards' menu: no progress (2026-12-15)
+
+The user: "Tones/Cards section - the menu has progress indicators - bars and ticks. please remove these -
+this is the wrong place for it". Each deck's row is its name and size ("Consonant classes · 44", as the
+button says) and what it asks; the "begun of n" count and the bar under it are gone (`.tone-deck-bar`
+too). The ✓ stays: it marks the deck in use, as the Alphabet's sets menu and Speak's do, not progress.
+Progress keeps its tone decks (toneDeckProgress). Checked headless at 390x844; no script errors.

@@ -2755,10 +2755,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .learn-pill.tone-pill { flex-direction: column; gap: 4px; font-size: min(calc(14px * var(--fs, 1)), 16px) !important; font-weight: 600; }
 .learn-pill.tone-pill .tone-curve { width: 46px; height: 26px; }
 .learn-pill.tone-pill:is(.correct, .wrong) :is(.tone-curve, span) { color: inherit; }
-/* The deck menu: how far through each. */
-.tone-deck-bar { display: block; width: 100%; height: 5px; margin-top: 6px; }
-.tone-deck-bar i { position: absolute; top: 0; left: 0; background: var(--accent); }
-.tone-deck-bar .pg-bar-begun { opacity: .4; }
 .card.front-ask .face.front :is(.speak, .auto-badge, .spell-btn) { display: none; } /* nor its spelling said */
 .tone-switch { display: none; }
 .stage:is([data-view="tones"], [data-section="tones"]) .tone-switch { display: inline-flex; } /* Learn | Read | Listen, its Read the Flashcards page */

@@ -4881,19 +4881,15 @@ function toggleToneDecks(open = els.toneDeckMenu.hidden) {
   if (onSpeak()) els.toneDeckMenu.replaceChildren(...spSetItems());
   else {
   const now = toneDeckNow();
-  // How far through each (2026-12-14): answered of its cards, the bar's darker part solid, as Home's rows.
-  const items = loadStore().items || {};
+  // Each deck's name, size and what it asks; the ✓ is the one in use. Its progress (answered of its cards,
+  // and a bar) was here from 2026-12-14 till the user's call, 2026-12-15: "please remove these - this is the
+  // wrong place for it". Progress has it (toneDeckProgress).
   els.toneDeckMenu.replaceChildren(...Object.values(toneFactDecks()).map((s) => {
-    const tints = s.cards.map((c) => letterStrength(c, items));
-    const begun = tints.filter((t) => t > 0).length, solid = tints.filter((t) => t === 3).length;
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-set-item' });
     b.setAttribute('role', 'menuitemradio');
     b.setAttribute('aria-checked', String(s.set === now));
     const text = Object.assign(document.createElement('span'), { className: 'alpha-set-text' });
-    const bar = Object.assign(document.createElement('span'), { className: 'pg-bar tone-deck-bar' });
-    bar.append(Object.assign(document.createElement('i'), { className: 'pg-bar-begun', style: `width:${Math.round(begun / s.cards.length * 100)}%` }),
-      Object.assign(document.createElement('i'), { className: 'pg-bar-solid', style: `width:${Math.round(solid / s.cards.length * 100)}%` }));
-    text.append(Object.assign(document.createElement('b'), { textContent: `${s.label} · ${begun} of ${s.cards.length}` }), Object.assign(document.createElement('span'), { textContent: s.description }), bar);
+    text.append(Object.assign(document.createElement('b'), { textContent: `${s.label} · ${s.cards.length}` }), Object.assign(document.createElement('span'), { textContent: s.description }));
     b.append(text, Object.assign(document.createElement('span'), { className: 'alpha-set-check', ariaHidden: 'true', textContent: '✓' }));
     b.addEventListener('click', () => setToneDeck(s.set));
     return b;
