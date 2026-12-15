@@ -1,0 +1,72 @@
+# Licensing: notes for a GPL release (2026-12-15)
+
+The user asked whether there's any reason not to release the app under the GPL. It's public on GitHub with
+no licence yet. The user's call: "we won't switch yet, but good to have in the back pocket". This is a
+practical reading of the licences involved, not legal advice.
+
+## In short
+
+Nothing stands in the way, if it's **GPL version 3** ("or later" is a choice to make). The code is the
+user's to license, and everything bundled with it is compatible with GPLv3. Two data files and the
+recordings need marking as not covered, but they would under any licence.
+
+## What's bundled, and how it sits with GPLv3
+
+| Part | Where | Licence | With GPLv3 |
+|---|---|---|---|
+| The app's code, docs, card and story content | everything not listed below | the user's | Licensed as the user chooses |
+| qrcode-generator 2.0.4 (Kazuhiko Arase) | `vendor/qrcode.mjs` | MIT | Compatible |
+| @noble/secp256k1 3.2.0 (Paul Miller) | `vendor/secp256k1.mjs` | MIT | Compatible |
+| jsQR 1.4.0 (Cosmo Wolfe) | `vendor/jsQR.js` | Apache 2.0 | Compatible with GPL**v3** only (not GPLv2): the reason to choose v3 |
+| Noto Looped Thai, Noto Sans Thai (Google) | `fonts/` | SIL Open Font License 1.1 | Ships alongside, staying under the OFL (`fonts/OFL.txt`) |
+| EFF large wordlist | `vendor/eff_large_wordlist.txt` | CC BY 3.0 US | Data, credited in Settings → Credits |
+| Word frequencies, from OpenSubtitles 2018 via FrequencyWords (Hermit Dave) | `data/frequency.json` | CC BY-SA 4.0 (and PyThaiNLP's word lists, CC0) | Creative Commons lists BY-SA 4.0 as one-way compatible with GPLv3. ShareAlike: the file stays BY-SA (or GPLv3) |
+| FSRS-5 (Open Spaced Repetition) | `app.js` implements its published formulas and default parameters; no code copied | MIT (their implementations) | Compatible; credited |
+
+vendor/README.md lists each vendored file's version, source and licence. Settings → Credits credits them
+in the app.
+
+## Not to be covered by the GPL
+
+These need a line in the licence notice saying they're excluded and on what terms. The problem with each
+isn't the GPL: no licence the user could choose would cover them.
+
+- **`data/write-model.bin`**, the handwriting model (Write → From memory). It is trained on Burapha-TH,
+  whose terms are research and education use, not commercial, citing the paper (Onuean et al., *Applied
+  Sciences*, 2022). The GPL lets anyone use the app commercially, so the weights must keep the dataset's
+  terms. Settings → About credits it already.
+- **`data/audio/`**, the recordings: Microsoft's neural voices (Niwat; Sonia for English), made with
+  edge-tts. edge-tts uses Edge's read-aloud service, not a licensed Azure Speech account, so the right to
+  redistribute the recordings is unclear whatever the app's licence. They shouldn't be presented as GPL.
+  If that ever matters, Azure Speech's own terms, or a voice with an open licence, would settle it.
+- **`data/speak-model.json`**, the tone guess (Speaking). Today it's trained only on edge-tts clips (the
+  app's voice and Premwadee's), so it inherits the recordings' uncertainty. If it's retrained on real
+  speech: Gowajee (MIT; cite its techreport) and FLEURS (CC BY 4.0) both allow it, with credit in
+  Settings → Credits. Common Voice is CC0, if it's ever used.
+
+## Which GPL
+
+- **GPLv3, not GPLv2:** jsQR's Apache 2.0 licence isn't compatible with GPLv2.
+- **"or later":** lets the app move to a future GPL version without asking every contributor. Plain
+  "version 3 only" keeps that decision with the user. Either works.
+- **Not the AGPL.** The AGPL's extra obligation is for software run on a server for others to use. This
+  app runs entirely in the browser. Serving its JavaScript counts as distributing it, and the source is
+  already public, which meets the GPL's main obligation.
+
+## What switching would take
+
+1. `LICENSE`: the GPLv3 text.
+2. A short notice (in the README or a `NOTICE` file): the app is GPLv3 (or later), except for the files
+   in "Not to be covered by the GPL" above, on their stated terms; vendored files keep their own licences
+   (vendor/README.md); the fonts are under the OFL.
+3. A line in Settings → Credits (or About): the app's own licence and where its source is.
+4. Contributions are the user's (with Claude Code's help, credited in commit trailers), so there's no
+   one else to ask.
+
+## Related
+
+- **Praat** (the pitch tracker tested for Speaking, 2026-12-15) is GPL. Under GPLv3 its code could be
+  used, but Speaking's tracker is written from the published method (Boersma 1993), which keeps the
+  licence a free choice either way.
+- If the app ever needed a licence that lets others close it up again (MIT, Apache), nothing above
+  blocks that either, except the same exclusions. GPLv3 is a choice, not a requirement.

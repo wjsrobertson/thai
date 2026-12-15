@@ -11816,3 +11816,10 @@ hears careful single words badly. Particles weren't the cause (content words alo
 Content words said deliberately did better (Gowajee's numbers: สอง 75%, สี่ 76%, ห้า 70%; ราคา 90%).
 **data/speak-model.json is unchanged.** Real single words, said carefully, are the data a drill
 needs; none was got here.
+
+## Licensing notes (2026-12-15)
+
+The user asked whether the app could be released under the GPL ("we won't switch yet, but good to have in
+the back pocket"). The write-up is docs/licensing.md: GPLv3 works (GPLv2 doesn't, because of jsQR's Apache
+2.0), with the handwriting model (Burapha-TH: non-commercial), the edge-tts recordings and the tone model
+trained on them marked as not covered. Nothing in the app changed.
