@@ -4474,3 +4474,7 @@ html.dialog-kb .modal.confirm-modal {
 .ty-acts { display: flex; flex-wrap: wrap; gap: 8px; } /* the primary a row of its own, the others beside each other */
 .ty-acts .ty-go { flex: 1 0 100%; }
 .ty-acts .ty-btn2 { flex: 1 1 auto; }
+
+/* Dev features (Settings → Update, applyDevFeatures, 2026-12-15): what's marked .dev-only shows only
+   with it on (html.dev). */
+:root:not(.dev) .dev-only { display: none !important; }

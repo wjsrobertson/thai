@@ -127,8 +127,9 @@
       <button type="button" class="more-item" role="menuitem" data-view="typing"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg><span class="more-label">Typing</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <!-- Speaking's mock-up (2026-12-14, the user: "how can I see it from the version installed on my iphone"):
            a page of its own, mockups/speaking.html, inside the app's scope so the installed app opens it in
-           place; its ‹ comes back. To go when Speaking is built, or dropped. -->
-      <button type="button" class="more-item" role="menuitem" data-href="mockups/speaking.html"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><span class="more-label">Speaking (mock-up)</span><span class="more-chevron" aria-hidden="true">›</span></button>
+           place; its ‹ comes back. To go when Speaking is built, or dropped. Behind Dev features since
+           2026-12-15 (the user's call): .dev-only. -->
+      <button type="button" class="more-item dev-only" role="menuitem" data-href="mockups/speaking.html"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><span class="more-label">Speaking (mock-up)</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item more-phone" role="menuitem" data-action="settings"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="more-label">Settings</span><span class="more-chevron" aria-hidden="true">›</span></button>
     </div>
   </div>
@@ -979,8 +980,15 @@
               <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
             </div>
           </div>
-          <!-- Dev features went (2026-12-03, the user's call: "we don't have any dev features"); nothing had
-               been behind it since Time came out, 2026-10-22. -->
+          <!-- Dev features: gone 2026-12-03 (the user: "we don't have any dev features"), back 2026-12-15 (the
+               user's call, "perhaps next to Update") for Speaking's mock-up in More. -->
+          <div class="setting-group" data-search="dev developer features experimental mock-up mockup speaking preview test">
+            <label class="setting-row">
+              <span class="setting-label">Dev features</span>
+              <input type="checkbox" id="setting-dev-features" />
+              <span class="setting-help">Shows work in progress: Speaking (mock-up) in More.</span>
+            </label>
+          </div>
         </div>
       </details>
 

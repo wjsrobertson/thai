@@ -11650,3 +11650,15 @@ shifted layer was behind its own "Show shifted layer ▾"; the user: just show i
 panel ("Show keys ▾") is already choosing to see it. `prefs.typingLayer` is now only the Keys page's
 (Open sets it). Checked headless at 390 and 1280: both lines and grids, nothing past the panel, the
 shifted layer's Open → Keys on the shifted layer.
+
+## Dev features back, for Speaking's mock-up (2026-12-15)
+
+The user's call: put More's Speaking (mock-up) behind a dev features switch, "perhaps next to Update".
+Settings → Update → **Dev features**, under Updates, off by default (`devFeatures` in
+`DEFAULT_SETTINGS`; it went 2026-12-03 when nothing was behind it). `applyDevFeatures` sets `html.dev`
+(at start, on the switch, in `renderSettings` so a restored backup's settings apply, after Reset
+settings); `.dev-only` is hidden without it (styles.css), and `moreRows` skips a hidden one so the
+menu's arrow keys don't land on it. Speaking's More row is `.dev-only`. A store still holding the old
+`devFeatures: true` from before 2026-12-03 turns it on again: the same name, meaning the same thing.
+Settings is a free-form backup section, so no upgrader step. Checked headless at 390 and 1280: More
+without Speaking, the switch on Update, on → html.dev and saved, after a reload More has Speaking.
