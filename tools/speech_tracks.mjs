@@ -29,6 +29,8 @@ const TAG = process.env.SPEAK_TAG ? `-${process.env.SPEAK_TAG}` : '';
 // SPEAK_CODEC=opus:48k or aac:64k (2026-12-16): each recording through that codec first, as a take is (the
 // app tracks what MediaRecorder saved: Opus in Chrome and Firefox, AAC on an iPhone). With SPEAK_TAG.
 const CODEC = process.env.SPEAK_CODEC;
+// SPEAK_TRIM=0.08,0 (2026-12-16, working on low): voiced()'s trim from each end, with SPEAK_TAG.
+const TRIM = process.env.SPEAK_TRIM ? process.env.SPEAK_TRIM.split(',').map(Number) : undefined;
 const SET = process.argv.includes('--set') ? `-${process.argv[process.argv.indexOf('--set') + 1]}` : '';
 
 if (isMainThread) {
@@ -65,7 +67,7 @@ if (isMainThread) {
       track = trackOf(new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), 16000, HOW);
     } catch { parentPort.postMessage([]); continue; }
     parentPort.postMessage(spans.map(([k, s, e]) => {
-      const pts = voiced(track, s, e), c = contour(pts, 100);
+      const pts = voiced(track, s, e, TRIM), c = contour(pts, 100);
       // span: the voiced part's length (s), as the app measures a take's (spSay: its voiced points' first to last)
       // m (2026-12-16): its voicing strength and loudness, as the app reads a take's (speak.js moreOf)
       const m = c && moreOf(track, pts);

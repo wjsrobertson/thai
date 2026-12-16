@@ -24,6 +24,9 @@ const SETS = ['lotus', 'ccost'];
 // SPEAK_MORE=1 (2026-12-16): the features have the voice's strength and loudness too (speak.js moreOf), for
 // trying them against pitch alone on the same tracks.
 const MORE = !!process.env.SPEAK_MORE;
+// SPEAK_FLOOR=1 (2026-12-16, working on low): each speaker's floor and ceiling too (their pitch's 10th and
+// 90th percentiles over every syllable, any tone, from their middle): what the app could learn from takes.
+const FLOOR = !!process.env.SPEAK_FLOOR;
 mkdirSync(OUT, { recursive: true });
 const total = SETS.reduce((n, s) => n + JSON.parse(readFileSync(join(MFA, `syllables-${s}.json`), 'utf8')).length, 0);
 
@@ -46,11 +49,13 @@ for (let i = 0; i + 1 < args.length; i += 2) {
     const mids = rs.filter((r) => r.tone === 'mid' && !r.dead).map((r) => median(r.c));
     if (mids.length < 5) continue;
     const ref = median(mids);
-    for (const r of rs) rows.push({ spk, src: r.src, y: TONES.indexOf(r.tone), dead: r.dead, dur: r.dur, x: [...toneFeatures(r.c.map((v) => v - ref), r.dead), ...extra(r.span), ...(MORE ? r.m : [])] });
+    const all = rs.flatMap((r) => r.c).sort((a, b) => a - b), pc = (q) => all[Math.floor(q * (all.length - 1))] - ref;
+    const fl = FLOOR ? [pc(0.1), pc(0.9)] : [];
+    for (const r of rs) rows.push({ spk, src: r.src, y: TONES.indexOf(r.tone), dead: r.dead, dur: r.dur, x: [...toneFeatures(r.c.map((v) => v - ref), r.dead), ...extra(r.span), ...(MORE ? r.m : []), ...fl] });
   }
   const D = rows[0].x.length, X = new Float32Array(rows.length * D);
   rows.forEach((r, k) => X.set(r.x, k * D));
-  const name = tag + (MORE ? '-more' : '');
+  const name = tag + (MORE ? '-more' : '') + (FLOOR ? '-floor' : '');
   writeFileSync(join(OUT, `${name}.f32`), Buffer.from(X.buffer));
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify({ D, total, rows: rows.map(({ x, ...r }) => r) }));
   const e = spawnSync('nice', ['python3', '-I', join(HERE, 'speak_pyin_eval.py'), join(OUT, name)],

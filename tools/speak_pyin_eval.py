@@ -64,5 +64,17 @@ for f in range(5):
     ok[fold == f] = predict(m, X[fold == f], dead[fold == f]).argmax(1) == y[fold == f]
 per = [ok[y == k].mean() * 100 for k in range(5)]
 sets = '  '.join(f'{s} {ok[src == s].mean() * 100:.1f}' for s in sorted(set(src)))
+if '--detail' in sys.argv:  # (2026-12-16, working on low) what each tone is heard as, live and dead, by set
+    heard = np.zeros(len(rows), int)
+    for f in range(5):
+        m = fit(X[fold != f], y[fold != f])
+        heard[fold == f] = predict(m, X[fold == f], dead[fold == f]).argmax(1)
+    for s_ in sorted(set(src)):
+        for d_, name in ((False, 'live'), (True, 'dead')):
+            sel = (src == s_) & (dead == d_)
+            print(f'{s_} {name}: said ↓ heard →  ' + ' '.join(f'{t[:4]:>5}' for t in TONES))
+            for k, t in enumerate(TONES):
+                r = sel & (y == k)
+                if r.sum(): print(f'  {t:8} {r.sum():6}       ' + ' '.join(f'{(heard[r] == j).mean() * 100:5.0f}' for j in range(5)))
 print(f'all {ok.sum() / meta["total"] * 100:.1f}%  pitched {ok.mean() * 100:.1f}% ({len(rows)})  avg {np.mean(per):.1f}  '
       + ' '.join(f'{t[:4]} {v:.0f}' for t, v in zip(TONES, per)) + f'  | {sets}')

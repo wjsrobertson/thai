@@ -12221,3 +12221,19 @@ mic <tone> 181`):
 Offline, both models hear that low take as low, but the new one only at 48%: it's borderline, and in
 the browser it tipped. Low is still the weak spot, though far better over C-COST as a whole (61% → 71%).
 No script errors.
+
+### Low tone: where it goes wrong, and two things that didn't help (2026-12-16)
+
+The user: "improving low does sound like a good idea". `speak_pyin_eval.py --detail` breaks it down on
+LOTUS + C-COST (five folds, with loudness and voicing). **Dead low is fine** (93–97%). **Live low is heard
+as mid** about one time in five (C-COST 20%, LOTUS 22%). So the problem is low against mid on syllables
+ending in a vowel or a sonorant.
+
+Two tries, against 82.3% (low 78%), both within noise:
+- **The speaker's floor and ceiling** (their pitch's 10th and 90th percentiles over every syllable, any
+  tone, from their middle; `SPEAK_FLOOR=1` in speak_pyin_tune.mjs): 82.3%, low 78%.
+- **Less trim at the end** (voiced() cuts the last 10%, which might hold low's sinking, creaky end;
+  `SPEAK_TRIM` in speech_tracks.mjs, and voiced() takes `trim`, default unchanged): none 82.4%, 4% 82.4%,
+  low 79% both.
+
+The app is unchanged.

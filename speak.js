@@ -190,13 +190,14 @@ export function moreOf(track, pts) {
 }
 // The voiced part of a track, tidied: strays an octave off dropped, smoothed, the ends trimmed (a
 // syllable's last tenth of a second trails off or creaks, well under its tone).
-export function voiced(track, from = 0, to = Infinity) {
+// trim: the share cut from each end (the tools try others: SPEAK_TRIM in speech_tracks.mjs, 2026-12-16).
+export function voiced(track, from = 0, to = Infinity, trim = [0.08, 0.1]) {
   let pts = track.filter((p) => p.f && p.t >= from && p.t <= to);
   if (pts.length < 5) return [];
   const mid = median(pts.map((p) => p.f));
   pts = pts.filter((p) => Math.abs(st(p.f, mid)) < 9);
   pts = pts.map((p, i) => ({ t: p.t, f: median(pts.slice(Math.max(0, i - 2), i + 3).map((q) => q.f)) }));
-  return pts.slice(Math.floor(pts.length * 0.08), pts.length - Math.floor(pts.length * 0.1));
+  return pts.slice(Math.floor(pts.length * trim[0]), pts.length - Math.floor(pts.length * trim[1]));
 }
 // A take as N semitone values from `ref`, start to end.
 export function contour(pts, ref) {
