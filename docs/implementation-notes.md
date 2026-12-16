@@ -12490,3 +12490,10 @@ the old topics for now, we can clean up later"; the chapters are ours to choose.
   grammar_dialogs_probe.py (each way out, leaving and coming back, the quizzes' moving on), grammar_gap_probe.py.
   At 390x664, 390x844 and 1280x800 nothing moves between a question and its answer and Explore and Quiz fit
   (one Put in order line scrolls 2 px at 664 after a wrong Check). At the largest text a long question scrolls.
+
+## Learn on a phone: an opened section's heading stops under the pinned rows (2026-12-16)
+
+In Tones' and Time's Learn, opening a section left its heading about 90 px too low, the headings before it still
+showing: `.lesson-head`'s scroll-margin was added to `html`'s scroll-padding, which already allows for the pinned
+switch. On a phone the margin is now 0, and 64 in Time, for its second pinned row. All three Learn pages stop
+12 px under the bar (tone_learn_head_probe.py, 390x664).

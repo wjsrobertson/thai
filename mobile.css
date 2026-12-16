@@ -635,7 +635,7 @@ html.modal-open body { overflow: clip; }
    Learn heading opened scrolls to under both (scroll-margin). */
 .time-top { flex-direction: column; gap: 12px; }
 
-.time-learn .lesson-head { scroll-margin-top: 140px; }
+.time-learn .lesson-head { scroll-margin-top: 64px; } /* its second pinned row, over html's scroll-padding (140 counted the first twice) */
 .date-explore { flex: 1 0 auto; justify-content: space-evenly; gap: 10px; }
 .date-explore[hidden] { display: none; }
 /* With 12px over the top row now (2026-10-21), Quiz still fits 664: its gaps 10, as .time's (they
@@ -692,7 +692,7 @@ html.modal-open body { overflow: clip; }
 .grammar-quiz { gap: 8px; }
 .gr-q { min-height: 0; padding: 8px 12px; }
 .gr-play .speaker-icon { width: 30px; height: 30px; }
-.grammar-learn .lesson-head { scroll-margin-top: 0; } /* html's scroll-padding is the pinned switch's height already */
+.lesson-head { scroll-margin-top: 0; } /* html's scroll-padding is the pinned switch's height already: with the 84 of styles.css an opened section stopped 96 under it (Tones' Learn too; the user's call, 2026-12-16) */
 @media (max-height: 700px) {
   .gr-say { padding: 8px 12px; gap: 2px; }
   .grammar-explore { gap: 10px; }
