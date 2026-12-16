@@ -12782,3 +12782,27 @@ The user: "move the menu layout option into the initial setup wizard, along with
 - **Next says where it goes** ("Next: Voice"), and Start at the end.
 - Headless (learnthai-shots-out/wiz.py): 390x664 dark and light at Largest, 390x844 E-ink, 1280x800: nothing cut; the steps
   tapped out of order, Experienced picked and the bar after Start.
+
+## Slang, rude and regional words marked in the Dictionary (2026-12-16)
+
+The user: "slang or regional words need to be marked as such in dictionary. Don't want users adding words that people may not
+understand. Is there a way to do this cleanly".
+
+- **A tag after the English** (`englishMarked`): Slang, Southern, Isan, Northern; Rude and Offensive (slurs) in the theme's
+  red. On the Dictionary's and lists' rows, the search's results, flashcards and review cards, and the word and phrase dialogs,
+  so it's by the bookmark wherever a word is added. A topic's rows leave out the tag its topic gives them all (`said`): its
+  name says it. Marked, not hidden or blocked: they're there to be understood.
+- **Their own "(Southern)", "(rude)" and so on aren't shown beside the tag** (the user: "we can get rid of all the '(Southern)'
+  and so on in the words now"). Hidden, not taken out of decks.json: a quiz's questions and a story's glosses are words
+  alone, where แดก as plain "to eat" or แม้ว as "Hmong" would mislead; and card keys hold the English. Only a label at the
+  end that says no more than the tag: "(Isan folk)", "(very casual / rude)" and "(rude prefix for a man)" stay.
+- **It comes from the topics** (`topicUsage`, `usageOf` in app.js), so a new card in one needs nothing: Slang & Swearing (its
+  Swearing & Insults group Rude, its Slurs topics Offensive), the three regional categories, Crime Slang.
+- **By meaning, not spelling:** ไข่ is Rude as "balls", unmarked as "egg"; แซ่บ is Isan as "delicious", Slang as "sexy". A card
+  in an ordinary topic too is ordinary (ข้าวเหนียว), unless its English ends "(rude)", "(slang)" or "(Southern)", or its
+  note starts "Slang". Two regions, two tags (บ่: Isan, Northern).
+- **`tag` in decks.json overrides it,** on a topic or card: false for the ordinary words in those topics (หน่อไม้ in Isan: Food,
+  ถุงยาง, the "Words in…" topics), or a tag's name for one elsewhere (กูบอกมึงแล้ว, ห่วยแตก). audit_decks.py checks the names;
+  a story's copy of a card leaves it out (story_copy).
+- A word with a second, slang sense in its note (หมู, ปลาไหล) isn't marked: the card's own meaning is ordinary.
+- Headless: learnthai-shots-out/usage.py.

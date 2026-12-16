@@ -1449,10 +1449,10 @@ function renderCard() {
     }
     els.thai.classList.toggle('front-en', !!c.front);
     els.translit.textContent = c.translit;
-    els.english.textContent = c.english;
+    els.english.replaceChildren(...englishMarked(c));
     els.english.classList.remove('back-th');
   } else {
-    els.thai.textContent = c.english;
+    els.thai.replaceChildren(...englishMarked(c));
     els.thai.classList.add('front-en');
     els.translit.textContent = c.translit;
     els.english.textContent = c.thai;
@@ -2681,7 +2681,7 @@ function wordHitRow(h, inList) {
   main.innerHTML = '<span class="word-hit-thai"></span><span class="word-hit-translit"></span><span class="word-hit-english"></span><span class="word-hit-topic"></span>';
   main.querySelector('.word-hit-thai').textContent = h.card.thai;
   main.querySelector('.word-hit-translit').textContent = h.card.translit || '';
-  main.querySelector('.word-hit-english').textContent = h.card.english;
+  main.querySelector('.word-hit-english').replaceChildren(...englishMarked(h.card));
   // Its topic: the current one if it's there. A word found only in Reading's passages opens the
   // passage instead (they aren't topics on the Topics page).
   const topicIds = h.deckIds.filter((id) => listedTopic(deckOfId(id)));
@@ -7006,7 +7006,7 @@ function renderWordlist() {
         th.firstChild.textContent = topic.name;
         frag.appendChild(th);
       }
-      const tr = wordRow(c, cols, words);
+      const tr = wordRow(c, cols, words, { said: !isList && (deck.kind === 'topic' || topicHeadings) ? topicUsage(deck.deckOf.get(c.key) || {}) : null });
       if ((inList && !inList.has(c.key)) || (adding && state.takenOut.has(c.key) && !words.has(c.key))) tr.classList.add('row-removed');
       frag.appendChild(tr);
     }
@@ -7096,7 +7096,67 @@ function freshListCards() {
 // phrase's words each open their own), transliteration and English (opening it too), the note under
 // the English, and the add to a list (🔁), spell and play buttons. `cols` is the column order
 // (wordlistColumns); `words`, the target list's (a Set).
-function wordRow(c, cols, words) {
+// Words not everyone will understand, or that could offend, marked as such (2026-12-16, the user: "slang or regional
+// words need to be marked as such in dictionary. Don't want users adding words that people may not understand").
+// From the topics: a meaning that's only in slang, swearing or regional ones takes their tag; in an ordinary topic
+// too, it's ordinary, unless its English or note says otherwise ("to eat (rude)"). By card, so ไข่ is marked as
+// "balls", not as "egg". decks.json `tag` on a topic or card overrides it (false: an ordinary word in such a topic).
+const USAGE_TAGS = {
+  Slang: 'Slang: not everyone will know it, and it’s for friends, not formal talk',
+  Rude: 'Rude: could offend, so know it rather than say it',
+  Offensive: 'Offensive: a slur or an insult to a group of people',
+  Southern: 'Southern Thai: people elsewhere may not understand it',
+  Isan: 'Isan, the north-east: people elsewhere may not understand it',
+  Northern: 'Northern Thai: people elsewhere may not understand it',
+};
+function topicUsage(d) {
+  if (d.tag !== undefined) return d.tag || null;
+  if (d.category === 'Slang & Swearing') return d.group !== 'Swearing & Insults' ? 'Slang' : d.name.startsWith('Slurs') ? 'Offensive' : 'Rude';
+  if (DIALECT_CATEGORIES.has(d.category)) return d.category.replace(' Thai', '');
+  return d.name?.startsWith('Crime Slang') ? 'Slang' : null;
+}
+let usageTags = null; // cardKey -> its tags
+function usageOf(key) {
+  if (!allDecks.length) return [];
+  if (!usageTags) {
+    const found = new Map();
+    for (const d of allDecks) {
+      if (d.passage || d.category === 'Thai Script') continue;
+      const topic = topicUsage(d);
+      for (const c of d.cards) {
+        const k = cardKey(c);
+        if (!found.has(k)) found.set(k, { card: c, own: undefined, topics: new Set() });
+        const f = found.get(k);
+        f.topics.add(topic);
+        if (c.tag !== undefined) f.own = c.tag;
+      }
+    }
+    usageTags = new Map();
+    for (const [k, { card, own, topics }] of found) {
+      const said = /^\((?:mildly |very )?rude\b|\brude\)$/.test(card.english) ? 'Rude' : /\(slang\)$/.test(card.english) || /^Slang\b/.test(card.note || '') ? 'Slang'
+        : /\((Southern|Isan|Northern)\)$/.exec(card.english)?.[1];
+      const tags = own !== undefined ? [own] : topics.has(null) ? [said] : [...topics];
+      if (tags.some(Boolean)) usageTags.set(k, tags.filter(Boolean));
+    }
+  }
+  return usageTags.get(key) || [];
+}
+// A card's English and its tags, for wherever there's room to show them. Its own "(Southern)" or "(rude)" at the end goes,
+// the tag saying it (2026-12-16, the user: "we can get rid of all the '(Southern)' and so on in the words now"). Only
+// from what's shown: a quiz's question or a story's gloss is words alone, where แดก as plain "to eat" would mislead.
+// `said`: a tag the page says already (a Southern topic's rows).
+const LABEL_TAGS = { southern: ['Southern'], isan: ['Isan'], northern: ['Northern'], slang: ['Slang'] }; // any other is Rude or Offensive
+const USAGE_LABEL = /\s*\(((?:southern|isan|northern|slang|rude|vulgar|crude|offensive|derogatory)(?:, (?:southern|isan|northern))*)\)$/i;
+function englishMarked(card, said = null) {
+  const tags = usageOf(cardKey(card));
+  const label = USAGE_LABEL.exec(card.english);
+  const told = label && label[1].toLowerCase().split(', ').every((l) => (LABEL_TAGS[l] || ['Rude', 'Offensive']).some((t) => tags.includes(t)));
+  return [told ? card.english.slice(0, label.index) : card.english, ...tags.filter((t) => t !== said).flatMap((t) => [' ', Object.assign(document.createElement('span'), {
+    className: `usage-tag${t === 'Rude' || t === 'Offensive' ? ' strong' : ''}`, textContent: t, title: USAGE_TAGS[t] })])];
+}
+
+// `said`: the usage tag the page's topic gives all its words, so its rows don't each repeat it (englishMarked).
+function wordRow(c, cols, words, { said = null } = {}) {
   const tr = document.createElement('tr');
   tr.dataset.key = c.key;
   if (state.reading.active && state.reading.currentKey === c.key) {
@@ -7105,7 +7165,8 @@ function wordRow(c, cols, words) {
   for (const key of cols) {
     const td = document.createElement('td');
     td.className = COL_META[key].cls;
-    td.textContent = c[key];
+    if (key === 'english') td.append(...englishMarked(c, said));
+    else td.textContent = c[key];
     // The Thai opens the word pop-up, as a word in the reader does (2026-10-09, the user's request).
     // A card of several words is split into its words, each opening its own pop-up (2026-10-10, the
     // user's request; phraseWords); the row's buttons still add, spell and play the whole of it.
@@ -9945,14 +10006,14 @@ function presentEntry() {
   // button to show the script; Listen replaced both.)
   // A card that asks in words (card.front: Grammar's, 2026-12-16) keeps its Thai for the back, as renderCard does.
   if (listen) els.reviewPrompt.replaceChildren(listenButton(cardSay(card)));
-  else els.reviewPrompt.textContent = card.front || (thaiFirst ? card.thai : card.english);
+  else els.reviewPrompt.replaceChildren(...(card.front || thaiFirst ? [card.front || card.thai] : englishMarked(card)));
   els.reviewPrompt.className = 'review-prompt thai' + (thaiFirst && !card.front ? '' : ' front-en');
   els.reviewCard.classList.toggle('grammar-fact', state.section === 'grammar');
   // The back, as Flashcards' (renderCard): Thai → English repeats the Thai at the English's size,
   // then the transliteration, the answer, the note and the spelling.
   els.reviewBackThai.textContent = thaiFirst ? card.thai : '';
   els.reviewBackThai.hidden = !thaiFirst;
-  els.reviewMain.textContent = thaiFirst ? card.english : card.thai;
+  els.reviewMain.replaceChildren(...(thaiFirst ? englishMarked(card) : [card.thai]));
   els.reviewMain.className = 'english' + (thaiFirst ? '' : ' back-th');
   els.reviewTranslit.textContent = card.translit;
   noteText(els.reviewNote, cardNote(card));
@@ -11765,7 +11826,7 @@ function showWordPop(anchor, card) {
   popAnchor = anchor;
   anchor?.classList.add('on');
   els.wordModalTr.textContent = card.translit;
-  els.wordModalEn.textContent = card.english;
+  els.wordModalEn.replaceChildren(...englishMarked(card)); // slang, rude or regional, beside its Add
   // The word again, large: tapping a part of it (a letter, a vowel, a tone mark) says that part's
   // name, as in the spelling (ค → คอ ควาย), and lights it briefly (partAt, 2026-10-09). Spelling it
   // aloud lights up each part as it's read (lightParts).
@@ -11950,7 +12011,7 @@ function showPhrasePop(anchor, card) {
   popAnchor = anchor;
   anchor?.classList.add('on');
   els.wordModalTr.textContent = card.translit;
-  els.wordModalEn.textContent = card.english;
+  els.wordModalEn.replaceChildren(...englishMarked(card));
   const key = cardKey(card);
   // Where each word is in the Thai (phraseSpans), so a tapped letter (partAt) finds its word. The Thai
   // stays one piece of text, as the word dialog's, for the Tones to light a syllable's letters

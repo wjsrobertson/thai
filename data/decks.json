@@ -167,7 +167,7 @@
         { "thai": "คุณจะเอายังไง", "translit": "khun jà ao yang-ngai", "english": "so what do you want? (a couple in a row)", "note": "Between partners, a switch to คุณ sounds cold: the start of a row.", "words": ["คุณ::you (polite)", "จะ::will / going to", "เอา::to take / want (a thing)", "ยังไง::how (casual)"] },
         { "thai": "เค้าคิดถึงตัวเอง", "translit": "kháo khít-thʉ̌ng tua-eeng", "english": "I miss you (couple talk)", "note": "Couples: เค้า = I, ตัวเอง = you.", "words": ["เค้า::I, me (cutesy couple talk)", "คิดถึง::to miss (someone)", "ตัวเอง::you (couple talk)"] },
         { "thai": "ฉันรักเธอ", "translit": "chǎn rák thəə", "english": "I love you (songs and films)", "note": "ฉัน and เธอ are the pair of songs, books and subtitles. In real talk, women often say their nickname or เรา instead of ฉัน.", "words": ["ฉัน::I / me (female, informal)", "รัก::to love", "เธอ::you (intimate) / she"] },
-        { "thai": "กูบอกมึงแล้ว", "translit": "guu bɔ̀ɔk mʉng lɛ́ɛo", "english": "I told you, man (close friends)", "note": "กู and มึง: close friends of the same age, or a fight. Mixed with polite words, they jar.", "words": ["กู::I / me (rude)", "บอก::to tell / say", "มึง::you (rude)", "แล้ว::already / and then"] }
+        { "thai": "กูบอกมึงแล้ว", "translit": "guu bɔ̀ɔk mʉng lɛ́ɛo", "english": "I told you, man (close friends)", "note": "กู and มึง: close friends of the same age, or a fight. Mixed with polite words, they jar.", "words": ["กู::I / me (rude)", "บอก::to tell / say", "มึง::you (rude)", "แล้ว::already / and then"], "tag": "Rude" }
       ]
     },
     {
@@ -1282,7 +1282,7 @@
         { "thai": "เป็นไปไม่ได้", "translit": "pen-pai mâi dâai", "english": "impossible" },
         { "thai": "เป็นไปได้", "translit": "pen-pai dâai", "english": "possible", "note": "เป็นไปได้ไหม = Is it possible?" },
         { "thai": "ไร้สาระ", "translit": "rái-sǎa-rá", "english": "nonsense, pointless", "note": "ไร้ = without. สาระ = substance." },
-        { "thai": "ห่วยแตก", "translit": "hùai-tɛ̀ɛk", "english": "crap, rubbish", "note": "Rude-ish, among friends." },
+        { "thai": "ห่วยแตก", "translit": "hùai-tɛ̀ɛk", "english": "crap, rubbish", "note": "Rude-ish, among friends.", "tag": "Rude" },
         { "thai": "คุณพระช่วย", "translit": "khun-phrá chûai", "english": "good heavens!", "note": "Lit. \"may the sacred help\". Often just คุณพระ!" },
         { "thai": "ด้วยความยินดี", "translit": "dûai khwaam-yin-dii", "english": "with pleasure", "note": "A formal \"you're welcome\"." },
         { "thai": "ขอแสดงความยินดี", "translit": "khɔ̌ɔ sà-dɛɛng khwaam-yin-dii", "english": "congratulations", "note": "Formal. Among friends: ยินดีด้วย." },
@@ -79961,7 +79961,7 @@
         { "thai": "แฮะ", "translit": "hɛ́", "english": "huh, well (pondering / sheepish)", "note": "จริงแฮะ = huh, it's true." },
         { "thai": "เชียว", "translit": "chiao", "english": "really! (emphatic)", "note": "เก่งเชียว = wow, aren't you clever." },
         { "thai": "งะ", "translit": "ngá", "english": "(teen whine / surprise particle)", "note": "ไม่เอางะ = nooo, don't want to." },
-        { "thai": "ฟะ", "translit": "fá", "english": "huh?", "note": "Softer วะ, among friends. อะไรฟะ = what the heck?" },
+        { "thai": "ฟะ", "translit": "fá", "english": "huh?", "note": "Softer วะ, among friends. อะไรฟะ = what the heck?", "tag": "Rude" },
         { "thai": "เฟ้ย", "translit": "fə́əi", "english": "man! (softer emphatic)", "note": "Softer เว้ย." },
         { "thai": "วะ", "translit": "wá", "english": "(rude question particle, among mates)", "note": "ไปไหนวะ = where you going, man?" },
         { "thai": "ว่ะ", "translit": "wâ", "english": "(rude statement particle, among mates)", "note": "เบื่อว่ะ = so bored, man." },
@@ -81532,7 +81532,7 @@
       "group": "Slang",
       "name": "Internet Slang: Memes & Online Drama",
       "cards": [
-        { "thai": "ชาวเน็ต", "translit": "chaao-nét", "english": "netizens" },
+        { "thai": "ชาวเน็ต", "translit": "chaao-nét", "english": "netizens", "tag": false },
         { "thai": "ทัวร์ลง", "translit": "thua-long", "english": "getting piled on online (lit. the tour arrives)" },
         { "thai": "ชีเสิร์ฟ", "translit": "chii-sə̀əp", "english": "she served / nailed it" },
         { "thai": "ตัวแม่", "translit": "tua-mɛ̂ɛ", "english": "the queen / the best (lit. mother figure)" },
@@ -81692,7 +81692,7 @@
         { "thai": "ชาติหมา", "translit": "châat-mǎa", "english": "dog-born scum", "note": "Strong." },
         { "thai": "ระยำ", "translit": "rá-yam", "english": "vile / scumbag", "note": "Strong. ไอ้ระยำ. Ruled unlawful as an insult." },
         { "thai": "สารเลว", "translit": "sǎan-leeo", "english": "scoundrel / bastard", "note": "Strong. Dubbing's standard \"bastard\"." },
-        { "thai": "เลว", "translit": "leeo", "english": "evil / rotten", "note": "Medium." },
+        { "thai": "เลว", "translit": "leeo", "english": "evil / rotten", "note": "Medium.", "tag": false },
         { "thai": "สถุล", "translit": "sà-thǔn", "english": "low-class / vulgar", "note": "Strong (snobbish)." },
         { "thai": "ตลาดล่าง", "translit": "tà-làat-lâang", "english": "low-class (lit. bottom market)", "note": "Medium, snobbish." },
         { "thai": "ไพร่", "translit": "phrâi", "english": "peasant / commoner", "note": "Strong, classist. Revived as a political insult." },
@@ -81716,17 +81716,17 @@
         { "thai": "หมู", "translit": "mǔu", "english": "pig / fatso", "note": "Mild–medium. Also \"easy\": หมูๆ = a piece of cake." },
         { "thai": "ช้างน้ำ", "translit": "cháang-náam", "english": "fatso (lit. hippo)", "note": "Medium." },
         { "thai": "ไอ้อ้วน", "translit": "âi-ûan", "english": "fatso (to a man)", "note": "Medium." },
-        { "thai": "ขี้เหร่", "translit": "khîi-rèe", "english": "ugly", "note": "Mild." },
+        { "thai": "ขี้เหร่", "translit": "khîi-rèe", "english": "ugly", "note": "Mild.", "tag": false },
         { "thai": "หน้าตัวเมีย", "translit": "nâa-tua-mia", "english": "coward (lit. female-animal face)", "note": "Strong, sexist." },
-        { "thai": "ขี้ขลาด", "translit": "khîi-khlàat", "english": "coward", "note": "Mild–medium." },
-        { "thai": "ขี้เหนียว", "translit": "khîi-nǐao", "english": "stingy (lit. sticky)", "note": "Mild." },
-        { "thai": "ขี้เหล้า", "translit": "khîi-lâo", "english": "drunk / alcoholic", "note": "Medium." },
+        { "thai": "ขี้ขลาด", "translit": "khîi-khlàat", "english": "coward", "note": "Mild–medium.", "tag": false },
+        { "thai": "ขี้เหนียว", "translit": "khîi-nǐao", "english": "stingy (lit. sticky)", "note": "Mild.", "tag": false },
+        { "thai": "ขี้เหล้า", "translit": "khîi-lâo", "english": "drunk / alcoholic", "note": "Medium.", "tag": false },
         { "thai": "เสือก", "translit": "sʉ̀ak", "english": "to butt in (rude)", "note": "Strong. ไม่ต้องเสือก = mind your own fucking business." },
         { "thai": "สะเออะ", "translit": "sà-ə̀", "english": "to presume / stick your nose in", "note": "Medium." },
         { "thai": "กระจอก", "translit": "grà-jɔ̀ɔk", "english": "lame / small-time (lit. sparrow)", "note": "Mild." },
         { "thai": "ห่วย", "translit": "hùai", "english": "crap / useless", "note": "Mild." },
         { "thai": "ทุเรศ", "translit": "thú-rêet", "english": "disgusting / pathetic", "note": "Medium." },
-        { "thai": "โสโครก", "translit": "sǒo-khrôok", "english": "filthy", "note": "Medium." },
+        { "thai": "โสโครก", "translit": "sǒo-khrôok", "english": "filthy", "note": "Medium.", "tag": false },
         { "thai": "คางคกขึ้นวอ", "translit": "khaang-khók-khʉ̂n-wɔɔ", "english": "upstart (lit. toad on a palanquin)", "note": "Medium. A nobody who got rich and acts grand." },
         { "thai": "สลิ่ม", "translit": "sà-lìm", "english": "ultra-royalist (political insult)", "note": "Strong in politics. Lit. a coloured noodle dessert." },
         { "thai": "ไปตายซะ", "translit": "pai-taai-sá", "english": "go die", "note": "Strong." }
@@ -81751,8 +81751,8 @@
         { "thai": "ขี้", "translit": "khîi", "english": "shit", "note": "Medium. Also a prefix for habits: ขี้เกียจ = lazy." },
         { "thai": "ขี้แตก", "translit": "khîi-tɛ̀ɛk", "english": "to shit yourself", "note": "Strong." },
         { "thai": "เยี่ยว", "translit": "yîao", "english": "piss", "note": "Medium–strong. Everyday word: ฉี่; formal: ปัสสาวะ." },
-        { "thai": "ฉี่", "translit": "chìi", "english": "pee", "note": "Mild, everyday." },
-        { "thai": "ตด", "translit": "tòt", "english": "fart", "note": "Mild." }
+        { "thai": "ฉี่", "translit": "chìi", "english": "pee", "note": "Mild, everyday.", "tag": false },
+        { "thai": "ตด", "translit": "tòt", "english": "fart", "note": "Mild.", "tag": false }
       ]
     },
     {
@@ -81773,7 +81773,7 @@
         { "thai": "ได้กัน", "translit": "dâai-gan", "english": "to sleep together (lit. get each other)", "note": "Medium." },
         { "thai": "ปี้", "translit": "pîi", "english": "to screw", "note": "Strong, crude." },
         { "thai": "เสียว", "translit": "sǐao", "english": "tingly / thrilling (sexual or scary)", "note": "Mild–medium." },
-        { "thai": "ถุงยาง", "translit": "thǔng-yaang", "english": "condom", "note": "Neutral, everyday." },
+        { "thai": "ถุงยาง", "translit": "thǔng-yaang", "english": "condom", "note": "Neutral, everyday.", "tag": false },
         { "thai": "โป๊", "translit": "póo", "english": "nude / porn-ish", "note": "Mild." },
         { "thai": "หนังโป๊", "translit": "nǎng-póo", "english": "porn film", "note": "Mild." }
       ]
@@ -81852,11 +81852,11 @@
         { "thai": "เจองูเจอแขก ตีแขกก่อน", "translit": "jəə nguu jəə khɛ̀ɛk tii khɛ̀ɛk gɔ̀ɔn", "english": "meet a snake and an Indian, hit the Indian first", "note": "A well-known racist saying: trust the snake more. Its origin is unknown." },
         { "thai": "ฝรั่งมังค่า", "translit": "fà-ràng-mang-khâa", "english": "Westerners (old, teasing)", "note": "First the English who came from Bengal, then any Westerner." },
         { "thai": "ตาน้ำข้าว", "translit": "taa-náam-khâao", "english": "pale-eyed (lit. rice-water eyes)", "note": "Of Westerners' blue or grey eyes; describing more than insulting." },
-        { "thai": "ไทยมุง", "translit": "thai-mung", "english": "Thai rubberneckers", "note": "Thais mocking themselves: the crowd that gathers round any accident or fight." },
+        { "thai": "ไทยมุง", "translit": "thai-mung", "english": "Thai rubberneckers", "note": "Thais mocking themselves: the crowd that gathers round any accident or fight.", "tag": "Slang" },
         { "thai": "ดำปี๋", "translit": "dam-pǐi", "english": "pitch-black (of skin, blunt)", "note": "Rude about a person; Thai beauty prizes pale skin." },
         { "thai": "ผิวคล้ำ", "translit": "phǐu-khlám", "english": "dark skin", "note": "The plain, neutral word." },
         { "thai": "ผิวสองสี", "translit": "phǐu-sɔ̌ɔng-sǐi", "english": "light-brown skin", "note": "Lit. two-tone skin; the polite word for a tanned Thai complexion." },
-        { "thai": "ขาวอมชมพู", "translit": "khǎao-om-chom-phuu", "english": "fair with a pink glow (the beauty ideal)", "note": "The phrase of every skin-whitening advert." }
+        { "thai": "ขาวอมชมพู", "translit": "khǎao-om-chom-phuu", "english": "fair with a pink glow (the beauty ideal)", "note": "The phrase of every skin-whitening advert.", "tag": false }
       ]
     },
     {
@@ -81911,7 +81911,7 @@
         { "thai": "หุบปาก", "translit": "hùp-pàak", "english": "shut up! (lit. close your mouth)", "note": "Medium." },
         { "thai": "เงียบน่า", "translit": "ngîap-nâa", "english": "be quiet, you!", "note": "Mild." },
         { "thai": "ไปให้พ้น", "translit": "pai-hâi-phón", "english": "get lost / out of my sight", "note": "Medium." },
-        { "thai": "ออกไป", "translit": "ɔ̀ɔk-pai", "english": "get out!", "note": "Mild." },
+        { "thai": "ออกไป", "translit": "ɔ̀ɔk-pai", "english": "get out!", "note": "Mild.", "tag": false },
         { "thai": "อย่ามายุ่ง", "translit": "yàa-maa-yûng", "english": "stay out of it / back off", "note": "Mild–medium." },
         { "thai": "ช่างหัวแก", "translit": "châng-hǔa-gɛɛ", "english": "to hell with you", "note": "Medium." },
         { "thai": "ไม่ใช่เรื่องของแก", "translit": "mâi-châi-rʉ̂ang-khɔ̌ɔng-gɛɛ", "english": "none of your business", "note": "Medium." },
@@ -81926,8 +81926,8 @@
       "description": "Moaning about life, luck, work and mess, the edgy way. Each note says how rude.",
       "phrases": true,
       "cards": [
-        { "thai": "ชีวิตวนลูป", "translit": "chii-wít won lûup", "english": "same old grind, life on a loop", "note": "Mild slang: wake, work, home, sleep, repeat. The nearest to \"same shit, different day\".", "words": ["ชีวิต::life", "วน::to go round (in circles)", "ลูป::loop"] },
-        { "thai": "เช้าชามเย็นชาม", "translit": "cháao chaam yen chaam", "english": "clock-watching, half-hearted work", "note": "Mild. Lit. a bowl in the morning, a bowl in the evening: the stock jibe at civil servants.", "words": ["เช้า::morning", "ชาม::bowl", "เย็น::evening (4–6 pm) / cool", "ชาม::bowl"] },
+        { "thai": "ชีวิตวนลูป", "translit": "chii-wít won lûup", "english": "same old grind, life on a loop", "note": "Mild slang: wake, work, home, sleep, repeat. The nearest to \"same shit, different day\".", "words": ["ชีวิต::life", "วน::to go round (in circles)", "ลูป::loop"], "tag": "Slang" },
+        { "thai": "เช้าชามเย็นชาม", "translit": "cháao chaam yen chaam", "english": "clock-watching, half-hearted work", "note": "Mild. Lit. a bowl in the morning, a bowl in the evening: the stock jibe at civil servants.", "words": ["เช้า::morning", "ชาม::bowl", "เย็น::evening (4–6 pm) / cool", "ชาม::bowl"], "tag": false },
         { "thai": "ชีวิตบัดซบ", "translit": "chii-wít bàt-sóp", "english": "a damned, wretched life", "note": "Rude. Also a well-known song.", "words": ["ชีวิต::life", "บัดซบ::damned / goddamn"] },
         { "thai": "เรื่องขี้หมูขี้หมา", "translit": "rʉ̂ang khîi mǔu khîi mǎa", "english": "a petty little thing", "note": "Mild to rude. Lit. a pig-shit, dog-shit matter.", "words": ["เรื่อง::story / matter / about", "ขี้::shit", "หมู::pig", "ขี้::shit", "หมา::dog (casual)"] },
         { "thai": "เรื่องขี้ปะติ๋ว", "translit": "rʉ̂ang khîi-pà-tǐu", "english": "a trivial matter", "note": "Mild.", "words": ["เรื่อง::story / matter / about", "ขี้ปะติ๋ว::trivial, petty"] },
@@ -81935,10 +81935,10 @@
         { "thai": "หมาไม่แดก", "translit": "mǎa mâi dɛ̀ɛk", "english": "worthless garbage", "note": "Crude (แดก). Lit. even dogs won't eat it.", "words": ["หมา::dog (as an insult)", "ไม่::not / no", "แดก::to eat (rude)"] },
         { "thai": "ซวยซ้ำซวยซ้อน", "translit": "suai sám suai sɔ́ɔn", "english": "one bit of bad luck after another", "note": "Mild. When it rains, it pours. Politely: เคราะห์ซ้ำกรรมซัด.", "words": ["ซวย::shit luck / screwed", "ซ้ำ::again / to repeat", "ซวย::shit luck / screwed", "ซ้อน::to stack, overlap; to ride pillion"] },
         { "thai": "ดวงจู๋", "translit": "duang jǔu", "english": "out of luck, jinxed", "note": "Mild, jokey: จู๋ is shrivelled, and a small willy.", "words": ["ดวง::fate / horoscope", "จู๋::willy (childish)"] },
-        { "thai": "งานงอก", "translit": "ngaan ngɔ̂ɔk", "english": "trouble lands on you; more work sprouts", "note": "Mild office slang, like งานเข้า.", "words": ["งาน::work / job / event", "งอก::to sprout, grow"] },
-        { "thai": "ขี้เกียจตัวเป็นขน", "translit": "khîi-gìat tua pen khǒn", "english": "bone idle", "note": "Mild. Lit. so lazy you grow fur.", "words": ["ขี้เกียจ::lazy", "ตัว::body / self / (classifier for animals)", "เป็น::to be (identity / role)", "ขน::fur, animal hair"] },
+        { "thai": "งานงอก", "translit": "ngaan ngɔ̂ɔk", "english": "trouble lands on you; more work sprouts", "note": "Mild office slang, like งานเข้า.", "words": ["งาน::work / job / event", "งอก::to sprout, grow"], "tag": "Slang" },
+        { "thai": "ขี้เกียจตัวเป็นขน", "translit": "khîi-gìat tua pen khǒn", "english": "bone idle", "note": "Mild. Lit. so lazy you grow fur.", "words": ["ขี้เกียจ::lazy", "ตัว::body / self / (classifier for animals)", "เป็น::to be (identity / role)", "ขน::fur, animal hair"], "tag": false },
         { "thai": "ขี้แตกขี้แตน", "translit": "khîi tɛ̀ɛk khîi tɛɛn", "english": "in a mad panic; also, in fits of laughter", "note": "Mild. วิ่งหนีขี้แตกขี้แตน = flee in a panic; ขำขี้แตกขี้แตน = laugh fit to burst.", "words": ["ขี้::shit", "แตก::to break / smash", "ขี้::shit", "แตน::wasp"] },
-        { "thai": "เละเป็นโจ๊ก", "translit": "lé pen jóok", "english": "a total mess; thrashed", "note": "Not rude: headlines use it. Lit. mushy as rice porridge.", "words": ["เละ::mushy; a mess", "เป็น::to be (identity / role)", "โจ๊ก::rice porridge (congee)"] },
+        { "thai": "เละเป็นโจ๊ก", "translit": "lé pen jóok", "english": "a total mess; thrashed", "note": "Not rude: headlines use it. Lit. mushy as rice porridge.", "words": ["เละ::mushy; a mess", "เป็น::to be (identity / role)", "โจ๊ก::rice porridge (congee)"], "tag": false },
         { "thai": "ฉิบหายแล้ว", "translit": "chìp-hǎai lɛ́ɛo", "english": "we're screwed / oh shit", "note": "Rude. Also spelt ชิบหายแล้ว.", "words": ["ฉิบหาย::shit! / screwed (lit. utterly ruined)", "แล้ว::already / and then"] },
         { "thai": "กลัวจนขี้หดตดหาย", "translit": "glua jon khîi hòt tòt hǎai", "english": "scared shitless", "note": "Rude. Lit. so scared your shit shrinks and your farts vanish.", "words": ["กลัว::to be afraid / scared", "จน::until / poor", "ขี้::shit", "หด::to shrink", "ตด::fart", "หาย::to disappear / get better / be lost"] }
       ]
@@ -81956,12 +81956,12 @@
         { "thai": "สันดานเสีย", "translit": "sǎn-daan sǐa", "english": "rotten to the core", "note": "Rude. สันดาน is your nature, and said, it's always bad.", "words": ["สันดาน::(bad) nature, innate character", "เสีย::broken / spoiled / to lose"] },
         { "thai": "ไม่ใช่กงการอะไรของมึง", "translit": "mâi châi gong-gaan à-rai khɔ̌ɔng mʉng", "english": "none of your damn business", "note": "Rude (มึง). Commoner: ไม่ใช่เรื่องของมึง.", "words": ["ไม่::not / no", "ใช่::yes / that's right", "กงการ::business, concern", "อะไร::what", "ของ::of / belonging to", "มึง::you (rude)"] },
         { "thai": "อย่าเสือก", "translit": "yàa sʉ̀ak", "english": "mind your own damn business", "note": "Rude.", "words": ["อย่า::don't", "เสือก::to butt in (rude)"] },
-        { "thai": "หน้าหนา", "translit": "nâa nǎa", "english": "thick-skinned, shameless", "note": "Mild. Commoner: หน้าด้าน.", "words": ["หน้า::face / front", "หนา::thick"] },
-        { "thai": "ปากดี", "translit": "pàak dii", "english": "mouthy, cheeky", "note": "Mild, sarcastic: ปากดีนักนะ = got a big mouth, haven't you?", "words": ["ปาก::mouth", "ดี::good"] },
+        { "thai": "หน้าหนา", "translit": "nâa nǎa", "english": "thick-skinned, shameless", "note": "Mild. Commoner: หน้าด้าน.", "words": ["หน้า::face / front", "หนา::thick"], "tag": false },
+        { "thai": "ปากดี", "translit": "pàak dii", "english": "mouthy, cheeky", "note": "Mild, sarcastic: ปากดีนักนะ = got a big mouth, haven't you?", "words": ["ปาก::mouth", "ดี::good"], "tag": false },
         { "thai": "ปากไม่มีหูรูด", "translit": "pàak mâi mii hǔu-rûut", "english": "a blabbermouth, no filter", "note": "Mild. Lit. a mouth with no drawstring.", "words": ["ปาก::mouth", "ไม่::not / no", "มี::to have / there is", "หูรูด::drawstring; sphincter"] },
         { "thai": "ขี้ไม่ให้หมากิน", "translit": "khîi mâi hâi mǎa gin", "english": "tight-fisted, a total skinflint", "note": "Rude. Lit. wouldn't give his shit to a dog.", "words": ["ขี้::shit", "ไม่::not / no", "ให้::to give / let / for", "หมา::dog (casual)", "กิน::to eat"] },
         { "thai": "เหยียบขี้ไก่ไม่ฝ่อ", "translit": "yìap khîi gài mâi fɔ̀ɔ", "english": "useless, can't do the simplest thing", "note": "Mild to rude. Lit. can't flatten chicken shit by treading on it.", "words": ["เหยียบ::to step on / press (a pedal)", "ขี้::shit", "ไก่::chicken", "ไม่::not / no", "ฝ่อ::to shrivel, go flat"] },
-        { "thai": "รุมหมาหมู่", "translit": "rum mǎa-mùu", "english": "to gang up on someone", "note": "Mild. หมาหมู่ = a pack piling on one person.", "words": ["รุม::to gang up on, mob", "หมาหมู่::a pack ganging up on one"] },
+        { "thai": "รุมหมาหมู่", "translit": "rum mǎa-mùu", "english": "to gang up on someone", "note": "Mild. หมาหมู่ = a pack piling on one person.", "words": ["รุม::to gang up on, mob", "หมาหมู่::a pack ganging up on one"], "tag": false },
         { "thai": "ขี้แพ้", "translit": "khîi phɛ́ɛ", "english": "loser", "note": "Mild. ไอ้ขี้แพ้ to a man.", "words": ["ขี้::prone to (prefix for habits: lazy, stingy…)", "แพ้::to lose / be defeated"] }
       ]
     },
@@ -81988,6 +81988,7 @@
     },
     {
       "id": "swear-words-sayings",
+      "tag": false,
       "category": "Slang & Swearing",
       "group": "Swearing & Insults",
       "name": "Swearing: Words in Rude Sayings",
@@ -82199,7 +82200,7 @@
         { "thai": "ตาล่อ", "translit": "taa-lɔ̂ɔ", "english": "greedy", "note": "Central: โลภ." },
         { "thai": "หาจก", "translit": "hǎa-jòk", "english": "gluttonous", "note": "Central: ตะกละ." },
         { "thai": "ทำถ้าว", "translit": "tham-thâao", "english": "nosy / meddling", "note": "Central: ยุ่งเรื่องคนอื่น." },
-        { "thai": "สับปลับ", "translit": "sàp-plàp", "english": "two-faced (says one thing, then another)", "note": "Central: กลับกลอก." },
+        { "thai": "สับปลับ", "translit": "sàp-plàp", "english": "two-faced (says one thing, then another)", "note": "Central: กลับกลอก.", "tag": false },
         { "thai": "หกใส่", "translit": "hòk-sài", "english": "to slander / blame", "note": "Central: ใส่ร้าย." },
         { "thai": "หล้าปาก", "translit": "lâa-pàak", "english": "loose-tongued", "note": "Central: ปากไม่มีหูรูด." },
         { "thai": "เบล่อ", "translit": "blɔ̀ɔ", "english": "hopeless / useless", "note": "Central: ไม่เอาไหน. Also เมล่อ." },
@@ -82278,6 +82279,7 @@
     },
     {
       "id": "south-idiom-words",
+      "tag": false,
       "category": "Southern Thai",
       "name": "Southern: Words in the Idioms",
       "cards": [
@@ -82289,7 +82291,7 @@
         { "thai": "แล่น", "translit": "lɛ̂n", "english": "to run (Southern); to sail, speed along" },
         { "thai": "คุ้ย", "translit": "khúi", "english": "to dig about, rummage" },
         { "thai": "ขอน", "translit": "khɔ̌ɔn", "english": "log, fallen tree trunk" },
-        { "thai": "แข็บ", "translit": "khɛ̀p", "english": "khep, a stinging creature under logs (Southern)" },
+        { "thai": "แข็บ", "translit": "khɛ̀p", "english": "khep, a stinging creature under logs (Southern)", "tag": "Southern" },
         { "thai": "ควัด", "translit": "khwát", "english": "to throw, hurl (Southern)" },
         { "thai": "ด็อง", "translit": "dɔ̂ng", "english": "dong, a large basket (Southern)" },
         { "thai": "แยง", "translit": "yɛɛng", "english": "to poke into / (of light) shine in on", "note": "นอนหวันแยงโมง: sleep till the sun shines on your bottom." }
@@ -82398,13 +82400,13 @@
         { "thai": "ก้อย", "translit": "gɔ̂ɔi", "english": "raw minced-meat salad", "note": "Like laab, but raw." },
         { "thai": "ไก่ย่าง", "translit": "gài-yâang", "english": "grilled chicken" },
         { "thai": "ข้าวเหนียว", "translit": "khâao-nǐao", "english": "sticky rice", "note": "Eaten with your hand, rolled into a ball." },
-        { "thai": "กระติ๊บ", "translit": "grà-típ", "english": "sticky-rice basket" },
+        { "thai": "กระติ๊บ", "translit": "grà-típ", "english": "sticky-rice basket", "tag": false },
         { "thai": "ข้าวจี่", "translit": "khâao-jìi", "english": "grilled sticky rice (coated in egg)" },
         { "thai": "ซุปหน่อไม้", "translit": "súp nɔ̀ɔ-máai", "english": "bamboo-shoot salad", "words": ["ซุป::soup", "หน่อไม้::bamboo shoot"] },
         { "thai": "ต้มแซ่บ", "translit": "tôm sɛ̂ɛp", "english": "hot and sour soup", "words": ["ต้ม::to boil", "แซ่บ::delicious (and spicy)"] },
         { "thai": "หมอลำ", "translit": "mɔ̌ɔ-lam", "english": "mor lam (Isan folk)", "note": "Sung over the แคน." },
         { "thai": "บักหุ่ง", "translit": "bàk-hùng", "english": "papaya (Isan)" },
-        { "thai": "หน่อไม้", "translit": "nɔ̀ɔ-máai", "english": "bamboo shoot" }
+        { "thai": "หน่อไม้", "translit": "nɔ̀ɔ-máai", "english": "bamboo shoot", "tag": false }
       ]
     },
     {
@@ -82475,7 +82477,7 @@
       "cards": [
         { "thai": "ข้าวซอย", "translit": "khâao-sɔɔi", "english": "khao soi (northern curry noodles)" },
         { "thai": "ไส้อั่ว", "translit": "sâi-ùa", "english": "Northern herb sausage" },
-        { "thai": "แคบหมู", "translit": "khɛ̂ɛp-mǔu", "english": "pork crackling" },
+        { "thai": "แคบหมู", "translit": "khɛ̂ɛp-mǔu", "english": "pork crackling", "tag": false },
         { "thai": "น้ำพริกหนุ่ม", "translit": "nám-phrík nùm", "english": "green chilli dip", "words": ["น้ำพริก::chilli dip", "หนุ่ม::young man"] },
         { "thai": "น้ำพริกอ่อง", "translit": "nám-phrík ɔ̀ng", "english": "tomato and pork chilli dip", "words": ["น้ำพริก::chilli dip", "อ่อง::ong (the pork and tomato chilli dip)"] },
         { "thai": "แกงฮังเล", "translit": "gɛɛng hang-lee", "english": "hang le curry (pork, Burmese-style)", "words": ["แกง::curry", "ฮังเล::hang le (Burmese-style pork curry)"] },
@@ -85715,7 +85717,7 @@
         { "thai": "กำไร", "translit": "gam-rai", "english": "profit" },
         { "thai": "ขาดทุน", "translit": "khàat-thun", "english": "loss" },
         { "thai": "คัทลอส", "translit": "khát-lɔ́ɔt", "english": "to cut losses (stop-loss)" },
-        { "thai": "ติดดอย", "translit": "tìt-dɔɔi", "english": "to be a bag-holder (lit. stuck on the mountain)", "note": "Bought at the top and can't get out." },
+        { "thai": "ติดดอย", "translit": "tìt-dɔɔi", "english": "to be a bag-holder (lit. stuck on the mountain)", "note": "Bought at the top and can't get out.", "tag": "Slang" },
         { "thai": "ล้างพอร์ต", "translit": "láang-phɔ̂ɔt", "english": "to be wiped out (lit. wash the portfolio)" }
       ]
     },
@@ -89707,7 +89709,7 @@
         { "thai": "ผับ", "translit": "phàp", "english": "pub, bar (often with a band)" },
         { "thai": "แฟนคลับ", "translit": "fɛɛn-khláp", "english": "fan club" },
         { "thai": "ติ่ง", "translit": "tìng", "english": "superfan / stan (lit. a dangly bit)", "note": "Slang, lit. a little appendage; first used for K-pop fans." },
-        { "thai": "เมน", "translit": "meen", "english": "favourite member (bias)", "note": "Fandom slang, from \"main\"." },
+        { "thai": "เมน", "translit": "meen", "english": "favourite member (bias)", "note": "Fandom slang, from \"main\".", "tag": "Slang" },
         { "thai": "แท่งไฟ", "translit": "thɛ̂ng-fai", "english": "lightstick" },
         { "thai": "เมอร์ช", "translit": "mə̂ət", "english": "merch" },
         { "thai": "แฟนมีตติ้ง", "translit": "fɛɛn-mîit-tîng", "english": "fan meeting" },
@@ -90696,7 +90698,7 @@
         { "thai": "แกง", "translit": "gɛɛng", "english": "to prank / set up / stitch up (lit. curry)", "note": "โดนแกง = got set up. To kill is ฆ่าแกง." },
         { "thai": "ฆ่าแกง", "translit": "khâa-gɛɛng", "english": "to bump off" },
         { "thai": "อุ้ม", "translit": "ûm", "english": "to \"disappear\" someone (lit. carry off)", "note": "อุ้มหาย = enforced disappearance." },
-        { "thai": "ตบทรัพย์", "translit": "tòp-sáp", "english": "extortion (lit. slap the assets)" },
+        { "thai": "ตบทรัพย์", "translit": "tòp-sáp", "english": "extortion (lit. slap the assets)", "tag": false },
         { "thai": "จิ๊ก", "translit": "jík", "english": "to nick / pinch" },
         { "thai": "ไอ้โม่ง", "translit": "âi-mông", "english": "masked robber (lit. hood guy)" },
         { "thai": "แพะ", "translit": "phɛ́", "english": "fall guy / scapegoat (lit. goat)", "note": "จับแพะ = to arrest an innocent scapegoat." },
@@ -90704,8 +90706,8 @@
         { "thai": "หมาต๋า", "translit": "mǎa-tǎa", "english": "cops (offensive)", "note": "Offensive. Probably from Hokkien má-tâ, \"police\"." },
         { "thai": "กินข้าวแดง", "translit": "gin khâao-dɛɛng", "english": "to do time (lit. eat red rice)", "words": ["กิน::to eat", "ข้าวแดง::red rice"] },
         { "thai": "บัญชีหนังหมา", "translit": "ban-chii nǎng-mǎa", "english": "criminal record / blacklist (lit. dogskin ledger)", "words": ["บัญชี::account", "หนังหมา::dog skin"] },
-        { "thai": "ข้าวแดง", "translit": "khâao-dɛɛng", "english": "red rice" },
-        { "thai": "หนังหมา", "translit": "nǎng-mǎa", "english": "dog skin" }
+        { "thai": "ข้าวแดง", "translit": "khâao-dɛɛng", "english": "red rice", "tag": false },
+        { "thai": "หนังหมา", "translit": "nǎng-mǎa", "english": "dog skin", "tag": false }
       ]
     },
     {
@@ -90721,13 +90723,13 @@
         { "thai": "ก๊วน", "translit": "gúan", "english": "crew / gang" },
         { "thai": "พี่ใหญ่", "translit": "phîi-yài", "english": "the big boss (lit. big brother)" },
         { "thai": "วางมวย", "translit": "waang-muai", "english": "to start a brawl" },
-        { "thai": "ตีกัน", "translit": "tii-gan", "english": "to fight / brawl" },
+        { "thai": "ตีกัน", "translit": "tii-gan", "english": "to fight / brawl", "tag": false },
         { "thai": "ยกพวก", "translit": "yók-phûak", "english": "to bring a gang (for a fight)" },
         { "thai": "ใส่เดี่ยว", "translit": "sài-dìao", "english": "to go one-on-one" },
         { "thai": "เจาะยาง", "translit": "jɔ̀-yaang", "english": "to puncture a tyre / (slang) a dead-leg kick", "note": "Slang: a kick to the thigh that numbs the leg, in Muay Thai or a street fight." },
         { "thai": "ก๊อป", "translit": "gɔ́p", "english": "knock-off / counterfeit (from \"copy\")" },
         { "thai": "แหกตา", "translit": "hɛ̀ɛk-taa", "english": "to con (lit. pry open the eyes)" },
-        { "thai": "ศาลเตี้ย", "translit": "sǎan-tîa", "english": "kangaroo court (lit. short court)" },
+        { "thai": "ศาลเตี้ย", "translit": "sǎan-tîa", "english": "kangaroo court (lit. short court)", "tag": false },
         { "thai": "มือที่สาม", "translit": "mʉʉ-thîi-sǎam", "english": "a third hand (hidden instigator)", "note": "Also, very commonly, the third party in an affair." },
         { "thai": "เดินยา", "translit": "dəən-yaa", "english": "to run drugs" }
       ]

@@ -41,6 +41,7 @@ TOPIC_MAX = 25
 # reader splits phrases into words), so a story full of idioms runs past 50; the longer Core Words
 # stories (2026-10-11), eight full sentences each, reach about 80.
 STORY_MAX = 90
+USAGE_TAGS = {'Slang', 'Rude', 'Offensive', 'Southern', 'Isan', 'Northern'}  # app.js
 SECTION_LINKS = {'alphabet:consonants', 'alphabet:vowels', 'alphabet:symbols', 'tones:learn', 'tones:listen'}  # app.js
 OVER_MAX_OK = {'script-consonants-all'}
 
@@ -81,6 +82,11 @@ def audit(decks):
         # hours, this book). `suggest: false` on a phrase topic or card; `true` on a card brings one back.
         if 'suggest' in dk and (dk['suggest'] is not False or not dk.get('phrases')):
             errors['topic "suggest" not false, or not on a topic of phrases'].append(dk['name'])
+        # How the Dictionary marks a word (2026-12-16, app.js usageTags): its slang or regional topic's tag, unless the
+        # topic or card has its own: false for an ordinary word, or one of USAGE_TAGS.
+        for x in [dk] + dk['cards']:
+            if 'tag' in x and x['tag'] is not False and x['tag'] not in USAGE_TAGS:
+                errors['"tag" not false or one of USAGE_TAGS'].append(f"{dk['name']}: {x.get('thai', '')} {x['tag']!r}")
         for c in dk['cards']:
             if 'suggest' in c and (not isinstance(c['suggest'], bool) or not dk.get('phrases')):
                 errors['card "suggest" not true / false, or not in a topic of phrases'].append(f"{dk['name']}: {c['english']}")
@@ -109,7 +115,7 @@ def audit(decks):
         for k in ('thai', 'translit', 'english'):
             if not c.get(k):
                 errors['card missing a field'].append(f'{where} ({k})')
-        fields = {'thai', 'translit', 'english', 'note', 'say', 'partners', 'words', 'suggest'}
+        fields = {'thai', 'translit', 'english', 'note', 'say', 'partners', 'words', 'suggest', 'tag'}
         if set(c) - fields:
             errors['unknown card field'].append(f'{where} {set(c) - fields}')
         # A phrase's words (2026-10-10): card keys that exist somewhere and spell the phrase. Spaces don't

@@ -79,7 +79,8 @@ Edit stories with `tools/stories.py`. After changing cards or stories, run in or
 
 A topic holds at most 25 cards, and every word in a story needs a topic card. In a topic of
 phrases, a drill's fill-ins (6 am, two hours, this book) get `"suggest": false`, so Vocabulary
-doesn't offer them as phrases to learn. Commit only the new
+doesn't offer them as phrases to learn. A slang, rude or regional word is marked in the Dictionary from its
+topic; `"tag"` on a topic or card overrides it (`false`: an ordinary word there; or one of `USAGE_TAGS`). Commit only the new
 mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings are respelt in
 `spoken_text()` (tools/gen_audio.py); a new one goes there.
 
