@@ -12537,3 +12537,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   Mix-up: แพงกว่า, แพงขึ้น.
 - **I, you and they** (`who`): ผม, ฉัน, หนู, เรา, คุณ; family words (พี่, น้อง) as I and you; เขา, มัน, พวก; เอง,
   คนเดียว, กัน, ด้วยกัน. Mix-up: เอง, คนเดียว.
+- **Whose and which one** (`which`): ของ, counting, นี้, นั้น, ไหน, นี่, the ที่ of "the one that", หนึ่ง, เดียว, อีก, and
+  ที่ before a number. Mix-up: นี่, นี้.
