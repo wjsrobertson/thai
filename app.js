@@ -2737,17 +2737,32 @@ function showWordInTopic(key, deckId) {
 // fixed-position sheet shifts the page underneath, after which the sheet can stop scrolling.
 const TOUCH_SCREEN = window.matchMedia('(pointer: coarse)').matches;
 
-// With none focused but by a tap, a touch screen's field has the keyboard just while it has the
-// focus, and while it does the phone's tab bar goes, as an app's does under its keyboard (html.kb, mobile.css). iOS keeps the bar
+// While a field has a touch screen's keyboard up, the phone's tab bar goes, as an app's does under its keyboard (html.kb, mobile.css). iOS keeps the bar
 // at the foot of the page's full height, which the keyboard doesn't shrink, so the Dictionary's
 // results scrolled with the keyboard up showed it halfway up the screen (the user's screenshot,
 // 2026-10-19). What's sized to the bar (sizeCards, sizeWritePad) keeps its size meanwhile, and
 // the cards fit again when it's back.
+// Up is the keyboard taking its room, not just the focus (2026-12-16; the focus alone till then): Firefox's phone-sized
+// window has a touch screen and no keyboard, so a search there hid the bar and its ✕, which keeps the focus, left it
+// hidden (the user's report). So would a phone with a keyboard attached, or Android's put away by Back.
 const KEYBOARD_FIELDS = 'input[type=text], input[type=search], input[type=number], textarea';
-function syncKeyboardUp(field) {
-  const up = TOUCH_SCREEN && !!field?.matches?.(KEYBOARD_FIELDS);
-  // Type's box and a dialog's are held still instead (holdStill).
-  const closes = up && field !== els.typeBox && field !== els.confirmInput && field !== els.tyBox;
+const KEYBOARD_MIN_H = 150; // less than any phone's, more than a browser's own bars coming and going
+let keyboardField = null; // the field with the focus, on a touch screen
+let keyboardFrom = 0;     // the page's height when it came, for a browser that shrinks the page itself
+function keyboardShows() {
+  const vv = window.visualViewport;
+  if (!vv) return true; // no telling: by the focus
+  return Math.max(keyboardFrom, document.documentElement.clientHeight) - vv.height * vv.scale > KEYBOARD_MIN_H; // × scale: a pinch zoom isn't one
+}
+// On the focus coming or going, and on the visible part changing size (the keyboard, a moment after the focus).
+function syncKeyboardUp(to) {
+  const field = TOUCH_SCREEN && to?.matches?.(KEYBOARD_FIELDS) ? to : null;
+  if (field && !keyboardField) keyboardFrom = document.documentElement.clientHeight;
+  keyboardField = field;
+  // Type's box and a dialog's are held still instead (holdStill), laid out for the keyboard from the focus.
+  const held = field === els.typeBox || field === els.confirmInput || field === els.tyBox;
+  const up = !!field && (held || keyboardShows());
+  const closes = up && !held;
   document[closes ? 'addEventListener' : 'removeEventListener']('touchstart', dragStart, { passive: true });
   document[closes ? 'addEventListener' : 'removeEventListener']('touchmove', dragClosesKeyboard, { passive: false });
   if (up === document.documentElement.classList.contains('kb')) return;
@@ -20231,6 +20246,7 @@ function bindEvents() {
   window.visualViewport?.addEventListener('resize', () => {
     if (document.documentElement.classList.contains('type-kb')) fitTypeKeyboard();
     if (document.documentElement.classList.contains('dialog-kb')) fitDialogKeyboard();
+    if (keyboardField) syncKeyboardUp(keyboardField);
   });
   window.addEventListener('scroll', holdTop);
   window.visualViewport?.addEventListener('scroll', holdTop);

@@ -364,12 +364,17 @@ def checks(ws, size):
     # screenshot, 2026-10-19: the Dictionary's results scrolled, iOS showed it halfway up the screen).
     js(ws, 'document.activeElement.blur()'); time.sleep(0.3)  # Type's box, whose keyboard hides the bar too
     go(ws, 'dictionary', wait=1.0)
+    # iOS's keyboard shrinks only the visible part. Before it's up, the focus alone, the bar stays: a touch screen with no
+    # keyboard on it (Firefox's phone-sized window, the user's report, 2026-12-16).
     tap(ws, '#dict-search', wait=0.5)
+    bar_focus = js(ws, "getComputedStyle(document.querySelector('.tabs')).display")
+    js(ws, "Object.defineProperty(visualViewport, 'height', { configurable: true, get: () => innerHeight - 330 }); visualViewport.dispatchEvent(new Event('resize'))"); time.sleep(0.3)
     bar_up = js(ws, "getComputedStyle(document.querySelector('.tabs')).display")
-    js(ws, 'document.activeElement.blur()'); time.sleep(0.3)
+    js(ws, 'document.activeElement.blur(); delete visualViewport.height'); time.sleep(0.3)
     bar_down = js(ws, "getComputedStyle(document.querySelector('.tabs')).display")
     C("A field's keyboard up (the Dictionary's search): the tab bar hidden, and back when it goes",
       bar_up == 'none' and bar_down not in (None, 'none'), f'up: {bar_up}, gone: {bar_down}')
+    C("The same field with the focus and no keyboard: the tab bar stays", bar_focus not in (None, 'none'), f'{bar_focus}')
     ws.call('Emulation.setTouchEmulationEnabled', enabled=False)
     js(ws, 'location.reload()'); time.sleep(1.8)
     go(ws, 'words', wait=1.5)

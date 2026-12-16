@@ -7387,6 +7387,7 @@ height and comes into view part way up as the page scrolls.
   under its keyboard, and sets `--tabbar-h` to 0, so the page's room for it, the toasts and the
   sheets that end above it (Settings, the word dialog) reach the foot. Focus stands for the keyboard
   because on a touch screen no field is focused but by a tap (`TOUCH_SCREEN`).
+  *(Not since 2026-12-16: the keyboard's own room is measured. See "The tab bar stays when there's no keyboard".)*
 - **What's sized to the bar keeps its size** while it's hidden (`sizeCards`, `sizeWritePad`), and the
   cards fit again when it's back. Type's own keyboard layout (`html.type-kb`, below) is set too and
   sizes the card to the keyboard as before.
@@ -12820,3 +12821,17 @@ and make a little x icon inside the search to clear it … for all search boxes 
 - **The Dictionary's "✕ Clear search" went;** the row under the box keeps "12 matches", and ‹ All letters on a letter. Its
   results go to the top at each change of the search, since the box is pinned and can be used from far down.
 - Headless: learnthai-shots-out/clr.py.
+
+## The tab bar stays when there's no keyboard (2026-12-16)
+
+The user, in Firefox on a computer at phone width: a search in Settings hid the main menu, and the ✕ didn't bring it back;
+"the menu should never have been hidden in the first place", and "same for dictionary".
+
+- **The cause:** `syncKeyboardUp` took the focus on a touch screen for the keyboard, and that window has touch and no
+  keyboard. The ✕ keeps the focus, so the bar stayed hidden. A phone with a keyboard attached would do the same.
+- **Now `html.kb` is set only while the keyboard takes its room** (`keyboardShows`): 150 px or more between the page's height
+  and the visible part's, or the height the page had at the focus (a browser that shrinks the page itself). Read again as the
+  visible part changes size. On a phone the bar goes a moment later than it did, behind the rising keyboard.
+- The drag that closes the keyboard goes with it, so with no keyboard a drag scrolls as usual.
+- **Type's, Typing's and a dialog's boxes still go by the focus:** they're laid out for the keyboard before it comes.
+- Headless: learnthai-shots-out/kb.py, both kinds of keyboard faked; check_layout.py has both cases (not run).
