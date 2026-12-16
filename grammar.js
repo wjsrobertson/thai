@@ -543,7 +543,7 @@ export const CHAPTERS = [
     ],
   },
   {
-    id: 'compare', name: 'Comparing', about: 'Bigger, biggest, as big, the same, like, more and more',
+    id: 'compare', name: 'Comparing', about: 'Bigger, biggest, the same, like, more and more',
     say: ['แพง|กว่า', 'แพง|ที่สุด', 'แพง|ขึ้น', 'ช้า|ลง', 'มาก|ดี', 'ไป|ดีกว่า', 'สูง|เท่ากัน', 'ไม่|เหมือนกัน'],
     frames: [
       { id: 'er', ask: 'more …, …-er than', pat: 'word + กว่า', tl: 'gwàa', ex: 'พี่ชายสูงกว่าผม', mix: ['est', 'getting'] },
@@ -675,7 +675,7 @@ export const CHAPTERS = [
       ['มัน|อยู่|ใต้|เตียง', 'it', 'มัน', ['เขา', 'คุณ', 'พวกเรา'], 'It: มัน.'],
       ['ผู้ชนะ|ปีนี้|คือ|พวกเรา', 'rao', 'พวกเรา', ['พวกเขา', 'คุณ', 'มัน'], 'Us, as a group: พวกเรา. It doesn’t change from “we”.', { alts: ['ปีนี้|ผู้ชนะ|คือ|พวกเรา'] }],
       ['ยาย|ทำ|น้ำจิ้ม|เอง', 'self', 'เอง', ['คนเดียว', 'กัน', 'ด้วยกัน'], 'Nobody made it for her: เอง.', { alts: ['น้ำจิ้ม|ยาย|ทำ|เอง'] }],
-      ['ชิ้นส่วน|ทุก|ชิ้น|เขา|ทำ|เอง', 'self', 'เอง', ['ด้วยกัน', 'คนเดียว', 'กัน'], 'His own work: เอง.', { alts: ['เขา|ทำ|เอง|ทุก|ชิ้น|ชิ้นส่วน', 'เขา|ทำ|ชิ้นส่วน|ทุก|ชิ้น|เอง'] }],
+      ['ชิ้นส่วน|ทุก|ชิ้น|เขา|ทำ|เอง', 'self', 'เอง', ['ด้วยกัน', 'คนเดียว', 'กัน'], 'His own work: เอง.', { alts: ['เขา|ทำ|ชิ้นส่วน|ทุก|ชิ้น|เอง'] }],
       ['ฉัน|ไป|เที่ยว|ญี่ปุ่น|คนเดียว', 'alone', 'คนเดียว', ['กัน', 'ด้วยกัน', 'พวกเรา'], 'With nobody: คนเดียว.'],
       ['คืน|นี้|ร้องไห้|คนเดียว', 'alone', 'คนเดียว', ['กัน', 'ด้วยกัน', 'พวกเรา'], 'Alone: คนเดียว.', { alts: ['ร้องไห้|คนเดียว|คืน|นี้'] }],
       ['สอง|แก๊ง|ทะเลาะ|กัน', 'eachother', 'กัน', ['เอง', 'คนเดียว', 'มัน'], 'It takes two: กัน.'],
@@ -720,13 +720,13 @@ export const CHAPTERS = [
         tips: [['An English habit to drop', 'สองรถ isn’t “two cars”. The number goes after the car and needs คัน: รถสองคัน.', 'habit']] },
       { id: 'this', title: 'นี้, นั้น and ไหน', frames: ['this', 'thatone', 'whichone'],
         text: ['This, that and which go last, after the classifier. In easy talk the classifier often drops: รถนี้. If the thing is clear, drop the thing instead: ตัวไหน, which one?'],
-        ex: ['หนังสือเล่มนี้', 'รถคันนั้น', 'เสื้อตัวไหน', 'วันนี้ใส่ตัวไหนดี'], mark: ['นี้', 'นั้น', 'ไหน'] },
+        ex: ['หนังสือเล่มนี้', 'รถคันนั้น', 'เสื้อตัวไหน'], mark: ['นี้', 'นั้น', 'ไหน'] },
       { id: 'here', title: 'นี่: this is …', frames: ['here'],
         text: ['นี่ and นั่น stand on their own, for “this” and “that” as the whole subject. Hand someone something and say นี่.'],
         ex: ['นี่คีย์การ์ดค่ะ', 'นี่คือเสือ', 'นี่อะไร'], mark: ['นี่'] },
       { id: 'that', title: 'ที่: who, which, that', frames: ['that'],
         text: ['ที่ hangs a whole description on a noun: the shop that I like, people who study well. It’s the same word for people and things. In careful writing, ซึ่ง adds an aside: “…, which is”.'],
-        ex: ['ร้านที่ชอบปิด', 'ครูชอบคนที่ซื่อสัตย์และสุภาพ', 'เธอเลือกเพลงที่เศร้าที่สุด', 'ของที่ซื้อมาใช้ไม่ได้'], mark: ['ที่'],
+        ex: ['ร้านที่ชอบปิด', 'ครูชอบคนที่ซื่อสัตย์และสุภาพ', 'คนที่เรียนเก่งได้ใบประกาศ', 'ของที่ซื้อมาใช้ไม่ได้'], mark: ['ที่'],
         tips: [['An English habit to drop', 'English can skip it: “the song I like”. Thai keeps it: เพลงที่ฉันชอบ.', 'habit']] },
       { id: 'one', title: 'One, only one, one more', frames: ['a', 'only', 'another'],
         text: ['หนึ่ง after the classifier is “a”, for bringing something into a story. เดียว there is “just one”. อีก goes before the classifier for “one more”, or “the other”.'],
@@ -851,7 +851,7 @@ export const CHAPTERS = [
     ],
   },
   {
-    id: 'chain', name: 'Verbs in a row', about: 'Go and buy, bring, take, put away, finish, can’t sleep',
+    id: 'chain', name: 'Verbs in a row', about: 'Go and buy, bring, take, finish, can’t find',
     say: ['ไป|ซื้อ', 'โทร|ไป', 'โทร|มา', 'เอา|ไป', 'เอา|มา', 'หา|ไม่|เจอ', 'อ่าน|ไม่|ออก', 'ฟัง|ไม่|ทัน', 'กิน|เสร็จ', 'กิน|ไป|คุย|ไป', 'เก็บ|ไว้', 'พา|แม่|ไป', 'ไม่|หา|เจอ'],
     frames: [
       { id: 'go', ask: 'go and …, go to … (do it)', pat: 'ไป + verb', tl: 'pai', ex: 'ไปซื้อแอร์ใหม่', mix: ['come', 'away'] },
@@ -1025,7 +1025,7 @@ export const CHAPTERS = [
     ],
   },
   {
-    id: 'give', name: 'Make, let and get done', about: 'ให้ in all its jobs; made me; got bitten, was chosen',
+    id: 'give', name: 'Make, let and get done', about: 'ให้ in all its jobs; made me; got bitten',
     say: ['ไม่|ให้', 'ไม่|ให้|ไป', 'บอก|ให้|ไป', 'บอก|ว่า|ไป', 'โดน|หมา|กัด', 'ถูก|จับ', 'อยาก|ให้|ไป', 'ทำให้|เสียใจ'],
     frames: [
       { id: 'give', ask: 'give … (a thing)', pat: 'ให้ + thing', tl: 'hâi', ex: 'หมอให้ยา', mix: ['for', 'have'] },
@@ -1183,7 +1183,7 @@ export const CHAPTERS = [
     ],
   },
   {
-    id: 'words', name: 'Making words', about: 'ความ, การ, น่า, ขี้, นัก, doubling with ๆ, spoken short forms',
+    id: 'words', name: 'Making words', about: 'ความ, การ, น่า, ขี้, นัก, ๆ, spoken spellings',
     say: ['รัก', 'กิน|รึยัง'],
     frames: [
       { id: 'khwaam', ask: '-ness, the idea or feeling', pat: 'ความ + feeling or quality', tl: 'khwaam', ex: 'ความรู้สำคัญมาก', mix: ['gaan', 'naa'] },
@@ -1220,7 +1220,7 @@ export const CHAPTERS = [
       { id: 'short', title: 'As people really say it', frames: ['mai', 'yang', 'ngai', 'kao'],
         text: ['Some words are worn down by use, and messages are spelt the way they sound. You’ll read and hear these all day. In anything formal, go back to the full spelling.'],
         ex: ['ไปกินด้วยกันมั้ย', 'การบ้านเสร็จรึยัง', 'ออกเสียงยังไง', 'เค้าทำงานไร'], mark: ['มั้ย', 'รึยัง', 'ยังไง', 'เค้า', 'ไร'] },
-      { id: 'mixup', title: 'Mix-up: ความรัก or น่ารัก?', text: ['One root, three words. The beginning tells you which.'],
+      { id: 'mixup', title: 'Mix-up: ความรัก or น่ารัก?', text: ['One root, two words. The beginning tells you which.'],
         pair: [['ความรัก', 'khwaam-rák', 'love (the feeling)'], ['น่ารัก', 'nâa-rák', 'cute, lovable']], mark: ['ความ', 'น่า'] },
     ],
     lines: [

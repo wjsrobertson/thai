@@ -12478,7 +12478,7 @@ the old topics for now, we can clean up later"; the chapters are ours to choose.
   line once it's right, and waits. Answers count in the day's log as `gq`/`gqok` (the streak, the week's totals, and a
   Grammar row under Progress → Practice): a day's counters merge by themselves, so no backup change.
 - **Colour:** only the accent marks grammar words. Green and red are right and wrong, and the tones have the rest.
-- **Chapters planned (15), these two built:** Sentence building; Saying no ✓; Asking questions (and question
+- **Chapters planned (15), these two built first** (the rest the same day, under "the other thirteen chapters"): Sentence building; Saying no ✓; Asking questions (and question
   words as any and no one: อะไรก็ได้, ไม่มีใคร); Past, present and future ✓; Can, must, want; Describing things (and amounts:
   ทุก, แต่ละ, บาง, ทั้ง); Comparing; I, you and they; Whose and which one (ของ, นี้, ที่); Where and when; Verbs in a row (ไป, มา,
   ให้, ไว้); Joining sentences; Passive and causing (ถูก, โดน, ทำให้); Polite and softening words; Saying it well (ๆ, short
@@ -12551,3 +12551,7 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   ด้วย, กรุณา, เชิญ. Mix-up: ช่วยดู, ขอดู.
 - **Making words** (`words`): ความ, การ, น่า, ขี้, นัก, ช่าง, ๆ, and the spoken spellings มั้ย, รึยัง, ยังไง, เค้า.
   Mix-up: ความรัก, น่ารัก.
+- Headless (learnthai-shots-out/grammar_all_probe.py: every section, card back and question of all 15, at 390x664,
+  390x844 and 1280x800): all fit, but for the 2 px Put in order line noted above; the menu's last chapter can be
+  reached and tapped. At 390x664 with the largest text the card backs fit, and the Quiz scrolls in every chapter (a few
+  px, up to about 80).
