@@ -12846,3 +12846,14 @@ was Which tone. Only where no choice is saved (`toneQuizMode`); a choice made is
 The user's screenshot: "+145 on 29 Nov" ran off the left of the screen, its + cut off. It always sat left of the jump it names,
 and the jump was the chart's second day. With no room on the left it goes right of the jump, under the line (progressGrowth).
 Headless: learnthai-shots-out/grow.py, the jump on day 2, 8 and 15 of 19.
+
+## Less room over the page switch (2026-12-16)
+
+The user, with an iPhone screenshot: "is there too much padding at the top of our app? … I know we had to do some stuff for the
+fading issue, but maybe we don't need so much padding". Measured on it (390 wide): the clock ends at 32, the status bar's
+area at 47, the icons start at 59. The 15 are iOS's; the 12 were ours: 4 over the row, and the icon centred in 57.
+
+- **The 4 went, and the row is 53,** so the icons start 6 under the status bar and every page with a switch gains 8
+  (`--pinned-h` 54; what's pinned under it follows).
+- **The fade's fix is as it was:** `.top-strip` sits behind the row and took no room. The row is still solid and sticky at the top.
+- Headless: learnthai-shots-out/top.py. **To check on the iPhone:** that the fade hasn't come back over the icons.

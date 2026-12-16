@@ -35,7 +35,7 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 body { padding-top: env(safe-area-inset-top, 0px); }
 
 :root { --tabbar-h: 56px; } /* without the home-indicator strip */
-:root { --pinned-h: 62px; } /* the pinned page switch: 4 + 57 + its line (76 while it was boxed, till 2026-12-16) */
+:root { --pinned-h: 54px; } /* the pinned page switch: 53 + its line (4 + 57 + its line for a day; 76 while it was boxed, till 2026-12-16) */
 .tabs {
   position: fixed;
   left: 0;
@@ -153,11 +153,13 @@ html.kb .tabs { display: none; }
    menu", after a boxed row, then an underline that was "too distracting"): no box, the page you're on told by
    its colour (E-ink: inverted, as its tab), icons 24 as the tabs', names 14, a hairline across the screen. The
    boxed switches left are choices within a page. The 12 under it is outside the row, so it scrolls away. */
-:is(.section-bar, .dict-top, .time-top) { padding-top: 4px; }
+/* Nothing over it, and 53 tall, not the tab bar's 57 (2026-12-16, the user: "too much padding at the top of our app?"):
+   an iPhone's status bar already leaves 15 under its clock. The strip behind (.top-strip) needs no room of its own. */
+:is(.section-bar, .dict-top, .time-top) { padding-top: 0; }
 :is(.section-bar, .time-top) { padding-bottom: 0; }
 .section-bar { display: flex; margin-bottom: 12px; }
 .stage .segmented.page-switch { flex: 1 1 auto; max-width: none; gap: 0; margin: 0 -12px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
-.stage .page-switch .seg-btn { flex: 1 1 0; min-width: 0; gap: 3px; height: 57px; padding: 0 4px; white-space: nowrap; }
+.stage .page-switch .seg-btn { flex: 1 1 0; min-width: 0; gap: 3px; height: 53px; padding: 0 4px; white-space: nowrap; }
 .page-switch .seg-btn[aria-checked="true"] { background: none; font-weight: inherit; }
 .page-switch .seg-icon.seg-icon { width: 24px; height: 24px; }
 .page-switch .seg-icon.seg-glyph { font-size: 22px; line-height: 24px; } /* the Dictionary's ก and A */
