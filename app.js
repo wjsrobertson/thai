@@ -13525,8 +13525,10 @@ function paintGrammarSwitch() {
   els.stage.dataset.grammarPage = page; // Explore has no chapter: its button goes (styles.css)
   els.grammarPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.grammarPage === page)));
 }
+let grammarLearnAt = null; // where Learn was left for another page: back to it, not to its top (2026-12-16)
 function goGrammarPage(page) {
   toggleGrammarMenu(false);
+  if (page !== 'learn' && state.view === 'grammar' && grammarPageShown() === 'learn') grammarLearnAt = { chapter: grammarChapter().id, y: window.scrollY };
   setPreferences({ grammarPage: page });
   clearTimeout(grammarTimer);
   if (page === 'cards') {
@@ -13537,7 +13539,7 @@ function goGrammarPage(page) {
     renderGrammar();
   }
   paintGrammarSwitch();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, page === 'learn' && grammarLearnAt?.chapter === grammarChapter().id ? grammarLearnAt.y : 0);
 }
 function setGrammarChapter(id) {
   toggleGrammarMenu(false);
@@ -13633,19 +13635,22 @@ function grammarThai(tag, className, th, marks = []) {
   return el;
 }
 const grammarSpeaker = (say, title = 'Hear it') => { const b = popEl('button', 'row-speak reader-play gr-play'); b.type = 'button'; b.dataset.say = say; b.title = title; b.setAttribute('aria-label', title); b.append(speakerIcon()); b.classList.toggle('playing', sayingNow(say)); b.addEventListener('click', () => speakerPress(b, say)); return b; };
-// An example, a row: ▶ says it, and a tap on its words opens the card's dialog (as a list's row does) or the
-// story it's from; one that's neither (the Mix-up's) says it too.
-function grammarRow({ thai, say, translit, english, card, story }, marks) {
+// An example, a row: a tap anywhere on it says it. (Its words opened the card's dialog, or the story it's from, for
+// a few hours: a jump away from the section, see renderGrammarLearn.)
+function grammarRow({ thai, say, translit, english }, marks) {
   const row = popEl('div', 'gr-ex');
-  const text = Object.assign(popEl('button', 'gr-ex-text'), { type: 'button', title: card ? 'Details' : story ? `From the story ${story.name}` : 'Hear it' });
+  const text = Object.assign(popEl('button', 'gr-ex-text'), { type: 'button', title: 'Hear it' });
   text.append(grammarThai('span', 'gr-ex-th', thai, marks), popEl('span', 'gr-ex-tr', translit), popEl('span', 'gr-ex-en', grammarEnglish(english)));
-  text.addEventListener('click', () => (card ? showWordPop(text, card) : story ? showStoryPop(text, story) : speakerPress(row.lastChild, say)));
+  text.addEventListener('click', () => speakerPress(row.lastChild, say));
   row.append(text, grammarSpeaker(say));
   return row;
 }
 
 // ---- Learn ----
-// The chapter as numbered sections, one open at a time (buildLesson, as Tones' and Time's Learn).
+// The chapter as numbered sections, one open at a time (buildLesson, as Tones' and Time's Learn). Each is complete
+// where it is (2026-12-16, the user: "I dont' like all the jumping around… each section should be self contained,
+// with links at the end maybe into learing aids"): nothing in one moves the page or opens another; the ways on to
+// Explore, Cards and Quiz are its last row. The first section's patterns were links to their sections till then.
 function renderGrammarLearn() {
   const ch = grammarChapter();
   const box = els.grammarLearn;
@@ -13654,14 +13659,22 @@ function renderGrammarLearn() {
   const frameOf = (id) => ch.frames.find((f) => f.id === id);
   const sections = ch.sections.map((s) => {
     const body = (s.text || []).map(lessonText);
-    if (s.map) { // every pattern of the chapter: a row opens its section
+    if (s.map) { // every pattern of the chapter: a row opens its example under it, in place, and says it
       const map = popEl('div', 'gr-map');
-      map.append(...ch.frames.map((f) => {
-        const b = Object.assign(popEl('button', 'gr-map-row'), { type: 'button' });
-        b.append(popEl('span', 'gr-map-en', f.ask), grammarPattern(f.pat, 'span'));
-        const at = ch.sections.find((x) => x.frames?.includes(f.id)).id;
-        b.addEventListener('click', () => document.getElementById(`${box.id}-${at}`).click());
-        return b;
+      map.append(...ch.frames.map((f, i) => {
+        const row = popEl('div', 'gr-map-row');
+        const ex = grammarRow(grammarExample(f.ex), f.pat.split(' + ').filter((t) => /[\u0E00-\u0E7F]/.test(t)));
+        const b = Object.assign(popEl('button', 'gr-map-head'), { type: 'button' });
+        b.append(popEl('span', 'gr-map-en', f.ask), grammarPattern(f.pat, 'span'), Object.assign(popEl('span', 'gr-map-go', '›'), { ariaHidden: 'true' }));
+        const set = (on) => { ex.hidden = !on; b.setAttribute('aria-expanded', String(on)); };
+        set(!i); // the first open, to show what a row does
+        b.addEventListener('click', () => { // the others stay as they are, so nothing above it moves
+          set(ex.hidden);
+          stopAudio();
+          if (!ex.hidden) speak(ex.lastChild.dataset.say);
+        });
+        row.append(b, ex);
+        return row;
       }));
       body.push(map);
     }
@@ -13682,7 +13695,10 @@ function renderGrammarLearn() {
       tip.append(popEl('b', '', head), noteText(popEl('p'), text));
       body.push(tip);
     }
-    if (s.explore) body.push(lessonRow(lessonPractise('Try it in Explore', () => { Object.assign(state.grammarSay, { way: s.explore[0], mood: s.explore[1] }); goGrammarPage('explore'); })));
+    const aids = lessonRow(...(s.explore ? [lessonPractise('Explore', () => { Object.assign(state.grammarSay, { way: s.explore[0], mood: s.explore[1] }); goGrammarPage('explore'); })] : []),
+      lessonPractise('Cards', () => goGrammarPage('cards')), lessonPractise('Quiz', () => goGrammarPage('quiz')));
+    aids.classList.add('gr-aids');
+    body.push(popEl('p', 'tones-sub gr-aids-head', 'Practise this chapter'), aids);
     return [s.id, s.title, body];
   });
   buildLesson(box, sections, `grammarOpen_${ch.id}`, 'which');

@@ -48,7 +48,7 @@ export const CHAPTERS = [
       { id: 'like', ask: 'likes …-ing', pat: 'ชอบ + verb', tl: 'chɔ̂ɔp', ex: 'พ่อชอบปลูกต้นไม้', mix: ['have', 'is'] },
     ],
     sections: [
-      { id: 'which', title: 'Which “is”?', text: ['English “is” does several jobs, and Thai gives each its own word. With a describing word, it uses none at all.'], map: true },
+      { id: 'which', title: 'Which “is”?', text: ['English “is” does several jobs, and Thai gives each its own word. With a describing word, it uses none at all: แดดร้อนมาก is “the sun’s very hot”.'], map: true },
       { id: 'svo', explore: ['plain', 'yes'], title: 'Who, verb, thing',
         text: ['The plain order is the same as English: who, then the verb, then the thing. Nothing changes its ending. There’s no “the” or “a”, and one cat or ten is แมว.'],
         ex: ['แมวชอบกล่อง', 'หมอให้ยา', 'แมลงกินใบไม้'] },

@@ -12658,3 +12658,18 @@ style as the main menu".
 - Headless (submenu_probe.py): every page of all eleven sections at 390x664 (Medium, Largest), 390x844 E-ink and
   1280x800: names fit, nothing sideways, the row in one place. `check_layout.py`'s three checks of this row are updated
   but not run.
+
+## Grammar → Learn: each section complete where it is (2026-12-16)
+
+The user: "I dont' like all the jumping around... e.g. Building a sentence/Which "is"? - if I click on the hluglighted
+words I jump down to another section... this is bad UI. each section should be self contained, with links at the end
+maybe into learing aids".
+
+- **The first section's table:** a row opens its pattern's example under it, in place, and says it; the first is open
+  from the start. The rest stay as they are, so nothing above the tap moves. The rows were links to their sections.
+  Every example shown at once was tried: up to 2,800 px before section 2 (Joining sentences); now 1,116.
+- **An example only says itself.** Its words used to open the card's dialog, or the story it's from.
+- **Every section ends with "Practise this chapter":** Cards and Quiz, and Explore where the section has a sentence
+  there. Coming back to Learn lands where you left it (`grammarLearnAt`), not at its top.
+- Headless (gl_new.py): everything tappable in all 144 sections of the 15 chapters tapped, at 390x664 (Largest), 390x844
+  (dark, E-ink) and 1280x800: nothing moves, no dialog opens, each link and the way back land right.
