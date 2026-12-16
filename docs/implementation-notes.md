@@ -12529,3 +12529,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   on.
 - **Asking questions** (`ask`): ไหม, ใช่ไหม, หรือเปล่า, หรือยัง, เหรอ; the question words, staying where the answer
   goes; answering with the verb; อะไร and ใคร as anything, nothing and no one.
+- **Can, must and want** (`can`): the three cans after the verb (ได้, เป็น, ไหว), ได้ before it (got to), ต้อง,
+  ควร, อาจจะ, น่าจะ, อยาก and อยากได้, ลอง … ดู. Mix-up: ได้ไป, ไปได้.

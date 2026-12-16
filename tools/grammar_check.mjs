@@ -31,7 +31,8 @@ const spelt = (where, th, tl) => {
   const all = parts.reduce((out, p) => out.flatMap((a) => p.map((b) => a + b)), ['']);
   if (!all.includes(want)) bad(where, `"${tl}" isn't the cards' "${all[0]}"`);
 };
-const sayable = (where, th) => { if (!recorded[th] && !(G.SAY[th] || []).length) bad(where, `nothing to say it with: ${th}`); };
+const used = new Set();
+const sayable = (where, th) => { used.add(th); if (!recorded[th] && !(G.SAY[th] || []).length) bad(where, `nothing to say it with: ${th}`); };
 for (const [th, parts] of Object.entries(G.SAY)) { if (parts.join('') !== th) bad('SAY', `${th} isn't ${parts.join(' + ')}`); parts.forEach((p) => recorded[p] || bad('SAY', `no recording: ${p}`)); }
 for (const [th, en] of Object.entries(G.CARD)) if (!decks.some((d) => d.cards.some((x) => x.thai === th && x.english === en))) bad('CARD', `no card ${th}: ${en}`);
 for (const w of Object.keys(G.WORDS)) if (!recorded[w]) bad('WORDS', `no recording: ${w}`);
@@ -83,6 +84,7 @@ for (const ch of G.CHAPTERS) {
     if (!frames.has(point)) bad(at, `no frame ${point}`); if (wrong.length !== 3) bad(at, 'needs three wrong answers'); distinct(at, [right, ...wrong]);
   }
 }
+for (const th of Object.keys(G.SAY)) if (!used.has(th)) bad(`say ${th}`, 'said nowhere');
 let said = 0;
 for (const way of Object.keys(G.WAYS)) for (const [mood] of G.MOODS) for (let w = 0; w < G.WHO.length; w++) for (let a = 0; a < G.ACTS.length; a++) {
   if (mood === 'ask' && !w) continue;
