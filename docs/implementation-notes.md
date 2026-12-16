@@ -12877,3 +12877,28 @@ letters, and a Learn page).
 - อัว's and อว's notes give พวก (group) before a final, not นวล, which few learners meet.
 - Headless: learnthai-shots-out/ap.py (every tile; dark, light at the largest text, E-ink, 1280 wide) and apout.py (✕, Escape and the
   backdrop from the dialog and the word, back to the grid with the panel up). check_layout.py's Letters checks rewritten for it (not run).
+
+## Your own lists of letters (2026-12-16)
+
+The user of the Alphabet: "There is no way to make custom lists, as per words/phrases". (On 2026-11-30 they had chosen ready-made
+parts over lists of your own; this is the change of mind.)
+
+- **A list** is any mix of consonants, vowels, symbols and digits: `store.alphaLists`, `[{ id, name, letters: [card key…] }]`. It's
+  used as a set is (`prefs.alphaSet` `'list:<id>'`, `alphaListNow`) by Letters, Cards and Write, in the Alphabet's own order.
+  A letter's progress is its card's, whichever list it's in.
+- **The set menu** has My lists at the top, newest first, each with Rename and Delete, then ＋ New list, which goes straight to
+  choosing.
+- **Choose letters** (beside the hint on every set, and on a list): the sets' own grids, where a tap ticks a letter in, saying it,
+  or takes it out. A bar where the panel goes has the list, how many, Change (another list) and Done. The topic button changes
+  set meanwhile. Started from a list, Done and leaving the page both go back to that list.
+- **A bookmark** in the panel and in each letter's dialog, as a classifier's: to the list on show, else the one last used, else
+  My letters; the toast's Change or Move picks another. On a list's page a letter taken out stays, faded, to put back.
+- **Write** goes over a list's letters across the sets, so what depends on the set (the faint อ, the wording, the model's
+  choices) now asks the letter's own (`writeSet`). A vowel mark (◌า) isn't there, as it's written in Vowels.
+- **Backups:** a section of its own, `letters`, so an older app still merges the other lists and holds this one. Golden file
+  v2-2026-12-16-letter-lists.json.
+- **Found with it:** a section an older version had held was never read after the update, though docs/backup.md said it was tried
+  at each start (only cards' progress was). Now it is (`releaseHeld`, `applyHeldParts`), and from another device's file too.
+- The hints over the grids no longer mention holding a letter: the panel's More › is the way in.
+- Headless: learnthai-shots-out/al.py (make, choose across three sets, bookmarks, Cards' three modes, Write, rename, leave half-way,
+  reload, an empty list on each page, delete) at 390 × 664 and 1280 × 800.

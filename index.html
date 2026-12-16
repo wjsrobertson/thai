@@ -451,6 +451,7 @@
       <!-- The Alphabet's sets (2026-10-14, the user's call: at the top, as the topic picker is elsewhere):
            on its pages the topic button opens this (toggleAlphaSets). -->
       <div class="alpha-set-menu" id="alpha-set-menu" role="menu" aria-label="Alphabet sets" hidden>
+        <div class="alpha-menu-lists" id="alpha-menu-lists"></div> <!-- your own lists, then the sets (renderAlphaMenuLists, 2026-12-16) -->
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="consonants" aria-checked="true"><span class="alpha-set-text"><b>Consonants</b><span>The 44 letters, each with a picture</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
         <!-- Tones was a set here till 2026-12-14 (the user's call): now a page of its own, its marks in Symbols. -->
@@ -1601,11 +1602,12 @@
          (showLetterPop). 2026-10-14. -->
     <section class="alphabet alphabet-only" id="alphabet-section" hidden>
       <div class="alpha-top">
-        <p class="alpha-hint" id="alpha-hint"><span class="alpha-hint-text">Tap a letter to hear its name. Hold it for its details.</span></p>
+        <p class="alpha-hint" id="alpha-hint"><span class="alpha-hint-text">Tap a letter to hear its name.</span></p>
       </div>
       <div class="dict-grid alpha-grid" id="alpha-grid"></div>
       <div class="alpha-vowels" id="alpha-vowels" hidden></div> <!-- renderVowelGrid: three sections -->
       <div class="alpha-glyphs" id="alpha-glyphs" hidden></div> <!-- renderGlyphGrid: Symbols, Digits -->
+      <div class="alpha-glyphs" id="alpha-list" hidden></div> <!-- renderAlphaList: one of your own lists -->
       <!-- The letter last tapped, over the tab bar (pickAlpha, 2026-12-16). -->
       <div class="alpha-panel" id="alpha-panel" role="region" aria-label="The letter tapped" hidden></div>
       <!-- Write (2026-10-14): trace a consonant on the pad, then Check (renderWrite, checkWrite). -->

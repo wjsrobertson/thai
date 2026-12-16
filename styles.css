@@ -1905,6 +1905,28 @@ body { display: flex; flex-direction: column; }
 .ap-word span { min-width: 0; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
 .ap-foot .row-speak { flex: none; width: 44px; height: 44px; }
 @media (hover: hover) { .ap-close:hover { color: var(--ink); } .ap-word:hover { border-color: var(--accent); } }
+/* Choosing a list's letters (renderAlphaChooser): the list, how many, Change, Done, where the panel goes. */
+.alpha-panel.choosing { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 16px; }
+.ap-choose-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.ap-choose-text b { overflow: hidden; font-size: calc(17px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }
+.ap-choose-text span { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.alpha-panel.choosing button { flex: none; min-height: 44px; }
+.alpha-hint .alpha-choose { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; white-space: nowrap; }
+.alpha-choose .list-action-icon { width: 18px; height: 18px; }
+#alpha-list > .alpha-choose { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 auto; }
+.ap-done { padding: 0 18px; background: var(--accent); border: 1px solid var(--accent); border-radius: 10px; color: var(--on-accent); font: inherit; font-size: calc(16px * var(--fs, 1)); font-weight: 600; cursor: pointer; }
+.alpha-list-empty { margin: 32px 16px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-align: center; }
+#alpha-list .letter-tile.long { font-size: 20px; }
+#alpha-list .letter-tile.taken-out { opacity: .4; }
+/* Your lists in the set menu, over the sets. */
+.alpha-menu-lists { padding: 8px 12px 12px; border-bottom: 1px solid var(--border); }
+.alpha-menu-lists[hidden] { display: none; }
+.alpha-menu-head { margin: 4px 4px 6px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+.alpha-menu-lists .list-row-wrap { padding: 0; }
+.alpha-menu-lists .list-row-wrap > .alpha-part { flex: 1; width: auto; min-width: 0; }
+.alpha-menu-lists .alpha-part-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alpha-menu-lists .new-list { width: 100%; min-height: 44px; margin: 0; }
+.alpha-menu-lists .list-row-wrap + .new-list { margin-top: 8px; }
 /* The line above the consonants and vowels: the hint (and till 2026-12-16 the one last tapped), one
    height for both. */
 /* 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory

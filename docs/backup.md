@@ -123,6 +123,8 @@ Four parts:
 - **Kept for later.** Whatever a load can't place goes into the store under `held`: unknown sections,
   newer sections, and progress for cards this version doesn't have. It's retried on every start, so it
   comes alive when the app gains the card or the code. Every export includes it.
+  (Sections only since 2026-12-16: `releaseHeld`, asked at each start, and `readFile` for what another
+  device held. `knownSince` stays held: alone it means nothing.)
 - **Pretty JSON by default.** It's readable, so a person or a future script can rescue it. With a
   passphrase it's compressed and encrypted (see Extras).
 

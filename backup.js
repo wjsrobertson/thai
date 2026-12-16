@@ -26,6 +26,8 @@ const SECTIONS = {
   // its own, not a new version of `known`, which an older app would hold instead of merging.
   knownSince: { v: 1, parts: ['knownSince'] },
   lists: { v: 1, parts: ['lists', 'storyLists', 'clfLists', 'listsGone', 'phraseListsMoved'] },
+  // Your own lists of letters (2026-12-16): a section of its own, as knownSince is, so an older app still merges `lists`.
+  letters: { v: 1, parts: ['alphaLists'] },
   days: { v: 1, parts: ['daily', 'dailyOthers'] },
   stories: { v: 1, parts: ['storiesRead', 'storyPractice', 'storyChoices'] },
   choices: { v: 1, parts: ['wordChoices', 'phraseChoices', 'trySets', 'tryDone', 'reviewWords'] },
@@ -188,9 +190,32 @@ export function readFile(text) {
       delete sections[name];
     }
   }
-  if (isObj(sections.held?.sections)) Object.assign(held, sections.held.sections);
+  // What the device that wrote it was itself holding: ours to read if this version knows it, else held on.
+  for (const [name, sec] of Object.entries(isObj(sections.held?.sections) ? sections.held.sections : {})) {
+    const own = sections[name] && Object.keys(sections[name]).some((k) => k !== 'v'); // one written empty isn't in the way
+    if (canRelease(name, sec) && !own) sections[name] = sec;
+    else held[name] = sec;
+  }
   delete sections.held;
   return { ok: true, file, sections, held, notes };
+}
+
+// Whether a held section can be merged now: one this version knows, at a version it reads. Not knownSince, which
+// only means something beside its file's `known`.
+const canRelease = (name, sec) => isObj(sec) && !!SECTIONS[name] && name !== 'knownSince' && (sec.v ?? 1) <= SECTIONS[name].v;
+
+// The store with every held section this version can now read merged in and no longer held, or null if there's
+// none (2026-12-16). The app asks at each start, so a part loaded before an update comes alive after it.
+export function releaseHeld(store, ctx) {
+  const all = store.held?.sections || {};
+  const names = Object.keys(all).filter((n) => canRelease(n, all[n]));
+  if (!names.length) return null;
+  const read = { sections: Object.fromEntries(names.map((n) => [n, clone(all[n])])), held: {} };
+  const out = mergeInto(store, read, ctx).store;
+  for (const n of names) delete out.held.sections[n];
+  if (!Object.keys(out.held.sections).length) delete out.held.sections;
+  if (!Object.keys(out.held).length) delete out.held;
+  return out;
 }
 
 // Schema 1 (2026-10-07 to 2026-12-03): { format, version: 1, exported, data } with `data` the raw
@@ -332,7 +357,7 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
   const report = {
     items: { newer: 0, older: 0, added: 0, same: 0, moved: 0, held: 0 },
     known: { added: 0, newer: 0 }, days: 0,
-    words: { added: 0, changed: 0 }, stories: { added: 0, changed: 0 }, clfs: { added: 0, changed: 0 },
+    words: { added: 0, changed: 0 }, stories: { added: 0, changed: 0 }, clfs: { added: 0, changed: 0 }, letters: { added: 0, changed: 0 },
     held: Object.keys(read.held || {}), settings: false,
   };
   const heldCards = {};
@@ -396,6 +421,8 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
   store.lists = mergeLists(store.lists, theirWordLists, 'words', mapKey, goneLists, report, 'words');
   store.storyLists = mergeLists(store.storyLists, s.lists?.storyLists, 'stories', (k) => k, goneLists, report, 'stories');
   store.clfLists = mergeLists(store.clfLists, s.lists?.clfLists, 'clfs', (k) => k, goneLists, report, 'clfs');
+  store.alphaLists = mergeLists(store.alphaLists, s.letters?.alphaLists, 'letters', (k) => k, goneLists, report, 'letters');
+  if (!store.alphaLists.length && !storeIn.alphaLists && !s.letters?.alphaLists) delete store.alphaLists;
   for (const p of ['storyLists', 'clfLists']) if (!store[p].length && !storeIn[p] && !s.lists?.[p]) delete store[p];
   if (s.lists?.phraseListsMoved || storeIn.phraseListsMoved) store.phraseListsMoved = 1;
 
@@ -463,7 +490,7 @@ export function countStore(store) {
   return {
     items: Object.keys(store.items || {}).length,
     known: Object.values(store.known || {}).filter((v) => v === 1).length,
-    lists: (store.lists || []).length + (store.storyLists || []).length + (store.clfLists || []).length,
+    lists: (store.lists || []).length + (store.storyLists || []).length + (store.clfLists || []).length + (store.alphaLists || []).length,
     days: Object.keys(combinedDaily(store)).length,
   };
 }

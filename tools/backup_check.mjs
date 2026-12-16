@@ -36,7 +36,7 @@ const check = (name, ok, detail = '') => {
 };
 // Order-free comparison: objects by sorted keys; list entries as sets (their order is the device's).
 const norm = (x, k = '') => {
-  if (Array.isArray(x)) return /^(words|stories|clfs|keys)$/.test(k) ? [...x].map((v) => norm(v)).sort() : x.map((v) => norm(v));
+  if (Array.isArray(x)) return /^(words|stories|clfs|letters|keys)$/.test(k) ? [...x].map((v) => norm(v)).sort() : x.map((v) => norm(v));
   if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().map((kk) => [kk, norm(x[kk], kk)]));
   return x;
 };
@@ -139,6 +139,21 @@ for (let i = 0; i < good.length; i++) {
   const d = { lists: [], listsGone: { L: 250 } };
   check('a list deleted after its last change stays deleted', load(d, toFile(b)).store.lists.length === 0);
   check('a list changed after it was deleted elsewhere comes back', load(d, toFile(c)).store.lists.length === 1);
+}
+
+// Your own lists of letters (2026-12-16), and a section held until the app knows it.
+{
+  const list = (letters, changed, more = {}) => ({ alphaLists: [{ id: 'L1', name: 'This week', letters, changed, at: Object.fromEntries(letters.map((k) => [k, changed])), ...more }] });
+  const toFile = (s) => JSON.stringify(Backup.exportFrom(s, ctx));
+  const a = list(['abc:ก', 'abc:vowels:อว'], 100), b = list(['abc:ก', 'abc:symbols:◌่'], 200);
+  check('letter lists: two devices\' letters together', load(a, toFile(b)).store.alphaLists[0].letters.length === 3);
+  check('letter lists: one deleted later stays deleted', !load({ listsGone: { L1: 300 } }, toFile(b)).store.alphaLists.length);
+  const held = { held: { sections: { letters: { v: 1, ...a }, speaking: { v: 1, x: 1 } } } };
+  const out = Backup.releaseHeld(held, ctx);
+  check('held: a section now known is merged in, and held no more', out?.alphaLists?.[0].letters.length === 2 && !out.held.sections.letters);
+  check('held: one still unknown stays held', out?.held.sections.speaking?.x === 1 && Backup.releaseHeld(out, ctx) === null);
+  check('held: in another device\'s file, merged in too', load({}, toFile(held)).store.alphaLists?.length === 1);
+  check('held: first known dates alone stay held', Backup.releaseHeld({ held: { sections: { knownSince: { v: 1, knownSince: {} } } } }, ctx) === null);
 }
 
 if (process.argv.includes('--write-current')) {
