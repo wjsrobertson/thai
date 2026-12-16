@@ -12423,3 +12423,22 @@ had some 5 s of silence in it.
   read"). It doesn't now. ▶, P, and a tap on a word or on an answer's tone (after answering) still play.
   Read still says its word on an answer, as that's the first time it's heard. Headless
   (tone_same_probe.py): no sound after any answer on Same? or Which tone.
+
+## Tones → Read and Listen: on to the next word after a right answer; Settings → Tones (2026-12-16)
+
+The user: "getting an answer right on Read and Listen - I think perhaps it should auto-progress to the
+next word after a pause, like cards do. Perhaps make this a setting option on settings (new Tones section
+which we can poke newer section settings into eventually). auto-progress after a pause is the default",
+then "Read doesn't need to say the answer".
+
+- After a right answer, `answerTone` moves to the next word after Cards' Pause after a right answer
+  (`learnPauseMs`, as Time's and Classifiers' quizzes use it; no second timing setting). A wrong answer
+  waits for ›, so it can be studied and its words compared. A press in the card or on an answer during
+  the pause (▶, a word, an answer's tone) holds it (`holdToneNext`).
+- `settings.toneAutoNext` (default true), in a new Settings section, Tones ("Read and Listen" → Move on
+  after a right answer). Settings are backed up whole, and a missing key takes its default, so there's
+  no backup change.
+- Read no longer says its word on an answer (Listen hasn't since earlier the same day). Nothing plays on
+  an answer now: ▶, P or a tap does.
+- Headless (tone_autonext_probe.py): on, a right answer moves on after the pause and a wrong one waits,
+  on Read and on Listen; ▶ pressed in the pause holds it; off, both wait; no sound on any answer.

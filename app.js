@@ -353,6 +353,7 @@ const els = {
   setTopicWordGaps: document.getElementById('setting-topic-word-gaps'),
   setDevFeatures: document.getElementById('setting-dev-features'),
   setReadStoryTitles: document.getElementById('setting-read-story-titles'),
+  setToneAutoNext: document.getElementById('setting-tone-auto-next'),
   setReadStoriesLoop: document.getElementById('setting-read-stories-loop'),
   installHelp: document.getElementById('install-help'),
   installActions: document.getElementById('install-actions'),
@@ -444,6 +445,7 @@ const DEFAULT_SETTINGS = {
   readPauseSec: 1.5,              // seconds of silence between words
   readSpeakEnglish: true,         // whether to speak English after Thai
   learnPauseMs: 1500,             // Recognition: pause after a right answer before the next card
+  toneAutoNext: true,             // Tones' Read and Listen: the next word after a right answer, after learnPauseMs (Settings → Tones)
   wrongPauseMs: 4000,             // Recognition: pause after a wrong one (its own setting since 2026-10-08; 3 s at first)
   testOrder: 'random',            // Test-mode card order: 'random' | 'deck' (the deck's own order)
   wordlistFirst: 'thai',          // the Topics page's first column: 'thai' | 'english' (Settings → List)
@@ -5472,10 +5474,20 @@ function answerTone(i) {
   }
   saveStore(store);
   renderToneQuiz();
-  // Said: Read's for the first time; Which word's, the word with the tone. Listen's isn't said again (2026-12-16,
-  // the user: "make it not play the sound again if you get it right or wrong. user can play it themselves"):
-  // its ▶, P, or a tap on a word.
-  if (quiz.page !== 'listen') speak(step.kind === 'word' ? cardSay(step.options.find((x) => toneOptionRight(quiz, x))) : quiz.q.say);
+  // Nothing said on an answer (2026-12-16, the user, of Listen: "make it not play the sound again if you get it
+  // right or wrong. user can play it themselves", then "Read doesn't need to say the answer"): ▶, P, or a tap
+  // on a word says it.
+  // Right, the next word after Cards' pause, as Cards and Time's Quiz do (2026-12-16, the user: "it should
+  // auto-progress to the next word after a pause, like cards do… a setting… auto-progress after a pause is
+  // the default"; Settings → Tones). Wrong, it waits for ›. A press in the card or on an answer meanwhile
+  // (to hear it, to compare) holds it there (holdToneNext).
+  if (allRight && getSettings().toneAutoNext !== false) {
+    const seq = quiz.seq;
+    toneStepTimer = setTimeout(() => {
+      if (state.toneQuiz !== quiz || quiz.seq !== seq || state.view !== 'tones' || !['read', 'listen'].includes(tonePage())) return;
+      nextToneQuestion();
+    }, getSettings().learnPauseMs);
+  }
 }
 
 // The quizzes' keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.
@@ -6053,6 +6065,7 @@ function renderSettings() {
   renderSpeakSettings();
   applyDevFeatures(); // as a restored backup's settings have it
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
+  els.setToneAutoNext.checked = s.toneAutoNext !== false;
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
   renderInstall();
   renderOffline();
@@ -6178,6 +6191,7 @@ function bindSettings() {
     toast('Downloaded audio deleted');
   });
   els.setReadStoryTitles.addEventListener('change', () => setSettings({ readStoryTitles: els.setReadStoryTitles.checked }));
+  els.setToneAutoNext.addEventListener('change', () => setSettings({ toneAutoNext: els.setToneAutoNext.checked }));
   els.setReadStoriesLoop.addEventListener('change', () => setSettings({ readStoriesLoop: els.setReadStoriesLoop.checked }));
   els.setDevFeatures.addEventListener('change', () => {
     setSettings({ devFeatures: els.setDevFeatures.checked });
@@ -18514,6 +18528,9 @@ function bindEvents() {
   setupSpeaking();
   els.tlPlay.append(speakerIcon());
   els.tlPlay.addEventListener('click', toneSpeakerPress);
+  // A press in the card or on an answer, once answered, holds the move to the next word (answerTone).
+  const holdToneNext = () => { if (state.toneQuiz?.picked != null) clearTimeout(toneStepTimer); };
+  [els.tlPlay.closest('.tl-q'), els.tlAnswers].forEach((el) => el.addEventListener('pointerdown', holdToneNext));
   els.tlNext.append(nextChev());
   els.tlNext.addEventListener('click', () => nextToneQuestion());
   // The Alphabet: Letters | Cards | Write, and the grid's class colours.
