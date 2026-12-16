@@ -12547,3 +12547,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   จนกว่าจะ, จน, ว่า, ทั้ง … ทั้ง, เพื่อ. Mix-up: ถ้า, พอ.
 - **Make, let and get done** (`give`): ให้ in all its jobs (give, for, have or let, บอกให้, อยากให้, so that),
   ทำให้, โดน, ถูก, ได้รับ. Mix-up: บอกว่า, บอกให้.
+- **Polite and softening words** (`polite`): ครับ, ค่ะ, คะ, นะ, สิ, หรอก, ล่ะ, เถอะ; asking with ช่วย, ขอ and หน่อย;
+  ด้วย, กรุณา, เชิญ. Mix-up: ช่วยดู, ขอดู.
