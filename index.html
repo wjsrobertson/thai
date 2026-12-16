@@ -311,25 +311,10 @@
     </section>
 
     <div class="deck-picker-bar">
-      <!-- The section's row, pinned to the top on a phone (mobile.css): the topic button and the page
-           switch. On wider screens it and .bar-rest are display: contents, so the bar is one flex row. -->
+      <!-- The section's row, pinned to the top on a phone (mobile.css): the page switch, across the screen
+           (the topic button was beside it till 2026-12-16; it's under it now, .topic-row). On wider screens
+           it and .bar-rest are display: contents, so the bar is one flex row. -->
       <div class="section-bar">
-      <button type="button" id="deck-button" class="deck-button" aria-haspopup="dialog" aria-expanded="false">
-        <span class="deck-button-icon"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg></span>
-        <span class="deck-button-label" id="deck-button-label">Choose a topic</span>
-        <span class="deck-button-chevron" aria-hidden="true">▾</span>
-      </button>
-      <!-- The Alphabet's sets (2026-10-14, the user's call: at the top, as the topic picker is elsewhere):
-           on its pages the topic button opens this (toggleAlphaSets). -->
-      <div class="alpha-set-menu" id="alpha-set-menu" role="menu" aria-label="Alphabet sets" hidden>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="consonants" aria-checked="true"><span class="alpha-set-text"><b>Consonants</b><span>The 44 letters, each with a picture</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <!-- Tones was a set here till 2026-12-14 (the user's call): now a page of its own, its marks in Symbols. -->
-        <!-- Symbols and Digits (2026-12-06, the user's call, after asking what ๆ was: "it isn't in the alphabet
-             section"): ๆ ฯ ฯลฯ and the marks that aren't tone marks; the ten digits and numbers written in them. -->
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="symbols" aria-checked="false"><span class="alpha-set-text"><b>Symbols</b><span>The tone marks, the other marks, and the repeat and abbreviation signs</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="digits" aria-checked="false"><span class="alpha-set-text"><b>Digits</b><span>Thai's own 0 to 9, and numbers written in them</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-      </div>
       <!-- The Topics section's three pages (2026-10-14, the user's calls: one section, named Topics, with
            List | Cards | Reading; it was "Study" for a day; its switch beside the topic button, as the
            Alphabet's Letters | Cards is, each page an icon with its name): the topic's words, its
@@ -387,6 +372,28 @@
           <span class="adding-text">Adding <span id="adding-noun">words</span> to <b id="adding-name"></b></span>
           <button type="button" class="ghost" id="adding-done">Done</button>
         </div>
+      </div>
+      <!-- The topic button (or the Alphabet's sets, Classifiers' set, Typing's choice) and its menu. On a phone
+           (2026-12-16, the user: the switch "take up the full width of the screen ... the topic selector can
+           go underneath") a row of its own under the pinned switch, scrolling away with the page; wider, as
+           before (display: contents). -->
+      <div class="topic-row">
+      <button type="button" id="deck-button" class="deck-button" aria-haspopup="dialog" aria-expanded="false">
+        <span class="deck-button-icon"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg></span>
+        <span class="deck-button-label" id="deck-button-label">Choose a topic</span>
+        <span class="deck-button-chevron" aria-hidden="true">▾</span>
+      </button>
+      <!-- The Alphabet's sets (2026-10-14, the user's call: at the top, as the topic picker is elsewhere):
+           on its pages the topic button opens this (toggleAlphaSets). -->
+      <div class="alpha-set-menu" id="alpha-set-menu" role="menu" aria-label="Alphabet sets" hidden>
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="consonants" aria-checked="true"><span class="alpha-set-text"><b>Consonants</b><span>The 44 letters, each with a picture</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <!-- Tones was a set here till 2026-12-14 (the user's call): now a page of its own, its marks in Symbols. -->
+        <!-- Symbols and Digits (2026-12-06, the user's call, after asking what ๆ was: "it isn't in the alphabet
+             section"): ๆ ฯ ฯลฯ and the marks that aren't tone marks; the ten digits and numbers written in them. -->
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="symbols" aria-checked="false"><span class="alpha-set-text"><b>Symbols</b><span>The tone marks, the other marks, and the repeat and abbreviation signs</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="digits" aria-checked="false"><span class="alpha-set-text"><b>Digits</b><span>Thai's own 0 to 9, and numbers written in them</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
+      </div>
       </div>
       <!-- The page's own controls, which scroll away with it. -->
       <div class="bar-rest">

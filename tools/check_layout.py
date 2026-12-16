@@ -157,8 +157,10 @@ def checks(ws, size):
     # ---- The top row (2026-10-14) ----
     open_page(ws, 'words', studyPage='wordlist')
     pk, sw = R(ws, '#deck-button'), R(ws, '.study-switch')
-    C('Topics: the topic picker as tall as the List | Cards switch, tops level',
-      near(pk and pk['h'], sw and sw['h']) and near(pk and pk['t'], sw and sw['t']), f"{fmt(pk)} / {fmt(sw)}")
+    # The switch across the pinned row, the topic button the row under it, as wide (2026-12-16, the user's
+    # call; till then the two shared the row, tops level).
+    C('Topics: List | Cards across the top row, the topic button under it, as wide',
+      pk and sw and near(pk['l'], sw['l']) and near(pk['w'], sw['w']) and pk['t'] >= sw['b'], f"{fmt(pk)} / {fmt(sw)}")
     bar = R(ws, '.section-bar')
     went = scrolled_by(ws); time.sleep(0.5)
     bar2 = R(ws, '.section-bar')
@@ -175,8 +177,8 @@ def checks(ws, size):
 
     open_page(ws, 'alphabet', alphaPage='letters', alphaSet='consonants')
     pk, asw = R(ws, '#deck-button'), R(ws, '.alpha-switch')
-    C('Alphabet: the set picker as tall as the Letters | Cards | Write switch, tops level',
-      near(pk and pk['h'], asw and asw['h']) and near(pk and pk['t'], asw and asw['t']), f"{fmt(pk)} / {fmt(asw)}")
+    C('Alphabet: Letters | Cards | Write across the top row, the set picker under it, as wide',
+      pk and asw and near(pk['l'], asw['l']) and near(pk['w'], asw['w']) and pk['t'] >= asw['b'], f"{fmt(pk)} / {fmt(asw)}")
 
     open_page(ws, 'dictionary', dictLang='th')
     se, dsw = R(ws, '#dict-search'), R(ws, '.dict-switch')

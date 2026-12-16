@@ -1619,7 +1619,8 @@ with real taps through CDP, and exits 1 on a failure; screenshots go to
 ~/snap/chromium/common/learnthai-shots-out/layout. It measures relationships (as tall as, level
 with, where the other is), not pixels, so it holds at any phone size. What it keeps, with when the
 user asked:
-- **The top row:** the topic or set picker as tall as the page switch, tops level (10-14); the
+- **The top row:** the page switch across it, the topic or set picker the row under it, as wide
+  (12-16; till then beside it, as tall, tops level: 10-14); the
   Dictionary's Thai | English where the Alphabet's Letters | Cards | Write is (10-14); Settings'
   search where the Dictionary's is, as tall (10-14); the row pinned as Topics, a Dictionary letter
   and Settings scroll, its line only once scrolled (10-14); the word dialog between the top row and
@@ -12237,3 +12238,37 @@ Two tries, against 82.3% (low 78%), both within noise:
   low 79% both.
 
 The app is unchanged.
+
+## The top of each section on a phone: the switch across, the topic under it, no titles (2026-12-16)
+
+The user: "I have never been full satisfied with the top menus of the pages ... The icons at the top get
+messy when there is more than 3 or so. e.g. Tones section ... maybe we let the submenu ... take up the full
+width of the screen. On pages like Words/Phrases the topic selector can go underneath." The same day they
+also agreed to no titles, the repeated topic heading dropped on phones, and only the switch pinned. Only
+the phone layout has changed: desktop is to come another time.
+
+- **index.html:** the topic button and the Alphabet's sets menu moved out of `.section-bar` (the pinned row)
+  into `.topic-row`, after it and after the pinned "Adding words to …" bar. On a wider screen `.topic-row`
+  is `display: contents`, as `.section-bar` and `.bar-rest` are, so desktop is unchanged: every box was
+  measured in the same place at 1280 × 800, before and after.
+- **mobile.css:**
+  - The page switch has the pinned row to itself, its pages sharing it evenly. At 390 wide: two pages 178 px
+    each, three 118, Tones' five 70.
+  - `.topic-row` is the row under it, 48 px, like Tones' deck button (`.tone-deck-button`). It scrolls away
+    with the page.
+  - Tones has no topic row, so it has no title (its "Tones" name button, squeezed to its icon since
+    2026-12-15, is gone on phones). Its Cards and Speak deck button is that row, as before.
+  - The topic's name as a heading under the buttons (Words, Phrases and Stories' `.wordlist-title`, and
+    Classifiers' `#clf-title`) is hidden; a topic's description stays.
+- **tools/check_layout.py:** the two phone checks "the topic picker / set picker as tall as the switch,
+  tops level" are now "the switch across the top row, the topic or set picker under it, as wide". The list
+  under "What lines up" says so. Not run (it's run only when asked).
+- **Checked headless** (scratch `topbar_probe.py` and `topbar_act_probe.py` in the shots dir), at 390 × 664
+  and 430 × 932:
+  - every section's row as above;
+  - on Words scrolled 400 px, the switch stays at the top and the topic button scrolls away;
+  - a word's dialog starts under the switch (76 px) and closes with Escape;
+  - the topic picker and Classifiers' picker open and close;
+  - the Alphabet's sets menu opens just under its button, and picking Symbols takes;
+  - at the two largest text sizes Tones' labels fit in their 70 px with half to spare;
+  - no sideways scroll and no script errors.

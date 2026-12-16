@@ -108,7 +108,7 @@ html.kb .tabs { display: none; }
 
 /* ---------- controls: deck button on its own row, toggles share the next ---------- */
 .stage.review-only-none[data-view="flashcards"] { padding-bottom: 12px; } /* = the bar's margin */
-.deck-button { flex: 1 1 0; min-width: 0; max-width: none; padding: 10px 14px; } /* beside Study's or the Alphabet's switch (2026-10-14; it had the row to itself) */
+.deck-button { flex: 1 1 0; min-width: 0; max-width: none; padding: 10px 14px; } /* the topic row's width (.topic-row): beside the switch 2026-10-14 to 2026-12-16 */
 .deck-button-label { flex: 1; max-width: none; text-align: left; }
 .deck-picker-bar .segmented { flex: 1 1 auto; }
 .dir-long { display: none; }
@@ -432,11 +432,21 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
    Home on the bar). Not lit on Home when the app opens, only on coming back to it (markMore). */
 .tab-home, .tab-settings { display: none; } /* Vocabulary was in More 2026-11-14 to 2026-11-27, when it took Alphabet's place on the bar (the user's call) */
 
-/* Study's and the Alphabet's switches share the topic button's row: the button takes what's left
-   (.deck-button above; not styles.css's 220px, with three icons beside it). */
-.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { flex: none; } /* over .deck-picker-bar .segmented's flex: 1 */
+/* Each section's page switch has the pinned row to itself, across the screen, its pages sharing it evenly
+   (2026-12-16, the user: "let the submenu ... take up the full width of the screen ... the topic selector
+   can go underneath"; Tones' five icons beside its name were cramped). The topic button is the row
+   under it (.topic-row), which scrolls away; Tones has no topic, so no such row, and no title: where
+   you are shows in the tab bar. Till then the button took what the switch left beside it. */
+.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { flex: 1 1 auto; }
 .dict-switch .seg-btn { min-width: 50px; min-height: 44px; padding: 2px 6px; }
-.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn { flex: none; min-width: 50px; min-height: 44px; padding: 2px 6px; }
+.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 6px; }
+.topic-row { display: flex; position: relative; margin-bottom: 12px; } /* relative: the Alphabet's sets menu is placed in it (toggleAlphaSets) */
+.topic-row .deck-button { min-height: 48px; } /* as tall as Tones' deck button (.tone-deck-button), the same row there */
+.stage:is([data-view="tones"], [data-section="tones"]) .topic-row { display: none; }
+/* No title either (the same call): the topic's name was a heading under the buttons too, which only
+   repeated the topic button's, now that it has the width to show it whole. Its description stays. */
+.stage #wordlist-deck-name > .wordlist-title { display: none; }
+.stage .wordlist-deck-name:not(:has(.wordlist-desc)) { display: none; } /* nothing left in it (Classifiers' is the name alone) */
 /* Stories had no switch from 2026-11-22, its topic button made the switch's height; since 2026-12-01 it
    has Read | Listen | Build, which sets the row's height as elsewhere. */
 .letter-big { font-size: 92px; }
