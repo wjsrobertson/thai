@@ -17,7 +17,6 @@ const same = (what, got, want) => got === want || fail(what, 'is', got, 'not', w
 for (const [n, th] of [[0, 'ศูนย์'], [1, 'หนึ่ง'], [10, 'สิบ'], [11, 'สิบเอ็ด'], [20, 'ยี่สิบ'], [21, 'ยี่สิบเอ็ด'], [101, 'หนึ่งร้อยเอ็ด'], [111, 'หนึ่งร้อยสิบเอ็ด'], [250, 'สองร้อยห้าสิบ'],
   [12000, 'หนึ่งหมื่นสองพัน'], [250000, 'สองแสนห้าหมื่น'], [1000001, 'หนึ่งล้านเอ็ด'], [10000000, 'สิบล้าน'], [11000000, 'สิบเอ็ดล้าน'], [2569, 'สองพันห้าร้อยหกสิบเก้า'], [1000000000, 'หนึ่งพันล้าน']]) same(n, N.numberPhrase(n).th, th);
 for (const [n, th] of [[1500, 'พันห้า'], [25000, 'สองหมื่นห้า'], [120000, 'แสนสอง'], [1100, 'หนึ่งพันหนึ่งร้อยบาท'], [250, 'สองร้อยห้าสิบบาท']]) same(`short ${n}`, N.pricePhrase(n, true).th, th);
-same('phone', N.phonePhrase('0812345678').th, 'ศูนย์แปดหนึ่ง สองสามสี่ ห้าหกเจ็ดแปด');
 for (const [n, en] of [[250000, 'two hundred and fifty thousand'], [2569, 'two thousand five hundred and sixty-nine'], [1005, 'one thousand and five'], [21, 'twenty-one']]) same(n, N.englishNumber(n), en);
 for (let n = 1; n < 60; n++) { const t = thaiNumber(n); const p = N.numberPhrase(n); same(`time.js ${n}`, p.th, t.th); same(`time.js ${n}`, p.tl.replace(/ /g, '-'), t.tl); }
 
@@ -35,7 +34,7 @@ const back = (th) => {
   return total + part + (digit || 0);
 };
 const files = JSON.parse(read('data/audio/manifest.json')).th.files;
-const clips = (p, what) => p.parts.forEach((w) => w === ' ' || files[w] || fail('no clip', w, what));
+const clips = (p, what) => p.parts.forEach((w) => files[w] || fail('no clip', w, what));
 const tryIt = (n) => { const p = N.numberPhrase(n); same(p.th, back(p.th), n); same(`parts of ${n}`, p.parts.join(''), p.th); clips(p, n); };
 for (let n = 0; n < 120000; n++) tryIt(n);
 for (let i = 0; i < 100000; i++) tryIt(Math.floor(Math.random() * 10 ** (1 + Math.random() * 9)));
@@ -61,11 +60,11 @@ for (const set of N.SETS) {
     const q = N.randomQuestion(set);
     const p = N.sayQuestion(q);
     clips(p, q.n);
-    if (set === 'phone' ? !/^0\d{9}$/.test(q.n) : !(Number.isInteger(q.n) && q.n > 0 && q.n < 1e7)) fail(set, q.n);
+    if (!(Number.isInteger(q.n) && q.n > 0 && q.n < 1e7)) fail(set, q.n);
     if (q.short && !N.canShorten(q.n)) fail('short', q.n);
     const ds = N.decoys(q);
     if (ds.length !== 3 || new Set([q, ...ds].map((x) => N.sayQuestion(x).th)).size !== 4) fail('wrong answers of', set, q.n, JSON.stringify(ds));
-    (seen[set] ||= []).push(N.showDigits(q) + (q.short ? '*' : ''));
+    (seen[set] ||= []).push(N.commas(q.n) + (q.short ? '*' : ''));
   }
 }
 for (const [set, l] of Object.entries(seen)) console.log(set.padEnd(6), l.slice(0, 9).join('  '));

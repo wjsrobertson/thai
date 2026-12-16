@@ -12685,3 +12685,14 @@ has a different styling .. see Tones/Read. Can you make it look loike the Tones/
   row, so it's unchanged. Wider screens are unchanged.
 - Headless (tsub.py): Time and Date, each page, at 390x664 (Medium, Largest), 390x844 E-ink and 1280x800: Explore and
   Quiz still fit, before and after an answer.
+
+## Learn pages start closed; Numbers without phone numbers (2026-12-16)
+
+- **Learn (Tones, Grammar, Time, Date, Numbers), the user:** "When navigating to a Learn page (any section)... currently it
+  opens ssectiopn 1 by default. Can you make it so that all secitons are closed by default". Arriving in a section, or
+  choosing a Grammar chapter, finds them all closed (`closeLessons`). The one you open stays open while you're in the
+  section, so a Practise link and back keeps your place. It's no longer kept between visits: `prefs.toneLearnOpen`,
+  `timeLearnOpen`, `dateLearnOpen`, `numberLearnOpen` and `grammarOpen_…` are unused.
+- **Phone numbers dropped from Numbers, the user:** "people will even struggle with this in their native language". Gone from
+  the Quiz (four sets now), Learn (its fifth section keeps decimals, percent and ordinals), `numbers.js` and the
+  joined voice's breath between groups. A browser that had the Phone set on gets 1–99.

@@ -96,7 +96,7 @@ mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings ar
 - **Grammar** (2026-12-16): its content is `grammar.js`, which uses cards' and story lines' Thai as examples.
   Run `node tools/grammar_check.mjs` after changing it, or a card or story line it uses. No sentences are recorded
   for it (the user's call): they're said from words' clips.
-- **Numbers** (2026-12-16): `numbers.js` makes the Thai for any number, price or phone number, said from words' clips.
+- **Numbers** (2026-12-16): `numbers.js` makes the Thai for any number or price, said from words' clips.
   Run `node tools/numbers_check.mjs` after changing it.
 - **Handwriting model** (Write → From memory): `tools/train_writing.py` builds
   `data/write-model.bin` from Burapha-TH, which lives outside the repo

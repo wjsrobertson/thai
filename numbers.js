@@ -58,17 +58,6 @@ export function pricePhrase(n, short = false) {
   return { ...join(parts), parts: parts.map((p) => p.th) };
 }
 
-// A phone number, a digit at a time, a breath between its groups (081 234 5678): ' ' in its parts.
-export const phoneGroups = (s) => [s.slice(0, 3), s.slice(3, 6), s.slice(6)].filter(Boolean);
-export function phonePhrase(s) {
-  const groups = phoneGroups(s).map((g) => [...g].map((d) => D[+d]));
-  return {
-    th: groups.map((g) => g.map((d) => d.th).join('')).join(' '),
-    tl: groups.map((g) => g.map((d) => d.tl).join(' ')).join(', '),
-    parts: groups.flatMap((g, i) => [...(i ? [' '] : []), ...g.map((d) => d.th)]),
-  };
-}
-
 export const thaiDigits = (s) => String(s).replace(/\d/g, (d) => '๐๑๒๓๔๕๖๗๘๙'[d]);
 export const westernDigits = (s) => String(s).replace(/[๐-๙]/g, (d) => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
 export const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -87,8 +76,9 @@ export function englishNumber(n) {
   return '';
 }
 
-// ---- the Quiz's questions: { set, n } (a phone number's n is a string), and `short` for a price ----
-export const SETS = ['99', '999', 'big', 'price', 'phone'];
+// ---- the Quiz's questions: { set, n }, and `short` for a price ----
+// No phone numbers (the user, 2026-12-16: "people will even struggle with this in their native language").
+export const SETS = ['99', '999', 'big', 'price'];
 const pick = (list, rnd) => list[Math.floor(rnd() * list.length)];
 const between = (a, b, rnd) => a + Math.floor(rnd() * (b - a + 1));
 export function randomNumber(set, rnd = Math.random) {
@@ -101,7 +91,6 @@ export function randomNumber(set, rnd = Math.random) {
   return Number(digits.join(''));
 }
 export function randomQuestion(set, rnd = Math.random) {
-  if (set === 'phone') return { set, n: `0${pick(['6', '8', '9'], rnd)}${Array.from({ length: 8 }, () => between(0, 9, rnd)).join('')}` };
   if (set !== 'price') return { set, n: randomNumber(set, rnd) };
   const r = rnd();
   if (r < 0.25) return { set, n: between(4, 19, rnd) * 5 };                           // street food
@@ -110,24 +99,21 @@ export function randomQuestion(set, rnd = Math.random) {
   const n = between(1, 9, rnd) * 10 ** between(3, 5, rnd);                             // said the short way
   return { set, n: n + (n / Number(String(n)[0]) / 10) * between(2, 9, rnd), short: true };
 }
-export const sayQuestion = (q) => (q.set === 'phone' ? phonePhrase(q.n) : q.set === 'price' ? pricePhrase(q.n, q.short) : numberPhrase(q.n));
-// A question's number as it's written.
-export const showDigits = (q, s = String(q.n)) => (q.set === 'phone' ? phoneGroups(s).join(' ') : commas(s));
+export const sayQuestion = (q) => (q.set === 'price' ? pricePhrase(q.n, q.short) : numberPhrase(q.n));
 
 // Three numbers it could be taken for: a place out (25,000 for 250,000), two digits swapped, one digit out.
 export function decoys(q, rnd = Math.random) {
   const s = String(q.n);
-  const phone = q.set === 'phone';
   const swaps = [];
   const outs = [];
-  for (let i = phone ? 2 : 0; i < s.length; i++) {
+  for (let i = 0; i < s.length; i++) {
     if (i + 1 < s.length && s[i] !== s[i + 1]) swaps.push(s.slice(0, i) + s[i + 1] + s[i] + s.slice(i + 2));
-    if (s[i] !== '0' || phone) for (const d of [-1, 1, 3]) outs.push(s.slice(0, i) + ((+s[i] + d + 10) % 10) + s.slice(i + 1));
+    if (s[i] !== '0') for (const d of [-1, 1, 3]) outs.push(s.slice(0, i) + ((+s[i] + d + 10) % 10) + s.slice(i + 1));
   }
-  const places = phone ? [] : [`${s}0`, ...(s.endsWith('0') ? [s.slice(0, -1)] : [])].filter((x) => +x < 1e7);
+  const places = [`${s}0`, ...(s.endsWith('0') ? [s.slice(0, -1)] : [])].filter((x) => +x < 1e7);
   const shuffle = (l) => l.map((x) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
-  const ok = (x) => phone || (x[0] !== '0' && +x > 0);
+  const ok = (x) => x[0] !== '0' && +x > 0;
   const [a, b, c] = [shuffle(places), shuffle(swaps), shuffle(outs)].map((l) => l.filter((x) => ok(x) && x !== s));
   const list = [...a.slice(0, 1), ...b.slice(0, 1), ...shuffle([...a.slice(1), ...b.slice(1)]).slice(0, 1), ...c];
-  return [...new Set(list)].slice(0, 3).map((x) => ({ set: q.set, n: phone ? x : +x }));
+  return [...new Set(list)].slice(0, 3).map((x) => ({ set: q.set, n: +x }));
 }

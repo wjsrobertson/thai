@@ -4531,9 +4531,19 @@ function lessonPractise(label, go) {
   return b;
 }
 const lessonRow = (...buttons) => { const r = lessonEl('div', 'lesson-practise-row'); r.append(...buttons); return r; };
-// The sections into `box`, [id, title, body]; the one open is kept in prefs[prefKey] (none: `first`).
-function buildLesson(box, sections, prefKey, first) {
-  const open = sections.some(([id]) => id === getPreferences()[prefKey]) ? getPreferences()[prefKey] : first;
+// The sections into `box`, [id, title, body], all closed on arriving (2026-12-16, the user: "make it so that all
+// secitons are closed by default"; the first was open, and the last one open remembered, till then). The one you
+// open stays open while you're in the section (Learn, its Quiz and back); setView and a Grammar chapter's choosing
+// close them (closeLessons).
+const lessonsOpen = new Map(); // a lesson's key -> the id of its open section
+const lessonShut = new Map(); // its box -> close them all, for one that's drawn once
+function closeLessons() {
+  lessonsOpen.clear();
+  lessonShut.forEach((shut) => shut());
+  grammarLearnAt = null;
+}
+function buildLesson(box, sections, key) {
+  const open = lessonsOpen.get(key);
   const parts = sections.map(([id, title, body], i) => {
     const sec = lessonEl('section', 'lesson-sec');
     const h = lessonEl('button', 'lesson-head');
@@ -4549,7 +4559,7 @@ function buildLesson(box, sections, prefKey, first) {
       parts.forEach((p) => p.set(false));
       set(on);
       fitLessonWords(box);
-      setPreferences({ [prefKey]: on ? id : '' });
+      lessonsOpen.set(key, on ? id : '');
       stopAudio();
       if (on) h.scrollIntoView({ block: 'start' }); // its heading to the top (under the bar: scroll-margin)
     });
@@ -4557,6 +4567,7 @@ function buildLesson(box, sections, prefKey, first) {
     return { sec, set };
   });
   box.replaceChildren(...parts.map((p) => p.sec));
+  lessonShut.set(box, () => parts.forEach((p) => p.set(false)));
   fitLessonWords(box);
 }
 
@@ -4696,7 +4707,7 @@ function renderTonesPage() {
   // practice, a wall of 44 letters, borrowed text that repeated itself, and no word on exceptions; the user:
   // "it is worth it, please implement. We may do away with the topics later"). The text is this page's own
   // now, not the topics' `about`; the Thai in it and the examples are still theirs. One section open at a
-  // time (prefs.toneLearnOpen), so its headings are the contents and the chart is a tap away.
+  // time (buildLesson), so its headings are the contents and the chart is a tap away.
   const sections = [
     ['tones', 'The five tones', [
       text('Every Thai syllable is said on one of five tones, and the tone is part of the word: change it and it’s another word. Tap a tone for more on it.'),
@@ -4766,7 +4777,7 @@ function renderTonesPage() {
       ...(loans.length ? [text('Words borrowed from English keep the tones Thai speakers gave them, often high on the last syllable, whatever the spelling says:'), chips(loans.map((c) => chip(c)))] : []),
     ]],
   ];
-  buildLesson(els.alphaTones, sections, 'toneLearnOpen', 'tones');
+  buildLesson(els.alphaTones, sections, 'tones');
 }
 // The lesson's words, each set in columns as wide as its widest word and no wider (--w; measured, as a grid
 // can't repeat a column sized by its content). Stretched to fill the row till then, a short word's button
@@ -5960,6 +5971,7 @@ function setView(view, { section = state.kind } = {}) {
   els.stage.dataset.kind = state.kind;
   const page = pageNow();
   if (page === leavingPage) [arriveQuietUntil, arriveQuietAt] = quietBefore; // the same tab: as it was
+  else closeLessons(); // another section: its Learn starts closed
   els.tabs.forEach((t) => {
     t.setAttribute('aria-selected', t.dataset.view === page ? 'true' : 'false');
   });
@@ -13314,7 +13326,6 @@ async function speakAndWait(text, lang, scale = 1) {
       // waveform: waveformOf) to its `tail` (a soft ending, and 0.12 s).
       for (const part of parts) {
         if (run !== partsRun || seq !== speakSeq) return;
-        if (part === ' ') { await wait(PHRASE_BREATH * 1000); continue; }
         const u = sampleUrl(part, 'th');
         const wave = u && await waveformOf(u);
         if (run !== partsRun || seq !== speakSeq) return;
@@ -13395,7 +13406,6 @@ function speakerPress(btn, thai) {
 // for a page of them); the joined clips, the last 40, as blob URLs.
 const PHRASE_RATE = 22050;
 const PHRASE_GAP = 0.06; // with the voices' own edges, about 0.13 s between words
-const PHRASE_BREATH = 0.25;
 const phraseGaps = new Map(); // a phrase with a gap of its own (Grammar's sentences: grammar.js WORD_GAP)
 const partVoices = new Map(); // a part's clip's URL -> Promise of its voice (Float32Array), or null
 const joinedPhrases = new Map(); // a phrase -> Promise of its joined clip's blob URL, or null
@@ -13428,9 +13438,9 @@ function joinedPhraseUrl(text, parts) {
   if (!joinedPhrases.has(text)) {
     joinedPhrases.set(text, (async () => {
       const said = parts.filter(Boolean); // a counted phrase's middle can be empty
-      const urls = said.map((p) => p === ' ' || sampleUrl(p, 'th')); // ' ': a breath (a phone number's groups)
+      const urls = said.map((p) => sampleUrl(p, 'th'));
       if (urls.some((u) => !u)) return null;
-      const voices = await Promise.all(urls.map((u) => (u === true ? new Float32Array(Math.round(PHRASE_BREATH * PHRASE_RATE)) : partVoice(u))));
+      const voices = await Promise.all(urls.map((u) => partVoice(u)));
       if (voices.some((v) => !v)) return null;
       const gap = Math.round((phraseGaps.get(text) ?? PHRASE_GAP) * PHRASE_RATE);
       const pcm = new Float32Array(voices.reduce((n, v) => n + v.length, 0) + gap * (voices.length - 1));
@@ -13545,6 +13555,7 @@ function setGrammarChapter(id) {
   toggleGrammarMenu(false);
   if (id === grammarChapter().id) return;
   setPreferences({ grammarChapter: id });
+  closeLessons();
   clearTimeout(grammarTimer);
   stopAudio();
   delete sectionEngines.grammar; // its cards start afresh, as a new set's do on the Alphabet's
@@ -13701,7 +13712,7 @@ function renderGrammarLearn() {
     body.push(popEl('p', 'tones-sub gr-aids-head', 'Practise this chapter'), aids);
     return [s.id, s.title, body];
   });
-  buildLesson(box, sections, `grammarOpen_${ch.id}`, 'which');
+  buildLesson(box, sections, `grammar-${ch.id}`);
 }
 
 // ---- Explore: one sentence, changed a tap at a time ----
@@ -14372,7 +14383,7 @@ function renderTimeLearn(kind = timeKind()) {
   // Date's Learn the last two, Time's the rest (2026-12-16, the user's pick: "Split it").
   const DATE_SECTIONS = ['days', 'dates'];
   const mine = sections.filter(([id]) => DATE_SECTIONS.includes(id) === (kind === 'date'));
-  buildLesson(els.timeLearn, mine, kind === 'date' ? 'dateLearnOpen' : 'timeLearnOpen', mine[0][0]);
+  buildLesson(els.timeLearn, mine, kind);
 }
 
 // ---------- Date (2026-12-16) ----------
@@ -14839,9 +14850,7 @@ function typeNumber(k) {
   }
   const quiz = state.numberQuiz;
   if (!quiz || quiz.done || quiz.options) return;
-  const max = quiz.q.set === 'phone' ? 10 : 7;
-  quiz.typed = k === '⌫' ? quiz.typed.slice(0, -1) : (quiz.typed + k).slice(0, max);
-  if (quiz.q.set !== 'phone') quiz.typed = quiz.typed.replace(/^0+/, '');
+  quiz.typed = (k === '⌫' ? quiz.typed.slice(0, -1) : (quiz.typed + k).slice(0, 7)).replace(/^0+/, '');
   renderNumberTyped();
 }
 
@@ -14906,7 +14915,7 @@ function nextNumberQuestion() {
   renderNumberQuiz();
   if (dir === 'listen' || (dir === 'th' && timeSaysOnChange())) speak(sayNumber(Numbers.sayQuestion(q)));
 }
-const numberWritten = (q, s) => (q.set === 'price' ? `฿${Numbers.showDigits(q, s)}` : Numbers.showDigits(q, s));
+const numberWritten = (q, s = q.n) => `${q.set === 'price' ? '฿' : ''}${Numbers.commas(s)}`;
 function renderNumberTyped() {
   const { q, dir, typed, done, ok, options } = state.numberQuiz;
   els.nuTyped.hidden = !!options;
@@ -14921,7 +14930,7 @@ function renderNumberQuiz() {
   els.numberSetButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.numberSet === set)));
   if (!els.nuQPad.firstChild) numberPad(els.nuQPad, (key) => key('Check', '✓', checkNumber, 'nu-key-go'));
   const p = Numbers.sayQuestion(q);
-  const digits = dir === 'digits' ? Numbers.thaiDigits(Numbers.showDigits(q)) + (q.set === 'price' ? ' บาท' : '') : numberWritten(q);
+  const digits = dir === 'digits' ? Numbers.thaiDigits(Numbers.commas(q.n)) + (q.set === 'price' ? ' บาท' : '') : numberWritten(q);
   const thaiShown = dir === 'th' || (dir === 'listen' && done);
   els.nuQPrompt.textContent = thaiShown ? p.th : dir === 'listen' ? '' : digits;
   els.nuQPrompt.lang = thaiShown || dir === 'digits' ? 'th' : 'en';
@@ -15049,16 +15058,12 @@ function renderNumbersLearn() {
       lessonChips([said('สามร้อยกว่าบาท', 'sǎam-rɔ́ɔi gwàa bàat', ['สาม', 'ร้อย', 'กว่า', 'บาท'], '300-odd baht')]),
       row(quiz('hear prices', 'listen', 'price'), cardsOf(MONEY)),
     ]],
-    ['phone', 'Phone numbers and other uses', [
-      text('A phone number is read a digit at a time, with a breath between its groups.'),
-      lessonChips([(() => { const p = Numbers.phonePhrase('0812345678'); sayNumber(p); return lessonChip({ thai: p.th, translit: p.tl, english: '081 234 5678' }, '081 234 5678'); })()], 'nu-long'),
-      text('You may hear โท for two there, as สอง and สาม are easy to mix up on a bad line.'),
-      words(['errands-phone', 'เบอร์โทร']),
+    ['other', 'Decimals and first, second, third', [
       text('A decimal point is จุด, and the digits after it are read one at a time.'),
       lessonChips([said('สามจุดห้า', 'sǎam jùt hâa', ['สาม', 'จุด', 'ห้า'], '3.5'), said('เจ็ดเปอร์เซ็นต์', 'jèt pəə-sen', ['เจ็ด', 'เปอร์เซ็นต์'], '7%')]),
       text('ที่ before a number makes it first, second, third.'),
       words([BIG, 'ที่หนึ่ง'], [BIG, 'ที่สอง'], [BIG, 'ที่สาม']),
-      row(quiz('hear phone numbers', 'listen', 'phone')),
+      row(cardsOf(BIG)),
     ]],
     ['digits', 'Thai digits', [
       text('Most Thai writing uses the digits you know. You’ll still see these on official papers, temple signs and some prices.'),
@@ -15066,7 +15071,7 @@ function renderNumbersLearn() {
       text('They work as ours do: ๒๕๐ is 250. Mind ๔ and ๕: five has the extra curl.'),
       row(quiz('read Thai digits', 'digits', '99'), cardsOf('numbers-thai-numerals')),
     ]],
-  ], 'numberLearnOpen', 'ninety-nine');
+  ], 'numbers');
 }
 
 // ---------- Classifiers (2026-11-29) ----------
@@ -16525,7 +16530,7 @@ function trySuggestions(known) {
     // Any number, before the time it tells: the lesson, then catching prices by ear (2026-12-16).
     const counted = Object.values(Backup.combinedDaily(store)).some((d) => d.qn) || !!store.tryDone?.numbers;
     add(counted ? 'numbers-quiz' : 'numbers', 'numbers', 47 - ((today.qn || 0) >= 10 ? 25 : 0), {
-      title: counted ? 'Catch numbers by ear' : 'Build any number', why: counted ? 'Hear a price or a phone number and type it.' : 'You know one to ten. A few more words take you to the millions.',
+      title: counted ? 'Catch numbers by ear' : 'Build any number', why: counted ? 'Hear a price or a big number and type it.' : 'You know one to ten. A few more words take you to the millions.',
       label: counted ? 'Start the quiz' : 'Numbers lesson', go: () => { setPreferences({ numberPage: counted ? 'quiz' : 'learn', ...(counted ? { numberQuizDir: 'listen' } : {}) }); goTo('numbers'); },
     });
     const asked = Object.values(Backup.combinedDaily(store)).reduce((a, d) => a + (d.qt || 0), 0);
