@@ -12775,8 +12775,8 @@ The user: "move the menu layout option into the initial setup wizard, along with
 [n]ote that it can be changed in settings later", and "how to make the wizard tabs look navigable?".
 
 - **Menu, the third of five steps:** Beginner (a new install's till then) or Experienced, what each is for, and a picture of
-  the bar it gives, as the setup covers the real one. Custom is Settings → Menu's only. The line under its title says where
-  to change it.
+  the bar it gives, as the setup covers the real one. Custom is Settings → Menu's only. The line under its title says it
+  can be changed, or a menu of your own made, there (the user: "customise in settings, not just change").
 - **The steps are a path,** not a switch: a number in a circle over each name, joined by a line; a tick and a lit line as far
   as you've been (`state.setupReached`), the names in full ink, not grey. Five fit at Largest on a phone (73 each).
 - **Next says where it goes** ("Next: Voice"), and Start at the end.

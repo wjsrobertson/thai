@@ -12945,7 +12945,7 @@ function renderSetup() {
     }), sample());
   } else if (step === 'menu') {
     els.setupTitle.textContent = 'Your menu';
-    els.setupHelp.textContent = `Which sections get a button at the ${PHONE_LAYOUT.matches ? 'bottom' : 'top'}; the rest are under More. You can change this later in Settings → Menu.`;
+    els.setupHelp.textContent = `Which sections get a button at the ${PHONE_LAYOUT.matches ? 'bottom' : 'top'}; the rest are under More. Change this later, or make your own menu, in Settings → Menu.`;
     // The bar as it will be: the setup covers the real one.
     const bar = el('div', 'setup-sample setup-bar');
     bar.setAttribute('aria-hidden', 'true');
