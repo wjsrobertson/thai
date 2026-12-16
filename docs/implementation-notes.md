@@ -12321,9 +12321,11 @@ now - we can cleanup topics later. I like the months and dates idea."
   `time-learn-hours`). Nothing referred to the old `lesson-<id>`.
 - **Six sections:** the hours of the day (first, two lines on what the blocks are: the day cut into
   blocks, each with its word that goes with the hour, the same number a different time in each; the
-  user's call, same day: "should explain briefly what the hour blocks are"; then a row per block of the clock, in the clock ring's day and
-  night colours, led by the numbers said in it, and each row plays an hour in it); minutes, half past
-  and the 24-hour clock; parts of the day; how long and how long ago; days of the week (planet and
+  user's call, same day: "should explain briefly what the hour blocks are"; then the blocks and their
+  hours as one line. A row per block, in the clock ring's colours and each playing an hour, went the
+  same day: the user, "I don't think the boxes examples in section 1 are useful. We have explore for
+  that"); minutes, half past and the 24-hour clock (no examples of minutes and half past, which
+  Explore says: "Some of them in section 2 too"); parts of the day; how long and how long ago; days of the week (planet and
   colour, from days-of-week's about); months and the date (the months by ending, -คม 31, -ยน 30,
   February, with each one's abbreviation; the date's order; the Buddhist year, this year + 543).
 - **Duplicated, as asked:** every example is a Time & Date topic's card, looked up by its Thai

@@ -1,7 +1,7 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
-import { PERIODS, periodOf, timePhrase, timeEnglish } from './time.js';
+import { periodOf, timePhrase, timeEnglish } from './time.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -13355,36 +13355,6 @@ function renderTimeLearn() {
   const go = (label, page) => lessonPractise(`Practise: ${label}`, () => goTimePage(page));
   const cardsOf = (id) => { const d = deckOfId(id); return d ? lessonPractise(`Practise: ${d.name} cards`, () => openTopicCards(id)) : null; };
   const DAY = 'time-telling-day', NIGHT = 'time-telling-night', MIN = 'time-telling-minutes', TOD = 'time-of-day';
-  // The day's blocks, a row each, in the clock ring's colours (.period-<id>): its word, its hours, how an hour
-  // in it is said, and one to hear (the row plays it).
-  const HOW = {
-    midnight: ['เที่ยงคืน', TOD, '“Middle of the night”'],
-    tii: ['ตีสอง', NIGHT, 'ตี, then the hour: ตีสอง is 2 am'],
-    chaao: ['แปดโมงเช้า', DAY, 'The hour, โมง, เช้า: แปดโมงเช้า is 8 am'],
-    noon: ['เที่ยง', TOD, 'Never สิบสองโมง'],
-    baai: ['บ่ายสองโมง', DAY, 'บ่าย, the hour from noon, โมง: บ่ายสองโมง is 2 pm (1 pm is บ่ายโมง)'],
-    yen: ['ห้าโมงเย็น', DAY, 'The hour from noon, โมง, เย็น: ห้าโมงเย็น is 5 pm'],
-    thum: ['สองทุ่ม', NIGHT, 'The hour from 6 pm, ทุ่ม: สองทุ่ม is 8 pm'],
-  };
-  const blocks = el('div', 'lesson-rows time-blocks');
-  for (const p of PERIODS) {
-    const [th, deck, how] = HOW[p.id];
-    const c = card(deck, th);
-    const b = el('button', `lesson-row time-block period-${p.id}`);
-    b.type = 'button';
-    const name = el('span', 'lesson-row-name');
-    name.append(Object.assign(el('b', '', p.th), { lang: 'th' }), el('span', '', p.en));
-    const t = el('span', 'lesson-row-text');
-    t.append(name, noteText(el('span', 'lesson-row-how'), how));
-    // The numbers said in it, as the clock band's cells have them: ทุ่ม 1–5, เย็น 4–6, 12 for noon and midnight.
-    const [a, z] = [p.count(p.hours[0]), p.count(p.hours[p.hours.length - 1])];
-    b.append(Object.assign(el('span', 'time-block-count', a === z ? `${a}` : `${a}–${z}`), { ariaHidden: 'true' }), t);
-    if (c) {
-      b.title = `${c.thai} ${c.translit}: ${c.english}`;
-      b.addEventListener('click', () => speak(cardSay(c)));
-    }
-    blocks.append(b);
-  }
   // The months by their endings: -คม 31 days, -ยน 30, and February.
   const months = (allDecks.find((d) => d.id === 'months-calendar')?.cards || []).filter((c) => /(คม|ยน|พันธ์)$/.test(c.thai));
   // Each with its English and how it's written short (its card's note: ม.ค.).
@@ -13395,8 +13365,10 @@ function renderTimeLearn() {
     ['hours', 'The hours of the day', [
       // What the blocks are, before them (the user's call, 2026-12-16: "should explain briefly what the hour blocks are").
       text('Thai doesn’t count the day as twice twelve. It cuts it into blocks of a few hours, morning, afternoon, evening, night, and each block has its own word that goes with the hour: แปดโมงเช้า is “eight o’clock, morning”, and ทุ่ม counts the evening’s hours from 6 pm. Noon and midnight have a word of their own.'),
-      text('So the same number is a different time in each block: สอง is 2 am as ตีสอง, 2 pm as บ่ายสองโมง, 8 pm as สองทุ่ม. Tap a block to hear an hour in it.'),
-      blocks,
+      // The blocks as a line, not a row each with an hour to hear (rows from 2026-12-16 till the same day, the
+      // user's call: "I don't think the boxes examples in section 1 are useful. We have explore for that").
+      text('The blocks: ตี 1–5 am, …โมงเช้า 6–11 am, เที่ยง noon, บ่าย…โมง 1–3 pm, …โมงเย็น 4–6 pm, …ทุ่ม 7–11 pm, เที่ยงคืน midnight.'),
+      text('So the same number is a different time in each block: สอง is 2 am as ตีสอง, 2 pm as บ่ายสองโมง, 8 pm as สองทุ่ม.'),
       text('Each block counts on from its start: บ่าย and เย็น from noon, ทุ่ม from 6 pm, ตี from midnight. In speech the block’s word is often left off when it’s clear: แปดโมง for 8 am, บ่ายสอง for 2 pm.'),
       text('The words were sounds once: โมง the gong struck for the daytime hours, ทุ่ม the drum beaten in the evening, and ตี is “to strike”.'),
       sub('Asking the time:'),
@@ -13404,8 +13376,8 @@ function renderTimeLearn() {
       row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf(DAY), cardsOf(NIGHT)),
     ]],
     ['minutes', 'Minutes, half past and the 24-hour clock', [
-      text('Minutes go after the hour, then นาที, which can be left off. Half past is ครึ่ง, after the hour.'),
-      words(MIN, ['แปดโมงครึ่ง', 'บ่ายสามโมงครึ่ง', 'ทุ่มครึ่ง', 'สิบโมงสิบห้านาที']),
+      // No examples of these: Explore says any time (the user's call, 2026-12-16: "Some of them in section 2 too").
+      text('Minutes go after the hour, then นาที, which can be left off: สิบโมงสิบห้านาที. Half past is ครึ่ง, after the hour: แปดโมงครึ่ง. Explore says any time this way.'),
       text('There’s no “quarter to”: say how many more minutes, then the hour. ตรง is on the dot, ประมาณ about.'),
       words(MIN, ['อีกสิบห้านาทีหกโมง', 'สองทุ่มตรง', 'ประมาณบ่ายสอง']),
       text('Tickets, timetables and the news use the 24-hour clock: the hour, then นาฬิกา, written 14.00 น. Said aloud day to day, it’s still the blocks.'),
