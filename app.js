@@ -452,7 +452,7 @@ const DEFAULT_SETTINGS = {
   thaiSpeed: 0.7,                 // playback speed multiplier for Thai audio (samples and TTS), 0.5–1 (1 until 2026-10-18)
   theme: 'dark',                  // Settings → Theme: dark | charcoal | light | night | black
   thaiFont: 'looped',             // Settings → Display → Thai font: 'looped' (Noto Looped Thai) | 'loopless' (Noto Sans Thai)
-  menu: 'experienced',            // Settings → Menu: 'beginner' | 'experienced' | 'custom' (index.html's MENU)
+  menu: 'experienced',            // Settings → Menu: 'beginner' | 'experienced' | 'custom' (index.html's MENU); a new install is put on 'beginner' (noteFirstRun)
   menuOrder: [],                  // Custom's sections in order, the first four on the bar; kept while another is chosen
   layout: 'auto',                 // Settings → Display → Layout: 'auto' (by width) | 'mobile' | 'desktop' (applyLayout)
   spellingStyle: 'vowels',        // the spell-aloud buttons: 'vowels' (names, vowels whole) | 'letters' (names, as written) | 'school' (sounds)
@@ -12703,6 +12703,12 @@ function noteFirstRun() {
     || Object.keys(store.settings || {}).some((k) => k !== 'offlineAudio')
     || Object.entries(store).some(([k, v]) => !['prefs', 'settings'].includes(k) && has(v));
   setPreferences({ setupDone: used });
+  // A new install starts on the Beginner menu, and anyone already here keeps Experienced (2026-12-16, the
+  // user's call, in place of another setup step: "the first run tabs were getting quite crowded").
+  if (!used) {
+    setSettings({ menu: 'beginner' });
+    applyMenu();
+  }
 }
 
 function renderSetup() {

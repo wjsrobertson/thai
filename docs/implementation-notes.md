@@ -12566,6 +12566,8 @@ menu buttons to whatever order they like... although More... should always be th
   always the bar's last, Settings the list's. A wider screen has Home in the corner and Settings as ⚙, so it passes
   over Home and its bar takes the next section.
 - **Experienced** is the menu as it was (Words, Phrases, Stories, Vocab) and the default, so nobody's changed.
+  **A new install starts on Beginner** (`noteFirstRun`; the user's call, rather than a fifth setup step), and so does
+  Start over, which empties the app as a new install.
   **Beginner** is Alphabet, Words, Phrases, Dictionary (the user's call; Tones for Dictionary at first); More: Home,
   Tones, Stories, Vocab, Grammar, Classifiers, Time, Typing.
 - **Where:** a row at the top of Settings under Theme, saying which is on, that opens a page of its own with ‹, as
