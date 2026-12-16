@@ -12531,3 +12531,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   goes; answering with the verb; อะไร and ใคร as anything, nothing and no one.
 - **Can, must and want** (`can`): the three cans after the verb (ได้, เป็น, ไหว), ได้ before it (got to), ต้อง,
   ควร, อาจจะ, น่าจะ, อยาก and อยากได้, ลอง … ดู. Mix-up: ได้ไป, ไปได้.
+- **Describing things** (`describe`): the word after the thing; มาก, จัง, เกินไป; colours; how it's done (อย่าง);
+  ทุก, แต่ละ, บาง, หลาย, ทั้ง. Mix-up: ทุกวัน, ทั้งวัน.
