@@ -12566,8 +12566,11 @@ menu buttons to whatever order they like... although More... should always be th
   always the bar's last, Settings the list's. A wider screen has Home in the corner and Settings as ⚙, so it passes
   over Home and its bar takes the next section.
 - **Experienced** is the menu as it was (Words, Phrases, Stories, Vocab) and the default, so nobody's changed.
-  **Beginner** is Alphabet, Tones, Words, Phrases; More: Home, Stories, Vocab, Grammar, Classifiers, Time, Typing,
-  Dictionary. What's in it was ours to pick.
+  **Beginner** is Alphabet, Words, Phrases, Dictionary (the user's call; Tones for Dictionary at first); More: Home,
+  Tones, Stories, Vocab, Grammar, Classifiers, Time, Typing.
+- **Where:** a row at the top of Settings under Theme, saying which is on, that opens a page of its own with ‹, as
+  the sections do (the user: "at the same main level as Mute, Text size, Theme and have it pop up in a dialog"). A
+  search finds the row.
 - **Custom** starts from the menu in use and keeps its order while another is chosen. Its list has ▲ ▼ and a handle
   to drag by on each row (`dragMenuRow`: pointer events, the page scrolling near its edges), with a strip where More
   starts. Changes save and show at once; a phone's bar is in view under Settings.

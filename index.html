@@ -141,7 +141,7 @@
     // change (applyMenu). 'experienced' is the menu as it was before there was a choice, and the default.
     (function () {
       var PRESETS = {
-        beginner: ['alphabet', 'tones', 'words', 'phrases', 'home', 'stories', 'vocab', 'grammar', 'classifiers', 'time', 'typing', 'dictionary'],
+        beginner: ['alphabet', 'words', 'phrases', 'dictionary', 'home', 'tones', 'stories', 'vocab', 'grammar', 'classifiers', 'time', 'typing'],
         experienced: ['words', 'phrases', 'stories', 'vocab', 'home', 'alphabet', 'tones', 'grammar', 'classifiers', 'dictionary', 'time', 'typing'],
       };
       var BAR = 4, all = PRESETS.experienced;
@@ -686,6 +686,14 @@
             </select>
           </label>
         </div>
+        <!-- Menu (2026-12-16, the user's call: "at the same main level as Mute, Text size, Theme and have it pop
+             up in a dialog once selected"; a section in the list below for an hour). Opens the menu page below. -->
+        <div class="setting-group" data-search="menu layout bar tabs buttons sections order reorder rearrange move customise customize custom beginner experienced more navigation">
+          <button type="button" class="setting-row menu-open" id="setting-menu-open" aria-haspopup="dialog">
+            <span class="setting-label">Menu</span>
+            <span class="menu-value" id="setting-menu-value"></span>
+          </button>
+        </div>
       </div>
 
       <!-- Each category's line icon (2026-10-12, the user's request): Topics, Reading and Flashcards
@@ -795,10 +803,10 @@
       </details>
 
       <!-- Menu (2026-12-16, the user's request): which sections are on the bar and which in More. The choices and
-           Custom's list are drawn by renderMenuSettings; a phone's bar, in view below, changes as they do. -->
+           Custom's list are drawn by renderMenuSettings; opened by Menu at the top of Settings, and not in the list; a phone's bar, in view below, changes as they do. -->
       <details class="settings-cat" data-cat="menu">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 15h18M8 17.5h.01M12 17.5h.01M16 17.5h.01" /></svg>Menu</summary>
-        <div class="setting-group" data-search="menu layout bar tabs buttons sections order reorder rearrange move customise customize custom beginner experienced more navigation">
+        <div>
           <div class="setup-choices menu-choices" id="setting-menu" role="radiogroup" aria-label="Menu"></div>
           <div id="menu-custom" hidden>
             <p class="setting-cat-note menu-note" id="menu-note"></p>

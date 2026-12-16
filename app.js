@@ -362,6 +362,8 @@ const els = {
   setDevFeatures: document.getElementById('setting-dev-features'),
   setReadStoryTitles: document.getElementById('setting-read-story-titles'),
   setMenu: document.getElementById('setting-menu'),
+  menuOpen: document.getElementById('setting-menu-open'),
+  menuValue: document.getElementById('setting-menu-value'),
   menuCustom: document.getElementById('menu-custom'),
   menuNote: document.getElementById('menu-note'),
   menuList: document.getElementById('menu-list'),
@@ -6075,7 +6077,7 @@ function applyLayout() {
 // Beginner, Experienced (the menu before there was a choice) or Custom, for a phone's bar and a wider
 // screen's alike (2026-12-16, the user's request; index.html's MENU has the orders and lays them out).
 const MENU_CHOICES = [
-  { value: 'beginner', name: 'Beginner', help: 'Reading, tones and first words on the bar.' },
+  { value: 'beginner', name: 'Beginner', help: 'Reading, first words and the dictionary on the bar.' },
   { value: 'experienced', name: 'Experienced', help: 'Words, stories and vocabulary on the bar.' },
   { value: 'custom', name: 'Custom', help: 'Put the sections in your own order.' },
 ];
@@ -6188,6 +6190,7 @@ function dragMenuRow(e, row, grip) {
 
 function renderMenuSettings() {
   const choice = menuChoice();
+  els.menuValue.textContent = MENU_CHOICES.find((c) => c.value === choice).name;
   const { PRESETS, BAR, orderOf } = window.MENU;
   els.setMenu.replaceChildren(...MENU_CHOICES.map(({ value, name, help }) => {
     const b = Object.assign(popEl('button', 'setup-choice'), { type: 'button' });
@@ -6478,6 +6481,11 @@ function bindSettings() {
     });
   }
   els.settingsBack.addEventListener('click', () => closeSettingsCat());
+  // Menu, at the top: the same kind of page. Found by a search, the search is cleared first.
+  els.menuOpen.addEventListener('click', () => {
+    if (els.settingsSearch.value) { els.settingsSearch.value = ''; filterSettings(''); }
+    openSettingsCat(els.settingsSection.querySelector('[data-cat="menu"]'));
+  });
 }
 
 // Settings like an iPhone's (2026-12-03, the user: "When you open a settings section like 'List' or
@@ -6508,14 +6516,14 @@ function closeSettingsCat({ focus = true } = {}) {
   els.settingsTitle.textContent = 'Settings';
   els.settingsSection.scrollTop = settingsListTop;
   markSettingsScrolled();
-  if (focus && cat) cat.querySelector('summary').focus({ preventScroll: true });
+  if (focus && cat) (cat.dataset.cat === 'menu' ? els.menuOpen : cat.querySelector('summary')).focus({ preventScroll: true });
 }
 
 function filterSettings(q) {
   const query = q.trim().toLowerCase();
   els.settingsModal.classList.toggle('searching', !!query); // the sections' names as headings, not rows
   const groups = els.settingsSection.querySelectorAll('.setting-group[data-search]');
-  const cats = els.settingsSection.querySelectorAll('.settings-cat');
+  const cats = els.settingsSection.querySelectorAll('.settings-cat:not([data-cat="menu"])'); // Menu's is found by its row at the top
   let anyVisible = false;
 
   // About is never a search result (2026-12-03, the user's call): its credits and notes name voices,
