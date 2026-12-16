@@ -67,7 +67,7 @@ body { padding-top: env(safe-area-inset-top, 0px); }
 }
 .tab-svg { display: block; width: 24px; height: 24px; }
 .tab[aria-selected="true"] { background: none; color: var(--accent); }
-.tab[aria-selected="true"]:hover { color: var(--accent); }
+@media (hover: hover) { .tab[aria-selected="true"]:hover { color: var(--accent); } }
 /* ‹ › in the middle of the room under the card, 18 px above and below (2026-10-15, the user's call;
    it was 24 above, 12 below): the row 6 px up into its gap, the page 18 px under it (the stage's
    usual 24, less: the card gets it). Write's the same. Recognition's answers and Recall's grades in
@@ -262,7 +262,8 @@ html { scroll-padding: calc(var(--pinned-h) + 12px) 0 calc(var(--tabbar-h) + env
 
 /* Corner controls shrink so they no longer cover the word (72 px since 2026-10-09, from 48). */
 .card .face { padding: 84px 16px; }
-.card .face:has(> .face-body.pic-beside) { padding-block: 73px; } /* a letter's back in Safari (664): its last line was cut off once the topic button had a row of its own (2026-12-16) */
+.card .face-body.pic-beside.no-note > :not(.card-pic) { margin-block: 0; }
+.card .face:has(> .face-body.pic-beside) { padding-block: 70px; } /* a letter's back in Safari (664): its last line was cut off once the topic button had a row of its own (2026-12-16) */
 .pos-badge { top: 10px; left: 10px; height: 28px; min-width: 56px; padding: 0 10px; font-size: 13px; }
 .speak, .flip-btn, .spell-btn { width: 72px; height: 72px; }
 .flip-btn, .spell-btn { bottom: 10px; }

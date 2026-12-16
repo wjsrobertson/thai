@@ -12758,6 +12758,13 @@ Dead Syllables, Tone Rules, Read the Tone, Vowels Before a Final.
 ### The layout check (2026-12-16)
 
 Eight failures at 390 wide, there before the day's menu change too. Two were real, from the topic button's own row: it
-stayed over Type with the keyboard up (now hidden, `.topic-row`), and a letter's back lost its last line at 664 (73 px of
-padding, not 84, with the picture beside the words). The rest were the check: the card text's own padding counted as text
+stayed over Type with the keyboard up (now hidden, `.topic-row`), and a letter's back lost its last line at 664 (70 px of
+padding, not 84, with the picture beside the words, and no gaps between the lines). The rest were the check: the card text's own padding counted as text
 (since 12-12), and the Alphabet's line expected where it was before the set picker had a row over it.
+
+## A phone keeps no hover (2026-12-16)
+
+The user's screenshot: on Home, Typing lit white in the tab bar ("sometimes a word gets bolded that isn't the current
+selection. This is on iphone"). iOS keeps `:hover` on the last thing tapped. Some rules were already under
+`@media (hover: hover)`; the other 52 are now too (the tabs, switches, card buttons, rows). **A new `:hover` rule goes
+inside that query, always**; its `:focus-visible` or `.playing` partner in a rule of its own.

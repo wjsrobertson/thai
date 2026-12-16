@@ -285,7 +285,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   background: var(--panel-2);
   color: var(--ink);
 }
-.tab:hover { color: var(--ink); }
+@media (hover: hover) { .tab:hover { color: var(--ink); } }
 /* More on a wider screen (2026-11-22, when Dictionary and Time went into it): a list under its tab
    (openMore places it), over the page undimmed; a click anywhere else closes it. Lit as a tab is
    while one of its pages shows. A section on the bar isn't in it, nor are Home and Settings, which are
@@ -321,7 +321,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
     font-size: 17px;
     text-align: left;
   }
-  .more-item:hover { background: var(--panel-2); }
+  @media (hover: hover) { .more-item:hover { background: var(--panel-2); } }
   .tab.no-desk, .more-item.no-desk { display: none; }
   .more-svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
   .more-label { flex: 1; }
@@ -339,10 +339,10 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   line-height: 1;
   cursor: pointer;
 }
-.tab-icon:hover {
+@media (hover: hover) { .tab-icon:hover {
   color: var(--accent);
   border-color: var(--accent);
-}
+} }
 .tab-icon[aria-expanded="true"] {
   color: var(--accent);
   border-color: var(--accent);
@@ -381,10 +381,10 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   min-width: min(220px, 100%); /* a long topic name ends in "…" (its label) rather than pushing the button wide; at
      least 220px, so Study's switch beside it can't squeeze it to a letter (2026-10-14) */
 }
-.deck-button:hover {
+@media (hover: hover) { .deck-button:hover {
   border-color: var(--accent);
   background: var(--panel-2);
-}
+} }
 .deck-button-label {
   white-space: nowrap;
   overflow: hidden;
@@ -459,7 +459,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   padding: 4px 8px;
   border-radius: 6px;
 }
-.modal-close:hover { color: var(--ink); background: var(--panel-2); }
+@media (hover: hover) { .modal-close:hover { color: var(--ink); background: var(--panel-2); } }
 /* The word dialog's ‹, at the head's left when there's a dialog to go back to (popEnter, 2026-11-22).
    A raised round button with a bold chevron in the text's colour (the same day, the user's call: "a bit
    more prominent" than the muted ‹ glyph it was, as ✕ is). */
@@ -478,7 +478,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   color: var(--ink);
 }
 .modal-back .back-icon { width: 24px; height: 24px; margin-left: -1px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.modal-back:hover { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) { .modal-back:hover { color: var(--accent); border-color: var(--accent); } }
 .modal-back[hidden] { display: none; }
 .modal-search {
   padding: 12px 20px;
@@ -532,7 +532,7 @@ html.modal-open body {
   white-space: nowrap;
   cursor: pointer;
 }
-.scope-all:hover { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) { .scope-all:hover { color: var(--accent); border-color: var(--accent); } }
 .scope-all.current { color: var(--accent); border-color: var(--accent); background: var(--panel-2); }
 /* The picker's tabs, Topics | My lists | Everything, above its list (renderPickerTabs; it was Cards'
    Everything / By topic until the lists spike, 2026-10-20). */
@@ -560,7 +560,7 @@ html.modal-open body {
   border-radius: 6px;
   cursor: pointer;
 }
-.cat-header:hover { color: var(--ink); background: var(--panel-2); }
+@media (hover: hover) { .cat-header:hover { color: var(--ink); background: var(--panel-2); } }
 .cat-caret {
   font-size: 10px;
   width: 10px;
@@ -598,10 +598,10 @@ html.modal-open body {
   font-weight: 500;
   cursor: pointer;
 }
-.sub-header:hover {
+@media (hover: hover) { .sub-header:hover {
   background: var(--panel-2);
   border-color: var(--border);
-}
+} }
 .sub-caret {
   font-size: 10px;
   width: 10px;
@@ -640,10 +640,10 @@ html.modal-open body {
   color: var(--ink);
   cursor: pointer;
 }
-.deck-row:hover {
+@media (hover: hover) { .deck-row:hover {
   background: var(--panel-2);
   border-color: var(--border);
-}
+} }
 .deck-row.current {
   background: var(--panel-2);
   border-color: var(--accent);
@@ -722,7 +722,7 @@ html.modal-open body {
   padding-right: 8px;
   border-radius: 8px;
 }
-.word-hit:hover { background: var(--panel-2); }
+@media (hover: hover) { .word-hit:hover { background: var(--panel-2); } }
 .word-hit-main {
   flex: 1;
   min-width: 0;
@@ -760,9 +760,9 @@ html.modal-open body {
   font-weight: 600;
 }
 .word-hit .row-review .review-icon { width: 27px; height: 27px; margin: 0; }
-.word-hit .row-review:hover { color: var(--accent); background: var(--panel); }
+@media (hover: hover) { .word-hit .row-review:hover { color: var(--accent); background: var(--panel); } }
 .word-hit .row-review.added { color: var(--muted); } /* filled grey, not green (2026-11-27, the user's call: "rather gharish") */
-.word-hit .row-speak:hover { color: var(--accent); background: var(--panel); }
+@media (hover: hover) { .word-hit .row-speak:hover { color: var(--accent); background: var(--panel); } }
 .word-hits-more { margin: 8px 12px 12px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
 /* The word a search result opened (showWordInTopic). */
 .wordtable tbody tr.search-hit { background: var(--accent-soft); transition: background .6s; }
@@ -822,10 +822,10 @@ html.modal-open body {
 .settings-cat:not([open]) > summary::before {
   transform: rotate(-90deg);
 }
-.settings-cat > summary:hover {
+@media (hover: hover) { .settings-cat > summary:hover {
   color: var(--ink);
   background: var(--panel-2);
-}
+} }
 /* Settings like an iPhone's (2026-12-03, the user's call; openSettingsCat): the sections a panel of
    rows, an icon, the name and ›, each opening as a page of its own, with ‹ and its name at the top and
    no search. While searching, the names are headings over what matched, as before. */
@@ -1084,7 +1084,7 @@ button {
   padding: 6px 10px;
   font-size: 15px;
 }
-.ghost:hover { color: var(--ink); border-color: var(--border-strong); }
+@media (hover: hover) { .ghost:hover { color: var(--ink); border-color: var(--border-strong); } }
 
 .stage {
   position: relative;
@@ -1134,10 +1134,10 @@ button {
   z-index: 3;
   transition: color .15s, border-color .15s, transform .2s;
 }
-.flip-btn:hover {
+@media (hover: hover) { .flip-btn:hover {
   color: var(--accent);
   border-color: var(--accent);
-}
+} }
 .flip-btn:active {
   transform: rotate(180deg);
 }
@@ -1172,7 +1172,7 @@ button {
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-.spell-btn:hover { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) { .spell-btn:hover { color: var(--accent); border-color: var(--accent); } }
 /* A spelling being read out: the button lights up and its waves pulse; pressing it again stops it. */
 .spell-btn.playing, .wordtable .row-spell.playing { color: var(--accent); border-color: var(--accent); }
 .playing .spell-waves { animation: spellWaves 1s ease-in-out infinite; }
@@ -1203,9 +1203,9 @@ button {
   font: inherit;
   line-height: 1;
 }
-.seg-btn:hover {
+@media (hover: hover) { .seg-btn:hover {
   color: var(--ink);
-}
+} }
 /* Direction labels: "Thai → English" on desktop, "TH → EN" on the phone (mobile.css), so the
    direction and Learn | Test | Review fit on one row. */
 .dir-short { display: none; }
@@ -1314,10 +1314,10 @@ body { display: flex; flex-direction: column; }
   align-items: center;
   justify-content: center;
 }
-.nav-btn:hover:not(:disabled) {
+@media (hover: hover) { .nav-btn:hover:not(:disabled) {
   color: var(--accent);
   border-color: var(--accent);
-}
+} }
 .nav-btn:disabled {
   opacity: 0.3;
   cursor: not-allowed;
@@ -1326,7 +1326,7 @@ body { display: flex; flex-direction: column; }
    (2026-10-10, the user's request). With a single card it's disabled and plain again (‹ › go round
    since 2026-10-21, so there's no end to stop at). */
 #next-btn:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-#next-btn:hover:not(:disabled) { filter: brightness(1.08); }
+@media (hover: hover) { #next-btn:hover:not(:disabled) { filter: brightness(1.08); } }
 /* 🔀 (goRandom): under the card here, between ‹ › on a phone (mobile.css); hidden with them. */
 .shuffle-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* 12 px under the card, as ‹ › are beside it, and the page's foot 24 rather than 32, so Browse still
@@ -1469,10 +1469,10 @@ body { display: flex; flex-direction: column; }
   cursor: pointer;
   z-index: 3;
 }
-.speak:hover {
+@media (hover: hover) { .speak:hover {
   color: var(--accent);
   border-color: var(--accent);
-}
+} }
 /* Auto-play's A, to the left of the speaker, level with its middle: filled when on; grey with a
    slash when off (the card then keeps quiet until the speaker is pressed). An invisible 10 px margin
    makes it an easier tap. Until 2026-10-11 it sat on the speaker's lower-left edge; the user found
@@ -1720,7 +1720,7 @@ body { display: flex; flex-direction: column; }
   color: var(--ink);
   cursor: pointer;
 }
-.dict-letter:hover:not(:disabled) { border-color: var(--accent); }
+@media (hover: hover) { .dict-letter:hover:not(:disabled) { border-color: var(--accent); } }
 .dict-letter:disabled { opacity: .35; cursor: default; }
 .dict-empty { color: var(--muted); }
 /* Alphabet in Order's letter tiles (renderLetterBoard), the Words grid's: lit while the name plays. */
@@ -1915,7 +1915,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .write-speak { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
   background: transparent; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
 .write-speak .speaker-icon { width: 26px; height: 26px; }
-.write-speak:hover, .write-speak.playing { color: var(--accent); }
+.write-speak.playing { color: var(--accent); }
+@media (hover: hover) { .write-speak:hover { color: var(--accent); } }
 .write-cover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .write-mode { display: flex; margin: 0 0 12px; }
 .write-mode .seg-btn { flex: 1; }
@@ -2146,13 +2147,15 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 }
 /* A row's Thai opens the word pop-up (showWordPop); it's lit while its pop-up is open. */
 .wordtable td.col-thai { cursor: pointer; }
-.wordtable td.col-thai:hover, .wordtable td.col-thai:focus-visible { color: var(--accent); outline: none; }
+.wordtable td.col-thai:focus-visible { color: var(--accent); outline: none; }
+@media (hover: hover) { .wordtable td.col-thai:hover { color: var(--accent); outline: none; } }
 .wordtable td.col-thai.on { color: var(--accent); }
 /* A phrase is its words, each opening its own pop-up (2026-10-10): the word lights, not the cell. */
 .wordtable td.col-thai.col-phrase { cursor: default; }
-.wordtable td.col-thai.col-phrase:hover { color: inherit; }
+@media (hover: hover) { .wordtable td.col-thai.col-phrase:hover { color: inherit; } }
 .tw { border-radius: 6px; cursor: pointer; transition: background-color .1s, color .1s; }
-.tw:hover, .tw:focus-visible { color: var(--accent); outline: none; }
+.tw:focus-visible { color: var(--accent); outline: none; }
+@media (hover: hover) { .tw:hover { color: var(--accent); outline: none; } }
 .tw.on { color: var(--accent); background: var(--panel-2); }
 .tw-gap { display: none; }
 .wordtable.show-spaces .tw-gap { display: inline; }
@@ -2204,7 +2207,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   text-underline-offset: 0.35em;
   border-radius: 4px;
 }
-.say:hover, .say:focus-visible { color: var(--accent); outline: none; }
+.say:focus-visible { color: var(--accent); outline: none; }
+@media (hover: hover) { .say:hover { color: var(--accent); outline: none; } }
 .say.playing { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* The Reading page (2026-10-08): the topic's stories, an accordion (2026-10-12): the open one's
@@ -2225,7 +2229,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   text-align: left;
   cursor: pointer;
 }
-.reading-item:hover { border-color: var(--accent); }
+@media (hover: hover) { .reading-item:hover { border-color: var(--accent); } }
 .reading-item-chevron { flex: none; color: var(--muted); font-size: 1.5em; line-height: 1; transition: transform .15s; }
 /* The row of the story the dialog shows (showStoryPop's anchor). */
 .reading-item.on { border-color: var(--accent); }
@@ -2310,14 +2314,15 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   font-size: calc(13px * var(--fs, 1));
   cursor: pointer;
 }
-.reader-toggle:hover { color: var(--ink); }
+@media (hover: hover) { .reader-toggle:hover { color: var(--ink); } }
 .reader-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel-2); }
 .reader-line { display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); }
 .reader-line:first-child { border-top: 0; }
 .reader-body { flex: 1; min-width: 0; }
 .reader-th { margin: 0; color: var(--ink); font-size: calc(26px * var(--fs, 1)); line-height: 1.55; }
 .rw { border-radius: 6px; cursor: pointer; transition: background-color .1s, color .1s; }
-.rw:hover, .rw:focus-visible { background: var(--panel-2); outline: none; }
+.rw:focus-visible { background: var(--panel-2); outline: none; }
+@media (hover: hover) { .rw:hover { background: var(--panel-2); outline: none; } }
 .rw.on { color: var(--accent); background: var(--panel-2); }
 /* The word being said as its sentence plays (lightSpokenWord). */
 .rw.speaking { color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -2343,7 +2348,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   font-size: 27px;
   cursor: pointer;
 }
-.reader-play:hover { color: var(--accent); background: var(--panel-2); }
+@media (hover: hover) { .reader-play:hover { color: var(--accent); background: var(--panel-2); } }
 .reader-play .speaker-icon { width: 30px; height: 30px; }
 .pop-tr { color: var(--accent); font-style: italic; margin-right: 8px; }
 .pop-en { color: var(--ink); }
@@ -2364,7 +2369,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   font-weight: 600;
   cursor: pointer;
 }
-.pop-actions button:hover { color: var(--accent); background: var(--panel-2); }
+@media (hover: hover) { .pop-actions button:hover { color: var(--accent); background: var(--panel-2); } }
 .pop-actions .review-icon { width: 27px; height: 27px; margin: 0; }
 .pop-actions .speaker-icon { width: 31px; height: 31px; }
 .pop-actions .pop-spell { font-size: 26px; }
@@ -2601,7 +2606,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* Its words open the word dialog (2026-11-28): dotted underline as .say; the new word keeps its own. */
 .ps-word { cursor: pointer; border-radius: 4px; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 0.3em; }
 .ps-word.vp-missing { text-decoration: underline; text-decoration-color: currentColor; }
-.ps-word:hover, .ps-word:focus-visible { color: var(--accent); outline: none; }
+.ps-word:focus-visible { color: var(--accent); outline: none; }
+@media (hover: hover) { .ps-word:hover { color: var(--accent); outline: none; } }
 .ps-card .vocab-go { margin-top: 10px; }
 /* Its rows stacked at every width, as a phone's List rows are (mobile.css): Thai, transliteration and
    English down the left, the buttons on the right. In Vocabulary's 560 column the table's columns left
@@ -2631,7 +2637,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
    phrases under that; each a full-width button, its caret, and the count. */
 .vocab-phrase-table tbody tr.vp-head { display: block; padding: 0; border-bottom: 1px solid var(--border); }
 .vocab-phrase-table tbody tr.vp-head:last-child { border-bottom: 0; }
-.vocab-phrase-table tbody tr.vp-head:hover { background: none; }
+@media (hover: hover) { .vocab-phrase-table tbody tr.vp-head:hover { background: none; } }
 .vp-head-btn {
   display: flex;
   align-items: center;
@@ -2654,7 +2660,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .vp-head-name { flex: 1 1 auto; min-width: 0; }
 .vp-head-count { flex: none; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 400; font-variant-numeric: tabular-nums; }
 .vp-missing { white-space: nowrap; color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; border-radius: 6px; cursor: pointer; }
-.vp-missing:hover, .vp-missing:focus-visible { background: var(--panel-2); outline: none; }
+.vp-missing:focus-visible { background: var(--panel-2); outline: none; }
+@media (hover: hover) { .vp-missing:hover { background: var(--panel-2); outline: none; } }
 /* Two new words side by side (Two words short, 2026-11-29): a gap, so the underlines don't join into one. */
 .vp-missing + .vp-missing, .vp-missing + .tw-gap + .vp-missing { margin-left: 0.25em; }
 .show-spaces .vp-missing + .tw-gap + .vp-missing { margin-left: 0; } /* Word gaps on: the space is there */
@@ -2943,7 +2950,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-ask-mark::after { content: ''; position: absolute; inset: -12px -6px; } /* 44 and more to tap */ /* the question, to be read: larger than the 14 it was, and not grey (2026-12-14) */
 #tl-score.tl-good { color: var(--good); }
 #tl-score.tl-bad { color: var(--again); }
-.tl-play.playing, .tl-play:hover { color: var(--accent); border-color: var(--accent); background: var(--control); }
+.tl-play.playing { color: var(--accent); border-color: var(--accent); background: var(--control); }
+@media (hover: hover) { .tl-play:hover { color: var(--accent); border-color: var(--accent); background: var(--control); } }
 .tl-play[hidden] { display: none; }
 /* Next, round, at the end of the card's last row beside the reason; its room kept, so nothing moves when it
    comes. The reason has three lines' room there, and a space the button's width before it, to sit in the middle. */
@@ -3130,7 +3138,8 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .pop-clf-counts.plain { cursor: default; }
 .pop-clf-link.pop-clf-self { color: var(--ink); } /* a noun counted by itself, not a classifier to open */
 .clf-tap { border-radius: 6px; cursor: pointer; }
-.clf-tap:hover, .clf-tap:focus-visible { background: var(--panel-2); outline: none; }
+.clf-tap:focus-visible { background: var(--panel-2); outline: none; }
+@media (hover: hover) { .clf-tap:hover { background: var(--panel-2); outline: none; } }
 .clf-count { margin: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); text-align: center; font-variant-numeric: tabular-nums; } /* Quiz's score */
 /* Quiz: the question in a card, four classifiers in two rows. */
 .clf-q { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; text-align: center; }
@@ -3379,7 +3388,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .pw-th { font-size: calc(22px * var(--fs, 1)); line-height: 1.4; }
 .pw-tr { color: var(--accent); font-style: italic; }
 .pw-en { color: var(--muted); }
-.pw-open:hover .pw-th { color: var(--accent); }
+@media (hover: hover) { .pw-open:hover .pw-th { color: var(--accent); } }
 .pw-actions { flex: none; display: flex; align-items: center; }
 .pw-actions button {
   display: inline-flex;
@@ -3393,7 +3402,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   border-radius: 50%;
   color: var(--muted);
 }
-.pw-actions button:hover { color: var(--accent); background: var(--panel-2); }
+@media (hover: hover) { .pw-actions button:hover { color: var(--accent); background: var(--panel-2); } }
 .pw-actions .row-review.added { color: var(--muted); } /* filled grey (2026-11-27) */
 .pw-actions .review-icon { width: 27px; height: 27px; margin: 0; }
 .pw-actions .speaker-icon { width: 30px; height: 30px; }
@@ -3441,7 +3450,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   text-align: left;
   cursor: pointer;
 }
-.ctx-from:hover { color: var(--accent); }
+@media (hover: hover) { .ctx-from:hover { color: var(--accent); } }
 .ctx-from .arrow-icon { flex: none; }
 .ctx-more { display: block; width: 100%; min-height: 44px; margin: 6px 0 2px; }
 .ctx-more[hidden] { display: none; }
@@ -3571,9 +3580,9 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   font-size: calc(17px * var(--fs, 1));
 }
 .wordtable tbody tr:last-child td { border-bottom: 0; }
-.wordtable tbody tr:hover { background: var(--hover); }
+@media (hover: hover) { .wordtable tbody tr:hover { background: var(--hover); } }
 /* Wordlists showing a group or category: a heading row for each topic. */
-.wordtable tbody tr.wl-topic:hover { background: none; }
+@media (hover: hover) { .wordtable tbody tr.wl-topic:hover { background: none; } }
 .wordtable tr.wl-topic td {
   padding: 16px 14px 6px;
   color: var(--accent);
@@ -3629,7 +3638,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   font-weight: 600;
   touch-action: manipulation;
 }
-.round-again:hover { filter: brightness(1.08); }
+@media (hover: hover) { .round-again:hover { filter: brightness(1.08); } }
 
 /* ---------- Review mode (Flashcards → Review; the Review tab until 2026-10-08) ---------- */
 /* The card is as wide as Flashcards' (900px). width: 100%, since in Flashcards' column the auto
@@ -3642,7 +3651,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
    over. Its sound and spelling buttons are the Flashcards card's (.speak, .spell-btn). */
 .review-card { cursor: pointer; }
 .review-speak[hidden] { display: none; }
-.review-speak:hover { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) { .review-speak:hover { color: var(--accent); border-color: var(--accent); } }
 /* Listen → English (listenButton): the front is the word's waveform, which lights up as it plays
    and plays it again on a tap. The corner 🔊 and spell-aloud buttons stay, as on Thai → English. */
 .listen-wave {
@@ -3666,7 +3675,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   opacity: .7;
   transition: height .3s ease, background-color .08s, opacity .08s;
 }
-.listen-wave:hover i { opacity: .9; }
+@media (hover: hover) { .listen-wave:hover i { opacity: .9; } }
 .listen-wave i.on { background: var(--accent); opacity: 1; }
 @media (max-width: 600px) {
   .listen-wave { gap: 3px; height: 96px; }
@@ -3676,7 +3685,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 /* The ⟳ in the card's corner, yellow until the card's been turned (it replaced the Show button on
    2026-10-08); then grey, as on Learn. */
 .review-card .flip-btn.reveal { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.review-card .flip-btn.reveal:hover { filter: brightness(1.08); }
+@media (hover: hover) { .review-card .flip-btn.reveal:hover { filter: brightness(1.08); } }
 /* The grades are the size of Test mode's answer buttons (.learn-pill, in .learn-pills), three
    across like them (2026-10-08, the user's request). mobile.css matches the phone's pills. */
 .review-grades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; } /* Forgot, Remembered (three till 2026-11-28; Hard, Easy till 2026-12-09) */
@@ -3858,7 +3867,7 @@ html.setup-open { --tabbar-h: 0px; }
   font-weight: 600;
 }
 .wordtable .row-review .review-icon { width: 27px; height: 27px; margin: 0; }
-.wordtable .row-review:hover { color: var(--accent); background: var(--panel-2); }
+@media (hover: hover) { .wordtable .row-review:hover { color: var(--accent); background: var(--panel-2); } }
 .wordtable .row-review.added { color: var(--muted); } /* filled grey, not green (2026-11-27, the user's call) */
 /* In another of your lists, not the one 🔁 adds to (reviewButton, 2026-10-20): a dot at the icon's
    top right, grey as the bookmark (green, ✓'s colour, till 2026-11-28: the user's call). */
@@ -3875,9 +3884,9 @@ html.setup-open { --tabbar-h: 0px; }
 }
 /* กข: read the spelling aloud (between the Review button and the speaker). */
 .wordtable .row-spell { width: auto; min-width: 50px; padding: 0 8px; font-size: 26px; }
-.wordtable .row-spell:hover { color: var(--accent); background: var(--panel-2); }
+@media (hover: hover) { .wordtable .row-spell:hover { color: var(--accent); background: var(--panel-2); } }
 .wordtable .row-speak { margin-right: 0; }
-.wordtable .row-speak:hover { color: var(--accent); background: var(--panel-2); }
+@media (hover: hover) { .wordtable .row-speak:hover { color: var(--accent); background: var(--panel-2); } }
 .wordtable .row-speak .speaker-icon, .word-hit .row-speak .speaker-icon { width: 30px; height: 30px; }
 .wordlist-add-all[hidden] { display: none; }
 .wordlist-select[hidden] { display: none; }
@@ -4005,7 +4014,7 @@ html.dialog-kb .modal.confirm-modal {
   font-size: calc(16px * var(--fs, 1));
   text-align: left;
 }
-.move-row:hover { background: var(--panel-2); }
+@media (hover: hover) { .move-row:hover { background: var(--panel-2); } }
 .move-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .move-tick { color: var(--good); font-weight: 700; }
 .move-count { margin-left: auto; color: var(--muted); font-size: calc(14px * var(--fs, 1)); white-space: nowrap; }
@@ -4121,7 +4130,7 @@ html.dialog-kb .modal.confirm-modal {
   font-size: 16px;
   font-weight: 700;
 }
-.toast-action:hover { background: var(--accent-soft); }
+@media (hover: hover) { .toast-action:hover { background: var(--accent-soft); } }
 /* Above the "new version" bar when that's showing. */
 .update-bar:not([hidden]) ~ .toast { bottom: calc(16px + var(--update-h, 64px) + 24px + env(safe-area-inset-bottom, 0px)); }
 
