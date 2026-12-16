@@ -1,7 +1,8 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
-import { periodOf, timePhrase, timeEnglish } from './time.js';
+import { periodOf, timePhrase, timeEnglish, thaiNumber } from './time.js';
+import { WEEKDAYS, MONTHS, RELATIVE, datePhrase, daysIn, buddhistYear } from './date.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -196,6 +197,27 @@ const els = {
   timeQPlay: document.getElementById('time-q-play'),
   timeQReveal: document.getElementById('time-q-reveal'),
   timeAnswers: document.getElementById('time-answers'),
+  timeKindButtons: document.querySelectorAll('[data-time-kind]'),
+  dateExplore: document.getElementById('date-explore'),
+  dateCal: document.getElementById('date-cal'),
+  dateCalTh: document.getElementById('date-cal-th'),
+  dateCalEn: document.getElementById('date-cal-en'),
+  datePrev: document.getElementById('date-prev'),
+  dateNext: document.getElementById('date-next'),
+  dateGrid: document.getElementById('date-grid'),
+  dateTh: document.getElementById('date-th'),
+  dateTr: document.getElementById('date-tr'),
+  dateEn: document.getElementById('date-en'),
+  datePlay: document.getElementById('date-play'),
+  dateMore: document.getElementById('date-more'),
+  dateToday: document.getElementById('date-today'),
+  dateQuiz: document.getElementById('date-quiz'),
+  dateDirButtons: document.querySelectorAll('[data-date-dir]'),
+  dateQContext: document.getElementById('date-q-context'),
+  dateQPrompt: document.getElementById('date-q-prompt'),
+  dateQPlay: document.getElementById('date-q-play'),
+  dateQReveal: document.getElementById('date-q-reveal'),
+  dateAnswers: document.getElementById('date-answers'),
   setWaitAgain: document.getElementById('setting-wait-again'),
   setWaitHard: document.getElementById('setting-wait-hard'),
   setWaitEasy: document.getElementById('setting-wait-easy'),
@@ -1301,7 +1323,7 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'time') fitLessonWords(els.timeLearn); fitToneTitle(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } fitToneTitle(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
@@ -12994,7 +13016,7 @@ async function speakAndWait(text, lang, scale = 1) {
     // is already heavy… They should all use phrases constructed from multiple samples"). The speakers
     // for the phrase stay lit throughout (speakingText); a stop or another word ends it.
     // A note's phrase can be tapped before a word dialog has loaded the classifiers: load them first.
-    if (lang === 'th' && !url && !clfData && /^[\u0E00-\u0E7F]+$/.test(text)) await loadClf();
+    if (lang === 'th' && !url && !clfData && !phraseParts.has(text) && /^[\u0E00-\u0E7F]+$/.test(text)) await loadClf(); // a date's are known already
     const parts = lang === 'th' && !url && phraseParts.get(text);
     if (parts) {
       const run = partsRun;
@@ -13307,19 +13329,38 @@ function renderTimeBand() {
 const TIME_DIRS = ['th', 'time', 'listen'];
 // Learn first (2026-12-16), and where Time opens till another page is picked, as Tones' Learn is.
 const TIME_PAGES = ['learn', 'explore', 'quiz'];
+// Time or Date, over the three pages (2026-12-16, the user: "Time | Date should be top level choices and
+// Expore | Quiz the sub level"). The page is one for both: Date → Quiz, then Time, is Time's Quiz.
+const timeKind = () => (getPreferences().timeKind === 'date' ? 'date' : 'time');
 const timePage = () => (TIME_PAGES.includes(getPreferences().timePage) ? getPreferences().timePage : 'learn');
 const timeQuizDir = () => (TIME_DIRS.includes(getPreferences().timeQuizDir) ? getPreferences().timeQuizDir : 'th');
 let qClockParts = null; // the question's clock, once drawn
 
-// Learn, Explore or Quiz, by the page switch.
+// Time or Date, then Learn, Explore or Quiz, by the two switches.
+const TIME_PAGE_TITLES = {
+  time: { learn: 'How Thai tells the time', explore: 'Set a time and hear it said', quiz: 'Tell the time' },
+  date: { learn: 'The days of the week, the months and the date', explore: 'Pick a date and hear it said', quiz: 'Days, months and dates' },
+};
 function renderTimeSection() {
   const page = timePage();
-  els.timePageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.timePage === page)));
+  const kind = timeKind();
+  els.timeKindButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.timeKind === kind)));
+  els.timePageButtons.forEach((b) => {
+    b.setAttribute('aria-checked', String(b.dataset.timePage === page));
+    b.title = TIME_PAGE_TITLES[kind][b.dataset.timePage];
+  });
   els.timeLearn.hidden = page !== 'learn';
-  els.timeExplore.hidden = page !== 'explore';
-  els.timeQuiz.hidden = page !== 'quiz';
-  if (page === 'learn') { renderTimeLearn(); queuePageAudio([]); }
-  else if (page === 'explore') renderTime();
+  els.timeExplore.hidden = page !== 'explore' || kind !== 'time';
+  els.timeQuiz.hidden = page !== 'quiz' || kind !== 'time';
+  els.dateExplore.hidden = page !== 'explore' || kind !== 'date';
+  els.dateQuiz.hidden = page !== 'quiz' || kind !== 'date';
+  if (page === 'learn') { renderTimeLearn(kind); queuePageAudio([]); }
+  else if (kind === 'date') {
+    if (page === 'explore') renderDate();
+    else if (!state.dateQuiz?.q || state.dateQuiz.picked !== null) nextDateQuestion();
+    else renderDateQuiz();
+    preloadDateAudio();
+  } else if (page === 'explore') renderTime();
   else if (!state.timeQuiz?.q || state.timeQuiz.picked !== null) nextTimeQuestion(); // an answered one left behind: the next
   else {
     renderTimeQuiz();
@@ -13347,7 +13388,7 @@ function openTopicCards(id) {
   if (state.currentDeckId !== id) selectDeck(id);
   window.scrollTo(0, 0);
 }
-function renderTimeLearn() {
+function renderTimeLearn(kind = timeKind()) {
   const el = lessonEl, text = lessonText, sub = lessonSub, row = lessonRow;
   const card = (deck, th) => allDecks.find((d) => d.id === deck)?.cards.find((c) => c.thai === th) || null;
   // A topic's words as chips, each with its English beside it (or `label`).
@@ -13413,7 +13454,7 @@ function renderTimeLearn() {
       sub('Around today:'),
       words('days-of-week', ['เมื่อวานซืน', 'เมื่อวาน', 'วันนี้', 'พรุ่งนี้', 'มะรืนนี้']),
       words('days-of-week', ['อาทิตย์ที่แล้ว', 'อาทิตย์หน้า', 'สุดสัปดาห์', 'วันหยุด']),
-      row(cardsOf('days-of-week')),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf('days-of-week')),
     ]],
     ['dates', 'Months and the date', [
       text('A month’s ending gives its length. -คม has 31 days:'),
@@ -13429,10 +13470,254 @@ function renderTimeLearn() {
       words('time-saying-the-date', ['ปีสองพันห้าร้อยหกสิบเก้า']),
       sub('Asking:'),
       words('time-saying-the-date', ['วันนี้วันที่เท่าไหร่', 'วันนี้วันอะไร', 'วันเกิดวันที่เท่าไหร่']),
-      row(cardsOf('months-calendar'), cardsOf('time-saying-the-date')),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf('months-calendar'), cardsOf('time-saying-the-date')),
     ]],
   ];
-  buildLesson(els.timeLearn, sections, 'timeLearnOpen', 'hours');
+  // Date's Learn the last two, Time's the rest (2026-12-16, the user's pick: "Split it").
+  const DATE_SECTIONS = ['days', 'dates'];
+  const mine = sections.filter(([id]) => DATE_SECTIONS.includes(id) === (kind === 'date'));
+  buildLesson(els.timeLearn, mine, kind === 'date' ? 'dateLearnOpen' : 'timeLearnOpen', mine[0][0]);
+}
+
+// ---------- Date (2026-12-16) ----------
+// The user: "plese gop ahead, but I think Time | Date should be top level choices and Expore | Quiz the
+// sub level". Explore: a month's calendar, a tap on a day says its date (date.js), with the day from today
+// it is, if it's one with a word (พรุ่งนี้), and its Buddhist year. Quiz: a weekday, a month, a whole date or
+// a day from today, four answers, as Time's Quiz is.
+// A date is said from its parts' clips, one after another (phraseParts; date.js says why).
+function sayDateText(p) {
+  phraseParts.set(p.th, p.parts.map((x) => x.th));
+  return p.th;
+}
+const todayParts = () => { const t = new Date(); return { y: t.getFullYear(), m: t.getMonth(), d: t.getDate() }; };
+const dayNumberOf = ({ y, m, d }) => Math.round(Date.UTC(y, m, d) / 86400000);
+function setDate(y, m, d, { say = false } = {}) {
+  const at = new Date(y, m, d); // rolls over: the 32nd is the 1st of the next month
+  state.date = { y: at.getFullYear(), m: at.getMonth(), d: at.getDate() };
+  renderDate();
+  if (say) speak(sayDateText(datePhrase(state.date.y, state.date.m, state.date.d)));
+}
+// A month on: the same day, or the month's last if it's shorter (31 January → 28 February).
+function stepMonth(n) {
+  const { y, m, d } = state.date;
+  const to = new Date(y, m + n, 1);
+  setDate(to.getFullYear(), to.getMonth(), Math.min(d, daysIn(to.getFullYear(), to.getMonth())), { say: true });
+}
+function dateCard() {
+  const { y, m, d } = state.date;
+  const p = datePhrase(y, m, d);
+  return { thai: sayDateText(p), translit: p.tl, english: p.en, time: true };
+}
+function renderDate() {
+  state.date ||= todayParts();
+  const { y, m, d } = state.date;
+  const today = todayParts();
+  // The year as Thai writes it, พ.ศ. and the Western year plus 543 (it was a line under the date: room, at 664 tall).
+  els.dateCalTh.textContent = `${MONTHS[m].th} พ.ศ. ${buddhistYear(y)}`;
+  els.dateCalEn.textContent = `${MONTHS[m].en} ${y}`;
+  const cells = WEEKDAYS.map((w) => Object.assign(document.createElement('span'), { className: 'date-wd', textContent: w.short, title: w.en, lang: 'th' }));
+  const first = new Date(y, m, 1).getDay();
+  for (let i = 0; i < first; i++) cells.push(Object.assign(document.createElement('span'), { className: 'date-blank' }));
+  for (let n = 1; n <= daysIn(y, m); n++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'date-day' + (n === d ? ' on' : '') + (y === today.y && m === today.m && n === today.d ? ' today' : '');
+    b.textContent = n;
+    b.setAttribute('aria-label', datePhrase(y, m, n).en);
+    b.addEventListener('click', () => setDate(y, m, n, { say: true }));
+    cells.push(b);
+  }
+  els.dateGrid.replaceChildren(...cells);
+  const said = dateCard();
+  els.dateTh.textContent = said.thai;
+  els.dateTr.textContent = said.translit;
+  els.dateEn.textContent = said.english;
+  fitTimeText(els.dateTh, els.datePlay);
+  fitTimeText(els.dateTr, null, 13);
+  els.datePlay.dataset.say = said.thai;
+  els.datePlay.classList.toggle('playing', sayingNow(said.thai));
+  // The day from today, if it has a word (พรุ่งนี้, tomorrow). Today, the way back, in the calendar's head
+  // (a line of its own under the date didn't fit a six-week month at 664 tall).
+  const off = dayNumberOf(state.date) - dayNumberOf(today);
+  const rel = RELATIVE[off];
+  els.dateMore.replaceChildren();
+  if (rel) appendNoteText(els.dateMore, `${rel.th}, ${rel.en}`);
+  els.dateToday.hidden = off === 0;
+}
+
+// The calendar swipes as the clock does: a drag across, a month (left the next, as Cards' left is next).
+function bindDateSwipe() {
+  const cal = els.dateGrid;
+  let from = null;
+  cal.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    from = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  const end = (e) => {
+    if (!from || e.pointerId !== from.id) return;
+    const dx = e.clientX - from.x;
+    const dy = e.clientY - from.y;
+    from = null;
+    if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+    swallowClickUntil = performance.now() + 300; // not a tap on the day it ended on
+    stepMonth(dx < 0 ? 1 : -1);
+  };
+  cal.addEventListener('pointerup', end);
+  cal.addEventListener('pointercancel', () => { from = null; });
+}
+
+// Date's Quiz. Directions: Thai → English, English → Thai, Listen → English (prefs.dateQuizDir).
+const DATE_DIRS = ['th', 'en', 'listen'];
+const dateQuizDir = () => (DATE_DIRS.includes(getPreferences().dateQuizDir) ? getPreferences().dateQuizDir : 'th');
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const wrapIndex = (i, n) => ((i % n) + n) % n;
+// The months that look or sound alike: the same ending, then the neighbours (มีนาคม and มิถุนายน too).
+const MONTH_LIKE = { 2: [5], 5: [2], 4: [10], 10: [4] };
+function monthDecoys(m) {
+  const ending = MONTHS[m].th.slice(-2);
+  const same = shuffled(MONTHS.map((x, i) => i).filter((i) => i !== m && MONTHS[i].th.slice(-2) === ending));
+  // Then any (กุมภาพันธ์ has no other -พันธ์: it had two to offer, 2026-12-16's probe).
+  return [...(MONTH_LIKE[m] || []), wrapIndex(m - 1, 12), wrapIndex(m + 1, 12), ...same, ...shuffled(MONTHS.map((x, i) => i).filter((i) => i !== m))];
+}
+// A day number that's easily mixed up with n: the same last digit (6, 16, 26), the digits swapped (12, 21), one either side.
+function dayDecoys(n, max) {
+  const out = [n + 10, n - 10, n + 20, n - 20, Number(String(n).split('').reverse().join('')), n + 1, n - 1];
+  return shuffled(out.slice(0, 5)).concat(out.slice(5)).filter((x) => x >= 1 && x <= max && x !== n);
+}
+// One question: { kind, th (the Thai, said), en, context, answers: [{ text, lang }], right (its index before shuffling: 0) }.
+function makeDateQuestion(dir) {
+  const r = Math.random();
+  const kind = r < 0.2 ? 'weekday' : r < 0.4 ? 'month' : r < 0.6 ? 'relative' : 'date';
+  const thaiAnswers = dir === 'en';
+  const one = (th, en) => ({ th, en });
+  let q;
+  let options;
+  if (kind === 'weekday') {
+    const w = Math.floor(Math.random() * 7);
+    // The days either side (round the week: Sunday's are Saturday and Monday), and one other.
+    const near = [wrapIndex(w - 1, 7), wrapIndex(w + 1, 7)];
+    const decoys = shuffled([...near, pick([0, 1, 2, 3, 4, 5, 6].filter((x) => x !== w && !near.includes(x)))]);
+    q = { kind, ...one(WEEKDAYS[w].th, WEEKDAYS[w].en) };
+    options = [w, ...decoys].map((i) => one(WEEKDAYS[i].th, WEEKDAYS[i].en));
+  } else if (kind === 'month') {
+    const m = Math.floor(Math.random() * 12);
+    const decoys = [...new Set(monthDecoys(m))].slice(0, 3);
+    q = { kind, ...one(MONTHS[m].th, MONTHS[m].en) };
+    options = [m, ...decoys].map((i) => one(MONTHS[i].th, MONTHS[i].en));
+  } else if (kind === 'relative') {
+    // Today's weekday, and a day around it: what day is มะรืนนี้? (English → Thai: which word is Friday?)
+    const t = new Date().getDay();
+    const k = pick([-2, -1, 1, 2]);
+    const day = (o) => WEEKDAYS[wrapIndex(t + o, 7)];
+    q = { kind, th: RELATIVE[k].th, en: RELATIVE[k].en, context: `Today is ${WEEKDAYS[t].en}.`, ask: day(k).en };
+    if (thaiAnswers) options = [k, ...[-2, -1, 1, 2].filter((o) => o !== k)].map((o) => one(RELATIVE[o].th, day(o).en));
+    else options = [k, -k, ...shuffled([k + (k > 0 ? 1 : -1), 0, k > 0 ? -1 : 1].filter((o) => o !== -k && o !== k))].slice(0, 4).map((o) => one(RELATIVE[o]?.th || day(o).th, day(o).en));
+  } else {
+    // A date this year or next, and three each wrong in one part: the weekday, the day, the month.
+    const now = new Date();
+    const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + Math.floor(Math.random() * 365));
+    const [y, m, d] = [at.getFullYear(), at.getMonth(), at.getDate()];
+    const p = datePhrase(y, m, d);
+    const w = at.getDay();
+    // A wrong one keeps the real date's other parts (its weekday needn't be right for it: it's the part asked about).
+    const made = (wi, dd, mm) => one(`${WEEKDAYS[wi].th}ที่${thaiNumber(dd).th}${MONTHS[mm].th}`, `${WEEKDAYS[wi].en} ${dd} ${MONTHS[mm].en}`);
+    const dd = dayDecoys(d, 28)[0] ?? wrapIndex(d + 1, 28) + 1;
+    const mm = monthDecoys(m).find((x) => d <= daysIn(y, x));
+    q = { kind, th: sayDateText(p), en: p.en };
+    options = [one(p.th, p.en), made(wrapIndex(w + pick([-1, 1]), 7), d, m), made(w, dd, m), made(w, d, mm)];
+  }
+  // As asked: the question's side and the answers' side.
+  q.answers = options.map((o) => ({ text: thaiAnswers ? o.th : o.en, lang: thaiAnswers ? 'th' : 'en', th: o.th }));
+  if (kind === 'relative' && thaiAnswers) q.prompt = q.ask; // "Friday": which word is it, today being Wednesday?
+  return q;
+}
+
+function nextDateQuestion() {
+  const quiz = (state.dateQuiz ||= { comebacks: [], seq: 0 });
+  quiz.seq += 1;
+  quiz.comebacks.forEach((c) => { c.in -= 1; });
+  const dir = dateQuizDir();
+  const due = quiz.comebacks.findIndex((c) => c.in <= 0 && c.dir === dir);
+  const q = due >= 0 ? quiz.comebacks.splice(due, 1)[0].q : makeDateQuestion(dir);
+  const order = shuffled(q.answers.map((_, i) => i));
+  Object.assign(quiz, { q, order, picked: null, dir });
+  renderDateQuiz();
+  if (dir === 'listen' || (dir === 'th' && timeSaysOnChange())) speak(q.th);
+}
+
+function renderDateQuiz() {
+  const quiz = state.dateQuiz;
+  const { q, order, picked, dir } = quiz;
+  els.dateDirButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.dateDir === dateQuizDir())));
+  const answered = picked !== null;
+  const thaiPrompt = dir === 'th' || (answered && dir === 'listen');
+  els.dateQContext.textContent = q.context || '';
+  els.dateQPrompt.lang = thaiPrompt ? 'th' : 'en';
+  els.dateQPrompt.className = 'time-q-prompt' + (thaiPrompt ? ' th' : '');
+  els.dateQPrompt.textContent = dir === 'en' ? (q.prompt || q.en) : thaiPrompt ? q.th : '';
+  els.dateQPlay.hidden = dir === 'en' && !answered;
+  els.dateQPlay.dataset.say = q.th;
+  els.dateQPlay.classList.toggle('big', dir === 'listen');
+  els.dateQReveal.textContent = !answered
+    ? (dir === 'listen' ? (q.kind === 'relative' ? 'Which day do you hear?' : 'What do you hear?') : q.kind === 'relative' && dir === 'th' ? 'Which day is it?' : q.kind === 'relative' ? 'Which word is it?' : '')
+    : dir === 'en' ? `${q.th}${q.kind === 'relative' ? ` · ${q.en}` : ''}` : q.kind === 'relative' ? `${q.en}: ${q.answers[0].text}` : q.en;
+  els.dateQReveal.lang = answered && dir === 'en' ? 'th' : 'en';
+  els.dateQReveal.classList.toggle('hint', !answered);
+  els.dateAnswers.classList.toggle('locked', answered);
+  els.dateAnswers.replaceChildren(...order.map((i, at) => {
+    const a = q.answers[i];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'learn-pill' + (a.lang === 'th' ? ' thai-pill' : '');
+    b.lang = a.lang;
+    b.textContent = a.text;
+    if (answered) b.classList.add(i === 0 ? 'correct' : at === picked ? 'wrong' : 'dimmed');
+    b.addEventListener('click', () => answerDate(at));
+    return b;
+  }));
+  fitDateQuiz();
+}
+
+function fitDateQuiz() {
+  if (els.dateQuiz.hidden || els.timeSection.hidden) return;
+  fitTimeText(els.dateQPrompt, els.dateQPlay);
+  for (const el of [els.dateQReveal, ...els.dateAnswers.children]) {
+    el.style.fontSize = '';
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    while (px > 12 && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) {
+      px -= 1;
+      el.style.fontSize = `${px}px`;
+    }
+  }
+}
+
+function answerDate(at) {
+  const quiz = state.dateQuiz;
+  if (!quiz || quiz.picked !== null || at >= quiz.order.length) return;
+  quiz.picked = at;
+  const right = quiz.order[at] === 0;
+  bumpDay('qt', right); // Progress: Time's answers (the section's), not a new count
+  if (!right && !quiz.comebacks.some((c) => c.q === quiz.q)) quiz.comebacks.push({ q: quiz.q, dir: quiz.dir, in: 3 });
+  renderDateQuiz();
+  if (quiz.dir !== 'listen' && timeSaysOnChange()) speak(quiz.q.th);
+  const seq = quiz.seq;
+  const s = getSettings();
+  setTimeout(() => {
+    if (state.dateQuiz?.seq !== seq || state.view !== 'time' || timePage() !== 'quiz' || timeKind() !== 'date') return;
+    nextDateQuestion();
+  }, (right ? s.learnPauseMs : s.wrongPauseMs) + (quiz.dir === 'listen' || timeSaysOnChange() ? 600 : 0));
+}
+
+// Every clip a date is said with (about 60, small), held as a topic's are.
+function preloadDateAudio() {
+  if (getSettings().audioSource !== 'samples') {
+    queuePageAudio([]);
+    return;
+  }
+  const say = [...WEEKDAYS, ...MONTHS, ...Object.values(RELATIVE)].map((x) => x.th);
+  say.push('ที่');
+  for (let n = 1; n <= 31; n++) say.push(thaiNumber(n).th);
+  queuePageAudio([...new Set(say)].map((th) => ({ url: sampleUrl(th, 'th'), keep: true })).filter((e) => e.url));
 }
 
 // Time's clips, fetched ahead of playback as a topic's are (preloadDeckAudio; the user's call,
@@ -13571,7 +13856,7 @@ function answerTime(i) {
   const seq = quiz.seq;
   const s = getSettings();
   setTimeout(() => {
-    if (state.timeQuiz?.seq !== seq || state.view !== 'time' || timePage() !== 'quiz') return; // moved on meanwhile
+    if (state.timeQuiz?.seq !== seq || state.view !== 'time' || timePage() !== 'quiz' || timeKind() !== 'time') return; // moved on meanwhile
     nextTimeQuestion();
   }, (right ? s.learnPauseMs : s.wrongPauseMs) + (quiz.dir === 'listen' || timeSaysOnChange() ? 600 : 0));
 }
@@ -15032,7 +15317,7 @@ function trySuggestions(known) {
     const quiz = asked > 0 || !!store.tryDone?.time;
     add(quiz ? 'time-quiz' : 'time', 'time', 46 - ((today.qt || 0) >= 10 ? 25 : 0), {
       title: quiz ? 'Quiz yourself on the time' : 'Learn to tell the time', why: quiz ? 'Read it, say it or hear it, and pick the right clock.' : 'You know the numbers. See how Thai splits up the day.',
-      label: quiz ? 'Start the quiz' : 'Open Time', go: () => { setPreferences({ timePage: quiz ? 'quiz' : 'explore' }); goTo('time'); },
+      label: quiz ? 'Start the quiz' : 'Open Time', go: () => { setPreferences({ timePage: quiz ? 'quiz' : 'explore', timeKind: 'time' }); goTo('time'); },
     });
   }
 
@@ -18228,6 +18513,26 @@ function bindEvents() {
     setPreferences({ timeQuizDir: b.dataset.timeDir });
     nextTimeQuestion();
   }));
+  els.timeKindButtons.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.timeKind === timeKind()) return;
+    stopAudio();
+    setPreferences({ timeKind: b.dataset.timeKind });
+    renderTimeSection();
+  }));
+  bindDateSwipe();
+  els.datePrev.addEventListener('click', () => stepMonth(-1));
+  els.dateToday.addEventListener('click', () => { const t = todayParts(); setDate(t.y, t.m, t.d, { say: true }); });
+  els.dateNext.addEventListener('click', () => stepMonth(1));
+  els.dateDirButtons.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.dateDir === dateQuizDir()) return;
+    setPreferences({ dateQuizDir: b.dataset.dateDir });
+    nextDateQuestion();
+  }));
+  els.dateQPlay.append(speakerIcon());
+  els.dateQPlay.addEventListener('click', () => speakerPress(els.dateQPlay, els.dateQPlay.dataset.say));
+  [els.dateTh, els.dateTr, els.dateEn].forEach((el) => el.addEventListener('click', () => showWordPop(null, dateCard())));
+  els.datePlay.append(speakerIcon());
+  els.datePlay.addEventListener('click', () => speakerPress(els.datePlay, els.datePlay.dataset.say));
   els.timeQPlay.append(speakerIcon());
   els.timeQPlay.addEventListener('click', () => speakerPress(els.timeQPlay, els.timeQPlay.dataset.say));
   [els.timeTh, els.timeTr, els.timeEn].forEach((el) => el.addEventListener('click', () => showWordPop(null, timeCard())));
@@ -18530,7 +18835,17 @@ function bindEvents() {
       return;
     }
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-    if (state.view === 'time') { // ← → move Explore's clock 5 minutes; 1–4 answer Quiz's question
+    if (state.view === 'time') { // ← → move Explore's clock 5 minutes (Date's: a day); 1–4 answer Quiz's question
+      if (timePage() === 'learn') return;
+      if (timeKind() === 'date') {
+        if (timePage() === 'quiz') { if (/^[1-4]$/.test(e.key)) answerDate(+e.key - 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const { y, m, d } = state.date || todayParts();
+          setDate(y, m, d + (e.key === 'ArrowLeft' ? -1 : 1), { say: true });
+        }
+        return;
+      }
       if (timePage() === 'quiz') {
         if (/^[1-4]$/.test(e.key)) answerTime(+e.key - 1);
         return;

@@ -12338,3 +12338,53 @@ now - we can cleanup topics later. I like the months and dates idea."
 - Checked headless at 390x664 (time_learn_probe.py in learnthai-shots-out): each section opens with
   its words, none cut; Practise → Explore, back to Learn with the section kept; Practise → the topic's
   cards (flashcards, phrases, Telling the Time: Day); Tones' Learn still builds; no errors.
+
+## Time | Date: dates and days, with their own Learn, Explore and Quiz (2026-12-16)
+
+The user, asked whether dates and days should have Explore and Quiz pages of their own: "plese gop ahead,
+but I think Time | Date should be top level choices and Expore | Quiz the sub level". Their picks: Learn
+split between the two, and Time | Date first in the row under the switch, as a topic is. Then, having
+tried it: "I think Time | Date should be the top menu and Learn | Explore | Quiz submenu".
+
+- **The top:** Time | Date (`prefs.timeKind`) is the pinned top row, and Learn | Explore | Quiz
+  (`prefs.timePage`, one for both) is under it. Both are pinned on a phone, as the Dictionary's two rows
+  are, so the page can be changed from far down Learn. Both use the icon-over-name switch. On a
+  desktop they sit side by side. `renderTimeSection` shows one of five pages: Learn (both kinds, one box),
+  Time's Explore or Quiz, Date's Explore or Quiz.
+- **Learn split:** Date's Learn is Days of the week and Months and the date; Time's is the other four
+  (`renderTimeLearn(kind)`; open sections `timeLearnOpen` and `dateLearnOpen`). Date's sections have
+  Practise → Explore and Quiz too.
+- **date.js** (new; in sw.js's SHELL, v32): the weekdays (Sunday first, with a Thai calendar's column
+  heads อา. จ. …), the months (with their short forms), the relative days (เมื่อวานซืน to มะรืนนี้),
+  `datePhrase(y, m, d)`: วันพุธที่สิบหกธันวาคม, the Saying the Date topic's order. พฤหัสบดี is in
+  full, as a date is written.
+- **Audio:** a date is said from its parts' clips, one after another (registered in `phraseParts`,
+  as counted phrases are), never recorded whole (the user's rule of 2026-12-02). The weekdays, months,
+  ที่ and relative days were all cards already. Twelve day numbers no time used (สิบสาม, ยี่สิบสอง…)
+  were recorded: `tools/time_phrases.mjs --write` now adds `allDateTexts()`. `speakAndWait` no longer
+  fetches the classifiers for a phrase whose parts are already known.
+- **Explore:** a month's calendar in a card: the heading is the month and the year as Thai writes it
+  (ธันวาคม พ.ศ. 2569, December 2026 under it), with Today (hidden on today), ‹ and ›. Day cells, today
+  ringed, the date picked in the accent. A tap on a day says its date. ‹ › or a swipe across the grid
+  go a month, keeping the day (or the month's last). ← → go a day. Under it the date's Thai with ▶, its
+  transliteration and English (a tap opens the word dialog, as the time's does), and the day from today
+  if it has a word (พรุ่งนี้, tomorrow).
+- **Quiz:** Thai → English, English → Thai, Listen → English (`prefs.dateQuizDir`), Time's card and
+  answers. A fifth each of weekdays and months, a fifth days from today, the rest whole dates:
+  - Weekday decoys: the days either side and one other.
+  - Month decoys: look-alikes (มีนาคม and มิถุนายน, พฤษภาคม and พฤศจิกายน), the neighbours, then the same
+    ending.
+  - A whole date, this year or next: each wrong answer is wrong in one part (the weekday, the day, 6 for
+    16, or the month).
+  - Days from today: "Today is Wednesday." and มะรืนนี้: which day? English → Thai asks for "Friday", the
+    answers the four words.
+  - A miss comes back three questions later. Answers count as Time's in Progress (`qt`): no new store part.
+- **Fitting 664 tall:** the second pinned row cost Time's Quiz its fit (it was exact). Under 700 tall
+  (mobile.css), its clock, ▶ row and answers are smaller, as are the calendar's days (32) and gaps.
+  Every Time and Date page now fits 390x664 at text size 1, a six-week month included (January 2027). At
+  text size 2, a six-week month on Date's Explore scrolls 13 px.
+- `tools/date_quiz_check.mjs` (new): 12,000 questions, each with four different answers and the right
+  one first. It found two bugs: February had only two decoys (no other -พันธ์), and the weekend's
+  neighbours were counted twice round the week's end. Both are fixed.
+- Probes (learnthai-shots-out): date_probe.py (every page, taps, Today, the dialog and Escape, every quiz
+  direction), date_fit_probe.py (each page's overflow at a size and text size). No errors.

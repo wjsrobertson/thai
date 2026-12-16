@@ -1750,10 +1750,10 @@ body { display: flex; flex-direction: column; }
    Alphabet's Letters | Cards: beside the topic button, each page an icon with its name under it at
    the tab bar's 12.5px (the user's calls, 2026-10-14, after trying labelled buttons in a row of
    their own: the icons save that row, and the names keep them explicit). */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-icon { display: block; width: 20px; height: 20px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-icon { display: block; width: 20px; height: 20px; }
 .seg-glyph { font-size: 19px; font-weight: 600; line-height: 20px; text-align: center; } /* the Dictionary's ก and A */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
 .clf-switch { display: none; }
 .typing-switch { display: none; }
 .stage[data-view="typing"] .typing-switch { display: inline-flex; } /* Typing's Type | Keys (2026-12-10) */
@@ -1781,10 +1781,10 @@ body { display: flex; flex-direction: column; }
   .stage:not([data-view="home"]) { padding-top: 16px; }
   .deck-picker-bar, .dict-top { position: relative; padding-top: 60px; }
   :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { position: absolute; top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-btn[aria-checked="true"] { font-weight: inherit; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-icon { width: 18px; height: 18px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-label { font-size: 16px; line-height: 1; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-btn[aria-checked="true"] { font-weight: inherit; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-icon { width: 18px; height: 18px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-label { font-size: 16px; line-height: 1; }
   .dict-switch .seg-glyph { font-size: 17px; line-height: 18px; }
 }
 .stage[data-view="alphabet"] .card-wrap,
@@ -3032,7 +3032,31 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* As tall as Cards' (2026-10-21, the user's call: they were 40px here); a phone's 44 is mobile.css's. */
 .time-top .seg-btn, .time-dirs .seg-btn { flex: 1 1 0; }
 .time-explore, .time-quiz { display: flex; flex-direction: column; gap: 14px; }
-.time-explore[hidden], .time-quiz[hidden], .time-learn[hidden] { display: none; }
+.time-explore[hidden], .time-quiz[hidden], .time-learn[hidden], .date-explore[hidden] { display: none; }
+/* Time | Date (2026-12-16; renderTimeSection): the top menu, before Learn | Explore | Quiz, the same kind
+   of switch (an icon over its name). */
+.time-kind { display: flex; flex: 1 1 0; } /* 280 wide at most, as the page switch: .time-top .segmented */
+.time-kind .seg-btn { flex: 1 1 0; }
+/* Date's Explore (renderDate): the month's calendar in a card, Sunday first, today ringed and the date
+   picked in the accent; under it the date as the time is under the clock. */
+.date-explore { display: flex; flex-direction: column; gap: 14px; }
+.date-cal { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+.date-cal-head { display: flex; align-items: center; gap: 8px; }
+.date-cal-head .nav-btn { width: 44px; height: 44px; font-size: 22px; }
+.date-cal-title { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding-left: 4px; line-height: 1.3; }
+.date-cal-th { color: var(--ink); font-size: calc(18px * var(--fs, 1)); white-space: nowrap; }
+.date-cal-en { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; } /* a swipe across goes a month (bindDateSwipe) */
+.date-wd { padding: 2px 0; color: var(--muted); font-size: calc(13px * var(--fs, 1)); text-align: center; }
+.date-day { min-width: 0; height: 40px; padding: 0; border: 0; border-radius: 8px; background: var(--panel-2); color: var(--ink); font: inherit; font-size: calc(15px * var(--fs, 1)); cursor: pointer; }
+.date-day.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.date-day.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.date-more { min-height: calc(15px * 1.5 * var(--fs, 1)); margin: 4px 0 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.5; }
+.date-today { flex: none; min-height: 44px; padding: 4px 10px; border-radius: 12px; font-size: calc(15px * var(--fs, 1)); }
+.date-today[hidden] { display: none; }
+/* Date's Quiz: Time's card and answers; "Today is Wednesday." over a day-from-today question. */
+.date-q-context { flex: none; height: calc(15px * 1.4 * var(--fs, 1)); margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.4; }
+.date-answers .learn-pill.thai-pill { white-space: normal; line-height: 1.25; }
 /* The clock, ‹ › either side. Dragging a hand doesn't scroll the page. */
 .time-clock-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
 /* It only shows the time: its hands aren't dragged (2026-10-25, the user's call). */

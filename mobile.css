@@ -340,7 +340,7 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .ghost, .deck-button { font-size: calc(16px * var(--fs, 1)); }
 /* The switch's labels only to 14px (Larger's): beyond that the topic beside it was cut to "Con…"
    on the Alphabet at 390 wide. */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
 /* A list's or a topic's row of buttons (Select into, Add all, Read all…): 16px, 15px in Stories' bar on a
    desktop; as the others here. */
 :is(.list-actions, .reading-bar-right .list-actions) .ghost { font-size: calc(16px * var(--fs, 1)); }
@@ -630,6 +630,14 @@ html.modal-open body { overflow: clip; }
    sub menu items"): an icon over its name, across the pinned row. */
 .time-top .segmented { max-width: none; }
 .time-top .seg-btn { min-height: 44px; padding: 2px 6px; }
+/* Time | Date the top menu, Learn | Explore | Quiz under it, both pinned, as the Dictionary's two rows
+   (2026-12-16, the user: "Time | Date should be the top menu and Learn | Explore | Quiz submenu"). A
+   Learn heading opened scrolls to under both (scroll-margin). */
+.time-top { flex-direction: column; gap: 12px; }
+
+.time-learn .lesson-head { scroll-margin-top: 140px; }
+.date-explore { flex: 1 0 auto; justify-content: space-evenly; gap: 10px; }
+.date-explore[hidden] { display: none; }
 /* With 12px over the top row now (2026-10-21), Quiz still fits 664: its gaps 10, as .time's (they
    were 14), and the page's foot 18, as Cards'. */
 .stage[data-view="time"] { padding-bottom: 18px; }
@@ -656,6 +664,24 @@ html.modal-open body { overflow: clip; }
 .time-q-play.big .speaker-icon { width: 46px; height: 46px; }
 .time-answers .learn-pill { height: 60px; font-size: calc(18px * var(--fs, 1)); }
 .time-answers .learn-pill.thai-pill { font-size: calc(21px * var(--fs, 1)); }
+/* Under 700 tall (Safari's 664, with its bars), the Time | Date row's 58 taken back (2026-12-16): Time's
+   Quiz fitted 664 exactly before it. Its clock, ▶ row and answers a little smaller; Date's calendar days
+   and the date's Thai too. 763 and 844 keep the sizes above. */
+@media (max-height: 700px) {
+  .time-clock.time-q-clock { width: min(112px, 30vw); }
+  .time-q { padding: 8px; }
+  .time-q-say { height: 64px; }
+  .time-q-play.big { width: 64px; height: 64px; }
+  .time-q-play.big .speaker-icon { width: 38px; height: 38px; }
+  .time-answers .learn-pill { height: 52px; }
+  .time-clock { width: min(200px, 50vw, 21vh); }
+  .date-cal { padding: 8px; gap: 4px; }
+  .date-grid { gap: 3px; }
+  .date-cal-head .nav-btn { width: 40px; height: 40px; }
+  .date-today { min-height: 40px; }
+  .date-day { height: 32px; }
+  .date-explore .time-th { font-size: calc(26px * var(--fs, 1)); }
+}
 /* Classifiers' Quiz fills the screen as Time's (2026-11-29, the user's call: it "doesn't fit the page
    nicely like other sections"; its card and answers stopped half way down, the rest empty): the page a
    column down to the tab bar, the answers at its foot (18 over the bar, as Cards' and Time's), the

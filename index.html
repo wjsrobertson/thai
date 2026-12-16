@@ -1165,6 +1165,14 @@
              call: Everyday only). Each an icon with its name, as the other sections' pages are (2026-12-16,
              the user: "explore and quiz can get icons and become sub menu items"); Learn before them the
              same day. -->
+        <!-- Time | Date (prefs.timeKind; 2026-12-16), the top menu, and Learn | Explore | Quiz under it, both pinned
+             (the user: "Time | Date should be top level choices and Expore | Quiz the sub level", then, having
+             tried it the row under, "I think Time | Date should be the top menu and Learn | Explore | Quiz
+             submenu"). -->
+        <div class="segmented time-kind" role="radiogroup" aria-label="Time or date">
+          <button type="button" role="radio" class="seg-btn" data-time-kind="time" aria-checked="true" aria-label="Time" title="Telling the time"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg><span class="seg-label">Time</span></button>
+          <button type="button" role="radio" class="seg-btn" data-time-kind="date" aria-checked="false" aria-label="Date" title="Days, months and dates"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span class="seg-label">Date</span></button>
+        </div>
         <div class="segmented time-page-switch" role="radiogroup" aria-label="Time page">
           <button type="button" role="radio" class="seg-btn" data-time-page="learn" aria-checked="true" aria-label="Learn" title="How Thai tells the time, the days and the date"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
           <button type="button" role="radio" class="seg-btn" data-time-page="explore" aria-checked="false" aria-label="Explore" title="Set a time and hear it said"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg><span class="seg-label">Explore</span></button>
@@ -1208,6 +1216,47 @@
           <p class="time-q-reveal" id="time-q-reveal"></p>
         </div>
         <div class="learn-pills time-answers" id="time-answers"></div>
+      </div>
+      <!-- Date's Explore (renderDate; 2026-12-16): a month's calendar, Sunday first as a Thai one is, a tap on
+           a day says its date; ‹ › and a swipe go a month, Today back (hidden on it). Under it the date, as
+           the time is under the clock, and the day from today, if it has a word. -->
+      <div class="date-explore" id="date-explore" hidden>
+        <div class="date-cal" id="date-cal">
+          <div class="date-cal-head">
+            <div class="date-cal-title"><span class="date-cal-th" id="date-cal-th" lang="th"></span><span class="date-cal-en" id="date-cal-en"></span></div>
+            <button type="button" class="ghost date-today" id="date-today" title="Back to today">Today</button>
+            <button type="button" class="nav-btn" id="date-prev" aria-label="The month before" title="The month before">‹</button>
+            <button type="button" class="nav-btn" id="date-next" aria-label="The month after" title="The month after">›</button>
+          </div>
+          <div class="date-grid" id="date-grid"></div>
+        </div>
+        <div class="time-say date-say">
+          <div class="time-say-main">
+            <p class="time-th" id="date-th" lang="th"></p>
+            <button type="button" class="row-speak reader-play time-play" id="date-play" aria-label="Play" title="Play"></button>
+          </div>
+          <p class="time-tr" id="date-tr"></p>
+          <p class="time-en" id="date-en"></p>
+          <p class="date-more" id="date-more"></p>
+        </div>
+      </div>
+      <!-- Date's Quiz (renderDateQuiz): a weekday, a month, a whole date, or a day from today, and four to
+           pick from, as Time's Quiz. Its own directions (prefs.dateQuizDir). -->
+      <div class="time-quiz date-quiz" id="date-quiz" hidden>
+        <div class="segmented time-dirs date-dirs" role="radiogroup" aria-label="Quiz direction">
+          <button type="button" role="radio" class="seg-btn" data-date-dir="th" aria-checked="true"><span class="dir-long">Thai</span><span class="dir-short">TH</span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg><span class="dir-long">English</span><span class="dir-short">EN</span></button>
+          <button type="button" role="radio" class="seg-btn" data-date-dir="en" aria-checked="false"><span class="dir-long">English</span><span class="dir-short">EN</span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg><span class="dir-long">Thai</span><span class="dir-short">TH</span></button>
+          <button type="button" role="radio" class="seg-btn" data-date-dir="listen" aria-checked="false" title="Hear the Thai, without the script"><span class="dir-long">Listen</span><span class="dir-short" aria-label="Listen"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path class="wave wave1" d="M15.5 8.5a5 5 0 0 1 0 7" /><path class="wave wave2" d="M18.5 5.5a9.5 9.5 0 0 1 0 13" /><path class="mute-x" d="M16 9l6 6M22 9l-6 6" /></svg></span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg><span class="dir-long">English</span><span class="dir-short">EN</span></button>
+        </div>
+        <div class="time-q date-q" id="date-q">
+          <p class="date-q-context" id="date-q-context"></p>
+          <div class="time-q-say">
+            <p class="time-q-prompt" id="date-q-prompt"></p>
+            <button type="button" class="row-speak reader-play time-q-play" id="date-q-play" aria-label="Play" title="Play"></button>
+          </div>
+          <p class="time-q-reveal" id="date-q-reveal"></p>
+        </div>
+        <div class="learn-pills time-answers date-answers" id="date-answers"></div>
       </div>
     </section>
 
