@@ -12527,3 +12527,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
 - **Building a sentence** (`order`): who, verb, thing; leaving out what's clear; what it's about going first;
   no "is" before a describing word; เป็น, คือ, มี, อยู่, ชอบ. First in the menu, so it's the one a new browser opens
   on.
+- **Asking questions** (`ask`): ไหม, ใช่ไหม, หรือเปล่า, หรือยัง, เหรอ; the question words, staying where the answer
+  goes; answering with the verb; อะไร and ใคร as anything, nothing and no one.
