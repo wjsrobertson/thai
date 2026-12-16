@@ -385,7 +385,6 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .confirm-actions { flex-wrap: wrap; }
 .confirm-actions button { font-size: calc(16px * var(--fs, 1)); }
 .confirm-change { font-size: calc(15px * var(--fs, 1)); }
-.alpha-hint-text { font-size: calc(14px * var(--fs, 1)); }
 .pg-legend { font-size: calc(12px * var(--fs, 1)); }
 .setting-action { font-size: calc(16px * var(--fs, 1)); }
 /* More found 2026-12-07 (learnthai-shots-out/fixed_text_wide.py, the user: "any other such pieces of
@@ -453,7 +452,7 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
    can go underneath"; Tones' five icons beside its name were cramped). The topic button is the row
    under it (.topic-row), which scrolls away; Tones has no topic, so no such row, and no title: where
    you are shows in the tab bar. Till then the button took what the switch left beside it. */
-.topic-row { display: flex; position: relative; margin-bottom: 12px; } /* relative: the Alphabet's sets menu is placed in it (toggleAlphaSets) */
+.topic-row { display: flex; position: relative; margin-bottom: 12px; } /* relative: Grammar's chapters' menu is placed in it (toggleGrammarMenu) */
 .topic-row .deck-button { min-height: 48px; } /* as tall as Tones' deck button (.tone-deck-button), the same row there */
 .stage:is([data-view="tones"], [data-section="tones"]) .topic-row { display: none; }
 /* No title either (the same call): the topic's name was a heading under the buttons too, which only
@@ -824,3 +823,6 @@ html.type-kb .typing { padding-top: 0; }
 .stage[data-view="tones"]:has(.tones-speak:not([hidden])) .tones-page { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
 .tones-speak:not([hidden]) { flex: 1 0 auto; width: 100%; }
 .sk-stage { height: auto; }
+
+/* A list of letters' buttons (renderAlphaActions): Add letters across, Move and Remove under it. */
+.alpha-list-actions:not(.only-add) > :first-child { grid-column: 1 / -1; }

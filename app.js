@@ -62,7 +62,7 @@ const els = {
   dictGrid: document.getElementById('dict-grid'),
   dictLangButtons: document.querySelectorAll('[data-dict-lang]'),
   alphaSection: document.getElementById('alphabet-section'),
-  alphaHint: document.getElementById('alpha-hint'),
+  alphaActions: document.getElementById('alpha-actions'),
   alphaVowels: document.getElementById('alpha-vowels'),
   alphaTones: document.getElementById('alpha-tones'),
   // Tones, a page of its own (2026-12-14): Learn (alphaTones) and the quizzes.
@@ -84,19 +84,16 @@ const els = {
   tlAnswers: document.getElementById('tl-answers'),
   tlNext: document.getElementById('tl-next'),
   alphaGlyphs: document.getElementById('alpha-glyphs'),
-  alphaSetMenu: document.getElementById('alpha-set-menu'),
   alphaTop: document.querySelector('.alpha-top'),
   alphaPanel: document.getElementById('alpha-panel'),
   alphaList: document.getElementById('alpha-list'),
   alphaLearn: document.getElementById('alpha-learn'),
-  alphaMenuLists: document.getElementById('alpha-menu-lists'),
   alphaWrite: document.getElementById('alpha-write'),
   writeModeSwitch: document.getElementById('write-mode'),
   writeActions: document.querySelector('.write-actions'),
   writeCanvas: document.getElementById('write-canvas'),
   writeName: document.getElementById('write-name'),
   writeFeedback: document.getElementById('write-feedback'),
-  alphaSetItems: document.querySelectorAll('[data-alpha-set]'),
   alphaGrid: document.getElementById('alpha-grid'),
   alphaPageButtons: document.querySelectorAll('[data-alpha-page]'),
   studyPageButtons: document.querySelectorAll('[data-study-page]'),
@@ -1060,7 +1057,7 @@ function openSectionLink(to) {
   const [section, at] = to.split(':');
   if (section === 'tones') return goTonePage(at || 'learn');
   setPreferences({ alphaPage: 'letters' });
-  if (at) setAlphaSet(at, 'all');
+  if (at) setAlphaSet(at);
   setView('alphabet');
 }
 
@@ -1213,8 +1210,8 @@ function renderReviewOnly() {
   els.reviewOnlyAdd.parentElement.hidden = false;
   if (empty) els.reviewOnlyEmptyTitle.textContent = `'${flashScope()?.name || 'This list'}' has no ${noun} yet`;
   if (empty) {
-    els.reviewOnlyAdd.textContent = letters ? 'Choose letters' : `Add ${noun}`;
-    els.reviewOnlyAdd.nextElementSibling.textContent = letters ? 'Tick any in the Alphabet' : `Choose ${noun} from a topic or another of your lists`;
+    els.reviewOnlyAdd.textContent = `Add ${noun}`;
+    els.reviewOnlyAdd.nextElementSibling.textContent = letters ? 'Choose letters from a set or another of your lists' : `Choose ${noun} from a topic or another of your lists`;
   }
 }
 
@@ -1973,7 +1970,6 @@ function renderDeckButton() {
   els.deckButton.setAttribute('aria-disabled', String(nameOnly));
   els.deckButtonLabel.classList.remove('icon-only');
   if (onTones()) {
-    els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = 'Tones';
     renderToneDeckButton(); // Cards' deck of facts, under the bar
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.tones));
@@ -1981,13 +1977,11 @@ function renderDeckButton() {
     return;
   }
   if (onGrammar()) { // its chapter (toggleGrammarMenu)
-    els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = grammarChapter().name;
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.grammar));
     return;
   }
   if (state.view === 'typing') { // Typing's choice (2026-12-10): a stage, a set, a topic or list
-    els.deckButtonLabel.classList.remove('has-part');
     els.deckButtonLabel.textContent = typingChoice().name;
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.typing));
     return;
@@ -1997,15 +1991,8 @@ function renderDeckButton() {
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.classifiers));
     return;
   }
-  els.deckButtonLabel.classList.remove('has-part');
-  if (onAlphabet()) { // the Alphabet's set (toggleAlphaSets)
-    // Its part on a second line (2026-11-30): "Vowels · Short" was cut to "Vowels · S…" on a phone.
-    const part = alphaListNow() ? null : alphaPartNow();
+  if (onAlphabet()) { // the Alphabet's set or list (renderAlphaPicker)
     els.deckButtonLabel.textContent = alphaListNow()?.name || ALPHA_SETS[alphaSetNow()].label;
-    if (part) {
-      els.deckButtonLabel.classList.add('has-part');
-      els.deckButtonLabel.replaceChildren(...[ALPHA_SETS[alphaSetNow()].label, part.label].map((t, i) => Object.assign(document.createElement('span'), { className: i ? 'deck-button-part' : '', textContent: t })));
-    }
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.alphabet));
     return;
   }
@@ -2177,6 +2164,18 @@ function renderPickerHead() {
     els.deckPickerSearch.placeholder = mine ? 'Search your lists' : 'Search classifiers and nouns';
     return;
   }
+  if (state.pickerFor === 'letters') { // the Alphabet's (2026-12-16): Alphabet | My Letters
+    const mine = state.pickerPane === 'mine';
+    els.pickerTabs.forEach((b) => {
+      b.setAttribute('aria-checked', String((b.dataset.pickerTab === 'mine') === mine));
+      if (b.dataset.pickerTab === 'topics') b.textContent = 'Alphabet';
+      if (b.dataset.pickerTab === 'mine') b.textContent = 'My Letters';
+    });
+    els.reviewByHelp.hidden = !state.addTo;
+    els.reviewByHelp.textContent = state.addTo ? `Pick a ${mine ? 'list' : 'set'}, then add its letters to '${alphaListById(state.addTo)?.name || ''}'` : '';
+    els.deckPickerSearch.placeholder = mine ? 'Search your lists' : 'Search letters';
+    return;
+  }
   const of = state.pickerOf;
   const mine = state.pickerPane === 'mine';
   els.pickerTabs.forEach((b) => {
@@ -2259,8 +2258,8 @@ const ICON_RENAME = 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4';
 const ICON_MOVE = 'M3 12h13M11 7l5 5-5 5M20 5v14';
 const ICON_REMOVE = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h8';
 const ICON_DELETE = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6';
-function listRowTools(row, name, rename, del, after = null) { // after: where the rows aren't the picker's (the Alphabet's menu)
-  if (!after && state.pickerFor !== 'study' && state.pickerFor !== 'clf') return row; // Classifiers' lists have them too
+function listRowTools(row, name, rename, del) {
+  if (!['study', 'clf', 'letters'].includes(state.pickerFor)) return row; // Classifiers' lists and the Alphabet's have them too
   const wrap = popEl('div', 'list-row-wrap');
   const tool = (cls, d, label, fn) => {
     const b = popEl('button', `ghost list-tool ${cls}`);
@@ -2270,8 +2269,7 @@ function listRowTools(row, name, rename, del, after = null) { // after: where th
     b.append(lineIcon('page-icon', '0 0 24 24', d));
     b.addEventListener('click', async () => {
       await fn();
-      if (after) after();
-      else if (state.pickerOpen) renderDeckPicker();
+      if (state.pickerOpen) renderDeckPicker();
     });
     return b;
   };
@@ -2423,6 +2421,7 @@ function renderDeckPicker() {
     else renderClfPicker();
     return;
   }
+  if (state.pickerFor === 'letters') return state.pickerPane === 'mine' ? renderAlphaListsPane() : renderAlphaPicker();
   const kind = pickerKind();
   const stories = state.pickerOf === 'stories';
   if (state.pickerFor === 'typing' && state.pickerPane !== 'topics') {
@@ -2818,7 +2817,7 @@ function setModalOpen(open) {
 // `addTo`: a list's id, for its Add words (openAddWords); with `stories`, a story list's (Add stories,
 // 2026-11-27).
 const addToName = () => ((state.addToStories ? storyListById(state.addTo) : listById(state.addTo))?.name || '');
-function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false, typing = false } = {}) {
+function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false, typing = false, letters = false } = {}) {
   state.pickerOpen = true;
   state.lastFocus = document.activeElement;
   els.deckPicker.hidden = false;
@@ -2828,7 +2827,7 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   els.deckPickerSearch.value = '';
   state.addTo = addTo;
   state.addToStories = !!addTo && stories;
-  state.pickerFor = clf ? 'clf' : addTo ? 'add' : vocab ? 'vocab' : typing ? 'typing' : 'study';
+  state.pickerFor = clf ? 'clf' : letters ? 'letters' : addTo ? 'add' : vocab ? 'vocab' : typing ? 'typing' : 'study';
   if (clf) { // Classifiers' sets (renderClfPicker), or My Classifiers (renderClfListsPane); the set chosen open
     const set = clfSet();
     els.deckPickerTitle.textContent = addTo ? `Add classifiers to '${clfListById(addTo)?.name || ''}'` : 'Choose classifiers';
@@ -2836,6 +2835,15 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
     renderPickerHead();
     renderDeckPicker();
     els.deckPickerTree.querySelector('.deck-row.current, .scope-all.current')?.scrollIntoView({ block: 'center' });
+    if (!TOUCH_SCREEN) setTimeout(() => els.deckPickerSearch.focus(), 0);
+    return;
+  }
+  if (letters) { // the Alphabet's sets, or your lists of letters, on the tab of the one shown
+    els.deckPickerTitle.textContent = addTo ? `Add letters to '${alphaListById(addTo)?.name || ''}'` : 'Choose letters';
+    state.pickerPane = alphaListNow() && !addTo ? 'mine' : 'topics';
+    renderPickerHead();
+    renderDeckPicker();
+    els.deckPickerTree.querySelector('.deck-row.current')?.scrollIntoView({ block: 'center' });
     if (!TOUCH_SCREEN) setTimeout(() => els.deckPickerSearch.focus(), 0);
     return;
   }
@@ -2925,9 +2933,9 @@ function closeSettings() {
 // The Alphabet's sets (2026-10-14, the user's call): the topic button picks one for both its pages.
 // Each set's cards come from Thai Script topics, with their own progress (cardKey).
 const ALPHA_SETS = {
-  consonants: { label: 'Consonants', topics: ['script-consonants-all'], hint: 'Tap a letter to hear its name.' },
+  consonants: { label: 'Consonants', topics: ['script-consonants-all'], desc: 'The 44 letters, each with a picture' },
   // Vowels Before a Final too (2026-11-10, the user's call: ั was on the page only inside อัว).
-  vowels: { label: 'Vowels', topics: ['script-vowels', 'script-diphthongs', 'script-closed-vowels'], hint: 'Tap a vowel to hear it.' },
+  vowels: { label: 'Vowels', topics: ['script-vowels', 'script-diphthongs', 'script-closed-vowels'], desc: 'The 30 vowels, and their shapes before a final' },
   // Symbols and Digits (2026-12-06, the user's call: ๆ "isn't in the alphabet section"). Symbols: Tone Marks
   // & Symbols' cards, the four tone marks too since 2026-12-14 (the user's call: Tones, the set that had
   // them, became a page of its own), not its ไม้เอก word card. Digits: Thai Numerals' cards written in
@@ -2935,9 +2943,9 @@ const ALPHA_SETS = {
   // The vowel marks and their names too since 2026-12-16 (the user: "Vowel Symbol Names -> add it to alphabet
   // symbols?"), their topic's cards; ◌็ and ◌ั, in both topics, once (buildAlphabet).
   symbols: { label: 'Symbols', topics: ['script-marks', 'script-vowel-names'], has: (c) => /^(◌.|.◌|[ๆฯอยว]|ฯลฯ)$/.test(c.thai),
-    hint: 'Tap a symbol to hear its name.' },
+    desc: 'The tone marks, the vowel marks and their names, and the other signs' },
   digits: { label: 'Digits', topics: ['numbers-thai-numerals'], has: (c) => /^[๐-๙]/.test(c.thai) && !/^[๐-๙] [๐-๙]/.test(c.thai),
-    hint: 'Tap a digit or number to hear it.' },
+    desc: 'Thai\'s own 0 to 9, and numbers written in them' },
 };
 // The tone words (the Alphabet's third set till 2026-12-14): a scope built as the sets' are, for Tones'
 // Cards, and the words its quizzes ask (pickToneWord). Their cards are still keyed abc:tones:… (cardKey),
@@ -2957,35 +2965,12 @@ const LETTER_PICS = {
   ว: 'ring', ศ: 'pavilion', ษ: 'hermit', ส: 'tiger', ห: 'chest', ฬ: 'kite', อ: 'basin', ฮ: 'owl'
 };
 const alphaSets = {}; // set -> a scope as resolveScope makes them, for the Cards engine (flashScope)
-// A set's parts (2026-11-30, the user's call: the Alphabet had no way to drill a few, as lists do
-// elsewhere; ready-made groups, not lists of your own; Consonants just All | Common). Flashcards and
-// Write go over the part; Letters keeps every tile, those outside it faded (markAlphaPart).
-// prefs.alphaParts, { set: part id }; none, or 'all', is the whole set.
+// Each set is one list again since 2026-12-16 (the user's call, with lists of your own there: "Make consonants just one
+// list again ... Same for Vowels. User can create their own list if they want"). From 2026-11-30 Consonants had All and
+// Common, and Vowels its grid's sections, as parts to pick.
 // The rare consonants: ฃ ฅ obsolete, the rest under 0.05% of the letters in the app's Thai (ฌ ฒ ฑ ฏ ฆ ฬ
-// ฎ, counted 2026-11-30); the next, ฐ and ฮ at 0.08% (รัฐบาล, ฮา), are kept. Common is the other 35.
+// ฎ, counted 2026-11-30); the next, ฐ and ฮ at 0.08% (รัฐบาล, ฮา), are kept. The common ones are the other 35.
 const RARE_CONSONANTS = new Set([...'ฃฅฌฒฑฏฆฬฎ']);
-const inVowelSection = (i) => (c) => VOWEL_SECTIONS[i].groups.some((g) => g.includes(c.thai));
-const ALPHA_PARTS = {
-  consonants: [
-    { id: 'all', label: 'All', desc: 'Every letter' },
-    { id: 'common', label: 'Common', desc: 'Without the 9 rare and obsolete', has: (c) => !RARE_CONSONANTS.has(c.thai) },
-  ],
-  // The grid's sections (Short and Long too for a day: the user didn't want them, 2026-11-30).
-  vowels: [
-    { id: 'all', label: 'All', desc: 'Every vowel and shape' },
-    { id: 'nine', label: 'The nine', desc: 'Short and long', has: inVowelSection(0) },
-    { id: 'diphthongs', label: 'Diphthongs', desc: 'Two vowels in one', has: inVowelSection(1) },
-    { id: 'extras', label: 'Extras', desc: 'A final built in, and ฤ ฤๅ', has: inVowelSection(2) },
-    { id: 'final', label: 'Before a final', desc: 'How some vowels change', has: inVowelSection(3) },
-  ],
-};
-const alphaPartNow = (set = alphaSetNow()) => (ALPHA_PARTS[set] || []).find((p) => p.has && p.id === getPreferences().alphaParts?.[set]) || null;
-const alphaPartCards = (set) => {
-  const part = alphaPartNow(set);
-  return part ? alphaSets[set].cards.filter(part.has) : alphaSets[set].cards;
-};
-const alphaSetLabel = (set = alphaSetNow()) => ALPHA_SETS[set].label + (alphaPartNow(set) ? ` · ${alphaPartNow(set).label}` : '');
-const alphaPartScopes = {};
 let alphaCards = [];  // the consonants: their grid, and their dialog's same-sound and look-alike letters
 // The set in use; with a list of your own in use (prefs.alphaSet 'list:<id>', alphaListNow), Consonants, which
 // nothing should then show. Write asks writeSet, the set its item is from: a list mixes them.
@@ -2993,11 +2978,7 @@ const alphaSetNow = () => (ALPHA_SETS[getPreferences().alphaSet] ? getPreference
 const alphaScope = () => {
   const list = alphaListNow();
   if (list) return alphaListScope(list);
-  const set = alphaSetNow();
-  const part = alphaPartNow(set);
-  if (!part) return alphaSets[set];
-  const whole = alphaSets[set];
-  return alphaPartScopes[`${set}:${part.id}`] ||= { ...whole, id: `${whole.id}:${part.id}`, name: alphaSetLabel(set), label: alphaSetLabel(set), cards: whole.cards.filter(part.has) };
+  return alphaSets[alphaSetNow()];
 };
 const tonesScope = () => { addToneDrill(); return alphaSets.tones; };
 const onAlphabet = () => state.view === 'alphabet' || state.section === 'alphabet';
@@ -3153,8 +3134,8 @@ function alphaListsChanged() {
   if (list && state.section !== 'alphabet') delete sectionEngines.alphabet;
   if (state.view !== 'alphabet') return;
   renderDeckButton();
-  if (list && !alphaChoosing) els.alphaList.querySelectorAll('.letter-tile').forEach((b) => b.classList.toggle('taken-out', !list.letters.includes(b.dataset.key)));
-  if (list && !alphaChoosing) els.alphaHint.querySelector('.alpha-hint-text').textContent = plural(alphaListCards(list).length, 'letter');
+  renderAlphaActions();
+  if (list) els.alphaList.querySelectorAll('.letter-tile').forEach((b) => b.classList.toggle('taken-out', !list.letters.includes(b.dataset.key)));
 }
 
 // A letter's bookmark (its panel and its dialog), as a classifier's: filled in the target list, a dot in another.
@@ -3189,22 +3170,6 @@ const putAlpha = (id, key, on) => changeAlphaList(id, (l) => {
   if (on) l.letters.push(key);
 });
 
-async function newAlphaList() {
-  toggleAlphaSets(false);
-  const name = await askListName('New list', '', 'Make list', 'Name, e.g. This week');
-  if (!name) return;
-  const list = createAlphaList(name);
-  setAlphaSet(`list:${list.id}`);
-  chooseAlphaFor(list.id);
-}
-// From any of the pages: a list's letters are chosen on Letters.
-function chooseAlphaFor(id) {
-  if (state.view !== 'alphabet' || alphaPageNow() !== 'letters') {
-    setPreferences({ alphaPage: 'letters' });
-    setView('alphabet');
-  }
-  chooseAlpha(id);
-}
 async function renameAlphaList(id) {
   const list = alphaListById(id);
   const name = list && await askListName('Rename list', list.name, 'Save', 'Name, e.g. This week');
@@ -3234,84 +3199,162 @@ async function deleteAlphaList(id) {
   toast(`Deleted '${list.name}'`);
 }
 
-// Choosing a list's letters: the sets' own grids, where a tap ticks a letter into the list or out of it (a long press
-// still opens its dialog), and a bar where the panel goes says which list and how many. The topic button changes set
-// meanwhile. alphaChoosing: { id, back: whether Done returns to the list's own page }.
-let alphaChoosing = null;
 const alphaBaseSet = () => (ALPHA_SETS[getPreferences().alphaBase] ? getPreferences().alphaBase : 'consonants'); // the set last on
-function chooseAlpha(id) {
-  alphaChoosing = { id, back: !!alphaListNow() };
-  setAlphaTarget(id);
-  if (alphaChoosing.back) setPreferences({ alphaSet: alphaBaseSet() });
-  delete sectionEngines.alphabet;
-  renderDeckButton();
-  renderAlphabet();
+
+// The buttons over the letters, as Words' and Classifiers' (clfActions; 2026-12-16, the user's call, for a Choose letters
+// of its own that ticked tiles: "which users will be familiar with from words"). A set's: Select into list and Add all to
+// list, or All in list. A list's: Add letters, then with letters in it Move items and Remove items.
+function renderAlphaActions() {
+  const list = alphaListNow();
+  const box = els.alphaActions;
+  const button = (label, icon, title, fn) => {
+    const b = popEl('button', 'ghost');
+    b.type = 'button';
+    b.title = title;
+    b.append(typeof icon === 'string' ? lineIcon('page-icon list-action-icon', '0 0 24 24', icon) : icon, label);
+    b.addEventListener('click', fn);
+    return b;
+  };
+  const mark = (filled = false) => lineIcon('page-icon list-action-icon' + (filled ? ' filled' : ''), '0 0 24 24', PAGE_ICONS.mylist);
+  const cards = alphaScope().cards;
+  box.className = `list-actions ${list ? 'alpha-list-actions' : 'topic-actions'}${list && !cards.length ? ' only-add' : ''}`;
+  if (list) {
+    box.replaceChildren(addLettersButton(list), ...(cards.length ? [
+      button('Move items', ICON_MOVE, 'Move letters to another list, one by one', () => openMoveItems('letters', list.id)),
+      button('Remove items', ICON_REMOVE, 'Take letters out of the list, one by one', () => openRemoveItems('letters', list.id))] : []));
+    return;
+  }
+  const target = alphaTarget();
+  const out = () => { const have = new Set(alphaTarget()?.letters || []); return cards.filter((c) => !have.has(cardKey(c))); };
+  if (target && !out().length) {
+    box.replaceChildren(button('All in list', mark(true), `Remove them all from '${target.name}'`, () => removeAllAlpha(cards)));
+    return;
+  }
+  box.replaceChildren(
+    button('Select into list', mark(), `Go through them one by one, adding the ones you want to '${ofTargetName('letters')}'`, () => openSort('letters', out().map((c) => ({ card: c, letter: true })), { intoTarget: true })),
+    button('Add all to list', mark(), `Add all to '${ofTargetName('letters')}'`, () => addAllAlpha(out)));
 }
-// Over, without drawing (the page is being left) or, from Done, drawn.
-function endAlphaChoosing(done = false) {
-  if (!alphaChoosing) return;
-  const { id, back } = alphaChoosing;
-  alphaChoosing = null;
-  if (back && alphaListById(id)) setPreferences({ alphaSet: `list:${id}` });
-  delete sectionEngines.alphabet;
-  if (!done) return;
-  renderDeckButton();
-  renderAlphabet();
-  window.scrollTo(0, 0);
-  const list = alphaListById(id);
-  if (!back && list) toast(`'${list.name}' has ${plural(list.letters.length, 'letter')}`, { tone: 'good', action: { label: 'Open', fn: () => setAlphaSet(`list:${id}`) } });
-}
-function renderAlphaChooser() {
-  const list = alphaListById(alphaChoosing.id);
-  if (!list) return endAlphaChoosing(true);
-  const has = new Set(list.letters);
-  document.querySelectorAll('#alphabet-section .letter-tile').forEach((b) => b.setAttribute('aria-pressed', String(has.has(b.dataset.key))));
-  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  const text = el('span', 'ap-choose-text');
-  text.setAttribute('role', 'status');
-  text.append(el('b', '', list.name), el('span', '', plural(alphaListCards(list).length, 'letter')));
-  const change = el('button', 'ghost', 'Change');
-  change.type = 'button';
-  change.title = 'Choose for another list';
-  change.addEventListener('click', () => openListChooser({ title: 'Choose letters for', kind: ALPHA_LISTS, current: list.id, pick: (id) => {
-    alphaChoosing.id = id;
-    setAlphaTarget(id);
-    renderAlphaChooser();
-  } }));
-  const done = el('button', 'ap-done', 'Done');
-  done.type = 'button';
-  done.addEventListener('click', () => endAlphaChoosing(true));
-  els.alphaPanel.classList.add('choosing');
-  els.alphaPanel.replaceChildren(text, change, done);
-  els.alphaPanel.hidden = false;
-  document.documentElement.style.setProperty('--alpha-panel-h', `${els.alphaPanel.offsetHeight}px`);
-}
-// Choose letters, beside the hint: into the list on show, or from a set's page the target (a first list is named).
-function chooseAlphaButton() {
-  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ghost alpha-choose' });
-  b.append(lineIcon('page-icon list-action-icon', '0 0 24 24', PAGE_ICONS.mylist), 'Choose letters');
-  b.title = alphaListNow() ? 'Put letters in this list, or take them out' : 'Tick letters into a list of your own';
-  b.addEventListener('click', async () => {
-    const list = alphaTarget();
-    if (list) return chooseAlphaFor(list.id);
-    const name = await askListName('New list', '', 'Make list', 'Name, e.g. This week');
-    if (name) chooseAlpha(createAlphaList(name).id);
-  });
+// An empty list's Cards and Write have it too.
+function addLettersButton(list) {
+  const b = popEl('button', 'ghost');
+  b.type = 'button';
+  b.title = 'Choose a set or list, then add its letters one by one';
+  b.append(lineIcon('page-icon list-action-icon', '0 0 24 24', PAGE_ICONS.mylist), 'Add letters');
+  b.addEventListener('click', () => openAddLetters(list.id));
   return b;
 }
+function openAddLetters(id) {
+  setAlphaTarget(id);
+  openDeckPicker({ letters: true, addTo: id });
+}
+async function addAllAlpha(outOf) {
+  const ok = await confirmDialog({
+    change: { kind: 'letters', text: () => {
+      const to = ofTargetName('letters');
+      const n = outOf().length;
+      return { title: `Add all to '${to}'?`, message: n ? `Add ${n === 1 ? 'this letter' : `these ${fmtCount(n)} letters`} to '${to}'?` : `They're all in '${to}' already.`, confirmLabel: n ? `Add ${fmtCount(n)}` : 'OK' };
+    } },
+  });
+  const out = ok ? outOf().map(cardKey) : [];
+  if (!out.length) return renderAlphaActions(); // another list may have been chosen meanwhile
+  const list = alphaTarget() || createAlphaList(ALPHA_DEFAULT_LIST);
+  changeAlphaList(list.id, (l) => { l.letters.push(...out.filter((k) => !l.letters.includes(k))); });
+  toast(`✓ ${ofCount('letters', out.length)} added to '${list.name}'`, { tone: 'good' });
+}
+async function removeAllAlpha(cards) {
+  const list = alphaTarget();
+  if (!list) return;
+  const ok = await confirmDialog({
+    title: `Remove all from '${list.name}'?`,
+    message: `Remove ${cards.length === 1 ? 'this letter' : `these ${fmtCount(cards.length)} letters`} from '${list.name}'?`,
+    confirmLabel: `Remove ${fmtCount(cards.length)}`,
+  });
+  if (!ok) return;
+  const out = new Set(cards.map(cardKey));
+  changeAlphaList(list.id, (l) => { l.letters = l.letters.filter((k) => !out.has(k)); });
+  toast(`Removed ${ofCount('letters', cards.length)} from '${list.name}'`);
+}
+
+// The set or list, chosen in the topic dialog (2026-12-16, the user's call: "more like the topic picker, with the app
+// default groups on the left button and the user named lists on the right"): Alphabet | My Letters, as Classifiers' is.
+// Its search keeps the sets with a letter that matches: its Thai, how it's said or what it is.
+const alphaMatches = (c, q) => c.thai.includes(q) || [c.translit, c.english].some((s) => (s || '').toLowerCase().includes(q));
+function renderAlphaPicker() {
+  const q = state.pickerFilter.trim().toLowerCase();
+  const on = alphaListNow() ? null : alphaSetNow();
+  const rows = Object.entries(ALPHA_SETS).map(([set, def]) => {
+    const all = alphaSets[set].cards;
+    const hits = q ? all.filter((c) => alphaMatches(c, q)) : all;
+    if (!hits.length) return null;
+    const b = popEl('button', `deck-row clf-set-row${!state.addTo && set === on ? ' current' : ''}`);
+    b.type = 'button';
+    const main = popEl('span', 'deck-row-main');
+    main.append(popEl('span', 'deck-row-name', def.label), popEl('span', 'deck-row-desc', q ? hits.slice(0, 8).map((c) => c.thai).join(' ') + (hits.length > 8 ? '…' : '') : def.desc));
+    b.append(main, popEl('span', 'deck-row-count', q ? `${hits.length} of ${all.length}` : `${all.length}`));
+    b.addEventListener('click', () => pickAlphaSet(set));
+    return b;
+  }).filter(Boolean);
+  els.deckPickerTree.replaceChildren(...(rows.length ? rows : [popEl('div', 'modal-empty', `Nothing matches "${state.pickerFilter.trim()}".`)]));
+}
+function renderAlphaListsPane() {
+  const q = state.pickerFilter.trim().toLowerCase();
+  const adding = !!state.addTo;
+  const on = alphaListNow()?.id;
+  const rows = [...getAlphaLists()].reverse().filter((l) => (!adding || l.id !== state.addTo)
+    && (!q || l.name.toLowerCase().includes(q) || alphaListCards(l).some((c) => alphaMatches(c, q)))).map((l) => {
+    const b = popEl('button', `deck-row list-row${!adding && l.id === on ? ' current' : ''}`);
+    b.type = 'button';
+    const main = popEl('span', 'deck-row-main');
+    main.append(popEl('span', 'deck-row-name', l.name));
+    b.append(main);
+    b.addEventListener('click', () => pickAlphaSet(`list:${l.id}`));
+    return adding ? b : listRowTools(b, l.name, () => renameAlphaList(l.id), () => deleteAlphaList(l.id));
+  });
+  if (!rows.length) {
+    rows.push(popEl('div', 'modal-empty', q ? `No list matches "${state.pickerFilter.trim()}".` : adding ? 'No other lists yet.'
+      : 'No lists yet. Make one, then add letters to it from a set, or with a letter\'s bookmark.'));
+  }
+  if (!adding) {
+    const add = popEl('button', 'ghost new-list', '＋ New list');
+    add.type = 'button';
+    add.addEventListener('click', async () => {
+      const name = await askListName('New list', '', 'Make list', 'Name, e.g. This week');
+      if (!name) return;
+      pickAlphaSet(`list:${createAlphaList(name).id}`);
+      if (state.view !== 'alphabet' || alphaPageNow() !== 'letters') goAlphaPage('letters'); // to add letters to it
+    });
+    rows.push(add);
+  }
+  els.deckPickerTree.replaceChildren(...rows);
+}
+function pickAlphaSet(set) {
+  const { addTo } = state;
+  closeDeckPicker();
+  if (!addTo) {
+    setAlphaSet(set);
+    window.scrollTo(0, 0);
+    return;
+  }
+  const list = alphaListById(addTo); // a list's Add letters: One by one over those not in it yet
+  const from = set.startsWith('list:') ? alphaListById(set.slice(5)) : null;
+  const queue = (from ? alphaListCards(from) : alphaSets[set].cards).filter((c) => !list?.letters.includes(cardKey(c))).map((c) => ({ card: c, letter: true }));
+  if (!queue.length) toast(`All of '${from?.name || ALPHA_SETS[set].label}' is in '${list?.name}' already`);
+  else openSort('letters', queue, { listId: addTo });
+}
+// A letter's dialog, whichever set it's in.
+const openLetter = (b, c) => (c.alphaSet === 'consonants' ? showLetterPop(b, c) : c.alphaSet === 'vowels' ? showVowelPop(b, c) : isToneMark(c.thai) ? showMarkPop(b, c) : showWordPop(b, c));
 // A list's own page: its letters by set, as their own grids have them.
 function renderAlphaList(list) {
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   const groups = Object.keys(ALPHA_SETS).map((s) => [s, alphaListCards(list, [s])]).filter(([, cards]) => cards.length);
   if (!groups.length) {
-    els.alphaList.replaceChildren(el('p', 'alpha-list-empty', 'No letters in this list yet. Choose some, or use the bookmark on any letter.')); // the button's in the hint's row
+    els.alphaList.replaceChildren(el('p', 'alpha-list-empty', 'No letters in this list yet. Add some from a set, or with the bookmark on any letter.'));
     return;
   }
   els.alphaList.replaceChildren(...groups.map(([s, cards]) => {
     const section = el('section', 'vowel-section');
     const grid = el('div', 'dict-grid glyph-grid');
     grid.append(...cards.map((c) => {
-      const open = (b) => (s === 'consonants' ? showLetterPop(b, c) : s === 'vowels' ? showVowelPop(b, c) : isToneMark(c.thai) ? showMarkPop(b, c) : showWordPop(b, c));
       const b = el('button', `dict-letter letter-tile${[...c.thai].length > 3 ? ' long' : ''}`, c.thai);
       b.type = 'button';
       b.lang = 'th';
@@ -3319,8 +3362,8 @@ function renderAlphaList(list) {
       b.dataset.say = cardSay(c); // lit while it plays (markSpeakers)
       b.dataset.key = cardKey(c);
       b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => pickAlpha(els.alphaList, b, c, s, () => open(b)));
-      onLongPress(b, () => open(b));
+      b.addEventListener('click', () => pickAlpha(els.alphaList, b, c, s, () => openLetter(b, c)));
+      onLongPress(b, () => openLetter(b, c));
       return b;
     }));
     if (groups.length > 1) section.append(el('h3', 'vowel-head', ALPHA_SETS[s].label));
@@ -3328,114 +3371,11 @@ function renderAlphaList(list) {
     return section;
   }));
 }
-// The set menu's lists, over the sets: a row each with Rename and Delete, then ＋ New list. Not while choosing letters.
-function renderAlphaMenuLists() {
-  const box = els.alphaMenuLists;
-  box.hidden = !!alphaChoosing;
-  if (alphaChoosing) return;
-  const on = alphaListNow()?.id;
-  const rows = [...getAlphaLists()].reverse().map((l) => {
-    const row = popEl('button', 'alpha-part');
-    row.type = 'button';
-    row.setAttribute('role', 'menuitemradio');
-    row.setAttribute('aria-checked', String(l.id === on));
-    const main = popEl('span', 'alpha-part-main');
-    main.append(popEl('span', 'alpha-part-name', l.name));
-    row.append(main, popEl('span', 'alpha-part-count', String(alphaListCards(l).length)));
-    row.addEventListener('click', () => setAlphaSet(`list:${l.id}`));
-    return listRowTools(row, l.name, () => renameAlphaList(l.id), () => deleteAlphaList(l.id), () => { if (!els.alphaSetMenu.hidden) renderAlphaMenuLists(); });
-  });
-  const add = popEl('button', 'ghost new-list', '＋ New list');
-  add.type = 'button';
-  add.addEventListener('click', newAlphaList);
-  box.replaceChildren(...(rows.length ? [popEl('p', 'alpha-menu-head', 'My lists')] : []), ...rows, add);
-}
-
-// The set menu, under the topic button on the Alphabet's pages. A set with parts is a heading that
-// opens and closes, its parts rows under it, as the topic picker's tree (2026-11-30, the user's call:
-// chips "look weird... more like topics"); built once (buildAlphaParts). A set without parts
-// (Symbols, Digits) is picked by its row.
-function buildAlphaParts() {
-  for (const b of els.alphaSetItems) {
-    const set = b.dataset.alphaSet;
-    const parts = ALPHA_PARTS[set];
-    if (!parts) continue;
-    b.classList.add('has-parts');
-    b.prepend(Object.assign(document.createElement('span'), { className: 'alpha-set-caret', textContent: '▾', ariaHidden: 'true' }));
-    const list = Object.assign(document.createElement('div'), { className: 'alpha-part-list', id: `alpha-parts-${set}` });
-    list.dataset.partsFor = set;
-    list.setAttribute('role', 'group');
-    b.setAttribute('aria-controls', list.id);
-    for (const p of parts) {
-      const row = Object.assign(document.createElement('button'), { type: 'button', className: 'alpha-part' });
-      row.dataset.alphaPart = p.id;
-      row.setAttribute('role', 'menuitemradio');
-      const span = (className, textContent = '') => Object.assign(document.createElement('span'), { className, textContent });
-      const main = span('alpha-part-main');
-      main.append(span('alpha-part-name', p.label), span('alpha-part-desc', p.desc || ''));
-      row.append(main, span('alpha-part-count'));
-      row.addEventListener('click', () => setAlphaSet(set, p.id));
-      list.append(row);
-    }
-    b.after(list);
-  }
-}
-const showAlphaParts = (b, open) => {
-  b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
-};
-// A set's row: a heading opens or closes its parts; one without parts is picked.
-function alphaSetRowTapped(b) {
-  if (!b.classList.contains('has-parts')) return setAlphaSet(b.dataset.alphaSet);
-  showAlphaParts(b, b.getAttribute('aria-expanded') !== 'true');
-  fitAlphaSetMenu();
-}
-// Within the screen, above a phone's tab bar; it scrolls when the vowels' parts are open.
-function fitAlphaSetMenu() {
-  const bar = document.querySelector('.tabs');
-  const bottom = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight;
-  els.alphaSetMenu.style.maxHeight = `${Math.max(200, bottom - els.deckButton.getBoundingClientRect().bottom - 18)}px`;
-}
-
-function toggleAlphaSets(open = els.alphaSetMenu.hidden) {
-  if (!open && els.alphaSetMenu.hidden) return;
-  els.alphaSetMenu.hidden = !open;
-  els.deckButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-  if (!open) return;
-  const set = alphaListNow() ? null : alphaSetNow();
-  renderAlphaMenuLists();
-  els.alphaSetItems.forEach((b) => {
-    b.setAttribute('aria-checked', b.dataset.alphaSet === set ? 'true' : 'false');
-    if (b.classList.contains('has-parts')) showAlphaParts(b, b.dataset.alphaSet === set); // the set in use open
-  });
-  els.alphaSetMenu.querySelectorAll('[data-alpha-part]').forEach((r) => {
-    const s = r.closest('[data-parts-for]').dataset.partsFor;
-    const part = ALPHA_PARTS[s].find((p) => p.id === r.dataset.alphaPart);
-    r.querySelector('.alpha-part-count').textContent = part.has ? alphaSets[s].cards.filter(part.has).length : alphaSets[s].cards.length;
-    r.setAttribute('aria-checked', s === set && r.dataset.alphaPart === (alphaPartNow(s)?.id || 'all') ? 'true' : 'false');
-  });
-  const b = els.deckButton;
-  // The bar's width on a phone, to 420 on a wide screen: at a larger text size its notes wrapped in 300
-  // (2026-12-07, with the menu's text following Text size).
-  const across = Math.min(els.alphaSetMenu.offsetParent.clientWidth - 2 * b.offsetLeft, 420);
-  Object.assign(els.alphaSetMenu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300, across)}px` });
-  fitAlphaSetMenu();
-  els.alphaSetMenu.scrollTop = 0;
-  const on = els.alphaSetMenu.querySelector('.alpha-part[aria-checked="true"]') || [...els.alphaSetItems].find((x) => x.dataset.alphaSet === set);
-  if (!TOUCH_SCREEN) on?.focus();
-}
-
 // A new set: both pages show it; its cards start afresh (as a new topic does on Cards).
-// A part (a row under the set) picks the set too.
-function setAlphaSet(set, part = null) {
-  toggleAlphaSets(false);
+function setAlphaSet(set) {
   const list = set.startsWith('list:') ? alphaListById(set.slice(5)) : null; // one of your own
-  if (!ALPHA_SETS[set] && !list) return;
-  const parts = { ...getPreferences().alphaParts };
-  if (part) parts[set] = part;
-  if (set === getPreferences().alphaSet && list) return;
-  if (!alphaListNow() && set === alphaSetNow() && (alphaPartNow(set)?.id || 'all') === (parts[set] || 'all')) return;
-  setPreferences({ alphaSet: set, alphaParts: parts, ...(list ? { writeListIndex: 0 } : { alphaBase: set }) });
+  if ((!ALPHA_SETS[set] && !list) || set === getPreferences().alphaSet) return;
+  setPreferences({ alphaSet: set, ...(list ? { writeListIndex: 0 } : { alphaBase: set }) });
   if (list) setAlphaTarget(list.id);
   delete sectionEngines.alphabet;
   if (state.section === 'alphabet') {
@@ -3484,7 +3424,6 @@ function letterFacts(c) {
 function renderAlphabet() {
   const writing = getPreferences().alphaPage === 'write';
   const learning = alphaPageNow() === 'learn';
-  if (writing || learning) endAlphaChoosing();
   els.alphaLearn.hidden = !learning;
   els.stage.classList.toggle('alpha-learning', learning); // its topic button goes: nothing to choose (styles.css)
   if (learning) {
@@ -3505,7 +3444,7 @@ function renderAlphabet() {
       els.alphaWrite.hidden = true;
       els.alphaList.hidden = false;
       els.alphaList.replaceChildren(Object.assign(document.createElement('p'), { className: 'alpha-list-empty',
-        textContent: list.letters.length ? 'Nothing in this list to write: its marks are written with their vowels.' : 'No letters in this list yet.' }), ...(list.letters.length ? [] : [chooseAlphaButton()]));
+        textContent: list.letters.length ? 'Nothing in this list to write: its marks are written with their vowels.' : 'No letters in this list yet.' }), ...(list.letters.length ? [] : [addLettersButton(list)]));
       return;
     }
     renderWrite();
@@ -3514,18 +3453,13 @@ function renderAlphabet() {
     if (navigator.userActivation?.isActive ?? true) speak(cardSay(writeCard()));
     return;
   }
-  els.alphaHint.replaceChildren(Object.assign(document.createElement('span'), { className: 'alpha-hint-text', 
-    textContent: alphaChoosing ? 'Tap a letter to put it in the list, or take it out.' : list ? plural(alphaListCards(list).length, 'letter') : ALPHA_SETS[set].hint }), ...(alphaChoosing ? [] : [chooseAlphaButton()]));
-  // 52 tall, as Write's line and Cards' row, so the pages line up when switching (the user's call). It was pinned
-  // on a phone while it was the tapped letter's line too, till 2026-12-16 (the panel's now: pickAlpha).
-  els.alphaHint.classList.add('line-hint');
+  renderAlphaActions(); // where a hint was ("Tap a letter to hear its name") till 2026-12-16
   els.alphaGrid.hidden = set !== 'consonants';
   els.alphaVowels.hidden = set !== 'vowels';
   els.alphaGlyphs.hidden = !GLYPH_SETS.has(set);
   if (GLYPH_SETS.has(set) && els.alphaGlyphs.dataset.set !== set) renderGlyphGrid(set);
   if (set === 'vowels') {
     if (!els.alphaVowels.childElementCount) renderVowelGrid();
-    markAlphaPart(set); // before sizing: the tiles shown
     sizeVowelTiles();
   }
   if (set === 'consonants' && !els.alphaGrid.childElementCount) els.alphaGrid.replaceChildren(...alphaCards.map((c) => { // drawn once
@@ -3546,18 +3480,6 @@ function renderAlphabet() {
     return b;
   }));
   if (list) renderAlphaList(list);
-  markAlphaPart(set);
-  if (alphaChoosing) renderAlphaChooser();
-}
-
-// The Letters page shows only the set's part: the other tiles, and a vowel group or section left
-// empty, are taken out (2026-11-30, the user's call: fading them was pointless, "just don't show them").
-function markAlphaPart(set) {
-  const grid = { consonants: els.alphaGrid, vowels: els.alphaVowels }[set];
-  if (!grid) return;
-  const part = alphaPartNow(set);
-  for (const b of grid.querySelectorAll('.letter-tile')) b.classList.toggle('out-of-part', !!part && !part.has({ thai: b.textContent }));
-  for (const g of grid.querySelectorAll('.letter-group, .vowel-section')) g.classList.toggle('out-of-part', !g.querySelector('.letter-tile:not(.out-of-part)'));
 }
 
 // Small tappable chips in a dialog's facts (other letters, a vowel's partner): each opens its own.
@@ -3690,12 +3612,12 @@ function writeItems() {
   const list = alphaListNow();
   if (list) return alphaListCards(list).filter((c) => !canWrite[c.alphaSet] || canWrite[c.alphaSet](c)).map((c) => (c.alphaSet === 'symbols' ? writeSymbol(c) : c));
   const set = alphaSetNow();
-  if (set === 'vowels') return alphaPartCards('vowels'); // the set's part (ALPHA_PARTS)
+  if (set === 'vowels') return alphaSets.vowels.cards;
   // Symbols: a mark on the faint อ, the tone marks among them (theirs was Tones' Write till 2026-12-14);
   // Digits: the ten (2026-12-06).
   if (set === 'symbols') return alphaSets.symbols.cards.filter(canWrite.symbols).map(writeSymbol);
   if (set === 'digits') return alphaSets.digits.cards.filter(canWrite.digits);
-  return alphaPartCards('consonants');
+  return alphaSets.consonants.cards;
 }
 const WRITE_INDEX_PREF = { consonants: 'writeIndex', vowels: 'writeVowelIndex', symbols: 'writeSymbolIndex', digits: 'writeDigitIndex' };
 const writeIndexPref = () => (alphaListNow() ? 'writeListIndex' : null) || WRITE_INDEX_PREF[alphaSetNow()] || 'writeIndex';
@@ -4564,18 +4486,10 @@ function fillAlphaText(words, c, set) {
 
 // A letter, vowel or mark tapped (2026-10-15, the user's calls: usually just to hear it): it's said and its
 // tile marked, and the panel over the tab bar says what it is: the letter large, its name or sound, its whole
-// description, a word it's in, and a speaker. A tap on the panel's text calls `open` (its dialog), as a long
+// description, its bookmark and a speaker. (A word it's in too for a few hours: the user didn't need it, the dialog has them.) A tap on its text calls `open` (its dialog), as a long
 // press on the tile does (onLongPress). Till 2026-12-16 a line over the grid, 52 px for all of it, at 14 px
 // with Details ›; the user: "The info section for each letter is tiny", and of this panel, "great".
 function pickAlpha(grid, b, c, set, open) {
-  if (alphaChoosing) { // ticking letters into a list (chooseAlpha): said as it goes in
-    const key = cardKey(c);
-    const on = !alphaListById(alphaChoosing.id)?.letters.includes(key);
-    if (on) speak(cardSay(c));
-    putAlpha(alphaChoosing.id, key, on);
-    renderAlphaChooser();
-    return;
-  }
   speakerPress(b, cardSay(c));
   grid.querySelectorAll('.letter-tile[aria-pressed="true"]').forEach((t) => t.setAttribute('aria-pressed', 'false'));
   b.setAttribute('aria-pressed', 'true');
@@ -4594,34 +4508,6 @@ function alphaPanelRows(c, set) {
   return [['ap-name', c.translit], ['ap-what', c.english], ['ap-note', (c.note || '').replace(/^(Low|Mid|High) class\.?\s*/, ''), name && `cls-${name}`, name && `${cap(name)} class`]];
 }
 
-// A word the letter is in, for its panel: a vowel's by hand, so it's the shape on the tile (พวก for อว, not ตัว) and
-// a word worth knowing; a consonant's the most used that starts with it (not slang or regional), else that has it.
-// None for the vowels no everyday word has, nor for the digits.
-const VOWEL_WORDS = { อะ: 'จะ', อา: 'มา', อิ: 'กิน', อี: 'ดี', อึ: 'ถึง', อือ: 'มือ', อุ: 'ทุก', อู: 'ดู', เอะ: 'เตะ', เอ: 'เพลง', แอะ: 'แกะ', แอ: 'แม่', โอะ: 'โต๊ะ', โอ: 'โต',
-  เอาะ: 'เกาะ', ออ: 'ขอ', เออะ: 'เยอะ', เออ: 'เธอ', เอีย: 'เสีย', เอือ: 'เรือ', อัว: 'ตัว', อำ: 'ทำ', ใอ: 'ใจ', ไอ: 'ไป', เอา: 'เรา', ฤ: 'ฤดู',
-  อั: 'วัน', อื: 'คืน', เอ็: 'เป็น', แอ็: 'แข็ง', อ็อ: 'ล็อก', เอิ: 'เดิน', เอย: 'เคย', อว: 'พวก' };
-const alphaWords = new Map(); // card key -> its word, found
-function alphaWordOf(c, set) {
-  const key = cardKey(c);
-  if (alphaWords.has(key)) return alphaWords.get(key);
-  const order = glyphWordOrderNow();
-  if (!order) return null; // frequency.json on its way (showAlphaPanel asks again)
-  const plain = (e) => !usageOf(e.key).length;
-  let found = null;
-  if (set === 'vowels') found = order.find((e) => e.thai === VOWEL_WORDS[c.thai]);
-  else if (set === 'consonants') {
-    found = order.find((e) => e.thai === { ศ: 'ศูนย์' }[c.thai]); // its most used is ศพ, a corpse
-    const starts = new RegExp(`^[เแโใไ]?${c.thai}`);
-    const has = glyphMatchers.consonant(c.thai);
-    found ||= order.find((e) => starts.test(e.thai) && plain(e) && has(e)) || order.find((e) => plain(e) && has(e));
-  } else if (set === 'symbols' && !/^[อยว]$/.test(c.thai)) { // not อ ย ว, the vowels' parts: a word with them would mislead
-    const has = glyphMatchers.text(c.thai.replace('◌', ''));
-    found = order.find((e) => plain(e) && has(e));
-  }
-  alphaWords.set(key, found || null);
-  return found || null;
-}
-
 function showAlphaPanel(tile, c, set, open) {
   const panel = els.alphaPanel;
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
@@ -4633,14 +4519,16 @@ function showAlphaPanel(tile, c, set, open) {
     x.addEventListener('click', fn);
     return x;
   };
-  const glyph = el('button', `ap-glyph${[...c.thai].length > 4 ? ' long' : ''}`, c.thai); // ๒๕๐ บาท
+  const glyph = el('button', `ap-glyph${[...c.thai].length > 4 ? ' long' : ''}${set === 'digits' && [...c.thai].length > 3 ? ' wide' : ''}`, c.thai); // ๒๕๐ บาท, ๒๕๖๙
   glyph.type = 'button';
   glyph.lang = 'th';
   glyph.title = `Hear ${c.thai}`;
   glyph.addEventListener('click', () => speak(cardSay(c)));
-  // The text is the way to the rest (More ›): a tap on it, but not on the Thai in its note, which is said.
+  // The words are the way to the rest (More ›): a tap on them, but not on the Thai in the note, which is said.
+  const [[, nameText], ...rest] = alphaPanelRows(c, set);
+  const name = el('p', 'ap-name', nameText);
   const text = el('div', 'ap-text');
-  for (const [cls, words, headCls, head] of alphaPanelRows(c, set)) {
+  for (const [cls, words, headCls, head] of rest) {
     if (!words && !head) continue;
     const row = el('p', cls);
     if (words) noteText(row, words);
@@ -4650,32 +4538,19 @@ function showAlphaPanel(tile, c, set, open) {
   const more = el('button', 'ap-more', 'More ›');
   more.type = 'button';
   more.setAttribute('aria-label', `More about ${c.thai}`);
-  text.lastChild.append(' ', more); // at the end of its words: a line of its own made the panel 250 tall
-  text.addEventListener('click', (e) => { if (!e.target.closest('.say')) open(); });
+  if (!text.childElementCount) text.append(el('p', 'ap-note'));
+  text.lastChild.append(' ', more); // at the end of its words, not a line of its own
+  for (const x of [name, text]) x.addEventListener('click', (e) => { if (!e.target.closest('.say')) open(); });
   const say = button('row-speak write-speak', 'Hear it', () => speakerPress(say, cardSay(c)));
   say.dataset.say = cardSay(c); // lit while it plays (markSpeakers)
   say.append(speakerIcon());
-  const foot = el('div', 'ap-foot');
-  const slot = el('div', 'ap-word-slot');
-  foot.append(slot, alphaSaveButton(c), say);
-  const fill = () => {
-    const e = alphaWordOf(c, set);
-    if (!e) return;
-    const w = el('button', 'ap-word');
-    w.type = 'button';
-    w.title = `Open ${e.thai}`;
-    w.append(Object.assign(el('b', '', e.thai), { lang: 'th' }), el('i', '', e.translit || ''), el('span', '', e.english));
-    w.addEventListener('click', () => showWordPop(w, e));
-    slot.replaceChildren(w);
-  };
   const close = button('ap-close', 'Close', closeAlphaPanel);
   close.textContent = '✕';
-  panel.classList.remove('choosing');
-  panel.replaceChildren(glyph, text, close, foot);
+  const tools = el('div', 'ap-tools');
+  tools.append(alphaSaveButton(c), say, close);
+  panel.replaceChildren(glyph, name, tools, text);
   panel.hidden = false;
   panel.scrollTop = 0;
-  fill();
-  if (!slot.childElementCount) loadVocabFreq().then(() => { if (slot.isConnected) { fill(); placeAlphaPanel(tile); } });
   placeAlphaPanel(tile);
 }
 // Its height, for the page's foot and the toasts (mobile.css), and the tile tapped brought out from under it.
@@ -4688,7 +4563,6 @@ function placeAlphaPanel(tile) {
 }
 function closeAlphaPanel() {
   els.alphaPanel.hidden = true;
-  els.alphaPanel.classList.remove('choosing');
   els.alphaPanel.replaceChildren();
   document.querySelectorAll('#alphabet-section .letter-tile[aria-pressed="true"]').forEach((t) => t.setAttribute('aria-pressed', 'false'));
 }
@@ -4703,14 +4577,14 @@ function sizeVowelTiles() {
   box.style.removeProperty('--tile-fs');
   box.classList.remove('tight', 'shrunk');
   const widest = Math.ceil(Math.max(...[...box.querySelectorAll('.letter-tile')].map((t) => t.getBoundingClientRect().width)));
-  const rows = [...box.querySelectorAll('.vowel-rows')].find((r) => r.offsetParent); // the first shown (a part can hide the first: markAlphaPart)
+  const rows = [...box.querySelectorAll('.vowel-rows')].find((r) => r.offsetParent);
   if (!(widest > 0) || !rows) return;
   const groupGap = parseFloat(getComputedStyle(rows).columnGap) || 0;
   const pairGap = parseFloat(getComputedStyle(rows.firstElementChild).columnGap) || 0;
   const room = Math.floor((rows.clientWidth - 2 * groupGap - 3 * pairGap) / 6);
   box.style.setProperty('--tile-w', `${Math.min(widest, room)}px`);
   box.classList.toggle('tight', room < widest);
-  const tiles = [...box.querySelectorAll('.letter-tile:not(.out-of-part)')]; // those shown (markAlphaPart)
+  const tiles = [...box.querySelectorAll('.letter-tile')];
   const over = Math.max(...tiles.map((t) => t.scrollWidth / t.clientWidth));
   if (over > 1) {
     box.style.setProperty('--tile-fs', `${Math.floor(parseFloat(getComputedStyle(tiles[0]).fontSize) / over) - 1}px`);
@@ -5118,8 +4992,8 @@ function renderAlphaLearn() {
   const find = (th) => { for (const d of allDecks) { const c = d.cards.find((x) => x.thai === th); if (c) return c; } return null; };
   const chip = (th) => { const c = find(th); const label = ALPHA_WORDS[th]; return c && lessonChip({ ...c, english: label || c.english }, label); };
   const words = (...list) => lessonChips(list.map(chip));
-  const cards = (label, set, part = 'all') => lessonPractise(`Cards: ${label}`, () => { setAlphaSet(set, part); goAlphaPage('cards'); });
-  const write = (label, set, part = 'all') => lessonPractise(`Write: ${label}`, () => { setAlphaSet(set, part); goAlphaPage('write'); });
+  const cards = (label, set) => lessonPractise(`Cards: ${label}`, () => { setAlphaSet(set); goAlphaPage('cards'); });
+  const write = (label, set) => lessonPractise(`Write: ${label}`, () => { setAlphaSet(set); goAlphaPage('write'); });
   const changes = el('div', 'al-changes');
   changes.append(...VOWEL_CHANGES.map(([alone, before, a, b, why]) => {
     const row = el('div', 'al-change');
@@ -5142,7 +5016,7 @@ function renderAlphaLearn() {
       text('It’s written in syllables. Each has a consonant, and its vowel is written around that consonant.'),
       text('A vowel can’t stand alone. Where a syllable starts with a vowel sound, the silent letter อ holds the consonant’s place: อีก. That’s why the vowels here are shown on อ.'),
       text('A consonant’s name is its sound and a word that has it: ก is กอ ไก่, ไก่ being a chicken. People use the names to spell aloud, as two letters can share a sound.'),
-      lessonRow(cards('common consonants', 'consonants', 'common'), write('common consonants', 'consonants', 'common')),
+      lessonRow(cards('consonants', 'consonants'), write('consonants', 'consonants')),
     ]],
     ['classes', 'The three classes', [
       text('Every consonant is mid, high or low class. The class isn’t how the letter sounds. It helps decide the syllable’s tone: กา has a mid-class letter and a mid tone, ขา a high-class one and a rising tone.'),
@@ -5168,7 +5042,7 @@ function renderAlphaLearn() {
       sub('Short and long'),
       text('Nine vowels come in pairs, a short and a long, and the length can be the only difference between two words:'),
       words('เข้า', 'ข้าว'),
-      lessonRow(cards('the nine vowels', 'vowels', 'nine'), cards('diphthongs', 'vowels', 'diphthongs')),
+      lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels')),
     ]],
     ['final', 'When a final follows', [
       text('A final is a consonant that closes the syllable: the น of กิน. Most vowels stay as they were. These eight change, so the same sound has two spellings. Tap a vowel for more on it, or a word to hear it.'),
@@ -5177,7 +5051,7 @@ function renderAlphaLearn() {
       text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
       words('พวก', 'สวย', 'ขวด'),
       text('The shape changes but the length doesn’t. ตัว is long, and so is พวก. That matters for its tone: พ is low class, the vowel is long and it ends in a stop, so it’s falling.'),
-      lessonRow(cards('before a final', 'vowels', 'final'), write('before a final', 'vowels', 'final')),
+      lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels')),
     ]],
     ['sounds', 'The final sounds', [
       text('A syllable can end in only eight consonant sounds, so many letters sound different at the end. The three stops, -k, -t and -p, are cut off short, with no puff of air.'),
@@ -6589,7 +6463,6 @@ function switchKind(kind) {
 // the last kind's (useSection).
 function setView(view, { section = state.kind } = {}) {
   if (setupPending() && view !== 'home') view = 'home'; // the setup first: nowhere else till it's done (2026-12-03)
-  if (view !== 'alphabet') endAlphaChoosing();
   const leaving = state.view;
   const leavingSection = state.section;
   const leavingKind = state.kind;
@@ -6615,7 +6488,6 @@ function setView(view, { section = state.kind } = {}) {
     if (document.activeElement === els.typeBox) els.typeBox.blur(); // and a phone's keyboard goes
   }
   useSection(section);
-  toggleAlphaSets(false);
   const entering = view === 'flashcards' && (!wasCards || section !== leavingSection);
   state.view = view;
   if (view !== 'home') tryShown = TRY_ROWS; // Try next's Show more folds on leaving Home
@@ -10456,7 +10328,7 @@ function confirmDialog({ title, message = '', confirmLabel = 'OK', cancelLabel =
     return name;
   };
   const openChange = () => openListChooser({
-    title: `Add ${change.kind === 'stories' || change.kind === 'clf' ? listKindsOf(change.kind).many : kindNoun(change.kind)} to`, kind: listKindsOf(change.kind), current: ofTarget(change.kind)?.id, newName,
+    title: `Add ${['stories', 'clf', 'letters'].includes(change.kind) ? listKindsOf(change.kind).many : kindNoun(change.kind)} to`, kind: listKindsOf(change.kind), current: ofTarget(change.kind)?.id, newName,
     pick: (id) => {
       ofSetTarget(change.kind, id);
       paint(change.text());
@@ -14309,7 +14181,7 @@ function setGrammarChapter(id) {
   renderDeckButton();
   window.scrollTo(0, 0);
 }
-// The chapters, under the topic button (the Alphabet's sets' look and place: toggleAlphaSets).
+// The chapters, under the topic button (the look and place the Alphabet's sets had till 2026-12-16).
 function toggleGrammarMenu(open = els.grammarMenu.hidden) {
   const menu = els.grammarMenu;
   if (!open && menu.hidden) return;
@@ -17031,14 +16903,12 @@ function tryLetters(store) {
   const held1 = (c) => strength(c) >= 2 || keyStrength(keys[c.thai]) >= 2;
   const cons = commonConsonants();
   const vowels = alphaSets.vowels?.cards || [];
-  const nine = ALPHA_PARTS.vowels.find((p) => p.id === 'nine');
   const held = (cards) => cards.filter(held1).length;
   const heldCons = new Set(cons.filter(held1).map((c) => c.thai));
   const built = Object.values(Backup.combinedDaily(store)).reduce((a, d) => a + (d.sbok || 0), 0);
   const typed = (store.typing?.rounds || []).length;
   return {
     strength, cons, vowels, heldCons, heldVowels: held(vowels),
-    nine: vowels.filter(nine.has), heldNine: held(vowels.filter(nine.has)),
     reads: (heldCons.size >= cons.length * 0.7 && held(vowels) >= vowels.length * 0.4) || built >= 20 || typed >= 5,
   };
 }
@@ -17224,16 +17094,15 @@ function trySuggestions(known) {
   if (notSolid) add('letters', 'alphabet', (letters.reads ? 50 : 67) - wrote, {
     title: begun ? `Learn ${notSolid} more consonants` : 'Start the consonants',
     why: begun ? `${fmtCount(cons.length - notSolid)} of the ${cons.length} common ones are solid.` : `The ${cons.length} common ones: the first step to reading Thai.`,
-    label: 'Consonants flashcards', go: () => openAlphaCards('consonants', 'common'),
+    label: 'Consonants flashcards', go: () => openAlphaCards('consonants'),
   });
-  // The vowels, once some consonants are held: the nine first, then all of them.
+  // The vowels, once some consonants are held.
   const vowelsBegun = letters.vowels.some((c) => letters.strength(c) > 0);
   const vowelsLeft = letters.vowels.filter((c) => letters.strength(c) < 3).length;
-  const nineDone = letters.heldNine >= letters.nine.length * 0.8;
   if (vowelsLeft && (letters.heldCons.size >= 12 || vowelsBegun)) add('vowels', 'alphabet', (letters.reads ? 48 : 64) - wrote, {
     title: vowelsBegun ? `Learn ${vowelsLeft} more vowels` : 'Start the vowels',
     why: vowelsBegun ? `${fmtCount(letters.vowels.length - vowelsLeft)} of the ${letters.vowels.length} are solid.` : `You know ${letters.heldCons.size} consonants. With the nine main vowels you can read words.`,
-    label: 'Vowels flashcards', go: () => openAlphaCards('vowels', nineDone ? 'all' : 'nine'),
+    label: 'Vowels flashcards', go: () => openAlphaCards('vowels'),
   });
   // A tone well behind the others; or, once you read, the tones not yet tried.
   const rated = toneRates(items).filter((t) => t.reps >= 10).sort((a, b) => a.rate - b.rate);
@@ -17276,7 +17145,7 @@ function trySuggestions(known) {
       why: memory ? `You know ${letters.heldCons.size} by sight. Can you draw them?` : 'Writing a letter helps you remember it.',
       label: 'Write', go: () => {
         setPreferences({ alphaPage: 'write', writeMode: memory ? 'memory' : 'trace' });
-        setAlphaSet('consonants', 'common');
+        setAlphaSet('consonants');
         goTo('alphabet');
       },
     });
@@ -17417,8 +17286,8 @@ function toneDeckProgress(items = loadStore().items || {}) {
   });
 }
 
-function openAlphaCards(set, part = null) {
-  setAlphaSet(set, part);
+function openAlphaCards(set) {
+  setAlphaSet(set);
   setPreferences({ alphaPage: 'cards' });
   goTo('alphabet');
 }
@@ -19172,14 +19041,14 @@ function sortStoriesIntoList(listId, scopeId) {
 // at once; Undo puts it back where it was. The other list: your list of the kind (the target) if it
 // isn't this one, else your first other; Change picks another (not this one: `exclude`), for this
 // dialog only; with no other list, a new one is named first. The last answer goes back to the list.
-const listKindsOf = (of) => (of === 'stories' ? STORY_LISTS : of === 'clf' ? CLF_LISTS : LIST_KINDS[of]);
+const listKindsOf = (of) => (of === 'stories' ? STORY_LISTS : of === 'clf' ? CLF_LISTS : of === 'letters' ? ALPHA_LISTS : LIST_KINDS[of]);
 // Your list of a kind, words, phrases or stories (2026-11-27, for Stories' Add all and Select into):
 // where its Add all, Select into and bookmarks go; its name ("My stories" before there's one); setting
 // it; and "3 stories".
 // 'clf': your classifier lists' (2026-11-29), of nouns.
-const ofTarget = (of) => (of === 'stories' ? storyTarget() : of === 'clf' ? clfTarget() : targetList(of));
-const ofTargetName = (of) => ofTarget(of)?.name || (of === 'stories' ? 'My stories' : of === 'clf' ? CLF_DEFAULT_LIST : DEFAULT_LIST[of]);
-const ofSetTarget = (of, id) => (of === 'stories' ? setStoryTarget(id) : of === 'clf' ? setClfTarget(id) : setTarget(id));
+const ofTarget = (of) => (of === 'stories' ? storyTarget() : of === 'clf' ? clfTarget() : of === 'letters' ? alphaTarget() : targetList(of));
+const ofTargetName = (of) => ofTarget(of)?.name || (of === 'stories' ? 'My stories' : of === 'clf' ? CLF_DEFAULT_LIST : of === 'letters' ? ALPHA_DEFAULT_LIST : DEFAULT_LIST[of]);
+const ofSetTarget = (of, id) => (of === 'stories' ? setStoryTarget(id) : of === 'clf' ? setClfTarget(id) : of === 'letters' ? setAlphaTarget(id) : setTarget(id));
 const ofCount = (of, n) => `${fmtCount(n)} ${n === 1 ? listKindsOf(of).one : listKindsOf(of).many}`;
 async function openMoveItems(of, fromId) {
   const kind = listKindsOf(of);
@@ -19187,6 +19056,7 @@ async function openMoveItems(of, fromId) {
   if (!from) return;
   const queue = of === 'stories' ? savedStories(from).map((story) => ({ story }))
     : of === 'clf' ? clfListClfs(from).map((c) => ({ clf: c }))
+    : of === 'letters' ? alphaListCards(from).map((c) => ({ card: c, letter: true }))
     : (resolveScope(listScopeId(fromId))?.cards || []).map((card) => ({ card, deck: resolveScope(listScopeId(fromId)).deckOf.get(cardKey(card)) }));
   if (!queue.length) return;
   const others = kind.lists().filter((l) => l.id !== fromId);
@@ -19207,9 +19077,10 @@ function openRemoveItems(of, fromId) {
   const kind = listKindsOf(of);
   const from = kind.lists().find((l) => l.id === fromId);
   if (!from) return;
-  const scope = of === 'stories' || of === 'clf' ? null : resolveScope(listScopeId(fromId));
+  const scope = ['stories', 'clf', 'letters'].includes(of) ? null : resolveScope(listScopeId(fromId));
   const queue = of === 'stories' ? savedStories(from).map((story) => ({ story }))
     : of === 'clf' ? clfListClfs(from).map((c) => ({ clf: c }))
+    : of === 'letters' ? alphaListCards(from).map((c) => ({ card: c, letter: true }))
     : (scope?.cards || []).map((card) => ({ card, deck: scope.deckOf.get(cardKey(card)) }));
   openSort(of, queue, { remove: { kind, from: fromId } });
 }
@@ -19262,7 +19133,7 @@ function openSort(of, queue, { listId = null, move = null, remove = null, intoTa
 
 function closePhraseSort() {
   if (!phraseSort) return;
-  const { lastFocus } = phraseSort;
+  const { lastFocus, of } = phraseSort;
   const intoList = phraseSort.listId || phraseSort.move?.from || phraseSort.remove?.from || phraseSort.intoTarget;
   phraseSort = null;
   els.phraseSort.hidden = true;
@@ -19274,6 +19145,10 @@ function closePhraseSort() {
   }
   if (intoList && state.view === 'reading') renderReadingList();
   if (state.view === 'classifiers') renderClf(); // a classifier list's nouns, the bookmarks
+  if (of === 'letters') { // the Alphabet's page, or its Cards on an empty list
+    if (state.view === 'alphabet') renderAlphabet();
+    else if (state.section === 'alphabet') reloadFlashcards();
+  }
   if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
 }
 
@@ -19352,6 +19227,19 @@ function renderPhraseSortCard({ say = true } = {}) {
     els.psCard.replaceChildren(el('p', 'ps-topic', clfSetLabel(`cat:${c.category}`)), th, el('p', 'ps-tr', c.translit),
       el('p', 'ps-en', c.counts), ex, playButton(c.thai, `Play ${c.thai} (P)`));
     if (say) speak(c.thai);
+    return;
+  }
+  if (p.letter) { // a letter, vowel, symbol or digit (2026-12-16): its set, itself (a tap: its dialog), its name, what it is
+    const c = p.card;
+    const th = el('p', 'ps-thai');
+    const open = tapWord(c, c.thai);
+    open.addEventListener('click', (e) => { e.stopImmediatePropagation(); openLetter(open, c); }, { capture: true });
+    th.append(open);
+    const note = el('p', 'ps-story-desc');
+    if (c.note) noteText(note, c.note);
+    els.psCard.replaceChildren(el('p', 'ps-topic', ALPHA_SETS[c.alphaSet].label), th, el('p', 'ps-tr', c.translit), el('p', 'ps-en', c.english), ...(c.note ? [note] : []),
+      playButton(cardSay(c), `Play ${c.thai} (P)`));
+    if (say) speak(cardSay(c));
     return;
   }
   if (p.story) { // its group, title, what it's about, and its first line, said
@@ -19451,6 +19339,10 @@ function answerPhraseSort(yes) {
         const list = clfTarget() || createClfList(CLF_DEFAULT_LIST);
         changeClfList(list.id, (l) => { if (!l.clfs.includes(key)) l.clfs.push(key); });
         ps.history[ps.history.length - 1].listId = list.id;
+      } else if (p.letter) {
+        const list = alphaTarget() || createAlphaList(ALPHA_DEFAULT_LIST);
+        putAlpha(list.id, key, true);
+        ps.history[ps.history.length - 1].listId = list.id;
       } else if (p.story) { // a story list: yours, or My stories made (2026-11-27)
         const list = storyTarget() || createStoryList('My stories');
         changeStoryList(list.id, (l) => { if (!l.stories.includes(key)) l.stories.push(key); });
@@ -19475,7 +19367,8 @@ function answerPhraseSort(yes) {
   if (ps.listId) { // a list's Add words: into it, no choices kept
     ps.history.push({ p, yes, wasIn: false, listId: ps.listId });
     if (yes) {
-      if (p.clf) changeClfList(ps.listId, (l) => { if (!l.clfs.includes(key)) l.clfs.push(key); });
+      if (p.letter) putAlpha(ps.listId, key, true);
+      else if (p.clf) changeClfList(ps.listId, (l) => { if (!l.clfs.includes(key)) l.clfs.push(key); });
       else if (p.story) changeStoryList(ps.listId, (l) => { if (!l.stories.includes(key)) l.stories.push(key); });
       else changeList(ps.listId, (l) => { if (!l.words.includes(key)) l.words.push(key); });
       ps.added += 1;
@@ -19549,7 +19442,8 @@ function undoPhraseSort() {
     return;
   }
   if (ps.intoTarget) {
-    if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.clfs = l.clfs.filter((k) => k !== key); });
+    if (last.yes && last.p.letter) putAlpha(last.listId, key, false);
+    else if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.clfs = l.clfs.filter((k) => k !== key); });
     else if (last.yes && last.p.story) changeStoryList(last.listId, (l) => { l.stories = l.stories.filter((k) => k !== key); });
     else if (last.yes) changeList(last.listId, (l) => { l.words = l.words.filter((k) => k !== key); });
     if (last.yes) {
@@ -19560,7 +19454,8 @@ function undoPhraseSort() {
     return;
   }
   if (ps.listId) {
-    if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.clfs = l.clfs.filter((k) => k !== key); });
+    if (last.yes && last.p.letter) putAlpha(last.listId, key, false);
+    else if (last.yes && last.p.clf) changeClfList(last.listId, (l) => { l.clfs = l.clfs.filter((k) => k !== key); });
     else if (last.yes && last.p.story) changeStoryList(last.listId, (l) => { l.stories = l.stories.filter((k) => k !== key); });
     else if (last.yes) changeList(last.listId, (l) => { l.words = l.words.filter((k) => k !== key); });
     if (last.yes) {
@@ -20468,11 +20363,8 @@ function bindEvents() {
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
   els.toneDeckButton.addEventListener('click', () => toggleToneDecks());
-  els.deckButton.addEventListener('click', () => (onTones() ? null : onGrammar() ? toggleGrammarMenu() : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
-  els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
-  buildAlphaParts();
+  els.deckButton.addEventListener('click', () => (onTones() ? null : onGrammar() ? toggleGrammarMenu() : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? openDeckPicker({ letters: true }) : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   document.addEventListener('click', (e) => {
-    if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
     if (!els.toneDeckMenu.hidden && !e.target.closest('#tone-deck-menu, #tone-deck-button')) toggleToneDecks(false);
     if (!els.grammarMenu.hidden && !e.target.closest('#grammar-menu, #deck-button')) toggleGrammarMenu(false);
   });
@@ -20829,7 +20721,7 @@ function bindEvents() {
   });
   // Cards on an empty list: its Add words, on the List page.
   els.reviewOnlyAdd.addEventListener('click', () => {
-    if (state.section === 'alphabet' && alphaListNow()) return chooseAlphaFor(alphaListNow().id);
+    if (state.section === 'alphabet' && alphaListNow()) return openAddLetters(alphaListNow().id);
     const id = currentScope()?.kind === 'list' ? currentScope().id.slice(5) : null;
     if (id) openAddWords(id);
   });
@@ -20938,14 +20830,6 @@ function bindEvents() {
       if (e.key === 'Escape') {
         e.preventDefault();
         toggleGrammarMenu(false);
-        els.deckButton.focus();
-      }
-      return;
-    }
-    if (!els.alphaSetMenu.hidden) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        toggleAlphaSets(false);
         els.deckButton.focus();
       }
       return;
@@ -22120,7 +22004,7 @@ function afterSyncMerge() {
   if (state.view === 'home' && !setupPending()) renderProgress();
   if (state.view === 'wordlist') renderWordlist();
   renderDeckButton();
-  if (state.view === 'alphabet' && !alphaChoosing && alphaPageNow() === 'letters') renderAlphabet(); // its lists
+  if (state.view === 'alphabet' && alphaPageNow() === 'letters') renderAlphabet(); // its lists
   vocabListsChanged();
 }
 

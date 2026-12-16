@@ -449,18 +449,7 @@
       </button>
       <!-- Grammar's chapters, the same way (toggleGrammarMenu, 2026-12-16). -->
       <div class="alpha-set-menu grammar-menu" id="grammar-menu" role="menu" aria-label="Grammar chapters" hidden></div>
-      <!-- The Alphabet's sets (2026-10-14, the user's call: at the top, as the topic picker is elsewhere):
-           on its pages the topic button opens this (toggleAlphaSets). -->
-      <div class="alpha-set-menu" id="alpha-set-menu" role="menu" aria-label="Alphabet sets" hidden>
-        <div class="alpha-menu-lists" id="alpha-menu-lists"></div> <!-- your own lists, then the sets (renderAlphaMenuLists, 2026-12-16) -->
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="consonants" aria-checked="true"><span class="alpha-set-text"><b>Consonants</b><span>The 44 letters, each with a picture</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="vowels" aria-checked="false"><span class="alpha-set-text"><b>Vowels</b><span>The 30 vowels, and their shapes before a final</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <!-- Tones was a set here till 2026-12-14 (the user's call): now a page of its own, its marks in Symbols. -->
-        <!-- Symbols and Digits (2026-12-06, the user's call, after asking what ๆ was: "it isn't in the alphabet
-             section"): ๆ ฯ ฯลฯ and the marks that aren't tone marks; the ten digits and numbers written in them. -->
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="symbols" aria-checked="false"><span class="alpha-set-text"><b>Symbols</b><span>The tone marks, the vowel marks and their names, and the other signs</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-        <button type="button" class="alpha-set-item" role="menuitemradio" data-alpha-set="digits" aria-checked="false"><span class="alpha-set-text"><b>Digits</b><span>Thai's own 0 to 9, and numbers written in them</span></span><span class="alpha-set-check" aria-hidden="true">✓</span></button>
-      </div>
+      <!-- The Alphabet's sets had a menu here till 2026-12-16; the topic picker's dialog now (renderAlphaPicker). -->
       </div>
       <!-- The page's own controls, which scroll away with it. -->
       <div class="bar-rest">
@@ -1604,7 +1593,7 @@
     <section class="alphabet alphabet-only" id="alphabet-section" hidden>
       <div class="tones-learn" id="alpha-learn" hidden></div> <!-- renderAlphaLearn: a lesson, as Tones' Learn -->
       <div class="alpha-top">
-        <p class="alpha-hint" id="alpha-hint"><span class="alpha-hint-text">Tap a letter to hear its name.</span></p>
+        <div class="list-actions topic-actions" id="alpha-actions"></div> <!-- renderAlphaActions -->
       </div>
       <div class="dict-grid alpha-grid" id="alpha-grid"></div>
       <div class="alpha-vowels" id="alpha-vowels" hidden></div> <!-- renderVowelGrid: three sections -->

@@ -224,18 +224,12 @@ def checks(ws, size):
         C('Settings: the search stays put when the list scrolls (the list fits, nothing to scroll)', True, 'skipped')
     js(ws, "document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))"); time.sleep(0.6)
 
-    # ---- Alphabet → Letters: the row above the letters (2026-10-15) ----
+    # ---- Alphabet → Letters: the buttons above the letters (2026-12-16; a hint, 10-15 till then) ----
     hints = {}
-    for SET, tiles, idx in [('consonants', '#alpha-grid .letter-tile', 22), ('vowels', '#alpha-vowels .letter-tile', 21), ('tones', None, None)]:
+    for SET, tiles, idx in [('consonants', '#alpha-grid .letter-tile', 22), ('vowels', '#alpha-vowels .letter-tile', 21)]:
         open_page(ws, 'alphabet', alphaPage='letters', alphaSet=SET, writeIndex=idx or 0, writeVowelIndex=idx or 0, writeMode='trace')
-        hint = R(ws, '#alpha-hint')
+        hint = R(ws, '#alpha-actions')
         hints[SET] = hint
-        inset = json.loads(js(ws, """JSON.stringify((() => { const row = document.getElementById('alpha-hint').getBoundingClientRect(), t = document.querySelector('#alpha-hint .alpha-hint-text');
-          const g = document.createRange(); g.selectNodeContents(t); const rs = [...g.getClientRects()];
-          return rs.length ? [Math.min(...rs.map((r) => r.left)) - row.left, row.right - Math.max(...rs.map((r) => r.right))] : null; })())"""))
-        C(f'Letters ({SET}): the hint text at least 16 px in from both ends', inset and min(inset) >= 15.5, f"{inset and [round(x) for x in inset]}")
-        if not tiles:
-            continue
         first = R(ws, tiles)
         tap(ws, tiles, idx, wait=1.0)
         # The letter tapped, in the panel over the tab bar (2026-12-16; a line over the grid till then).
@@ -244,12 +238,12 @@ def checks(ws, size):
           panel and near(panel['b'], tabs['t'], 1) and near(panel['w'], W, 1) and tile and tile['b'] <= panel['t'], f"panel {fmt(panel)}, tab bar from {tabs and tabs['t']:.0f}, tile to {tile and tile['b']:.0f}")
         snap(f'letters-{SET}')
         js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.4)
-        line, first2 = R(ws, '#alpha-hint'), R(ws, tiles)
-        C(f"Letters ({SET}): the hint's row and the tiles where they were with the panel up", same(hint, line, 'th') and same(first, first2, 't'), f"hint {fmt(hint)}, {fmt(line)}")
+        line, first2 = R(ws, '#alpha-actions'), R(ws, tiles)
+        C(f"Letters ({SET}): the buttons and the tiles where they were with the panel up", same(hint, line, 'th') and same(first, first2, 't'), f"hint {fmt(hint)}, {fmt(line)}")
         tap(ws, '[data-alpha-page=write]', wait=1.2)
         wparts = {k: R(ws, f'#write-name {s}') for k, s in [('letter', '.alpha-line-glyph'), ('text', '.alpha-line-text'), ('details', '.alpha-line-more'), ('speaker', '.write-speak')]}
         wparts['row'] = R(ws, '#write-name')
-        C(f"Write ({SET}): the letter's row where Letters' hint is (top and height)", same(hint, wparts['row'], 'th'), f"{fmt(hint)} / {fmt(wparts['row'])}")
+        C(f"Write ({SET}): the letter's row starts where Letters' buttons do", same(hint, wparts['row'], 't'), f"{fmt(hint)} / {fmt(wparts['row'])}")
         sp, de = wparts['speaker'], wparts['details']
         C(f'Write ({SET}): the speaker at the row\'s right end, Details just before it',
           sp and de and js(ws, "document.querySelector('#write-name').lastElementChild.classList.contains('write-speak')") and de['r'] <= sp['l'] + 1, f"Details ends {de and de['r']:.0f}, speaker from {sp and sp['l']:.0f}")
@@ -263,8 +257,7 @@ def checks(ws, size):
         C(f"Write ({SET}): Trace → From memory moves nothing (the row, its text, the letter's room, the speaker, the pad)",
           not off and same(wparts['row'], mrow) and same(tparts_slot, mparts['slot']) and same(pad, mpad),
           ', '.join(f"{k} {fmt(wparts[k])} / {fmt(mparts[k])}" for k in off) or f"row {fmt(wparts['row'])} / {fmt(mrow)}, slot {fmt(tparts_slot)} / {fmt(mparts['slot'])}, pad {fmt(pad)} / {fmt(mpad)}")
-    C('Letters: the row the same on Consonants, Vowels and Tones (top and height)',
-      same(hints['consonants'], hints['vowels'], 'th') and same(hints['consonants'], hints['tones'], 'th'), ', '.join(f"{k} {fmt(v)}" for k, v in hints.items()))
+    C('Letters: Select into list and Add all to list the same on Consonants and Vowels (top and height)', same(hints['consonants'], hints['vowels'], 'th'), ', '.join(f"{k} {fmt(v)}" for k, v in hints.items()))
 
     # ---- Write and Cards in the same places (2026-10-14, 10-15) ----
     for SET in ('consonants', 'vowels'):

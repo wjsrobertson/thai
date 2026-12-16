@@ -12919,3 +12919,25 @@ yet". They said yes to a Learn page, after the panel and the lists.
   section is open where it was left.
 - Headless: learnthai-shots-out/le.py (every section, the ways out and back) at 390 × 664, 390 × 844 at the largest text and
   1280 × 800; let.py for Tones' class grid.
+
+## The Alphabet's lists as Words' (2026-12-16)
+
+The user's four changes to the panel, the lists and the menu of the same day:
+
+- **Consonants and Vowels are one list each again** ("with the contents of All - not a submenu … User can create their own list if
+  they want"). The parts of 2026-11-30 (Common; The nine, Diphthongs, Extras, Before a final) are gone, and a saved choice of one
+  (`prefs.alphaParts`) is ignored. Home's Try next and Learn's buttons open the whole set. The nine rare consonants stay dimmed,
+  and Home still counts the 35 common ones.
+- **Select into list and Add all to list** over the letters (`renderAlphaActions`), for Choose letters, whose ticking mode is gone: "which
+  users will be familiar with from words". With all of a set in the list it's All in list. A list's page has Add letters,
+  Move items and Remove items. They're One by one's usual dialogs with a new kind, `'letters'` (`listKindsOf`, `openSort`; an item is
+  `{ card, letter: true }`). The hint ("Tap a letter to hear its name") gave its row to them.
+- **The panel has no example word;** the dialog has those. Its bookmark, speaker and ✕ are beside the letter's name, and it's shorter:
+  about 150 tall for most letters, where it was about 225. We call it the letter panel.
+- **The topic picker's dialog for the set** (`openDeckPicker({ letters: true })`): Alphabet | My Letters, with a search, as Classifiers' is.
+  The dropdown menu stays for Grammar's chapters and Tones' decks.
+- Headless: learnthai-shots-out/l2.py (both adds, undo, All in list, every way out, make, rename, move, remove, delete, an empty list on each
+  page, search, a saved part ignored) at 390 × 664 and 1280 × 800. check_layout.py's Letters checks changed to match (not run).
+- A wide number (๑๙.๓๐ น., ๒๕๖๙) has its words under it in the panel (`.ap-glyph.wide`): beside it they had 50 px on a phone, and the
+  panel scrolled. l3.py taps every tile of the four sets and measures the panel (nothing scrolls, normal and largest text);
+  apout.py and apout2.py try ✕, Escape and the backdrop on the letter's dialog, the picker, One by one and a letter over it.

@@ -397,9 +397,6 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .deck-button-label.icon-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .deck-button:has(.icon-only) { justify-content: center; } /* the icon in the middle of its room, not off to the left (2026-12-15, the user) */
 /* The Alphabet's set with its part under it (renderDeckButton, 2026-11-30). */
-.deck-button-label.has-part { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.1; margin-block: -8px; } /* two lines in the one-line button's height, so nothing under it moves */
-.deck-button-label.has-part > span { overflow: hidden; text-overflow: ellipsis; }
-.deck-button-part { color: var(--accent); font-size: 14px; }
 .deck-button-chevron {
   color: var(--muted);
   font-size: 11px;
@@ -1808,7 +1805,7 @@ body { display: flex; flex-direction: column; }
   display: none !important;
 }
 .alphabet { max-width: var(--page-width); margin: 0 auto; }
-/* The set menu, under the topic button (toggleAlphaSets places it). */
+/* The set menu, under the topic button (Grammar's chapters, Tones' decks; the Alphabet's sets had it till 2026-12-16). */
 .deck-picker-bar { position: relative; flex-wrap: wrap; } /* a full row wraps rather than squeezing the topic button */
 .alpha-set-menu {
   position: absolute;
@@ -1842,36 +1839,7 @@ body { display: flex; flex-direction: column; }
 .alpha-set-check { color: var(--accent); font-weight: 700; visibility: hidden; }
 .alpha-set-item[aria-checked="true"] b { color: var(--accent); }
 .alpha-set-item[aria-checked="true"] .alpha-set-check { visibility: visible; }
-/* A set's parts (buildAlphaParts, 2026-11-30): rows under its heading, as the topic picker's tree
-   (.sub-decks, .deck-row), the one in use outlined with ▶. The menu scrolls if it must (fitAlphaSetMenu). */
 .alpha-set-menu { overflow-y: auto; overscroll-behavior: contain; }
-.alpha-set-caret { width: 10px; color: var(--muted); font-size: 10px; transition: transform .15s; }
-.alpha-set-item[aria-expanded="false"] .alpha-set-caret { transform: rotate(-90deg); }
-.alpha-set-item.has-parts .alpha-set-check { display: none; } /* the part's row shows which */
-.alpha-set-item:not(.has-parts) .alpha-set-text { padding-left: 22px; } /* Tones: its text under the others', past the caret's place (10 and the 12 gap) */
-.alpha-part-list { display: flex; flex-direction: column; gap: 2px; margin: 0 8px 8px 26px; padding: 2px 0 2px 8px; border-left: 1px solid var(--border); }
-.alpha-part-list[hidden] { display: none; }
-.alpha-part-list + .alpha-set-item { border-top: 1px solid var(--border); }
-.alpha-part {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--ink);
-  text-align: left;
-}
-@media (hover: hover) { .alpha-part:hover { background: var(--panel-2); border-color: var(--border); } }
-.alpha-part[aria-checked="true"] { background: var(--panel-2); border-color: var(--accent); }
-.alpha-part[aria-checked="true"] .alpha-part-name::before { content: "▶ "; color: var(--accent); }
-.alpha-part-main { flex: 1; min-width: 0; }
-.alpha-part-name { display: block; font-size: calc(16px * var(--fs, 1)); font-weight: 500; }
-.alpha-part-desc { display: block; margin-top: 2px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
-.alpha-part-count { color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
 /* Vowels: the boards' grouped tiles, a short/long pair to a group. */
 /* The vowels in three sections (renderVowelGrid): a heading as the word dialog's tone table has, then
    the pairs, three to a row (the nine), one row (the diphthongs, the extras). */
@@ -1884,59 +1852,36 @@ body { display: flex; flex-direction: column; }
 /* A tap hears it, a long press opens its dialog (onLongPress): no text selection or iOS callout. */
 :is(.alpha-vowels, .alpha-grid, .alpha-glyphs) .letter-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 :is(.alpha-vowels, .alpha-grid, .alpha-glyphs) .letter-tile[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
-/* The letter last tapped (showAlphaPanel, 2026-12-16): the letter, what it is, a word it's in. On a phone a sheet over the
+/* The letter last tapped (showAlphaPanel, 2026-12-16): the letter, what it is, its bookmark and a speaker. On a phone a sheet over the
    tab bar (mobile.css); on a wide screen it sticks to the window's foot, under the grid. */
-.alpha-panel { position: sticky; bottom: 16px; z-index: 7; display: grid; grid-template-columns: auto minmax(0, 1fr) 44px; column-gap: 14px; margin-top: 16px; padding: 12px 8px 10px 14px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 16px; box-shadow: 0 -6px 24px rgb(0 0 0 / .25); }
+.alpha-panel { position: sticky; bottom: 16px; z-index: 7; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; margin-top: 16px; padding: 8px 8px 14px 14px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 16px; box-shadow: 0 -6px 24px rgb(0 0 0 / .25); }
 .alpha-panel[hidden] { display: none; }
-.ap-glyph { align-self: start; min-width: 64px; margin: 0; padding: 6px 0 0; background: none; border: 0; color: var(--ink); font-family: inherit; font-size: 56px; line-height: 1.25; text-align: center; cursor: pointer; }
+.ap-glyph { grid-row: span 2; align-self: start; min-width: 64px; margin: 0; padding: 6px 0 0; background: none; border: 0; color: var(--ink); font-family: inherit; font-size: 56px; line-height: 1.25; text-align: center; cursor: pointer; }
 .ap-glyph.long { max-width: 150px; font-size: 30px; line-height: 1.4; }
-.ap-text { min-width: 0; padding-top: 2px; cursor: pointer; }
+/* A wide one (๑๙.๓๐ น., ๒๕๖๙): its words under it, across the panel; beside it they had 50 px on a phone. */
+.ap-glyph.wide { grid-column: 1 / 3; grid-row: auto; justify-self: start; max-width: 100%; }
+.ap-glyph.wide ~ .ap-tools { grid-column: 3; grid-row: 1; }
+.ap-glyph.wide ~ .ap-name { grid-column: 1 / -1; grid-row: 2; }
+.ap-glyph.wide ~ .ap-text { grid-column: 1 / -1; }
+.ap-text { grid-column: 2 / -1; min-width: 0; padding-right: 8px; cursor: pointer; }
 .ap-text p { margin: 0; overflow-wrap: anywhere; }
-.ap-name { color: var(--accent); font-size: calc(20px * var(--fs, 1)); font-style: italic; line-height: 1.3; }
+.ap-name { align-self: center; min-width: 0; margin: 0; overflow-wrap: anywhere; cursor: pointer; color: var(--accent); font-size: calc(20px * var(--fs, 1)); font-style: italic; line-height: 1.3; }
 .ap-what { color: var(--ink); font-size: calc(17px * var(--fs, 1)); line-height: 1.35; }
 .ap-text .ap-note { margin-top: 4px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.45; }
 .ap-more { margin: 0; padding: 0; background: none; border: 0; color: var(--accent); font: inherit; font-size: calc(15px * var(--fs, 1)); font-style: normal; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ap-tools { display: flex; align-items: center; align-self: start; } /* bookmark, speaker, close: beside the name */
+.ap-tools .row-speak { flex: none; width: 44px; height: 44px; }
+@media (hover: hover) { .ap-close:hover { color: var(--ink); } }
 .ap-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--muted); font-size: 18px; cursor: pointer; }
-.ap-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; margin-top: 8px; }
-.ap-word-slot { flex: 1; min-width: 0; }
-.ap-word { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font: inherit; font-size: calc(16px * var(--fs, 1)); text-align: left; cursor: pointer; }
-.ap-word b { flex: none; font-size: calc(20px * var(--fs, 1)); font-weight: 500; }
-.ap-word i { flex: none; color: var(--accent); }
-.ap-word span { min-width: 0; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
-.ap-foot .row-speak { flex: none; width: 44px; height: 44px; }
-@media (hover: hover) { .ap-close:hover { color: var(--ink); } .ap-word:hover { border-color: var(--accent); } }
-/* Choosing a list's letters (renderAlphaChooser): the list, how many, Change, Done, where the panel goes. */
-.alpha-panel.choosing { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 16px; }
-.ap-choose-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.ap-choose-text b { overflow: hidden; font-size: calc(17px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }
-.ap-choose-text span { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
-.alpha-panel.choosing button { flex: none; min-height: 44px; }
-.alpha-hint .alpha-choose { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; white-space: nowrap; }
-.alpha-choose .list-action-icon { width: 18px; height: 18px; }
-#alpha-list > .alpha-choose { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 auto; }
-.ap-done { padding: 0 18px; background: var(--accent); border: 1px solid var(--accent); border-radius: 10px; color: var(--on-accent); font: inherit; font-size: calc(16px * var(--fs, 1)); font-weight: 600; cursor: pointer; }
 .alpha-list-empty { margin: 32px 16px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-align: center; }
 #alpha-list .letter-tile.long { font-size: 20px; }
 #alpha-list .letter-tile.taken-out { opacity: .4; }
-/* Your lists in the set menu, over the sets. */
-.alpha-menu-lists { padding: 8px 12px 12px; border-bottom: 1px solid var(--border); }
-.alpha-menu-lists[hidden] { display: none; }
-.alpha-menu-head { margin: 4px 4px 6px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
-.alpha-menu-lists .list-row-wrap { padding: 0; }
-.alpha-menu-lists .list-row-wrap > .alpha-part { flex: 1; width: auto; min-width: 0; }
-.alpha-menu-lists .alpha-part-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.alpha-menu-lists .new-list { width: 100%; min-height: 44px; margin: 0; }
-.alpha-menu-lists .list-row-wrap + .new-list { margin-top: 8px; }
-/* The line above the consonants and vowels: the hint (and till 2026-12-16 the one last tapped), one
-   height for both. */
-/* 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory
+/* Write's line (it was over the Letters page's grid too till 2026-12-16). 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory
    where Browse | Recognition | Recall is, the pad where the card is); fixed, as Cards' rows are, so
    they line up at any text size: the three lines at 14 px. */
-.alpha-hint.line-hint { display: flex; align-items: center; gap: 10px; height: 52px; overflow: hidden; }
 .alpha-line-glyph { flex: none; min-width: 1.1em; color: var(--ink); font-size: 40px; line-height: 1; text-align: center; } /* larger (the user's call; it was 26px); the text after it starts in one place for most letters */
 .alpha-line-text { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--ink); font-size: 14px; line-height: 1.2; }
 .alpha-line-more { flex: none; }
-.alpha-hint-text { padding: 0 16px; font-size: 14px; line-height: 1.3; } /* the instructions in from the edges (the user's call); a letter's line keeps its place */
 .alpha-line-tr { color: var(--accent); font-style: italic; } /* as transliterations are everywhere (.pop-tr) */
 /* A consonant's: its name, its sound and picture word, its class, a line each ("…" if it must). */
 .alpha-line-row { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2051,14 +1996,14 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 }
 .mark-chip .mark-glyph { font-size: 24px; }
 .alphabet[hidden] { display: none; }
-.alpha-top { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
-.alpha-hint { flex: 1; margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
+#alpha-actions { max-width: none; }
+@media (min-width: 761px) { #alpha-actions { grid-template-columns: repeat(3, max-content); } #alpha-actions .ghost { padding: 8px 16px; } } /* renderAlphaActions; 12 under it to the letters, as Words' */
+.alpha-list-empty + .ghost { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 auto; }
+.alpha-list-empty + .ghost .list-action-icon { width: 18px; height: 18px; }
 .cls-mid { color: var(--cls-mid); }
 .cls-high { color: var(--cls-high); }
 .cls-low { color: var(--cls-low); }
 .alpha-grid .dict-letter.obsolete { opacity: .45; }
-/* Outside the set's part (markAlphaPart): not shown, nor a vowel group or section left empty. */
-.alphabet .out-of-part { display: none !important; }
 .alpha-grid .dict-letter { color: var(--ink); } /* Classes, which coloured them by class, went 2026-10-15 (the user's call) */
 /* The letter pictures (images/letters/) are transparent (2026-10-14, the user's pick of four tried):
    on the dark themes a thin edge in the theme's ink round each, as a die-cut sticker, so their dark
@@ -2809,7 +2754,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .stage[data-view="flashcards"][data-section="tones"] .tone-deck-button { display: inline-flex; }
 .stage[data-view="tones"]:has(.tones-speak:not([hidden])) .tone-deck-button { display: inline-flex; } /* Speak's sets (2026-12-15) */ /* beside the order switch on a wide screen; the bar's width on a phone (mobile.css) */
 .tone-deck-chevron { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; }
-.tone-deck-menu .alpha-set-text { padding-left: 0 !important; }
 /* A card that asks in words (a Tones rule): its Thai is the answer's example, so no speaker on the front. */
 /* A fact card's back: its letter or example word large (--bt, by its length: renderCard). */
 .card.tone-fact #card-back-thai { margin-bottom: 2px; font-size: min(var(--bt, 40px), 9vh); line-height: 1.25; }
@@ -3036,7 +2980,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .stage[data-view="grammar"][data-grammar-page="explore"] .deck-button { display: none; } /* one sentence, no chapter */
 .stage[data-section="grammar"] .segmented.flashcards-only[aria-label="Card direction"] { display: none !important; }
 .stage[data-section="grammar"] .segmented[aria-label="Card order"] .seg-btn[data-order="type"] { display: none; } /* Browse | Recognition | Recall */
-.grammar-menu .alpha-set-text { padding-left: 0 !important; }
 .grammar { max-width: var(--page-width); margin: 0 auto; }
 .grammar-learn[hidden], .grammar-explore[hidden], .grammar-quiz[hidden] { display: none; }
 /* A pattern: its Thai a block in the accent, the rest a dashed slot. */
@@ -4583,10 +4526,10 @@ html.dialog-kb .modal.confirm-modal {
 /* Selected and current: inverted. */
 :root[data-theme="eink"] :is(
   .tab[aria-selected="true"], .seg-btn[aria-checked="true"], .scope-all.current, .reader-toggle[aria-pressed="true"],
-  .sp-chip[aria-pressed="true"], .letter-tile[aria-pressed="true"], .alpha-part[aria-checked="true"], .tone-syl[aria-pressed="true"],
+  .sp-chip[aria-pressed="true"], .letter-tile[aria-pressed="true"], .tone-syl[aria-pressed="true"],
   .tw.on, .rw.on, .time-cell.on, .setup-choice[aria-checked="true"], .more-item[aria-current="page"], .setup-tab[aria-current="step"] .setup-tab-n
 ) { background: var(--eink-on); border-color: var(--eink-on); color: var(--eink-on-ink); }
-:root[data-theme="eink"] :is(.tab[aria-selected="true"], .more-item[aria-current="page"], .alpha-part[aria-checked="true"]) * { color: inherit; }
+:root[data-theme="eink"] :is(.tab[aria-selected="true"], .more-item[aria-current="page"]) * { color: inherit; }
 :root[data-theme="eink"] .setup-choice[aria-checked="true"] .setup-choice-help { color: inherit; } /* grey on black till 2026-12-16 */
 :root[data-theme="eink"] .menu-row.dragging { outline: 3px solid var(--ink); outline-offset: -3px; }
 :root[data-theme="eink"] .setup-choice[aria-checked="true"] .setup-choice-mark { background: var(--eink-on-ink); border-color: var(--eink-on-ink); }
