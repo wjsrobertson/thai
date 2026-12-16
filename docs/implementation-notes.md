@@ -12673,3 +12673,15 @@ maybe into learing aids".
   there. Coming back to Learn lands where you left it (`grammarLearnAt`), not at its top.
 - Headless (gl_new.py): everything tappable in all 144 sections of the 15 chapters tapped, at 390x664 (Largest), 390x844
   (dark, E-ink) and 1280x800: nothing moves, no dialog opens, each link and the way back land right.
+
+## Time's Learn | Explore | Quiz: a boxed row, not a second menu (2026-12-16)
+
+The user, with a screenshot of Date: "The second level submenu is styleed like the top submenu. Elsewhere in the app it
+has a different styling .. see Tones/Read. Can you make it look loike the Tones/Read second level sumenu".
+
+- On a phone it's now as every row under a page switch: boxed, names only, 15 px (`.sub-switch`), at the same place and
+  size as Tones' Read's. Time | Date keeps the menu's style. Both stay pinned, 138 px together (120 before).
+- So one unboxed row to a section, at its top; anything under it is boxed. Numbers' Learn | Explore | Quiz is its top
+  row, so it's unchanged. Wider screens are unchanged.
+- Headless (tsub.py): Time and Date, each page, at 390x664 (Medium, Largest), 390x844 E-ink and 1280x800: Explore and
+  Quiz still fit, before and after an answer.

@@ -636,9 +636,17 @@ html.modal-open body { overflow: clip; }
 /* Time | Date the top menu, Learn | Explore | Quiz under it, both pinned, as the Dictionary's two rows
    (2026-12-16, the user: "Time | Date should be the top menu and Learn | Explore | Quiz submenu"). A
    Learn heading opened scrolls to under both (scroll-margin). */
-.time-top { flex-direction: column; gap: 0; }
+.time-top { flex-direction: column; gap: 12px; }
+/* The second of them a boxed row of names, as every other row under a page switch (Tones' Read: Step by step |
+   Which tone | Which word), not a second menu in the first's style (2026-12-16, the user's screenshot). */
+.time-top:has(.sub-switch) { padding-bottom: 12px; margin-bottom: -10px; }
+html.scrolled .time-top:has(.sub-switch) { box-shadow: 0 1px 0 var(--border); }
+.time-top .segmented.sub-switch { max-width: none; flex: none; }
+.sub-switch .seg-btn { min-height: 44px; padding: 8px 6px; }
+.sub-switch .seg-icon.seg-icon { display: none; }
+.sub-switch .seg-label.seg-label { font-size: calc(15px * var(--fs, 1)); }
 
-#time-learn .lesson-head { scroll-margin-top: 58px; } /* its second pinned row, over html's scroll-padding; Numbers' lesson has only the one */
+#time-learn .lesson-head { scroll-margin-top: 76px; } /* its second pinned row, over html's scroll-padding; Numbers' lesson has only the one */
 .date-explore { flex: 1 0 auto; justify-content: space-evenly; gap: 10px; }
 .date-explore[hidden] { display: none; }
 /* With 12px over the top row now (2026-10-21), Quiz still fits 664: its gaps 10, as .time's (they
