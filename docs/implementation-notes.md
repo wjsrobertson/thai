@@ -12549,3 +12549,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   ทำให้, โดน, ถูก, ได้รับ. Mix-up: บอกว่า, บอกให้.
 - **Polite and softening words** (`polite`): ครับ, ค่ะ, คะ, นะ, สิ, หรอก, ล่ะ, เถอะ; asking with ช่วย, ขอ and หน่อย;
   ด้วย, กรุณา, เชิญ. Mix-up: ช่วยดู, ขอดู.
+- **Making words** (`words`): ความ, การ, น่า, ขี้, นัก, ช่าง, ๆ, and the spoken spellings มั้ย, รึยัง, ยังไง, เค้า.
+  Mix-up: ความรัก, น่ารัก.
