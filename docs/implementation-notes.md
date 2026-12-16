@@ -12545,3 +12545,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   down; ไว้, เสร็จ; trying and not managing (หาไม่เจอ); ดู; … ไป … ไป. Mix-up: เอาไป, เอามา.
 - **Joining sentences** (`join`): เพราะ, เลย, แต่, และ, แล้วก็, หรือ, ถ้า … ก็, พอ … ก็, ถึงจะ … ก็, ก่อน, หลังจาก,
   จนกว่าจะ, จน, ว่า, ทั้ง … ทั้ง, เพื่อ. Mix-up: ถ้า, พอ.
+- **Make, let and get done** (`give`): ให้ in all its jobs (give, for, have or let, บอกให้, อยากให้, so that),
+  ทำให้, โดน, ถูก, ได้รับ. Mix-up: บอกว่า, บอกให้.
