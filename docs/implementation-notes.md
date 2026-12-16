@@ -12539,3 +12539,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   คนเดียว, กัน, ด้วยกัน. Mix-up: เอง, คนเดียว.
 - **Whose and which one** (`which`): ของ, counting, นี้, นั้น, ไหน, นี่, the ที่ of "the one that", หนึ่ง, เดียว, อีก, and
   ที่ before a number. Mix-up: นี่, นี้.
+- **Where and when** (`where`): ที่, ใน, บน, ใต้, หน้า, หลัง, ข้าง and ข้างบน; จาก, ถึง, ตอน, ตั้งแต่, กับ. Mix-up: ตั้งแต่,
+  จาก.
