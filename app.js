@@ -3,6 +3,7 @@ import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_N
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
 import { periodOf, timePhrase, timeEnglish, thaiNumber } from './time.js';
 import { WEEKDAYS, MONTHS, RELATIVE, datePhrase, daysIn, buddhistYear } from './date.js';
+import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -112,6 +113,13 @@ const els = {
   moreMenu: document.getElementById('more-menu'), // its list
   moreItems: document.querySelectorAll('.more-item'),
   timeSection: document.getElementById('time-section'),
+  // Grammar (2026-12-16): Learn, Explore and Quiz; its Cards are the Flashcards page.
+  grammarSection: document.getElementById('grammar-section'),
+  grammarLearn: document.getElementById('grammar-learn'),
+  grammarExplore: document.getElementById('grammar-explore'),
+  grammarQuiz: document.getElementById('grammar-quiz'),
+  grammarMenu: document.getElementById('grammar-menu'),
+  grammarPageButtons: [...document.querySelectorAll('[data-grammar-page]')],
   speakingSection: document.getElementById('tones-speak'), // Tones → Speak (2026-12-15; Speaking, its own page, till then)
   spWord: document.getElementById('sk-word'),
   spThai: document.getElementById('sk-thai'),
@@ -530,6 +538,8 @@ const state = {
   vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
   clfReading: { active: false, token: 0, thai: null }, // its List's Read all (readAllClf)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
+  grammarSay: { way: 'plain', mood: 'yes', who: 0, act: 0 }, // Grammar → Explore's sentence
+  grammarQuiz: null,        // Grammar's Quiz, the kind and chapter last on (nextGrammarQuestion)
   toneQuiz: null,           // Tones' Read or Listen, the one last on (nextToneQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
@@ -1394,6 +1404,7 @@ function renderCard() {
   // answer's size, a 20 px word on a 500 px card). By its length; fitBack shrinks the back if it's then too tall.
   const factCard = state.section === 'tones' && thaiSide;
   els.card.classList.toggle('tone-fact', factCard);
+  els.card.classList.toggle('grammar-fact', state.section === 'grammar'); // its back: the pattern first, then the example (styles.css)
   els.backThai.style.setProperty('--bt', factCard ? `${Math.min(84, Math.floor(420 / Math.max(1, c.thai.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, '').length)))}px` : '');
   noteText(els.note, cardNote(c));
   showPic(els.cardPic, c);
@@ -1800,6 +1811,7 @@ function resolveStoriesScope(id) {
 function flashScope() {
   if (state.section === 'alphabet') return alphaScope();
   if (state.section === 'tones') return toneCardsScope();
+  if (state.section === 'grammar') return grammarCardsScope();
   if (state.section === 'classifiers') return clfFlashScope();
   return currentScope();
 }
@@ -1813,6 +1825,10 @@ function loadCards() {
   }
   if (state.section === 'tones') { // Tones' Cards: the deck of facts in use, every card
     state.cards = mergeProgressIntoCards(toneCardsScope().cards);
+    return;
+  }
+  if (state.section === 'grammar') { // Grammar's Cards: the chapter's patterns, every one
+    state.cards = mergeProgressIntoCards(grammarCardsScope().cards);
     return;
   }
   if (state.section === 'classifiers') { // the set's (or list's) classifiers, every one
@@ -1897,6 +1913,12 @@ function renderDeckButton() {
     renderToneDeckButton(); // Cards' deck of facts, under the bar
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.tones));
     requestAnimationFrame(fitToneTitle); // once the page's switch is laid out beside it
+    return;
+  }
+  if (onGrammar()) { // its chapter (toggleGrammarMenu)
+    els.deckButtonLabel.classList.remove('has-part');
+    els.deckButtonLabel.textContent = grammarChapter().name;
+    els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.grammar));
     return;
   }
   if (state.view === 'typing') { // Typing's choice (2026-12-10): a stage, a set, a topic or list
@@ -2869,15 +2891,16 @@ const onTones = () => state.view === 'tones' || state.section === 'tones'; // it
 // The sections with cards of their own on Flashcards, not a kind's (Words, Phrases, Stories): the
 // Alphabet's (2026-10-14), and Classifiers' (2026-11-29, the user's call: Flashcards "the same layout
 // and features as Alphabet/Words/Phrases", its cards Words' Grammar → Classifiers cards, progress shared).
-const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones']); // Tones' Cards since 2026-12-14
+const OWN_SECTIONS = new Set(['alphabet', 'classifiers', 'tones', 'grammar']); // Tones' Cards since 2026-12-14
 const ownSection = (s = state.section) => OWN_SECTIONS.has(s);
-const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'], tones: ['toneOrderMode', 'toneDirection'] };
+const SECTION_PREFS = { alphabet: ['alphaOrderMode', 'alphaDirection'], classifiers: ['clfOrderMode', 'clfDirection'], tones: ['toneOrderMode', 'toneDirection'], grammar: ['grammarOrderMode', 'grammarDirection'] };
 // Tones' Cards are Browse and Recognition, one way (2026-12-14). Browse only for a few hours, while its
 // cards were 2,000 words (the user: "type for example should not be there", "EN-TH in Tones/cards is
 // pointless", "only keep browse"); Recognition came back with the decks of facts (toneFactDecks: things to
 // know by heart are worth being tested on). No Recall or Type, and no direction switch (styles.css).
-const sectionHasMode = (section, mode) => section !== 'tones' || mode === 'practice' || mode === 'test';
-const sectionHasDirection = (section, direction) => section !== 'tones' || direction === 'th-en';
+// Grammar's (2026-12-16) ask for a pattern: Browse, Recognition and Recall, one way; a pattern isn't a thing to type.
+const sectionHasMode = (section, mode) => (section === 'grammar' ? mode !== 'type' : section !== 'tones' || mode === 'practice' || mode === 'test');
+const sectionHasDirection = (section, direction) => !['tones', 'grammar'].includes(section) || direction === 'th-en';
 
 function buildAlphabet() {
   for (const [set, def] of Object.entries({ ...ALPHA_SETS, tones: TONES_SET })) {
@@ -5794,6 +5817,7 @@ function goTo(view) {
   else if (view === 'alphabet' && p.alphaPage === 'cards') setView('flashcards', { section: 'alphabet' });
   else if (view === 'classifiers' && p.clfPage === 'flashcards') goClfPage('flashcards'); // the page last on (2026-11-29)
   else if (view === 'tones' && p.tonePage === 'cards') setView('flashcards', { section: 'tones' }); // likewise
+  else if (view === 'grammar' && p.grammarPage === 'cards') setView('flashcards', { section: 'grammar' });
   else setView(view);
   if (pageNow() !== from) {
     window.scrollTo(0, 0);
@@ -5930,6 +5954,10 @@ function setView(view, { section = state.kind } = {}) {
   els.tonesSection.hidden = view !== 'tones';
   paintToneSwitch();
   if (view === 'tones') renderTones();
+  toggleGrammarMenu(false);
+  els.grammarSection.hidden = view !== 'grammar';
+  paintGrammarSwitch();
+  if (view === 'grammar') renderGrammar();
   els.clfSection.hidden = view !== 'classifiers';
   if (clfData) paintClfSwitch();
   if (view === 'classifiers') renderClf();
@@ -7042,7 +7070,7 @@ function makeRng(seed) {
 // Where Recognition's wrong answers come from: the scope's words; a list of fewer than 3 words,
 // every topic's.
 function distractorPool(card) {
-  if (state.section === 'alphabet' || state.section === 'tones') return state.cards;
+  if (state.section === 'alphabet' || state.section === 'tones' || state.section === 'grammar') return state.cards;
   if (state.section === 'classifiers') return state.cards.length >= 4 ? state.cards : mergeProgressIntoCards(clfFlashScope('all').cards); // a short list: every classifier's
   return state.cards.length >= 3 ? state.cards : mergeProgressIntoCards(resolveScope('all').cards);
 }
@@ -7196,7 +7224,7 @@ function renderLearnPills() {
     return;
   }
   els.learnPills.hidden = false;
-  els.learnPills.classList.toggle('fact-pills', state.section === 'tones'); // one height in every Tones deck
+  els.learnPills.classList.toggle('fact-pills', state.section === 'tones' || state.section === 'grammar'); // one height in every Tones deck
 
   // If we've already answered this card in this session, reproduce that exact trial.
   const prior = state.learnAnswers.get(c.key);
@@ -9364,6 +9392,7 @@ const PAGE_ICONS = {
   group: 'M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z',
   alphabet: 'M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6',
   tones: 'M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8', // a rising pitch curve on a line: More's Tones row (2026-12-14)
+  grammar: 'M3 8.5h6v7H3zM15 8.5h6v7h-6zM9 12h6', // two blocks joined: Grammar (2026-12-16)
   mylist: 'M6 3h12v18l-6-4.5L6 21z', // a bookmark: one of your lists (2026-10-20)
   phrases: 'M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5zM8.5 10h7M8.5 13.5h4.5', // a speech bubble: Phrases (2026-11-22)
   classifiers: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6',
@@ -9568,9 +9597,11 @@ function presentEntry() {
   // Listen → English: the sound only, the word's waveform, as on Flashcards' card. (Until
   // 2026-10-08 Settings → Recall → Show Thai script made Thai → English audio only, with an eye
   // button to show the script; Listen replaced both.)
+  // A card that asks in words (card.front: Grammar's, 2026-12-16) keeps its Thai for the back, as renderCard does.
   if (listen) els.reviewPrompt.replaceChildren(listenButton(cardSay(card)));
-  else els.reviewPrompt.textContent = thaiFirst ? card.thai : card.english;
-  els.reviewPrompt.className = 'review-prompt thai' + (thaiFirst ? '' : ' front-en');
+  else els.reviewPrompt.textContent = card.front || (thaiFirst ? card.thai : card.english);
+  els.reviewPrompt.className = 'review-prompt thai' + (thaiFirst && !card.front ? '' : ' front-en');
+  els.reviewCard.classList.toggle('grammar-fact', state.section === 'grammar');
   // The back, as Flashcards' (renderCard): Thai → English repeats the Thai at the English's size,
   // then the transliteration, the answer, the note and the spelling.
   els.reviewBackThai.textContent = thaiFirst ? card.thai : '';
@@ -9583,17 +9614,17 @@ function presentEntry() {
   // The spelling is only spoken (its written line on the back went on 2026-10-09, the user's call).
   const groups = spellingFor(card);
   // Spell it aloud: on the front only when it shows the Thai (as on Flashcards' card).
-  els.reviewSpell.hidden = !thaiFirst || !groups;
+  els.reviewSpell.hidden = !thaiFirst || !!card.front || !groups;
   els.reviewSpellBack.hidden = !groups;
   els.reviewGrades.hidden = true;
   // Every item is recall, new ones too (the user's call, 2026-10-07): recognition is Flashcards' job.
   // The ⟳ is yellow until the card's turned: the next thing to do (Show's job until 2026-10-08).
   els.reviewFlip.classList.add('reveal');
   // English → Thai: no audio until the answer is shown, or it would give the answer away.
-  els.reviewSpeak.hidden = !thaiFirst;
+  els.reviewSpeak.hidden = !thaiFirst || !!card.front;
   renderAutoBadges();
   fitCardText(); // sizes the card too
-  if (thaiFirst && autoPlayOn()) speak(cardSay(card));
+  if (thaiFirst && !card.front && autoPlayOn()) speak(cardSay(card));
 }
 
 // Review's card turns like Flashcards' (.card.flipped). Before Show it only turns to the answer
@@ -9771,7 +9802,8 @@ function revealAnswer() {
   els.reviewSpeak.hidden = false;
   els.reviewSpell.hidden = !spellingFor(state.cardIndex.get(e.key).card);
   renderAutoBadges(); // the front's speaker (and its A) shows now
-  if (speakingSide(e.dir, true) && autoPlayOn()) speak(cardSay(state.cardIndex.get(e.key).card));
+  const { card } = state.cardIndex.get(e.key);
+  if (speakingSide(card.front ? 'en-th' : e.dir, true) && autoPlayOn()) speak(cardSay(card));
   els.reviewGrades.hidden = false;
 }
 
@@ -9780,7 +9812,8 @@ function revealAnswer() {
 function turnReviewCard() {
   const r = state.review;
   setReviewFlipped(!r.flipped);
-  if (speakingSide(r.current.dir, r.flipped) && autoPlayOn()) speak(cardSay(state.cardIndex.get(r.current.key).card));
+  const { card } = state.cardIndex.get(r.current.key);
+  if (speakingSide(card.front ? 'en-th' : r.current.dir, r.flipped) && autoPlayOn()) speak(cardSay(card));
 }
 
 // Save the grade, and set when the card comes back in this visit: Again and Hard a few cards later
@@ -13143,6 +13176,7 @@ function speakerPress(btn, thai) {
 // for a page of them); the joined clips, the last 40, as blob URLs.
 const PHRASE_RATE = 22050;
 const PHRASE_GAP = 0.06; // with the voices' own edges, about 0.13 s between words
+const phraseGaps = new Map(); // a phrase with a gap of its own (Grammar's sentences: grammar.js WORD_GAP)
 const partVoices = new Map(); // a part's clip's URL -> Promise of its voice (Float32Array), or null
 const joinedPhrases = new Map(); // a phrase -> Promise of its joined clip's blob URL, or null
 function partVoice(url) {
@@ -13177,7 +13211,7 @@ function joinedPhraseUrl(text, parts) {
       if (urls.some((u) => !u)) return null;
       const voices = await Promise.all(urls.map(partVoice));
       if (voices.some((v) => !v)) return null;
-      const gap = Math.round(PHRASE_GAP * PHRASE_RATE);
+      const gap = Math.round((phraseGaps.get(text) ?? PHRASE_GAP) * PHRASE_RATE);
       const pcm = new Float32Array(voices.reduce((n, v) => n + v.length, 0) + gap * (voices.length - 1));
       let at = 0;
       voices.forEach((v) => { pcm.set(v, at); at += v.length + gap; });
@@ -13247,6 +13281,493 @@ function ttsAndWait(text, lang) {
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// ---------- Grammar (grammar.js, 2026-12-16) ----------
+// The user: "I think next we should add a grammar section. It should cover all aspects of Thai grammar. It
+// should have learning info copied from topics… It should also have learning / memory aids / quizes", from a
+// mock-up they then settled: sentences said from their words' clips, with room between them; cards ("Let's
+// see how cards feels once built"); the old Grammar topics kept for now.
+//
+// Learn | Explore | Cards | Quiz (prefs.grammarPage), and a chapter (prefs.grammarChapter) on the topic
+// button, for all but Explore, which is one sentence for the whole section. The content, and what can be
+// asked, is grammar.js; tools/grammar_check.mjs checks it. Only the accent picks out grammar words: green,
+// red and the tones' colours already mean something.
+const GRAMMAR_PAGES = ['learn', 'explore', 'cards', 'quiz'];
+const grammarPage = () => (GRAMMAR_PAGES.includes(getPreferences().grammarPage) ? getPreferences().grammarPage : 'learn');
+const grammarChapter = () => GRAMMAR_CHAPTERS.find((c) => c.id === getPreferences().grammarChapter) || GRAMMAR_CHAPTERS[0];
+const onGrammar = () => state.view === 'grammar' || state.section === 'grammar';
+const grammarOnCards = () => state.view === 'flashcards' && state.section === 'grammar';
+const grammarPageShown = () => (grammarOnCards() ? 'cards' : grammarPage() === 'cards' ? 'learn' : grammarPage()); // as paintToneSwitch
+function paintGrammarSwitch() {
+  const page = grammarPageShown();
+  els.stage.dataset.grammarPage = page; // Explore has no chapter: its button goes (styles.css)
+  els.grammarPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.grammarPage === page)));
+}
+function goGrammarPage(page) {
+  toggleGrammarMenu(false);
+  setPreferences({ grammarPage: page });
+  clearTimeout(grammarTimer);
+  if (page === 'cards') {
+    if (!grammarOnCards()) setView('flashcards', { section: 'grammar' });
+  } else if (state.view !== 'grammar') setView('grammar');
+  else {
+    stopAudio();
+    renderGrammar();
+  }
+  paintGrammarSwitch();
+  window.scrollTo(0, 0);
+}
+function setGrammarChapter(id) {
+  toggleGrammarMenu(false);
+  if (id === grammarChapter().id) return;
+  setPreferences({ grammarChapter: id });
+  clearTimeout(grammarTimer);
+  stopAudio();
+  delete sectionEngines.grammar; // its cards start afresh, as a new set's do on the Alphabet's
+  if (state.section === 'grammar') { reloadFlashcards(); fitCardText(); }
+  else renderGrammar();
+  renderDeckButton();
+  window.scrollTo(0, 0);
+}
+// The chapters, under the topic button (the Alphabet's sets' look and place: toggleAlphaSets).
+function toggleGrammarMenu(open = els.grammarMenu.hidden) {
+  const menu = els.grammarMenu;
+  if (!open && menu.hidden) return;
+  menu.hidden = !open;
+  els.deckButton.setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  const now = grammarChapter().id;
+  menu.replaceChildren(...GRAMMAR_CHAPTERS.map((c) => {
+    const b = Object.assign(popEl('button', 'alpha-set-item'), { type: 'button' });
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', String(c.id === now));
+    const text = popEl('span', 'alpha-set-text');
+    text.append(popEl('b', '', c.name), popEl('span', '', c.about));
+    b.append(text, Object.assign(popEl('span', 'alpha-set-check', '✓'), { ariaHidden: 'true' }));
+    b.addEventListener('click', () => setGrammarChapter(c.id));
+    return b;
+  }));
+  const b = els.deckButton;
+  const bar = document.querySelector('.tabs');
+  const bottom = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight;
+  const across = Math.min(menu.offsetParent.clientWidth - 2 * b.offsetLeft, 420);
+  Object.assign(menu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300, across)}px`, maxHeight: `${Math.max(200, bottom - b.getBoundingClientRect().bottom - 18)}px` });
+  if (!TOUCH_SCREEN) menu.querySelector('[aria-checked="true"]')?.focus();
+}
+
+function renderGrammar() {
+  const page = grammarPageShown();
+  els.grammarLearn.hidden = page !== 'learn';
+  els.grammarExplore.hidden = page !== 'explore';
+  els.grammarQuiz.hidden = page !== 'quiz';
+  for (const [th, parts] of Object.entries(GRAMMAR_SAY)) grammarSayable(th, parts);
+  if (page === 'learn') renderGrammarLearn();
+  else if (page === 'explore') renderGrammarExplore();
+  else {
+    const quiz = state.grammarQuiz;
+    if (quiz?.chapter !== grammarChapter().id || quiz.kind !== grammarQuizKind() || !quiz.q || quiz.done) nextGrammarQuestion(); // an answered one left behind: the next
+    else renderGrammarQuiz();
+  }
+}
+
+// A sentence with no recording, said from its words' clips with Grammar's wider gap.
+function grammarSayable(th, parts) {
+  phraseParts.set(th, parts);
+  phraseGaps.set(th, GRAMMAR_GAP);
+}
+
+// An example by its Thai, spaces and word breaks aside: a card, or a story's line (with its words' cards'
+// transliterations): { thai, say, translit, english, card or story }.
+let grammarSources = null;
+const bareThai = (th) => th.replace(/[\s|_]/g, '');
+function grammarExample(th) {
+  if (!grammarSources) {
+    grammarSources = new Map();
+    const add = (k, make) => { if (!grammarSources.has(k)) grammarSources.set(k, make); };
+    for (const d of allDecks) for (const c of d.cards) if (!GRAMMAR_CARD[c.thai] || GRAMMAR_CARD[c.thai] === c.english) add(bareThai(c.thai), () => ({ thai: c.thai, say: cardSay(c), translit: c.translit, english: c.english, card: c }));
+    for (const d of state.decks) for (const l of d.passage || []) {
+      if (/^[^ ]+: /.test(l.th)) continue; // a speaker's label: not a sentence of its own
+      add(bareThai(l.th), () => { const thai = sentenceText(l.th); return { thai, say: thai, translit: practiceTranslit(d, l), english: l.en, story: d }; });
+    }
+  }
+  const src = grammarSources.get(bareThai(th));
+  return src ? src() : { thai: th.replace(/\|/g, ''), say: th.replace(/\|/g, ''), translit: '', english: '' };
+}
+// An example's English as a sentence: a card's begins small and ends with nothing, and a story's line can end in
+// a comma.
+const grammarEnglish = (en) => cap(en.replace(/'/g, '’').replace(/,$/, '').replace(/([^.?!…”"])$/, '$1.'));
+
+// A pattern ("ยังไม่ได้ + verb"): its Thai, the grammar, in the accent, the rest a slot to fill.
+function grammarPattern(pat, tag = 'p') {
+  const p = popEl(tag, 'gr-pat');
+  for (const t of pat.split(' + ')) p.append(/[฀-๿]/.test(t) ? Object.assign(popEl('span', 'gr-word', t), { lang: 'th' }) : popEl('span', 'gr-slot', t));
+  return p;
+}
+// Thai with its grammar words picked out (`marks`, the longest first).
+function grammarThai(tag, className, th, marks = []) {
+  const el = Object.assign(popEl(tag, className), { lang: 'th' });
+  if (!marks.length) { el.textContent = th; return el; }
+  th.split(new RegExp(`(${marks.join('|')})`)).forEach((part, i) => part && el.append(i % 2 ? popEl('b', '', part) : part));
+  return el;
+}
+const grammarSpeaker = (say, title = 'Hear it') => { const b = popEl('button', 'row-speak reader-play gr-play'); b.type = 'button'; b.dataset.say = say; b.title = title; b.setAttribute('aria-label', title); b.append(speakerIcon()); b.classList.toggle('playing', sayingNow(say)); b.addEventListener('click', () => speakerPress(b, say)); return b; };
+// An example, a row: ▶ says it, and a tap on its words opens the card's dialog (as a list's row does) or the
+// story it's from; one that's neither (the Mix-up's) says it too.
+function grammarRow({ thai, say, translit, english, card, story }, marks) {
+  const row = popEl('div', 'gr-ex');
+  const text = Object.assign(popEl('button', 'gr-ex-text'), { type: 'button', title: card ? 'Details' : story ? `From the story ${story.name}` : 'Hear it' });
+  text.append(grammarThai('span', 'gr-ex-th', thai, marks), popEl('span', 'gr-ex-tr', translit), popEl('span', 'gr-ex-en', grammarEnglish(english)));
+  text.addEventListener('click', () => (card ? showWordPop(text, card) : story ? showStoryPop(text, story) : speakerPress(row.lastChild, say)));
+  row.append(text, grammarSpeaker(say));
+  return row;
+}
+
+// ---- Learn ----
+// The chapter as numbered sections, one open at a time (buildLesson, as Tones' and Time's Learn).
+function renderGrammarLearn() {
+  const ch = grammarChapter();
+  const box = els.grammarLearn;
+  if (box.dataset.chapter === ch.id) return; // as it was left
+  box.dataset.chapter = ch.id;
+  const frameOf = (id) => ch.frames.find((f) => f.id === id);
+  const sections = ch.sections.map((s) => {
+    const body = (s.text || []).map(lessonText);
+    if (s.map) { // every pattern of the chapter: a row opens its section
+      const map = popEl('div', 'gr-map');
+      map.append(...ch.frames.map((f) => {
+        const b = Object.assign(popEl('button', 'gr-map-row'), { type: 'button' });
+        b.append(popEl('span', 'gr-map-en', f.ask), grammarPattern(f.pat, 'span'));
+        const at = ch.sections.find((x) => x.frames?.includes(f.id)).id;
+        b.addEventListener('click', () => document.getElementById(`${box.id}-${at}`).click());
+        return b;
+      }));
+      body.push(map);
+    }
+    for (const id of s.frames || []) {
+      const f = frameOf(id);
+      const b = popEl('div', 'gr-frame');
+      b.append(grammarPattern(f.pat), popEl('span', 'gr-frame-en', f.ask));
+      body.push(b);
+    }
+    if (s.ex || s.pair) {
+      const list = popEl('div', 'gr-exs');
+      list.append(...(s.ex || []).map((th) => grammarRow(grammarExample(th), s.mark)),
+        ...(s.pair || []).map(([thai, translit, english]) => grammarRow({ thai, say: thai, translit, english }, s.mark)));
+      body.push(list);
+    }
+    for (const [head, text, kind] of s.tips || []) {
+      const tip = popEl('div', `gr-tip${kind ? ` ${kind}` : ''}`);
+      tip.append(popEl('b', '', head), noteText(popEl('p'), text));
+      body.push(tip);
+    }
+    if (s.explore) body.push(lessonRow(lessonPractise('Try it in Explore', () => { Object.assign(state.grammarSay, { way: s.explore[0], mood: s.explore[1] }); goGrammarPage('explore'); })));
+    return [s.id, s.title, body];
+  });
+  buildLesson(box, sections, `grammarOpen_${ch.id}`, 'which');
+}
+
+// ---- Explore: one sentence, changed a tap at a time ----
+// The same verb throughout, so what moves is the grammar. The sentence is said on a change, whatever Cards'
+// auto-play, as Time's Explore is: you set it, so you want to hear it. Nobody asks whether they eat
+// durian themselves, so Ask's "I" is "you".
+function grammarSaid() {
+  const { way, mood, who, act } = state.grammarSay;
+  const s = grammarSentence(way, mood, mood === 'ask' && !who ? 1 : who, act);
+  grammarSayable(s.th, s.parts.map((p) => p.th));
+  return s;
+}
+function setGrammarSay(change) {
+  Object.assign(state.grammarSay, change);
+  renderGrammarExplore();
+  speak(grammarSaid().th);
+}
+function nextGrammarWho() {
+  const { who, mood } = state.grammarSay;
+  const at = mood === 'ask' && !who ? 1 : who;
+  const next = (at + 1) % GRAMMAR_WHO.length;
+  setGrammarSay({ who: mood === 'ask' && !next ? 1 : next });
+}
+function renderGrammarExplore() {
+  const { way, mood, act } = state.grammarSay;
+  const s = grammarSaid();
+  const card = popEl('div', 'gr-say');
+  const tiles = popEl('div', 'gr-tiles');
+  for (const p of s.parts) {
+    const tap = p.role === 'who' ? nextGrammarWho : p.role === 'verb' ? () => setGrammarSay({ act: (act + 1) % GRAMMAR_ACTS.length }) : null;
+    const tile = popEl(tap ? 'button' : 'span', `gr-tile gr-tile-${p.role}`);
+    const th = Object.assign(popEl('span', 'gr-tile-th', p.th), { lang: 'th' });
+    const gloss = popEl('span', 'gr-tile-en', p.gloss);
+    if (tap) {
+      tile.type = 'button';
+      tile.title = p.role === 'who' ? 'Change who' : 'Change the verb';
+      gloss.append(Object.assign(popEl('i', '', '▾'), { ariaHidden: 'true' }));
+      tile.addEventListener('click', tap);
+    }
+    tile.append(th, gloss);
+    tiles.append(tile);
+  }
+  const said = popEl('div', 'gr-said');
+  const words = popEl('div', 'gr-said-text');
+  words.setAttribute('role', 'status');
+  words.append(popEl('span', 'gr-said-tr', s.tl), popEl('b', 'gr-said-en', s.en));
+  said.append(words, grammarSpeaker(s.th, 'Hear it (P)'));
+  card.append(tiles, said, noteText(popEl('p', 'gr-why'), s.why));
+  const choice = (className, label, list, on, pick) => {
+    const g = popEl('div', className);
+    g.setAttribute('role', 'radiogroup');
+    g.setAttribute('aria-label', label);
+    g.append(...list.map(([id, name]) => {
+      const b = Object.assign(popEl('button', className.includes('segmented') ? 'seg-btn' : 'gr-way', name), { type: 'button' });
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(id === on));
+      b.dataset.pick = id;
+      b.addEventListener('click', () => pick(id));
+      return b;
+    }));
+    return g;
+  };
+  // Redrawn whole: the button pressed keeps the focus.
+  const had = document.activeElement?.closest?.('#grammar-explore') && (document.activeElement.dataset.pick || document.activeElement.className);
+  els.grammarExplore.replaceChildren(card,
+    choice('segmented gr-moods', 'Say it, deny it or ask', GRAMMAR_MOODS, mood, (id) => setGrammarSay({ mood: id })),
+    choice('gr-ways', 'When or how', Object.entries(GRAMMAR_WAYS).map(([id, [name]]) => [id, name]), way, (id) => setGrammarSay({ way: id })));
+  if (had) [...els.grammarExplore.querySelectorAll('button')].find((b) => b.dataset.pick === had || b.className === had)?.focus({ preventScroll: true });
+}
+
+// ---- Cards: the chapter's patterns ----
+// A card a pattern: what you want to say on the front, in English; the pattern on the back, with an
+// example, which is what's said. Recognition's wrong answers are the ones it's mistaken for (grammar.js
+// `mix`), in the chapter's order. Keyed by the frame (abc:gr-no:yet: cardKey), so its wording can change.
+let grammarDecks = null;
+function grammarCardsScope() {
+  if (!grammarDecks) {
+    grammarDecks = {};
+    for (const ch of GRAMMAR_CHAPTERS) {
+      const cards = ch.frames.map((f) => {
+        const ex = grammarExample(f.ex);
+        return { alpha: true, alphaSet: `gr-${ch.id}`, fact: f.id, pic: null, front: f.ask, english: f.pat, thai: ex.thai, translit: ex.translit, note: grammarEnglish(ex.english),
+          ...(ex.say !== ex.thai ? { say: ex.say } : {}), of: ex.card,
+          answers: ch.frames.filter((x) => x === f || f.mix.includes(x.id)).map((x) => x.pat) };
+      });
+      const id = `grammar:${ch.id}`;
+      const deck = { id, name: ch.name, cards };
+      grammarDecks[ch.id] = { id, kind: 'alphabet', name: ch.name, label: ch.name, description: ch.about, decks: [deck], cards, deckOf: new Map(cards.map((c) => [cardKey(c), deck])) };
+      for (const c of cards) state.cardIndex.set(cardKey(c), { card: c, deckIds: [id] });
+    }
+  }
+  return grammarDecks[grammarChapter().id];
+}
+
+// ---- Quiz ----
+// Which word: a line with its grammar word out, four to choose from. Put in order: a line's words to put
+// back (as Stories' Build). Meaning: a short sentence, and what it means beside what it's mistaken for.
+// Every question says why. A miss comes back three questions on. Right, the next comes after Cards' pause,
+// and a press in the card holds it, as Tones' quizzes do; wrong, it waits for ›. Put in order says its line once
+// it's right, as Build does, and waits. Its score is its own (the day's gq), not the cards'.
+const GRAMMAR_QUIZ_KINDS = [['word', 'Which word', 'A line with a word out: which fits?'], ['order', 'Put in order', 'Put the words back in their places'], ['mean', 'Meaning', 'What does it say?']];
+const grammarQuizKind = () => (GRAMMAR_QUIZ_KINDS.some(([id]) => id === getPreferences().grammarQuizKind) ? getPreferences().grammarQuizKind : 'word');
+let grammarTimer = 0;
+function setGrammarQuizKind(kind) {
+  if (kind === grammarQuizKind()) return;
+  setPreferences({ grammarQuizKind: kind });
+  clearTimeout(grammarTimer);
+  stopAudio();
+  renderGrammar();
+}
+function grammarQuestions(ch, kind) {
+  if (kind === 'mean') return ch.means.map(([th, tl, right, wrong, , why]) => ({ id: th, thai: th, say: th, tl, options: [right, ...wrong], why }));
+  return ch.lines.filter(([, , gap, , , o = {}]) => (kind === 'word' ? gap !== null : o.order !== false)).map(([th, , gap, wrong, why, o = {}]) => {
+    const ex = grammarExample(th);
+    return { id: th, words: th.split('|'), thai: ex.thai, say: ex.say, tl: ex.translit, en: grammarEnglish(ex.english), gap, options: [gap, ...wrong], why, orders: [th, ...(o.alts || [])].map((x) => x.split('|')) };
+  });
+}
+function nextGrammarQuestion() {
+  clearTimeout(grammarTimer);
+  stopAudio();
+  const chapter = grammarChapter().id, kind = grammarQuizKind();
+  let quiz = state.grammarQuiz;
+  if (quiz?.chapter !== chapter || quiz.kind !== kind) quiz = state.grammarQuiz = { chapter, kind, n: 0, right: 0, bag: [], back: [], q: null };
+  const all = grammarQuestions(grammarChapter(), kind);
+  quiz.back.forEach((b) => { b.in -= 1; });
+  const due = quiz.back.findIndex((b) => b.in <= 0);
+  let q;
+  if (due >= 0) {
+    const [{ id }] = quiz.back.splice(due, 1);
+    q = all.find((x) => x.id === id);
+  } else {
+    // Each once before any comes round again, and not the one just asked first.
+    if (!quiz.bag.length) {
+      quiz.bag = shuffled(all.map((x) => x.id));
+      if (quiz.bag.length > 1 && quiz.bag[quiz.bag.length - 1] === quiz.q?.id) quiz.bag.unshift(quiz.bag.pop());
+    }
+    const id = quiz.bag.pop();
+    q = all.find((x) => x.id === id);
+  }
+  const tiles = kind === 'order' ? shuffled(q.words.map((_, i) => i)) : null;
+  if (tiles && q.orders.some((o) => o.join() === tiles.map((i) => q.words[i]).join())) tiles.push(tiles.shift()); // never already in order
+  Object.assign(quiz, { q, done: false, picked: null, ok: null, options: kind === 'order' ? null : shuffled(q.options), tiles, placed: [], marks: null, msg: '', seq: (quiz.seq || 0) + 1 });
+  renderGrammarQuiz();
+  const url = sampleUrl(q.say, 'th');
+  queuePageAudio(url ? [{ url, keep: true }] : []);
+}
+// Answered, first time right or not: the score, the day's log, and a miss to come back.
+function grammarAnswered(ok) {
+  const quiz = state.grammarQuiz;
+  quiz.ok = ok;
+  quiz.n += 1;
+  if (ok) quiz.right += 1;
+  else quiz.back.push({ id: quiz.q.id, in: 4 }); // three others between
+  quiz.back = quiz.back.filter((b, i, l) => l.findIndex((x) => x.id === b.id) === i);
+  bumpDay('gq', ok); // Progress
+}
+function answerGrammar(i) {
+  const quiz = state.grammarQuiz;
+  if (!quiz?.options || quiz.done || !quiz.options[i]) return;
+  quiz.picked = i;
+  quiz.done = true;
+  grammarAnswered(quiz.options[i] === quiz.q.options[0]);
+  renderGrammarQuiz();
+  if (!quiz.ok) return;
+  const { seq } = quiz;
+  grammarTimer = setTimeout(() => {
+    if (state.grammarQuiz !== quiz || quiz.seq !== seq || state.view !== 'grammar' || grammarPage() !== 'quiz') return;
+    nextGrammarQuestion();
+  }, getSettings().learnPauseMs);
+}
+// Put in order: a tile tapped, from the pool onto the end or back off the line. After a Check, the next tap
+// first sends the wrong ones back (as buildTap).
+function tapGrammarTile(from, i) {
+  const quiz = state.grammarQuiz;
+  if (!quiz || quiz.done) return;
+  const tile = from === 'placed' ? quiz.placed[i] : i;
+  if (quiz.marks) {
+    quiz.placed = quiz.placed.filter((_, k) => quiz.marks[k]);
+    quiz.marks = null;
+  }
+  if (from === 'placed') quiz.placed = quiz.placed.filter((t) => t !== tile);
+  else quiz.placed.push(tile);
+  quiz.msg = '';
+  renderGrammarQuiz();
+}
+function checkGrammarOrder() {
+  const quiz = state.grammarQuiz;
+  if (!quiz?.tiles || quiz.done || quiz.placed.length < quiz.tiles.length) return;
+  const said = quiz.placed.map((t) => quiz.q.words[t]);
+  // Against the right order it's nearest to: a time word can go first or last.
+  const marks = quiz.q.orders.map((o) => o.map((w, k) => w === said[k])).reduce((a, b) => (b.filter(Boolean).length > a.filter(Boolean).length ? b : a));
+  const wrong = marks.filter((m) => !m).length;
+  if (wrong) {
+    if (quiz.ok === null) quiz.ok = false;
+    quiz.marks = marks;
+    quiz.msg = `${fmtCount(wrong)} words are out of place. Tap one to fix it.`;
+    renderGrammarQuiz();
+    return;
+  }
+  quiz.done = true;
+  quiz.marks = null;
+  grammarAnswered(quiz.ok !== false);
+  renderGrammarQuiz();
+  speak(quiz.q.say);
+}
+function renderGrammarQuiz() {
+  const quiz = state.grammarQuiz;
+  const { q, kind, done } = quiz;
+  const modes = popEl('div', 'segmented tl-modes');
+  modes.setAttribute('role', 'radiogroup');
+  modes.setAttribute('aria-label', 'What to work out');
+  modes.append(...GRAMMAR_QUIZ_KINDS.map(([id, label, title]) => {
+    const b = Object.assign(popEl('button', 'seg-btn', label), { type: 'button', title });
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(id === kind));
+    b.addEventListener('click', () => setGrammarQuizKind(id));
+    return b;
+  }));
+  const ask = { word: 'Which word fits?', order: 'Put it in order', mean: 'What does it mean?' }[kind];
+  const score = popEl('p', `clf-count gr-score${done ? (quiz.ok ? ' good' : ' bad') : ''}`,
+    done ? `${quiz.ok ? '✓ Right' : kind === 'order' ? '✓ There, not first time' : '✗ Not quite'} · ${fmtCount(quiz.right)} of ${fmtCount(quiz.n)}` : ask);
+  score.setAttribute('role', 'status');
+
+  const card = popEl('div', 'clf-q gr-q');
+  card.addEventListener('pointerdown', () => clearTimeout(grammarTimer)); // reading or hearing it: it waits for ›
+  const thai = Object.assign(popEl('p', 'gr-q-th'), { lang: 'th' });
+  if (kind === 'word') {
+    // The line as it's written, its spaces too, with the word out; once answered, the word in the accent.
+    const at = [];
+    for (const w of q.words) { const from = q.thai.indexOf(w, at.length ? at[at.length - 1][1] : 0); at.push([from, from + w.length]); }
+    const [a, z] = at[q.words.indexOf(q.gap)];
+    thai.append(q.thai.slice(0, a), popEl('span', `sp-gap${done ? ' filled' : ''}`, done ? q.gap : '?'), q.thai.slice(z));
+  } else if (kind === 'mean') thai.textContent = q.thai;
+  const mid = popEl('div', 'gr-q-mid');
+  const slots = kind === 'order' ? popEl('div', 'sp-slots gr-slots') : null;
+  const tileOf = (t, className, tap) => {
+    const b = Object.assign(popEl('button', `sp-tile${className}`, q.words[t]), { type: 'button', lang: 'th' });
+    b.addEventListener('click', tap);
+    return b;
+  };
+  if (slots) slots.append(...quiz.placed.map((t, k) => Object.assign(tileOf(t, quiz.marks ? (quiz.marks[k] ? ' ok' : ' bad') : done ? ' ok' : '', () => tapGrammarTile('placed', k)), { disabled: done })));
+  const en = popEl('p', 'gr-q-en', kind === 'mean' ? (done ? q.options[0] : '') : q.en);
+  if (kind === 'order') mid.append(en, slots, Object.assign(popEl('p', 'gr-q-why gr-q-msg', quiz.msg), { role: 'status' }));
+  else mid.append(thai, ...(kind === 'word' ? [en] : []));
+  card.append(mid);
+  // Put in order's is where its tiles were, over Next, so the card keeps its room for the line.
+  const reveal = popEl('div', 'gr-q-reveal');
+  const text = popEl('div', 'gr-q-text');
+  text.append(popEl('p', 'gr-q-tr', done || kind === 'mean' ? q.tl : ''), noteText(popEl('p', 'gr-q-why'), done ? q.why : ''));
+  // ▶ once it gives nothing away; › once answered. Their room is kept, so nothing moves.
+  const play = grammarSpeaker(q.say, 'Hear it (P)');
+  play.disabled = !(done || kind === 'mean');
+  const next = Object.assign(popEl('button', 'tl-next'), { type: 'button', disabled: !done, title: 'Next (→)' });
+  next.setAttribute('aria-label', 'Next');
+  next.append(nextChev());
+  next.addEventListener('click', nextGrammarQuestion);
+  reveal.append(play, text, ...(kind === 'order' ? [] : [next]));
+  if (kind !== 'order') card.append(reveal);
+
+  const foot = popEl('div', kind === 'order' ? 'gr-order' : `learn-pills gr-answers${done ? ' locked' : ''}`);
+  if (kind === 'order') {
+    const pool = popEl('div', 'sp-pool');
+    pool.append(...quiz.tiles.filter((t) => !quiz.placed.includes(t)).map((t) => tileOf(t, '', () => tapGrammarTile('pool', t))));
+    const go = Object.assign(popEl('button', 'sp-next', done ? 'Next' : 'Check'), { type: 'button', disabled: !done && quiz.placed.length < quiz.tiles.length });
+    go.append(nextChev());
+    go.addEventListener('click', done ? nextGrammarQuestion : checkGrammarOrder);
+    foot.append(done ? reveal : pool, go);
+  } else {
+    foot.append(...quiz.options.map((o, i) => {
+      const right = o === q.options[0];
+      const b = Object.assign(popEl('button', `learn-pill${kind === 'word' ? ' thai-pill' : ''}${done ? (right ? ' correct' : i === quiz.picked ? ' wrong' : ' dimmed') : ''}`, o), { type: 'button', title: `${i + 1}` });
+      if (kind === 'word') b.lang = 'th';
+      b.addEventListener('click', () => answerGrammar(i));
+      return b;
+    }));
+  }
+  els.grammarQuiz.dataset.kind = kind;
+  els.grammarQuiz.replaceChildren(modes, score, card, foot);
+}
+
+// The keys: 1–4 an answer, P says it, → (or Enter off a button) the next; Explore, ← → another way.
+function handleGrammarKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
+  const page = grammarPageShown();
+  const key = e.key.toLowerCase();
+  if (page === 'explore') {
+    if (key === 'p') speak(grammarSaid().th);
+    else if (key === 'arrowleft' || key === 'arrowright') {
+      e.preventDefault();
+      const ways = Object.keys(GRAMMAR_WAYS);
+      setGrammarSay({ way: ways[(ways.indexOf(state.grammarSay.way) + (key === 'arrowright' ? 1 : -1) + ways.length) % ways.length] });
+    }
+    return;
+  }
+  const quiz = state.grammarQuiz;
+  if (page !== 'quiz' || !quiz?.q) return;
+  if (/^[1-4]$/.test(key)) answerGrammar(+key - 1);
+  else if (key === 'p' && (quiz.done || quiz.kind === 'mean')) { clearTimeout(grammarTimer); speak(quiz.q.say); }
+  else if (key === 'arrowright' || (key === 'enter' && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button')) {
+    e.preventDefault();
+    if (quiz.done) nextGrammarQuestion();
+    else checkGrammarOrder();
+  }
 }
 
 // ---------- Time (time.js; a spike, 2026-10-21: branch 2026-10-21-spike-time) ----------
@@ -14986,7 +15507,7 @@ function progressPart() {
   if (state.view === 'flashcards') return 'cards';
   if (state.view === 'alphabet' && getPreferences().alphaPage === 'write') return 'write';
   if (state.view === 'typing') return 'write'; // the script by hand, as Write (2026-12-09)
-  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && ['read', 'listen'].includes(tonePage()))) return 'quiz';
+  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && ['read', 'listen'].includes(tonePage())) || (state.view === 'grammar' && grammarPage() === 'quiz')) return 'quiz';
   if (state.view === 'reading') return 'stories';
   return 'other';
 }
@@ -15035,8 +15556,9 @@ function progressDays(n, daily = Backup.combinedDaily(loadStore())) { // this de
 // one of them is still right; one with both can't be told apart, so it's left out of the shares.
 const dayAway = (d) => [(d.aw || 0) + (d.w ? 0 : d.wa || 0), (d.awok || 0) + (d.w ? 0 : d.wa ? d.wok || 0 : 0)];
 const dayWrite = (d) => [(d.wr || 0) + (d.wa ? 0 : d.w || 0), (d.wrok || 0) + (d.wa ? 0 : d.w ? d.wok || 0 : 0)];
-const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
-const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
+// `gq`/`gqok`: Grammar's Quiz (2026-12-16).
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.gq || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.gqok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.gq || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
 const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
 // A day studied: an answer, a story read, or two minutes on anything but browsing.
 const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
@@ -16244,7 +16766,7 @@ function progressPractice() {
   const quizTime = () => { setPreferences({ timePage: 'quiz' }); goTo('time'); };
   const write = () => { setPreferences({ alphaPage: 'write' }); goTo('alphabet'); };
   const rows = [['sl', 'Listen', 'line', () => goStoryPage('listen')], ['sb', 'Build', 'line', () => goStoryPage('build')],
-    ['qt', 'Time', 'answer', quizTime], ['wr', 'Write', 'letter', write]]
+    ['qt', 'Time', 'answer', quizTime], ['gq', 'Grammar', 'answer', () => { setPreferences({ grammarPage: 'quiz' }); goTo('grammar'); }], ['wr', 'Write', 'letter', write]]
     .map(([f, name, unit, go]) => ({ f, name, unit, go, n: sum(cur, f), ok: sum(cur, `${f}ok`), n0: sum(prev, f), ok0: sum(prev, `${f}ok`) })).filter((r) => r.n);
   if (!rows.length) return null;
   const p = progressPanel('Practice, last 4 weeks', 'pg-wide');
@@ -18462,12 +18984,13 @@ function bindEvents() {
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
   els.toneDeckButton.addEventListener('click', () => toggleToneDecks());
-  els.deckButton.addEventListener('click', () => (onTones() ? null : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
+  els.deckButton.addEventListener('click', () => (onTones() ? null : onGrammar() ? toggleGrammarMenu() : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? toggleAlphaSets() : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   els.alphaSetItems.forEach((b) => b.addEventListener('click', () => alphaSetRowTapped(b)));
   buildAlphaParts();
   document.addEventListener('click', (e) => {
     if (!els.alphaSetMenu.hidden && !e.target.closest('#alpha-set-menu, #deck-button')) toggleAlphaSets(false);
     if (!els.toneDeckMenu.hidden && !e.target.closest('#tone-deck-menu, #tone-deck-button')) toggleToneDecks(false);
+    if (!els.grammarMenu.hidden && !e.target.closest('#grammar-menu, #deck-button')) toggleGrammarMenu(false);
   });
   els.addingDone.addEventListener('click', doneAdding);
   // A word or phrase list's (its id after "list:"); a story list's are on Read (storyListActions).
@@ -18525,6 +19048,7 @@ function bindEvents() {
   bindWritePad();
   // Tones: Learn | Cards | Read | Listen, and the quizzes' buttons.
   els.tonePageButtons.forEach((b) => b.addEventListener('click', () => goTonePage(b.dataset.tonePage)));
+  els.grammarPageButtons.forEach((b) => b.addEventListener('click', () => goGrammarPage(b.dataset.grammarPage)));
   setupSpeaking();
   els.tlPlay.append(speakerIcon());
   els.tlPlay.addEventListener('click', toneSpeakerPress);
@@ -18912,6 +19436,14 @@ function bindEvents() {
       }
       return;
     }
+    if (!els.grammarMenu.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        toggleGrammarMenu(false);
+        els.deckButton.focus();
+      }
+      return;
+    }
     if (!els.alphaSetMenu.hidden) {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -18983,6 +19515,10 @@ function bindEvents() {
     }
     if (state.view === 'classifiers') {
       handleClfKey(e);
+      return;
+    }
+    if (state.view === 'grammar') {
+      handleGrammarKey(e);
       return;
     }
     if (state.view === 'tones') {

@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// Checks the Grammar section's content (grammar.js): every example is a card's or a story line's, every Thai
+// said has a recording or is made of words that have one (no sentence is recorded for the section: the user's
+// call, 2026-12-16), and every question has one right answer and choices that differ. Run it after changing
+// grammar.js, or the cards and stories its examples come from.
+//   node tools/grammar_check.mjs [--sentences]   (--sentences lists what Explore can say)
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (f) => readFileSync(join(ROOT, f), 'utf8');
+const G = await import(`data:text/javascript;base64,${Buffer.from(read('grammar.js')).toString('base64')}`); // no package.json "type", as tones_check
+const { decks } = JSON.parse(read('data/decks.json'));
+const recorded = JSON.parse(read('data/audio/manifest.json')).th.files;
+const bare = (t) => t.replace(/[\s|_]/g, '');
+const known = new Map(); // a Thai sentence, spaces aside -> as it's written (and recorded)
+for (const d of decks) for (const c of d.cards) if (!known.has(bare(c.thai))) known.set(bare(c.thai), c.say || c.thai);
+for (const d of decks) for (const l of d.passage || []) if (!l.th.match(/^[^ ]+: /) && !known.has(bare(l.th))) known.set(bare(l.th), l.th.replace(/\|/g, '').replace(/_/g, ' '));
+const errors = [];
+const bad = (where, what) => errors.push(`${where}: ${what}`);
+const source = (where, th) => { const t = known.get(bare(th)); if (!t) bad(where, `not a card or story line: ${th}`); else if (!recorded[t]) bad(where, `no recording: ${t}`); };
+const sayable = (where, th) => { if (!recorded[th] && !(G.SAY[th] || []).length) bad(where, `nothing to say it with: ${th}`); };
+for (const [th, parts] of Object.entries(G.SAY)) { if (parts.join('') !== th) bad('SAY', `${th} isn't ${parts.join(' + ')}`); parts.forEach((p) => recorded[p] || bad('SAY', `no recording: ${p}`)); }
+for (const [th, en] of Object.entries(G.CARD)) if (!decks.some((d) => d.cards.some((x) => x.thai === th && x.english === en))) bad('CARD', `no card ${th}: ${en}`);
+for (const w of Object.keys(G.WORDS)) if (!recorded[w]) bad('WORDS', `no recording: ${w}`);
+let lines = 0, means = 0;
+const distinct = (where, list) => { if (new Set(list).size !== list.length) bad(where, `the same choice twice: ${list.join(' / ')}`); };
+const ids = new Set();
+for (const ch of G.CHAPTERS) {
+  if (ids.has(ch.id)) bad(ch.id, 'chapter id used twice'); ids.add(ch.id);
+  const frames = new Map(ch.frames.map((f) => [f.id, f]));
+  if (frames.size !== ch.frames.length) bad(ch.id, 'frame id used twice');
+  distinct(`${ch.id} frames`, ch.frames.map((f) => f.pat)); distinct(`${ch.id} asks`, ch.frames.map((f) => f.ask));
+  const points = new Set([...frames.keys(), ...ch.sections.map((s) => s.id)]);
+  for (const f of ch.frames) {
+    source(`${ch.id}/${f.id}`, f.ex);
+    if (!decks.some((d) => d.cards.some((x) => bare(x.thai) === bare(f.ex)))) bad(`${ch.id}/${f.id}`, `its example isn't a card: ${f.ex}`);
+    if (f.mix.length !== 2 || f.mix.includes(f.id)) bad(`${ch.id}/${f.id}`, 'mix needs two other frames');
+    f.mix.forEach((m) => frames.has(m) || bad(`${ch.id}/${f.id}`, `no frame ${m}`));
+    if (!ch.sections.some((s) => s.frames?.includes(f.id))) bad(`${ch.id}/${f.id}`, 'in no section');
+  }
+  for (const s of ch.sections) {
+    const at = `${ch.id}/${s.id}`;
+    (s.ex || []).forEach((t) => { source(at, t); if (s.mark && !s.mark.some((m) => bare(t).includes(m))) bad(at, `nothing marked in ${t}`); });
+    if (s.explore && (!G.WAYS[s.explore[0]] || !G.MOODS.some(([m]) => m === s.explore[1]))) bad(at, `nothing in Explore at ${s.explore}`);
+    (s.frames || []).forEach((f) => frames.has(f) || bad(at, `no frame ${f}`));
+    (s.pair || []).forEach(([t]) => sayable(at, t));
+    // The Thai in the text plays on a tap (noteText).
+    for (const t of [...(s.text || []), ...(s.tips || []).map((x) => x[1])]) for (const run of t.match(/[฀-๿]+/g) || []) sayable(`${at} text`, run);
+  }
+  for (const [th, point, gap, wrong, why, o = {}] of ch.lines) {
+    const at = `${ch.id} line ${th}`; lines += 1;
+    source(at, th);
+    if (!points.has(point)) bad(at, `no point ${point}`);
+    const tiles = th.split('|');
+    if (gap !== null) { if (tiles.filter((t) => t === gap).length !== 1) bad(at, `${gap} isn't one tile`); if (wrong.length !== 3) bad(at, 'needs three wrong answers'); distinct(at, [gap, ...wrong]); }
+    for (const alt of o.alts || []) if ([...alt.split('|')].sort().join() !== [...tiles].sort().join()) bad(at, `not the same tiles: ${alt}`);
+    if (!why) bad(at, 'no why');
+    if (gap === null && o.order === false) bad(at, 'used by nothing');
+    if (o.order !== false && tiles.length < 3) bad(at, 'too short to put in order');
+  }
+  for (const [th, tl, right, wrong, point, why] of ch.means) {
+    const at = `${ch.id} meaning ${th}`; means += 1;
+    sayable(at, th); if (!tl || !why) bad(at, 'no transliteration or why');
+    if (!frames.has(point)) bad(at, `no frame ${point}`); if (wrong.length !== 3) bad(at, 'needs three wrong answers'); distinct(at, [right, ...wrong]);
+  }
+}
+let said = 0;
+for (const way of Object.keys(G.WAYS)) for (const [mood] of G.MOODS) for (let w = 0; w < G.WHO.length; w++) for (let a = 0; a < G.ACTS.length; a++) {
+  if (mood === 'ask' && !w) continue;
+  const s = G.sentence(way, mood, w, a); said += 1;
+  if (/undefined/.test(JSON.stringify(s)) || !s.parts.every((p) => p.gloss && p.tl)) bad('Explore', `${way} ${mood}: ${JSON.stringify(s)}`);
+  if (process.argv.includes('--sentences')) console.log(`${s.parts.map((p) => p.th).join(' ')} = ${s.en}`);
+}
+console.log(`${G.CHAPTERS.length} chapters, ${G.CHAPTERS.reduce((n, c) => n + c.frames.length, 0)} frames, ${lines} lines, ${means} meanings, ${said} sentences in Explore`);
+if (errors.length) { console.error(`${errors.length} problems:\n  ${errors.join('\n  ')}`); process.exit(1); }
+console.log('All fine.');

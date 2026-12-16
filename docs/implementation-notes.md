@@ -12442,3 +12442,51 @@ then "Read doesn't need to say the answer".
   an answer now: ▶, P or a tap does.
 - Headless (tone_autonext_probe.py): on, a right answer moves on after the pause and a wrong one waits,
   on Read and on Listen; ▶ pressed in the pause holds it; off, both wait; no sound on any answer.
+
+## Grammar: a section of its own, its first two chapters (2026-12-16)
+
+The user: "I think next we should add a grammar section. It should cover all aspects of Thai grammar. It should
+have learning info copied from topics, maybe with cleanup/reorg. It should also have learning / memory aids /
+quizes." A mock-up first, then the user's calls on it: the joined voice is fine but "didn't have enough space
+between words"; "Let's try not to record full sentences please"; "Let's see how cards feels once built"; "keep
+the old topics for now, we can clean up later"; the chapters are ours to choose.
+
+- **Where:** More → Grammar (`data-view="grammar"`), Learn | Explore | Cards | Quiz (`prefs.grammarPage`), the
+  chapter on the topic button (`prefs.grammarChapter`, `toggleGrammarMenu`), hidden on Explore, which is one
+  sentence for the whole section. Built as Tones is; Cards is the Flashcards page with `section: 'grammar'`.
+- **Content:** `grammar.js` (no page code). A chapter has frames (a pattern: "ยังไม่ได้ + verb"), sections,
+  `lines` and `means`. Examples are found by their Thai among the cards and story lines, so their recording and
+  English are kept in one place (`CARD` picks between two cards with the same Thai). Some Thai in it is nobody's
+  card (`SAY`, Explore's sentences): said from its words' clips. `tools/grammar_check.mjs` checks all of it:
+  run it after changing grammar.js, or a card or story line it uses.
+- **Nothing recorded for it.** Explore's 216 sentences, the Meaning questions and the Thai in the text play from
+  words' clips, joined with 0.16 s between (`WORD_GAP`, `phraseGaps`; about 0.23 s of quiet measured, the
+  mock-up's and a date's being 0.06 and about 0.13). Dates and counted phrases keep theirs.
+- **Learn:** numbered sections (`buildLesson`), opening on a table of the chapter's patterns, a row opening its
+  section. An example's ▶ says it; its words open the card's dialog, or the story the line is from. "Try it in
+  Explore" opens the sentence the section is about. Two kinds of tip: Remember, and An English habit to drop.
+- **Explore:** who, verb, thing; Say it | Say no | Ask; nine ways (in general, right now … want to). The verb
+  never changes, which is the point. A change says the sentence, as Time's Explore does. Ask never asks with ฉัน.
+- **Cards:** a card a pattern: the English on the front, the pattern on the back with an example, which is
+  what's said. Browse | Recognition | Recall, one way. Recognition's wrong answers are the patterns it's mistaken
+  for (`mix`). Keys are `abc:gr-no:yet` (the frame's id, not its wording), so backups carry them as they do the
+  Alphabet's; changing an id needs a migration. Recall learnt to show a card's `front` (Tones' decks have no
+  Recall, so it never had to).
+- **Quiz:** Which word | Put in order | Meaning (`prefs.grammarQuizKind`). Every answer says why. A miss comes
+  back three questions on. A right answer moves on after Cards' pause and a press in the card holds it; a
+  wrong one waits for ›. Put in order takes other right orders (`alts`: a time word first or last), says its
+  line once it's right, and waits. Answers count in the day's log as `gq`/`gqok` (the streak, the week's totals, and a
+  Grammar row under Progress → Practice): a day's counters merge by themselves, so no backup change.
+- **Colour:** only the accent marks grammar words. Green and red are right and wrong, and the tones have the rest.
+- **Chapters planned (15), these two built:** Sentence building; Saying no ✓; Asking questions (and question
+  words as any and no one: อะไรก็ได้, ไม่มีใคร); Past, present and future ✓; Can, must, want; Describing things (and amounts:
+  ทุก, แต่ละ, บาง, ทั้ง); Comparing; I, you and they; Whose and which one (ของ, นี้, ที่); Where and when; Verbs in a row (ไป, มา,
+  ให้, ไว้); Joining sentences; Passive and causing (ถูก, โดน, ทำให้); Polite and softening words; Saying it well (ๆ, short
+  forms). The menu lists only what's built.
+- **Not yet:** Home's panel and Try next, a way in from a word's dialog, the old Grammar topics' clean-up.
+- Fixed while collecting examples: "I don't shave for three days" (rs-forgot-toothpaste) is "I haven't shaved";
+  อาจ's note had อาจจะฝนตก, now ตอนบ่ายอาจจะมีฝนตก, which a story already has recorded.
+- Probes (learnthai-shots-out): grammar_probe.py (every page and every question at a size, theme and text size),
+  grammar_dialogs_probe.py (each way out, leaving and coming back, the quizzes' moving on), grammar_gap_probe.py.
+  At 390x664, 390x844 and 1280x800 nothing moves between a question and its answer and Explore and Quiz fit
+  (one Put in order line scrolls 2 px at 664 after a wrong Check). At the largest text a long question scrolls.

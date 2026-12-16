@@ -93,6 +93,9 @@ mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings ar
   file the service worker's update check reads. tools/hooks/pre-push refuses a push whose
   `version.json` doesn't match its files. Never commit with `--no-verify`; if one slips through,
   commit again normally.
+- **Grammar** (2026-12-16): its content is `grammar.js`, which uses cards' and story lines' Thai as examples.
+  Run `node tools/grammar_check.mjs` after changing it, or a card or story line it uses. No sentences are recorded
+  for it (the user's call): they're said from words' clips.
 - **Handwriting model** (Write → From memory): `tools/train_writing.py` builds
   `data/write-model.bin` from Burapha-TH, which lives outside the repo
   (~/Development/datasets/burapha-th). Its terms are research and education use, not commercial,

@@ -1750,22 +1750,22 @@ body { display: flex; flex-direction: column; }
    Alphabet's Letters | Cards: beside the topic button, each page an icon with its name under it at
    the tab bar's 12.5px (the user's calls, 2026-10-14, after trying labelled buttons in a row of
    their own: the icons save that row, and the names keep them explicit). */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-icon { display: block; width: 20px; height: 20px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-icon { display: block; width: 20px; height: 20px; }
 .seg-glyph { font-size: 19px; font-weight: 600; line-height: 20px; text-align: center; } /* the Dictionary's ก and A */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
 .clf-switch { display: none; }
 .typing-switch { display: none; }
 .stage[data-view="typing"] .typing-switch { display: inline-flex; } /* Typing's Type | Keys (2026-12-10) */
 .stage:is([data-view="classifiers"], [data-section="classifiers"]) .clf-switch { display: inline-flex; } /* Classifiers' List | Flashcards | Quiz (2026-11-29), its Flashcards the Flashcards page */
 .study-switch { display: none; }
-.stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"]):not([data-section="alphabet"], [data-section="classifiers"], [data-section="tones"]) .study-switch { display: inline-flex; }
+.stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"]):not([data-section="alphabet"], [data-section="classifiers"], [data-section="tones"], [data-section="grammar"]) .study-switch { display: inline-flex; }
 .alpha-switch { display: none; }
 .stage[data-view="alphabet"] .alpha-switch,
 .stage[data-section="alphabet"] .alpha-switch { display: inline-flex; }
 /* Stories has its own switch, Read | Listen | Build (2026-12-01, the user's call), not Words' (it was Read
    only from 2026-11-22; for a few hours Read | List | Cards). */
-.stage[data-kind="stories"]:not([data-section="alphabet"], [data-section="classifiers"], [data-section="tones"]) .study-switch { display: none; }
+.stage[data-kind="stories"]:not([data-section="alphabet"], [data-section="classifiers"], [data-section="tones"], [data-section="grammar"]) .study-switch { display: none; }
 .story-switch { display: none; }
 .stage[data-view="reading"] .story-switch { display: inline-flex; }
 /* On a wider screen (the user's call, 2026-10-18: "they look terrible and make the app jump around"):
@@ -1780,11 +1780,11 @@ body { display: flex; flex-direction: column; }
      space", the user, 2026-10-18). Every page but Home has a switch. */
   .stage:not([data-view="home"]) { padding-top: 16px; }
   .deck-picker-bar, .dict-top { position: relative; padding-top: 60px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { position: absolute; top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-btn[aria-checked="true"] { font-weight: inherit; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-icon { width: 18px; height: 18px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch, .time-kind) .seg-label { font-size: 16px; line-height: 1; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch) { position: absolute; top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-btn[aria-checked="true"] { font-weight: inherit; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-icon { width: 18px; height: 18px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch, .time-page-switch, .time-kind) .seg-label { font-size: 16px; line-height: 1; }
   .dict-switch .seg-glyph { font-size: 17px; line-height: 18px; }
 }
 .stage[data-view="alphabet"] .card-wrap,
@@ -2934,6 +2934,106 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-next { flex: none; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); cursor: pointer; }
 .tl-next .sp-next-chev { margin: 0; font-size: 34px; font-weight: 600; line-height: 1; transform: translateY(-2px); }
 .tl-next:disabled { visibility: hidden; }
+
+/* ---------- Grammar (renderGrammar, 2026-12-16) ---------- */
+/* Only the accent picks out grammar words: green and red are right and wrong, the tones have the rest. */
+.grammar-switch { display: none; }
+.stage:is([data-view="grammar"], [data-section="grammar"]) .grammar-switch { display: inline-flex; }
+.stage[data-view="grammar"] .card-wrap,
+.stage[data-view="grammar"] .flashcards-only,
+.stage[data-view="grammar"] .wordlist-only,
+.stage:not([data-view="grammar"]) .grammar-only {
+  display: none !important;
+}
+.stage[data-view="grammar"][data-grammar-page="explore"] .deck-button { display: none; } /* one sentence, no chapter */
+.stage[data-section="grammar"] .segmented.flashcards-only[aria-label="Card direction"] { display: none !important; }
+.stage[data-section="grammar"] .segmented[aria-label="Card order"] .seg-btn[data-order="type"] { display: none; } /* Browse | Recognition | Recall */
+.grammar-menu .alpha-set-text { padding-left: 0 !important; }
+.grammar { max-width: var(--page-width); margin: 0 auto; }
+.grammar-learn[hidden], .grammar-explore[hidden], .grammar-quiz[hidden] { display: none; }
+/* A pattern: its Thai a block in the accent, the rest a dashed slot. */
+.gr-pat { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.gr-word { padding: 0 8px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-size: calc(20px * var(--fs, 1)); line-height: 1.6; }
+.gr-slot { padding: 3px 9px; border: 1px dashed var(--control-border); border-radius: 8px; color: var(--ink); font-size: calc(15px * var(--fs, 1)); line-height: 1.5; }
+/* Learn */
+.gr-map { display: flex; flex-direction: column; margin-top: 10px; }
+.gr-map-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; width: 100%; min-height: 48px; padding: 6px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.gr-map-en { font-size: calc(16px * var(--fs, 1)); }
+.gr-map .gr-word { font-size: calc(18px * var(--fs, 1)); }
+.gr-frame { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; padding: 10px 12px; background: var(--panel-2); border-radius: 12px; }
+.gr-frame + .gr-frame { margin-top: 8px; }
+.gr-frame-en { color: var(--ink); font-size: calc(16px * var(--fs, 1)); }
+.gr-exs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.gr-ex { display: flex; align-items: center; gap: 8px; padding-right: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.gr-ex-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 8px 0 8px 12px; background: none; border: 0; border-radius: 12px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.gr-ex-th { font-size: calc(22px * var(--fs, 1)); line-height: 1.5; }
+.gr-ex-th b { color: var(--accent); font-weight: inherit; }
+.gr-ex-tr { color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-style: italic; }
+.gr-ex-en { font-size: calc(16px * var(--fs, 1)); line-height: 1.4; }
+.gr-play { flex: none; width: 48px; height: 48px; }
+.gr-tip { margin-top: 14px; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); }
+.gr-tip b { font-size: calc(15px * var(--fs, 1)); color: var(--accent); }
+.gr-tip p { margin: 2px 0 0; font-size: calc(16px * var(--fs, 1)); line-height: 1.5; }
+.gr-tip.habit { border-left-style: dashed; border-color: var(--ink); } /* a habit to drop: not red, which is a wrong answer */
+.gr-tip.habit b { color: var(--ink); }
+/* Explore: the sentence in its tiles (who and the verb change on a tap), how it's said, why; under it what to
+   do with it and when. The tiles' room is two rows', so a longer sentence doesn't move the page. */
+.grammar-explore { display: flex; flex-direction: column; gap: 14px; }
+.gr-say { display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; padding: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+.gr-tiles { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; min-height: 136px; }
+.gr-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 62px; padding: 2px 9px; background: var(--panel-2); border: 1px solid transparent; border-radius: 10px; color: var(--ink); font: inherit; line-height: 1.3; }
+.gr-tile-th { font-size: min(calc(24px * var(--fs, 1)), 26px); line-height: 1.5; } /* six to a sentence: at the largest text they took three rows */
+.gr-tile-en { color: var(--muted); font-size: calc(13px * var(--fs, 1)); line-height: 1.2; }
+.gr-tile-en i { margin-left: 3px; font-style: normal; }
+button.gr-tile { border-color: var(--control-border); cursor: pointer; }
+.gr-tile-word { background: none; border-color: var(--accent); }
+.gr-tile-word .gr-tile-th { color: var(--accent); }
+.gr-said { display: flex; align-items: center; gap: 12px; min-height: calc(66px * var(--fs, 1)); }
+.gr-said-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gr-said-tr { color: var(--accent); font-size: calc(16px * var(--fs, 1)); font-style: italic; line-height: 1.35; }
+.gr-said-en { font-size: calc(19px * var(--fs, 1)); line-height: 1.3; }
+.gr-said .gr-play { width: 60px; height: 60px; }
+.gr-why { margin: 0; min-height: calc(15px * 1.45 * 2 * var(--fs, 1)); color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.45; }
+.gr-moods { display: flex; align-self: center; width: 100%; max-width: 420px; }
+.gr-moods .seg-btn { flex: 1 1 0; min-height: 44px; font-size: calc(16px * var(--fs, 1)); }
+.gr-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gr-way { min-height: 46px; padding: 4px 6px; background: var(--control); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; font-size: calc(16px * var(--fs, 1)); line-height: 1.2; cursor: pointer; }
+.gr-way[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+/* Cards: the back leads with the pattern, the answer, then its example, how it's said and what it means. */
+.card.grammar-fact .back .face-body { display: flex; flex-direction: column; align-items: center; }
+.card.grammar-fact .back .face-body::before { order: -2; } /* the room over the lines (.face-body::before) stays over them */
+.card.grammar-fact .back .english:not(.back-script) { order: -1; margin: 0 0 4px; color: var(--accent); font-size: calc(clamp(24px, 2.6vw, 34px) * var(--fs, 1)); line-height: 1.4; }
+.card.grammar-fact .back .face-body > .back-script { margin: 0; font-size: calc(clamp(30px, 3.6vw, 46px) * var(--fs, 1)); line-height: 1.45; }
+.card.grammar-fact .back .translit { margin: 0; color: var(--muted); font-size: calc(clamp(17px, 1.8vw, 23px) * var(--fs, 1)); line-height: 1.4; }
+.card.grammar-fact .back .note { margin: 4px 0 0; color: var(--ink); font-size: calc(clamp(17px, 1.8vw, 23px) * var(--fs, 1)); line-height: 1.35; }
+/* Quiz: the kinds, a line that asks and then says how it went, the card, the answers (as Tones' quizzes). */
+.grammar-quiz { display: flex; flex-direction: column; gap: 12px; }
+.gr-score { color: var(--ink); font-size: calc(16px * var(--fs, 1)); line-height: 1.4; }
+.gr-score.good { color: var(--good); font-weight: 600; }
+.gr-score.bad { color: var(--again); font-weight: 600; }
+.gr-q { min-height: max(260px, 36vh); padding: 14px; }
+.gr-q-mid { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.gr-q-th { font-size: calc(32px * var(--fs, 1)); line-height: 1.55; text-wrap: balance; }
+.gr-q-en { font-size: calc(19px * var(--fs, 1)); line-height: 1.4; text-wrap: balance; }
+.gr-q .gr-slots { align-content: center; align-self: stretch; min-height: calc(108px + (var(--fs, 1) - 1) * 60px); } /* two rows of tiles */
+.gr-q-msg { min-height: calc(15px * 1.4 * var(--fs, 1)); color: var(--muted); }
+.grammar-quiz .sp-tile:disabled { opacity: 1; }
+.gr-q-reveal { display: flex; align-items: center; gap: 8px; width: 100%; min-height: calc(92px * var(--fs, 1)); }
+.gr-q-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.gr-q-tr { color: var(--accent); font-size: calc(16px * var(--fs, 1)); font-style: italic; line-height: 1.35; }
+.gr-q-why { font-size: calc(15px * var(--fs, 1)); line-height: 1.4; }
+.gr-q .gr-play { width: 56px; height: 56px; }
+.gr-q .gr-play:disabled { visibility: hidden; }
+.gr-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; max-width: none; gap: 8px; }
+.gr-answers .learn-pill { position: relative; min-height: 68px; padding: 6px 12px; font-size: calc(17px * var(--fs, 1)); line-height: 1.25; }
+.gr-answers .learn-pill.thai-pill { font-size: calc(26px * var(--fs, 1)); line-height: 1.5; }
+.gr-answers .learn-pill:is(.correct, .wrong)::after { position: absolute; top: 4px; right: 7px; font-size: 13px; font-weight: 700; line-height: 1; } /* not by colour alone */
+.gr-answers .learn-pill.correct::after { content: "✓"; }
+.gr-answers .learn-pill.wrong::after { content: "✗"; }
+.gr-answers .learn-pill.dimmed { opacity: .6; } /* still to be read, beside why */
+.gr-order { display: flex; flex-direction: column; gap: 8px; }
+.gr-order > :is(.sp-pool, .gr-q-reveal) { min-height: calc(100px + (var(--fs, 1) - 1) * 60px); align-content: center; text-align: center; }
+.gr-order .gr-play:disabled { visibility: hidden; }
 
 /* ---------- Classifiers (renderClf, 2026-11-29) ---------- */
 .stage[data-view="classifiers"] .card-wrap,

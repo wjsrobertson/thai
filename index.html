@@ -120,6 +120,8 @@
       <!-- Tones (2026-12-14, the user's call: "a dedicated tones section", in More after the Alphabet; it was
            the Alphabet's third set). Its icon a rising pitch curve on a line. -->
       <button type="button" class="more-item" role="menuitem" data-view="tones"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8" /></svg><span class="more-label">Tones</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <!-- Grammar (2026-12-16, the user: "next we should add a grammar section"). -->
+      <button type="button" class="more-item" role="menuitem" data-view="grammar"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h6v7H3zM15 8.5h6v7h-6zM9 12h6" /></svg><span class="more-label">Grammar</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
@@ -356,6 +358,14 @@
              day: "please make speak a non-dev feature (always on)". -->
         <button type="button" role="radio" class="seg-btn" data-tone-page="speak" aria-checked="false" aria-label="Speak" title="Say a word, your pitch over its tone's"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg><span class="seg-label">Speak</span></button>
       </div>
+      <!-- Grammar's four pages (2026-12-16; renderGrammar): the chapter's lesson; one sentence to change a tap at a
+           time; the chapter's patterns as cards (the Flashcards page, section 'grammar'); and its quizzes. -->
+      <div class="segmented grammar-switch" role="radiogroup" aria-label="Grammar page">
+        <button type="button" role="radio" class="seg-btn" data-grammar-page="learn" aria-checked="true" aria-label="Learn" title="The chapter, a pattern at a time"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
+        <button type="button" role="radio" class="seg-btn" data-grammar-page="explore" aria-checked="false" aria-label="Explore" title="Change a sentence and see what moves"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg><span class="seg-label">Explore</span></button>
+        <button type="button" role="radio" class="seg-btn" data-grammar-page="cards" aria-checked="false" aria-label="Cards" title="Cards: which pattern says it"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button>
+        <button type="button" role="radio" class="seg-btn" data-grammar-page="quiz" aria-checked="false" aria-label="Quiz" title="Which word, put in order, meaning"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
+      </div>
       <!-- Stories' three pages (2026-12-01, the user's call: "'Read | Listen | Build' … in the same place as
            'List | Flashcards'"): its list of stories, then hearing and building their lines
            (renderStoryPractice). -->
@@ -383,6 +393,8 @@
         <span class="deck-button-label" id="deck-button-label">Choose a topic</span>
         <span class="deck-button-chevron" aria-hidden="true">▾</span>
       </button>
+      <!-- Grammar's chapters, the same way (toggleGrammarMenu, 2026-12-16). -->
+      <div class="alpha-set-menu grammar-menu" id="grammar-menu" role="menu" aria-label="Grammar chapters" hidden></div>
       <!-- The Alphabet's sets (2026-10-14, the user's call: at the top, as the topic picker is elsewhere):
            on its pages the topic button opens this (toggleAlphaSets). -->
       <div class="alpha-set-menu" id="alpha-set-menu" role="menu" aria-label="Alphabet sets" hidden>
@@ -1306,6 +1318,12 @@
          five tones, the marks (Symbols has them too) and the chart, as the Alphabet's Tones page was, with
          what the Thai Script topics teach about them on the page too (no links out: the user's call). Cards is the Flashcards page with its cards (section 'tones'). Read and
          Listen are quizzes in one frame (#tones-quiz): a word's tone from its spelling, and by ear. -->
+    <!-- Grammar (renderGrammar, 2026-12-16): each page's parts are drawn by app.js from grammar.js. -->
+    <section class="grammar grammar-only" id="grammar-section" hidden>
+      <div class="grammar-learn" id="grammar-learn"></div>
+      <div class="grammar-explore" id="grammar-explore" hidden></div>
+      <div class="grammar-quiz" id="grammar-quiz" hidden></div>
+    </section>
     <section class="tones-page tones-only" id="tones-section" hidden>
       <div class="tones-learn" id="tones-learn">
         <div class="alpha-tones" id="alpha-tones"></div> <!-- renderTonesPage: the lesson, all on the page -->

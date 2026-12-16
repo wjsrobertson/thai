@@ -444,9 +444,9 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
    can go underneath"; Tones' five icons beside its name were cramped). The topic button is the row
    under it (.topic-row), which scrolls away; Tones has no topic, so no such row, and no title: where
    you are shows in the tab bar. Till then the button took what the switch left beside it. */
-.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { flex: 1 1 auto; }
+.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch) { flex: 1 1 auto; }
 .dict-switch .seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 6px; }
-.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 6px; }
+.deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .grammar-switch) .seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 6px; }
 .topic-row { display: flex; position: relative; margin-bottom: 12px; } /* relative: the Alphabet's sets menu is placed in it (toggleAlphaSets) */
 .topic-row .deck-button { min-height: 48px; } /* as tall as Tones' deck button (.tone-deck-button), the same row there */
 .stage:is([data-view="tones"], [data-section="tones"]) .topic-row { display: none; }
@@ -682,6 +682,31 @@ html.modal-open body { overflow: clip; }
   .date-day { height: 32px; }
   .date-explore .time-th { font-size: calc(26px * var(--fs, 1)); }
 }
+/* Grammar's Explore and Quiz fill the screen as Time's (2026-12-16): the sentence or the question takes the
+   height between, what you tap at the foot. Learn is a page that scrolls. */
+.stage[data-view="grammar"]:is([data-grammar-page="explore"], [data-grammar-page="quiz"]) { display: flex; flex-direction: column; padding-bottom: 18px; }
+.stage[data-view="grammar"]:is([data-grammar-page="explore"], [data-grammar-page="quiz"]) .grammar { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
+.grammar-explore:not([hidden]), .grammar-quiz:not([hidden]), .gr-say, .gr-q { flex: 1 0 auto; }
+.stage[data-view="grammar"][data-grammar-page="explore"] .topic-row { display: none; }
+.grammar-explore { gap: 12px; }
+.grammar-quiz { gap: 8px; }
+.gr-q { min-height: 0; padding: 8px 12px; }
+.gr-play .speaker-icon { width: 30px; height: 30px; }
+.grammar-learn .lesson-head { scroll-margin-top: 0; } /* html's scroll-padding is the pinned switch's height already */
+@media (max-height: 700px) {
+  .gr-say { padding: 8px 12px; gap: 2px; }
+  .grammar-explore { gap: 10px; }
+  .gr-ways { gap: 6px; }
+  .gr-way { min-height: 44px; }
+  .gr-q-reveal { min-height: calc(80px * var(--fs, 1)); }
+  .gr-q-mid { gap: 4px; }
+  .gr-q-en { font-size: calc(17px * var(--fs, 1)); }
+  .gr-q .gr-slots { min-height: calc(104px + (var(--fs, 1) - 1) * 60px); }
+  .gr-order > :is(.sp-pool, .gr-q-reveal) { min-height: calc(96px + (var(--fs, 1) - 1) * 60px); }
+  .gr-q-th { font-size: calc(28px * var(--fs, 1)); }
+  .gr-answers .learn-pill { min-height: 60px; }
+}
+
 /* Classifiers' Quiz fills the screen as Time's (2026-11-29, the user's call: it "doesn't fit the page
    nicely like other sections"; its card and answers stopped half way down, the rest empty): the page a
    column down to the tab bar, the answers at its foot (18 over the bar, as Cards' and Time's), the
