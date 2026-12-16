@@ -12555,3 +12555,28 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   390x844 and 1280x800): all fit, but for the 2 px Put in order line noted above; the menu's last chapter can be
   reached and tapped. At 390x664 with the largest text the card backs fit, and the Quiz scrolls in every chapter (a few
   px, up to about 80).
+
+## Settings → Menu: Beginner, Experienced or Custom (2026-12-16)
+
+The user: "a feature for users to customise the menu layout. It should handle phone and desktop simultaneously, but
+geared to phone ... choose a beginner, experienced or custom menu layout. Custom should let them change the section
+menu buttons to whatever order they like... although More... should always be there."
+
+- **One order of the twelve sections:** the first four on the bar, the rest in More's list in that order. More is
+  always the bar's last, Settings the list's. A wider screen has Home in the corner and Settings as ⚙, so it passes
+  over Home and its bar takes the next section.
+- **Experienced** is the menu as it was (Words, Phrases, Stories, Vocab) and the default, so nobody's changed.
+  **Beginner** is Alphabet, Tones, Words, Phrases; More: Home, Stories, Vocab, Grammar, Classifiers, Time, Typing,
+  Dictionary. What's in it was ours to pick.
+- **Custom** starts from the menu in use and keeps its order while another is chosen. Its list has ▲ ▼ and a handle
+  to drag by on each row (`dragMenuRow`: pointer events, the page scrolling near its edges), with a strip where More
+  starts. Changes save and show at once; a phone's bar is in view under Settings.
+- **How:** index.html's `MENU`, a script under More's list, so the bar is right when first drawn. It makes every
+  section a tab and a row and leaves one of each out of a layout (`.no-phone`, `.no-desk`). app.js calls it again on a
+  change (`applyMenu`). A new section goes in both its orders.
+- **Saved** as `settings.menu` and `settings.menuOrder`. A section this version doesn't know is passed over and kept;
+  one the saved order lacks goes last. No backup change: they're in `settings`, so each device has its own.
+- The bar's tabs are even unless a name needs more (Classifiers at the largest text).
+- Headless (learnthai-shots-out/menu_probe.py): 390x664 at Medium and Largest, 1280x800, and 601 to 1000 wide with the
+  four longest names: nothing cut, ⚙ on screen. Arrows, drags by touch and mouse (up past the top too), a reload, the
+  lit tab, and narrowing with Settings open.

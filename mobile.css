@@ -42,7 +42,7 @@ body { padding-top: env(safe-area-inset-top, 0px); }
   right: 0;
   bottom: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(max-content, 1fr)); /* even, but Classifiers or Dictionary has its width (Settings → Menu) */
   gap: 0;
   padding: 4px max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
   background: var(--panel);
@@ -57,7 +57,7 @@ body { padding-top: env(safe-area-inset-top, 0px); }
   justify-content: center;
   gap: 3px;
   height: calc(var(--tabbar-h) - 5px);
-  padding: 0;
+  padding: 0 4px; /* between two long names */
   /* With the text size, as far as the widest label fits a tab (2026-12-04, the user: "do we have
      enough space to make the menu text the same size?" as Settings): 12.5px at Normal, 16px at
      Largest (Settings' is 20.8, which no five-tab bar holds); Vocabulary became Vocab for it, as it
@@ -437,7 +437,7 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
 /* Home and Settings are in More, the bar's last tab, lit while either shows (the user's call,
    2026-10-22: Alphabet, Words, Dictionary, Time, More; Time and Settings were in it from 2026-10-21,
    Home on the bar). Not lit on Home when the app opens, only on coming back to it (markMore). */
-.tab-home, .tab-settings { display: none; } /* Vocabulary was in More 2026-11-14 to 2026-11-27, when it took Alphabet's place on the bar (the user's call) */
+.tab-settings, .tab.no-phone, .more-item.no-phone { display: none; } /* .no-phone: index.html's MENU. Vocabulary was in More 2026-11-14 to 2026-11-27, when it took Alphabet's place on the bar (the user's call) */
 
 /* Each section's page switch has the pinned row to itself, across the screen, its pages sharing it evenly
    (2026-12-16, the user: "let the submenu ... take up the full width of the screen ... the topic selector

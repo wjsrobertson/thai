@@ -265,7 +265,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
    Words as a tab, and ⚙. */
 /* On a wider screen each tab has its icon, small, left of its name (2026-10-12, the user's request). */
 .tab { display: inline-flex; align-items: center; gap: 7px; }
-.tab-home, .tab-settings { display: none; } /* after .tab, which would show them */
+.tab-settings { display: none; } /* after .tab, which would show it */
 .tab-svg { width: 18px; height: 18px; flex: none; }
 /* Under 900px wide (a tablet in a split view, a small window), they'd push ⚙ off the screen (700px
    till 2026-11-22, when Phrases, Stories and More made six tabs); under 760px the tabs and the bar are
@@ -287,7 +287,8 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .tab:hover { color: var(--ink); }
 /* More on a wider screen (2026-11-22, when Dictionary and Time went into it): a list under its tab
    (openMore places it), over the page undimmed; a click anywhere else closes it. Lit as a tab is
-   while one of its pages shows. Not the phone's Home, Vocabulary and Settings rows (.more-phone). */
+   while one of its pages shows. A section on the bar isn't in it, nor are Home and Settings, which are
+   elsewhere here (.no-desk: index.html's MENU). */
 @media (min-width: 601px) {
   .tab-more .dots { stroke-width: 3; }
   .tab-more.current, .tab-more[aria-expanded="true"] { background: var(--panel-2); color: var(--ink); }
@@ -320,7 +321,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
     text-align: left;
   }
   .more-item:hover { background: var(--panel-2); }
-  .more-item.more-phone { display: none; }
+  .tab.no-desk, .more-item.no-desk { display: none; }
   .more-svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
   .more-label { flex: 1; }
   .more-chevron { display: none; }
@@ -3654,6 +3655,27 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .setup-choice[role="checkbox"][aria-checked="true"] .setup-choice-mark { box-shadow: none; }
 .setup-choice[role="checkbox"][aria-checked="true"] .setup-choice-mark::after { content: "✓"; color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1; }
 /* Settings → Display → Topics: a box a group, under its row. */
+/* Settings → Menu (2026-12-16): the choices as the setup's, then Custom's sections, a row each with ▲ ▼ and
+   a handle to drag it by (both, as not everyone can drag: WCAG 2.5.7), and a strip where More starts. */
+.menu-choices { margin: 4px 0 16px; }
+.menu-note { margin: 0 4px 8px; }
+.menu-strip { margin: 0; padding: 8px 16px; background: var(--panel-2); color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-weight: 600; }
+.menu-strip:first-child { border-radius: 11px 11px 0 0; }
+.menu-row { display: flex; align-items: center; min-height: 52px; padding: 0 4px 0 16px; background: var(--panel); color: var(--ink); font-size: calc(16px * var(--fs, 1)); }
+.menu-row:last-child { border-radius: 0 0 11px 11px; }
+.menu-row + .menu-row { border-top: 1px solid var(--border); }
+.menu-row .page-icon { flex: none; width: 22px; height: 22px; }
+.menu-row-name { flex: 1 1 auto; min-width: 0; margin-left: 12px; }
+.menu-row[hidden] { display: none; }
+.menu-row :is(button, .menu-grip) { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--muted); }
+.menu-row button:disabled { opacity: .35; }
+.menu-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) { .menu-row button:hover:not(:disabled) { color: var(--accent); } }
+.menu-row .menu-grip { cursor: grab; touch-action: none; }
+.menu-row.dragging { position: relative; z-index: 2; border-radius: 10px; box-shadow: var(--shadow), 0 0 0 1px var(--accent); }
+.menu-row.dragging .menu-grip { color: var(--accent); cursor: grabbing; }
+#menu-custom { position: relative; } /* .menu-said's: placed by the panel, it made the whole panel scroll */
+.menu-said { position: absolute; bottom: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .topic-boxes { display: flex; flex-direction: column; gap: 2px; padding: 0 0 12px; }
 .topic-box { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); font-size: calc(15px * var(--fs, 1)); cursor: pointer; }
 .topic-box input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
@@ -4392,6 +4414,8 @@ html.dialog-kb .modal.confirm-modal {
   .tw.on, .rw.on, .time-cell.on, .setup-choice[aria-checked="true"], .more-item[aria-current="page"], .setup-tab[aria-current="step"] .setup-tab-n
 ) { background: var(--eink-on); border-color: var(--eink-on); color: var(--eink-on-ink); }
 :root[data-theme="eink"] :is(.tab[aria-selected="true"], .more-item[aria-current="page"], .alpha-part[aria-checked="true"]) * { color: inherit; }
+:root[data-theme="eink"] .setup-choice[aria-checked="true"] .setup-choice-help { color: inherit; } /* grey on black till 2026-12-16 */
+:root[data-theme="eink"] .menu-row.dragging { outline: 3px solid var(--ink); outline-offset: -3px; }
 :root[data-theme="eink"] .setup-choice[aria-checked="true"] .setup-choice-mark { background: var(--eink-on-ink); border-color: var(--eink-on-ink); }
 /* Over Settings or More, the phone's bar lights only More (mobile.css): the tab underneath goes plain. */
 :root[data-theme="eink"] :is(html.settings-open, html.more-open) .tab[aria-selected="true"] { background: none; color: var(--button-ink); }

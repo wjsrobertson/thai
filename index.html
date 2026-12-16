@@ -89,7 +89,7 @@
     <!-- The tabs said Cards and Words for the Flashcards and Dictionary pages (the user's call,
          2026-10-12: shorter, and the text a little larger). Words is the study tab's now (2026-10-21). -->
     <nav class="tabs" role="tablist">
-      <button type="button" class="tab tab-home" role="tab" data-view="home" aria-selected="false"><svg class="tab-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span class="tab-label">Home</span></button>
+      <button type="button" class="tab no-desk" role="tab" data-view="home" aria-selected="false"><svg class="tab-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span class="tab-label">Home</span></button>
       <button type="button" class="tab" role="tab" data-view="words" aria-selected="false"><svg class="tab-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg><span class="tab-label">Words</span></button>
       <button type="button" class="tab" role="tab" data-view="phrases" aria-selected="false"><svg class="tab-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.75 7.36L3.5 20.5l.5-6.1A8.5 8.5 0 1 1 20.5 11.5z" /><path d="M8.5 10h7M8.5 13.5h4.5" /></svg><span class="tab-label">Phrases</span></button>
       <button type="button" class="tab" role="tab" data-view="stories" aria-selected="false"><svg class="tab-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg><span class="tab-label">Stories</span></button>
@@ -97,7 +97,7 @@
       <button type="button" class="tab tab-settings" id="tab-settings" aria-haspopup="dialog" aria-expanded="false"><svg class="tab-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="tab-label">Settings</span></button>
       <!-- More (2026-10-14; hidden from that day, the user's call; back with the Time spike, 2026-10-21):
            the phone bar's last tab, its list Home and Settings, Settings always last (the user's calls;
-           Time and Settings till 2026-10-22, when Time took a tab), #tab-home and #tab-settings hidden
+           Time and Settings till 2026-10-22, when Time took a tab), #tab-settings hidden
            there (mobile.css). With Dictionary and Time in it (2026-11-22) it's a wider screen's last tab
            too, a list under it of those two (the rest are the corner's Home, the Vocabulary tab and ⚙);
            Alphabet first in it, after the phone's Home, since 2026-11-27 (the user's call). -->
@@ -109,13 +109,14 @@
   </header>
 
   <!-- The phone's More list (the tab bar's last tab): the pages that don't get a tab of their own.
-       A new page goes here as another .more-item, with data-view (a page) or data-action. Outside
+       A new page goes here as another .more-item, with data-view (a page) or data-action, and in MENU's
+       orders (the script under it, which gives every page a tab and a row, and shows one of them). Outside
        the header, so it can open over the phone's Settings page; it stops at the tab bar. On a wider
-       screen it's a drop-down under More, without the .more-phone rows, which are elsewhere there. -->
+       screen it's a drop-down under More, without the .no-desk rows, which are elsewhere there. -->
   <div id="more-menu" class="more-menu" hidden>
     <div class="more-backdrop" data-close></div>
     <div class="more-panel" role="menu" aria-labelledby="tab-more">
-      <button type="button" class="more-item more-phone" role="menuitem" data-view="home"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span class="more-label">Home</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <button type="button" class="more-item no-desk" role="menuitem" data-view="home"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span class="more-label">Home</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="alphabet"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V10a5 5 0 0 1 10 0v10M7 11.5c-1.4-.2-2.3-1.2-2-2.6" /></svg><span class="more-label">Alphabet</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <!-- Tones (2026-12-14, the user's call: "a dedicated tones section", in More after the Alphabet; it was
            the Alphabet's third set). Its icon a rising pitch curve on a line. -->
@@ -127,9 +128,60 @@
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <!-- Typing (2026-12-09, the user's call, from the mock-up): learning the keys, word by word. -->
       <button type="button" class="more-item" role="menuitem" data-view="typing"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg><span class="more-label">Typing</span><span class="more-chevron" aria-hidden="true">›</span></button>
-      <button type="button" class="more-item more-phone" role="menuitem" data-action="settings"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="more-label">Settings</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <button type="button" class="more-item no-desk" role="menuitem" data-action="settings"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span class="more-label">Settings</span><span class="more-chevron" aria-hidden="true">›</span></button>
     </div>
   </div>
+
+  <script>
+    // The menu (Settings → Menu, 2026-12-16, the user's request: "choose a beginner, experienced or custom
+    // menu layout … although More... should always be there"). One order of the sections: the first
+    // MENU.BAR are on the bar, the rest in More's list, in that order; More is always the bar's last and
+    // Settings the list's. A wider screen has Home in the corner, so it passes over it and its bar takes
+    // the next. Here, not in app.js, so the bar is right when first drawn; app.js calls it again on a
+    // change (applyMenu). 'experienced' is the menu as it was before there was a choice, and the default.
+    (function () {
+      var PRESETS = {
+        beginner: ['alphabet', 'tones', 'words', 'phrases', 'home', 'stories', 'vocab', 'grammar', 'classifiers', 'time', 'typing', 'dictionary'],
+        experienced: ['words', 'phrases', 'stories', 'vocab', 'home', 'alphabet', 'tones', 'grammar', 'classifiers', 'dictionary', 'time', 'typing'],
+      };
+      var BAR = 4, all = PRESETS.experienced;
+      var nav = document.querySelector('.tabs'), list = document.querySelector('.more-panel');
+      var of = function (box, id) { return box.querySelector('[data-view="' + id + '"]'); };
+      // Every section as a tab and as a row of More's: the one it lacks is made from the one it has.
+      all.forEach(function (id) {
+        var tab = of(nav, id), row = of(list, id), from = tab || row, b;
+        var part = function (cls, svg) { var x = from.querySelector('svg').cloneNode(true); x.setAttribute('class', svg + ' page-icon'); b.className = cls; b.type = 'button'; b.dataset.view = id; b.append(x); };
+        var say = function (cls, text) { var x = document.createElement('span'); x.className = cls; x.textContent = text; b.append(x); return x; };
+        var name = from.querySelector('.tab-label, .more-label').textContent;
+        b = document.createElement('button');
+        if (!tab) { part('tab', 'tab-svg'); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); say('tab-label', name); nav.append(b); }
+        if (!row) { part('more-item', 'more-svg'); b.setAttribute('role', 'menuitem'); say('more-label', name); say('more-chevron', '›').setAttribute('aria-hidden', 'true'); list.append(b); }
+      });
+      // The order a choice gives. A custom one saved by another version: a section it hasn't got goes last,
+      // one not known here is passed over (and kept when it's next saved, app.js saveMenuOrder).
+      var orderOf = function (settings) {
+        if (PRESETS[settings.menu]) return PRESETS[settings.menu].slice();
+        var mine = settings.menu === 'custom' && Array.isArray(settings.menuOrder) ? settings.menuOrder : [];
+        return mine.concat(all).filter(function (id, i, a) { return all.indexOf(id) >= 0 && a.indexOf(id) === i; });
+      };
+      var apply = function (settings) {
+        var order = orderOf(settings), wide = order.filter(function (id) { return id !== 'home'; });
+        order.forEach(function (id, i) {
+          var tab = of(nav, id), row = of(list, id), k = wide.indexOf(id);
+          nav.insertBefore(tab, document.getElementById('tab-settings'));
+          list.insertBefore(row, list.querySelector('[data-action="settings"]'));
+          tab.classList.toggle('no-phone', i >= BAR);
+          row.classList.toggle('no-phone', i < BAR);
+          tab.classList.toggle('no-desk', k < 0 || k >= BAR);
+          row.classList.toggle('no-desk', k < BAR); // Home's too: it's in the corner
+        });
+      };
+      window.MENU = { PRESETS: PRESETS, BAR: BAR, orderOf: orderOf, apply: apply };
+      var settings = {};
+      try { settings = (JSON.parse(localStorage.getItem('learnthai:v1')) || {}).settings || {}; } catch (e) { /* the default */ }
+      apply(settings);
+    })();
+  </script>
 
   <div id="deck-picker" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="deck-picker-title">
     <div class="modal-backdrop" data-close></div>
@@ -738,6 +790,20 @@
               <button type="button" id="offline-download" class="setting-action" data-icon="download">Download all audio</button>
               <button type="button" id="offline-delete" class="setting-action danger" data-icon="trash">Delete audio</button>
             </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Menu (2026-12-16, the user's request): which sections are on the bar and which in More. The choices and
+           Custom's list are drawn by renderMenuSettings; a phone's bar, in view below, changes as they do. -->
+      <details class="settings-cat" data-cat="menu">
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 15h18M8 17.5h.01M12 17.5h.01M16 17.5h.01" /></svg>Menu</summary>
+        <div class="setting-group" data-search="menu layout bar tabs buttons sections order reorder rearrange move customise customize custom beginner experienced more navigation">
+          <div class="setup-choices menu-choices" id="setting-menu" role="radiogroup" aria-label="Menu"></div>
+          <div id="menu-custom" hidden>
+            <p class="setting-cat-note menu-note" id="menu-note"></p>
+            <div class="setting-list menu-list" id="menu-list"></div>
+            <p class="menu-said" id="menu-said" role="status"></p>
           </div>
         </div>
       </details>

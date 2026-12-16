@@ -361,6 +361,11 @@ const els = {
   setTopicWordGaps: document.getElementById('setting-topic-word-gaps'),
   setDevFeatures: document.getElementById('setting-dev-features'),
   setReadStoryTitles: document.getElementById('setting-read-story-titles'),
+  setMenu: document.getElementById('setting-menu'),
+  menuCustom: document.getElementById('menu-custom'),
+  menuNote: document.getElementById('menu-note'),
+  menuList: document.getElementById('menu-list'),
+  menuSaid: document.getElementById('menu-said'),
   setToneAutoNext: document.getElementById('setting-tone-auto-next'),
   setReadStoriesLoop: document.getElementById('setting-read-stories-loop'),
   installHelp: document.getElementById('install-help'),
@@ -445,6 +450,8 @@ const DEFAULT_SETTINGS = {
   thaiSpeed: 0.7,                 // playback speed multiplier for Thai audio (samples and TTS), 0.5–1 (1 until 2026-10-18)
   theme: 'dark',                  // Settings → Theme: dark | charcoal | light | night | black
   thaiFont: 'looped',             // Settings → Display → Thai font: 'looped' (Noto Looped Thai) | 'loopless' (Noto Sans Thai)
+  menu: 'experienced',            // Settings → Menu: 'beginner' | 'experienced' | 'custom' (index.html's MENU)
+  menuOrder: [],                  // Custom's sections in order, the first four on the bar; kept while another is chosen
   layout: 'auto',                 // Settings → Display → Layout: 'auto' (by width) | 'mobile' | 'desktop' (applyLayout)
   spellingStyle: 'vowels',        // the spell-aloud buttons: 'vowels' (names, vowels whole) | 'letters' (names, as written) | 'school' (sounds)
   textSize: 1,                    // -2..2 steps (see TEXT_SCALES); Larger by default (0 until 2026-10-18)
@@ -5739,9 +5746,9 @@ function useSection(section) {
 // user's call, for Phrases and Stories). Its tab is lit while one of them shows (markMore), but not on
 // Home as the app opens: only once you've been somewhere else and come back (the user's call,
 // 2026-10-22; `state.leftHome`). On a wider screen (2026-11-22) it's a list under its tab of what has
-// no tab there, Alphabet (since 2026-11-27), Dictionary and Time: not the .more-phone rows (Home's the corner's, Vocabulary a tab,
-// Settings ⚙).
-const moreRows = () => [...els.moreItems].filter((b) => (PHONE_LAYOUT.matches || !b.classList.contains('more-phone')) && (!b.classList.contains('dev-only') || document.documentElement.classList.contains('dev')));
+// no tab there. Which sections are tabs and which are here is the user's since 2026-12-16 (Settings → Menu;
+// index.html's MENU): .no-phone and .no-desk leave a row or a tab out of that layout.
+const moreRows = () => [...els.moreItems].filter((b) => !b.classList.contains(PHONE_LAYOUT.matches ? 'no-phone' : 'no-desk') && (!b.classList.contains('dev-only') || document.documentElement.classList.contains('dev')));
 const moreViews = () => new Set(moreRows().map((b) => b.dataset.view).filter(Boolean));
 
 function openMore() {
@@ -6063,7 +6070,174 @@ function applyLayout() {
   }
 }
 
+// ---------- Settings → Menu ----------
+
+// Beginner, Experienced (the menu before there was a choice) or Custom, for a phone's bar and a wider
+// screen's alike (2026-12-16, the user's request; index.html's MENU has the orders and lays them out).
+const MENU_CHOICES = [
+  { value: 'beginner', name: 'Beginner', help: 'Reading, tones and first words on the bar.' },
+  { value: 'experienced', name: 'Experienced', help: 'Words, stories and vocabulary on the bar.' },
+  { value: 'custom', name: 'Custom', help: 'Put the sections in your own order.' },
+];
+const menuChoice = () => (MENU_CHOICES.some((c) => c.value === getSettings().menu) ? getSettings().menu : 'experienced');
+const menuName = (id) => els.moreMenu.querySelector(`[data-view="${id}"] .more-label`).textContent;
+
+function applyMenu() {
+  window.MENU.apply(getSettings());
+  markMore(); // the section showing may have gone into More, or come out
+}
+
+// Custom starts from the menu in use till it has an order of its own.
+function chooseMenu(value) {
+  const was = getSettings();
+  const own = value === 'custom' && !was.menuOrder?.length;
+  setSettings({ menu: value, ...(own ? { menuOrder: window.MENU.orderOf(was) } : {}) });
+  applyMenu();
+  renderMenuSettings();
+  els.setMenu.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
+}
+
+// What the list shows, saved and put on the menu. A section another version knows and this one doesn't
+// is kept, at the end.
+function saveMenuOrder() {
+  const order = [...els.menuList.querySelectorAll('.menu-row')].map((r) => r.dataset.id);
+  const others = (getSettings().menuOrder || []).filter((id) => !order.includes(id));
+  setSettings({ menuOrder: [...order, ...others] });
+  applyMenu();
+}
+
+// The rows this layout has: a wider screen's Home is in the corner, so it isn't one to move there.
+const menuRows = () => [...els.menuList.querySelectorAll('.menu-row:not([hidden])')];
+
+// The strip where More starts, after the bar's last; and the first ▲ and last ▼ off.
+function placeMenuStrip() {
+  const rows = menuRows();
+  els.menuList.insertBefore(els.menuList.querySelector('.menu-more'), rows[window.MENU.BAR]);
+  rows.forEach((r, i) => {
+    r.querySelector('.menu-up').disabled = i === 0;
+    r.querySelector('.menu-down').disabled = i === rows.length - 1;
+  });
+}
+
+function sayMenuPlace(row) {
+  const at = menuRows().indexOf(row);
+  els.menuSaid.textContent = `${menuName(row.dataset.id)}: ${at < window.MENU.BAR ? `${at + 1} on the bar` : `${at - window.MENU.BAR + 1} in More`}`;
+}
+
+function moveMenuRow(row, by) {
+  const rows = menuRows();
+  const other = rows[rows.indexOf(row) + by];
+  if (!other) return;
+  if (by < 0) other.before(row); else other.after(row);
+  placeMenuStrip();
+  saveMenuOrder();
+  sayMenuPlace(row);
+  row.scrollIntoView({ block: 'nearest' });
+  const [first, second] = by < 0 ? ['.menu-up', '.menu-down'] : ['.menu-down', '.menu-up'];
+  const again = row.querySelector(first);
+  (again.disabled ? row.querySelector(second) : again).focus({ preventScroll: true });
+}
+
+// A row dragged by its handle. It follows the finger while the rows it passes step over it: they move in
+// the page, not it, which would let go of the pointer. Near the top or foot, the page scrolls under it.
+function dragMenuRow(e, row, grip) {
+  if (e.button || els.menuList.querySelector('.dragging')) return;
+  e.preventDefault();
+  const held = e.clientY - row.getBoundingClientRect().top;
+  const box = els.settingsSection;
+  let y = e.clientY;
+  let frame = 0;
+  const middle = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  const follow = () => {
+    for (;;) {
+      const rows = menuRows();
+      const i = rows.indexOf(row);
+      const at = y - held + row.offsetHeight / 2;
+      if (rows[i + 1] && at > middle(rows[i + 1])) row.before(rows[i + 1]);
+      else if (rows[i - 1] && at < middle(rows[i - 1])) row.after(rows[i - 1]);
+      else break;
+      placeMenuStrip();
+    }
+    row.style.transform = '';
+    row.style.transform = `translateY(${y - held - row.getBoundingClientRect().top}px)`;
+  };
+  const scroll = () => {
+    const r = box.getBoundingClientRect();
+    const by = y < r.top + 48 ? -6 : y > r.bottom - 48 ? 6 : 0;
+    const was = box.scrollTop;
+    if (by) box.scrollTop += by;
+    if (box.scrollTop !== was) follow();
+    frame = requestAnimationFrame(scroll);
+  };
+  const move = (ev) => { y = ev.clientY; follow(); };
+  const drop = () => {
+    cancelAnimationFrame(frame);
+    grip.removeEventListener('pointermove', move);
+    grip.removeEventListener('lostpointercapture', drop);
+    row.classList.remove('dragging');
+    row.style.transform = '';
+    saveMenuOrder();
+    sayMenuPlace(row);
+  };
+  row.classList.add('dragging');
+  grip.setPointerCapture(e.pointerId);
+  grip.addEventListener('pointermove', move);
+  grip.addEventListener('lostpointercapture', drop); // let go, or taken away: it stays where it got to
+  frame = requestAnimationFrame(scroll);
+}
+
+function renderMenuSettings() {
+  const choice = menuChoice();
+  const { PRESETS, BAR, orderOf } = window.MENU;
+  els.setMenu.replaceChildren(...MENU_CHOICES.map(({ value, name, help }) => {
+    const b = Object.assign(popEl('button', 'setup-choice'), { type: 'button' });
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(value === choice));
+    const text = popEl('span', 'setup-choice-text');
+    const bar = PRESETS[value]?.slice(0, BAR).map(menuName).join(' · ');
+    text.append(popEl('span', 'setup-choice-name', name), popEl('span', 'setup-choice-help', bar || help));
+    b.append(popEl('span', 'setup-choice-mark'), text);
+    if (bar) b.title = help;
+    b.addEventListener('click', () => chooseMenu(value));
+    return b;
+  }));
+  els.menuCustom.hidden = choice !== 'custom';
+  if (choice !== 'custom') return;
+  els.menuNote.textContent = `The first four are on the bar, the rest in More${PHONE_LAYOUT.matches ? ', with Settings last' : ''}. Drag a section by its handle, or tap its arrows.`;
+  const icon = (d) => {
+    const span = document.createElement('span');
+    span.innerHTML = `<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" /></svg>`;
+    return span.firstChild;
+  };
+  const button = (className, label, d) => {
+    const b = Object.assign(popEl('button', className), { type: 'button', title: label });
+    b.setAttribute('aria-label', label);
+    b.append(icon(d));
+    return b;
+  };
+  const rows = orderOf(getSettings()).map((id) => {
+    const row = popEl('div', 'menu-row');
+    row.dataset.id = id;
+    row.hidden = id === 'home' && !PHONE_LAYOUT.matches;
+    const svg = els.moreMenu.querySelector(`[data-view="${id}"] svg`).cloneNode(true);
+    svg.setAttribute('class', 'page-icon');
+    const up = button('menu-up', `Move ${menuName(id)} up`, 'm6 15 6-6 6 6');
+    const down = button('menu-down', `Move ${menuName(id)} down`, 'm6 9 6 6 6-6');
+    const grip = popEl('span', 'menu-grip');
+    grip.append(icon('M5 9h14M5 15h14'));
+    up.addEventListener('click', () => moveMenuRow(row, -1));
+    down.addEventListener('click', () => moveMenuRow(row, 1));
+    grip.addEventListener('pointerdown', (e) => dragMenuRow(e, row, grip));
+    grip.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true }); // not Settings' swipe back
+    row.append(svg, popEl('span', 'menu-row-name', menuName(id)), up, down, grip);
+    return row;
+  });
+  els.menuList.replaceChildren(popEl('p', 'menu-strip', 'On the bar'), ...rows, popEl('p', 'menu-strip menu-more', 'In More'));
+  placeMenuStrip();
+}
+
 function renderSettings() {
+  renderMenuSettings();
   renderSyncRow();
   renderTopicBoxes();
   renderBackupRow();
@@ -19049,6 +19223,7 @@ function bindEvents() {
   PHONE_LAYOUT.addEventListener('change', () => {
     closeMore();
     markMore(); // More's rows differ (moreRows)
+    if (state.settingsOpen) renderMenuSettings(); // and Home's row in Custom's list
     if (state.view === 'reading') renderReadingList(); // a topic's buttons move between the bar and the list
   });
   // On a phone the pinned top rows take the page's colour once it scrolls under them (mobile.css);
