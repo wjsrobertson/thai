@@ -12768,3 +12768,17 @@ The user's screenshot: on Home, Typing lit white in the tab bar ("sometimes a wo
 selection. This is on iphone"). iOS keeps `:hover` on the last thing tapped. Some rules were already under
 `@media (hover: hover)`; the other 52 are now too (the tabs, switches, card buttons, rows). **A new `:hover` rule goes
 inside that query, always**; its `:focus-visible` or `.playing` partner in a rule of its own.
+
+## The setup: a Menu step, and its steps as a path (2026-12-16)
+
+The user: "move the menu layout option into the initial setup wizard, along with a sensible description for users and a
+[n]ote that it can be changed in settings later", and "how to make the wizard tabs look navigable?".
+
+- **Menu, the third of five steps:** Beginner (a new install's till then) or Experienced, what each is for, and a picture of
+  the bar it gives, as the setup covers the real one. Custom is Settings → Menu's only. The line under its title says where
+  to change it.
+- **The steps are a path,** not a switch: a number in a circle over each name, joined by a line; a tick and a lit line as far
+  as you've been (`state.setupReached`), the names in full ink, not grey. Five fit at Largest on a phone (73 each).
+- **Next says where it goes** ("Next: Voice"), and Start at the end.
+- Headless (learnthai-shots-out/wiz.py): 390x664 dark and light at Largest, 390x844 E-ink, 1280x800: nothing cut; the steps
+  tapped out of order, Experienced picked and the bar after Start.

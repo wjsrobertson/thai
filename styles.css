@@ -3717,11 +3717,21 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .setup-intro { display: flex; flex-direction: column; gap: 4px; }
 .setup-page-title { margin: 0; color: var(--ink); font-size: calc(24px * var(--fs, 1)); font-weight: 700; }
 .setup-intro-text { margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
-/* The steps: a switch across the page, each its number in a circle and its name. */
+/* The steps: a row of buttons, each its number in a circle over its name, joined by a line (2026-12-16; a switch
+   till then). The line runs from each circle back to the one before, lit as far as you've been. */
 .setup-tabs { display: flex; }
-.setup-tab { display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 44px; padding: 4px 6px; font-size: calc(15px * var(--fs, 1)); white-space: nowrap; }
-.setup-tab-n { display: inline-grid; flex: none; place-items: center; width: 1.5em; height: 1.5em; border: 1.5px solid currentColor; border-radius: 50%; font-size: .85em; font-variant-numeric: tabular-nums; }
+.setup-tab { --dot: 32px; position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 4px; min-width: 0; min-height: 60px; padding: 4px 2px; background: none; border: 0; color: var(--ink); font: inherit; font-size: min(calc(14px * var(--fs, 1)), 18px); white-space: nowrap; cursor: pointer; }
+.setup-tab + .setup-tab::before { content: ''; position: absolute; top: calc(4px + var(--dot) / 2 - 1px); right: calc(50% + var(--dot) / 2 + 4px); left: calc(-50% + var(--dot) / 2 + 4px); height: 2px; background: var(--control-border); }
+.setup-tab + :is(.setup-tab.done, .setup-tab[aria-current="step"])::before { background: var(--accent); }
+.setup-tab-n { display: grid; flex: none; place-items: center; width: var(--dot); height: var(--dot); background: var(--panel); border: 2px solid var(--control-border); border-radius: 50%; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.setup-tab.done .setup-tab-n { border-color: var(--accent); color: var(--accent); }
+.setup-tab[aria-current="step"] { color: var(--accent); font-weight: 600; }
 .setup-tab[aria-current="step"] .setup-tab-n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+@media (hover: hover) { .setup-tab:hover .setup-tab-n { border-color: var(--accent); } }
+/* The Menu step's picture of the bar. */
+.setup-bar { display: flex; padding: 8px 2px; }
+.setup-bar-item { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 3px; min-width: 0; color: var(--muted); font-size: clamp(12px, calc(12px * var(--fs, 1)), 14px); white-space: nowrap; }
+.setup-bar-item .page-icon { width: 24px; height: 24px; }
 .setup[hidden], .home[hidden] { display: none; }
 .setup-head { display: flex; flex-direction: column; gap: 4px; }
 /* The page's title, its line and each step's title, centred (2026-12-03, the user's call). */

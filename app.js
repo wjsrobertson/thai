@@ -12852,8 +12852,10 @@ async function startOver() {
 // or Start over (which keeps only the audio prefs) sees it.
 // The fourth step, Slang (2026-12-03, the user's call): topics to leave out (TOPIC_GROUPS), and Text
 // size became Text to make room for it.
-const SETUP_STEPS = ['textSize', 'theme', 'voice', 'topics'];
-const SETUP_NAMES = { textSize: 'Text', theme: 'Theme', voice: 'Voice', topics: 'Slang' };
+// The fifth, Menu (2026-12-16, the user: "move the menu layout option into the initial setup wizard, along with a
+// sensible description"), a new install having been put on Beginner unasked for half a day.
+const SETUP_STEPS = ['textSize', 'theme', 'menu', 'voice', 'topics'];
+const SETUP_NAMES = { textSize: 'Text', theme: 'Theme', menu: 'Menu', voice: 'Voice', topics: 'Slang' };
 const SETUP_SAY = 'สวัสดีครับ';
 const setupPending = () => getPreferences().setupDone === false;
 
@@ -12866,8 +12868,8 @@ function noteFirstRun() {
     || Object.keys(store.settings || {}).some((k) => k !== 'offlineAudio')
     || Object.entries(store).some(([k, v]) => !['prefs', 'settings'].includes(k) && has(v));
   setPreferences({ setupDone: used });
-  // A new install starts on the Beginner menu, and anyone already here keeps Experienced (2026-12-16, the
-  // user's call, in place of another setup step: "the first run tabs were getting quite crowded").
+  // A new install starts on the Beginner menu till its setup asks (the Menu step), and anyone already here keeps
+  // Experienced (2026-12-16, the user's call).
   if (!used) {
     setSettings({ menu: 'beginner' });
     applyMenu();
@@ -12885,18 +12887,22 @@ function renderSetup() {
   }
   const i = Math.min(state.setupStep || 0, SETUP_STEPS.length - 1);
   const step = SETUP_STEPS[i];
-  // No line under each step's title (2026-12-03, the user's call: the steps speak for themselves).
-  els.setupHelp.hidden = true;
+  // No line under a step's title (2026-12-03, the user's call: the steps speak for themselves), but Menu's, which
+  // the user asked for: what it chooses can't be seen while the setup has the screen.
+  els.setupHelp.hidden = step !== 'menu';
+  state.setupReached = Math.max(state.setupReached || 0, i);
   const s = getSettings();
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  // The steps as tabs, numbered, the one shown lit; any can be gone to (each has a choice already).
+  // The steps in a row joined by a line, each a button: a number in a circle over its name, the one shown lit, a tick
+  // on those seen (2026-12-16, the user asked how to make them "look navigable"; a switch of tabs till then, which
+  // five didn't fit). Any can be gone to: each has a choice already.
   els.setupTabs.replaceChildren(...SETUP_STEPS.map((name, k) => {
-    const b = el('button', 'seg-btn setup-tab');
+    const done = k !== i && k <= state.setupReached;
+    const b = el('button', `setup-tab${done ? ' done' : ''}`);
     b.type = 'button';
-    b.append(el('span', 'setup-tab-n', String(k + 1)), SETUP_NAMES[name]);
-    b.setAttribute('aria-checked', String(k === i)); // lit as a switch's choice (.seg-btn)
+    b.append(el('span', 'setup-tab-n', done ? '✓' : String(k + 1)), el('span', 'setup-tab-name', SETUP_NAMES[name]));
     if (k === i) b.setAttribute('aria-current', 'step');
-    b.setAttribute('aria-label', `Step ${k + 1} of ${SETUP_STEPS.length}: ${SETUP_NAMES[name]}`);
+    b.setAttribute('aria-label', `Step ${k + 1} of ${SETUP_STEPS.length}: ${SETUP_NAMES[name]}${done ? ', done' : ''}`);
     b.addEventListener('click', () => stepSetup(k - i));
     return b;
   }));
@@ -12937,6 +12943,29 @@ function renderSetup() {
       applyTheme();
       renderSetup();
     }), sample());
+  } else if (step === 'menu') {
+    els.setupTitle.textContent = 'Your menu';
+    els.setupHelp.textContent = `Which sections get a button at the ${PHONE_LAYOUT.matches ? 'bottom' : 'top'}; the rest are under More. You can change this later in Settings → Menu.`;
+    // The bar as it will be: the setup covers the real one.
+    const bar = el('div', 'setup-sample setup-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const { BAR, orderOf } = window.MENU;
+    const ids = orderOf(s).filter((id) => PHONE_LAYOUT.matches || id !== 'home').slice(0, BAR);
+    for (const row of [...ids.map((id) => els.moreMenu.querySelector(`[data-view="${id}"]`)), document.getElementById('tab-more')]) {
+      const svg = row.querySelector('svg').cloneNode(true);
+      svg.setAttribute('class', 'page-icon');
+      const item = el('span', 'setup-bar-item');
+      item.append(svg, el('span', '', row.id === 'tab-more' ? 'More' : row.querySelector('.more-label').textContent));
+      bar.append(item);
+    }
+    els.setupBody.replaceChildren(choices([
+      { value: 'beginner', name: 'Beginner', help: 'New to Thai: letters, first words and phrases, and a dictionary.' },
+      { value: 'experienced', name: 'Experienced', help: 'You read some Thai: words, phrases, stories and your vocabulary.' },
+    ], menuChoice(), (v) => {
+      setSettings({ menu: v });
+      applyMenu();
+      renderSetup();
+    }), bar);
   } else if (step === 'topics') {
     els.setupTitle.textContent = 'Slang and dialects';
     const hidden = s.hiddenTopics || [];
@@ -12984,7 +13013,7 @@ function renderSetup() {
     els.setupBody.append(plays);
   }
   els.setupBack.hidden = i === 0;
-  els.setupNext.textContent = i === SETUP_STEPS.length - 1 ? 'Start' : 'Next';
+  els.setupNext.textContent = i === SETUP_STEPS.length - 1 ? 'Start' : `Next: ${SETUP_NAMES[SETUP_STEPS[i + 1]]}`; // where it goes (2026-12-16)
 }
 
 // Every clip's size, as Settings → Audio's Download all estimates it, to the 50 MB.
@@ -13014,6 +13043,7 @@ function stepSetup(by) {
 function finishSetup() {
   stopAudio();
   state.setupStep = 0;
+  state.setupReached = 0;
   setPreferences({ setupDone: true });
   renderSetup();
   renderSettings();
