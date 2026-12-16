@@ -210,17 +210,12 @@ html.scrolled :is(.dict-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
   height: calc(env(safe-area-inset-top, 0px) + 12px);
   background: var(--bg);
 }
-/* The consonants' and vowels' line (the hint, or the one last tapped: pickAlpha) pinned under the
-   section's row too (2026-10-15, the user's requests), the two one band: the hairline under the
-   line, not between them. It takes the gutters, and the 12px under it is split around its padding. */
-.alpha-top.line-top {
-  position: sticky;
-  top: var(--pinned-h);
-  z-index: 8;
-  margin: -12px -12px 4px; /* up into the gap over it, so it has 12 over it once pinned */
-  padding: 12px 12px 8px;
-}
-html.scrolled .alpha-top.line-top { background: var(--bg); box-shadow: 0 1px 0 var(--border); }
+/* The letter last tapped, a sheet over the tab bar (2026-12-16, the user's yes to "a larger panel at the bottom, just
+   above the main menu"): fixed, so it's always in one place; the page's foot makes room for it, so the last tiles
+   scroll clear, and a toast goes over it. */
+.alpha-panel { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); max-height: 50vh; margin: 0; overflow-y: auto; overscroll-behavior: contain; border-width: 1px 0 0; border-radius: 16px 16px 0 0; }
+.alphabet:has(> .alpha-panel:not([hidden])) { padding-bottom: var(--alpha-panel-h, 160px); }
+html:has(#alphabet-section:not([hidden]) > .alpha-panel:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + var(--alpha-panel-h, 160px) + 12px + env(safe-area-inset-bottom, 0px)); }
 /* Add words' "Adding words to … Done" pinned the same way, over Add all and Read all (2026-10-20, the
    user's call: it scrolled away). It takes the gutters, so nothing shows beside it; scrolling to a
    row (Read all) keeps it clear of it too. */

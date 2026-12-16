@@ -12857,3 +12857,23 @@ area at 47, the icons start at 59. The 15 are iOS's; the 12 were ours: 4 over th
   (`--pinned-h` 54; what's pinned under it follows).
 - **The fade's fix is as it was:** `.top-strip` sits behind the row and took no room. The row is still solid and sticky at the top.
 - Headless: learnthai-shots-out/top.py. **To check on the iPhone:** that the fade hasn't come back over the icons.
+
+## The Alphabet's panel: the letter tapped, over the tab bar (2026-12-16)
+
+The user of Alphabet → Letters: "The info section for each letter is tiny". It was a line over the grid: 52 px, 14 px text, the
+notes cut to fit, with a Details button. They said yes to a larger panel just above the main menu (then their own lists of
+letters, and a Learn page).
+
+- **The panel** (`showAlphaPanel`, `.alpha-panel`): the letter at 56 px, its name or sound at 20, what it is at 17, its whole note at
+  15, with the class in its colour; a word it's in; a speaker; ✕. On a phone it's fixed over the tab bar, 150–250 tall; on a
+  wide screen it sticks to the window's foot under the grid.
+- **A tap on its text opens the dialog** (More ›), as a long press on the tile does. Thai in the note is said instead.
+- **The grid stays in use:** a tile under the panel is scrolled out from under it, and the page's foot has room for it
+  (`--alpha-panel-h`), so one can tap along a row and compare. It closes on another set or page.
+- **The word** (`alphaWordOf`): a vowel's is chosen by hand (`VOWEL_WORDS`), so it has the shape on the tile (พวก for อว, not ตัว).
+  A consonant's is the most used word that starts with it, else that has it, not slang or regional; ศ's is ศูนย์, as its most used
+  is "corpse". None for ฃ ฅ, the vowels only sound words have, อ ย ว as vowels' parts, or the digits.
+- **The line over the grid is only the hint now,** and scrolls away. Write keeps its line.
+- อัว's and อว's notes give พวก (group) before a final, not นวล, which few learners meet.
+- Headless: learnthai-shots-out/ap.py (every tile; dark, light at the largest text, E-ink, 1280 wide) and apout.py (✕, Escape and the
+  backdrop from the dialog and the word, back to the grid with the panel up). check_layout.py's Letters checks rewritten for it (not run).

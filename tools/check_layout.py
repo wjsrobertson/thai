@@ -237,28 +237,19 @@ def checks(ws, size):
         if not tiles:
             continue
         first = R(ws, tiles)
-        tap(ws, tiles, idx, wait=0.8)
-        js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.3)
-        line, first2 = R(ws, '#alpha-hint'), R(ws, tiles)
-        C(f"Letters ({SET}): the row the same height for the hint and a letter's line; the {'grid doesn' if SET == 'consonants' else 'tiles don'}'t move",
-          same(hint, line, 'th') and same(first, first2, 't'), f"hint {fmt(hint)}, line {fmt(line)}")
-        parts = {k: R(ws, f'#alpha-hint {s}') for k, s in [('row', ''), ('letter', '.alpha-line-glyph'), ('text', '.alpha-line-text'), ('details', '.alpha-line-more'), ('speaker', '.write-speak')]}
-        parts['row'] = line
+        tap(ws, tiles, idx, wait=1.0)
+        # The letter tapped, in the panel over the tab bar (2026-12-16; a line over the grid till then).
+        panel, tabs, tile = R(ws, '#alpha-panel'), R(ws, '.tabs'), R(ws, '#alphabet-section .letter-tile[aria-pressed="true"]')
+        C(f"Letters ({SET}): the tapped letter's panel right over the tab bar, across the screen, the tile clear of it",
+          panel and near(panel['b'], tabs['t'], 1) and near(panel['w'], W, 1) and tile and tile['b'] <= panel['t'], f"panel {fmt(panel)}, tab bar from {tabs and tabs['t']:.0f}, tile to {tile and tile['b']:.0f}")
         snap(f'letters-{SET}')
-        went = scrolled_by(ws, by=400); time.sleep(0.5)
-        line2 = R(ws, '#alpha-hint')
-        if went > 0:
-            # (On a tall screen the page may not scroll far enough to pin it.)
-            C(f'Letters ({SET}): the row pinned 12 under the page switch when the page scrolls (the set picker over it scrolls away, 2026-12-16)', line2 and near(line2['t'], max(R(ws, '.section-bar')['b'] + 12, line['t'] - went), 1.5), f"scrolled {went}px, {line['t']:.0f} → {line2 and line2['t']:.0f}")
-        else:
-            C(f'Letters ({SET}): the row pinned (the page fits, nothing to scroll)', True, 'skipped')
-        js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.3)
+        js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.4)
+        line, first2 = R(ws, '#alpha-hint'), R(ws, tiles)
+        C(f"Letters ({SET}): the hint's row and the tiles where they were with the panel up", same(hint, line, 'th') and same(first, first2, 't'), f"hint {fmt(hint)}, {fmt(line)}")
         tap(ws, '[data-alpha-page=write]', wait=1.2)
         wparts = {k: R(ws, f'#write-name {s}') for k, s in [('letter', '.alpha-line-glyph'), ('text', '.alpha-line-text'), ('details', '.alpha-line-more'), ('speaker', '.write-speak')]}
         wparts['row'] = R(ws, '#write-name')
-        off = [k for k in parts if not same(parts[k], wparts[k])]
-        C(f"Write ({SET}): the letter's row as on Letters (row, letter, text, Details, speaker in the same places)", not off,
-          ', '.join(f"{k} {fmt(parts[k])} / {fmt(wparts[k])}" for k in off))
+        C(f"Write ({SET}): the letter's row where Letters' hint is (top and height)", same(hint, wparts['row'], 'th'), f"{fmt(hint)} / {fmt(wparts['row'])}")
         sp, de = wparts['speaker'], wparts['details']
         C(f'Write ({SET}): the speaker at the row\'s right end, Details just before it',
           sp and de and js(ws, "document.querySelector('#write-name').lastElementChild.classList.contains('write-speak')") and de['r'] <= sp['l'] + 1, f"Details ends {de and de['r']:.0f}, speaker from {sp and sp['l']:.0f}")

@@ -79,7 +79,8 @@ The phone page, top to bottom, at 390 × 664:
 |---|---|---|---|
 | The section's page switch (`.page-switch`), in the tab bar's style | 0–54 | 53 + its line | sticky (`--pinned-h`); the Dictionary's search and Time's second switch are pinned under it |
 | The topic button (`.topic-row`) | 74–122 | 48 | scrolls away |
-| Letter row (Alphabet: Letters, Write) | 134–186 | 52 | as Cards' direction row |
+| Letter row (Alphabet: Letters' hint, Write's letter) | 134–186 | 52 | as Cards' direction row |
+| The letter tapped (Alphabet: Letters, `.alpha-panel`) | ends at the tab bar | 150–250 by its words, at most half the screen | fixed; over the grid's foot, which makes room for it |
 | Second switch (Cards' mode; Write's Trace / From memory) | 198–250 | 52 | 12 gaps |
 | The card or the pad | 262–515 | the room left | grows (`sizeCards`, `sizeWritePad`) |
 | ‹ ›; Recognition's answers; Recall's grades | 533–589 | 56 | in the middle of the room under the card: 18 above, 18 below, so the card is one shape in every mode |

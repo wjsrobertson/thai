@@ -1772,7 +1772,7 @@
         { "thai": "เอือะ", "translit": "ʉ̀a", "english": "ʉa — short (almost unused)", "note": "เ–ือะ: hardly any real words use it." },
         { "thai": "เอือ", "translit": "ʉa", "english": "ʉa — spread-lip 'oo' sliding to 'a'", "note": "เ–ือ: เรือ rʉa (boat), เสือ sʉ̌a (tiger)." },
         { "thai": "อัวะ", "translit": "ùa", "english": "ua — short (rare)", "note": "–ัวะ: mostly sound words, like ผัวะ (whack!)." },
-        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: นวล nuan." },
+        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: พวก phûak (group)." },
         { "thai": "อำ", "translit": "am", "english": "am — short a plus m", "note": "–ำ: ทำ tham (do). น้ำ (water) is said long: náam." },
         { "thai": "ใอ", "translit": "ai", "english": "ai — the rare form (20 words)", "note": "ใ– is used in exactly 20 words, e.g. ใจ (heart), ใหม่ (new), ใช่ (yes), ใน (in), ใคร (who)." },
         { "thai": "ไอ", "translit": "ai", "english": "ai — the usual form", "note": "ไ–: every other ai word, e.g. ไป pai (go), ไม่ mâi (not)." },
@@ -1795,7 +1795,7 @@
         { "thai": "อ็อ", "translit": "ɔ", "english": "ɔ — short, before a final", "note": "เ–าะ becomes –็อ: ล็อก lɔ́k (lock). Mostly in words from English.", "say": "เอาะ" },
         { "thai": "เอิ", "translit": "əə", "english": "əə — long, before a final", "note": "เ–อ becomes เ–ิ: เดิน dəən (walk), เกิด gə̀ət (to be born).", "say": "เออ" },
         { "thai": "เอย", "translit": "əəi", "english": "əəi — long əə before y", "note": "เ–อ + ย drops the อ: เลย ləəi (at all, so)." },
-        { "thai": "อว", "translit": "ua", "english": "ua — before a final", "note": "–ัว becomes –ว–, the ◌ั dropped: นวล nuan (soft, creamy), สวย sǔai (beautiful).", "say": "อัว" }
+        { "thai": "อว", "translit": "ua", "english": "ua — before a final", "note": "–ัว becomes –ว–, the ◌ั dropped: พวก phûak (group), สวย sǔai (beautiful).", "say": "อัว" }
       ]
     },
     {
@@ -24773,7 +24773,7 @@
         { "thai": "กัน", "translit": "gan", "english": "together / each other", "note": "g. Compare คัน (kh) itchy." },
         { "thai": "เอือ", "translit": "ʉa", "english": "ʉa — spread-lip 'oo' sliding to 'a'", "note": "เ–ือ: เรือ rʉa (boat), เสือ sʉ̌a (tiger)." },
         { "thai": "เอือะ", "translit": "ʉ̀a", "english": "ʉa — short (almost unused)", "note": "เ–ือะ: hardly any real words use it." },
-        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: นวล nuan." },
+        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: พวก phûak (group)." },
         { "thai": "อัวะ", "translit": "ùa", "english": "ua — short (rare)", "note": "–ัวะ: mostly sound words, like ผัวะ (whack!)." },
         { "thai": "นักเรียน", "translit": "nák-rian", "english": "student, pupil", "note": "เรียน = to study." },
         { "thai": "ท่อง", "translit": "thɔ̂ng", "english": "to memorise, recite" },
@@ -24813,7 +24813,7 @@
         { "thai": "คำ", "translit": "kham", "english": "word" },
         { "thai": "ว่า", "translit": "wâa", "english": "that (reporting) / to say", "note": "รู้ว่า… = know that…; บอกว่า… = said that…" },
         { "thai": "เสีย", "translit": "sǐa", "english": "broken / spoiled / to lose", "note": "Rising tone. Compare เสี่ย (low) rich boss." },
-        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: นวล nuan." },
+        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: พวก phûak (group)." },
         { "thai": "ตัว", "translit": "tua", "english": "body / self / (classifier for animals)" }
       ]
     },
@@ -43764,7 +43764,7 @@
         { "thai": "เมีย", "translit": "mia", "english": "wife (casual)", "note": "Blunt; ภรรยา is polite." },
         { "thai": "เอือ", "translit": "ʉa", "english": "ʉa — spread-lip 'oo' sliding to 'a'", "note": "เ–ือ: เรือ rʉa (boat), เสือ sʉ̌a (tiger)." },
         { "thai": "เรือ", "translit": "rʉa", "english": "boat, ship", "note": "The name word of ร: ร เรือ." },
-        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: นวล nuan." },
+        { "thai": "อัว", "translit": "ua", "english": "ua — 'oo' sliding to 'a'", "note": "–ัว: ตัว tua (body). Before a final only ว is written: พวก phûak (group)." },
         { "thai": "อำ", "translit": "am", "english": "am — short a plus m", "note": "–ำ: ทำ tham (do). น้ำ (water) is said long: náam." },
         { "thai": "ไอ", "translit": "ai", "english": "ai — the usual form", "note": "ไ–: every other ai word, e.g. ไป pai (go), ไม่ mâi (not)." },
         { "thai": "เอา", "translit": "ao", "english": "ao — as in 'cow'", "note": "เ–า: เขา (he, she), เรา rao (we)." },

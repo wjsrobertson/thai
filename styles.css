@@ -1884,7 +1884,28 @@ body { display: flex; flex-direction: column; }
 /* A tap hears it, a long press opens its dialog (onLongPress): no text selection or iOS callout. */
 :is(.alpha-vowels, .alpha-grid, .alpha-glyphs) .letter-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 :is(.alpha-vowels, .alpha-grid, .alpha-glyphs) .letter-tile[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
-/* The line above the consonants and vowels: the hint, then the one last tapped (pickAlpha), one
+/* The letter last tapped (showAlphaPanel, 2026-12-16): the letter, what it is, a word it's in. On a phone a sheet over the
+   tab bar (mobile.css); on a wide screen it sticks to the window's foot, under the grid. */
+.alpha-panel { position: sticky; bottom: 16px; z-index: 7; display: grid; grid-template-columns: auto minmax(0, 1fr) 44px; column-gap: 14px; margin-top: 16px; padding: 12px 8px 10px 14px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 16px; box-shadow: 0 -6px 24px rgb(0 0 0 / .25); }
+.alpha-panel[hidden] { display: none; }
+.ap-glyph { align-self: start; min-width: 64px; margin: 0; padding: 6px 0 0; background: none; border: 0; color: var(--ink); font-family: inherit; font-size: 56px; line-height: 1.25; text-align: center; cursor: pointer; }
+.ap-glyph.long { max-width: 150px; font-size: 30px; line-height: 1.4; }
+.ap-text { min-width: 0; padding-top: 2px; cursor: pointer; }
+.ap-text p { margin: 0; overflow-wrap: anywhere; }
+.ap-name { color: var(--accent); font-size: calc(20px * var(--fs, 1)); font-style: italic; line-height: 1.3; }
+.ap-what { color: var(--ink); font-size: calc(17px * var(--fs, 1)); line-height: 1.35; }
+.ap-text .ap-note { margin-top: 4px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.45; }
+.ap-more { margin: 0; padding: 0; background: none; border: 0; color: var(--accent); font: inherit; font-size: calc(15px * var(--fs, 1)); font-style: normal; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ap-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--muted); font-size: 18px; cursor: pointer; }
+.ap-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.ap-word-slot { flex: 1; min-width: 0; }
+.ap-word { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font: inherit; font-size: calc(16px * var(--fs, 1)); text-align: left; cursor: pointer; }
+.ap-word b { flex: none; font-size: calc(20px * var(--fs, 1)); font-weight: 500; }
+.ap-word i { flex: none; color: var(--accent); }
+.ap-word span { min-width: 0; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.ap-foot .row-speak { flex: none; width: 44px; height: 44px; }
+@media (hover: hover) { .ap-close:hover { color: var(--ink); } .ap-word:hover { border-color: var(--accent); } }
+/* The line above the consonants and vowels: the hint (and till 2026-12-16 the one last tapped), one
    height for both. */
 /* 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory
    where Browse | Recognition | Recall is, the pad where the card is); fixed, as Cards' rows are, so

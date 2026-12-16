@@ -86,6 +86,7 @@ const els = {
   alphaGlyphs: document.getElementById('alpha-glyphs'),
   alphaSetMenu: document.getElementById('alpha-set-menu'),
   alphaTop: document.querySelector('.alpha-top'),
+  alphaPanel: document.getElementById('alpha-panel'),
   alphaWrite: document.getElementById('alpha-write'),
   writeModeSwitch: document.getElementById('write-mode'),
   writeActions: document.querySelector('.write-actions'),
@@ -3213,6 +3214,7 @@ function renderAlphabet() {
   const set = alphaSetNow();
   const writing = getPreferences().alphaPage === 'write';
   els.alphaWrite.hidden = !writing;
+  closeAlphaPanel();
   els.alphaTop.hidden = writing;
   if (writing) {
     for (const el of [els.alphaGrid, els.alphaVowels, els.alphaGlyphs]) el.hidden = true;
@@ -3223,10 +3225,9 @@ function renderAlphabet() {
     return;
   }
   els.alphaHint.replaceChildren(Object.assign(document.createElement('span'), { className: 'alpha-hint-text', textContent: ALPHA_SETS[set].hint }));
-  // One height for the hint or a letter's line (the consonants and vowels: pickAlpha), and the Tones
-  // page's hint too, so the pages line up when switching (the user's call); pinned on a phone.
+  // 52 tall, as Write's line and Cards' row, so the pages line up when switching (the user's call). It was pinned
+  // on a phone while it was the tapped letter's line too, till 2026-12-16 (the panel's now: pickAlpha).
   els.alphaHint.classList.add('line-hint');
-  els.alphaTop.classList.add('line-top');
   els.alphaGrid.hidden = set !== 'consonants';
   els.alphaVowels.hidden = set !== 'vowels';
   els.alphaGlyphs.hidden = !GLYPH_SETS.has(set);
@@ -4232,7 +4233,7 @@ function renderVowelGrid() {
   }));
 }
 
-// The line a consonant, vowel or tone mark gets, on the Letters page (pickAlpha) and atop Write
+// The line a consonant, vowel or tone mark gets atop Write (and over the Letters page's grid till 2026-12-16)
 // (renderWrite), as rows (the user's calls, 2026-10-15): a consonant's transliteration (yellow, as
 // everywhere), its sound and picture word, its class in its colour ("mid class", no ●); a vowel's
 // sound (yellow), then what it is (the card's English split at its dash: "ʉa — short (almost
@@ -4261,35 +4262,125 @@ function fillAlphaText(words, c, set) {
   if (over()) fill(true);
 }
 
-// A vowel or consonant tapped (2026-10-15, the user's calls: usually just to hear it; the vowels,
-// then the consonants): it's said (a letter's name) and its tile marked, and the line above the grid
-// becomes it (alphaLineText), with Details, which calls `open` (its dialog), and a speaker. A long press opens the
-// dialog straight away (onLongPress). No picture for a consonant: too small to see there (the user's
-// call); the dialog has it.
+// A letter, vowel or mark tapped (2026-10-15, the user's calls: usually just to hear it): it's said and its
+// tile marked, and the panel over the tab bar says what it is: the letter large, its name or sound, its whole
+// description, a word it's in, and a speaker. A tap on the panel's text calls `open` (its dialog), as a long
+// press on the tile does (onLongPress). Till 2026-12-16 a line over the grid, 52 px for all of it, at 14 px
+// with Details ›; the user: "The info section for each letter is tiny", and of this panel, "great".
 function pickAlpha(grid, b, c, set, open) {
   speakerPress(b, cardSay(c));
   grid.querySelectorAll('.letter-tile[aria-pressed="true"]').forEach((t) => t.setAttribute('aria-pressed', 'false'));
   b.setAttribute('aria-pressed', 'true');
+  showAlphaPanel(b, c, set, open);
+}
+
+// What the panel says of a card: rows of [class, text], the first its name or sound. A consonant's class in its
+// colour heads the rest of its note ("Final: -k").
+function alphaPanelRows(c, set) {
+  if (set === 'vowels') {
+    const [sound, ...rest] = c.english.split(' — ');
+    return [['ap-name', sound], ['ap-what', rest.join(' — ')], ['ap-note', c.note]];
+  }
+  if (set === 'symbols' || set === 'digits') return [['ap-name', c.translit], ['ap-what', c.english], ['ap-note', c.note]];
+  const name = CLASS_NAMES[letterFacts(c).cls];
+  return [['ap-name', c.translit], ['ap-what', c.english], ['ap-note', (c.note || '').replace(/^(Low|Mid|High) class\.?\s*/, ''), name && `cls-${name}`, name && `${cap(name)} class`]];
+}
+
+// A word the letter is in, for its panel: a vowel's by hand, so it's the shape on the tile (พวก for อว, not ตัว) and
+// a word worth knowing; a consonant's the most used that starts with it (not slang or regional), else that has it.
+// None for the vowels no everyday word has, nor for the digits.
+const VOWEL_WORDS = { อะ: 'จะ', อา: 'มา', อิ: 'กิน', อี: 'ดี', อึ: 'ถึง', อือ: 'มือ', อุ: 'ทุก', อู: 'ดู', เอะ: 'เตะ', เอ: 'เพลง', แอะ: 'แกะ', แอ: 'แม่', โอะ: 'โต๊ะ', โอ: 'โต',
+  เอาะ: 'เกาะ', ออ: 'ขอ', เออะ: 'เยอะ', เออ: 'เธอ', เอีย: 'เสีย', เอือ: 'เรือ', อัว: 'ตัว', อำ: 'ทำ', ใอ: 'ใจ', ไอ: 'ไป', เอา: 'เรา', ฤ: 'ฤดู',
+  อั: 'วัน', อื: 'คืน', เอ็: 'เป็น', แอ็: 'แข็ง', อ็อ: 'ล็อก', เอิ: 'เดิน', เอย: 'เคย', อว: 'พวก' };
+const alphaWords = new Map(); // card key -> its word, found
+function alphaWordOf(c, set) {
+  const key = cardKey(c);
+  if (alphaWords.has(key)) return alphaWords.get(key);
+  const order = glyphWordOrderNow();
+  if (!order) return null; // frequency.json on its way (showAlphaPanel asks again)
+  const plain = (e) => !usageOf(e.key).length;
+  let found = null;
+  if (set === 'vowels') found = order.find((e) => e.thai === VOWEL_WORDS[c.thai]);
+  else if (set === 'consonants') {
+    found = order.find((e) => e.thai === { ศ: 'ศูนย์' }[c.thai]); // its most used is ศพ, a corpse
+    const starts = new RegExp(`^[เแโใไ]?${c.thai}`);
+    const has = glyphMatchers.consonant(c.thai);
+    found ||= order.find((e) => starts.test(e.thai) && plain(e) && has(e)) || order.find((e) => plain(e) && has(e));
+  } else if (set === 'symbols' && !/^[อยว]$/.test(c.thai)) { // not อ ย ว, the vowels' parts: a word with them would mislead
+    const has = glyphMatchers.text(c.thai.replace('◌', ''));
+    found = order.find((e) => plain(e) && has(e));
+  }
+  alphaWords.set(key, found || null);
+  return found || null;
+}
+
+function showAlphaPanel(tile, c, set, open) {
+  const panel = els.alphaPanel;
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  const glyph = el('span', 'alpha-line-glyph', c.thai);
+  const button = (className, label, fn) => {
+    const x = el('button', className);
+    x.type = 'button';
+    x.title = label;
+    x.setAttribute('aria-label', label);
+    x.addEventListener('click', fn);
+    return x;
+  };
+  const glyph = el('button', `ap-glyph${[...c.thai].length > 4 ? ' long' : ''}`, c.thai); // ๒๕๐ บาท
+  glyph.type = 'button';
   glyph.lang = 'th';
-  const slot = el('span', 'write-slot'); // the room Write gives it, so going there doesn't shift the line
-  slot.append(glyph);
-  const details = el('button', 'ghost alpha-line-more', 'Details ›');
-  details.type = 'button';
-  details.addEventListener('click', open);
-  // A speaker at the right end, where Write's is (2026-10-16, the user's call): the name or sound
-  // again without hunting for the tile; lit while it plays (markSpeakers).
-  const say = el('button', 'row-speak write-speak');
-  say.type = 'button';
-  say.title = 'Hear it';
-  say.setAttribute('aria-label', 'Hear it');
-  say.dataset.say = cardSay(c);
+  glyph.title = `Hear ${c.thai}`;
+  glyph.addEventListener('click', () => speak(cardSay(c)));
+  // The text is the way to the rest (More ›): a tap on it, but not on the Thai in its note, which is said.
+  const text = el('div', 'ap-text');
+  for (const [cls, words, headCls, head] of alphaPanelRows(c, set)) {
+    if (!words && !head) continue;
+    const row = el('p', cls);
+    if (words) noteText(row, words);
+    if (head) row.prepend(el('b', headCls, head), words ? '. ' : '');
+    text.append(row);
+  }
+  const more = el('button', 'ap-more', 'More ›');
+  more.type = 'button';
+  more.setAttribute('aria-label', `More about ${c.thai}`);
+  text.lastChild.append(' ', more); // at the end of its words: a line of its own made the panel 250 tall
+  text.addEventListener('click', (e) => { if (!e.target.closest('.say')) open(); });
+  const say = button('row-speak write-speak', 'Hear it', () => speakerPress(say, cardSay(c)));
+  say.dataset.say = cardSay(c); // lit while it plays (markSpeakers)
   say.append(speakerIcon());
-  say.addEventListener('click', () => speakerPress(say, cardSay(c)));
-  const words = el('span', 'alpha-line-text');
-  els.alphaHint.replaceChildren(slot, words, details, say);
-  fillAlphaText(words, c, set);
+  const foot = el('div', 'ap-foot');
+  const slot = el('div', 'ap-word-slot');
+  foot.append(slot, say);
+  const fill = () => {
+    const e = alphaWordOf(c, set);
+    if (!e) return;
+    const w = el('button', 'ap-word');
+    w.type = 'button';
+    w.title = `Open ${e.thai}`;
+    w.append(Object.assign(el('b', '', e.thai), { lang: 'th' }), el('i', '', e.translit || ''), el('span', '', e.english));
+    w.addEventListener('click', () => showWordPop(w, e));
+    slot.replaceChildren(w);
+  };
+  const close = button('ap-close', 'Close', closeAlphaPanel);
+  close.textContent = '✕';
+  panel.replaceChildren(glyph, text, close, foot);
+  panel.hidden = false;
+  panel.scrollTop = 0;
+  fill();
+  if (!slot.childElementCount) loadVocabFreq().then(() => { if (slot.isConnected) { fill(); placeAlphaPanel(tile); } });
+  placeAlphaPanel(tile);
+}
+// Its height, for the page's foot and the toasts (mobile.css), and the tile tapped brought out from under it.
+function placeAlphaPanel(tile) {
+  const panel = els.alphaPanel;
+  if (panel.hidden) return;
+  document.documentElement.style.setProperty('--alpha-panel-h', `${panel.offsetHeight}px`);
+  const under = tile.getBoundingClientRect().bottom + 12 - panel.getBoundingClientRect().top;
+  if (under > 0) window.scrollBy({ top: under, behavior: SCROLL_BEHAVIOR() });
+}
+function closeAlphaPanel() {
+  els.alphaPanel.hidden = true;
+  els.alphaPanel.replaceChildren();
+  document.querySelectorAll('#alphabet-section .letter-tile[aria-pressed="true"]').forEach((t) => t.setAttribute('aria-pressed', 'false'));
 }
 
 // Every vowel tile one width, the widest one's (so the columns line up from section to section), no
