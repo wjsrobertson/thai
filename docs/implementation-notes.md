@@ -12611,3 +12611,31 @@ there?" Tones, Typing and Classifiers did; Grammar had only its Quiz under Pract
   there was one).
 - Headless (home_sections_probe.py): each suggestion, tile and row opens its page, at 390x664 (Medium, Largest),
   390x844 E-ink and 1280x800.
+
+## Numbers: a section of its own (2026-12-16), `numbers.js`
+
+The user: "Does anything else exist in topics that should be it's own section", then "OK add Numbers as a section".
+The topics have about fifty fixed numbers; the skill is catching and saying any of them. In More after Dictionary, or
+Classifiers on the Beginner menu; a saved custom menu gets it last.
+
+- **`numbers.js`:** any number as groups that each mean something (สองแสน ห้าหมื่น), prices (and the short way a round
+  one's said: พันห้า, สองหมื่นห้า; not with a one last, as พันหนึ่ง could be 1,001), phone numbers, Thai digits, English
+  words, and the Quiz's questions and wrong answers. `node tools/numbers_check.mjs` after changing it: every number to
+  120,000 and 100,000 bigger ones read back, the topics' cards said the same, a clip for every word.
+- **Said from the words' clips** (`phraseParts`), nothing recorded, the words 0.02 s apart (`NUMBER_GAP`). A part of `' '`
+  is a 0.25 s breath, between a phone number's groups.
+- **Learn:** six parts, as Time's lesson. Its examples are made by numbers.js, so they're right by construction.
+- **Explore:** typed on the keypad (or keys): a column a place, millions to units, with the digit's word over the
+  place's, so หมื่น and แสน have columns of their own; ยี่ and เอ็ด, which aren't their digit's word, in the accent. A
+  column says its part. Said once typing stops (0.7 s). Every line has a set height, so the keypad never moves.
+- **Quiz:** Listen, Thai or Thai digits, typed on the keypad, not picked from four, as four to choose from give a
+  heard number away; 123 → Thai is four to pick from (a place out, two digits swapped, a digit out). Five sets: 1–99,
+  100s, 1,000s, Prices, Phone. Right goes on by itself after Cards' pause, or half a second after the voice; wrong waits
+  for › and comes back three on.
+- **Home:** its own count (`qn`/`qnok`), a row under Practice, and in Try next from eight of one to ten known: the
+  lesson, then catching prices by ear.
+- **Found on the way:** E-ink's and Reduce Motion's `transition-duration: .01ms` started a transition on every change, so
+  text being fitted measured its old size and shrank to the least (Time's and Date's Quiz too). Now 0s. Time's
+  Learn | Explore | Quiz overflowed its 280 on a wide screen: 340.
+- Headless (numbers_probe.py): every page, way and set, before and after answering, at 390x664 (Medium, Largest),
+  390x763, 390x844 E-ink and 1280x800: nothing cut, nothing scrolls on Explore or Quiz, and the keypad stays put.

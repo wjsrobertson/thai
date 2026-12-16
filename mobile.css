@@ -628,7 +628,7 @@ html.modal-open body { overflow: clip; }
 .time-dirs .seg-btn { min-height: 44px; padding: 8px 6px; font-size: calc(15px * var(--fs, 1)); }
 /* Explore | Quiz as the other sections' pages (2026-12-16, the user: "explore and quiz can get icons and become
    sub menu items"): an icon over its name, across the pinned row. */
-.time-top .segmented { max-width: none; }
+.time-top .segmented.segmented { max-width: none; }
 .time-top .seg-btn { min-height: 44px; padding: 2px 6px; }
 /* Time | Date the top menu, Learn | Explore | Quiz under it, both pinned, as the Dictionary's two rows
    (2026-12-16, the user: "Time | Date should be the top menu and Learn | Explore | Quiz submenu"). A
@@ -682,6 +682,27 @@ html.modal-open body { overflow: clip; }
   .date-day { height: 32px; }
   .date-explore .time-th { font-size: calc(26px * var(--fs, 1)); }
 }
+/* Numbers fills the screen as Time does (2026-12-16): what's asked takes the height, the keypad or the answers at
+   the foot. */
+.stage[data-view="numbers"] { padding-bottom: 18px; }
+.stage[data-view="numbers"]:not([data-number-page="learn"]) { display: flex; flex-direction: column; }
+.stage[data-view="numbers"]:not([data-number-page="learn"]) .numbers { flex: 1 0 auto; width: 100%; }
+.nu-explore:not([hidden]), .nu-quiz:not([hidden]) { flex: 1 0 auto; }
+.nu-explore { justify-content: space-between; }
+.nu-explore .time-say { margin: auto 0; }
+.nu-quiz { gap: 10px; }
+.nu-sets .seg-btn { padding: 2px; }
+.nu-pad { max-width: none; }
+.nu-quiz .time-dirs .seg-btn { padding-inline: 2px; font-size: min(calc(15px * var(--fs, 1)), 15px); }
+/* 664 (Safari with its bars): the keys and answers a little shorter, 44 at the least. */
+@media (max-height: 700px) {
+  .nu-quiz { gap: 8px; }
+  .nu-q { padding: 4px 8px; }
+  .nu-answers { gap: 6px; }
+  .nu-answers .learn-pill { height: 44px; }
+  .nu-quiz .nu-key { height: 48px; }
+}
+#nu-th { height: calc(30px * 1.4 * var(--fs, 1)); line-height: calc(30px * 1.4 * var(--fs, 1)); }
 /* Grammar's Explore and Quiz fill the screen as Time's (2026-12-16): the sentence or the question takes the
    height between, what you tap at the foot. Learn is a page that scrolls. */
 .stage[data-view="grammar"]:is([data-grammar-page="explore"], [data-grammar-page="quiz"]) { display: flex; flex-direction: column; padding-bottom: 18px; }

@@ -125,6 +125,8 @@
       <button type="button" class="more-item" role="menuitem" data-view="grammar"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h6v7H3zM15 8.5h6v7h-6zM9 12h6" /></svg><span class="more-label">Grammar</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="classifiers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5" /><rect x="13.5" y="4" width="7" height="7" rx="1.5" /><rect x="3.5" y="14" width="7" height="7" rx="1.5" /><path d="M17 14.5v6M14 17.5h6" /></svg><span class="more-label">Classifiers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="dictionary"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="more-label">Dictionary</span><span class="more-chevron" aria-hidden="true">›</span></button>
+      <!-- Numbers (2026-12-16): any number said, and quizzes on hearing and reading them. -->
+      <button type="button" class="more-item" role="menuitem" data-view="numbers"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16" /></svg><span class="more-label">Numbers</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="more-item" role="menuitem" data-view="time"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><span class="more-label">Time</span><span class="more-chevron" aria-hidden="true">›</span></button>
       <!-- Typing (2026-12-09, the user's call, from the mock-up): learning the keys, word by word. -->
       <button type="button" class="more-item" role="menuitem" data-view="typing"><svg class="more-svg page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg><span class="more-label">Typing</span><span class="more-chevron" aria-hidden="true">›</span></button>
@@ -141,8 +143,8 @@
     // change (applyMenu). 'experienced' is the menu as it was before there was a choice, and the default.
     (function () {
       var PRESETS = {
-        beginner: ['alphabet', 'words', 'phrases', 'dictionary', 'home', 'tones', 'stories', 'vocab', 'grammar', 'classifiers', 'time', 'typing'],
-        experienced: ['words', 'phrases', 'stories', 'vocab', 'home', 'alphabet', 'tones', 'grammar', 'classifiers', 'dictionary', 'time', 'typing'],
+        beginner: ['alphabet', 'words', 'phrases', 'dictionary', 'home', 'tones', 'stories', 'vocab', 'grammar', 'classifiers', 'numbers', 'time', 'typing'],
+        experienced: ['words', 'phrases', 'stories', 'vocab', 'home', 'alphabet', 'tones', 'grammar', 'classifiers', 'dictionary', 'numbers', 'time', 'typing'],
       };
       var BAR = 4, all = PRESETS.experienced;
       var nav = document.querySelector('.tabs'), list = document.querySelector('.more-panel');
@@ -1356,6 +1358,58 @@
           <p class="time-q-reveal" id="date-q-reveal"></p>
         </div>
         <div class="learn-pills time-answers date-answers" id="date-answers"></div>
+      </div>
+    </section>
+
+    <!-- Numbers (renderNumbers, 2026-12-16; numbers.js): Learn, a lesson as Time's; Explore, a number typed on the
+         keypad, its digits in their places with the word for each, and the Thai; Quiz, a number heard or read,
+         typed on the keypad, or its Thai picked from four. -->
+    <section class="time numbers numbers-only" id="numbers-section" hidden>
+      <div class="time-top">
+        <div class="segmented time-page-switch" role="radiogroup" aria-label="Numbers page">
+          <button type="button" role="radio" class="seg-btn" data-number-page="learn" aria-checked="false" aria-label="Learn" title="How Thai numbers are built"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
+          <button type="button" role="radio" class="seg-btn" data-number-page="explore" aria-checked="false" aria-label="Explore" title="Type a number and hear it said"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg><span class="seg-label">Explore</span></button>
+          <button type="button" role="radio" class="seg-btn" data-number-page="quiz" aria-checked="false" aria-label="Quiz" title="Hear, read and say numbers"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
+        </div>
+      </div>
+      <div class="time-learn" id="numbers-learn" hidden></div>
+      <div class="nu-explore" id="numbers-explore" hidden>
+        <div class="nu-places" id="nu-places"></div>
+        <div class="time-say">
+          <div class="time-say-main">
+            <p class="time-th" id="nu-th" lang="th"></p>
+            <button type="button" class="row-speak reader-play time-play" id="nu-play" aria-label="Play" title="Play (P)"></button>
+          </div>
+          <p class="time-tr" id="nu-tr"></p>
+          <p class="time-en nu-en" id="nu-en"></p>
+        </div>
+        <div class="nu-pad" id="nu-pad"></div>
+      </div>
+      <div class="nu-quiz" id="numbers-quiz" hidden>
+        <div class="segmented time-dirs" role="radiogroup" aria-label="Quiz direction">
+          <button type="button" role="radio" class="seg-btn" data-number-dir="listen" aria-checked="false" title="Hear a number, type it"><span class="dir-long">Listen</span><span class="dir-short" aria-label="Listen"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path class="wave wave1" d="M15.5 8.5a5 5 0 0 1 0 7" /><path class="wave wave2" d="M18.5 5.5a9.5 9.5 0 0 1 0 13" /><path class="mute-x" d="M16 9l6 6M22 9l-6 6" /></svg></span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg>123</button>
+          <button type="button" role="radio" class="seg-btn" data-number-dir="th" aria-checked="false" title="Read the Thai, type the number"><span class="dir-long">Thai</span><span class="dir-short">TH</span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg>123</button>
+          <button type="button" role="radio" class="seg-btn" data-number-dir="num" aria-checked="false" title="Read the number, pick the Thai">123<svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg><span class="dir-long">Thai</span><span class="dir-short">TH</span></button>
+          <button type="button" role="radio" class="seg-btn" data-number-dir="digits" aria-checked="false" title="Read Thai digits, type the number"><span lang="th">๑๒๓</span><svg class="arrow-icon" viewBox="0 0 16 16" role="img" aria-label="to"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg>123</button>
+        </div>
+        <div class="segmented time-dirs nu-sets" role="radiogroup" aria-label="Which numbers">
+          <button type="button" role="radio" class="seg-btn" data-number-set="99" aria-checked="false" title="One to ninety-nine">1–99</button>
+          <button type="button" role="radio" class="seg-btn" data-number-set="999" aria-checked="false" title="Hundreds">100s</button>
+          <button type="button" role="radio" class="seg-btn" data-number-set="big" aria-checked="false" title="Thousands to millions">1,000s</button>
+          <button type="button" role="radio" class="seg-btn" data-number-set="price" aria-checked="false" title="Prices in baht, some said the short way">Prices</button>
+          <button type="button" role="radio" class="seg-btn" data-number-set="phone" aria-checked="false" title="Phone numbers">Phone</button>
+        </div>
+        <div class="time-q nu-q">
+          <div class="time-q-say">
+            <p class="time-q-prompt" id="nu-q-prompt"></p>
+            <button type="button" class="row-speak reader-play time-q-play" id="nu-q-play" aria-label="Play" title="Play (P)"></button>
+          </div>
+          <p class="nu-typed" id="nu-typed" aria-live="polite"></p>
+          <p class="time-q-reveal" id="nu-q-reveal"></p>
+          <button type="button" class="ghost nu-next" id="nu-next" title="Next (Enter)">Next ›</button>
+        </div>
+        <div class="nu-pad" id="nu-q-pad"></div>
+        <div class="learn-pills nu-answers" id="nu-answers"></div>
       </div>
     </section>
 

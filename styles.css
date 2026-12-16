@@ -136,12 +136,13 @@ button:active:not(:disabled), [role="button"]:active, summary:active, label.sett
 
 /* The device's Reduce Motion setting (iPhone: Accessibility → Motion): no card flip, pulsing,
    sliding or smooth scrolling; things change at once (2026-10-13). Only the sound waves honoured it
-   before. Transitions still end (and fire transitionend), just at once. */
+   before. Transitions 0s, not .01ms (2026-12-16): .01 started one on every change, so text being fitted to its
+   box measured its old size at each step and shrank to the least. Nothing here waits for transitionend. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
@@ -3121,6 +3122,11 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .stage[data-view="time"] .flashcards-only,
 .stage[data-view="time"] .wordlist-only,
 .stage[data-view="time"] .deck-picker-bar,
+.stage[data-view="numbers"] .card-wrap,
+.stage[data-view="numbers"] .flashcards-only,
+.stage[data-view="numbers"] .wordlist-only,
+.stage[data-view="numbers"] .deck-picker-bar,
+.stage:not([data-view="numbers"]) .numbers-only,
 .stage:not([data-view="time"]) .time-only {
   display: none !important;
 }
@@ -3140,6 +3146,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 /* Explore | Quiz (Everyday | Official beside it went 2026-10-23). */
 .time-top { display: flex; justify-content: center; gap: 8px; }
 .time-top .segmented { display: flex; flex: 1 1 0; max-width: 280px; }
+.time-top .time-page-switch { max-width: 340px; } /* Learn made it three (2026-12-16): at 280 Quiz hung out of it */
 /* As tall as Cards' (2026-10-21, the user's call: they were 40px here); a phone's 44 is mobile.css's. */
 .time-top .seg-btn, .time-dirs .seg-btn { flex: 1 1 0; }
 .time-explore, .time-quiz { display: flex; flex-direction: column; gap: 14px; }
@@ -3245,6 +3252,44 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .time-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .time-answers .learn-pill { height: 64px; min-height: 0; padding: 4px 8px; overflow: hidden; font-size: calc(20px * var(--fs, 1)); }
 .time-answers .learn-pill.thai-pill { font-size: calc(24px * var(--fs, 1)); }
+
+/* ---------- Numbers (renderNumbers, 2026-12-16): Time's looks, its own places and keypad ---------- */
+.nu-explore, .nu-quiz { display: flex; flex-direction: column; gap: 14px; }
+.nu-explore[hidden], .nu-quiz[hidden], .nu-pad[hidden], .nu-answers[hidden], .nu-typed[hidden], .nu-next[hidden] { display: none; }
+/* A column a place, millions to units: the digit, its word, the place's. An empty one keeps its name, faint. */
+.nu-places { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 520px; margin: 0 auto; }
+.nu-place { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 6px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+.nu-place.none { border-color: transparent; background: none; cursor: default; opacity: 1; }
+.nu-digit { height: 1.25em; font-size: calc(28px * var(--fs, 1)); font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.nu-place.none .nu-digit { color: var(--muted); font-weight: 400; }
+.nu-word { height: 1.5em; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; white-space: nowrap; }
+.nu-word.odd { color: var(--accent); font-weight: 700; }
+.nu-name { color: var(--muted); }
+/* Each a set height, so the keypad stays put as the number grows (fitNumberSay shrinks a long one). */
+.numbers .time-say .time-th { height: 1.4em; }
+#nu-th { height: calc(32px * 1.4 * var(--fs, 1)); line-height: calc(32px * 1.4 * var(--fs, 1)); }
+.nu-en { height: calc(16px * 1.3 * 2 * var(--fs, 1)); line-height: 1.3; white-space: normal; text-wrap: balance; } /* two lines: a long one's English */
+.lesson-words.nu-long { grid-template-columns: minmax(0, 1fr); } /* Learn's long numbers, a row each */
+.nu-long .lesson-word { justify-content: flex-start; column-gap: 10px; text-align: left; }
+.nu-long .lesson-word-what { margin-left: auto; }
+.nu-quiz .time-dirs .seg-btn { font-size: min(calc(15px * var(--fs, 1)), 15px); white-space: nowrap; } /* four and five across a phone: no bigger at the larger text sizes */
+#nu-tr { height: calc(17px * 1.4 * var(--fs, 1)); line-height: calc(17px * 1.4 * var(--fs, 1)); }
+.nu-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; margin: 0 auto; }
+.nu-key { display: grid; place-items: center; min-width: 0; height: 52px; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); color: var(--ink); font: inherit; font-size: calc(22px * var(--fs, 1)); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.nu-key:active { background: var(--panel); }
+.nu-key-fn { background: var(--panel); color: var(--muted); }
+.nu-any::before { content: "Random"; font-size: calc(15px * var(--fs, 1)); }
+.nu-key-go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.nu-key-go:disabled { background: var(--panel); border-color: var(--border); color: var(--muted); cursor: default; }
+.nu-q { gap: 4px; }
+.nu-q-prompt.figures { font-size: min(calc(40px * var(--fs, 1)), 48px); line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nu-typed { height: calc(28px * 1.4 * var(--fs, 1)); margin: 0; color: var(--ink); font-size: calc(28px * var(--fs, 1)); font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nu-typed.empty { color: var(--muted); font-size: calc(18px * var(--fs, 1)); font-weight: 400; line-height: calc(28px * 1.4 * var(--fs, 1)); }
+.nu-typed.right { color: var(--good); }
+.nu-typed.wrong { color: var(--again); }
+.nu-next { min-height: 44px; padding: 6px 18px; }
+.nu-answers { display: grid; grid-template-columns: 1fr; gap: 8px; max-width: none; }
+.nu-answers .learn-pill { height: 48px; min-height: 0; padding: 0 12px; overflow: hidden; font-size: min(calc(21px * var(--fs, 1)), 24px); line-height: 1.45; white-space: nowrap; }
 
 /* ---------- the word dialog (showWordPop) ---------- */
 /* A card sized to its content on every screen size (mobile.css makes other dialogs full-screen
@@ -4401,7 +4446,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] *, :root[data-theme="eink"] *::before, :root[data-theme="eink"] *::after {
   animation-duration: .01ms !important;     /* as Reduce Motion's block: they still end, at once */
   animation-iteration-count: 1 !important;
-  transition-duration: .01ms !important;
+  transition-duration: 0s !important;
   scroll-behavior: auto !important;
   box-shadow: none !important;
   text-shadow: none !important;

@@ -210,7 +210,7 @@ def checks(ws, size):
     tap(ws, '#tab-more', wait=0.6)
     more = json.loads(js(ws, "JSON.stringify([...document.querySelectorAll('.more-item')].filter(b => b.getClientRects().length).map(b => b.dataset.view || b.dataset.action))"))
     C('The tab bar is Words, Phrases, Stories, Vocabulary, More; More has the rest, Home first, Settings last (Settings → Menu, Experienced, the default: 12-16)',
-      tabs_shown == ['words', 'phrases', 'stories', 'vocab', 'tab-more'] and more == ['home', 'alphabet', 'tones', 'grammar', 'classifiers', 'dictionary', 'time', 'typing', 'settings'], f"bar {tabs_shown}, More {more}")
+      tabs_shown == ['words', 'phrases', 'stories', 'vocab', 'tab-more'] and more == ['home', 'alphabet', 'tones', 'grammar', 'classifiers', 'dictionary', 'numbers', 'time', 'typing', 'settings'], f"bar {tabs_shown}, More {more}")
     tap(ws, '.more-item[data-action=settings]', wait=1.0)
     ss = R(ws, '#settings-search')
     C("Settings: the search as tall as the Dictionary's, as far in (left, height; its top too till 2026-12-16)", same(ss, se, 'lh'), f"{fmt(ss)} / {fmt(se)}")
