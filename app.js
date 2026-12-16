@@ -155,9 +155,7 @@ const els = {
   spKey: document.getElementById('sk-key'),
   spHeard: document.getElementById('sk-heard'),
   spPrev: document.getElementById('sk-prev'),
-  spMine: document.getElementById('sk-mine'),
   spMic: document.getElementById('sk-mic'),
-  spBoth: document.getElementById('sk-both'),
   spNext: document.getElementById('sk-next'),
   typingSection: document.getElementById('typing-section'), // Typing (2026-12-09): its path, a round, a round's end
   tyKeysPage: document.getElementById('ty-keys-page'), // Keys (2026-12-10)
@@ -8961,8 +8959,8 @@ function handleTypingKey(e) {
 //   tone's height. Until then your middle was learnt from your last 20 takes (settings.speakVoiceEst, read
 //   by nothing now): a semitone out, and half of right lows were marked wrong.
 // - Wrong only when it's clear (speak.js judgeTone).
-// No score (docs/speaking.md): the curves are the feature, "Heard falling" a hint. A take is kept only while
-// it's on screen; nothing leaves the device. Shadow (a story line's melody) waits for syllable timings.
+// No score (docs/speaking.md): the curves are the feature, "Heard falling" a hint. A take isn't played back
+// (2026-12-16, the user's call: Hear your take and The recording, then yours went); nothing leaves the device. Shadow (a story line's melody) waits for syllable timings.
 const SPEAK_HINT = {
   mid: 'Level, at your ordinary pitch.', low: 'Start under your middle and stay down.', falling: 'Start high, climb a touch, then drop right through.',
   high: 'Start at your middle and climb to the top.', rising: 'Dip low first, then climb.',
@@ -8974,10 +8972,10 @@ let speakModel = null; // data/speak-model.json (loadSpeakModel)
 const spTracker = () => speakModel?.tracker || 'yin';
 let spCtx = null;
 const spAudio = () => (spCtx ||= new (window.AudioContext || window.webkitAudioContext)());
-// say: the words, in turn (sayFor: the set they're from); pool: every word Speak has (spPool); take: the last
-// take ({ pts, buffer }); said: its contour; rec: while recording ({ stop }); clips: a word's clip, decoded
+// say: the words, in turn (sayFor: the set they're from); pool: every word Speak has (spPool); said: the last
+// take's contour; rec: while recording ({ stop }); clips: a word's clip, decoded
 // and tracked, by what's said.
-const sp = { say: [], sayFor: null, sayAt: 0, pool: null, take: null, said: null, rec: null, clips: new Map(), playing: null };
+const sp = { say: [], sayFor: null, sayAt: 0, pool: null, said: null, rec: null, clips: new Map() };
 
 async function loadSpeakModel() {
   if (speakModel) return speakModel;
@@ -9087,31 +9085,17 @@ async function spClip(say) {
   sp.clips.set(say, c);
   return c;
 }
-function spPlayTake() {
-  if (!sp.take?.buffer || mutedNotice()) return Promise.resolve();
-  return new Promise((done) => {
-    sp.playing?.stop();
-    const src = spAudio().createBufferSource();
-    src.buffer = sp.take.buffer;
-    src.connect(spAudio().destination);
-    src.onended = () => { if (sp.playing === src) sp.playing = null; done(); };
-    sp.playing = src;
-    spAudio().resume().then(() => src.start());
-  });
-}
 function spStopAll() {
   spQuiet();
   stopAudio();
 }
-// The microphone and a take playing stop (off Speak's page), leaving the app's own audio be.
+// The microphone stops (off Speak's page), leaving the app's own audio be.
 function spQuiet() {
   sp.rec?.stop();
-  sp.playing?.stop();
-  sp.playing = null;
 }
 
 // Record till the voice stops (or `longest` seconds, or the button again), drawing as it goes: `live(pts)`
-// each frame. { pts (voiced), buffer (to play back, if MediaRecorder could) }. The iPhone plays quietly
+// each frame. { pts (voiced), more (for the model) }. The iPhone plays quietly
 // while a microphone is open, so the tracks stop after each take.
 async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
   const mic = els.spMic;
@@ -9157,7 +9141,7 @@ async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
       try {
         const bytes = await new Blob(chunks).arrayBuffer();
         buffer = await new Promise((ok, no) => spAudio().decodeAudioData(bytes, ok, no));
-      } catch { /* no playback of this take */ }
+      } catch { /* the frames read live are used */ }
     }
   } finally {
     stream?.getTracks().forEach((tr) => tr.stop());
@@ -9169,7 +9153,7 @@ async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
   // more: its voicing strength and loudness, for the model (speak.js moreOf, 2026-12-16); none when read live.
   const track = buffer ? trackOf(buffer.getChannelData(0), buffer.sampleRate, spTracker()) : [];
   const { from, to } = syllableIn(track), whole = voiced(track, from, to);
-  return whole.length >= 5 ? { pts: whole, buffer, more: moreOf(track, whole) } : { pts: voiced(pts), buffer, more: null };
+  return whole.length >= 5 ? { pts: whole, more: moreOf(track, whole) } : { pts: voiced(pts), more: null };
 }
 // Why there's no take: the microphone refused, missing, or not allowed here.
 function spMicError(err) {
@@ -9267,8 +9251,6 @@ const spToneName = (tone) => { const b = document.createElement('b'); b.dataset.
 
 function spShowWord() {
   sp.said = null;
-  sp.take = null;
-  els.spMine.disabled = els.spBoth.disabled = true;
   const w = spWordNow();
   els.spListen.disabled = els.spThai.disabled = els.spMic.disabled = !w;
   if (!w) { // an empty set (Missed lately, before anything's missed): no word, nothing to say
@@ -9306,7 +9288,7 @@ function spVerdict(w, c, span, more = null) {
   const tick = () => Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' });
   if (said === 'right') {
     line.append(tick(), 'Heard ', spToneName(h.tone), '.');
-    spHeard(line, spSmall('Hear yours after the recording: right of the microphone.'));
+    spHeard(line);
   } else if (said === 'close') {
     line.append(tick(), 'Close to ', spToneName(w.tone), '.');
     spHeard(line, spSmall(`It leans a little towards ${h.tone}.`));
@@ -9348,12 +9330,9 @@ async function spSay() {
   // 100–150 ms two thirds, from 200 ms about 80%). The voiced part of a take, trimmed (voiced()), is a
   // little shorter than the syllable: 0.12 s is about a 150 ms syllable.
   const span = got.pts[got.pts.length - 1].t - got.pts[0].t;
-  if (span < 0.12) { spHeard(spSmall('Too quick to tell. Say it a little slower, holding the vowel.')); sp.take = got; sp.said = c; els.spMine.disabled = !got.buffer; spDrawWord(); return; }
-  sp.take = got;
+  if (span < 0.12) { spHeard(spSmall('Too quick to tell. Say it a little slower, holding the vowel.')); sp.said = c; spDrawWord(); return; }
   sp.said = c;
-  sp.lastPts = got.pts;
-  els.spMine.disabled = !got.buffer;
-  els.spBoth.disabled = false;
+  sp.lastPts = got.pts; // for spKeepTake
   spVerdict(w, c, span, got.more);
   spDrawWord();
 }
@@ -9381,7 +9360,6 @@ function spStep(by) {
 function spMicTap() {
   if (sp.rec) { sp.rec.stop(); return; }
   spAudio();
-  sp.playing?.stop();
   stopAudio();
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { spHeard(spSmall(spMicError())); return; }
   spSay().catch((err) => spHeard(spSmall(spMicError(err))));
@@ -9393,16 +9371,8 @@ function setupSpeaking() {
   els.spListen.append(speakerIcon()); // the word's speaker, top right (2026-12-15, the user: it showed empty)
   els.spListen.addEventListener('click', () => { const w = spWordNow(); if (w) speakAndWait(w.say, 'th'); });
   els.spThai.addEventListener('click', () => { const w = spWordNow(); if (w) showWordPop(els.spThai, w.card); });
-  els.spMine.addEventListener('click', () => spPlayTake());
   els.speakTakesCopy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(JSON.stringify(spTakes())); toast(`Copied ${plural(spTakes().length, 'take')}: paste them to Claude`); } catch { toast('Couldn’t copy'); }
-  });
-  els.spBoth.addEventListener('click', async () => {
-    const w = spWordNow();
-    if (!w) return;
-    sp.playing?.stop();
-    await speakAndWait(w.say, 'th');
-    await spPlayTake();
   });
   addEventListener('resize', () => { if (onSpeak() && !sp.rec) spDrawWord(); });
 }

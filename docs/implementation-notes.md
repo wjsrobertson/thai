@@ -12979,3 +12979,11 @@ shading as main menu?", then yes to both changes proposed.
   keep the page's colour. E-ink is the same (both white). Wider screens unchanged.
 - Headless (bars_probe.py, with a 34 px strip emulated): Words, Alphabet, Dictionary, Numbers, Time and Cards at 390 × 844 Light, 390 × 664
   Dark and 1280 × 800. **To check on the iPhone:** the status bar's area in Safari takes the switch's shade, and the top doesn't fade.
+
+## Speak: only ‹, the microphone and › (2026-12-16)
+
+The user: "there are two icons between the navigation and record icons … please remove them". They were Hear your take and The recording,
+then yours. A take can't be played back now, so it's dropped once read (`sp.take`, `spPlayTake` and their buttons are gone); your
+curve stays over the tone's till the next word. A right take's line is "✓ Heard low." alone: under it was "Hear
+yours after the recording". The recording is still the speaker beside the word. The mock-up keeps its five buttons.
+Headless: sp_judge.py (its state no longer reads the two).
