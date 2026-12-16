@@ -263,6 +263,7 @@ html { scroll-padding: calc(var(--pinned-h) + 12px) 0 calc(var(--tabbar-h) + env
 /* Corner controls shrink so they no longer cover the word (72 px since 2026-10-09, from 48). */
 .card .face { padding: 84px 16px; }
 .card .face-body.pic-beside.no-note > :not(.card-pic) { margin-block: 0; }
+.card .face-body.pic-beside.no-note .card-pic { width: auto; height: 100px; } /* 112 was over the room itself, so the words shrank to their least for nothing */
 .card .face:has(> .face-body.pic-beside) { padding-block: 70px; } /* a letter's back in Safari (664): its last line was cut off once the topic button had a row of its own (2026-12-16) */
 .pos-badge { top: 10px; left: 10px; height: 28px; min-width: 56px; padding: 0 10px; font-size: 13px; }
 .speak, .flip-btn, .spell-btn { width: 72px; height: 72px; }

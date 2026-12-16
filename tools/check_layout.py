@@ -248,7 +248,8 @@ def checks(ws, size):
         went = scrolled_by(ws, by=400); time.sleep(0.5)
         line2 = R(ws, '#alpha-hint')
         if went > 0:
-            C(f'Letters ({SET}): the row pinned 12 under the page switch when the page scrolls (the set picker over it scrolls away, 2026-12-16)', line2 and near(line2['t'], R(ws, '.section-bar')['b'] + 12, 1.5), f"scrolled {went}px, {line['t']:.0f} → {line2 and line2['t']:.0f}")
+            # (On a tall screen the page may not scroll far enough to pin it.)
+            C(f'Letters ({SET}): the row pinned 12 under the page switch when the page scrolls (the set picker over it scrolls away, 2026-12-16)', line2 and near(line2['t'], max(R(ws, '.section-bar')['b'] + 12, line['t'] - went), 1.5), f"scrolled {went}px, {line['t']:.0f} → {line2 and line2['t']:.0f}")
         else:
             C(f'Letters ({SET}): the row pinned (the page fits, nothing to scroll)', True, 'skipped')
         js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.3)
