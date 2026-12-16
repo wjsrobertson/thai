@@ -826,7 +826,8 @@ function endOfStudyDay(ts = Date.now()) {
 // one wok for the two of them till 2026-12-13: dayAway, dayWrite), sr stories read,
 // t seconds by part ({ cards, vocab, stories, quiz, write, other }), tn the Tones flashcards' answers by
 // tone and those right ({ low, lowok, … }, from 2026-12-13), tq and tl the same for Tones' Read and Listen quizzes
-// (from 2026-12-14).
+// (from 2026-12-14); qd/qdok Time's Date quiz, gq/gqok Grammar's, and gc Grammar's by chapter ({ no, nook, … })
+// (from 2026-12-16).
 function dayLog(store, now = Date.now()) {
   store.daily ||= {};
   const key = dayKey(now);
@@ -13830,6 +13831,11 @@ function grammarAnswered(ok) {
   else quiz.back.push({ id: quiz.q.id, in: 4 }); // three others between
   quiz.back = quiz.back.filter((b, i, l) => l.findIndex((x) => x.id === b.id) === i);
   bumpDay('gq', ok); // Progress
+  const store = loadStore(); // and by chapter, for Home's panel and Try next (2026-12-16)
+  const log = (dayLog(store).gc ||= {});
+  log[quiz.chapter] = (log[quiz.chapter] || 0) + 1;
+  if (ok) log[`${quiz.chapter}ok`] = (log[`${quiz.chapter}ok`] || 0) + 1;
+  saveStore(store);
 }
 function answerGrammar(i) {
   const quiz = state.grammarQuiz;
@@ -14541,7 +14547,7 @@ function answerDate(at) {
   if (!quiz || quiz.picked !== null || at >= quiz.order.length) return;
   quiz.picked = at;
   const right = quiz.order[at] === 0;
-  bumpDay('qt', right); // Progress: Time's answers (the section's), not a new count
+  bumpDay('qd', right); // Progress: Date's own since 2026-12-16 (Time's qt for its first hours)
   if (!right && !quiz.comebacks.some((c) => c.q === quiz.q)) quiz.comebacks.push({ q: quiz.q, dir: quiz.dir, in: 3 });
   renderDateQuiz();
   if (quiz.dir !== 'listen' && timeSaysOnChange()) speak(quiz.q.th);
@@ -15766,9 +15772,9 @@ function progressDays(n, daily = Backup.combinedDaily(loadStore())) { // this de
 // one of them is still right; one with both can't be told apart, so it's left out of the shares.
 const dayAway = (d) => [(d.aw || 0) + (d.w ? 0 : d.wa || 0), (d.awok || 0) + (d.w ? 0 : d.wa ? d.wok || 0 : 0)];
 const dayWrite = (d) => [(d.wr || 0) + (d.wa ? 0 : d.w || 0), (d.wrok || 0) + (d.wa ? 0 : d.w ? d.wok || 0 : 0)];
-// `gq`/`gqok`: Grammar's Quiz (2026-12-16).
-const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qc || 0) + (d.gq || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
-const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qcok || 0) + (d.gqok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qc || 0) + (d.gq || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
+// `gq`/`gqok`: Grammar's Quiz (2026-12-16); `qd`/`qdok`: Time's Date Quiz (the same day).
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qd || 0) + (d.qc || 0) + (d.gq || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qdok || 0) + (d.qcok || 0) + (d.gqok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qd || 0) + (d.qc || 0) + (d.gq || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
 const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
 // A day studied: an answer, a story read, or two minutes on anything but browsing.
 const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
@@ -16163,7 +16169,40 @@ function trySuggestions(known) {
     const quiz = asked > 0 || !!store.tryDone?.time;
     add(quiz ? 'time-quiz' : 'time', 'time', 46 - ((today.qt || 0) >= 10 ? 25 : 0), {
       title: quiz ? 'Quiz yourself on the time' : 'Learn to tell the time', why: quiz ? 'Read it, say it or hear it, and pick the right clock.' : 'You know the numbers. See how Thai splits up the day.',
-      label: quiz ? 'Start the quiz' : 'Open Time', go: () => { setPreferences({ timePage: quiz ? 'quiz' : 'explore', timeKind: 'time' }); goTo('time'); },
+      label: quiz ? 'Start the quiz' : 'Time lesson', go: () => { setPreferences({ timePage: quiz ? 'quiz' : 'learn', timeKind: 'time' }); goTo('time'); }, // Learn since 2026-12-16 (Explore before there was one)
+    });
+    // Date, the same way (2026-12-16): its own kind, its own answers.
+    const dates = Object.values(Backup.combinedDaily(store)).some((d) => d.qd) || !!store.tryDone?.date;
+    add(dates ? 'date-quiz' : 'date', 'time', 45 - ((today.qd || 0) >= 10 ? 25 : 0), {
+      title: dates ? 'Quiz yourself on days and dates' : 'Learn the days, months and dates', why: dates ? 'Weekdays, months, whole dates and the day after tomorrow.' : 'Each day has its planet, and a month’s ending says how long it is.',
+      label: dates ? 'Start the quiz' : 'Date lesson', go: () => { setPreferences({ timePage: dates ? 'quiz' : 'learn', timeKind: 'date' }); goTo('time'); },
+    });
+  }
+
+  // ----- Grammar (2026-12-16) -----
+
+  // Its chapters in their order, once there are words to put together: one begun, its cards; else the first
+  // not begun, its lesson (or, the lesson opened from here before, its cards). And one its Quiz catches you on.
+  const chapters = grammarProgress(items);
+  const chapterBegun = (c) => c.begun || c.asked;
+  if (known.size >= 30 || chapters.some(chapterBegun)) {
+    const grammarToday = (today.gq || 0) >= 10 ? 25 : 0;
+    const part = chapters.find((c) => c.begun && c.begun < c.n);
+    const next = chapters.find((c) => !chapterBegun(c));
+    const c = part || next;
+    if (c) {
+      const seen = c.begun || store.tryDone?.[`grammar-${c.ch.id}`];
+      const first = !chapters.some(chapterBegun);
+      add(`grammar-${c.ch.id}`, 'grammar', 53 - grammarToday, {
+        title: c.begun ? `Carry on with “${c.ch.name}”` : first && !seen ? 'Start Grammar: building a sentence' : `${seen ? 'Practise' : 'Learn'} “${c.ch.name}”`,
+        why: c.begun ? `${fmtCount(c.begun)} of its ${c.n} patterns started.` : seen ? `Its ${c.n} patterns, as cards.` : first ? 'You know some words. See how they go together.' : `The next chapter of Grammar: ${c.ch.about}.`,
+        label: seen ? 'Grammar cards' : 'Grammar lesson', go: () => openGrammar(c.ch.id, seen ? 'cards' : 'learn'),
+      });
+    }
+    const weak = chapters.filter((x) => x.asked >= 10 && x.right / x.asked < 0.75).sort((a, b) => a.right / a.asked - b.right / b.asked)[0];
+    if (weak) add('grammar-again', 'grammar', 51 - grammarToday, {
+      title: `Go over “${weak.ch.name}”`, why: `You got ${pctOf(weak.right, weak.asked)}% right on its Quiz in the last 4 weeks.`,
+      label: 'Start the quiz', go: () => openGrammar(weak.ch.id, 'quiz'),
     });
   }
 
@@ -16330,7 +16369,7 @@ async function renderProgress() {
   // A panel with nothing to show yet is left out (2026-12-13: a new learner had a page of noughts), one
   // line at the foot saying there's more to come.
   const habit = progressHabit();
-  const panels = [progressTryNext(known), progressHeadline(known), habit, progressGrowth(known), progressCards(), progressTones(), progressPractice(), progressSlips(), progressAlphabet(), progressClassifiers(), progressTyping(), progressMore(known)].filter(Boolean);
+  const panels = [progressTryNext(known), progressHeadline(known), habit, progressGrowth(known), progressCards(), progressTones(), progressPractice(), progressSlips(), progressAlphabet(), progressClassifiers(), progressGrammar(), progressTyping(), progressMore(known)].filter(Boolean);
   if (!habit) panels.push(pEl('p', 'pg-wide pg-to-come', 'Your weeks, words, cards, letters and stories show here as you go.'));
   // Half-width panels go in twos on a wide screen: one left without its pair takes the row.
   let half = null;
@@ -16966,17 +17005,17 @@ function progressTones() {
 
 // Listening to and building stories' lines, the time, and writing: how often each went right in the last 4
 // weeks, and the change from the 4 before (2026-12-13: the answers were kept but shown nowhere; Classifiers'
-// Quiz and Typing have it on their own panels). Only those practised; a row opens its page.
+// Quiz, Grammar's and Typing have it on their own panels). Only those practised; a row opens its page.
 const PRACTICE_MIN = 5; // answers for a share, and 20 each side for a change
 function progressPractice() {
   const days = progressDays(RATE_DAYS * 2);
   const write1 = { wr: 0, wrok: 1 };
   const sum = (arr, f) => arr.reduce((a, { d }) => a + (f in write1 ? dayWrite(d)[write1[f]] : d[f] || 0), 0);
   const [prev, cur] = [days.slice(0, RATE_DAYS), days.slice(RATE_DAYS)];
-  const quizTime = () => { setPreferences({ timePage: 'quiz' }); goTo('time'); };
+  const quizTime = (timeKind) => () => { setPreferences({ timePage: 'quiz', timeKind }); goTo('time'); };
   const write = () => { setPreferences({ alphaPage: 'write' }); goTo('alphabet'); };
   const rows = [['sl', 'Listen', 'line', () => goStoryPage('listen')], ['sb', 'Build', 'line', () => goStoryPage('build')],
-    ['qt', 'Time', 'answer', quizTime], ['gq', 'Grammar', 'answer', () => { setPreferences({ grammarPage: 'quiz' }); goTo('grammar'); }], ['wr', 'Write', 'letter', write]]
+    ['qt', 'Time', 'answer', quizTime('time')], ['qd', 'Date', 'answer', quizTime('date')], ['wr', 'Write', 'letter', write]]
     .map(([f, name, unit, go]) => ({ f, name, unit, go, n: sum(cur, f), ok: sum(cur, `${f}ok`), n0: sum(prev, f), ok0: sum(prev, `${f}ok`) })).filter((r) => r.n);
   if (!rows.length) return null;
   const p = progressPanel('Practice, last 4 weeks', 'pg-wide');
@@ -17052,6 +17091,52 @@ function progressClassifiers() {
     pgFact(qc ? `${pctOf(qcok, qc)}%` : '–', qc ? 'right on Quiz, last 4 weeks' : 'Quiz: not tried yet'));
   p.append(sub('Everyday', everyday), g, sub('The rest', rest), bar, keys, facts);
   return pgFold(p, 'classifiers', { name: 'Classifiers', what: 'classifiers', line: `${fmtCount(solid(everyday))} of the ${everyday.length} everyday ones solid, ${fmtCount(solid(clfs))} of all ${fmtCount(clfs.length)}`, n: strengthCounts(everyday, tint) });
+}
+
+// Grammar, a card of its own (2026-12-16, the user's go-ahead: till then Home had only its Quiz, a row under
+// Practice): a tile a chapter, tinted by how well its cards are known, as the classifiers are, opening the
+// chapter; its Quiz's rate. A chapter's tint is its cards' average strength, rounded down, so it's green only
+// with every card solid, and off grey from its first answer.
+// [{ ch, n, begun, solid, tint, asked, right }], the Quiz's in the last 4 weeks.
+function grammarProgress(items = loadStore().items || {}) {
+  const month = progressDays(RATE_DAYS);
+  const quiz = (f) => month.reduce((a, { d }) => a + (d.gc?.[f] || 0), 0);
+  return GRAMMAR_CHAPTERS.map((ch) => {
+    const s = ch.frames.map((f) => strengthOf(items[itemKeyOf(cardKey({ alpha: true, alphaSet: `gr-${ch.id}`, fact: f.id }), 'th-en')]));
+    const begun = s.filter(Boolean).length;
+    return { ch, n: s.length, begun, solid: s.filter((x) => x === 3).length, tint: begun && Math.max(1, Math.floor(s.reduce((a, x) => a + x, 0) / s.length)), asked: quiz(ch.id), right: quiz(`${ch.id}ok`) };
+  });
+}
+// Grammar on a chapter and page (Home's links and suggestions).
+function openGrammar(chapter, page = 'learn') {
+  if (state.view === 'home') delete sectionEngines.grammar; // its cards start afresh, as setGrammarChapter's do
+  setPreferences({ grammarPage: page, ...(chapter ? { grammarChapter: chapter } : {}) });
+  goTo('grammar');
+}
+function progressGrammar() {
+  const chapters = grammarProgress();
+  const sum = (f) => chapters.reduce((a, c) => a + c[f], 0);
+  const month = progressDays(RATE_DAYS);
+  const gq = month.reduce((a, { d }) => a + (d.gq || 0), 0);
+  const gqok = month.reduce((a, { d }) => a + (d.gqok || 0), 0);
+  if (!sum('begun') && !progressDays(400).some(({ d }) => d.gq)) return null;
+  const p = progressPanel(`Grammar: ${fmtCount(sum('solid'))} solid of ${plural(sum('n'), 'pattern')}`, 'pg-wide');
+  pgLink(p.firstChild, () => goTo('grammar'), 'Grammar');
+  const g = pEl('div', 'pg-tiles pg-chapters');
+  for (const c of chapters) {
+    const t = pEl('button', `pg-s${c.tint}`);
+    t.type = 'button';
+    t.append(pEl('b', '', c.ch.name), pEl('span', '', c.begun ? `${c.solid} of ${c.n} solid` : 'Not started'));
+    t.title = `${c.ch.name}: ${c.begun} of ${c.n} started on Cards${c.asked ? `, Quiz ${pctOf(c.right, c.asked)}% right in the last 4 weeks` : ''}`;
+    t.addEventListener('click', () => pgGo(() => openGrammar(c.ch.id)));
+    g.append(t);
+  }
+  const keys = pEl('div', 'pg-keys');
+  ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
+  const facts = pEl('div', 'pg-week');
+  facts.append(pgFact(fmtCount(sum('begun')), 'started on Cards'), pgFact(gq ? `${pctOf(gqok, gq)}%` : '–', gq ? 'right on Quiz, last 4 weeks' : 'Quiz: not tried yet'));
+  p.append(g, keys, facts);
+  return pgFold(p, 'grammar', { name: 'Grammar', what: 'chapters', line: `${fmtCount(chapters.filter((c) => c.begun || c.asked).length)} of ${chapters.length} chapters begun, ${fmtCount(sum('solid'))} of ${fmtCount(sum('n'))} patterns solid`, n: chapters.reduce((n, c) => { n[c.tint] += 1; return n; }, [0, 0, 0, 0]) });
 }
 
 function progressMore(known) {

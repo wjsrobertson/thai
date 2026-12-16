@@ -4160,6 +4160,8 @@ html.dialog-kb .modal.confirm-modal {
 .pg-vgroup { display: flex; gap: 4px; }
 .pg-vgroup button { flex: none; width: min(72px, calc((100cqw - 32px) / 6)); }
 .pg-tiles.pg-clfs + .pg-sub { margin-top: 6px; }
+/* Grammar's chapters (2026-12-16): a name and how many of its patterns are solid, two across on a phone. */
+.pg-tiles.pg-chapters { grid-template-columns: repeat(auto-fill, minmax(max(150px, calc(33% - 8px)), 1fr)); gap: 6px; margin-bottom: 10px; }
 /* A line over each grid: its name and how many are solid. */
 /* The way into the app's pages (pgLink, pgOpen, 2026-12-13): an outlined Open at the right, on a heading
    or a row. What unfolds here (pgShow) is amber words and a ▾: never a ›, which looked like either. */
@@ -4178,6 +4180,10 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles button { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; color: var(--ink); font-size: calc(17px * var(--fs, 1)); }
 .pg-tiles.pg-vowels button, .pg-tiles.pg-clfs button { aspect-ratio: auto; min-height: 2.6em; font-size: calc(13px * var(--fs, 1)); white-space: nowrap; }
 .pg-tiles.pg-clfs button { font-size: calc(15px * var(--fs, 1)); } /* Classifiers' everyday 16 (2026-12-07): a word each, not a letter */
+.pg-tiles.pg-chapters button { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: auto; min-height: 52px; padding: 6px 10px; border-radius: 10px; font-size: calc(15px * var(--fs, 1)); line-height: 1.25; text-align: left; }
+.pg-tiles.pg-chapters b { font-weight: 600; }
+.pg-tiles.pg-chapters span { color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
+.pg-tiles.pg-chapters :not(.pg-s0) > span { color: var(--ink); } /* the muted grey is weak on a tint */
 /* A lighter wash and an edge in the colour (2026-12-02, the user: Young's tiles "a shitty brown/yellow",
    "make the Young tile colour less muddy"). Amber at 40% into a dark panel is olive-brown (#6a5217 on
    Black): a dark yellow is brown however it's mixed (oklch looked the same), so the edge carries the
@@ -4506,6 +4512,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .pg-tiles .pg-s1 { border: 2px dashed var(--ink); background: var(--bg); }
 :root[data-theme="eink"] .pg-tiles .pg-s2 { border: 3.5px solid var(--ink); background: var(--bg); }
 :root[data-theme="eink"] .pg-tiles .pg-s3 { border: 2px solid var(--ink); background: var(--ink); color: var(--bg); }
+:root[data-theme="eink"] .pg-tiles.pg-chapters span { color: inherit; }
 :root[data-theme="eink"] .pg-tiles + .pg-keys i.pg-s1 { background: var(--bg); outline: 2px dashed var(--ink); }
 :root[data-theme="eink"] .pg-tiles + .pg-keys i.pg-s2 { background: var(--bg); outline: 3.5px solid var(--ink); outline-offset: -2px; }
 /* A story's lines (Listen, Build): to do an outline, done black, the one you're on taller. */

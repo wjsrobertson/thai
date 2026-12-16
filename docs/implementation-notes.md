@@ -12483,7 +12483,7 @@ the old topics for now, we can clean up later"; the chapters are ours to choose.
   ทุก, แต่ละ, บาง, ทั้ง); Comparing; I, you and they; Whose and which one (ของ, นี้, ที่); Where and when; Verbs in a row (ไป, มา,
   ให้, ไว้); Joining sentences; Passive and causing (ถูก, โดน, ทำให้); Polite and softening words; Saying it well (ๆ, short
   forms). The menu lists only what's built.
-- **Not yet:** Home's panel and Try next, a way in from a word's dialog, the old Grammar topics' clean-up.
+- **Not yet:** (Home's panel and Try next came the same day: "Home: Grammar's panel") a way in from a word's dialog, the old Grammar topics' clean-up.
 - Fixed while collecting examples: "I don't shave for three days" (rs-forgot-toothpaste) is "I haven't shaved";
   อาจ's note had อาจจะฝนตก, now ตอนบ่ายอาจจะมีฝนตก, which a story already has recorded.
 - Probes (learnthai-shots-out): grammar_probe.py (every page and every question at a size, theme and text size),
@@ -12593,3 +12593,21 @@ names were too long. A heading for each section of the app (Stories, Vocabulary,
 settings go there. Its icon is a stack, not Stories' book. Saved settings are untouched. Headless
 (settings_sections_probe.py, 390x664 and 1280x800): the page, the switch saving, and searches for tones, stories and
 writing.
+
+## Home: Grammar's panel, Date apart from Time, and their suggestions (2026-12-16)
+
+The user: "do the new and updated sections have progress displayed on the progress/home page and have links in from
+there?" Tones, Typing and Classifiers did; Grammar had only its Quiz under Practice, and Date was mixed into Time.
+
+- **Grammar's panel** (`progressGrammar`, folding on a phone as Classifiers' does): a tile a chapter, tinted by its
+  cards' average strength rounded down (off grey from the first answer, green only when all are solid), opening it.
+  Its Quiz's rate is there now, so its row under Practice went, as Classifiers' and Typing's aren't there.
+- **The day's log** has `gc`, Grammar's Quiz by chapter (`no`, `nook`), and `qd`/`qdok`, Date's Quiz. Date's answers
+  before this are in Time's `qt` and can't be told apart. Counters merge by themselves (`addCounters`): no backup change.
+- **Practice:** Date has its own row; Time's and Date's each open their own Quiz (Time's opened whichever was last on).
+- **Try next:** Grammar from 30 known words or once begun: a chapter part-way (its cards), else the next one's lesson,
+  then its cards once the lesson's been opened from here (`tryDone['grammar-<id>']`); and the chapter its Quiz catches
+  you on (10 answers, under 75%). Date: its lesson, then its Quiz. Time's first is its lesson (Explore, from before
+  there was one).
+- Headless (home_sections_probe.py): each suggestion, tile and row opens its page, at 390x664 (Medium, Largest),
+  390x844 E-ink and 1280x800.
