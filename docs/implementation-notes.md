@@ -12806,3 +12806,17 @@ understand. Is there a way to do this cleanly".
   a story's copy of a card leaves it out (story_copy).
 - A word with a second, slang sense in its note (หมู, ปลาไหล) isn't marked: the card's own meaning is ordinary.
 - Headless: learnthai-shots-out/usage.py.
+
+## A ✕ in every search box (2026-12-16)
+
+The user: "There is a 'clear search button' for dictionary but it is clunky and doesn't scroll. Can you get rid of that clear
+and make a little x icon inside the search to clear it … for all search boxes in the app".
+
+- **All four:** the Dictionary, Settings, the picker (topics, lists, stories, classifiers), a long word list. Each input is in a
+  `.search-box` with a `.search-clear` after it; a new search box wants both. CSS alone shows it, once there's text
+  (`:placeholder-shown`, so the input needs a placeholder). 44 to tap. The browser's own ✕ is hidden, so there's never two.
+- **It empties the box as typing would** (an `input` event), so each page's own handler does the rest. The keyboard stays if
+  it was up and doesn't come up if it wasn't.
+- **The Dictionary's "✕ Clear search" went;** the row under the box keeps "12 matches", and ‹ All letters on a letter. Its
+  results go to the top at each change of the search, since the box is pinned and can be used from far down.
+- Headless: learnthai-shots-out/clr.py.

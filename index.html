@@ -203,7 +203,7 @@
         <p class="review-by-help" id="review-by-help" hidden></p>
       </div>
       <div class="modal-search">
-        <input type="search" id="deck-picker-search" placeholder="Search topics" autocomplete="off" />
+        <div class="search-box"><input type="search" id="deck-picker-search" placeholder="Search topics" autocomplete="off" /><button type="button" class="search-clear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>
       </div>
       <div class="modal-body" id="deck-picker-tree" tabindex="-1"></div>
     </div>
@@ -643,7 +643,7 @@
           <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
         </div>
         <div class="modal-search">
-          <input type="search" id="settings-search" placeholder="Search settings…" autocomplete="off" />
+          <div class="search-box"><input type="search" id="settings-search" placeholder="Search settings…" autocomplete="off" /><button type="button" class="search-clear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>
         </div>
         <div class="modal-body settings" id="settings-section">
 
@@ -1208,7 +1208,7 @@
             <button type="button" role="radio" class="seg-btn" data-dict-lang="en" aria-checked="false" aria-label="English" title="English words and phrases, A to Z"><span class="seg-icon seg-glyph" aria-hidden="true">A</span><span class="seg-label">English</span></button>
           </div>
         </div>
-        <input type="search" class="dict-search" id="dict-search" placeholder="Search Thai or English" autocomplete="off" spellcheck="false" aria-label="Search words and phrases in Thai, English or transliteration" />
+        <div class="search-box"><input type="search" class="dict-search" id="dict-search" placeholder="Search Thai or English" autocomplete="off" spellcheck="false" aria-label="Search words and phrases in Thai, English or transliteration" /><button type="button" class="search-clear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>
       </div>
       <div class="dict-head" id="dict-head" hidden>
         <button type="button" class="ghost dict-back" id="dict-back"></button>
@@ -1654,7 +1654,7 @@
         <div id="wordlist-letter-grid"></div>
       </div>
       <!-- More than a page of words (WORD_PAGE): a search, and Show more under them (renderWordlist). -->
-      <input type="search" class="dict-search wordlist-search" id="wordlist-search" placeholder="Search these words" autocomplete="off" aria-label="Search these words" hidden />
+      <div class="search-box"><input type="search" class="dict-search wordlist-search" id="wordlist-search" placeholder="Search these words" autocomplete="off" aria-label="Search these words" hidden /><button type="button" class="search-clear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>
       <table class="wordtable" id="wordtable">
         <thead id="wordtable-head"></thead>
         <tbody id="wordtable-body"></tbody>

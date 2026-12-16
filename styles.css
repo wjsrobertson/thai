@@ -480,6 +480,17 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .modal-back .back-icon { width: 24px; height: 24px; margin-left: -1px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .modal-back:hover { color: var(--accent); border-color: var(--accent); } }
 .modal-back[hidden] { display: none; }
+/* Every search box: its ✕ inside it at the end, there once something's typed (2026-12-16, the user: "a little x icon inside
+   the search to clear it, like some GUIs have. do this for all search boxes"). 44 to tap. The browser's own, which only some draw, off. */
+.search-box { position: relative; display: flex; min-width: 0; }
+.search-box:has(> input[hidden]) { display: none; }
+.search-box > input { flex: 1 1 0; min-width: 0; padding-right: 48px !important; } /* over each box's own padding, set by id */
+.search-box > input::-webkit-search-cancel-button { display: none; }
+.search-box > input:placeholder-shown + .search-clear { display: none; }
+.search-clear { position: absolute; top: calc(50% - 22px); right: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
+.search-clear svg { width: 22px; height: 22px; stroke: var(--panel-2); stroke-width: 2.4; stroke-linecap: round; }
+.search-clear circle { fill: currentColor; stroke: none; }
+@media (hover: hover) { .search-clear:hover { color: var(--ink); } }
 .modal-search {
   padding: 12px 20px;
   border-bottom: 1px solid var(--border);
@@ -1685,14 +1696,13 @@ body { display: flex; flex-direction: column; }
 .dictionary { max-width: var(--page-width); margin: 0 auto; }
 /* The search box and the Thai | English switch, a row as tall as the switch. */
 .dict-top { display: flex; align-items: stretch; gap: 8px; margin: 0 0 16px; }
-.dict-top .dict-search { flex: 1 1 0; min-width: 0; margin: 0; }
+.dict-top .search-box { flex: 1 1 0; }
 .dict-switch { flex: none; }
 .dict-pin { display: contents; } /* its own pinned row on a phone (mobile.css) */
 .dict-grid.latin .dict-letter { font-family: inherit; font-weight: 500; }
 .dictionary[hidden] { display: none; }
 .dict-search {
   width: 100%;
-  margin: 0 0 16px;
   padding: 12px 16px;
   background: var(--panel-2);
   border: 1px solid var(--control-border);
@@ -1702,7 +1712,7 @@ body { display: flex; flex-direction: column; }
 }
 .dict-search:focus { outline: none; border-color: var(--accent); }
 .dict-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
-.dict-head[hidden] { display: none; }
+.dict-head[hidden], .dict-back[hidden] { display: none; }
 .dict-heading { color: var(--muted); font-size: calc(16px * var(--fs, 1)); }
 .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
 .dict-grid[hidden] { display: none; }
@@ -2276,7 +2286,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .reading-more { display: block; width: 100%; min-height: 44px; margin: 4px 0 12px; font-size: 16px; }
 .wordlist-more { margin-top: 12px; } /* the List page's (renderWordlist), under the table */
 .reading-more[hidden] { display: none; } /* its display: block beat [hidden]: Vocabulary's phrases showed theirs by topic, where there's none (2026-11-26) */
-.wordlist-search { margin: 0 0 12px; }
+.search-box:has(> .wordlist-search) { margin: 0 0 12px; }
 .wordlist-search[hidden] { display: none; }
 /* Paused by a word's dialog (pauseReadStories): its button carries on. */
 .read-aloud.paused { color: var(--accent); border-color: var(--accent); border-style: dashed; }

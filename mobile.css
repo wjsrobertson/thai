@@ -166,6 +166,7 @@ html.kb .tabs { display: none; }
    the two shared one row till then). */
 .dict-top { flex-direction: column; gap: 12px; margin-bottom: 4px; } /* with its padding, the 16px it had */
 .dict-pin { display: flex; }
+.dict-top .search-box { flex: none; }
 .dict-top .dict-search { min-height: 52px; }
 html:has(.stage[data-view="dictionary"]) { scroll-padding-top: calc(var(--pinned-h) + 88px); } /* the search under it, 12 + 52 + 12, and 12 */
 /* Time's Explore | Quiz the same (2026-10-21, the user's call: it sat at the

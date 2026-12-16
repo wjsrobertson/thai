@@ -7351,7 +7351,6 @@ function renderDictionary() {
     const byKey = new Map(dictEntries.map((e) => [e.key, e]));
     rows = hits.map((h) => byKey.get(h.key));
     heading = total > hits.length ? `The first ${hits.length} of ${total} matches` : `${total} match${total === 1 ? '' : 'es'}`;
-    els.dictBack.textContent = '✕ Clear search';
   } else if (state.dictLetter && state.dictLang === 'en') {
     buildEnglishIndex();
     rows = (dictEnglish.get(state.dictLetter) || []).map((x) => x.e);
@@ -7364,6 +7363,7 @@ function renderDictionary() {
   }
   els.dictGrid.hidden = !!rows;
   els.dictHead.hidden = !rows;
+  els.dictBack.hidden = !!q; // a search's is the ✕ in its box (.search-clear; it was "✕ Clear search" here, which scrolled away)
   els.dictHeading.textContent = heading;
   els.dictEmpty.hidden = !(rows && !rows.length);
   els.dictEmpty.textContent = q ? `Nothing matches "${q}".` : 'No words yet.';
@@ -19872,12 +19872,24 @@ function bindEvents() {
   }));
 
   document.getElementById('read-aloud').addEventListener('click', toggleReadAloud);
+  // The ✕ in every search box (.search-clear; shown by styles.css once there's text): empties it as typing would. The
+  // keyboard stays up if it was, and doesn't come up if it wasn't: clearing is often to see the list again.
+  document.querySelectorAll('.search-clear').forEach((b) => {
+    const input = b.previousElementSibling;
+    b.addEventListener('mousedown', (e) => e.preventDefault()); // the box keeps its focus
+    b.addEventListener('click', () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (!TOUCH_SCREEN) input.focus();
+    });
+  });
   let dictTyping = null;
   els.dictSearch.addEventListener('input', () => {
     clearTimeout(dictTyping);
     dictTyping = setTimeout(() => {
       state.dictQuery = els.dictSearch.value;
       renderDictionary();
+      window.scrollTo(0, 0); // the box is pinned, so it can be typed in or cleared from far down the old results
     }, 150);
   });
   els.dictLangButtons.forEach((b) => b.addEventListener('click', () => setDictLang(b.dataset.dictLang)));
@@ -19896,12 +19908,7 @@ function bindEvents() {
     renderWordlist();
   });
   els.dictBack.addEventListener('click', () => {
-    if (state.dictQuery.trim()) {
-      state.dictQuery = '';
-      els.dictSearch.value = '';
-    } else {
-      state.dictLetter = null;
-    }
+    state.dictLetter = null;
     renderDictionary();
     window.scrollTo(0, 0);
   });
