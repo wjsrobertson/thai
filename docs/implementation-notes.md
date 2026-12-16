@@ -12941,3 +12941,27 @@ The user's four changes to the panel, the lists and the menu of the same day:
 - A wide number (๑๙.๓๐ น., ๒๕๖๙) has its words under it in the panel (`.ap-glyph.wide`): beside it they had 50 px on a phone, and the
   panel scrolled. l3.py taps every tile of the four sets and measures the panel (nothing scrolls, normal and largest text);
   apout.py and apout2.py try ✕, Escape and the backdrop on the letter's dialog, the picker, One by one and a letter over it.
+
+## Speak: less strict, for any speaker (2026-12-16)
+
+The user: "the tones speak section isn't working … Mostly the issue is it being too strict (verified by a native speaker)", then, of
+the learnt voice: "assuming one speaker is not correct. Might get friends to use phone etc. even if it means letting a low through as
+mid etc or vice versa, that is fine I think", with "no new GUI features and no 'that was right'" (a button suggested).
+
+- **Why it was strict:** the verdict was the likeliest of five tones, and anything else was wrong. On held-out native speakers' single
+  words that failed 14% of right ones with their middle known (low 33%), 19% without. And the middle learnt from the last 20 takes
+  was one person's, and trusted each to be right: one semitone too high, and 53% of right lows failed; two, 69%.
+- **The question now** (speak.js `judgeTone`): could it have been the tone asked for? Wrong only under 10% likely (`SPEAK_DOUBT`), or 20%
+  where a set asks between two tones (`SPEAK_DOUBT_PAIR`). Mid heard as low passes, and low as mid, but not in Mid or low. The words:
+  "✓ Heard low", "✓ Close to low. It leans a little towards mid.", "Sounded like falling."
+- **No voice is learnt:** the `shape` model only, each take from its own median, so a friend is heard like anyone. Gone: the middle,
+  "Mid or low? After 3 more words…", Reset my voice. `settings.speakVoiceEst` stays in old stores and backups, read by nothing. The
+  `height` model is still in data/speak-model.json, for the tools.
+- **The curve** is drawn with its middle on the band's (`spRefFor`), so its shape is what's compared, not its height.
+- **Noise before the word** (`syllableIn`): a take was read from its first voiced frame to its last. Now it's the longest run of voice
+  (gaps to 0.12 s kept). On 235 of the app's clips with a 0.1 s hum put before them, 35% were marked wrong before and 3% after; clean
+  clips are the same (1%). A click or a breath then quiet no longer ends the recording either.
+- **Missed lately** is the words last marked wrong by the same rule, for takes kept before too.
+- **Measured:** `SPEAK_SETS=lotus,ccost SPEAK_TRACKER=pyin node tools/speak_net_check.mjs`, its last part: right ones marked wrong, and mistakes
+  caught, now and before, for the five and for the pairs. The cost is real: between high and rising about a third of mistakes pass.
+- Headless: learnthai-shots-out/sp_judge.py (clips as the microphone, two pitched voices; `SAY=high … mic low` says another tone than the word's).

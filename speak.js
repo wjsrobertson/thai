@@ -188,6 +188,18 @@ export function moreOf(track, pts) {
   const ts = Array.from({ length: MORE_N }, (_, i) => a + (i / (MORE_N - 1)) * (b - a));
   return [...ts.map((t) => at('v', t)), ...ts.map((t) => Math.max(-40, at('db', t) - top)), fr.filter((p) => p.f).length / fr.length];
 }
+// Where the syllable is in a take (2026-12-16): its longest run of voice, with the gaps a creaky voice leaves
+// (up to 0.12 s) kept in. The whole take was read before, from its first voiced frame to its last, so a
+// breath, a click or a word from someone else before it was read as part of the tone. { from, to } (s).
+export function syllableIn(track, gap = 0.12) {
+  let best = null, run = null;
+  for (const p of track) {
+    if (!p.f) continue;
+    if (run && p.t - run.to <= gap) { run.to = p.t; run.n++; } else run = { from: p.t, to: p.t, n: 1 };
+    if (!best || run.n > best.n) best = run;
+  }
+  return best ? { from: best.from, to: best.to } : { from: 0, to: Infinity };
+}
 // The voiced part of a track, tidied: strays an octave off dropped, smoothed, the ends trimmed (a
 // syllable's last tenth of a second trails off or creaks, well under its tone).
 // trim: the share cut from each end (the tools try others: SPEAK_TRIM in speech_tracks.mjs, 2026-12-16).
@@ -214,8 +226,9 @@ export function contour(pts, ref) {
 
 // ---------- The tone guess ----------
 // What hears the tone (data/speak-model.json), two of it: `height`, for a take measured from the speaker's
-// middle (once the app has learnt it), and `shape`, for one measured from its own median (before; mid
-// and low then differ only in shape, the hard part).
+// middle, and `shape`, for one measured from its own median (mid and low then differ only in shape, the
+// hard part). The app uses only `shape` since 2026-12-16: anyone may be speaking (a friend on the phone), so
+// there's no middle to measure from. The tools still compare the two.
 // 2026-12-15, the first version: a softmax over toneFeatures, trained on two synthetic voices (82% on
 // their words; 44% on real speakers). The same day, a small network (one hidden layer), trained by
 // tools/speak_train_net.py on real speech (Gowajee, FLEURS: about 3,800 speakers, read by this tracker)
@@ -259,14 +272,22 @@ export function hearTone(c, { model, dead = false, span = 0.4, among = TONES, mo
   const [first, second] = TONES.slice().sort((a, b) => p[b] - p[a]);
   return { tone: first, p, sure: p[first] - p[second] > 0.3, second };
 }
-// The speaker's middle (Hz) as one take shows it: where its points sit, less how high its tone sits
-// (`heights`, the model file's, from the voices it was trained on: falling about 3 semitones over the
-// middle, high 1, mid just under it, low and rising nearly 1 under). Over a few
-// takes the median of these is a speaker's middle to half a semitone (tools/speak_check.mjs; 2026-12-15).
-export function voiceFrom(pts, tone, heights) {
-  if (pts.length < 4 || heights?.[tone] == null) return 0;
-  const own = median(pts.map((p) => p.f)), c = contour(pts, own);
-  return own * 2 ** ((c.reduce((a, v) => a + v, 0) / N - heights[tone]) / 12);
+// Was it the tone asked for? (2026-12-16; the user, a native speaker having said so: "it being too strict".)
+// Not "which of the five was it?", which marked 19% of native speakers' own single words wrong (by shape; low
+// 37%), but "could it have been this one?": wrong only when the asked tone is under SPEAK_DOUBT likely.
+// A mid heard as low, or a low as mid, always passes: by shape alone they're too alike to fail anyone on (the
+// user: "even if it means letting a low through as mid etc or vice versa, that is fine"). Between two tones only
+// (`among`), each has more to go on, so the line's higher, and mid or low is asked as itself.
+// 'right': the tone heard; 'close': another was likelier, but it could be; 'wrong'. Measured by
+// tools/speak_net_check.mjs.
+export const SPEAK_DOUBT = 0.1, SPEAK_DOUBT_PAIR = 0.2;
+const LEVEL = ['mid', 'low'];
+export function judgeTone(p, asked, among = null) {
+  const top = TONES.reduce((a, t) => ((p[t] || 0) > (p[a] || 0) ? t : a));
+  if (top === asked) return 'right';
+  const pair = among?.length === 2;
+  if (!pair && LEVEL.includes(asked) && LEVEL.includes(top)) return 'close';
+  return (p[asked] || 0) >= (pair ? SPEAK_DOUBT_PAIR : SPEAK_DOUBT) ? 'close' : 'wrong';
 }
 
 // Each tone's shape for drawing (the band behind a take), in semitones from the middle, start to end:

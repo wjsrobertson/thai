@@ -5,7 +5,7 @@ import { periodOf, timePhrase, timeEnglish, thaiNumber } from './time.js';
 import * as Numbers from './numbers.js';
 import { WEEKDAYS, MONTHS, RELATIVE, datePhrase, daysIn, buddhistYear } from './date.js';
 import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, SLOT_GAP as GRAMMAR_SLOT_GAP, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
-import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
+import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, syllableIn, hearTone, judgeTone, deadOf, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
 import * as Sync from './sync.js';
@@ -149,8 +149,7 @@ const els = {
   spEn: document.getElementById('sk-en'),
   spTone: document.getElementById('sk-tone'),
   spListen: document.getElementById('sk-listen'),
-  speakVoiceHelp: document.getElementById('speak-voice-help'),
-  speakVoiceReset: document.getElementById('speak-voice-reset'),
+  speakTakesHelp: document.getElementById('speak-takes-help'),
   speakTakesCopy: document.getElementById('speak-takes-copy'),
   spCanvas: document.getElementById('sk-canvas'),
   spKey: document.getElementById('sk-key'),
@@ -493,7 +492,6 @@ const DEFAULT_SETTINGS = {
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
   // devFeatures went 2026-12-03 (nothing behind it) and came back 2026-12-15 (the user's call): Speaking's
   // mock-up in More shows only with it on. A store's old true (from before 2026-12-03) turns it on again.
-  speakVoiceEst: [],              // Speaking: your middle (Hz) as each of your last 20 takes showed it; their median is it (speakVoice)
   devFeatures: false,             // Settings → Update → Dev features: work in progress shows (applyDevFeatures)
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
@@ -8958,24 +8956,17 @@ function handleTypingKey(e) {
 // Pairs' sets, one syllable through its tones), till the user's call the same day: "remove the speaking
 // section. Keep only the 'Say' part and add it as a 'Speak' subsection on Tones, after Read and Listen".
 // - The most used one-syllable words of each tone (Tones' own, as Listen's), a tone at a time in turn.
-// - Your middle, so low and high are yours, is learnt from what you say (the user's call, the same day: no
-//   Voice page): each take's says where it is (voiceFrom), and the median of the last 20 is it
-//   (settings.speakVoiceEst). Till there are SPEAK_VOICE_MIN the guess goes by shape alone (the model's
-//   `shape`), and between mid and low it can't tell (docs/speaking.md).
+// - Anyone may be speaking, so nothing is learnt about a voice (2026-12-16, the user: "assuming one speaker is
+//   not correct. Might get friends to use phone"). Each take is judged by its own shape, and drawn at its
+//   tone's height. Until then your middle was learnt from your last 20 takes (settings.speakVoiceEst, read
+//   by nothing now): a semitone out, and half of right lows were marked wrong.
+// - Wrong only when it's clear (speak.js judgeTone).
 // No score (docs/speaking.md): the curves are the feature, "Heard falling" a hint. A take is kept only while
 // it's on screen; nothing leaves the device. Shadow (a story line's melody) waits for syllable timings.
 const SPEAK_HINT = {
   mid: 'Level, at your ordinary pitch.', low: 'Start under your middle and stay down.', falling: 'Start high, climb a touch, then drop right through.',
   high: 'Start at your middle and climb to the top.', rising: 'Dip low first, then climb.',
 };
-const SPEAK_VOICE_MIN = 5; // takes before your middle is used (5: within half a semitone, mostly)
-const speakVoiceEst = () => (Array.isArray(getSettings().speakVoiceEst) ? getSettings().speakVoiceEst.filter((v) => v > 50 && v < 600) : []);
-const speakVoice = () => (speakVoiceEst().length >= SPEAK_VOICE_MIN ? median(speakVoiceEst()) : 0);
-// A take's say on where your middle is, kept (the last 20).
-function spLearnVoice(pts, tone) {
-  const hz = voiceFrom(pts, tone, speakModel?.heights);
-  if (hz > 50 && hz < 600) setSettings({ speakVoiceEst: [...speakVoiceEst(), Math.round(hz * 10) / 10].slice(-20) });
-}
 let speakModel = null; // data/speak-model.json (loadSpeakModel)
 // The tracker the model was trained on, so a take is read as its training was (2026-12-15: pYIN, our own,
 // from the paper, heard real speakers 2 points better than YIN; docs/implementation-notes.md, "pYIN").
@@ -9049,10 +9040,10 @@ function spSets() {
     { id: 'mixed', label: 'Mixed', description: 'Everyday one-syllable words, the five tones in turn.', words: () => spDeal(TONE_ORDER.map((t) => by[t].slice(0, 60))) },
     { id: 'mine', label: 'My words', description: scope ? `One-syllable words from Words’ ${scope.name}.` : 'One-syllable words from the topic or list chosen on Words.',
       words: () => spDeal(TONE_ORDER.map((t) => [...new Map((scope?.cards || []).map((c) => [c.thai, spPool().all.get(c.thai)]).filter(([, w]) => w?.tone === t)).values()])) },
-    { id: 'missed', label: 'Missed lately', description: 'Words it last heard as another tone, the latest first.', words: () => {
+    { id: 'missed', label: 'Missed lately', description: 'Words that last sounded like another tone, the latest first.', words: () => {
       const last = new Map();
       for (const t of spTakes()) last.set(t.thai, t); // the latest take of each word wins
-      return [...last.values()].reverse().filter((t) => t.heard !== t.tone).map((t) => spPool().all.get(t.thai)).filter(Boolean);
+      return [...last.values()].reverse().filter((t) => judgeTone(t.p || {}, t.tone, t.among) === 'wrong').map((t) => spPool().all.get(t.thai)).filter(Boolean);
     } },
     ...TONE_ORDER.map((t) => ({ id: `tone-${t}`, label: `${SPEAK_TONE_NAME[t]} only`, description: SPEAK_HINT[t], words: () => shuffled(by[t].slice(0, 80)) })),
     ...[['high', 'rising'], ['mid', 'low'], ['falling', 'high']].map(([a, b]) => ({ id: `pair-${a}-${b}`, label: `${SPEAK_TONE_NAME[a]} or ${b}`,
@@ -9153,7 +9144,10 @@ async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
         mic.style.setProperty('--level', Math.min(1, Math.sqrt(e / 1024) * 8).toFixed(2));
         if (f && (!pts.length || t - pts[pts.length - 1].t > 0.008)) { pts.push({ t, f }); last = t; }
         live(pts);
-        if (stopNow || t > longest || (pts.length > 6 && t - last > quiet) || !onSpeak()) return resolve();
+        // Done once there's been a syllable (0.08 s of voice together) and then quiet: a click or a breath
+        // before the word ended the take (2026-12-16).
+        const s = t - last > quiet ? syllableIn(pts) : null;
+        if (stopNow || t > longest || (pts.length > 6 && s && s.to - s.from >= 0.08) || !onSpeak()) return resolve();
         requestAnimationFrame(tick);
       };
       tick();
@@ -9174,7 +9168,7 @@ async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
   // the frames read live, which only draw it as it comes, where there's no recording.
   // more: its voicing strength and loudness, for the model (speak.js moreOf, 2026-12-16); none when read live.
   const track = buffer ? trackOf(buffer.getChannelData(0), buffer.sampleRate, spTracker()) : [];
-  const whole = voiced(track);
+  const { from, to } = syllableIn(track), whole = voiced(track, from, to);
   return whole.length >= 5 ? { pts: whole, buffer, more: moreOf(track, whole) } : { pts: voiced(pts), buffer, more: null };
 }
 // Why there's no take: the microphone refused, missing, or not allowed here.
@@ -9249,8 +9243,13 @@ const spGlyph = (tone) => {
   svg.append(path);
   return svg;
 };
-// The middle a take is measured from: your voice, once set; till then the take's own.
-const spRefFor = (pts) => speakVoice() || median(pts.map((p) => p.f)) || 120;
+// What a take is drawn from (Hz): where its middle sits on the band's middle, as no voice's own middle is
+// known. `so`: how much of the syllable there is yet (0-1, while it comes), matched to that much of the band,
+// so the line doesn't slide as it grows.
+function spRefFor(pts, tone, so = 1) {
+  const own = median(pts.map((p) => p.f)), band = lerpShape(SPEAK_SHAPES[tone]);
+  return own ? own / 2 ** (median(band.slice(0, Math.max(2, Math.ceil(band.length * so)))) / 12) : 120;
+}
 
 function spDrawWord(livePts = null) {
   const w = spWordNow();
@@ -9259,7 +9258,7 @@ function spDrawWord(livePts = null) {
   spCurve(s, lerpShape(SPEAK_SHAPES[w.tone]), { color: spCss(`--tone-${w.tone}`), width: 26, alpha: 0.2 });
   const c = sp.clips.get(w.say), cc = c && speakModel?.ref && contour(c.pts, speakModel.ref);
   if (cc) spCurve(s, cc, { color: spCss('--muted'), width: 2, dash: [5, 5] });
-  if (livePts) spLive(s, livePts, spRefFor(livePts));
+  if (livePts) spLive(s, livePts, spRefFor(livePts, w.tone, livePts.length ? Math.min(1, (livePts[livePts.length - 1].t - livePts[0].t) / 0.6) : 1));
   else if (sp.said) spCurve(s, sp.said, { color: spCss('--accent'), width: 3.5, head: true });
 }
 const spHeard = (...kids) => els.spHeard.replaceChildren(...kids);
@@ -9293,34 +9292,31 @@ function spShowWord() {
   Promise.all([loadSpeakModel(), spClip(w.say)]).then(() => { if (spWordNow() === w && !sp.rec) spDrawWord(); });
 }
 
-// What it heard, in words: never a score (docs/speaking.md). True if it was the tone asked for (or, with no
-// voice set, level for a level one).
+// What it heard, in words: never a score (docs/speaking.md). Wrong only when it clearly was (judgeTone).
 function spVerdict(w, c, span, more = null) {
-  const model = speakModel?.[speakVoice() ? 'height' : 'shape'];
-  if (!model) { spHeard(spSmall('Couldn’t load what tells the tones apart. Your curve is over the tone’s.')); return false; }
+  const model = speakModel?.shape;
+  if (!model) { spHeard(spSmall('Couldn’t load what tells the tones apart. Your curve is over the tone’s.')); return; }
   // Pairs and Five tones ask only about their tones (w.among): "high or rising?" is heard far better than
   // "high, or any of the five?" (2026-12-15: on held-out real speakers, a rising let through as high 13% of
   // the time, against 29%: docs/implementation-notes.md, "Pair models and speaker range").
   const h = hearTone(c, { model, dead: w.dead, span, among: w.among, more });
-  const other = w.partners?.find((x) => x.tone === h.tone); // a wrong tone that's another word: which
+  const said = judgeTone(h.p, w.tone, w.among);
   spKeepTake(w, h);
-  const right = h.tone === w.tone;
-  const level = !speakVoice() && ['mid', 'low'].includes(h.tone) && ['mid', 'low'].includes(w.tone);
   const line = document.createElement('span');
-  if (level) {
-    line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), `Level, as ${w.tone} is.`);
-    const left = SPEAK_VOICE_MIN - speakVoiceEst().length;
-    spHeard(line, spSmall(left > 1 ? `Mid or low? After ${left} more words it knows your voice, and can tell.` : 'Mid or low? After one more word it knows your voice, and can tell.'));
-  } else if (right) {
-    line.append(Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' }), 'Heard ', spToneName(h.tone), h.sure ? '.' : ', just.');
-    spHeard(line, spSmall(h.sure ? 'Hear yours after the recording: right of the microphone.' : `Nearly ${h.second}, though.`));
+  const tick = () => Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' });
+  if (said === 'right') {
+    line.append(tick(), 'Heard ', spToneName(h.tone), '.');
+    spHeard(line, spSmall('Hear yours after the recording: right of the microphone.'));
+  } else if (said === 'close') {
+    line.append(tick(), 'Close to ', spToneName(w.tone), '.');
+    spHeard(line, spSmall(`It leans a little towards ${h.tone}.`));
   } else {
-    line.append('Heard ', spToneName(h.tone));
+    const other = w.partners?.find((x) => x.tone === h.tone); // a wrong tone that's another word: which
+    line.append('Sounded like ', spToneName(h.tone));
     if (other) line.append(': that’s ', Object.assign(document.createElement('span'), { lang: 'th', textContent: other.card.thai }), `, ${other.card.english}`);
     line.append('.');
     spHeard(line, spSmall(`For ${w.tone}: ${SPEAK_HINT[w.tone].toLowerCase()}`));
   }
-  return right || level;
 }
 // The takes kept for tuning the guess on a real voice (2026-12-15: the model knows only the recorded one):
 // each one's word, tone, what was heard, and its curve as numbers, never the sound. This device's only
@@ -9333,8 +9329,8 @@ function spKeepTake(w, h) {
   const own = median(pts.map((p) => p.f));
   const takes = spTakes();
   takes.push({
-    at: new Date().toISOString(), thai: w.card.thai, tl: w.card.translit, tone: w.tone, dead: w.dead, heard: h.tone,
-    p: Object.fromEntries(Object.entries(h.p).map(([k, v]) => [k, +v.toFixed(3)])), voice: speakVoice(), own: +own.toFixed(1),
+    at: new Date().toISOString(), thai: w.card.thai, tl: w.card.translit, tone: w.tone, dead: w.dead, heard: h.tone, among: w.among,
+    p: Object.fromEntries(Object.entries(h.p).map(([k, v]) => [k, +v.toFixed(3)])), own: +own.toFixed(1),
     secs: +(pts[pts.length - 1].t - pts[0].t).toFixed(2), c: contour(pts, own).map((v) => +v.toFixed(2)), // from its own middle
   });
   try { localStorage.setItem(SPEAK_TAKES_KEY, JSON.stringify(takes.slice(-400))); } catch { /* full: not kept */ }
@@ -9346,7 +9342,7 @@ async function spSay() {
   spHeard(spSmall('Listening…'));
   const got = await spRecord((pts) => spDrawWord(pts));
   if (spWordNow() !== w) return;
-  const c = contour(got.pts, spRefFor(got.pts));
+  const c = got.pts.length ? contour(got.pts, spRefFor(got.pts, w.tone)) : null;
   if (!c) { spHeard(spSmall('Didn’t catch a voice. Closer to the phone, and hold the vowel a little.')); spDrawWord(); return; }
   // Too short to tell: no verdict (2026-12-15, on real speech: syllables under 100 ms about half right,
   // 100–150 ms two thirds, from 200 ms about 80%). The voiced part of a take, trimmed (voiced()), is a
@@ -9359,15 +9355,12 @@ async function spSay() {
   els.spMine.disabled = !got.buffer;
   els.spBoth.disabled = false;
   spVerdict(w, c, span, got.more);
-  spLearnVoice(got.pts, w.tone); // after the verdict, so a take doesn't judge itself
   spDrawWord();
 }
 
-// Settings → Update's Speak line: where your middle is, or how many words till it's known; the takes kept.
+// Settings → Update's Speak line: the takes kept.
 function renderSpeakSettings() {
-  const n = speakVoiceEst().length, hz = speakVoice();
-  els.speakVoiceHelp.textContent = `${hz ? `Your voice's middle: ${Math.round(hz)} Hz, from your last ${n} words.` : `Learning your voice: ${n} of ${SPEAK_VOICE_MIN} words.`} ${plural(spTakes().length, 'take')} kept for tuning.`;
-  els.speakVoiceReset.disabled = !n;
+  els.speakTakesHelp.textContent = `${plural(spTakes().length, 'take')} kept on this device for tuning: pitch curves, no sound.`;
   els.speakTakesCopy.disabled = !spTakes().length;
 }
 // ---- The page (renderTones shows it) ----
@@ -9403,11 +9396,6 @@ function setupSpeaking() {
   els.spMine.addEventListener('click', () => spPlayTake());
   els.speakTakesCopy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(JSON.stringify(spTakes())); toast(`Copied ${plural(spTakes().length, 'take')}: paste them to Claude`); } catch { toast('Couldn’t copy'); }
-  });
-  els.speakVoiceReset.addEventListener('click', () => {
-    setSettings({ speakVoiceEst: [] });
-    renderSpeakSettings();
-    toast('Speaking will learn your voice again');
   });
   els.spBoth.addEventListener('click', async () => {
     const w = spWordNow();

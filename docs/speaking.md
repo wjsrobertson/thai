@@ -5,7 +5,9 @@ tone's (Speaking's Say). It was a page of its own, More → Speaking, with Say, 
 till the user's call on 2026-12-15: "remove the speaking section. Keep only the 'Say' part and add it as
 a 'Speak' subsection on Tones, after Read and Listen". speak.js has the pitch tracker and the tone guess,
 a small network trained on real speech and the app's clips (tools/speak_train_net.py). See
-docs/implementation-notes.md, "Speaking, for real" and the sections after it. Below is the plan as written
+docs/implementation-notes.md, "Speaking, for real" and the sections after it. No voice is learnt and no height judged since
+2026-12-16 (anyone may be speaking): each take goes by its own shape, and is marked wrong only when it clearly
+is (the notes' "Speak: less strict, for any speaker"). Below is the plan as written
 before, kept for its reasoning.
 
 Written up so we can come back to it. The user: "Regarding the speaking feature... will it

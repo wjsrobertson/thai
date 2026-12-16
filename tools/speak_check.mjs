@@ -120,7 +120,7 @@ for (const kind of ['height', 'shape']) {
   if (process.argv.includes('--write')) model[kind] = train(data);
 }
 // Each tone's typical height: the median of its words' mean contour, from the voice's middle. A take's own
-// middle and its tone's height give the speaker's middle (speak.js voiceFrom), so the app learns a voice
+// middle and its tone's height give the speaker's middle (speak.js voiceFrom, till 2026-12-16: no voice is learnt now), so the app learns a voice
 // from the words said, with nothing to set (2026-12-15, the user's call: no Voice page).
 const heights = Object.fromEntries(TONES.map((t) => [t, +median(rows.filter((r) => r.tone === t).map((r) => r.c.reduce((a, v) => a + v, 0) / N)).toFixed(2)]));
 console.log('\neach tone\'s typical height (semitones from the middle):', heights);
