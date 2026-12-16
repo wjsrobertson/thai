@@ -12295,3 +12295,11 @@ and settings are OK as-is". Phone only, except Time's icons.
   (59 rows); with a letter's words scrolled 500 px, Thai | English stays pinned (hairline on) and the
   search scrolls away; a word's dialog starts under it (76 px); English switches; Time's Quiz still fits
   with nothing to scroll. No script errors.
+
+**The search pinned too (the same day, the user: "keep the dictionary search pinned too").** `.dict-top` is
+the pinned box again on a phone, with two rows: Thai | English (`.dict-pin`, now just a row) and the search
+under it, 12 apart. That's 140 px, with the hairline under both once scrolled. The page's scroll padding is
+152 px on the Dictionary, so a row scrolled to stays clear of them. The word dialog starts under the search
+(140 px). check_layout.py checks that both rows stay put. Checked at 390 × 664 and 430 × 932: scrolled
+500 px, both stay; search, English, the dialog and no script errors as before. Desktop is unchanged
+(measured).

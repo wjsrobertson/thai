@@ -189,15 +189,15 @@ def checks(ws, size):
     C("Dictionary: Thai | English where the Alphabet's Letters | Cards | Write is (top, height, right edge)",
       same(dsw, asw, 'thr'), f"{fmt(dsw)} / {fmt(asw)}")
     tap(ws, '#dict-grid .dict-letter', wait=1.0)
-    top = R(ws, '.dict-pin')
+    top = R(ws, '.dict-top')
     went = scrolled_by(ws); time.sleep(0.5)
-    top2 = R(ws, '.dict-pin')
-    C("Dictionary: the Thai | English row stays put when a letter's words scroll", went > 0 and same(top, top2, 't'),
+    top2 = R(ws, '.dict-top')
+    C("Dictionary: Thai | English and the search stay put when a letter's words scroll", went > 0 and same(top, top2, 'tb'),
       f"scrolled {went}px, row at {top and top['t']:.0f} → {top2 and top2['t']:.0f}")
     js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.4)
     tap(ws, '#dict-table td.col-thai', wait=1.0)
-    m, bar, tabs = R(ws, '#word-modal'), R(ws, '.dict-pin'), R(ws, '.tabs')
-    C('Dictionary: the word dialog between the Thai | English row and the tab bar',
+    m, bar, tabs = R(ws, '#word-modal'), R(ws, '.dict-top'), R(ws, '.tabs')
+    C('Dictionary: the word dialog between the search and the tab bar',
       m and near(m['t'], bar['b'], 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
     tap(ws, '#word-modal-close')
 

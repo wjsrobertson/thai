@@ -35,7 +35,7 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 body { padding-top: env(safe-area-inset-top, 0px); }
 
 :root { --tabbar-h: 56px; } /* without the home-indicator strip */
-:root { --pinned-h: 76px; } /* the pinned section row (.section-bar, .dict-pin): 12 + 52 + 12 */
+:root { --pinned-h: 76px; } /* the pinned section row (.section-bar): 12 + 52 + 12 */
 .tabs {
   position: fixed;
   left: 0;
@@ -141,7 +141,7 @@ html.kb .tabs { display: none; }
    it out from under them (scroll-padding), and from under the tab bar. */
 .stage:not([data-view="home"]) { padding-top: 0; }
 .deck-picker-bar { display: contents; }
-.section-bar, .dict-pin, .time-top, .vocab-top {
+.section-bar, .dict-top, .time-top, .vocab-top {
   position: sticky;
   top: 0;
   z-index: 9;
@@ -150,13 +150,14 @@ html.kb .tabs { display: none; }
   padding: 12px 12px;
 }
 .section-bar { display: flex; gap: 8px; }
-/* The Dictionary's Thai | English pinned across the screen, the search the row under it, which scrolls away
-   (2026-12-16, the user: "Time and Dictionary need the same treatment"; the two shared the pinned row till
-   then). */
-.dict-top { display: contents; }
+/* The Dictionary's Thai | English across the screen, the search the row under it, both pinned (2026-12-16,
+   the user: "Time and Dictionary need the same treatment", then "keep the dictionary search pinned too";
+   the two shared one row till then). */
+.dict-top { flex-direction: column; gap: 12px; margin-bottom: 4px; } /* with its padding, the 16px it had */
 .dict-pin { display: flex; }
 .dict-pin .dict-switch { flex: 1 1 auto; }
-.dict-top .dict-search { margin: 0 0 16px; min-height: 52px; }
+.dict-top .dict-search { min-height: 52px; }
+html:has(.stage[data-view="dictionary"]) { scroll-padding-top: 152px; } /* the two rows, 140, and 12 */
 /* Time's Explore | Quiz the same (2026-10-21, the user's call: it sat at the
    very top, without the 12px the other sections have above their row). Its padding stands in for
    .time's gap under it: 12, as under Topics' row. */
@@ -169,8 +170,8 @@ body { background: var(--bg); }
 /* The page's colour at rest too, the hairline only once scrolled (2026-12-01, the user's screenshot on
    1.0.450: the top of the row faded at rest). iOS 26 fades what's at the top of the screen unless it's
    a solid fixed or sticky bar; see .top-strip below. */
-:is(.section-bar, .dict-pin, .time-top, .vocab-top) { background: var(--bg); }
-html.scrolled :is(.section-bar, .dict-pin, .time-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
+:is(.section-bar, .dict-top, .time-top, .vocab-top) { background: var(--bg); }
+html.scrolled :is(.section-bar, .dict-top, .time-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
 /* A strip of the page's colour across the very top, under the pinned rows (2026-12-01, the user's
    report of a black fade there). iOS 26 fades the top of the page under the status bar unless a solid
    fixed or sticky bar is at the top, whose colour it carries up instead: the pinned rows are that on
