@@ -182,20 +182,22 @@ def checks(ws, size):
 
     open_page(ws, 'dictionary', dictLang='th')
     se, dsw = R(ws, '#dict-search'), R(ws, '.dict-switch')
-    C('Dictionary: the search as tall as the Thai | English switch, tops level',
-      near(se and se['h'], dsw and dsw['h']) and near(se and se['t'], dsw and dsw['t']), f"{fmt(se)} / {fmt(dsw)}")
+    # As the other sections (2026-12-16, the user's call): Thai | English across the pinned row, the search
+    # the row under it, as wide (they shared the row till then, tops level).
+    C('Dictionary: Thai | English across the top row, the search under it, as wide',
+      se and dsw and near(se['l'], dsw['l']) and near(se['w'], dsw['w']) and se['t'] >= dsw['b'], f"{fmt(se)} / {fmt(dsw)}")
     C("Dictionary: Thai | English where the Alphabet's Letters | Cards | Write is (top, height, right edge)",
       same(dsw, asw, 'thr'), f"{fmt(dsw)} / {fmt(asw)}")
     tap(ws, '#dict-grid .dict-letter', wait=1.0)
-    top = R(ws, '.dict-top')
+    top = R(ws, '.dict-pin')
     went = scrolled_by(ws); time.sleep(0.5)
-    top2 = R(ws, '.dict-top')
-    C("Dictionary: the search row stays put when a letter's words scroll", went > 0 and same(top, top2, 't'),
+    top2 = R(ws, '.dict-pin')
+    C("Dictionary: the Thai | English row stays put when a letter's words scroll", went > 0 and same(top, top2, 't'),
       f"scrolled {went}px, row at {top and top['t']:.0f} → {top2 and top2['t']:.0f}")
     js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.4)
     tap(ws, '#dict-table td.col-thai', wait=1.0)
-    m, bar, tabs = R(ws, '#word-modal'), R(ws, '.dict-top'), R(ws, '.tabs')
-    C('Dictionary: the word dialog between the search row and the tab bar',
+    m, bar, tabs = R(ws, '#word-modal'), R(ws, '.dict-pin'), R(ws, '.tabs')
+    C('Dictionary: the word dialog between the Thai | English row and the tab bar',
       m and near(m['t'], bar['b'], 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
     tap(ws, '#word-modal-close')
 
@@ -211,7 +213,7 @@ def checks(ws, size):
       tabs_shown == ['words', 'phrases', 'stories', 'vocab', 'tab-more'] and more == ['home', 'alphabet', 'dictionary', 'time', 'settings'], f"bar {tabs_shown}, More {more}")
     tap(ws, '.more-item[data-action=settings]', wait=1.0)
     ss = R(ws, '#settings-search')
-    C("Settings: the search where the Dictionary's is, as tall (top, left, height)", same(ss, se, 'tlh'), f"{fmt(ss)} / {fmt(se)}")
+    C("Settings: the search as tall as the Dictionary's, as far in (left, height; its top too till 2026-12-16)", same(ss, se, 'lh'), f"{fmt(ss)} / {fmt(se)}")
     C('Settings: no line under the search at rest', not js(ws, "document.getElementById('settings-modal').classList.contains('scrolled')"))
     went = scrolled_by(ws, '#settings-modal .modal-body'); time.sleep(0.5)
     ss2 = R(ws, '#settings-search')

@@ -11452,7 +11452,7 @@ const wordModalShows = (card) => !els.wordModal.hidden && els.wordModalBody.quer
 // On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
 // leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.
 function showWordModal() {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-pin, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
   els.wordModal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
   els.wordModal.hidden = false;
   setModalOpen(true);

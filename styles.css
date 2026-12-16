@@ -1683,6 +1683,7 @@ body { display: flex; flex-direction: column; }
 .dict-top { display: flex; align-items: stretch; gap: 8px; margin: 0 0 16px; }
 .dict-top .dict-search { flex: 1 1 0; min-width: 0; margin: 0; }
 .dict-switch { flex: none; }
+.dict-pin { display: contents; } /* its own pinned row on a phone (mobile.css) */
 .dict-grid.latin .dict-letter { font-family: inherit; font-weight: 500; }
 .dictionary[hidden] { display: none; }
 .dict-search {
@@ -1749,10 +1750,10 @@ body { display: flex; flex-direction: column; }
    Alphabet's Letters | Cards: beside the topic button, each page an icon with its name under it at
    the tab bar's 12.5px (the user's calls, 2026-10-14, after trying labelled buttons in a row of
    their own: the icons save that row, and the names keep them explicit). */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-icon { display: block; width: 20px; height: 20px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-icon { display: block; width: 20px; height: 20px; }
 .seg-glyph { font-size: 19px; font-weight: 600; line-height: 20px; text-align: center; } /* the Dictionary's ก and A */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-label { display: block; font-size: 12.5px; line-height: 1.1; }
 .clf-switch { display: none; }
 .typing-switch { display: none; }
 .stage[data-view="typing"] .typing-switch { display: inline-flex; } /* Typing's Type | Keys (2026-12-10) */
@@ -1780,10 +1781,10 @@ body { display: flex; flex-direction: column; }
   .stage:not([data-view="home"]) { padding-top: 16px; }
   .deck-picker-bar, .dict-top { position: relative; padding-top: 60px; }
   :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { position: absolute; top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn[aria-checked="true"] { font-weight: inherit; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-icon { width: 18px; height: 18px; }
-  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-label { font-size: 16px; line-height: 1; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-btn { flex-direction: row; gap: 7px; height: 36px; padding: 0 14px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-btn[aria-checked="true"] { font-weight: inherit; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-icon { width: 18px; height: 18px; }
+  :is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-label { font-size: 16px; line-height: 1; }
   .dict-switch .seg-glyph { font-size: 17px; line-height: 18px; }
 }
 .stage[data-view="alphabet"] .card-wrap,

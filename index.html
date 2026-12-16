@@ -1098,11 +1098,16 @@
            list Thai first or English first. The switch is where the Alphabet's Letters | Cards is,
            beside the search box. -->
       <div class="dict-top">
-        <input type="search" class="dict-search" id="dict-search" placeholder="Search Thai or English" autocomplete="off" spellcheck="false" aria-label="Search words and phrases in Thai, English or transliteration" />
-        <div class="segmented dict-switch" role="radiogroup" aria-label="Dictionary language">
-          <button type="button" role="radio" class="seg-btn" data-dict-lang="th" aria-checked="true" aria-label="Thai" title="Thai words and phrases, ก to ฮ"><span class="seg-icon seg-glyph" lang="th" aria-hidden="true">ก</span><span class="seg-label">Thai</span></button>
-          <button type="button" role="radio" class="seg-btn" data-dict-lang="en" aria-checked="false" aria-label="English" title="English words and phrases, A to Z"><span class="seg-icon seg-glyph" aria-hidden="true">A</span><span class="seg-label">English</span></button>
+        <!-- Thai | English, pinned on a phone, across the screen, the search under it (2026-12-16, the user:
+             "Time and Dictionary need the same treatment ... Thai and English become submenu items"). Wider,
+             display: contents, so the switch is placed in .dict-top as before. -->
+        <div class="dict-pin">
+          <div class="segmented dict-switch" role="radiogroup" aria-label="Dictionary language">
+            <button type="button" role="radio" class="seg-btn" data-dict-lang="th" aria-checked="true" aria-label="Thai" title="Thai words and phrases, ก to ฮ"><span class="seg-icon seg-glyph" lang="th" aria-hidden="true">ก</span><span class="seg-label">Thai</span></button>
+            <button type="button" role="radio" class="seg-btn" data-dict-lang="en" aria-checked="false" aria-label="English" title="English words and phrases, A to Z"><span class="seg-icon seg-glyph" aria-hidden="true">A</span><span class="seg-label">English</span></button>
+          </div>
         </div>
+        <input type="search" class="dict-search" id="dict-search" placeholder="Search Thai or English" autocomplete="off" spellcheck="false" aria-label="Search words and phrases in Thai, English or transliteration" />
       </div>
       <div class="dict-head" id="dict-head" hidden>
         <button type="button" class="ghost dict-back" id="dict-back"></button>
@@ -1156,10 +1161,11 @@
     <section class="time time-only" id="time-section" hidden>
       <div class="time-top">
         <!-- Explore | Quiz (prefs.timePage). Everyday | Official beside it went 2026-10-23 (the user's
-             call: Everyday only). -->
+             call: Everyday only). Each an icon with its name, as the other sections' pages are (2026-12-16,
+             the user: "explore and quiz can get icons and become sub menu items"). -->
         <div class="segmented time-page-switch" role="radiogroup" aria-label="Time page">
-          <button type="button" role="radio" class="seg-btn" data-time-page="explore" aria-checked="true">Explore</button>
-          <button type="button" role="radio" class="seg-btn" data-time-page="quiz" aria-checked="false">Quiz</button>
+          <button type="button" role="radio" class="seg-btn" data-time-page="explore" aria-checked="true" aria-label="Explore" title="Set a time and hear it said"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg><span class="seg-label">Explore</span></button>
+          <button type="button" role="radio" class="seg-btn" data-time-page="quiz" aria-checked="false" aria-label="Quiz" title="Tell the time"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
         </div>
       </div>
       <div class="time-explore" id="time-explore">

@@ -35,7 +35,7 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 body { padding-top: env(safe-area-inset-top, 0px); }
 
 :root { --tabbar-h: 56px; } /* without the home-indicator strip */
-:root { --pinned-h: 76px; } /* the pinned section row (.section-bar, .dict-top): 12 + 52 + 12 */
+:root { --pinned-h: 76px; } /* the pinned section row (.section-bar, .dict-pin): 12 + 52 + 12 */
 .tabs {
   position: fixed;
   left: 0;
@@ -141,7 +141,7 @@ html.kb .tabs { display: none; }
    it out from under them (scroll-padding), and from under the tab bar. */
 .stage:not([data-view="home"]) { padding-top: 0; }
 .deck-picker-bar { display: contents; }
-.section-bar, .dict-top, .time-top, .vocab-top {
+.section-bar, .dict-pin, .time-top, .vocab-top {
   position: sticky;
   top: 0;
   z-index: 9;
@@ -150,7 +150,13 @@ html.kb .tabs { display: none; }
   padding: 12px 12px;
 }
 .section-bar { display: flex; gap: 8px; }
-.dict-top { margin-bottom: 4px; } /* with its padding, the 16px it had */
+/* The Dictionary's Thai | English pinned across the screen, the search the row under it, which scrolls away
+   (2026-12-16, the user: "Time and Dictionary need the same treatment"; the two shared the pinned row till
+   then). */
+.dict-top { display: contents; }
+.dict-pin { display: flex; }
+.dict-pin .dict-switch { flex: 1 1 auto; }
+.dict-top .dict-search { margin: 0 0 16px; min-height: 52px; }
 /* Time's Explore | Quiz the same (2026-10-21, the user's call: it sat at the
    very top, without the 12px the other sections have above their row). Its padding stands in for
    .time's gap under it: 12, as under Topics' row. */
@@ -163,8 +169,8 @@ body { background: var(--bg); }
 /* The page's colour at rest too, the hairline only once scrolled (2026-12-01, the user's screenshot on
    1.0.450: the top of the row faded at rest). iOS 26 fades what's at the top of the screen unless it's
    a solid fixed or sticky bar; see .top-strip below. */
-:is(.section-bar, .dict-top, .time-top, .vocab-top) { background: var(--bg); }
-html.scrolled :is(.section-bar, .dict-top, .time-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
+:is(.section-bar, .dict-pin, .time-top, .vocab-top) { background: var(--bg); }
+html.scrolled :is(.section-bar, .dict-pin, .time-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
 /* A strip of the page's colour across the very top, under the pinned rows (2026-12-01, the user's
    report of a black fade there). iOS 26 fades the top of the page under the status bar unless a solid
    fixed or sticky bar is at the top, whose colour it carries up instead: the pinned rows are that on
@@ -333,7 +339,7 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 .ghost, .deck-button { font-size: calc(16px * var(--fs, 1)); }
 /* The switch's labels only to 14px (Larger's): beyond that the topic beside it was cut to "Con…"
    on the Alphabet at 390 wide. */
-:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
+:is(.study-switch, .alpha-switch, .dict-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch, .time-page-switch) .seg-label { font-size: min(calc(12.5px * var(--fs, 1)), 14px); }
 /* A list's or a topic's row of buttons (Select into, Add all, Read all…): 16px, 15px in Stories' bar on a
    desktop; as the others here. */
 :is(.list-actions, .reading-bar-right .list-actions) .ghost { font-size: calc(16px * var(--fs, 1)); }
@@ -438,7 +444,7 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
    under it (.topic-row), which scrolls away; Tones has no topic, so no such row, and no title: where
    you are shows in the tab bar. Till then the button took what the switch left beside it. */
 .deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) { flex: 1 1 auto; }
-.dict-switch .seg-btn { min-width: 50px; min-height: 44px; padding: 2px 6px; }
+.dict-switch .seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 6px; }
 .deck-picker-bar :is(.study-switch, .alpha-switch, .clf-switch, .typing-switch, .story-switch, .tone-switch) .seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 6px; }
 .topic-row { display: flex; position: relative; margin-bottom: 12px; } /* relative: the Alphabet's sets menu is placed in it (toggleAlphaSets) */
 .topic-row .deck-button { min-height: 48px; } /* as tall as Tones' deck button (.tone-deck-button), the same row there */
@@ -618,7 +624,11 @@ html.modal-open body { overflow: clip; }
 .time, .time-explore, .time-quiz { gap: 10px; }
 /* Its switches as Words' and the Alphabet's on a phone (2026-10-21, the user's call: they were
    40px, under the 44 above, with 16px text): 44 tall, 15px text, the same padding. */
-.time-top .seg-btn, .time-dirs .seg-btn { min-height: 44px; padding: 8px 6px; font-size: calc(15px * var(--fs, 1)); }
+.time-dirs .seg-btn { min-height: 44px; padding: 8px 6px; font-size: calc(15px * var(--fs, 1)); }
+/* Explore | Quiz as the other sections' pages (2026-12-16, the user: "explore and quiz can get icons and become
+   sub menu items"): an icon over its name, across the pinned row. */
+.time-top .segmented { max-width: none; }
+.time-top .seg-btn { min-height: 44px; padding: 2px 6px; }
 /* With 12px over the top row now (2026-10-21), Quiz still fits 664: its gaps 10, as .time's (they
    were 14), and the page's foot 18, as Cards'. */
 .stage[data-view="time"] { padding-bottom: 18px; }

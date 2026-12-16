@@ -1620,9 +1620,10 @@ with real taps through CDP, and exits 1 on a failure; screenshots go to
 with, where the other is), not pixels, so it holds at any phone size. What it keeps, with when the
 user asked:
 - **The top row:** the page switch across it, the topic or set picker the row under it, as wide
-  (12-16; till then beside it, as tall, tops level: 10-14); the
-  Dictionary's Thai | English where the Alphabet's Letters | Cards | Write is (10-14); Settings'
-  search where the Dictionary's is, as tall (10-14); the row pinned as Topics, a Dictionary letter
+  (12-16; till then beside it, as tall, tops level: 10-14); the Dictionary's the same, Thai | English
+  across, the search under it (12-16); the Dictionary's Thai | English where the Alphabet's Letters |
+  Cards | Write is (10-14); Settings' search as tall as the Dictionary's and as far in (10-14; at its
+  top too till 12-16); the row pinned as Topics, a Dictionary letter
   and Settings scroll, its line only once scrolled (10-14); the word dialog between the top row and
   the tab bar (10-14).
 - **Alphabet → Letters:** the hint / letter row pinned (10-15); one height for the hint and a
@@ -12272,3 +12273,25 @@ the phone layout has changed: desktop is to come another time.
   - the Alphabet's sets menu opens just under its button, and picking Symbols takes;
   - at the two largest text sizes Tones' labels fit in their 70 px with half to spare;
   - no sideways scroll and no script errors.
+
+### Time and the Dictionary the same (2026-12-16)
+
+The user, of the new top rows: "Time and Dictionary need the same treatment please. On time - explore and
+quiz can get icons and become sub menu items. On dictionary - Thai and English become submenu items. home
+and settings are OK as-is". Phone only, except Time's icons.
+
+- **Time:** Explore (a compass) and Quiz (the question mark, as Classifiers' Quiz) are each an icon over
+  their name, as the other sections' pages are, across the pinned row (it was 280 px wide, centred). On a
+  wider screen they have the same icons beside their names, so the switch is 44 px tall like the others'
+  (34 without icons), in the same place.
+- **Dictionary:** Thai | English moved into `.dict-pin`, the pinned row, across the screen. The search is
+  the row under it, 52 px as before, and scrolls away like the topic row. `.dict-top` is `display:
+  contents` on a phone; on a wider screen `.dict-pin` is, so desktop is unchanged (measured the same at
+  1280 × 800). The word dialog's top is measured from `.dict-pin` (showWordModal).
+- **tools/check_layout.py:** the Dictionary's checks are updated for the new rows, and Settings' search
+  is checked against the Dictionary's for height and left edge, not its top (Settings is as it was).
+  Not run.
+- **Checked headless** at 390 × 664 and 430 × 932 (scratch `dict_top_probe.py`): a search finds "water"
+  (59 rows); with a letter's words scrolled 500 px, Thai | English stays pinned (hairline on) and the
+  search scrolls away; a word's dialog starts under it (76 px); English switches; Time's Quiz still fits
+  with nothing to scroll. No script errors.
