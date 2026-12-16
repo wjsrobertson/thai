@@ -12585,3 +12585,11 @@ menu buttons to whatever order they like... although More... should always be th
 - Headless (learnthai-shots-out/menu_probe.py): 390x664 at Medium and Largest, 1280x800, and 601 to 1000 wide with the
   four longest names: nothing cut, ⚙ on screen. Arrows, drags by touch and mouse (up past the top too), a reload, the
   lit tab, and narrowing with Settings open.
+
+## Settings → Sections: Tones with Stories, Vocabulary and Writing (2026-12-16)
+
+The user's calls: Tones' setting moved in with Stories, Vocabulary & Writing, and the group is **Sections**, as four
+names were too long. A heading for each section of the app (Stories, Vocabulary, Writing, Tones): a new section's
+settings go there. Its icon is a stack, not Stories' book. Saved settings are untouched. Headless
+(settings_sections_probe.py, 390x664 and 1280x800): the page, the switch saving, and searches for tones, stories and
+writing.

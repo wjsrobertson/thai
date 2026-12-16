@@ -700,7 +700,7 @@
            are the pages' icons, Audio the speaker; Display a T, App a phone, Reset an undo arrow;
            Sync two turning arrows, About an i in a circle (2026-12-03). -->
       <!-- Display & Audio (2026-12-03, the user's call: "Display & Audio can be one section"), a heading
-           each, as Stories, Vocabulary & Writing. Each was a section of its own before; Display's T is
+           each, as Sections. Each was a section of its own before; Display's T is
            its icon. -->
       <details class="settings-cat" data-cat="display">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16" /></svg>Display &amp; Audio</summary>
@@ -949,9 +949,11 @@
       </details>
 
       <!-- Stories, Vocabulary & Writing (2026-12-03, the user's call: three small sections in one, a
-           sub-heading each, as Flashcards has). Each was a section of its own before. -->
+           sub-heading each, as Flashcards has). Each was a section of its own before. Sections since 2026-12-16,
+           when Tones joined them and the names no longer fitted (the user's call): a heading a section of the
+           app, so a new one's settings go here. -->
       <details class="settings-cat" data-cat="pages">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg>Stories, Vocabulary &amp; Writing</summary>
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" /></svg>Sections</summary>
         <p class="setting-list-head">Stories</p>
         <div class="setting-list">
           <div class="setting-group" data-search="reading stories read title name english say announce">
@@ -996,19 +998,14 @@
             </label>
           </div>
         </div>
-      </details>
-
-      <!-- Tones (2026-12-16, the user: "make this a setting option on settings (new Tones section which we can
-           poke newer section settings into eventually)"). -->
-      <details class="settings-cat" data-cat="tones">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15c4 2.5 7 1.5 9-2s4-7 7-8" /></svg>Tones</summary>
-        <p class="setting-list-head">Read and Listen</p>
+        <!-- Tones (2026-12-16): a section of its own first, then here the same day (the user's call). -->
+        <p class="setting-list-head">Tones</p>
         <div class="setting-list">
           <div class="setting-group" data-search="tones read listen quiz auto progress advance move on next word pause right answer">
             <label class="setting-row">
               <span class="setting-label">Move on after a right answer</span>
               <input type="checkbox" id="setting-tone-auto-next" />
-              <span class="setting-help">The next word comes after Lists &amp; Cards' Pause after a right answer. After a wrong one, tap › when you're ready.</span>
+              <span class="setting-help">In Read and Listen, the next word comes after Lists &amp; Cards' Pause after a right answer. After a wrong one, tap › when you're ready.</span>
             </label>
           </div>
         </div>
