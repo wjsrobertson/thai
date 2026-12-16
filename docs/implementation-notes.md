@@ -12535,3 +12535,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   ทุก, แต่ละ, บาง, หลาย, ทั้ง. Mix-up: ทุกวัน, ทั้งวัน.
 - **Comparing** (`compare`): กว่า, ที่สุด, เท่ากัน, เหมือนกัน, ต่างกัน, เหมือน, ดีกว่า after a verb, ขึ้น and ลง, ยิ่ง … ยิ่ง.
   Mix-up: แพงกว่า, แพงขึ้น.
+- **I, you and they** (`who`): ผม, ฉัน, หนู, เรา, คุณ; family words (พี่, น้อง) as I and you; เขา, มัน, พวก; เอง,
+  คนเดียว, กัน, ด้วยกัน. Mix-up: เอง, คนเดียว.
