@@ -3032,7 +3032,11 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* As tall as Cards' (2026-10-21, the user's call: they were 40px here); a phone's 44 is mobile.css's. */
 .time-top .seg-btn, .time-dirs .seg-btn { flex: 1 1 0; }
 .time-explore, .time-quiz { display: flex; flex-direction: column; gap: 14px; }
-.time-explore[hidden], .time-quiz[hidden] { display: none; }
+.time-explore[hidden], .time-quiz[hidden], .time-learn[hidden] { display: none; }
+/* Learn (2026-12-16; renderTimeLearn): Tones' lesson, its blocks of the day as rows in the clock ring's
+   colours (.period-<id>), each led by the numbers said in it. */
+.time-block-count { display: grid; place-items: center; height: 36px; border-radius: 8px; background: var(--period-fill); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--period) calc(var(--period-rim) * 100%), transparent); color: var(--ink); font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
+.time-block .lesson-row-name b { font-size: calc(20px * var(--fs, 1)); font-weight: 500; }
 /* The clock, ‹ › either side. Dragging a hand doesn't scroll the page. */
 .time-clock-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
 /* It only shows the time: its hands aren't dragged (2026-10-25, the user's call). */

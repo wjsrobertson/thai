@@ -1,7 +1,7 @@
 import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable, consonantClass, syllableReading } from './spell.js';
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
-import { periodOf, timePhrase, timeEnglish } from './time.js';
+import { PERIODS, periodOf, timePhrase, timeEnglish } from './time.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -187,6 +187,7 @@ const els = {
   timeEn: document.getElementById('time-en'),
   timePlay: document.getElementById('time-play'),
   timePageButtons: document.querySelectorAll('[data-time-page]'),
+  timeLearn: document.getElementById('time-learn'),
   timeExplore: document.getElementById('time-explore'),
   timeQuiz: document.getElementById('time-quiz'),
   timeDirButtons: document.querySelectorAll('[data-time-dir]'),
@@ -1300,11 +1301,11 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } fitToneTitle(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'time') fitLessonWords(els.timeLearn); fitToneTitle(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'time') fitLessonWords(els.timeLearn); });
 
 function renderCard() {
   renderReviewOnly();
@@ -4424,22 +4425,66 @@ function chartCell(syl, cls, column) {
   return td;
 }
 
+// ---------- A lesson: numbered sections, one open at a time (Tones' Learn, Time's Learn) ----------
+// Shared since 2026-12-16 (Time's Learn, the user: "Tones has a Learn section - perhaps this would be useful
+// for Time as well"); Tones' Learn had them as its own till then.
+const lessonEl = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+// A word to hear: its Thai, how it's said in its tone's colour, and (in its title, or beside it) what it is.
+function lessonChip(c, label = '') {
+  const b = lessonEl('button', 'mark-chip lesson-word');
+  b.type = 'button';
+  b.title = `${c.thai} ${c.translit}: ${c.english}`;
+  b.append(Object.assign(lessonEl('span', 'mark-glyph', c.thai), { lang: 'th' }), lessonEl('span', `tone-${toneOfTranslit(c.translit)}`, c.translit), ...(label ? [lessonEl('span', 'lesson-word-what', label)] : []));
+  b.addEventListener('click', () => speak(cardSay(c)));
+  return b;
+}
+const lessonChips = (list, className = '') => { const row = lessonEl('div', `letter-chips lesson-words ${className}`.trim()); row.append(...list.filter(Boolean)); return row; };
+const lessonText = (t) => noteText(lessonEl('p', 'tones-text'), t); // its Thai plays on a tap
+const lessonSub = (t) => lessonEl('p', 'tones-sub', t);
+// "Practise this": on to where the section is drilled.
+function lessonPractise(label, go) {
+  const b = lessonEl('button', 'ghost lesson-practise', `${label} ›`);
+  b.type = 'button';
+  b.addEventListener('click', go);
+  return b;
+}
+const lessonRow = (...buttons) => { const r = lessonEl('div', 'lesson-practise-row'); r.append(...buttons); return r; };
+// The sections into `box`, [id, title, body]; the one open is kept in prefs[prefKey] (none: `first`).
+function buildLesson(box, sections, prefKey, first) {
+  const open = sections.some(([id]) => id === getPreferences()[prefKey]) ? getPreferences()[prefKey] : first;
+  const parts = sections.map(([id, title, body], i) => {
+    const sec = lessonEl('section', 'lesson-sec');
+    const h = lessonEl('button', 'lesson-head');
+    h.type = 'button';
+    h.id = `${box.id}-${id}`;
+    h.append(lessonEl('span', 'lesson-head-n', `${i + 1}`), lessonEl('span', 'lesson-head-title', title), Object.assign(lessonEl('span', 'lesson-head-go', '›'), { ariaHidden: 'true' }));
+    const inner = lessonEl('div', 'lesson-body');
+    inner.append(...body.filter(Boolean));
+    const set = (on) => { inner.hidden = !on; h.setAttribute('aria-expanded', String(on)); };
+    set(id === open);
+    h.addEventListener('click', () => {
+      const on = inner.hidden;
+      parts.forEach((p) => p.set(false));
+      set(on);
+      fitLessonWords(box);
+      setPreferences({ [prefKey]: on ? id : '' });
+      stopAudio();
+      if (on) h.scrollIntoView({ block: 'start' }); // its heading to the top (under the bar: scroll-margin)
+    });
+    sec.append(h, inner);
+    return { sec, set };
+  });
+  box.replaceChildren(...parts.map((p) => p.sec));
+  fitLessonWords(box);
+}
+
 function renderTonesPage() {
   const head = (text) => Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: text });
-  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const el = lessonEl;
   const thai = (tag, className, text) => Object.assign(el(tag, className, text), { lang: 'th' });
-  const text = (t) => noteText(el('p', 'tones-text'), t); // its Thai plays on a tap
+  const text = lessonText;
   const card = (id, th) => toneDeck(id).find((c) => c.thai === th);
-  // A word to hear: its Thai, how it's said in its tone's colour, and (in its title, or beside it) what it is.
-  const chip = (c, label = '') => {
-    const b = el('button', 'mark-chip lesson-word');
-    b.type = 'button';
-    b.title = `${c.thai} ${c.translit}: ${c.english}`;
-    b.append(thai('span', 'mark-glyph', c.thai), el('span', `tone-${toneOfTranslit(c.translit)}`, c.translit), ...(label ? [el('span', 'lesson-word-what', label)] : []));
-    b.addEventListener('click', () => speak(cardSay(c)));
-    return b;
-  };
-  const chips = (list, className = '') => { const row = el('div', `letter-chips lesson-words ${className}`.trim()); row.append(...list.filter(Boolean)); return row; };
+  const chip = lessonChip, chips = lessonChips;
   // The five, a row each: its curve, its names, how it sounds (The Five Tones' cards) and a word to hear
   // it in. The row opens the tone's dialog. Tiles till 2026-12-14, when the topics' teaching came onto the
   // page (the user: Learn "is the only section that links out to the topics... we should inline this info").
@@ -4558,17 +4603,11 @@ function renderTonesPage() {
     const t = tableTone(CHART_CLASSES[i], column);
     if (i && t && t !== tableTone('M', column)) tr.cells[j + 1].classList.add('tone-differs');
   }));
-  const sub = (t) => el('p', 'tones-sub', t);
-  // "Practise this": on to the part of Tones that drills the section (a Cards deck, a Read kind, Listen).
-  const practise = (label, go) => {
-    const b = el('button', 'ghost lesson-practise', `${label} ›`);
-    b.type = 'button';
-    b.addEventListener('click', go);
-    return b;
-  };
+  const sub = lessonSub;
+  const practise = lessonPractise; // on to the part of Tones that drills the section (a Cards deck, a Read kind, Listen)
   const deckOf = (set, label) => practise(`Practise: ${label} cards`, () => { setPreferences({ toneDeck: set }); delete sectionEngines.tones; goTonePage('cards'); });
   const readOf = (mode, label) => practise(`Practise: ${label}`, () => { setPreferences({ toneQuizModes: { ...getPreferences().toneQuizModes, read: mode } }); goTonePage('read'); });
-  const row = (...buttons) => { const r = el('div', 'lesson-practise-row'); r.append(...buttons); return r; };
+  const row = lessonRow;
   const loans = toneDeck('script-loan-endings').filter((c) => { const x = toneBreakdown(c.thai, c.translit); return x?.length === 1 && x[0].exception; }).slice(0, 4);
   // The lesson, a section at a time (2026-12-14: one page of everything till then, five and a half screens
   // on a phone; asked what was wrong with Learn I listed that, no worked example, nothing leading to the
@@ -4645,38 +4684,14 @@ function renderTonesPage() {
       ...(loans.length ? [text('Words borrowed from English keep the tones Thai speakers gave them, often high on the last syllable, whatever the spelling says:'), chips(loans.map((c) => chip(c)))] : []),
     ]],
   ];
-  const open = sections.some(([id]) => id === getPreferences().toneLearnOpen) ? getPreferences().toneLearnOpen : 'tones';
-  const parts = sections.map(([id, title, body], i) => {
-    const sec = el('section', 'lesson-sec');
-    const h = el('button', 'lesson-head');
-    h.type = 'button';
-    h.id = `lesson-${id}`;
-    h.append(el('span', 'lesson-head-n', `${i + 1}`), el('span', 'lesson-head-title', title), Object.assign(el('span', 'lesson-head-go', '›'), { ariaHidden: 'true' }));
-    const inner = el('div', 'lesson-body');
-    inner.append(...body.filter(Boolean));
-    const set = (on) => { inner.hidden = !on; h.setAttribute('aria-expanded', String(on)); };
-    set(id === open);
-    h.addEventListener('click', () => {
-      const on = inner.hidden;
-      parts.forEach((p) => p.set(false));
-      set(on);
-      fitLessonWords();
-      setPreferences({ toneLearnOpen: on ? id : '' });
-      stopAudio();
-      if (on) h.scrollIntoView({ block: 'start' }); // its heading to the top (under the bar: scroll-margin)
-    });
-    sec.append(h, inner);
-    return { sec, set };
-  });
-  els.alphaTones.replaceChildren(...parts.map((p) => p.sec));
-  fitLessonWords();
+  buildLesson(els.alphaTones, sections, 'toneLearnOpen', 'tones');
 }
 // The lesson's words, each set in columns as wide as its widest word and no wider (--w; measured, as a grid
 // can't repeat a column sized by its content). Stretched to fill the row till then, a short word's button
 // was half a phone's width (2026-12-14, the user: "short words take up a whole row though, be better if
 // they only took up half"). A shut section measures nothing: again when one opens.
-function fitLessonWords() {
-  for (const box of els.alphaTones.querySelectorAll('.lesson-words, .tone-pairs, .lesson-odds')) {
+function fitLessonWords(page = els.alphaTones) {
+  for (const box of page.querySelectorAll('.lesson-words, .tone-pairs, .lesson-odds')) {
     if (!box.offsetParent) continue;
     box.style.removeProperty('--w');
     box.classList.add('measuring');
@@ -13290,22 +13305,160 @@ function renderTimeBand() {
 // next after Settings' pauses (Cards → Pause after a right / wrong answer), and a time got wrong
 // comes back three questions later.
 const TIME_DIRS = ['th', 'time', 'listen'];
-const timePage = () => (getPreferences().timePage === 'quiz' ? 'quiz' : 'explore');
+// Learn first (2026-12-16), and where Time opens till another page is picked, as Tones' Learn is.
+const TIME_PAGES = ['learn', 'explore', 'quiz'];
+const timePage = () => (TIME_PAGES.includes(getPreferences().timePage) ? getPreferences().timePage : 'learn');
 const timeQuizDir = () => (TIME_DIRS.includes(getPreferences().timeQuizDir) ? getPreferences().timeQuizDir : 'th');
 let qClockParts = null; // the question's clock, once drawn
 
-// Explore or Quiz, by the page switch.
+// Learn, Explore or Quiz, by the page switch.
 function renderTimeSection() {
   const page = timePage();
   els.timePageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.timePage === page)));
+  els.timeLearn.hidden = page !== 'learn';
   els.timeExplore.hidden = page !== 'explore';
   els.timeQuiz.hidden = page !== 'quiz';
-  if (page === 'explore') renderTime();
+  if (page === 'learn') { renderTimeLearn(); queuePageAudio([]); }
+  else if (page === 'explore') renderTime();
   else if (!state.timeQuiz?.q || state.timeQuiz.picked !== null) nextTimeQuestion(); // an answered one left behind: the next
   else {
     renderTimeQuiz();
     preloadTimeAudio();
   }
+}
+
+// ---------- Time's Learn (2026-12-16) ----------
+// The user: "Tones has a Learn section - perhaps this would be useful for Time as well. We might have something
+// in topics we could move over", then "build Learn with those six sections. duplicate data for now - we can
+// cleanup topics later". A lesson as Tones' is (buildLesson): how Thai tells the time, the days and the
+// date, every example a Time & Date topic's card (its recording plays), the text this page's own. Each
+// section ends on where it's practised: Explore, Quiz, or the topic's cards in Words or Phrases.
+function goTimePage(page) {
+  setPreferences({ timePage: page });
+  if (state.view !== 'time') setView('time');
+  else renderTimeSection();
+  window.scrollTo(0, 0);
+}
+// A topic's cards (Words or Phrases → Cards on it), as Home's Carry on opens them.
+function openTopicCards(id) {
+  const d = deckOfId(id);
+  if (!d) return;
+  setView('flashcards', { section: d.phrases ? 'phrases' : 'words' });
+  if (state.currentDeckId !== id) selectDeck(id);
+  window.scrollTo(0, 0);
+}
+function renderTimeLearn() {
+  const el = lessonEl, text = lessonText, sub = lessonSub, row = lessonRow;
+  const card = (deck, th) => allDecks.find((d) => d.id === deck)?.cards.find((c) => c.thai === th) || null;
+  // A topic's words as chips, each with its English beside it (or `label`).
+  const words = (deck, list, label = (c) => c.english) => lessonChips(list.map((th) => card(deck, th)).filter(Boolean).map((c) => lessonChip(c, label(c))));
+  const go = (label, page) => lessonPractise(`Practise: ${label}`, () => goTimePage(page));
+  const cardsOf = (id) => { const d = deckOfId(id); return d ? lessonPractise(`Practise: ${d.name} cards`, () => openTopicCards(id)) : null; };
+  const DAY = 'time-telling-day', NIGHT = 'time-telling-night', MIN = 'time-telling-minutes', TOD = 'time-of-day';
+  // The day's blocks, a row each, in the clock ring's colours (.period-<id>): its word, its hours, how an hour
+  // in it is said, and one to hear (the row plays it).
+  const HOW = {
+    midnight: ['เที่ยงคืน', TOD, '“Middle of the night”'],
+    tii: ['ตีสอง', NIGHT, 'ตี, then the hour: ตีสอง is 2 am'],
+    chaao: ['แปดโมงเช้า', DAY, 'The hour, โมง, เช้า: แปดโมงเช้า is 8 am'],
+    noon: ['เที่ยง', TOD, 'Never สิบสองโมง'],
+    baai: ['บ่ายสองโมง', DAY, 'บ่าย, the hour from noon, โมง: บ่ายสองโมง is 2 pm (1 pm is บ่ายโมง)'],
+    yen: ['ห้าโมงเย็น', DAY, 'The hour from noon, โมง, เย็น: ห้าโมงเย็น is 5 pm'],
+    thum: ['สองทุ่ม', NIGHT, 'The hour from 6 pm, ทุ่ม: สองทุ่ม is 8 pm'],
+  };
+  const blocks = el('div', 'lesson-rows time-blocks');
+  for (const p of PERIODS) {
+    const [th, deck, how] = HOW[p.id];
+    const c = card(deck, th);
+    const b = el('button', `lesson-row time-block period-${p.id}`);
+    b.type = 'button';
+    const name = el('span', 'lesson-row-name');
+    name.append(Object.assign(el('b', '', p.th), { lang: 'th' }), el('span', '', p.en));
+    const t = el('span', 'lesson-row-text');
+    t.append(name, noteText(el('span', 'lesson-row-how'), how));
+    // The numbers said in it, as the clock band's cells have them: ทุ่ม 1–5, เย็น 4–6, 12 for noon and midnight.
+    const [a, z] = [p.count(p.hours[0]), p.count(p.hours[p.hours.length - 1])];
+    b.append(Object.assign(el('span', 'time-block-count', a === z ? `${a}` : `${a}–${z}`), { ariaHidden: 'true' }), t);
+    if (c) {
+      b.title = `${c.thai} ${c.translit}: ${c.english}`;
+      b.addEventListener('click', () => speak(cardSay(c)));
+    }
+    blocks.append(b);
+  }
+  // The months by their endings: -คม 31 days, -ยน 30, and February.
+  const months = (allDecks.find((d) => d.id === 'months-calendar')?.cards || []).filter((c) => /(คม|ยน|พันธ์)$/.test(c.thai));
+  // Each with its English and how it's written short (its card's note: ม.ค.).
+  const monthsEnding = (end) => lessonChips(months.filter((c) => c.thai.endsWith(end)).map((c) => lessonChip(c, `${c.english}${c.note ? ` · ${c.note.replace(/^Often abbreviated /, '')}` : ''}`)));
+  const DAY_OF = { 'วันจันทร์': 'the moon · yellow', 'วันอังคาร': 'Mars · pink', 'วันพุธ': 'Mercury · green', 'วันพฤหัสบดี': 'Jupiter · orange', 'วันศุกร์': 'Venus · blue', 'วันเสาร์': 'Saturn · purple', 'วันอาทิตย์': 'the sun · red' };
+  const year = new Date().getFullYear();
+  const sections = [
+    ['hours', 'The hours of the day', [
+      text('Thai doesn’t count the day as twice twelve. It splits it into blocks, and each block says its hours its own way. Tap a block to hear an hour in it.'),
+      blocks,
+      text('Each block counts on from its start: บ่าย and เย็น from noon, ทุ่ม from 6 pm, ตี from midnight. In speech the block’s word is often left off when it’s clear: แปดโมง for 8 am, บ่ายสอง for 2 pm.'),
+      text('The words were sounds once: โมง the gong struck for the daytime hours, ทุ่ม the drum beaten in the evening, and ตี is “to strike”.'),
+      sub('Asking the time:'),
+      words(TOD, ['กี่โมง']),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf(DAY), cardsOf(NIGHT)),
+    ]],
+    ['minutes', 'Minutes, half past and the 24-hour clock', [
+      text('Minutes go after the hour, then นาที, which can be left off. Half past is ครึ่ง, after the hour.'),
+      words(MIN, ['แปดโมงครึ่ง', 'บ่ายสามโมงครึ่ง', 'ทุ่มครึ่ง', 'สิบโมงสิบห้านาที']),
+      text('There’s no “quarter to”: say how many more minutes, then the hour. ตรง is on the dot, ประมาณ about.'),
+      words(MIN, ['อีกสิบห้านาทีหกโมง', 'สองทุ่มตรง', 'ประมาณบ่ายสอง']),
+      text('Tickets, timetables and the news use the 24-hour clock: the hour, then นาฬิกา, written 14.00 น. Said aloud day to day, it’s still the blocks.'),
+      words(MIN, ['แปดนาฬิกา', 'สิบสี่นาฬิกา', 'สิบเก้านาฬิกาสามสิบนาที', 'ศูนย์นาฬิกา']),
+      sub('Asking:'),
+      words(MIN, ['ตอนนี้กี่โมงแล้ว', 'เจอกันกี่โมง']),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf(MIN)),
+    ]],
+    ['parts', 'Parts of the day', [
+      text('To say when without a clock, there’s a word for each stretch of the day.'),
+      words(TOD, ['เช้า', 'สาย', 'เที่ยง', 'บ่าย', 'เย็น', 'ค่ำ', 'กลางคืน', 'เที่ยงคืน', 'กลางวัน']),
+      words('time-words', ['ดึก']),
+      sub('Now, soon and later:'),
+      words(TOD, ['ตอนนี้', 'เมื่อกี้', 'เดี๋ยว', 'ทีหลัง', 'เร็ว ๆ นี้', 'เมื่อคืน']),
+      text('เดี๋ยว stretches: a second, or the whole afternoon.'),
+      row(cardsOf(TOD)),
+    ]],
+    ['long', 'How long, and how long ago', [
+      text('ชั่วโมง is how long, โมง what time: สองชั่วโมง is two hours, บ่ายสองโมง 2 pm.'),
+      words('time-how-long', ['สองชั่วโมง', 'ครึ่งชั่วโมง', 'ชั่วโมงครึ่ง', 'สิบห้านาที']),
+      text('อีก before a time is from now. ก่อน or ที่แล้ว after it is ago.'),
+      words('time-how-long', ['อีกสิบนาที', 'สามวันก่อน', 'สองปีที่แล้ว']),
+      text('มา … แล้ว round a time is for that long, up to now and still going.'),
+      words('time-how-long', ['อยู่ที่นี่มาสองปีแล้ว']),
+      sub('Asking:'),
+      words('time-how-long', ['นานเท่าไหร่', 'ใช้เวลาประมาณสองชั่วโมง', 'รอนานไหม', 'ไม่นานเลย']),
+      row(cardsOf('time-how-long')),
+    ]],
+    ['days', 'Days of the week', [
+      text('Each day is วัน and a planet, the same planets as in French and Spanish: จันทร์ is the moon, as in Monday and lundi. Each has a colour too, and many Thais wear their birthday’s.'),
+      words('days-of-week', Object.keys(DAY_OF), (c) => `${c.english} · ${DAY_OF[c.thai]}`),
+      text('อาทิตย์ is both Sunday and a week.'),
+      sub('Around today:'),
+      words('days-of-week', ['เมื่อวานซืน', 'เมื่อวาน', 'วันนี้', 'พรุ่งนี้', 'มะรืนนี้']),
+      words('days-of-week', ['อาทิตย์ที่แล้ว', 'อาทิตย์หน้า', 'สุดสัปดาห์', 'วันหยุด']),
+      row(cardsOf('days-of-week')),
+    ]],
+    ['dates', 'Months and the date', [
+      text('A month’s ending gives its length. -คม has 31 days:'),
+      monthsEnding('คม'),
+      text('-ยน has 30:'),
+      monthsEnding('ยน'),
+      text('And กุมภาพันธ์ is February:'),
+      monthsEnding('พันธ์'),
+      text('A date goes from the day to the year: the weekday, then ที่ and the date, then the month.'),
+      words('time-saying-the-date', ['วันที่ยี่สิบเอ็ด', 'วันที่ยี่สิบเอ็ดตุลาคม', 'วันอังคารที่ยี่สิบเอ็ดตุลาคม']),
+      text(`Years are the Buddhist Era’s, พ.ศ.: the Western year plus 543, so ${year} is ${year + 543}.`),
+      words('months-calendar', ['พ.ศ.', 'ค.ศ.']),
+      words('time-saying-the-date', ['ปีสองพันห้าร้อยหกสิบเก้า']),
+      sub('Asking:'),
+      words('time-saying-the-date', ['วันนี้วันที่เท่าไหร่', 'วันนี้วันอะไร', 'วันเกิดวันที่เท่าไหร่']),
+      row(cardsOf('months-calendar'), cardsOf('time-saying-the-date')),
+    ]],
+  ];
+  buildLesson(els.timeLearn, sections, 'timeLearnOpen', 'hours');
 }
 
 // Time's clips, fetched ahead of playback as a topic's are (preloadDeckAudio; the user's call,

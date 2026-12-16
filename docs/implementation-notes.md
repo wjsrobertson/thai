@@ -12303,3 +12303,34 @@ under it, 12 apart. That's 140 px, with the hairline under both once scrolled. T
 (140 px). check_layout.py checks that both rows stay put. Checked at 390 × 664 and 430 × 932: scrolled
 500 px, both stay; search, English, the dialog and no script errors as before. Desktop is unchanged
 (measured).
+
+## Time → Learn (2026-12-16)
+
+The user: "Tones has a Learn section - perhaps this would be useful for Time as well. We might have
+something in topics we could move over", then "build Learn with those six sections. duplicate data for
+now - we can cleanup topics later. I like the months and dates idea."
+
+- **A third page, first:** Learn | Explore | Quiz in Time's switch (Learn has Tones' Learn icon), and
+  where Time opens till another is picked (`timePage()`; a saved `explore` or `quiz` is kept).
+  `#time-learn`, built by `renderTimeLearn()`.
+- **Shared with Tones:** the lesson's pieces left `renderTonesPage` for module level: `lessonEl`,
+  `lessonChip`, `lessonChips`, `lessonText`, `lessonSub`, `lessonPractise`, `lessonRow`, and
+  `buildLesson(box, sections, prefKey, first)`, which does the one-open-at-a-time headings. The open
+  section is kept in `prefs.toneLearnOpen` and `prefs.timeLearnOpen`. `fitLessonWords(page)` takes the
+  page (Tones' by default). The headings' ids are now `<box id>-<section>` (`alpha-tones-tones`,
+  `time-learn-hours`). Nothing referred to the old `lesson-<id>`.
+- **Six sections:** the hours of the day (a row per block of the clock, in the clock ring's day and
+  night colours, led by the numbers said in it, and each row plays an hour in it); minutes, half past
+  and the 24-hour clock; parts of the day; how long and how long ago; days of the week (planet and
+  colour, from days-of-week's about); months and the date (the months by ending, -คม 31, -ยน 30,
+  February, with each one's abbreviation; the date's order; the Buddhist year, this year + 543).
+- **Duplicated, as asked:** every example is a Time & Date topic's card, looked up by its Thai
+  (`card(deck, th)`; one that's gone is just left out), so it plays its recording and needs no new
+  audio. The text around them is the page's own, from the topics' descriptions and notes. When the
+  topics are cleaned up, the lookups here move with them.
+- **Practise:** Explore and Quiz (`goTimePage`), and each topic's cards (`openTopicCards`: Words or
+  Phrases → Cards on the topic, as Home's Carry on).
+- No new Thai: every Thai line is a card's or a part of one.
+- Checked headless at 390x664 (time_learn_probe.py in learnthai-shots-out): each section opens with
+  its words, none cut; Practise → Explore, back to Learn with the section kept; Practise → the topic's
+  cards (flashcards, phrases, Telling the Time: Day); Tones' Learn still builds; no errors.
