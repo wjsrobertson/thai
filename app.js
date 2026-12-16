@@ -88,6 +88,7 @@ const els = {
   alphaTop: document.querySelector('.alpha-top'),
   alphaPanel: document.getElementById('alpha-panel'),
   alphaList: document.getElementById('alpha-list'),
+  alphaLearn: document.getElementById('alpha-learn'),
   alphaMenuLists: document.getElementById('alpha-menu-lists'),
   alphaWrite: document.getElementById('alpha-write'),
   writeModeSwitch: document.getElementById('write-mode'),
@@ -1398,11 +1399,11 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } if (state.view === 'numbers') fitNumbers(); fitToneTitle(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } if (state.view === 'numbers') fitNumbers(); fitToneTitle(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'time') fitLessonWords(els.timeLearn); if (state.view === 'numbers') fitNumbers(); });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (state.view === 'time') fitLessonWords(els.timeLearn); if (state.view === 'numbers') fitNumbers(); });
 
 function renderCard() {
   renderReviewOnly();
@@ -3198,7 +3199,7 @@ async function newAlphaList() {
 }
 // From any of the pages: a list's letters are chosen on Letters.
 function chooseAlphaFor(id) {
-  if (state.view !== 'alphabet' || getPreferences().alphaPage === 'write') {
+  if (state.view !== 'alphabet' || alphaPageNow() !== 'letters') {
     setPreferences({ alphaPage: 'letters' });
     setView('alphabet');
   }
@@ -3482,7 +3483,16 @@ function letterFacts(c) {
 
 function renderAlphabet() {
   const writing = getPreferences().alphaPage === 'write';
-  if (writing) endAlphaChoosing();
+  const learning = alphaPageNow() === 'learn';
+  if (writing || learning) endAlphaChoosing();
+  els.alphaLearn.hidden = !learning;
+  els.stage.classList.toggle('alpha-learning', learning); // its topic button goes: nothing to choose (styles.css)
+  if (learning) {
+    closeAlphaPanel();
+    for (const x of [els.alphaTop, els.alphaGrid, els.alphaVowels, els.alphaGlyphs, els.alphaList, els.alphaWrite]) x.hidden = true;
+    renderAlphaLearn(); // each time, with the section lessonsOpen has (back from Tones)
+    return;
+  }
   const list = alphaListNow();
   const set = list ? 'list' : alphaSetNow();
   els.alphaWrite.hidden = !writing;
@@ -5062,6 +5072,134 @@ function buildLesson(box, sections, key) {
   fitLessonWords(box);
 }
 
+// The classes' letters, in the alphabet's order: each a button to its dialog, the rare and obsolete
+// ones (the Alphabet's Common leaves them out) dimmed. Tones' Learn and the Alphabet's.
+function classGrid() {
+  const classes = lessonEl('div', 'tone-classes');
+  for (const cls of CHART_CLASSES) {
+    const letters = alphaCards.filter((c) => consonantClass(c.thai) === cls);
+    const row = lessonEl('div', 'tone-class');
+    const grid = lessonEl('div', 'tone-class-letters');
+    grid.append(...letters.map((c) => {
+      const b = Object.assign(lessonEl('button', `tone-letter cls-${CLASS_NAMES[cls]}${RARE_CONSONANTS.has(c.thai) ? ' rare' : ''}`, c.thai), { lang: 'th' });
+      b.type = 'button';
+      b.title = `${c.thai} ${c.translit}: ${CLASS_NAMES[cls]} class${RARE_CONSONANTS.has(c.thai) ? ', rare' : ''}`;
+      b.addEventListener('click', () => showLetterPop(b, c));
+      return b;
+    }));
+    row.append(lessonEl('b', `cls-${CLASS_NAMES[cls]}`, `${cap(CLASS_NAMES[cls])} · ${letters.length}`), grid);
+    classes.append(row);
+  }
+  return classes;
+}
+
+// ---------- the Alphabet's Learn (2026-12-16) ----------
+// The user of พวก, its ว a vowel: "Ah it's a before a final vowel. I haven't learnt those yet", and yes to a page for it:
+// how the script fits together, as Tones' Learn is for the tones. The text is this page's own, the examples the topics'
+// cards. A section ends on where it's practised.
+const ALPHA_WORDS = { // a word -> what it's called here, short
+  มา: 'come', ขอ: 'ask for', จะ: 'will', เท: 'pour', แม่: 'mother', โต: 'big', ไป: 'go', ใจ: 'heart', กิน: 'eat', ดี: 'good', ถึง: 'reach', มือ: 'hand', ดู: 'look', ทุก: 'every',
+  เรา: 'we', เสีย: 'broken', เรือ: 'boat', เกาะ: 'island', โต๊ะ: 'table', เธอ: 'you', ที่: 'at', อีก: 'again', เข้า: 'enter', ข้าว: 'rice', กา: 'crow', ขา: 'leg', วัน: 'day', คืน: 'night', เตะ: 'kick',
+  เป็น: 'to be', แกะ: 'sheep', แข็ง: 'hard', ล็อก: 'lock', เดิน: 'walk', เคย: 'used to', ตัว: 'body', พวก: 'group', สวย: 'beautiful', ขวด: 'bottle', คน: 'person', ผม: 'I (a man)', รถ: 'car',
+  นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
+// The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
+const VOWEL_CHANGES = [
+  ['อะ', 'อั', 'จะ', 'วัน', 'ะ goes, and ◌ั sits over the consonant.'],
+  ['อัว', 'อว', 'ตัว', 'พวก', '◌ั goes, and only ว is left.'],
+  ['อือ', 'อื', 'มือ', 'คืน', 'The อ goes.'],
+  ['เออ', 'เอิ', 'เธอ', 'เดิน', 'The อ becomes ◌ิ. Before ย it just goes: เคย.'],
+  ['เอะ', 'เอ็', 'เตะ', 'เป็น', 'ะ goes, and ◌็ says it’s short.'],
+  ['แอะ', 'แอ็', 'แกะ', 'แข็ง', 'The same: ะ goes, and ◌็ comes.'],
+  ['เอาะ', 'อ็อ', 'เกาะ', 'ล็อก', 'Mostly in words from English.'],
+  ['โอะ', '', 'โต๊ะ', 'คน', 'Nothing is written: two consonants with no vowel between them have a short o.'],
+];
+function renderAlphaLearn() {
+  const el = lessonEl, text = lessonText, sub = lessonSub;
+  const find = (th) => { for (const d of allDecks) { const c = d.cards.find((x) => x.thai === th); if (c) return c; } return null; };
+  const chip = (th) => { const c = find(th); const label = ALPHA_WORDS[th]; return c && lessonChip({ ...c, english: label || c.english }, label); };
+  const words = (...list) => lessonChips(list.map(chip));
+  const cards = (label, set, part = 'all') => lessonPractise(`Cards: ${label}`, () => { setAlphaSet(set, part); goAlphaPage('cards'); });
+  const write = (label, set, part = 'all') => lessonPractise(`Write: ${label}`, () => { setAlphaSet(set, part); goAlphaPage('write'); });
+  const changes = el('div', 'al-changes');
+  changes.append(...VOWEL_CHANGES.map(([alone, before, a, b, why]) => {
+    const row = el('div', 'al-change');
+    const shape = (v) => { // a vowel: its dialog
+      const x = Object.assign(el('button', 'al-shape', v), { type: 'button', lang: 'th', title: `More about ${v}` });
+      x.addEventListener('click', () => showVowelPop(x, alphaSets.vowels.cards.find((c) => c.thai === v)));
+      return x;
+    };
+    const arrow = () => Object.assign(el('span', 'tone-pair-to', '→'), { ariaHidden: 'true' });
+    const head = el('div', 'al-change-head');
+    head.append(shape(alone), arrow(), before ? shape(before) : el('span', 'al-none', 'not written'));
+    const pair = el('div', 'tone-pair');
+    pair.append(chip(a), arrow(), chip(b));
+    row.append(head, noteText(el('p', 'al-change-why'), why), pair);
+    return row;
+  }));
+  buildLesson(els.alphaLearn, [
+    ['written', 'How Thai is written', [
+      text('Thai runs left to right, with no capitals and no spaces between words. A space is more like a comma or a full stop.'),
+      text('It’s written in syllables. Each has a consonant, and its vowel is written around that consonant.'),
+      text('A vowel can’t stand alone. Where a syllable starts with a vowel sound, the silent letter อ holds the consonant’s place: อีก. That’s why the vowels here are shown on อ.'),
+      text('A consonant’s name is its sound and a word that has it: ก is กอ ไก่, ไก่ being a chicken. People use the names to spell aloud, as two letters can share a sound.'),
+      lessonRow(cards('common consonants', 'consonants', 'common'), write('common consonants', 'consonants', 'common')),
+    ]],
+    ['classes', 'The three classes', [
+      text('Every consonant is mid, high or low class. The class isn’t how the letter sounds. It helps decide the syllable’s tone: กา has a mid-class letter and a mid tone, ขา a high-class one and a rising tone.'),
+      words('กา', 'ขา'),
+      text('It’s also why one sound can have two letters: ข and ค are both kh, ถ and ท both th, ผ and พ both ph. One of each is high and the other low.'),
+      text('Learn the mid and the high ones; every other consonant is low. The dimmed letters are rare. Tap a letter for more on it.'),
+      classGrid(),
+      lessonRow(lessonPractise('Tones: how the class gives the tone', () => {
+        leaveLesson();
+        lessonBack = { page: 'alphabet', to: 'tones', open: new Map(lessonsOpen), left: lessonLeft };
+        setPreferences({ tonePage: 'learn' });
+        goTo('tones');
+      })),
+    ]],
+    ['vowels', 'Where the vowels go', [
+      text('A vowel’s parts sit after, before, above or below the consonant, and some go round it. Wherever it’s written, it’s said after the consonant: เท is th, then ee.'),
+      sub('After'), words('มา', 'ขอ', 'จะ'),
+      sub('Before'), words('เท', 'แม่', 'โต', 'ไป', 'ใจ'),
+      sub('Above'), words('กิน', 'ดี', 'ถึง'),
+      sub('Below'), words('ดู', 'ทุก'),
+      sub('In more than one place'), words('เรา', 'มือ', 'เรือ', 'เสีย', 'ตัว', 'เกาะ', 'เธอ'),
+      text('A tone mark goes over the consonant, above any vowel that’s there: ที่. With two consonants at the start, it goes over the second, and so does a vowel above or below. A vowel in front goes before both.'),
+      sub('Short and long'),
+      text('Nine vowels come in pairs, a short and a long, and the length can be the only difference between two words:'),
+      words('เข้า', 'ข้าว'),
+      lessonRow(cards('the nine vowels', 'vowels', 'nine'), cards('diphthongs', 'vowels', 'diphthongs')),
+    ]],
+    ['final', 'When a final follows', [
+      text('A final is a consonant that closes the syllable: the น of กิน. Most vowels stay as they were. These eight change, so the same sound has two spellings. Tap a vowel for more on it, or a word to hear it.'),
+      changes,
+      sub('ว, a consonant or a vowel?'),
+      text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
+      words('พวก', 'สวย', 'ขวด'),
+      text('The shape changes but the length doesn’t. ตัว is long, and so is พวก. That matters for its tone: พ is low class, the vowel is long and it ends in a stop, so it’s falling.'),
+      lessonRow(cards('before a final', 'vowels', 'final'), write('before a final', 'vowels', 'final')),
+    ]],
+    ['sounds', 'The final sounds', [
+      text('A syllable can end in only eight consonant sounds, so many letters sound different at the end. The three stops, -k, -t and -p, are cut off short, with no puff of air.'),
+      sub('-k'), words('นก', 'สุข'),
+      sub('-t, which s, j, ch and th sounds become too'), words('มด', 'รถ', 'อาจ', 'โอกาส'),
+      sub('-p'), words('ชอบ', 'ภาพ'),
+      sub('-n, which ร, ล and ญ become too'), words('กิน', 'อาหาร', 'บุญ'),
+      sub('-m and -ng'), words('ชาม', 'ลิง'),
+      sub('-i and -o, the glides ย and ว'), words('ยาย', 'ขาว'),
+    ]],
+  ], 'alphabet');
+}
+// The Alphabet's pages, Learn | Letters | Cards | Write (prefs.alphaPage). Learn is come back to where it was left.
+const alphaPageNow = () => (['learn', 'cards', 'write'].includes(getPreferences().alphaPage) ? getPreferences().alphaPage : 'letters');
+function goAlphaPage(page) {
+  if (page !== 'learn') leaveLesson();
+  setPreferences({ alphaPage: page });
+  if (page === 'cards') setView('flashcards', { section: 'alphabet' });
+  else setView('alphabet'); // Learn, Letters or Write (renderAlphabet)
+  window.scrollTo(0, page === 'learn' ? lessonTop() : 0);
+}
+
 function renderTonesPage() {
   const head = (text) => Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: text });
   const el = lessonEl;
@@ -5090,23 +5228,7 @@ function renderTonesPage() {
     const tl = c.translit.split(' ');
     return chips(c.thai.split(' ').map((th, i) => chip({ thai: th, translit: tl[i], english: `${toneOfTranslit(tl[i])} tone` })), 'tone-fives');
   });
-  // The classes' letters, in the alphabet's order: each a button to its dialog, the rare and obsolete
-  // ones (the Alphabet's Common leaves them out) dimmed.
-  const classes = el('div', 'tone-classes');
-  for (const cls of CHART_CLASSES) {
-    const letters = alphaCards.filter((c) => consonantClass(c.thai) === cls);
-    const row = el('div', 'tone-class');
-    const grid = el('div', 'tone-class-letters');
-    grid.append(...letters.map((c) => {
-      const b = thai('button', `tone-letter cls-${CLASS_NAMES[cls]}${RARE_CONSONANTS.has(c.thai) ? ' rare' : ''}`, c.thai);
-      b.type = 'button';
-      b.title = `${c.thai} ${c.translit}: ${CLASS_NAMES[cls]} class${RARE_CONSONANTS.has(c.thai) ? ', rare' : ''}`;
-      b.addEventListener('click', () => showLetterPop(b, c));
-      return b;
-    }));
-    row.append(el('b', `cls-${CLASS_NAMES[cls]}`, `${cap(CLASS_NAMES[cls])} · ${letters.length}`), grid);
-    classes.append(row);
-  }
+  const classes = classGrid();
   // A word of any topic, by its Thai (the examples below are the topics' words).
   const word = (th) => { for (const d of allDecks) { const c = d.cards.find((x) => x.thai === th); if (c) return c; } return null; };
   // The method on a word: its class, its mark or its ending, so its tone. From the rules' own reading of it
@@ -6510,7 +6632,7 @@ function setView(view, { section = state.kind } = {}) {
   els.alphaSection.hidden = view !== 'alphabet';
   if (view === 'alphabet') renderAlphabet();
   els.studyPageButtons.forEach((b) => b.setAttribute('aria-checked', b.dataset.studyPage === view ? 'true' : 'false'));
-  const alphaPage = view === 'alphabet' ? (getPreferences().alphaPage === 'write' ? 'write' : 'letters') : 'cards';
+  const alphaPage = view !== 'alphabet' ? 'cards' : alphaPageNow() === 'cards' ? 'letters' : alphaPageNow();
   els.alphaPageButtons.forEach((b) => b.setAttribute('aria-checked', b.dataset.alphaPage === alphaPage ? 'true' : 'false'));
   els.wordlistSection.hidden = view !== 'wordlist';
   if (view === 'wordlist' && (leaving !== 'wordlist' || kindChanged)) { // a list's words may have changed meanwhile
@@ -20420,13 +20542,8 @@ function bindEvents() {
   [els.tlPlay.closest('.tl-q'), els.tlAnswers].forEach((el) => el.addEventListener('pointerdown', holdToneNext));
   els.tlNext.append(nextChev());
   els.tlNext.addEventListener('click', () => nextToneQuestion());
-  // The Alphabet: Letters | Cards | Write, and the grid's class colours.
-  els.alphaPageButtons.forEach((b) => b.addEventListener('click', () => {
-    const page = b.dataset.alphaPage;
-    setPreferences({ alphaPage: page });
-    if (page === 'cards') setView('flashcards', { section: 'alphabet' });
-    else setView('alphabet'); // Letters or Write (renderAlphabet)
-  }));
+  // The Alphabet: Learn | Letters | Cards | Write, and the grid's class colours.
+  els.alphaPageButtons.forEach((b) => b.addEventListener('click', () => goAlphaPage(b.dataset.alphaPage)));
   els.settingsModal.addEventListener('click', (e) => {
     if (e.target.dataset.close !== undefined) closeSettings();
   });
@@ -22003,7 +22120,7 @@ function afterSyncMerge() {
   if (state.view === 'home' && !setupPending()) renderProgress();
   if (state.view === 'wordlist') renderWordlist();
   renderDeckButton();
-  if (state.view === 'alphabet' && !alphaChoosing && getPreferences().alphaPage !== 'write') renderAlphabet(); // its lists
+  if (state.view === 'alphabet' && !alphaChoosing && alphaPageNow() === 'letters') renderAlphabet(); // its lists
   vocabListsChanged();
 }
 

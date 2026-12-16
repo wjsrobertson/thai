@@ -12902,3 +12902,20 @@ parts over lists of your own; this is the change of mind.)
 - The hints over the grids no longer mention holding a letter: the panel's More › is the way in.
 - Headless: learnthai-shots-out/al.py (make, choose across three sets, bookmarks, Cards' three modes, Write, rename, leave half-way,
   reload, an empty list on each page, delete) at 390 × 664 and 1280 × 800.
+
+## The Alphabet's Learn page (2026-12-16)
+
+The user had asked why พวก is dead and long, and whether its ว was ว แหวน; then, of Vowels → Before a final: "I haven't learnt those
+yet". They said yes to a Learn page, after the panel and the lists.
+
+- **Learn | Letters | Cards | Write** (`goAlphaPage`, `alphaPageNow`): Learn first, as in Tones; Letters is still what opens the first
+  time. Learn has nothing to choose, so the topic button goes on it.
+- **Five sections** (`renderAlphaLearn`, `buildLesson`): how Thai is written; the three classes (the letter grid is Tones' Learn's,
+  now shared: `classGrid`); where the vowels go; when a final follows; the final sounds.
+- **When a final follows** has the eight vowels that change, each alone and before a final, with a word for both (ตัว → พวก) and
+  what happens; then ว's two jobs, and why พวก is long and so falling.
+- The examples are topics' cards, with short meanings of the page's own (`ALPHA_WORDS`). The text is the page's.
+- **A section ends on where it's practised:** Cards or Write on that set and part; the classes' goes to Tones' Learn. Coming back, the
+  section is open where it was left.
+- Headless: learnthai-shots-out/le.py (every section, the ways out and back) at 390 × 664, 390 × 844 at the largest text and
+  1280 × 800; let.py for Tones' class grid.
