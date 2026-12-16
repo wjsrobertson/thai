@@ -5121,7 +5121,9 @@ function toneSpeakerPress() {
   } else toneSayQuestion();
 }
 // Same?: two words of a Tone Pairs set, the same one twice half the time; a different one is more often
-// of a tone you mix up with the first's.
+// of a tone you mix up with the first's. Half dealt, not tossed (2026-12-16, the user: "I got 5 different in
+// a row - need to have about an equal chance of different vs same"; a coin's run of five came about one
+// time in sixteen): two of each in every four, shuffled (quiz.sameBag), so a run is four at the most.
 function pickTonePair(quiz) {
   const sets = toneSets().map((set) => set.filter(toneHearable)).filter((set) => set.length > 1);
   if (!sets.length) return null;
@@ -5131,7 +5133,8 @@ function pickTonePair(quiz) {
   const a = set[Math.floor(Math.random() * set.length)];
   const others = set.filter((c) => tone(c) !== tone(a));
   const { x } = toneEar();
-  const b = Math.random() < 0.5 || !others.length ? a : weighted(others, (c) => 1 + 3 * (x[tonePairKey(tone(a), tone(c))] || 0));
+  if (!quiz.sameBag?.length) quiz.sameBag = shuffled([true, true, false, false]);
+  const b = quiz.sameBag.pop() || !others.length ? a : weighted(others, (c) => 1 + 3 * (x[tonePairKey(tone(a), tone(c))] || 0));
   return { card: b, pair: [a, b], same: a === b, say: cardSay(b), tone: tone(b) };
 }
 // After an answer, each tone's pill says a word with it, to compare: the word's own set's (ข่า beside ข้า)
@@ -5469,9 +5472,10 @@ function answerTone(i) {
   }
   saveStore(store);
   renderToneQuiz();
-  // Said: Listen's again, now it can be read; Read's for the first time; Which word's, the word with the tone.
-  if (quiz.page === 'listen') toneSayQuestion();
-  else speak(step.kind === 'word' ? cardSay(step.options.find((x) => toneOptionRight(quiz, x))) : quiz.q.say);
+  // Said: Read's for the first time; Which word's, the word with the tone. Listen's isn't said again (2026-12-16,
+  // the user: "make it not play the sound again if you get it right or wrong. user can play it themselves"):
+  // its ▶, P, or a tap on a word.
+  if (quiz.page !== 'listen') speak(step.kind === 'word' ? cardSay(step.options.find((x) => toneOptionRight(quiz, x))) : quiz.q.say);
 }
 
 // The quizzes' keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.

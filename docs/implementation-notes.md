@@ -12410,3 +12410,16 @@ had some 5 s of silence in it.
 - Measured headless (date_audio_probe.py): วันพุธที่สิบหกธันวาคม is now one play, 2.25 s, its four
   words in order with short pauses (before: four plays over 4.3 s, plus each clip's tail). A counted
   phrase (ธนบัตรสองใบ, Classifiers' Quiz) is one joined play too.
+
+## Tones → Listen: Same? dealt evenly; nothing said again after an answer (2026-12-16)
+
+- The user: "I got 5 different in a row - need to have about an equal chance of different vs same". It
+  was already a fair coin each question (`Math.random() < 0.5`), but a run of five comes about one time
+  in sixteen. Now it's dealt: two of each in every four, shuffled (`quiz.sameBag`, in `pickTonePair`), so
+  over any four it's even and a run is four at the most. A missed question coming back doesn't draw from
+  the deal. Headless, 24 questions: 12 and 12, the longest run 2.
+- The user: "make it not play the sound again if you get it right or wrong. user can play it themselves
+  if they want to hear it". `answerTone` said Listen's question again once answered ("now it can be
+  read"). It doesn't now. ▶, P, and a tap on a word or on an answer's tone (after answering) still play.
+  Read still says its word on an answer, as that's the first time it's heard. Headless
+  (tone_same_probe.py): no sound after any answer on Same? or Which tone.
