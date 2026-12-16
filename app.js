@@ -5172,7 +5172,7 @@ const TONE_QUIZ_MODES = {
 const TONE_QUIZ_EACH = 120; // each tone's most-used words in play
 const toneQuizMode = (page) => {
   const saved = getPreferences().toneQuizModes?.[page];
-  return TONE_QUIZ_MODES[page].some(([id]) => id === saved) ? saved : 'tone';
+  return TONE_QUIZ_MODES[page].some(([id]) => id === saved) ? saved : page === 'read' ? 'steps' : 'tone'; // Read's first visit: the way in (the user's call, 2026-12-16; Which tone till then)
 };
 function setToneQuizMode(page, mode) {
   if (mode === toneQuizMode(page)) return;

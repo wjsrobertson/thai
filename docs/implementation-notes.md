@@ -12835,3 +12835,8 @@ The user, in Firefox on a computer at phone width: a search in Settings hid the 
 - The drag that closes the keyboard goes with it, so with no keyboard a drag scrolls as usual.
 - **Type's, Typing's and a dialog's boxes still go by the focus:** they're laid out for the keyboard before it comes.
 - Headless: learnthai-shots-out/kb.py, both kinds of keyboard faked; check_layout.py has both cases (not run).
+
+## Tones' Read opens on Step by step (2026-12-16)
+
+The user: "is step by step the option displayed the first time ever visiting this page? if not, please make it the default". It
+was Which tone. Only where no choice is saved (`toneQuizMode`); a choice made is kept. Listen still opens on Which tone.
