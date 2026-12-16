@@ -12840,3 +12840,9 @@ The user, in Firefox on a computer at phone width: a search in Settings hid the 
 
 The user: "is step by step the option displayed the first time ever visiting this page? if not, please make it the default". It
 was Which tone. Only where no choice is saved (`toneQuizMode`); a choice made is kept. Listen still opens on Which tone.
+
+## Words known: its biggest day's label stays in the chart (2026-12-16)
+
+The user's screenshot: "+145 on 29 Nov" ran off the left of the screen, its + cut off. It always sat left of the jump it names,
+and the jump was the chart's second day. With no room on the left it goes right of the jump, under the line (progressGrowth).
+Headless: learnthai-shots-out/grow.py, the jump on day 2, 8 and 15 of 19.

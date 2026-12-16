@@ -17305,7 +17305,12 @@ function progressGrowth(known) {
     const mid = Math.round((days - 1) / 2);
     const xs = [[0, dayName(0), 'start'], [mid, dayName(mid), 'middle'], [days - 1, 'Today', 'end']].map(([i, t, a]) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${a}">${t}</text>`).join('');
     const last = counts[counts.length - 1];
-    const note = jumpBy >= 15 && jump < days - 2 ? `<text x="${x(jump) - 6}" y="${y(counts[jump]) - 10}" text-anchor="end" class="pg-ink">+${fmtCount(jumpBy)} on ${dayName(jump)}</text>` : '';
+    // The biggest day's, left of the line over it; with no room there (a jump in the first days: the user's screenshot,
+    // 2026-12-16, "45 on 29 Nov" off the screen's edge), right of it and under the line, which only goes up.
+    const said = `+${fmtCount(jumpBy)} on ${dayName(jump)}`;
+    const leftFits = x(jump) - 6 - said.length * 7.5 >= m.l; // 7.5: a 13px character, generously
+    const [nx, ny, na] = leftFits ? [x(jump) - 6, y(counts[jump]) - 10, 'end'] : [x(jump) + 8, Math.min(y(counts[jump]) + 18, y(0) - 6), 'start'];
+    const note = jumpBy >= 15 && jump < days - 2 ? `<text x="${nx}" y="${ny}" text-anchor="${na}" class="pg-ink${leftFits ? '' : ' on-area'}">${said}</text>` : '';
     return `<svg aria-hidden="true">${grid.join('')}<path d="${line}L${x(days - 1)},${y(0)}L${x(0)},${y(0)}Z" class="pg-area pg-good"/><path d="${line}" class="pg-line pg-good"/>
       <circle cx="${x(days - 1)}" cy="${y(last)}" r="5" class="pg-dot-good"/><text x="${x(days - 1) + 8}" y="${y(last) + 4}" class="pg-strong">${fmtCount(last)}</text>
       ${note}<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" class="pg-axis"/>${xs}</svg>`;

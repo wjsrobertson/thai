@@ -4188,6 +4188,7 @@ html.dialog-kb .modal.confirm-modal {
 .pg-fig text { fill: var(--muted); font-size: 13px; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
 .pg-fig .pg-strong { fill: var(--ink); font-weight: 600; }
 .pg-fig .pg-ink { fill: var(--ink); }
+.pg-fig .pg-ink.on-area { stroke: none; } /* on the green, the panel-coloured outline is a smudge */
 .pg-fig .pg-gl { stroke: var(--border); stroke-dasharray: 2 4; }
 .pg-fig .pg-axis { stroke: var(--control-border); }
 .pg-area { fill: color-mix(in srgb, var(--accent) 15%, transparent); }
