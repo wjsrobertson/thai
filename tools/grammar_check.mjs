@@ -60,7 +60,7 @@ for (const ch of G.CHAPTERS) {
     const at = `${ch.id}/${s.id}`;
     (s.ex || []).forEach((t) => { source(at, t); if (s.mark && !s.mark.some((m) => bare(t).includes(bare(m)))) bad(at, `nothing marked in ${t}`); });
     if (s.explore && (!G.WAYS[s.explore[0]] || !G.MOODS.some(([m]) => m === s.explore[1]))) bad(at, `nothing in Explore at ${s.explore}`);
-    (s.frames || []).forEach((f) => frames.has(f) || bad(at, `no frame ${f}`));
+    [...(s.frames || []), ...(s.asks || [])].forEach((f) => frames.has(f) || bad(at, `no frame ${f}`));
     (s.pair || []).forEach(([t, tl]) => { sayable(at, t); spelt(at, t, tl); });
     // The Thai in the text plays on a tap (noteText).
     for (const t of [...(s.text || []), ...(s.tips || []).map((x) => x[1])]) for (const run of t.match(/[฀-๿]+/g) || []) sayable(`${at} text`, run);

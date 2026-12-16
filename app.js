@@ -4536,11 +4536,38 @@ const lessonRow = (...buttons) => { const r = lessonEl('div', 'lesson-practise-r
 // open stays open while you're in the section (Learn, its Quiz and back); setView and a Grammar chapter's choosing
 // close them (closeLessons).
 const lessonsOpen = new Map(); // a lesson's key -> the id of its open section
-const lessonShut = new Map(); // its box -> close them all, for one that's drawn once
+const lessons = new Map(); // its box -> { key, shut }: shut closes them all, for one that's drawn once
+let lessonLeft = null; // { key, y }: where a lesson was left for another page, to come back to
+let lessonBack = null; // a Practise link out to a topic's cards: { page, to, open, left }, the way back (openTopicCards)
+const lessonShown = () => [...lessons].find(([box]) => box.offsetParent)?.[1].key;
+function leaveLesson() {
+  const key = lessonShown();
+  if (key) lessonLeft = { key, y: window.scrollY };
+}
+// Where a page starts: its top, or a lesson come back to, where it was left (once).
+function lessonTop() {
+  const key = lessonShown();
+  if (!key) return 0;
+  const y = lessonLeft?.key === key ? lessonLeft.y : 0;
+  lessonLeft = null;
+  return y;
+}
 function closeLessons() {
   lessonsOpen.clear();
-  lessonShut.forEach((shut) => shut());
-  grammarLearnAt = null;
+  lessons.forEach(({ shut }) => shut());
+  lessonLeft = null;
+}
+// Into another section (setView): its Learn starts closed, unless it's straight back from the topic's cards its
+// Practise link opened (2026-12-16, the user's yes: those links lost your place).
+function arriveLessons(page) {
+  if (state.grammarQuiz?.run) state.grammarQuiz = null; // a Grammar section's quiz
+  const back = lessonBack;
+  closeLessons();
+  if (back?.page === page) {
+    back.open.forEach((id, key) => lessonsOpen.set(key, id));
+    lessonLeft = back.left;
+  }
+  if (back?.to !== page) lessonBack = null;
 }
 function buildLesson(box, sections, key) {
   const open = lessonsOpen.get(key);
@@ -4567,7 +4594,7 @@ function buildLesson(box, sections, key) {
     return { sec, set };
   });
   box.replaceChildren(...parts.map((p) => p.sec));
-  lessonShut.set(box, () => parts.forEach((p) => p.set(false)));
+  lessons.set(box, { key, shut: () => parts.forEach((p) => p.set(false)) });
   fitLessonWords(box);
 }
 
@@ -4817,6 +4844,7 @@ function paintToneSwitch() {
   els.tonePageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tonePage === page)));
 }
 function goTonePage(page) {
+  if (page !== 'learn') leaveLesson();
   setPreferences({ tonePage: page });
   clearTimeout(toneStepTimer);
   if (page === 'cards') {
@@ -4827,7 +4855,7 @@ function goTonePage(page) {
     renderTones();
   }
   paintToneSwitch();
-  window.scrollTo(0, 0); // Learn scrolls; the others fit the screen
+  window.scrollTo(0, lessonTop()); // Learn scrolls; the others fit the screen
 }
 
 function renderTones() {
@@ -5866,7 +5894,7 @@ function goTo(view) {
   else if (view === 'grammar' && p.grammarPage === 'cards') setView('flashcards', { section: 'grammar' });
   else setView(view);
   if (pageNow() !== from) {
-    window.scrollTo(0, 0);
+    window.scrollTo(0, lessonTop());
     nudgeTopEdge();
   }
 }
@@ -5971,7 +5999,7 @@ function setView(view, { section = state.kind } = {}) {
   els.stage.dataset.kind = state.kind;
   const page = pageNow();
   if (page === leavingPage) [arriveQuietUntil, arriveQuietAt] = quietBefore; // the same tab: as it was
-  else closeLessons(); // another section: its Learn starts closed
+  else arriveLessons(page);
   els.tabs.forEach((t) => {
     t.setAttribute('aria-selected', t.dataset.view === page ? 'true' : 'false');
   });
@@ -13535,10 +13563,10 @@ function paintGrammarSwitch() {
   els.stage.dataset.grammarPage = page; // Explore has no chapter: its button goes (styles.css)
   els.grammarPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.grammarPage === page)));
 }
-let grammarLearnAt = null; // where Learn was left for another page: back to it, not to its top (2026-12-16)
-function goGrammarPage(page) {
+function goGrammarPage(page, run = null) {
   toggleGrammarMenu(false);
-  if (page !== 'learn' && state.view === 'grammar' && grammarPageShown() === 'learn') grammarLearnAt = { chapter: grammarChapter().id, y: window.scrollY };
+  if (run || state.grammarQuiz?.run) state.grammarQuiz = run; // a section's quiz ends on leaving it
+  if (page !== 'learn') leaveLesson();
   setPreferences({ grammarPage: page });
   clearTimeout(grammarTimer);
   if (page === 'cards') {
@@ -13549,7 +13577,7 @@ function goGrammarPage(page) {
     renderGrammar();
   }
   paintGrammarSwitch();
-  window.scrollTo(0, page === 'learn' && grammarLearnAt?.chapter === grammarChapter().id ? grammarLearnAt.y : 0);
+  window.scrollTo(0, lessonTop());
 }
 function setGrammarChapter(id) {
   toggleGrammarMenu(false);
@@ -13600,7 +13628,7 @@ function renderGrammar() {
   else if (page === 'explore') renderGrammarExplore();
   else {
     const quiz = state.grammarQuiz;
-    if (quiz?.chapter !== grammarChapter().id || quiz.kind !== grammarQuizKind() || !quiz.q || quiz.done) nextGrammarQuestion(); // an answered one left behind: the next
+    if (quiz?.chapter !== grammarChapter().id || (!quiz.run && quiz.kind !== grammarQuizKind()) || !quiz.q || quiz.done) nextGrammarQuestion(); // an answered one left behind: the next
     else renderGrammarQuiz();
   }
 }
@@ -13661,7 +13689,8 @@ function grammarRow({ thai, say, translit, english }, marks) {
 // The chapter as numbered sections, one open at a time (buildLesson, as Tones' and Time's Learn). Each is complete
 // where it is (2026-12-16, the user: "I dont' like all the jumping around… each section should be self contained,
 // with links at the end maybe into learing aids"): nothing in one moves the page or opens another; the ways on to
-// Explore, Cards and Quiz are its last row. The first section's patterns were links to their sections till then.
+// its own practice are its last row, and the chapter's Cards and Quiz are under them all. The first section's patterns were links to their sections till then.
+const grammarAids = (buttons) => { const row = lessonRow(...buttons); row.classList.add('gr-aids'); return row; };
 function renderGrammarLearn() {
   const ch = grammarChapter();
   const box = els.grammarLearn;
@@ -13706,13 +13735,14 @@ function renderGrammarLearn() {
       tip.append(popEl('b', '', head), noteText(popEl('p'), text));
       body.push(tip);
     }
-    const aids = lessonRow(...(s.explore ? [lessonPractise('Explore', () => { Object.assign(state.grammarSay, { way: s.explore[0], mood: s.explore[1] }); goGrammarPage('explore'); })] : []),
-      lessonPractise('Cards', () => goGrammarPage('cards')), lessonPractise('Quiz', () => goGrammarPage('quiz')));
-    aids.classList.add('gr-aids');
-    body.push(popEl('p', 'tones-sub gr-aids-head', 'Practise this chapter'), aids);
+    // Its own practice, if there's any: Explore on its sentence, and a short quiz of its own questions.
+    const aids = [s.explore && lessonPractise('Explore', () => { Object.assign(state.grammarSay, { way: s.explore[0], mood: s.explore[1] }); goGrammarPage('explore'); }),
+      grammarRun(ch, s).length >= 3 && lessonPractise('Quiz', () => startGrammarRun(ch, s))].filter(Boolean);
+    if (aids.length) body.push(popEl('p', 'tones-sub gr-aids-head', 'Practise this section'), grammarAids(aids));
     return [s.id, s.title, body];
   });
   buildLesson(box, sections, `grammar-${ch.id}`);
+  box.append(popEl('p', 'tones-sub gr-aids-head', 'Practise the whole chapter'), grammarAids([lessonPractise('Cards', () => goGrammarPage('cards')), lessonPractise('Quiz', () => goGrammarPage('quiz'))]));
 }
 
 // ---- Explore: one sentence, changed a tap at a time ----
@@ -13843,18 +13873,46 @@ function setGrammarQuizKind(kind) {
   renderGrammar();
 }
 function grammarQuestions(ch, kind) {
-  if (kind === 'mean') return ch.means.map(([th, tl, right, wrong, , why]) => ({ id: th, thai: th, say: th, tl, options: [right, ...wrong], why }));
-  return ch.lines.filter(([, , gap, , , o = {}]) => (kind === 'word' ? gap !== null : o.order !== false)).map(([th, , gap, wrong, why, o = {}]) => {
+  if (kind === 'mean') return ch.means.map(([th, tl, right, wrong, point, why]) => ({ kind, point, id: th, thai: th, say: th, tl, options: [right, ...wrong], why }));
+  return ch.lines.filter(([, , gap, , , o = {}]) => (kind === 'word' ? gap !== null : o.order !== false)).map(([th, point, gap, wrong, why, o = {}]) => {
     const ex = grammarExample(th);
-    return { id: th, words: th.split('|'), thai: ex.thai, say: ex.say, tl: ex.translit, en: grammarEnglish(ex.english), gap, options: [gap, ...wrong], why, orders: [th, ...(o.alts || [])].map((x) => x.split('|')) };
+    return { kind, point, id: th, words: th.split('|'), thai: ex.thai, say: ex.say, tl: ex.translit, en: grammarEnglish(ex.english), gap, options: [gap, ...wrong], why, orders: [th, ...(o.alts || [])].map((x) => x.split('|')) };
   });
+}
+// A section's own questions (2026-12-16, the user's "go ahead and improve": a section's Quiz asked the whole
+// chapter): its meanings, and its lines, each as Which word or Put in order by turns. With few of them, the lines
+// come round again the other way. Eight at most.
+function grammarRun(ch, s) {
+  const points = new Set([s.id, ...(s.frames || []), ...(s.asks || [])]);
+  const of = (kind) => grammarQuestions(ch, kind).filter((q) => points.has(q.point));
+  const word = new Map(of('word').map((q) => [q.id, q])), order = new Map(of('order').map((q) => [q.id, q]));
+  const first = [], other = [];
+  [...new Set([...word.keys(), ...order.keys()])].forEach((id, i) => {
+    const both = [word.get(id), order.get(id)];
+    if (i % 2) both.reverse();
+    const [a, b] = both.filter(Boolean);
+    first.push(a);
+    if (b) other.push(b);
+  });
+  const list = shuffled([...of('mean'), ...first]);
+  return [...list, ...(list.length < 4 ? other : [])].slice(0, 8);
+}
+function startGrammarRun(ch, s) {
+  const list = grammarRun(ch, s);
+  goGrammarPage('quiz', { chapter: ch.id, run: { section: s, list, total: list.length }, n: 0, right: 0, back: [], q: null });
 }
 function nextGrammarQuestion() {
   clearTimeout(grammarTimer);
   stopAudio();
   const chapter = grammarChapter().id, kind = grammarQuizKind();
   let quiz = state.grammarQuiz;
-  if (quiz?.chapter !== chapter || quiz.kind !== kind) quiz = state.grammarQuiz = { chapter, kind, n: 0, right: 0, bag: [], back: [], q: null };
+  if (quiz?.chapter !== chapter || (!quiz.run && quiz.kind !== kind)) quiz = state.grammarQuiz = { chapter, kind, n: 0, right: 0, bag: [], back: [], q: null };
+  if (quiz.run) {
+    const next = quiz.run.list.shift();
+    if (next) askGrammar(next);
+    else { quiz.over = true; renderGrammarQuiz(); }
+    return;
+  }
   const all = grammarQuestions(grammarChapter(), kind);
   quiz.back.forEach((b) => { b.in -= 1; });
   const due = quiz.back.findIndex((b) => b.in <= 0);
@@ -13871,6 +13929,10 @@ function nextGrammarQuestion() {
     const id = quiz.bag.pop();
     q = all.find((x) => x.id === id);
   }
+  askGrammar(q);
+}
+function askGrammar(q) {
+  const quiz = state.grammarQuiz, { kind } = q;
   const tiles = kind === 'order' ? shuffled(q.words.map((_, i) => i)) : null;
   if (tiles && q.orders.some((o) => o.join() === tiles.map((i) => q.words[i]).join())) tiles.push(tiles.shift()); // never already in order
   Object.assign(quiz, { q, done: false, picked: null, ok: null, options: kind === 'order' ? null : shuffled(q.options), tiles, placed: [], marks: null, msg: '', seq: (quiz.seq || 0) + 1 });
@@ -13882,9 +13944,12 @@ function nextGrammarQuestion() {
 function grammarAnswered(ok) {
   const quiz = state.grammarQuiz;
   quiz.ok = ok;
-  quiz.n += 1;
-  if (ok) quiz.right += 1;
-  else quiz.back.push({ id: quiz.q.id, in: 4 }); // three others between
+  if (!quiz.q.again) {
+    quiz.n += 1;
+    if (ok) quiz.right += 1;
+  }
+  if (!ok && quiz.run) quiz.run.list.push({ ...quiz.q, again: true }); // a section's: again at its end, not counted
+  else if (!ok) quiz.back.push({ id: quiz.q.id, in: 4 }); // three others between
   quiz.back = quiz.back.filter((b, i, l) => l.findIndex((x) => x.id === b.id) === i);
   bumpDay('gq', ok); // Progress
   const store = loadStore(); // and by chapter, for Home's panel and Try next (2026-12-16)
@@ -13942,9 +14007,30 @@ function checkGrammarOrder() {
   renderGrammarQuiz();
   speak(quiz.q.say);
 }
+// A section's quiz has, in place of the three kinds, the way back to it and on to the whole chapter; and an end.
+function grammarRunBar(quiz) {
+  const bar = popEl('div', 'gr-run');
+  const back = Object.assign(popEl('button', 'ghost gr-run-back'), { type: 'button', title: 'Back to the section' });
+  back.append(Object.assign(popEl('span', '', '‹'), { ariaHidden: 'true' }), popEl('span', 'gr-run-title', quiz.run.section.title));
+  back.addEventListener('click', () => goGrammarPage('learn'));
+  const all = Object.assign(popEl('button', 'ghost', 'Whole chapter'), { type: 'button' });
+  all.addEventListener('click', () => goGrammarPage('quiz'));
+  bar.append(back, all);
+  return bar;
+}
+function renderGrammarRunEnd(quiz) {
+  const { total, section } = quiz.run;
+  const card = popEl('div', 'clf-q gr-q gr-run-end');
+  card.append(popEl('p', 'gr-run-score', `${fmtCount(quiz.right)} of ${fmtCount(total)}`),
+    popEl('p', 'gr-run-said', quiz.right === total ? 'All right first time.' : 'Right first time, and you’ve been over the rest.'));
+  els.grammarQuiz.dataset.kind = 'end';
+  els.grammarQuiz.replaceChildren(grammarRunBar(quiz), card,
+    grammarAids([lessonPractise('Back to the section', () => goGrammarPage('learn')), lessonPractise('Again', () => startGrammarRun(grammarChapter(), section))]));
+}
 function renderGrammarQuiz() {
   const quiz = state.grammarQuiz;
-  const { q, kind, done } = quiz;
+  if (quiz.over) { renderGrammarRunEnd(quiz); return; }
+  const { q, done } = quiz, { kind } = q;
   const modes = popEl('div', 'segmented tl-modes');
   modes.setAttribute('role', 'radiogroup');
   modes.setAttribute('aria-label', 'What to work out');
@@ -13957,7 +14043,7 @@ function renderGrammarQuiz() {
   }));
   const ask = { word: 'Which word fits?', order: 'Put it in order', mean: 'What does it mean?' }[kind];
   const score = popEl('p', `clf-count gr-score${done ? (quiz.ok ? ' good' : ' bad') : ''}`,
-    done ? `${quiz.ok ? '✓ Right' : kind === 'order' ? '✓ There, not first time' : '✗ Not quite'} · ${fmtCount(quiz.right)} of ${fmtCount(quiz.n)}` : ask);
+    done ? `${quiz.ok ? '✓ Right' : kind === 'order' ? '✓ There, not first time' : '✗ Not quite'} · ${fmtCount(quiz.right)} of ${fmtCount(quiz.n)}` : `${ask}${quiz.run ? (q.again ? ' · Once more' : ` · ${fmtCount(quiz.n + 1)} of ${fmtCount(quiz.run.total)}`) : ''}`);
   score.setAttribute('role', 'status');
 
   const card = popEl('div', 'clf-q gr-q');
@@ -14014,7 +14100,7 @@ function renderGrammarQuiz() {
     }));
   }
   els.grammarQuiz.dataset.kind = kind;
-  els.grammarQuiz.replaceChildren(modes, score, card, foot);
+  els.grammarQuiz.replaceChildren(quiz.run ? grammarRunBar(quiz) : modes, score, card, foot);
 }
 
 // The keys: 1–4 an answer, P says it, → (or Enter off a button) the next; Explore, ← → another way.
@@ -14032,9 +14118,9 @@ function handleGrammarKey(e) {
     return;
   }
   const quiz = state.grammarQuiz;
-  if (page !== 'quiz' || !quiz?.q) return;
+  if (page !== 'quiz' || !quiz?.q || quiz.over) return;
   if (/^[1-4]$/.test(key)) answerGrammar(+key - 1);
-  else if (key === 'p' && (quiz.done || quiz.kind === 'mean')) { clearTimeout(grammarTimer); speak(quiz.q.say); }
+  else if (key === 'p' && (quiz.done || quiz.q.kind === 'mean')) { clearTimeout(grammarTimer); speak(quiz.q.say); }
   else if (key === 'arrowright' || (key === 'enter' && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button')) {
     e.preventDefault();
     if (quiz.done) nextGrammarQuestion();
@@ -14236,8 +14322,9 @@ function renderTimeBand() {
 const TIME_DIRS = ['th', 'time', 'listen'];
 // Learn first (2026-12-16), and where Time opens till another page is picked, as Tones' Learn is.
 const TIME_PAGES = ['learn', 'explore', 'quiz'];
-// Time or Date, over the three pages (2026-12-16, the user: "Time | Date should be top level choices and
-// Expore | Quiz the sub level"). The page is one for both: Date → Quiz, then Time, is Time's Quiz.
+// Time or Date, a choice within the three pages (2026-12-16; over them for a day, till the user's "Learn |
+// Explore | Quiz as main submenu and 'Time | Date' as second level"). The page is one for both: Date → Quiz,
+// then Time, is Time's Quiz.
 const timeKind = () => (getPreferences().timeKind === 'date' ? 'date' : 'time');
 const timePage = () => (TIME_PAGES.includes(getPreferences().timePage) ? getPreferences().timePage : 'learn');
 const timeQuizDir = () => (TIME_DIRS.includes(getPreferences().timeQuizDir) ? getPreferences().timeQuizDir : 'th');
@@ -14282,16 +14369,20 @@ function renderTimeSection() {
 // date, every example a Time & Date topic's card (its recording plays), the text this page's own. Each
 // section ends on where it's practised: Explore, Quiz, or the topic's cards in Words or Phrases.
 function goTimePage(page) {
+  if (page !== 'learn') leaveLesson();
   setPreferences({ timePage: page });
   if (state.view !== 'time') setView('time');
   else renderTimeSection();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, lessonTop());
 }
 // A topic's cards (Words or Phrases → Cards on it), as Home's Carry on opens them.
 function openTopicCards(id) {
   const d = deckOfId(id);
   if (!d) return;
-  setView('flashcards', { section: d.phrases ? 'phrases' : 'words' });
+  const to = d.phrases ? 'phrases' : 'words';
+  const key = lessonShown();
+  if (key) lessonBack = { page: pageNow(), to, open: new Map(lessonsOpen), left: { key, y: window.scrollY } };
+  setView('flashcards', { section: to });
   if (state.currentDeckId !== id) selectDeck(id);
   window.scrollTo(0, 0);
 }
@@ -14785,11 +14876,12 @@ function sayNumber(p) {
   return p.th;
 }
 function goNumberPage(page) {
+  if (page !== 'learn') leaveLesson();
   stopNumbers();
   setPreferences({ numberPage: page });
   if (state.view !== 'numbers') setView('numbers');
   else renderNumbers();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, lessonTop());
 }
 let numberTimer = 0; // Explore's saying once typing stops; Quiz's next question
 function stopNumbers() {
@@ -19827,9 +19919,7 @@ function bindEvents() {
   els.timePrev.addEventListener('click', () => stepTime(-5));
   els.timeNext.addEventListener('click', () => stepTime(5));
   els.timePageButtons.forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.timePage === timePage()) return;
-    setPreferences({ timePage: b.dataset.timePage });
-    renderTimeSection();
+    if (b.dataset.timePage !== timePage()) goTimePage(b.dataset.timePage);
   }));
   els.timeDirButtons.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.timeDir === timeQuizDir()) return;

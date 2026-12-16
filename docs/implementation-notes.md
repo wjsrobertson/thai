@@ -12669,8 +12669,7 @@ maybe into learing aids".
   from the start. The rest stay as they are, so nothing above the tap moves. The rows were links to their sections.
   Every example shown at once was tried: up to 2,800 px before section 2 (Joining sentences); now 1,116.
 - **An example only says itself.** Its words used to open the card's dialog, or the story it's from.
-- **Every section ends with "Practise this chapter":** Cards and Quiz, and Explore where the section has a sentence
-  there. Coming back to Learn lands where you left it (`grammarLearnAt`), not at its top.
+- **Every section ended with "Practise this chapter"** (its own practice since: "Grammar: a section's own quiz"). Coming back to Learn lands where you left it (now `lessonTop`), not at its top.
 - Headless (gl_new.py): everything tappable in all 144 sections of the 15 chapters tapped, at 390x664 (Largest), 390x844
   (dark, E-ink) and 1280x800: nothing moves, no dialog opens, each link and the way back land right.
 
@@ -12691,8 +12690,32 @@ has a different styling .. see Tones/Read. Can you make it look loike the Tones/
 - **Learn (Tones, Grammar, Time, Date, Numbers), the user:** "When navigating to a Learn page (any section)... currently it
   opens ssectiopn 1 by default. Can you make it so that all secitons are closed by default". Arriving in a section, or
   choosing a Grammar chapter, finds them all closed (`closeLessons`). The one you open stays open while you're in the
-  section, so a Practise link and back keeps your place. It's no longer kept between visits: `prefs.toneLearnOpen`,
+  section, so a Practise link and back keeps your place, in every section where you left it (`leaveLesson`, `lessonTop`),
+  and from a topic's cards too, if you come straight back (`lessonBack`, `arriveLessons`). It's no longer kept between visits: `prefs.toneLearnOpen`,
   `timeLearnOpen`, `dateLearnOpen`, `numberLearnOpen` and `grammarOpen_…` are unused.
 - **Phone numbers dropped from Numbers, the user:** "people will even struggle with this in their native language". Gone from
   the Quiz (four sets now), Learn (its fifth section keeps decimals, percent and ordinals), `numbers.js` and the
   joined voice's breath between groups. A browser that had the Phone set on gets 1–99.
+
+## Grammar: a section's own quiz (2026-12-16)
+
+A section's Quiz link asked the whole chapter; raised when the user asked what was still wrong: "go ahead and improve,
+happy to see what you do here".
+
+- **"Practise this section"** at a section's end: Explore on its sentence, and Quiz, a short run of its own questions
+  (`grammarRun`): its meanings, and its lines by turns as Which word and Put in order; with fewer than four, the lines
+  again the other way. Eight at most. A miss comes back at the end, not counted. Then the score, Back to the section
+  (where you left it) and Again. The bar over it has the way back and "Whole chapter".
+- A Mix-up asks about the patterns it's between (grammar.js `asks`). Sections with fewer than three questions of their
+  own (Leave out what's clear, the opening tables and a few more) have no Quiz link.
+- **"Practise the whole chapter"** (Cards, Quiz) is once, under the sections, in reach with them all closed.
+- A run ends on leaving Quiz; the Quiz tab is always the whole chapter.
+- Also: Alphabet's Write scrolled 6 px on a phone, and three long Which word lines 10 px at 664: both fit now.
+- Headless (runs.py): every section's quiz of all 15 chapters played through, a miss in each: marks, count, the miss
+  coming back, the score and the place returned to. back.py: every Practise link of the five Learn pages, there and back.
+
+## Time: Learn | Explore | Quiz the top menu again, Time | Date under it (2026-12-16)
+
+The user: "let's change Time seciton back to have Learn | Explore | Quiz as main submenu and 'Time | Date' as second level
+submenu". So Time's top row is as every other section's; Time | Date is the boxed row (`.sub-switch`), names only on a
+phone. Both stay pinned. On a wider screen they're side by side, Learn | Explore | Quiz first.

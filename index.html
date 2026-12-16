@@ -1266,18 +1266,17 @@
              call: Everyday only). Each an icon with its name, as the other sections' pages are (2026-12-16,
              the user: "explore and quiz can get icons and become sub menu items"); Learn before them the
              same day. -->
-        <!-- Time | Date (prefs.timeKind; 2026-12-16), the top menu, and Learn | Explore | Quiz under it, both pinned
-             (the user: "Time | Date should be top level choices and Expore | Quiz the sub level", then, having
-             tried it the row under, "I think Time | Date should be the top menu and Learn | Explore | Quiz
-             submenu"). -->
-        <div class="segmented page-switch time-kind" role="radiogroup" aria-label="Time or date">
-          <button type="button" role="radio" class="seg-btn" data-time-kind="time" aria-checked="true" aria-label="Time" title="Telling the time"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg><span class="seg-label">Time</span></button>
-          <button type="button" role="radio" class="seg-btn" data-time-kind="date" aria-checked="false" aria-label="Date" title="Days, months and dates"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span class="seg-label">Date</span></button>
-        </div>
-        <div class="segmented sub-switch time-page-switch" role="radiogroup" aria-label="Time page">
+        <!-- Learn | Explore | Quiz, the top menu as in every section, and Time | Date (prefs.timeKind) under it, both
+             pinned (2026-12-16, the user, after a day of the two the other way round: "change Time seciton back to have
+             Learn | Explore | Quiz as main submenu and 'Time | Date' as second level submenu"). -->
+        <div class="segmented page-switch time-page-switch" role="radiogroup" aria-label="Time page">
           <button type="button" role="radio" class="seg-btn" data-time-page="learn" aria-checked="true" aria-label="Learn" title="How Thai tells the time, the days and the date"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg><span class="seg-label">Learn</span></button>
           <button type="button" role="radio" class="seg-btn" data-time-page="explore" aria-checked="false" aria-label="Explore" title="Set a time and hear it said"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg><span class="seg-label">Explore</span></button>
           <button type="button" role="radio" class="seg-btn" data-time-page="quiz" aria-checked="false" aria-label="Quiz" title="Tell the time"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01" /><circle cx="12" cy="12" r="9.5" /></svg><span class="seg-label">Quiz</span></button>
+        </div>
+        <div class="segmented sub-switch time-kind" role="radiogroup" aria-label="Time or date">
+          <button type="button" role="radio" class="seg-btn" data-time-kind="time" aria-checked="true" aria-label="Time" title="Telling the time"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg><span class="seg-label">Time</span></button>
+          <button type="button" role="radio" class="seg-btn" data-time-kind="date" aria-checked="false" aria-label="Date" title="Days, months and dates"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span class="seg-label">Date</span></button>
         </div>
       </div>
       <!-- Learn (2026-12-16, the user: "Tones has a Learn section - perhaps this would be useful for Time as well",

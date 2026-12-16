@@ -624,6 +624,9 @@ html.modal-open body { overflow: clip; }
 .reader-tools { gap: 8px; }
 .reader-tools .reader-toggle { flex: 1 1 auto; margin-left: 0; }
 
+/* The Alphabet's Write: its foot 18 over the tab bar, as Cards' (the pad is sized for it); with the page's own 24 it
+   scrolled 6 px at every height (2026-12-16). */
+.stage[data-view="alphabet"]:has(#alpha-write:not([hidden])) { padding-bottom: 18px; }
 /* ---------- Time (a spike, 2026-10-21) ---------- */
 /* The page fits 390 × 664 with a one-line time: closer together, the clock to the screen's height
    (24vh, 29 till the band's four rows, 2026-10-21). */
@@ -633,12 +636,11 @@ html.modal-open body { overflow: clip; }
 .time-dirs .seg-btn { min-height: 44px; padding: 8px 6px; font-size: calc(15px * var(--fs, 1)); }
 /* Explore | Quiz as the other sections' pages (2026-12-16, the user: "explore and quiz can get icons and become
    sub menu items"): an icon over its name, across the pinned row. */
-/* Time | Date the top menu, Learn | Explore | Quiz under it, both pinned, as the Dictionary's two rows
-   (2026-12-16, the user: "Time | Date should be the top menu and Learn | Explore | Quiz submenu"). A
-   Learn heading opened scrolls to under both (scroll-margin). */
+/* Learn | Explore | Quiz the top menu, as every other section's, Time | Date the boxed row under it, as Tones'
+   Read's; both pinned, as the Dictionary's two rows (2026-12-16, the user: "change Time seciton back to have
+   Learn | Explore | Quiz as main submenu and 'Time | Date' as second level submenu"; Time | Date was the top
+   one for a day). A Learn heading opened scrolls to under both (scroll-margin). */
 .time-top { flex-direction: column; gap: 12px; }
-/* The second of them a boxed row of names, as every other row under a page switch (Tones' Read: Step by step |
-   Which tone | Which word), not a second menu in the first's style (2026-12-16, the user's screenshot). */
 .time-top:has(.sub-switch) { padding-bottom: 12px; margin-bottom: -10px; }
 html.scrolled .time-top:has(.sub-switch) { box-shadow: 0 1px 0 var(--border); }
 .time-top .segmented.sub-switch { max-width: none; flex: none; }
@@ -744,7 +746,7 @@ html.scrolled .time-top:has(.sub-switch) { box-shadow: 0 1px 0 var(--border); }
   .gr-q .gr-slots { min-height: calc(104px + (var(--fs, 1) - 1) * 60px); }
   .gr-order > :is(.sp-pool, .gr-q-reveal) { min-height: calc(96px + (var(--fs, 1) - 1) * 60px); }
   .gr-q-th { font-size: calc(28px * var(--fs, 1)); }
-  .gr-answers .learn-pill { min-height: 60px; }
+  .gr-answers .learn-pill { min-height: 54px; } /* a line of two rows still fits (60 till 2026-12-16: 10 px over) */
 }
 
 /* Classifiers' Quiz fills the screen as Time's (2026-11-29, the user's call: it "doesn't fit the page
