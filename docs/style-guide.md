@@ -49,7 +49,8 @@ The standards it leans on:
 In the app (mobile.css "Tap targets at least 44px tall", 2026-10-13):
 
 - Segmented switches, ghost buttons, the topic button, settings rows and toggles: `min-height: 44px`
-  (a switch row is 52 with its border and padding). The dialogs' ✕, and the word dialog's ‹: 44 × 44.
+  (a switch row is 52 with its border and padding). A boxed switch is a choice within the page; a section's pages
+  are the unboxed row at the top (`.page-switch`, 2026-12-16): 24 px icons, 14 px names, the page you're on in the accent. The dialogs' ✕, and the word dialog's ‹: 44 × 44.
 - **‹ ›:** 56 round. **The tab bar:** 56 tall (`--tabbar-h`) plus the home indicator, five tabs of 78.
 - Letter tiles: the consonants' 64 wide or more (`minmax(64px, 1fr)`); the vowels' 52 at 390 wide
   (shrunk to fit three pairs to a row, `sizeVowelTiles`).
@@ -76,10 +77,11 @@ The phone page, top to bottom, at 390 × 664:
 
 | Row | y | Height | Rule |
 |---|---|---|---|
-| Pinned section row (topic button, page switch; the Dictionary's search) | 0–76 | 12 + 52 + 12 | sticky (`--pinned-h`) |
-| Letter row (Alphabet: Letters, Write) | 76–128 | 52 | as Cards' direction row |
-| Second switch (Cards' mode; Write's Trace / From memory) | 140–192 | 52 | 12 gaps |
-| The card or the pad | 204–515 | the room left | grows (`sizeCards`, `sizeWritePad`) |
+| The section's page switch (`.page-switch`), in the tab bar's style | 0–62 | 4 + 57 + its line | sticky (`--pinned-h`); the Dictionary's search and Time's second switch are pinned under it |
+| The topic button (`.topic-row`) | 74–122 | 48 | scrolls away |
+| Letter row (Alphabet: Letters, Write) | 134–186 | 52 | as Cards' direction row |
+| Second switch (Cards' mode; Write's Trace / From memory) | 198–250 | 52 | 12 gaps |
+| The card or the pad | 262–515 | the room left | grows (`sizeCards`, `sizeWritePad`) |
 | ‹ ›; Recognition's answers; Recall's grades | 533–589 | 56 | in the middle of the room under the card: 18 above, 18 below, so the card is one shape in every mode |
 | Tab bar | 608–664 | 56 + safe area | fixed |
 

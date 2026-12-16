@@ -159,8 +159,8 @@ def checks(ws, size):
     pk, sw = R(ws, '#deck-button'), R(ws, '.study-switch')
     # The switch across the pinned row, the topic button the row under it, as wide (2026-12-16, the user's
     # call; till then the two shared the row, tops level).
-    C('Topics: List | Cards across the top row, the topic button under it, as wide',
-      pk and sw and near(pk['l'], sw['l']) and near(pk['w'], sw['w']) and pk['t'] >= sw['b'], f"{fmt(pk)} / {fmt(sw)}")
+    C('Topics: List | Cards across the screen, the topic button 12 under it, 12 in from each side',
+      pk and sw and near(sw['l'], 0) and near(sw['w'], W) and near(pk['l'], 12) and near(pk['w'], W - 24) and near(pk['t'] - sw['b'], 12, 1.5), f"{fmt(pk)} / {fmt(sw)}")
     bar = R(ws, '.section-bar')
     went = scrolled_by(ws); time.sleep(0.5)
     bar2 = R(ws, '.section-bar')
@@ -177,15 +177,15 @@ def checks(ws, size):
 
     open_page(ws, 'alphabet', alphaPage='letters', alphaSet='consonants')
     pk, asw = R(ws, '#deck-button'), R(ws, '.alpha-switch')
-    C('Alphabet: Letters | Cards | Write across the top row, the set picker under it, as wide',
-      pk and asw and near(pk['l'], asw['l']) and near(pk['w'], asw['w']) and pk['t'] >= asw['b'], f"{fmt(pk)} / {fmt(asw)}")
+    C('Alphabet: Letters | Cards | Write across the screen, the set picker 12 under it, 12 in from each side',
+      pk and asw and near(asw['l'], 0) and near(asw['w'], W) and near(pk['l'], 12) and near(pk['w'], W - 24) and near(pk['t'] - asw['b'], 12, 1.5), f"{fmt(pk)} / {fmt(asw)}")
 
     open_page(ws, 'dictionary', dictLang='th')
     se, dsw = R(ws, '#dict-search'), R(ws, '.dict-switch')
     # As the other sections (2026-12-16, the user's call): Thai | English across the pinned row, the search
     # the row under it, as wide (they shared the row till then, tops level).
-    C('Dictionary: Thai | English across the top row, the search under it, as wide',
-      se and dsw and near(se['l'], dsw['l']) and near(se['w'], dsw['w']) and se['t'] >= dsw['b'], f"{fmt(se)} / {fmt(dsw)}")
+    C('Dictionary: Thai | English across the screen, the search 12 under it, 12 in from each side',
+      se and dsw and near(dsw['l'], 0) and near(dsw['w'], W) and near(se['l'], 12) and near(se['w'], W - 24) and near(se['t'] - dsw['b'], 12, 1.5), f"{fmt(se)} / {fmt(dsw)}")
     C("Dictionary: Thai | English where the Alphabet's Letters | Cards | Write is (top, height, right edge)",
       same(dsw, asw, 'thr'), f"{fmt(dsw)} / {fmt(asw)}")
     tap(ws, '#dict-grid .dict-letter', wait=1.0)

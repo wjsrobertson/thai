@@ -12639,3 +12639,22 @@ Classifiers on the Beginner menu; a saved custom menu gets it last.
   Learn | Explore | Quiz overflowed its 280 on a wide screen: 340.
 - Headless (numbers_probe.py): every page, way and set, before and after answering, at 390x664 (Medium, Largest),
   390x763, 390x844 E-ink and 1280x800: nothing cut, nothing scrolls on Explore or Quiz, and the keypad stays put.
+
+## The page switch in the main menu's style (2026-12-16)
+
+The user, once the switch had the width of the screen: "let's make the text and icons a bit larger - a bit like the main
+(bottom) menu. I also dont' know if the current style is best", then, from five mock-ups, "torn between underline and D,
+like bottom menu. Let's try A, underline first", then on seeing it: "it is too distracting. plese just make it the same
+style as the main menu".
+
+- **On a phone:** no box; the page you're on told by its colour alone, as a tab is (E-ink: inverted); icons 24, as the
+  tabs', names 14 (they were 20 and 12.5), to 16 with Text size; a hairline across the screen under it. A boxed switch is
+  now always a choice within the page. Not the underline again.
+- **Shorter:** 62, not 76 (`--pinned-h`), so every page has 14 more under it, Time 20. What's placed under the pinned row
+  (the letters' line, Adding words' Done, where a lesson's heading stops) is worked out from `--pinned-h`.
+- **`.page-switch`** is on every section's switch, so a new section's needs only that for this look on a phone.
+- **Wider screens unchanged:** the switch there already has the top menu's look, a box with the icon beside the name.
+- Found on the way: Numbers' lesson headings, when opened, stopped 64 too low (Time's second row counted there too).
+- Headless (submenu_probe.py): every page of all eleven sections at 390x664 (Medium, Largest), 390x844 E-ink and
+  1280x800: names fit, nothing sideways, the row in one place. `check_layout.py`'s three checks of this row are updated
+  but not run.
