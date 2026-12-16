@@ -21,13 +21,6 @@ export const WORD_GAP = 0.16;
 // Between a pattern's two words (กำลัง … อยู่), where something goes: long enough to hear that it does.
 export const SLOT_GAP = 0.45;
 
-// Thai said in the text that has no recording of its own: its words, said one after another.
-export const SAY = {
-  'ไม่ได้ไป': ['ไม่ได้', 'ไป'], 'ไม่ต้องไป': ['ไม่ต้อง', 'ไป'], 'ยังไม่ได้ไป': ['ยังไม่ได้', 'ไป'], 'ไม่ไป': ['ไม่', 'ไป'],
-  'อย่าไป': ['อย่า', 'ไป'], 'ไม่เคยไป': ['ไม่เคย', 'ไป'], 'เขาไม่ใช่หมอ': ['เขา', 'ไม่ใช่', 'หมอ'], 'ไม่เป็นหมอ': ['ไม่', 'เป็น', 'หมอ'],
-  'ไปแล้ว': ['ไป', 'แล้ว'], 'ฝนกำลังตก': ['ฝน', 'กำลัง', 'ตก'], 'ฝนตกแล้ว': ['ฝน', 'ตก', 'แล้ว'], 'เพิ่งไป': ['เพิ่ง', 'ไป'],
-};
-
 // Where two cards have an example's Thai and the first isn't the one wanted (it asks about word breaks), the
 // English of the one that is.
 export const CARD = { 'พรุ่งนี้จะไปทะเล': 'tomorrow I\'ll go to the sea' };
@@ -37,11 +30,95 @@ export const CARD = { 'พรุ่งนี้จะไปทะเล': 'tomor
 //
 // A frame: what's asked on its card (`ask`), the pattern (`pat`; its Thai is the grammar, the rest a slot), how
 // that Thai is said (`tl`; … between two words with a slot between them), and
-// the example on the card's back (`ex`, a card's, so a tap opens its dialog). `mix`: the frames it's mistaken for, Recognition's wrong answers.
+// the example on the card's back (`ex`). `mix`: the frames it's mistaken for, Recognition's wrong answers.
 // Its id is its card's key (abc:gr-<chapter>:<id>): don't change one without a migration.
+//
+// `say`: the chapter's Thai that has no recording of its own (in its text, pairs and meanings), as words that do.
 export const CHAPTERS = [
   {
+    id: 'order', name: 'Building a sentence', about: 'Who, verb, thing; is, has, there is',
+    say: ['เขา|สวย', 'เขา|เป็น|สวย', 'มี|แมว', 'ไม่|อยู่', 'บน|เตียง|มี|แมว', 'แมว|อยู่|บน|เตียง'],
+    frames: [
+      { id: 'is', ask: 'is a … (a job, a kind)', pat: 'เป็น + noun', tl: 'pen', ex: 'พ่อเป็นหมอ', mix: ['same', 'have'] },
+      { id: 'same', ask: 'is … (naming it, explaining it)', pat: 'คือ + noun', tl: 'khʉʉ', ex: 'นี่คือเสือ', mix: ['is', 'at'] },
+      { id: 'have', ask: 'has …', pat: 'who + มี + noun', tl: 'mii', ex: 'ช้างมีงวงยาว', mix: ['is', 'at'] },
+      { id: 'there', ask: 'there is … (somewhere)', pat: 'place + มี + noun', tl: 'mii', ex: 'ในสวนมีคนเยอะ', mix: ['at', 'same'] },
+      { id: 'none', ask: 'there isn’t any …', pat: 'ไม่มี + noun', tl: 'mâi mii', ex: 'ไม่มีที่นั่ง', mix: ['there', 'at'] },
+      { id: 'at', ask: 'is in …, is at …', pat: 'อยู่ + place', tl: 'yùu', ex: 'มันอยู่ใต้เตียง', mix: ['there', 'is'] },
+      { id: 'like', ask: 'likes …-ing', pat: 'ชอบ + verb', tl: 'chɔ̂ɔp', ex: 'พ่อชอบปลูกต้นไม้', mix: ['have', 'is'] },
+    ],
+    sections: [
+      { id: 'which', title: 'Which “is”?', text: ['English “is” does several jobs, and Thai gives each its own word. With a describing word, it uses none at all.'], map: true },
+      { id: 'svo', explore: ['plain', 'yes'], title: 'Who, verb, thing',
+        text: ['The plain order is the same as English: who, then the verb, then the thing. Nothing changes its ending. There’s no “the” or “a”, and one cat or ten is แมว.'],
+        ex: ['แมวชอบกล่อง', 'หมอให้ยา', 'แมลงกินใบไม้'] },
+      { id: 'drop', title: 'Leave out what’s clear',
+        text: ['If everyone knows who or what you mean, don’t say it. It’s the normal way to talk, not a short cut.'],
+        ex: ['ต้องรีบแล้ว', 'กินข้าวแล้ว', 'จำได้ไหม'],
+        tips: [['An English habit to drop', 'Don’t start every sentence with “I” and “you”. Say them once, or when it would be unclear without.', 'habit']] },
+      { id: 'topic', title: 'What it’s about can go first',
+        text: ['You can name the thing you’re talking about, then say something about it. Here the homework, the word and the wifi come first, though someone else is doing the verb.'],
+        ex: ['การบ้านเสร็จรึยัง', 'คำศัพท์ใหม่เขียนยังไง', 'ไวไฟใช้ไม่ได้ด้วย'] },
+      { id: 'adj', title: 'Describing words need no “is”',
+        text: ['Put the describing word straight after the thing. It works as a verb, so there’s nothing to add.'],
+        ex: ['แดดร้อนมาก', 'ชุดนี้สวยมาก', 'ห้องมืดมาก'],
+        tips: [['An English habit to drop', '“She’s beautiful” is เขาสวย. เขาเป็นสวย is wrong: เป็น never goes before a describing word.', 'habit']] },
+      { id: 'is', title: 'เป็น: is a …', frames: ['is'],
+        text: ['เป็น joins two nouns: what someone does, what kind of thing it is. It’s also how you have an illness.'],
+        ex: ['พ่อเป็นหมอ', 'ครูเป็นคนไทย', 'มะนาวเป็นกรด', 'เป็นหวัด'], mark: ['เป็น'] },
+      { id: 'same', title: 'คือ: is, namely', frames: ['same'],
+        text: ['คือ says two things are one and the same. Use it to point something out, to name it or to explain what it means.'],
+        ex: ['นี่คือครอบครัวของฉัน', 'สงกรานต์คือปีใหม่ไทย', 'เดดไลน์คือวันศุกร์'], mark: ['คือ'],
+        tips: [['Remember', 'If you could say “namely” or “in other words”, it’s คือ. If you could say “one of those”, it’s เป็น.']] },
+      { id: 'have', title: 'มี: has, there is', frames: ['have', 'there', 'none'],
+        text: ['มี is to have. With a place in front, or nothing, it’s “there is”. ไม่มี is both “hasn’t got” and “there isn’t any”.'],
+        ex: ['ช้างมีงวงยาว', 'มีเป็ดห้าตัว', 'บนฟ้ามีสายรุ้ง', 'ไม่มีที่นั่ง'], mark: ['ไม่มี', 'มี'] },
+      { id: 'at', title: 'อยู่: is somewhere', frames: ['at'],
+        text: ['อยู่ is to be in a place, and to live there. On its own, ไม่อยู่ is “not here” or “not in”.'],
+        ex: ['มันอยู่ใต้เตียง', 'ร้านอยู่ทางซ้าย', 'บ้านอยู่ที่สุขุมวิท'], mark: ['อยู่'] },
+      { id: 'like', title: 'ชอบ: likes', frames: ['like'],
+        text: ['ชอบ takes a thing or a verb, with nothing in between. There’s no “to” or “-ing”.'],
+        ex: ['ทุกคนชอบเธอ', 'ช้างชอบอาบน้ำ', 'พ่อชอบปลูกต้นไม้'], mark: ['ชอบ'] },
+      { id: 'mixup', title: 'Mix-up: มี or อยู่?', text: ['Both can be “is” in English. It depends on whether the cat is news.'],
+        pair: [['บนเตียงมีแมว', 'bon tiang mii mɛɛo', 'there’s a cat on the bed'], ['แมวอยู่บนเตียง', 'mɛɛo yùu bon tiang', 'the cat’s on the bed']], mark: ['มี', 'อยู่'],
+        tips: [['Remember', 'มี brings in something new: there’s a cat. อยู่ says where something you both know about is: the cat.']] },
+    ],
+    lines: [
+      ['แมว|ชอบ|กล่อง', 'svo', null, [], 'Who, verb, thing: the order English has.'],
+      ['แมลง|กิน|ใบไม้', 'svo', null, [], 'Who, verb, thing, and no ending for more than one.'],
+      ['หมอ|ให้|ยานอนหลับ', 'svo', null, [], 'Who, verb, thing. Who she gives them to is clear, so it’s left out.'],
+      ['พ่อ|เป็น|หมอ', 'is', 'เป็น', ['มี', 'อยู่', 'ชอบ'], 'A job: เป็น joins the two nouns.'],
+      ['มะนาว|เป็น|กรด', 'is', 'เป็น', ['มี', 'อยู่', 'ชอบ'], 'What kind of thing it is: เป็น.'],
+      ['พี่|เป็น|นักเต้น', 'is', 'เป็น', ['มี', 'อยู่', 'ชอบ'], 'A job again: เป็น.'],
+      ['สงกรานต์|คือ|ปีใหม่|ไทย', 'same', 'คือ', ['มี', 'อยู่', 'ชอบ'], 'Explaining what it is: คือ.'],
+      ['นี่|คือ|ครอบครัว|ของ|ฉัน', 'same', 'คือ', ['มี', 'อยู่', 'ชอบ'], 'Pointing something out: นี่คือ, this is.'],
+      ['ช้าง|มี|งวง|ยาว', 'have', 'มี', ['เป็น', 'อยู่', 'คือ'], 'Has is มี.'],
+      ['ยาย|มี|ไก่|ตัว|หนึ่ง', 'have', 'มี', ['เป็น', 'อยู่', 'คือ'], 'Has is มี.'],
+      ['ใน|สวน|มี|คน|เยอะ', 'there', 'มี', ['เป็น', 'อยู่', 'คือ'], 'The place, then มี: there are.', { alts: ['มี|คน|เยอะ|ใน|สวน'] }],
+      ['บน|ฟ้า|มี|สายรุ้ง', 'there', 'มี', ['เป็น', 'อยู่', 'คือ'], 'The rainbow is news, so it’s มี. อยู่ would need the rainbow first.', { alts: ['มี|สายรุ้ง|บน|ฟ้า'] }],
+      ['ไม่มี|ที่นั่ง', 'none', 'ไม่มี', ['ไม่ใช่', 'ไม่อยู่', 'ไม่เป็น'], 'There aren’t any: ไม่มี.', { order: false }],
+      ['ไม่มี|ลูกค้า|เลย', 'none', 'ไม่มี', ['ไม่ใช่', 'ไม่อยู่', 'ไม่เป็น'], 'None: ไม่มี, with เลย for “at all”.'],
+      ['มัน|อยู่|ใต้|เตียง', 'at', 'อยู่', ['มี', 'เป็น', 'คือ'], 'Where it is: อยู่.'],
+      ['หมู|อยู่|ใน|คอก', 'at', 'อยู่', ['มี', 'เป็น', 'คือ'], 'อยู่ is to be somewhere, and to live there.'],
+      ['ร้าน|อยู่|ทาง|ซ้าย', 'at', 'อยู่', ['มี', 'เป็น', 'คือ'], 'Where it is: อยู่.'],
+      ['น้องสาว|ชอบ|วาดรูป', 'like', 'ชอบ', ['เป็น', 'มี', 'อยู่'], 'ชอบ, then the verb, with nothing between.'],
+      ['ช้าง|ชอบ|กิน|กล้วย', 'like', 'ชอบ', ['เป็น', 'มี', 'คือ'], 'ชอบ, then the verb, then its thing.'],
+      ['คำศัพท์|ใหม่|เขียน|ยังไง', 'topic', null, [], 'What you’re asking about goes first: the new word, how’s it written?', { alts: ['เขียน|คำศัพท์|ใหม่|ยังไง'] }],
+    ],
+    means: [
+      ['แม่เป็นครู', 'mɛ̂ɛ pen khruu', 'Mum is a teacher', ['Mum has a teacher', 'Mum likes the teacher', 'Mum is at the teacher’s'], 'is', 'เป็น: a job.'],
+      ['นี่คือเสือ', 'nîi khʉʉ sʉ̌a', 'This is a tiger', ['There’s a tiger', 'The tiger isn’t here', 'This one likes tigers'], 'same', 'นี่คือ points something out.'],
+      ['มีแมว', 'mii mɛɛo', 'There’s a cat', ['It’s a cat', 'It isn’t a cat', 'She likes cats'], 'there', 'มี with nobody in front: there is. With someone, it’s has.'],
+      ['ไม่อยู่', 'mâi yùu', 'He’s not here', ['There isn’t any', 'That’s not him', 'He hasn’t got one'], 'at', 'อยู่ is to be somewhere, so ไม่อยู่ is not here.'],
+      ['ไม่มีที่นั่ง', 'mâi mii thîi-nâng', 'There aren’t any seats', ['It isn’t a seat', 'He’s not in his seat', 'He doesn’t like his seat'], 'none', 'ไม่มี: there isn’t any.'],
+      ['บนเตียงมีแมว', 'bon tiang mii mɛɛo', 'There’s a cat on the bed', ['The cat’s on the bed', 'The cat’s under the bed', 'The cat has a bed'], 'there', 'มี brings in something new: a cat, not the cat.'],
+      ['แมวอยู่บนเตียง', 'mɛɛo yùu bon tiang', 'The cat’s on the bed', ['There’s a cat on the bed', 'The cat likes the bed', 'The cat has a bed'], 'at', 'อยู่ says where something you already know about is.'],
+      ['ช้างชอบอาบน้ำ', 'cháang chɔ̂ɔp àap-náam', 'The elephant likes having a bath', ['The elephant is in the bath', 'The elephant has a bath', 'There’s an elephant in the bath'], 'like', 'ชอบ, then a verb: likes doing it.'],
+    ],
+  },
+  {
     id: 'no', name: 'Saying no', about: 'Not, never, can’t, not yet, don’t',
+    say: ['ไม่ได้|ไป', 'ไม่ต้อง|ไป', 'ยังไม่ได้|ไป', 'ไม่|ไป', 'อย่า|ไป', 'ไม่เคย|ไป', 'เขา|ไม่ใช่|หมอ', 'ไม่|เป็น|หมอ'],
     frames: [
       { id: 'mai', ask: 'don’t …, isn’t …', pat: 'ไม่ + verb', tl: 'mâi', ex: 'ไม่เข้าใจ', mix: ['chai', 'dont'] },
       { id: 'chai', ask: 'it isn’t … (a thing)', pat: 'ไม่ใช่ + noun', tl: 'mâi châi', ex: 'ไม่ใช่ของฉัน แต่เป็นของเขา', mix: ['mai', 'didnt'] },
@@ -130,6 +207,7 @@ export const CHAPTERS = [
   },
   {
     id: 'when', name: 'Past, present and future', about: 'Already, now, will, ever, just, still',
+    say: ['ไป|แล้ว', 'ฝน|กำลัง|ตก', 'ฝน|ตก|แล้ว', 'เพิ่ง|ไป', 'เคย|ไป', 'กำลัง|กิน', 'กิน|แล้ว'],
     frames: [
       { id: 'already', ask: 'have already …', pat: 'verb + แล้ว', tl: 'lɛ́ɛo', ex: 'กินข้าวแล้ว', mix: ['ever', 'just'] },
       { id: 'now', ask: 'am …-ing (right now)', pat: 'กำลัง + verb + อยู่', tl: 'gam-lang … yùu', ex: 'เขากำลังทำงานอยู่', mix: ['aboutto', 'still'] },
@@ -208,6 +286,9 @@ export const CHAPTERS = [
     ],
   },
 ];
+
+// All the chapters' `say`: the Thai -> its words, said one after another.
+export const SAY = Object.fromEntries(CHAPTERS.flatMap((c) => c.say || []).map((s) => [s.replace(/\|/g, ''), s.split('|')]));
 
 // ---------- Explore: one sentence, changed a tap at a time ----------
 // Who, when or how, and whether it's said, denied or asked: the same verb throughout, so what moves is the

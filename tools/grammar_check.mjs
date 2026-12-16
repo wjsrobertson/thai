@@ -19,11 +19,24 @@ for (const d of decks) for (const l of d.passage || []) if (!l.th.match(/^[^ ]+:
 const errors = [];
 const bad = (where, what) => errors.push(`${where}: ${what}`);
 const source = (where, th) => { const t = known.get(bare(th)); if (!t) bad(where, `not a card or story line: ${th}`); else if (!recorded[t]) bad(where, `no recording: ${t}`); };
+// A transliteration written in grammar.js against the cards' own, spaces and hyphens aside: the whole's card, or
+// its words' (a word with two cards, as เขา, may have either).
+const translits = new Map();
+for (const d of decks) for (const c of d.cards) if (c.translit) translits.set(c.thai, (translits.get(c.thai) || new Set()).add(c.translit.toLowerCase().replace(/[\s-]/g, '')));
+const spelt = (where, th, tl) => {
+  const want = tl.toLowerCase().replace(/[\s-]/g, '');
+  if (translits.get(th)?.has(want)) return;
+  const parts = (G.SAY[th] || [th]).map((w) => [...(translits.get(w) || [])]);
+  if (parts.some((p) => !p.length)) return; // a word with no card: nothing to hold it to
+  const all = parts.reduce((out, p) => out.flatMap((a) => p.map((b) => a + b)), ['']);
+  if (!all.includes(want)) bad(where, `"${tl}" isn't the cards' "${all[0]}"`);
+};
 const sayable = (where, th) => { if (!recorded[th] && !(G.SAY[th] || []).length) bad(where, `nothing to say it with: ${th}`); };
 for (const [th, parts] of Object.entries(G.SAY)) { if (parts.join('') !== th) bad('SAY', `${th} isn't ${parts.join(' + ')}`); parts.forEach((p) => recorded[p] || bad('SAY', `no recording: ${p}`)); }
 for (const [th, en] of Object.entries(G.CARD)) if (!decks.some((d) => d.cards.some((x) => x.thai === th && x.english === en))) bad('CARD', `no card ${th}: ${en}`);
 for (const w of Object.keys(G.WORDS)) if (!recorded[w]) bad('WORDS', `no recording: ${w}`);
 let lines = 0, means = 0;
+for (const [th, parts] of Object.entries(G.SAY)) for (const p of parts) if (!recorded[p]) bad(`say ${th}`, `no recording: ${p}`);
 const distinct = (where, list) => { if (new Set(list).size !== list.length) bad(where, `the same choice twice: ${list.join(' / ')}`); };
 const ids = new Set();
 for (const ch of G.CHAPTERS) {
@@ -34,10 +47,10 @@ for (const ch of G.CHAPTERS) {
   const points = new Set([...frames.keys(), ...ch.sections.map((s) => s.id)]);
   for (const f of ch.frames) {
     source(`${ch.id}/${f.id}`, f.ex);
-    if (!decks.some((d) => d.cards.some((x) => bare(x.thai) === bare(f.ex)))) bad(`${ch.id}/${f.id}`, `its example isn't a card: ${f.ex}`);
     const said = f.pat.split(' + ').filter((t) => /[\u0E00-\u0E7F]/.test(t)); // its card says these
     said.forEach((t) => recorded[t] || bad(`${ch.id}/${f.id}`, `no recording: ${t}`));
     if ((f.tl || '').split(' … ').length !== said.length || !f.tl) bad(`${ch.id}/${f.id}`, 'tl needs a part for each word');
+    (f.tl || '').split(' … ').forEach((t, i) => said[i] && spelt(`${ch.id}/${f.id}`, said[i], t));
     if (f.mix.length !== 2 || f.mix.includes(f.id)) bad(`${ch.id}/${f.id}`, 'mix needs two other frames');
     f.mix.forEach((m) => frames.has(m) || bad(`${ch.id}/${f.id}`, `no frame ${m}`));
     if (!ch.sections.some((s) => s.frames?.includes(f.id))) bad(`${ch.id}/${f.id}`, 'in no section');
@@ -47,7 +60,7 @@ for (const ch of G.CHAPTERS) {
     (s.ex || []).forEach((t) => { source(at, t); if (s.mark && !s.mark.some((m) => bare(t).includes(m))) bad(at, `nothing marked in ${t}`); });
     if (s.explore && (!G.WAYS[s.explore[0]] || !G.MOODS.some(([m]) => m === s.explore[1]))) bad(at, `nothing in Explore at ${s.explore}`);
     (s.frames || []).forEach((f) => frames.has(f) || bad(at, `no frame ${f}`));
-    (s.pair || []).forEach(([t]) => sayable(at, t));
+    (s.pair || []).forEach(([t, tl]) => { sayable(at, t); spelt(at, t, tl); });
     // The Thai in the text plays on a tap (noteText).
     for (const t of [...(s.text || []), ...(s.tips || []).map((x) => x[1])]) for (const run of t.match(/[฀-๿]+/g) || []) sayable(`${at} text`, run);
   }
@@ -57,6 +70,8 @@ for (const ch of G.CHAPTERS) {
     if (!points.has(point)) bad(at, `no point ${point}`);
     const tiles = th.split('|');
     if (gap !== null) { if (tiles.filter((t) => t === gap).length !== 1) bad(at, `${gap} isn't one tile`); if (wrong.length !== 3) bad(at, 'needs three wrong answers'); distinct(at, [gap, ...wrong]); }
+    let from = 0; // Which word finds each tile in the line as it's written (ๆ has a space before it)
+    for (const t of tiles) { const i = (known.get(bare(th)) || '').indexOf(t, from); if (i < 0) { bad(at, `${t} isn't in the line as written`); break; } from = i + t.length; }
     for (const alt of o.alts || []) if ([...alt.split('|')].sort().join() !== [...tiles].sort().join()) bad(at, `not the same tiles: ${alt}`);
     if (!why) bad(at, 'no why');
     if (gap === null && o.order === false) bad(at, 'used by nothing');
@@ -64,7 +79,7 @@ for (const ch of G.CHAPTERS) {
   }
   for (const [th, tl, right, wrong, point, why] of ch.means) {
     const at = `${ch.id} meaning ${th}`; means += 1;
-    sayable(at, th); if (!tl || !why) bad(at, 'no transliteration or why');
+    sayable(at, th); if (!tl || !why) bad(at, 'no transliteration or why'); else spelt(at, th, tl);
     if (!frames.has(point)) bad(at, `no frame ${point}`); if (wrong.length !== 3) bad(at, 'needs three wrong answers'); distinct(at, [right, ...wrong]);
   }
 }

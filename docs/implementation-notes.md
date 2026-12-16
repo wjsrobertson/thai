@@ -12514,3 +12514,16 @@ labelled as such".
   other backs are, everything shrank to 10 px at 390x664.
 - Keys are as they were, so no progress moves. Probe: grammar_cards_probe.py (all 20 backs fit at 390x664, 390x844
   and 1280x800; taps on ⟳, the example and the pattern).
+
+## Grammar: the other thirteen chapters (2026-12-16)
+
+The user: "go ahead and do all the other grammar topics. Just do them all one by one and I can review at the end."
+All in grammar.js, in the shape of the first two, and no page code. Nothing is recorded for them either.
+
+- Story lines can now be a pattern's example on its card, as the card's back says it rather than opening a dialog.
+- A chapter keeps its own joined Thai (`say`: 'ไกล|เหรอ'), gathered into `SAY`.
+- `tools/grammar_check.mjs` also holds each transliteration in grammar.js to the cards' own, and each word of `say`
+  to a recording. `tools/grammar_find.py` finds recorded examples for a word (`--lines`: ones fit for the quiz).
+- **Building a sentence** (`order`): who, verb, thing; leaving out what's clear; what it's about going first;
+  no "is" before a describing word; เป็น, คือ, มี, อยู่, ชอบ. First in the menu, so it's the one a new browser opens
+  on.
