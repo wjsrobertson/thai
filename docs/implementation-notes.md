@@ -12543,3 +12543,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   จาก.
 - **Verbs in a row** (`chain`): ไป and มา before a verb (go and do) and after it (which way); พา, เอา; up,
   down; ไว้, เสร็จ; trying and not managing (หาไม่เจอ); ดู; … ไป … ไป. Mix-up: เอาไป, เอามา.
+- **Joining sentences** (`join`): เพราะ, เลย, แต่, และ, แล้วก็, หรือ, ถ้า … ก็, พอ … ก็, ถึงจะ … ก็, ก่อน, หลังจาก,
+  จนกว่าจะ, จน, ว่า, ทั้ง … ทั้ง, เพื่อ. Mix-up: ถ้า, พอ.
