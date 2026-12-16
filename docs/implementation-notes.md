@@ -12319,7 +12319,9 @@ now - we can cleanup topics later. I like the months and dates idea."
   section is kept in `prefs.toneLearnOpen` and `prefs.timeLearnOpen`. `fitLessonWords(page)` takes the
   page (Tones' by default). The headings' ids are now `<box id>-<section>` (`alpha-tones-tones`,
   `time-learn-hours`). Nothing referred to the old `lesson-<id>`.
-- **Six sections:** the hours of the day (a row per block of the clock, in the clock ring's day and
+- **Six sections:** the hours of the day (first, two lines on what the blocks are: the day cut into
+  blocks, each with its word that goes with the hour, the same number a different time in each; the
+  user's call, same day: "should explain briefly what the hour blocks are"; then a row per block of the clock, in the clock ring's day and
   night colours, led by the numbers said in it, and each row plays an hour in it); minutes, half past
   and the 24-hour clock; parts of the day; how long and how long ago; days of the week (planet and
   colour, from days-of-week's about); months and the date (the months by ending, -คม 31, -ยน 30,

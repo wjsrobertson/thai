@@ -13393,7 +13393,9 @@ function renderTimeLearn() {
   const year = new Date().getFullYear();
   const sections = [
     ['hours', 'The hours of the day', [
-      text('Thai doesn’t count the day as twice twelve. It splits it into blocks, and each block says its hours its own way. Tap a block to hear an hour in it.'),
+      // What the blocks are, before them (the user's call, 2026-12-16: "should explain briefly what the hour blocks are").
+      text('Thai doesn’t count the day as twice twelve. It cuts it into blocks of a few hours, morning, afternoon, evening, night, and each block has its own word that goes with the hour: แปดโมงเช้า is “eight o’clock, morning”, and ทุ่ม counts the evening’s hours from 6 pm. Noon and midnight have a word of their own.'),
+      text('So the same number is a different time in each block: สอง is 2 am as ตีสอง, 2 pm as บ่ายสองโมง, 8 pm as สองทุ่ม. Tap a block to hear an hour in it.'),
       blocks,
       text('Each block counts on from its start: บ่าย and เย็น from noon, ทุ่ม from 6 pm, ตี from midnight. In speech the block’s word is often left off when it’s clear: แปดโมง for 8 am, บ่ายสอง for 2 pm.'),
       text('The words were sounds once: โมง the gong struck for the daytime hours, ทุ่ม the drum beaten in the evening, and ตี is “to strike”.'),
