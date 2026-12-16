@@ -35,6 +35,9 @@ for (const ch of G.CHAPTERS) {
   for (const f of ch.frames) {
     source(`${ch.id}/${f.id}`, f.ex);
     if (!decks.some((d) => d.cards.some((x) => bare(x.thai) === bare(f.ex)))) bad(`${ch.id}/${f.id}`, `its example isn't a card: ${f.ex}`);
+    const said = f.pat.split(' + ').filter((t) => /[\u0E00-\u0E7F]/.test(t)); // its card says these
+    said.forEach((t) => recorded[t] || bad(`${ch.id}/${f.id}`, `no recording: ${t}`));
+    if ((f.tl || '').split(' … ').length !== said.length || !f.tl) bad(`${ch.id}/${f.id}`, 'tl needs a part for each word');
     if (f.mix.length !== 2 || f.mix.includes(f.id)) bad(`${ch.id}/${f.id}`, 'mix needs two other frames');
     f.mix.forEach((m) => frames.has(m) || bad(`${ch.id}/${f.id}`, `no frame ${m}`));
     if (!ch.sections.some((s) => s.frames?.includes(f.id))) bad(`${ch.id}/${f.id}`, 'in no section');

@@ -2999,13 +2999,23 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .gr-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .gr-way { min-height: 46px; padding: 4px 6px; background: var(--control); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; font-size: calc(16px * var(--fs, 1)); line-height: 1.2; cursor: pointer; }
 .gr-way[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
-/* Cards: the back leads with the pattern, the answer, then its example, how it's said and what it means. */
-.card.grammar-fact .back .face-body { display: flex; flex-direction: column; align-items: center; }
+/* Cards: the back is the pattern, large, and how its word is said; the example a box of its own under them,
+   headed as one and smaller (grammarCardBack; the user's call, 2026-12-16). */
 .card.grammar-fact .back .face-body::before { order: -2; } /* the room over the lines (.face-body::before) stays over them */
-.card.grammar-fact .back .english:not(.back-script) { order: -1; margin: 0 0 4px; color: var(--accent); font-size: calc(clamp(24px, 2.6vw, 34px) * var(--fs, 1)); line-height: 1.4; }
-.card.grammar-fact .back .face-body > .back-script { margin: 0; font-size: calc(clamp(30px, 3.6vw, 46px) * var(--fs, 1)); line-height: 1.45; }
-.card.grammar-fact .back .translit { margin: 0; color: var(--muted); font-size: calc(clamp(17px, 1.8vw, 23px) * var(--fs, 1)); line-height: 1.4; }
-.card.grammar-fact .back .note { margin: 4px 0 0; color: var(--ink); font-size: calc(clamp(17px, 1.8vw, 23px) * var(--fs, 1)); line-height: 1.35; }
+.card.grammar-fact .back .english { order: -1; margin: 0; font-size: calc(clamp(34px, 4vw, 52px) * var(--fs, 1)); line-height: 1.3; }
+.card.grammar-fact .gr-pat { justify-content: center; gap: .2em; }
+.card.grammar-fact .gr-word { padding: 0 .25em; font-size: 1em; line-height: 1.5; }
+.card.grammar-fact .gr-slot { padding: .15em .5em; font-size: .55em; font-weight: 400; }
+.card.grammar-fact .back .translit { margin: 2px 0 0; font-size: calc(clamp(20px, 2vw, 28px) * var(--fs, 1)); line-height: 1.35; }
+.card.grammar-fact .back .note { width: 100%; margin: 10px 0 0; font-size: calc(clamp(15px, 1.4vw, 19px) * var(--fs, 1)); }
+.card.grammar-fact .spell-btn { display: none; } /* a pattern isn't spelt */
+.gr-card-ex { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; height: auto; margin: 0 auto; padding: 6px 12px; background: none; border: 1px solid var(--control-border); border-radius: 12px; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.gr-card-ex-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.gr-card-ex-head { font-size: .87em; font-weight: 600; }
+.gr-card-ex-th { color: var(--ink); font-size: 1.2em; line-height: 1.5; }
+.gr-card-ex-tr { font-style: italic; }
+.gr-card-ex-en { color: var(--ink); }
+.gr-card-ex .speaker-icon { flex: none; width: 24px; height: 24px; }
 /* Quiz: the kinds, a line that asks and then says how it went, the card, the answers (as Tones' quizzes). */
 .grammar-quiz { display: flex; flex-direction: column; gap: 12px; }
 .gr-score { color: var(--ink); font-size: calc(16px * var(--fs, 1)); line-height: 1.4; }

@@ -18,6 +18,8 @@
 // How long between words when a sentence is joined from single words' clips, in seconds: the user, of the
 // mock-up's 0.06 (a date's): they "didn't have enough space between words".
 export const WORD_GAP = 0.16;
+// Between a pattern's two words (กำลัง … อยู่), where something goes: long enough to hear that it does.
+export const SLOT_GAP = 0.45;
 
 // Thai said in the text that has no recording of its own: its words, said one after another.
 export const SAY = {
@@ -33,24 +35,25 @@ export const CARD = { 'พรุ่งนี้จะไปทะเล': 'tomor
 // A section's `mark` is the grammar picked out in its examples, the longest first; `explore` the sentence
 // Explore opens on from it ([way, mood]).
 //
-// A frame: what's asked on its card (`ask`), the pattern (`pat`; its Thai is the grammar, the rest a slot), and
+// A frame: what's asked on its card (`ask`), the pattern (`pat`; its Thai is the grammar, the rest a slot), how
+// that Thai is said (`tl`; … between two words with a slot between them), and
 // the example on the card's back (`ex`, a card's, so a tap opens its dialog). `mix`: the frames it's mistaken for, Recognition's wrong answers.
 // Its id is its card's key (abc:gr-<chapter>:<id>): don't change one without a migration.
 export const CHAPTERS = [
   {
     id: 'no', name: 'Saying no', about: 'Not, never, can’t, not yet, don’t',
     frames: [
-      { id: 'mai', ask: 'don’t …, isn’t …', pat: 'ไม่ + verb', ex: 'ไม่เข้าใจ', mix: ['chai', 'dont'] },
-      { id: 'chai', ask: 'it isn’t … (a thing)', pat: 'ไม่ใช่ + noun', ex: 'ไม่ใช่ของฉัน แต่เป็นของเขา', mix: ['mai', 'didnt'] },
-      { id: 'didnt', ask: 'didn’t …', pat: 'ไม่ได้ + verb', ex: 'เมื่อวานไม่ได้ไป', mix: ['cant', 'never'] },
-      { id: 'cant', ask: 'can’t …', pat: 'verb + ไม่ได้', ex: 'พูดภาษาไทยไม่ได้', mix: ['didnt', 'noneed'] },
-      { id: 'yet', ask: 'haven’t … yet', pat: 'ยังไม่ได้ + verb', ex: 'ยังไม่ได้กิน', mix: ['didnt', 'never'] },
-      { id: 'never', ask: 'have never …', pat: 'ไม่เคย + verb', ex: 'ไม่เคยกินทุเรียน', mix: ['yet', 'didnt'] },
-      { id: 'noneed', ask: 'don’t need to …', pat: 'ไม่ต้อง + verb', ex: 'ไม่ต้องห่วง', mix: ['dont', 'forbid'] },
-      { id: 'dont', ask: 'don’t …! (asking someone)', pat: 'อย่า + verb', ex: 'อย่าลืมนะ', mix: ['noneed', 'mai'] },
-      { id: 'forbid', ask: 'no …-ing (on a sign)', pat: 'ห้าม + verb', ex: 'ห้ามสูบบุหรี่', mix: ['noneed', 'mai'] },
-      { id: 'notvery', ask: 'not very …, hardly …', pat: 'ไม่ค่อย + word', ex: 'ไม่ค่อยเผ็ด', mix: ['atall', 'never'] },
-      { id: 'atall', ask: 'not … at all', pat: 'ไม่ + word + เลย', ex: 'ไม่เผ็ดเลย', mix: ['notvery', 'never'] },
+      { id: 'mai', ask: 'don’t …, isn’t …', pat: 'ไม่ + verb', tl: 'mâi', ex: 'ไม่เข้าใจ', mix: ['chai', 'dont'] },
+      { id: 'chai', ask: 'it isn’t … (a thing)', pat: 'ไม่ใช่ + noun', tl: 'mâi châi', ex: 'ไม่ใช่ของฉัน แต่เป็นของเขา', mix: ['mai', 'didnt'] },
+      { id: 'didnt', ask: 'didn’t …', pat: 'ไม่ได้ + verb', tl: 'mâi dâai', ex: 'เมื่อวานไม่ได้ไป', mix: ['cant', 'never'] },
+      { id: 'cant', ask: 'can’t …', pat: 'verb + ไม่ได้', tl: 'mâi dâai', ex: 'พูดภาษาไทยไม่ได้', mix: ['didnt', 'noneed'] },
+      { id: 'yet', ask: 'haven’t … yet', pat: 'ยังไม่ได้ + verb', tl: 'yang mâi dâai', ex: 'ยังไม่ได้กิน', mix: ['didnt', 'never'] },
+      { id: 'never', ask: 'have never …', pat: 'ไม่เคย + verb', tl: 'mâi khəəi', ex: 'ไม่เคยกินทุเรียน', mix: ['yet', 'didnt'] },
+      { id: 'noneed', ask: 'don’t need to …', pat: 'ไม่ต้อง + verb', tl: 'mâi tɔ̂ng', ex: 'ไม่ต้องห่วง', mix: ['dont', 'forbid'] },
+      { id: 'dont', ask: 'don’t …! (asking someone)', pat: 'อย่า + verb', tl: 'yàa', ex: 'อย่าลืมนะ', mix: ['noneed', 'mai'] },
+      { id: 'forbid', ask: 'no …-ing (on a sign)', pat: 'ห้าม + verb', tl: 'hâam', ex: 'ห้ามสูบบุหรี่', mix: ['noneed', 'mai'] },
+      { id: 'notvery', ask: 'not very …, hardly …', pat: 'ไม่ค่อย + word', tl: 'mâi-khɔ̂i', ex: 'ไม่ค่อยเผ็ด', mix: ['atall', 'never'] },
+      { id: 'atall', ask: 'not … at all', pat: 'ไม่ + word + เลย', tl: 'mâi … ləəi', ex: 'ไม่เผ็ดเลย', mix: ['notvery', 'never'] },
     ],
     sections: [
       { id: 'which', title: 'Which “no”?', text: ['Thai has no single “not”. Nearly all of them start with ไม่, and where they go matters as much as which one you pick.'], map: true },
@@ -128,15 +131,15 @@ export const CHAPTERS = [
   {
     id: 'when', name: 'Past, present and future', about: 'Already, now, will, ever, just, still',
     frames: [
-      { id: 'already', ask: 'have already …', pat: 'verb + แล้ว', ex: 'กินข้าวแล้ว', mix: ['ever', 'just'] },
-      { id: 'now', ask: 'am …-ing (right now)', pat: 'กำลัง + verb + อยู่', ex: 'เขากำลังทำงานอยู่', mix: ['aboutto', 'still'] },
-      { id: 'will', ask: 'will …', pat: 'จะ + verb', ex: 'พรุ่งนี้จะไปทะเล', mix: ['now', 'ever'] },
-      { id: 'aboutto', ask: 'am about to …', pat: 'กำลังจะ + verb', ex: 'กำลังจะไป', mix: ['now', 'just'] },
-      { id: 'moment', ask: 'is about to … (any moment now)', pat: 'จะ + verb + แล้ว', ex: 'ฝนจะตกแล้ว', mix: ['already', 'now'] },
-      { id: 'ever', ask: 'have ever …, used to …', pat: 'เคย + verb', ex: 'เคยไปเชียงใหม่ไหม', mix: ['already', 'just'] },
-      { id: 'just', ask: 'have just …', pat: 'เพิ่ง + verb', ex: 'เพิ่งมาถึง', mix: ['already', 'aboutto'] },
-      { id: 'still', ask: 'still …', pat: 'ยัง + verb', ex: 'ยังอยู่ที่นี่', mix: ['now', 'just'] },
-      { id: 'since', ask: 'have been …-ing for (two years)', pat: 'verb + มา + time + แล้ว', ex: 'เรียนภาษาไทยมาสองปีแล้ว', mix: ['already', 'ever'] },
+      { id: 'already', ask: 'have already …', pat: 'verb + แล้ว', tl: 'lɛ́ɛo', ex: 'กินข้าวแล้ว', mix: ['ever', 'just'] },
+      { id: 'now', ask: 'am …-ing (right now)', pat: 'กำลัง + verb + อยู่', tl: 'gam-lang … yùu', ex: 'เขากำลังทำงานอยู่', mix: ['aboutto', 'still'] },
+      { id: 'will', ask: 'will …', pat: 'จะ + verb', tl: 'jà', ex: 'พรุ่งนี้จะไปทะเล', mix: ['now', 'ever'] },
+      { id: 'aboutto', ask: 'am about to …', pat: 'กำลังจะ + verb', tl: 'gam-lang jà', ex: 'กำลังจะไป', mix: ['now', 'just'] },
+      { id: 'moment', ask: 'is about to … (any moment now)', pat: 'จะ + verb + แล้ว', tl: 'jà … lɛ́ɛo', ex: 'ฝนจะตกแล้ว', mix: ['already', 'now'] },
+      { id: 'ever', ask: 'have ever …, used to …', pat: 'เคย + verb', tl: 'khəəi', ex: 'เคยไปเชียงใหม่ไหม', mix: ['already', 'just'] },
+      { id: 'just', ask: 'have just …', pat: 'เพิ่ง + verb', tl: 'phə̂ng', ex: 'เพิ่งมาถึง', mix: ['already', 'aboutto'] },
+      { id: 'still', ask: 'still …', pat: 'ยัง + verb', tl: 'yang', ex: 'ยังอยู่ที่นี่', mix: ['now', 'just'] },
+      { id: 'since', ask: 'have been …-ing for (two years)', pat: 'verb + มา + time + แล้ว', tl: 'maa … lɛ́ɛo', ex: 'เรียนภาษาไทยมาสองปีแล้ว', mix: ['already', 'ever'] },
     ],
     sections: [
       { id: 'which', title: 'When is it?', text: ['Thai verbs never change. ไป is go, goes, went and gone. When it happened comes from small words before or after the verb, or from nothing at all if it’s clear.'], map: true },

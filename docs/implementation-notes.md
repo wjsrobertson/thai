@@ -12467,8 +12467,8 @@ the old topics for now, we can clean up later"; the chapters are ours to choose.
   Explore" opens the sentence the section is about. Two kinds of tip: Remember, and An English habit to drop.
 - **Explore:** who, verb, thing; Say it | Say no | Ask; nine ways (in general, right now … want to). The verb
   never changes, which is the point. A change says the sentence, as Time's Explore does. Ask never asks with ฉัน.
-- **Cards:** a card a pattern: the English on the front, the pattern on the back with an example, which is
-  what's said. Browse | Recognition | Recall, one way. Recognition's wrong answers are the patterns it's mistaken
+- **Cards** (their backs redone the same day: the next section): a card a pattern: the English on the front, the
+  pattern on the back. Browse | Recognition | Recall, one way. Recognition's wrong answers are the patterns it's mistaken
   for (`mix`). Keys are `abc:gr-no:yet` (the frame's id, not its wording), so backups carry them as they do the
   Alphabet's; changing an id needs a migration. Recall learnt to show a card's `front` (Tones' decks have no
   Recall, so it never had to).
@@ -12497,3 +12497,20 @@ In Tones' and Time's Learn, opening a section left its heading about 90 px too l
 showing: `.lesson-head`'s scroll-margin was added to `html`'s scroll-padding, which already allows for the pinned
 switch. On a phone the margin is now 0, and 64 in Time, for its second pinned row. All three Learn pages stop
 12 px under the bar (tone_learn_head_probe.py, 390x664).
+
+## Grammar → Cards: the back is the pattern, the example apart and labelled (2026-12-16)
+
+The user: "not a fan of the cards as-is... it is too strong a mix of pattern/rule and example. e.g. don't...,
+isn't... - flip it and the audio says mai kho jai and has most of the card dedicated to this thai,
+transliteration and english. The audio should play the actual thing - 'mai' - and the example should be clearly
+labelled as such".
+
+- The back is the pattern, large, drawn as in Learn (`grammarCardBack`), with its word's transliteration (frames'
+  new `tl`). The voice says that word: ไม่, or for two with a slot between them, both with 0.45 s between
+  (กำลัง … อยู่, `SLOT_GAP`). A tap on the pattern opens the word's dialog, or says it if it has no card.
+- Under it a smaller box headed Example: its Thai, transliteration and English. A tap says it and doesn't turn
+  the card. The spell button is gone from these cards.
+- On a phone the box is at the card's foot beside ⟳, where the spell button was. Between the corners' bands, as
+  other backs are, everything shrank to 10 px at 390x664.
+- Keys are as they were, so no progress moves. Probe: grammar_cards_probe.py (all 20 backs fit at 390x664, 390x844
+  and 1280x800; taps on ⟳, the example and the pattern).

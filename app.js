@@ -3,7 +3,7 @@ import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_N
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
 import { periodOf, timePhrase, timeEnglish, thaiNumber } from './time.js';
 import { WEEKDAYS, MONTHS, RELATIVE, datePhrase, daysIn, buddhistYear } from './date.js';
-import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
+import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, SLOT_GAP as GRAMMAR_SLOT_GAP, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -1407,6 +1407,7 @@ function renderCard() {
   els.card.classList.toggle('grammar-fact', state.section === 'grammar'); // its back: the pattern first, then the example (styles.css)
   els.backThai.style.setProperty('--bt', factCard ? `${Math.min(84, Math.floor(420 / Math.max(1, c.thai.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, '').length)))}px` : '');
   noteText(els.note, cardNote(c));
+  if (state.section === 'grammar') grammarCardBack(c, els.backThai, els.english, els.note);
   showPic(els.cardPic, c);
   showCardTone(c);
   renderSpelling();
@@ -9610,6 +9611,7 @@ function presentEntry() {
   els.reviewMain.className = 'english' + (thaiFirst ? '' : ' back-th');
   els.reviewTranslit.textContent = card.translit;
   noteText(els.reviewNote, cardNote(card));
+  if (state.section === 'grammar') grammarCardBack(card, els.reviewBackThai, els.reviewMain, els.reviewNote);
   showPic(els.reviewPic, card);
   // The spelling is only spoken (its written line on the back went on 2026-10-09, the user's call).
   const groups = spellingFor(card);
@@ -12210,6 +12212,7 @@ function showCardDialog(card) {
   if (card.alpha && card.alphaSet === 'consonants') return showLetterPop(null, alphaCards.find((a) => a.thai === card.thai) || card);
   if (card.alphaSet === 'tf-class') return showLetterPop(null, alphaCards.find((a) => a.thai === card.thai) || card); // Tones' Cards: a letter, a tone
   if (card.alphaSet === 'tf-tone') return showTonePop(null, card.fact);
+  if (card.ex && !card.of) return speak(cardSay(card)); // a Grammar pattern with no word of its own to open (กำลัง … อยู่)
   if (card.of) return showWordPop(null, card.of); // an example word (Live or dead's, ห and อ's): its own card's dialog
   if (card.alpha && card.alphaSet === 'vowels') return showVowelPop(null, alphaSets.vowels.cards.find((v) => v.thai === card.thai) || card);
   return showWordPop(null, card);
@@ -13536,18 +13539,24 @@ function renderGrammarExplore() {
 }
 
 // ---- Cards: the chapter's patterns ----
-// A card a pattern: what you want to say on the front, in English; the pattern on the back, with an
-// example, which is what's said. Recognition's wrong answers are the ones it's mistaken for (grammar.js
-// `mix`), in the chapter's order. Keyed by the frame (abc:gr-no:yet: cardKey), so its wording can change.
+// A card a pattern: what you want to say on the front, in English; on the back the pattern, how its word is
+// said, and an example under its own heading. The voice says the grammar word itself (ไม่), and a tap on the
+// example says that. Till later the same day the example was the card: said, and its Thai, transliteration and
+// English most of the back (the user: "too strong a mix of pattern/rule and example… The audio should play the
+// actual thing - 'mai' - and the example should be clearly labelled as such").
+// Recognition's wrong answers are the ones it's mistaken for (grammar.js `mix`), in the chapter's order. Keyed
+// by the frame (abc:gr-no:yet: cardKey), so its wording can change.
 let grammarDecks = null;
 function grammarCardsScope() {
   if (!grammarDecks) {
     grammarDecks = {};
     for (const ch of GRAMMAR_CHAPTERS) {
       const cards = ch.frames.map((f) => {
-        const ex = grammarExample(f.ex);
-        return { alpha: true, alphaSet: `gr-${ch.id}`, fact: f.id, pic: null, front: f.ask, english: f.pat, thai: ex.thai, translit: ex.translit, note: grammarEnglish(ex.english),
-          ...(ex.say !== ex.thai ? { say: ex.say } : {}), of: ex.card,
+        const words = f.pat.split(' + ').filter((t) => /[\u0E00-\u0E7F]/.test(t));
+        const thai = words.join(' … ');
+        if (words.length > 1) { phraseParts.set(thai, words); phraseGaps.set(thai, GRAMMAR_SLOT_GAP); }
+        return { alpha: true, alphaSet: `gr-${ch.id}`, fact: f.id, pic: null, note: '', front: f.ask, english: f.pat, thai, translit: f.tl,
+          ex: grammarExample(f.ex), of: grammarExample(thai).card,
           answers: ch.frames.filter((x) => x === f || f.mix.includes(x.id)).map((x) => x.pat) };
       });
       const id = `grammar:${ch.id}`;
@@ -13557,6 +13566,19 @@ function grammarCardsScope() {
     }
   }
   return grammarDecks[grammarChapter().id];
+}
+// Its back (renderCard, presentEntry): the pattern as Learn draws it, in place of the Thai on its own.
+function grammarCardBack(card, thai, main, note) {
+  const { ex } = card;
+  thai.hidden = true;
+  main.replaceChildren(grammarPattern(card.english, 'span'));
+  const b = Object.assign(popEl('button', 'gr-card-ex row-speak'), { type: 'button', title: 'Hear the example' });
+  b.dataset.say = ex.say;
+  const text = popEl('span', 'gr-card-ex-text');
+  text.append(popEl('span', 'gr-card-ex-head', 'Example'), Object.assign(popEl('span', 'gr-card-ex-th', ex.thai), { lang: 'th' }), popEl('span', 'gr-card-ex-tr', ex.translit), popEl('span', 'gr-card-ex-en', grammarEnglish(ex.english)));
+  b.append(text, speakerIcon());
+  b.addEventListener('click', (e) => { e.stopPropagation(); speakerPress(b, ex.say); }); // not a turn of the card
+  note.replaceChildren(b);
 }
 
 // ---- Quiz ----

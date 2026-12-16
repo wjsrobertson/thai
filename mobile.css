@@ -688,6 +688,14 @@ html.modal-open body { overflow: clip; }
 .stage[data-view="grammar"]:is([data-grammar-page="explore"], [data-grammar-page="quiz"]) .grammar { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
 .grammar-explore:not([hidden]), .grammar-quiz:not([hidden]), .gr-say, .gr-q { flex: 1 0 auto; }
 .stage[data-view="grammar"][data-grammar-page="explore"] .topic-row { display: none; }
+/* Cards' back: the example at the card's foot, left of ⟳ (the spelling's corner, empty here), so the pattern has
+   the room over it: between the corners' bands, as other backs, it all shrank to 10 px at 664 tall. The lines'
+   box then lies over ⟳, so taps go through it but for the example's. */
+.card.grammar-fact .face.back { padding-bottom: 10px; }
+.card.grammar-fact .back .face-body { margin-bottom: 0; overflow: visible; pointer-events: none; } /* visible: the example sits 6px out, level with ⟳'s place across the card */
+.card.grammar-fact .back .face-body::after { order: 1; }
+.card.grammar-fact .back .note { order: 2; margin: 8px 0 0; }
+.gr-card-ex { pointer-events: auto; justify-content: space-between; width: calc(100% - 68px); min-height: 72px; margin: 0 0 0 -6px; }
 .grammar-explore { gap: 12px; }
 .grammar-quiz { gap: 8px; }
 .gr-q { min-height: 0; padding: 8px 12px; }
