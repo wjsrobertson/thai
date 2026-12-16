@@ -12152,3 +12152,72 @@ recordings, with a one-off scratch script, these were 2.2% with the app's settin
 and 4.2% with all three. In a take, a stray voiced frame before or after the word stretches its span and
 bends its curve. So the paper's settings stay. The tools remain for trying the tracker against new data,
 or once there are recordings of learners, the one thing this can't measure.
+
+### The tone model hears loudness and voicing too (2026-12-16)
+
+The user, of the ideas offered: "Can you go ahead with #1 please?" The Praat test (2026-12-15, "Real
+speech: which tracker, which features") found that voicing strength and loudness added about 3 points
+(high 7), but the app had only ever used the pitch curve.
+
+- **speak.js:** `trackOf` gives each frame `v` and `db`. `v` is how voiced the frame is: for pYIN, the
+  probability that the frame has a pitch (its candidates' weight, which it was working out anyway); for
+  YIN, the depth of its deepest dip. `db` is the 40 ms window's power. The pitch is unchanged for both
+  trackers (checked frame by frame). `moreOf(track, pts)` covers the take's voiced span and every frame in
+  it, voiced or not, so a creaky dropout shows. It gives voicing at 8 points, loudness from the take's
+  loudest at 8 points, and the share of frames with a pitch: 17 numbers. 24 points of each scored no
+  better than 8 (LOTUS + C-COST, five folds: 82.2% against 82.3%). `hearTone` takes `more`. A model
+  trained with it carries `more: true`, and a take without it (read live, with no recording) gets the
+  training's average. The old model works as before.
+- **App:** `spRecord` returns `more` from the take's track; `spVerdict` passes it on.
+- **Tools:**
+  - speech_tracks.mjs writes `m` on each syllable; speak_check.mjs --dump does the same for the synthetic
+    words (its cache now holds [t, f, v, db]; older entries are re-tracked).
+  - speak_net_data.mjs puts `m` after the pitch's features, and speak_train_net.py marks the model.
+  - speak_net_check, speak_set_check and speak_tracker_compare pass it to `hearTone`.
+  - speak_pyin_tune.mjs: SPEAK_MORE=1.
+  - speak_set_check.mjs: `--model FILE` and SPEAK_TAG.
+  - speech_tracks.mjs: SPEAK_CODEC (below).
+
+**First, on LOTUS + C-COST** (speak_pyin_tune.mjs, the same 42,747 syllables, every speaker held out
+once): 81.1% → 82.3%; high +3, mid +2, low +1.
+
+**Then everything, held out by speaker** (speak_train_net.py --check; before → after):
+
+| | before | after |
+|---|---|---|
+| real speech | 68% | 70% |
+| real, 200 ms+ | 74% | 77% |
+| synthetic words | 81% | 89% |
+| C-COST's single words | 83% | 85% (low 58% → 67%) |
+| LOTUS | 79% | 80% |
+| Gowajee | 68% | 70% |
+| FLEURS | 61% | 63% |
+
+The shape model (before your voice is known) goes 59% → 62% on real speech. speak.js matches Python exactly
+(70%, 77%, 89%). Written to data/speak-model.json (98 KB, was 81).
+
+**Compression.** A take isn't the raw microphone: the app tracks what MediaRecorder saved (Opus in
+Chrome and Firefox, AAC on an iPhone), and voicing strength might not survive that. With
+`SPEAK_CODEC=opus:32k` / `aac:64k`, C-COST was re-tracked through each codec and scored with
+speak_set_check over all 46 speakers (old model → new):
+
+| | old model | new model |
+|---|---|---|
+| wav | 80% | 83% |
+| Opus, 32k | 80% | 83% |
+| AAC, 64k | 81% | 82% |
+
+The new model's low on AAC is 66%, against 71% on wav. It's still better than the old model everywhere.
+
+**Fake-microphone takes.** The old test recordings (probe dir, fake2) turn out to be odd: pYIN finds
+them barely voiced (0.01–0.2, where a voice is near 0.9). On them the new model hears mid as falling and
+high as falling, so they say little now. New ones, fake3 (local only, not in the repo), are real words cut
+from C-COST speaker S11. That speaker is held out, with a middle of 181 Hz, and each word is the first of
+its tone, not picked by how it's heard. They play through the whole app (`FAKE=fake3 tones_speak_probe.py
+mic <tone> 181`):
+- new model: mid, falling, high and rising right; low heard as mid;
+- old model: all five right.
+
+Offline, both models hear that low take as low, but the new one only at 48%: it's borderline, and in
+the browser it tipped. Low is still the weak spot, though far better over C-COST as a whole (61% → 71%).
+No script errors.

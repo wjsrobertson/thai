@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { trackOf, voiced, contour, pyTune } from '../speak.js';
+import { trackOf, voiced, contour, moreOf, pyTune } from '../speak.js';
 
 // SPEAK_TRACKER=pyin (2026-12-15, trying our pYIN against YIN): tracks with it, and its files get -pyin.
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
@@ -26,6 +26,9 @@ const HOW = process.env.SPEAK_TRACKER || 'yin', SFX = HOW === 'yin' ? '' : `-${H
 // tagged SPEAK_TAG (contours-lotus-pyin-TAG.json), so the app's tracks aren't overwritten.
 if (process.env.SPEAK_PYIN) pyTune(JSON.parse(process.env.SPEAK_PYIN));
 const TAG = process.env.SPEAK_TAG ? `-${process.env.SPEAK_TAG}` : '';
+// SPEAK_CODEC=opus:48k or aac:64k (2026-12-16): each recording through that codec first, as a take is (the
+// app tracks what MediaRecorder saved: Opus in Chrome and Firefox, AAC on an iPhone). With SPEAK_TAG.
+const CODEC = process.env.SPEAK_CODEC;
 const SET = process.argv.includes('--set') ? `-${process.argv[process.argv.indexOf('--set') + 1]}` : '';
 
 if (isMainThread) {
@@ -52,13 +55,21 @@ if (isMainThread) {
   for (const { wav, spans } of workerData) {
     let track;
     try {
-      const raw = execFileSync('ffmpeg', ['-v', 'quiet', '-i', wav, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1 << 28 });
+      let src = wav, input;
+      if (CODEC) { // encode to a pipe, then decode that as the rest
+        const [c, rate] = CODEC.split(':');
+        input = execFileSync('ffmpeg', ['-v', 'quiet', '-i', wav, '-ac', '1', '-c:a', c === 'opus' ? 'libopus' : 'aac', '-b:a', rate, '-f', c === 'opus' ? 'ogg' : 'adts', '-'], { maxBuffer: 1 << 28 });
+        src = 'pipe:0';
+      }
+      const raw = execFileSync('ffmpeg', ['-v', 'quiet', '-i', src, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1 << 28, input });
       track = trackOf(new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), 16000, HOW);
     } catch { parentPort.postMessage([]); continue; }
     parentPort.postMessage(spans.map(([k, s, e]) => {
       const pts = voiced(track, s, e), c = contour(pts, 100);
       // span: the voiced part's length (s), as the app measures a take's (spSay: its voiced points' first to last)
-      return [k, c && { c: c.map((v) => +v.toFixed(2)), span: +(pts[pts.length - 1].t - pts[0].t).toFixed(3) }];
+      // m (2026-12-16): its voicing strength and loudness, as the app reads a take's (speak.js moreOf)
+      const m = c && moreOf(track, pts);
+      return [k, c && { c: c.map((v) => +v.toFixed(2)), span: +(pts[pts.length - 1].t - pts[0].t).toFixed(3), m: m && m.map((v) => +v.toFixed(3)) }];
     }));
   }
 }

@@ -61,8 +61,8 @@ def fit(Xr, yr, sr, hidden=64, epochs=15, lr=1e-3, seed=0):
                 m_[k] = 0.9 * m_[k] + 0.1 * gk; v_[k] = 0.999 * v_[k] + 0.001 * gk ** 2
                 W[k] -= lr * (m_[k] / (1 - 0.9 ** t)) / (np.sqrt(v_[k] / (1 - 0.999 ** t)) + 1e-8)
     return {'mu': mu, 'sd': sd, 'W1': W[0], 'b1': W[1], 'W2': W[2], 'b2': W[3]}
-def as_json(m):  # rounded: ~4 significant figures is plenty
-    return {'net': True, **{k: np.round(v, 4).tolist() for k, v in m.items()}}
+def as_json(m):  # rounded: ~4 significant figures is plenty; more: its last features are speak.js moreOf's (2026-12-16)
+    return {'net': True, 'more': True, **{k: np.round(v, 4).tolist() for k, v in m.items()}}
 
 def report(name, p, sel):
     ok = p[sel].argmax(1) == y[sel]; yy = y[sel]

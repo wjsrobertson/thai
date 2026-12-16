@@ -21,6 +21,9 @@ import { extra } from './speak_net_data.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa'), OUT = join(MFA, 'tune');
 const SETS = ['lotus', 'ccost'];
+// SPEAK_MORE=1 (2026-12-16): the features have the voice's strength and loudness too (speak.js moreOf), for
+// trying them against pitch alone on the same tracks.
+const MORE = !!process.env.SPEAK_MORE;
 mkdirSync(OUT, { recursive: true });
 const total = SETS.reduce((n, s) => n + JSON.parse(readFileSync(join(MFA, `syllables-${s}.json`), 'utf8')).length, 0);
 
@@ -35,7 +38,7 @@ for (let i = 0; i + 1 < args.length; i += 2) {
     if (r.status) throw new Error(r.stderr);
   }
   // As speak_net_data.mjs buildRows: each speaker's middle is their live mid syllables' median.
-  const real = SETS.flatMap((s) => JSON.parse(readFileSync(join(MFA, `contours-${s}-pyin-${tag}.json`), 'utf8')));
+  const real = SETS.flatMap((s) => JSON.parse(readFileSync(join(MFA, `contours-${s}-pyin-${tag}.json`), 'utf8'))).filter((r) => !MORE || r.m);
   const bySpk = new Map();
   for (const r of real) { if (!bySpk.has(r.spk)) bySpk.set(r.spk, []); bySpk.get(r.spk).push(r); }
   const rows = [];
@@ -43,13 +46,14 @@ for (let i = 0; i + 1 < args.length; i += 2) {
     const mids = rs.filter((r) => r.tone === 'mid' && !r.dead).map((r) => median(r.c));
     if (mids.length < 5) continue;
     const ref = median(mids);
-    for (const r of rs) rows.push({ spk, src: r.src, y: TONES.indexOf(r.tone), dead: r.dead, dur: r.dur, x: [...toneFeatures(r.c.map((v) => v - ref), r.dead), ...extra(r.span)] });
+    for (const r of rs) rows.push({ spk, src: r.src, y: TONES.indexOf(r.tone), dead: r.dead, dur: r.dur, x: [...toneFeatures(r.c.map((v) => v - ref), r.dead), ...extra(r.span), ...(MORE ? r.m : [])] });
   }
   const D = rows[0].x.length, X = new Float32Array(rows.length * D);
   rows.forEach((r, k) => X.set(r.x, k * D));
-  writeFileSync(join(OUT, `${tag}.f32`), Buffer.from(X.buffer));
-  writeFileSync(join(OUT, `${tag}.json`), JSON.stringify({ D, total, rows: rows.map(({ x, ...r }) => r) }));
-  const e = spawnSync('nice', ['python3', '-I', join(HERE, 'speak_pyin_eval.py'), join(OUT, tag)],
+  const name = tag + (MORE ? '-more' : '');
+  writeFileSync(join(OUT, `${name}.f32`), Buffer.from(X.buffer));
+  writeFileSync(join(OUT, `${name}.json`), JSON.stringify({ D, total, rows: rows.map(({ x, ...r }) => r) }));
+  const e = spawnSync('nice', ['python3', '-I', join(HERE, 'speak_pyin_eval.py'), join(OUT, name)],
     { env: { ...process.env, OPENBLAS_NUM_THREADS: '8', OMP_NUM_THREADS: '8' }, encoding: 'utf8' });
-  console.log(`${tag.padEnd(12)} ${opts.padEnd(28)} ${(e.stdout || e.stderr).trim()}`);
+  console.log(`${name.padEnd(12)} ${opts.padEnd(28)} ${(e.stdout || e.stderr).trim()}`);
 }

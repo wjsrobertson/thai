@@ -16,9 +16,13 @@ import { TONES, median, hearTone } from '../speak.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MFA = join(homedir(), 'Development/datasets/thai-speech/mfa');
 const set = process.argv[2] || 'lotus';
-const model = JSON.parse(readFileSync(join(ROOT, 'data/speak-model.json'), 'utf8'));
+// --model FILE (2026-12-16): another model than the app's, e.g. an earlier one, to compare
+const mi = process.argv.indexOf('--model');
+const model = JSON.parse(readFileSync(mi < 0 ? join(ROOT, 'data/speak-model.json') : process.argv[mi + 1], 'utf8'));
 const how = model.tracker || 'yin';
-const raw = JSON.parse(readFileSync(join(MFA, `contours-${set}${how === 'yin' ? '' : '-' + how}.json`), 'utf8'));
+// SPEAK_TAG (2026-12-16): tracks made another way (speech_tracks.mjs SPEAK_TAG, e.g. through a codec)
+const tag = process.env.SPEAK_TAG ? `-${process.env.SPEAK_TAG}` : '';
+const raw = JSON.parse(readFileSync(join(MFA, `contours-${set}${how === 'yin' ? '' : '-' + how}${tag}.json`), 'utf8'));
 const bySpk = new Map();
 for (const r of raw) { if (!bySpk.has(r.spk)) bySpk.set(r.spk, []); bySpk.get(r.spk).push(r); }
 const rows = [];
@@ -34,7 +38,7 @@ for (const kind of ['height', 'shape']) {
   const m = model[kind];
   const heard = rows.map((r) => {
     const c = m.own ? r.c.map((v) => v - median(r.c)) : r.c;
-    return { ...r, heard: hearTone(c, { model: m, dead: r.dead, span: r.span }).tone };
+    return { ...r, heard: hearTone(c, { model: m, dead: r.dead, span: r.span, more: r.m }).tone };
   });
   console.log(`\n${kind}:`);
   for (const [name, f] of [['all', () => true], ['200 ms and over', (r) => r.dur >= 0.2], ['ending a phrase', (r) => r.final]]) {

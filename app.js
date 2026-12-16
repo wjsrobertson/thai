@@ -2,7 +2,7 @@ import { letterSpelling, letterStep, schoolSpelling, vowelSpelling, isSpellable,
 import { toneBreakdown, tableTone, TABLE_COLUMNS, TONE_THAI, CLASS_NAMES, MARK_NAMES } from './tones.js';
 import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, onCircle, keyPlace, TYPING_STAGES, stageKeys, stageFits, keyStrength, PHONE_ROWS, COMPUTER_ROWS, MESSAGING_SETS, typeable, TYPING_ALL, rowKeys } from './typing.js';
 import { periodOf, timePhrase, timeEnglish } from './time.js';
-import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
+import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, hearTone, deadOf, voiceFrom, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
 import * as Sync from './sync.js';
@@ -8281,8 +8281,10 @@ async function spRecord(live, { longest = 3.5, quiet = 0.45 } = {}) {
   }
   // The take read again from its recording, as the model's clips were (trackOf every 10 ms over the whole);
   // the frames read live, which only draw it as it comes, where there's no recording.
-  const whole = buffer ? voiced(trackOf(buffer.getChannelData(0), buffer.sampleRate, spTracker())) : [];
-  return { pts: whole.length >= 5 ? whole : voiced(pts), buffer };
+  // more: its voicing strength and loudness, for the model (speak.js moreOf, 2026-12-16); none when read live.
+  const track = buffer ? trackOf(buffer.getChannelData(0), buffer.sampleRate, spTracker()) : [];
+  const whole = voiced(track);
+  return whole.length >= 5 ? { pts: whole, buffer, more: moreOf(track, whole) } : { pts: voiced(pts), buffer, more: null };
 }
 // Why there's no take: the microphone refused, missing, or not allowed here.
 function spMicError(err) {
@@ -8402,13 +8404,13 @@ function spShowWord() {
 
 // What it heard, in words: never a score (docs/speaking.md). True if it was the tone asked for (or, with no
 // voice set, level for a level one).
-function spVerdict(w, c, span) {
+function spVerdict(w, c, span, more = null) {
   const model = speakModel?.[speakVoice() ? 'height' : 'shape'];
   if (!model) { spHeard(spSmall('Couldn’t load what tells the tones apart. Your curve is over the tone’s.')); return false; }
   // Pairs and Five tones ask only about their tones (w.among): "high or rising?" is heard far better than
   // "high, or any of the five?" (2026-12-15: on held-out real speakers, a rising let through as high 13% of
   // the time, against 29%: docs/implementation-notes.md, "Pair models and speaker range").
-  const h = hearTone(c, { model, dead: w.dead, span, among: w.among });
+  const h = hearTone(c, { model, dead: w.dead, span, among: w.among, more });
   const other = w.partners?.find((x) => x.tone === h.tone); // a wrong tone that's another word: which
   spKeepTake(w, h);
   const right = h.tone === w.tone;
@@ -8465,7 +8467,7 @@ async function spSay() {
   sp.lastPts = got.pts;
   els.spMine.disabled = !got.buffer;
   els.spBoth.disabled = false;
-  spVerdict(w, c, span);
+  spVerdict(w, c, span, got.more);
   spLearnVoice(got.pts, w.tone); // after the verdict, so a take doesn't judge itself
   spDrawWord();
 }

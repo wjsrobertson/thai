@@ -17,7 +17,7 @@ const side = Object.fromEntries([A, B].map((how) => [how, { m: model(how), rows:
 const both = [...side[A].rows.keys()].filter((k) => side[B].rows.has(k));
 console.log(`held-out syllables with a pitch: ${A} ${side[A].rows.size}, ${B} ${side[B].rows.size}, both ${both.length}`);
 const line = (how, kind, keys) => {
-  const rs = keys.map((k) => side[how].rows.get(k)), ok = rs.map((r) => hearTone(r.c, { model: side[how].m[kind], dead: r.dead, span: r.span }).tone === r.tone);
+  const rs = keys.map((k) => side[how].rows.get(k)), ok = rs.map((r) => hearTone(r.c, { model: side[how].m[kind], dead: r.dead, span: r.span, more: r.m }).tone === r.tone);
   const per = TONES.map((t) => { const i = rs.map((r, j) => [r, ok[j]]).filter(([r]) => r.tone === t); return (i.filter(([, o]) => o).length / i.length) * 100; });
   return `${Math.round((ok.filter(Boolean).length / ok.length) * 100)}%  5-tone avg ${Math.round(per.reduce((a, v) => a + v, 0) / 5)}%  ` + TONES.map((t, i) => `${t} ${Math.round(per[i])}`).join(' ');
 };

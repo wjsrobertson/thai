@@ -39,10 +39,11 @@ export function buildRows(how = HOW) {
     const mids = rs.filter((r) => r.tone === 'mid' && !r.dead).map((r) => median(r.c));
     if (mids.length < 5) continue;
     const ref = median(mids), test = hash(spk) % 5 === 0;
-    for (const r of rs) rows.push({ key: keyOf(`${r.src}|${r.spk}|${r.word}|${r.dur}`), src: r.src, tone: r.tone, dead: r.dead, span: r.span, dur: r.dur, test, c: r.c.map((v) => v - ref) });
+    for (const r of rs) if (r.m) rows.push({ key: keyOf(`${r.src}|${r.spk}|${r.word}|${r.dur}`), src: r.src, tone: r.tone, dead: r.dead, span: r.span, dur: r.dur, test, c: r.c.map((v) => v - ref), m: r.m });
   }
   for (const r of JSON.parse(readFileSync(join(MFA, `synth${sfx(how)}.json`), 'utf8')).rows) {
-    rows.push({ key: keyOf(`${r.voice}|${r.thai}`), src: 'synthetic', tone: r.tone, dead: r.dead, span: r.span, dur: r.span, test: hash(r.thai) % 5 === 0, c: r.c });
+    if (!r.m) continue;
+    rows.push({ key: keyOf(`${r.voice}|${r.thai}`), src: 'synthetic', tone: r.tone, dead: r.dead, span: r.span, dur: r.span, test: hash(r.thai) % 5 === 0, c: r.c, m: r.m });
   }
   return rows;
 }
@@ -51,10 +52,11 @@ export { own };
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 const rows = buildRows();
 for (const kind of ['height', 'own']) {
-  const D = toneFeatures(rows[0].c, false).length + 1, X = new Float32Array(rows.length * D);
-  rows.forEach((r, i) => X.set([...toneFeatures(kind === 'own' ? own(r.c) : r.c, r.dead), ...extra(r.span)], i * D));
+  // m (2026-12-16): the voice's strength and loudness (speak.js moreOf), after the pitch's features
+  const D = toneFeatures(rows[0].c, false).length + 1 + rows[0].m.length, X = new Float32Array(rows.length * D);
+  rows.forEach((r, i) => X.set([...toneFeatures(kind === 'own' ? own(r.c) : r.c, r.dead), ...extra(r.span), ...r.m], i * D));
   writeFileSync(join(MFA, `net-${kind}${SFX}.f32`), Buffer.from(X.buffer));
 }
-writeFileSync(join(MFA, `net-data${SFX}.json`), JSON.stringify({ D: toneFeatures(rows[0].c, false).length + 1, rows: rows.map(({ c, key, ...r }) => ({ ...r, y: TONES.indexOf(r.tone) })) }));
+writeFileSync(join(MFA, `net-data${SFX}.json`), JSON.stringify({ D: toneFeatures(rows[0].c, false).length + 1 + rows[0].m.length, rows: rows.map(({ c, key, m, ...r }) => ({ ...r, y: TONES.indexOf(r.tone) })) }));
 console.log(`${rows.length} rows (${rows.filter((r) => r.src === 'synthetic').length} synthetic), ${rows.filter((r) => r.test).length} held out`);
 }

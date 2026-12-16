@@ -40,7 +40,9 @@ function diffAt(x, off, sr) {
 const hzAt = (d, tau, sr) => { const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a + c - 2 * b; return sr / (tau + (den ? (a - c) / (2 * den) : 0)); };
 // One 40 ms window of `x` from `off`: the pitch in Hz, or 0 where there's no clear one (breath, ส, silence).
 export function pitchAt(x, off, sr) {
-  const d = diffAt(x, off, sr);
+  return pitchOf(diffAt(x, off, sr), sr);
+}
+function pitchOf(d, sr) {
   if (!d) return 0;
   const lo = Math.floor(sr / 480), hi = d.length - 1;
   let best = 0, bestV = 1;
@@ -51,7 +53,6 @@ export function pitchAt(x, off, sr) {
   if (bestV > 0.4 || best <= lo) return 0;
   return hzAt(d, best, sr);
 }
-
 // ---------- pYIN: YIN with every threshold weighed, then the likeliest path through the take ----------
 // Written from the paper (Mauch & Dixon, "pYIN: a fundamental frequency estimator using probabilistic
 // threshold distributions", ICASSP 2014), not ported from any code (the user's call, 2026-12-15: our own
@@ -141,18 +142,51 @@ export function thin(x, sr) {
   for (let i = 0; i < out.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += x[i * k + j]; out[i] = s / k; }
   return [out, sr / k];
 }
-// A whole recording's track: [{ t (seconds), f }], every 10 ms. how: 'yin' (each frame alone) or 'pyin'
-// (the whole take weighed together; the tools try it with SPEAK_TRACKER=pyin).
+// A whole recording's track: [{ t (seconds), f, v, db }], every 10 ms. how: 'yin' (each frame alone) or
+// 'pyin' (the whole take weighed together; the app's since 2026-12-15). v: how voiced the frame is, 0–1 (pYIN's
+// probability that it has a pitch; for YIN, how deep its deepest dip is); db: its loudness. v and db are for
+// moreOf (2026-12-16: the model hears the voice's strength and loudness too, not only its pitch).
 export function trackOf(samples, rate, how = 'yin') {
-  const [x, sr] = thin(samples, rate), hop = Math.round(sr * 0.01), out = [];
+  const [x, sr] = thin(samples, rate), hop = Math.round(sr * 0.01), W = Math.round(sr * 0.04), out = [];
+  const loud = (off) => { // the 40 ms window's power, in dB
+    let e = 0;
+    const n = Math.min(W, x.length - off);
+    for (let j = 0; j < n; j++) e += x[off + j] * x[off + j];
+    return n > 0 ? 10 * Math.log10(e / n + 1e-10) : -100;
+  };
   if (how === 'pyin') {
     const offs = [], frames = [];
     for (let off = 0; off + hop < x.length; off += hop) { offs.push(off); frames.push(pyCandidates(diffAt(x, off, sr), sr)); }
     const f = pyPath(frames);
-    return offs.map((off, i) => ({ t: off / sr, f: f[i] }));
+    return offs.map((off, i) => ({ t: off / sr, f: f[i], v: Math.min(1, frames[i].reduce((a, c) => a + c.p, 0)), db: loud(off) }));
   }
-  for (let off = 0; off + hop < x.length; off += hop) out.push({ t: off / sr, f: pitchAt(x, off, sr) });
+  for (let off = 0; off + hop < x.length; off += hop) {
+    const d = diffAt(x, off, sr);
+    let low = 1;
+    if (d) for (let tau = Math.floor(sr / 480); tau < d.length; tau++) low = Math.min(low, d[tau]);
+    out.push({ t: off / sr, f: pitchOf(d, sr), v: 1 - low, db: loud(off) });
+  }
   return out;
+}
+// A take's voice beyond its pitch (2026-12-16; the user, of the ideas: "Can you go ahead with #1 please?"):
+// over its voiced part (pts, from voiced(track)), every frame, voiced or not, so a creaky dropout shows:
+// how voiced, at MORE_N points; how loud, from its loudest, at MORE_N points; and the share of frames with a
+// pitch. Low and falling often end creaky and quiet, which the pitch curve alone misses. On Praat's
+// measures (2026-12-15) strength and loudness added about 3 points (high 7). null where it can't tell.
+export const MORE_N = 8;
+export function moreOf(track, pts) {
+  if (!track?.length || !pts || pts.length < 4 || track[0].v == null) return null;
+  const a = pts[0].t, b = pts[pts.length - 1].t, fr = track.filter((p) => p.t >= a - 1e-9 && p.t <= b + 1e-9);
+  if (fr.length < 3) return null;
+  const top = Math.max(...fr.map((p) => p.db));
+  const at = (key, t) => { // linear between frames
+    let k = 0;
+    while (k < fr.length - 2 && fr[k + 1].t < t) k++;
+    const p = fr[k], q = fr[k + 1], u = Math.min(1, Math.max(0, (t - p.t) / (q.t - p.t || 1)));
+    return p[key] + (q[key] - p[key]) * u;
+  };
+  const ts = Array.from({ length: MORE_N }, (_, i) => a + (i / (MORE_N - 1)) * (b - a));
+  return [...ts.map((t) => at('v', t)), ...ts.map((t) => Math.max(-40, at('db', t) - top)), fr.filter((p) => p.f).length / fr.length];
 }
 // The voiced part of a track, tidied: strays an octave off dropped, smoothed, the ends trimmed (a
 // syllable's last tenth of a second trails off or creaks, well under its tone).
@@ -203,11 +237,15 @@ const DEAD_TONES = new Set(['low', 'falling', 'high']);
 // `c`: a contour (N semitones); `model`: one of the file's two; `span`: the take's voiced length (s), for
 // a network; `among`: the only tones to choose between (Five: its set's), else all five.
 // { tone, p: { tone: probability }, sure, second }.
-export function hearTone(c, { model, dead = false, span = 0.4, among = TONES }) {
+// more: the take's moreOf, for a model trained with it (model.more, 2026-12-16); where there's none (a take
+// read live, not from its recording), the training's average stands in.
+export function hearTone(c, { model, dead = false, span = 0.4, among = TONES, more = null }) {
   let z;
   if (model.net) {
     const m = median(c), cc = model.own ? c.map((v) => v - m) : c; // `own`: from the take's own median
-    const x = [...toneFeatures(cc, dead), Math.min(span, 1)].map((v, i) => (v - model.mu[i]) / model.sd[i]);
+    const base = [...toneFeatures(cc, dead), Math.min(span, 1)];
+    if (model.more) base.push(...(more || model.mu.slice(base.length)));
+    const x = base.map((v, i) => (v - model.mu[i]) / model.sd[i]);
     const h = model.b1.map((b, j) => Math.max(0, x.reduce((a, v, i) => a + v * model.W1[i][j], b)));
     z = TONES.map((_, k) => h.reduce((a, v, j) => a + v * model.W2[j][k], model.b2[k]));
   } else {

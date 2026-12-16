@@ -13,7 +13,7 @@ const rows = buildRows().filter((r) => r.test);
 for (const kind of ['height', 'shape']) {
   console.log(`${kind}, through speak.js:`);
   for (const [name, f] of [['real, all', (r) => r.src !== 'synthetic'], ['real, 200 ms and over', (r) => r.src !== 'synthetic' && r.dur >= 0.2], ['synthetic words', (r) => r.src === 'synthetic']]) {
-    const rs = rows.filter(f), ok = rs.map((r) => hearTone(r.c, { model: m[kind], dead: r.dead, span: r.span }).tone === r.tone);
+    const rs = rows.filter(f), ok = rs.map((r) => hearTone(r.c, { model: m[kind], dead: r.dead, span: r.span, more: r.m }).tone === r.tone);
     const per = TONES.map((t) => { const k = rs.map((r, i) => [r, ok[i]]).filter(([r]) => r.tone === t); return k.filter(([, o]) => o).length / k.length * 100; });
     console.log(`  ${name.padEnd(30)} ${Math.round(ok.filter(Boolean).length / ok.length * 100)}%   5-tone avg ${Math.round(per.reduce((a, v) => a + v, 0) / 5)}%   ` + TONES.map((t, i) => `${t} ${Math.round(per[i])}%`).join('  '));
   }

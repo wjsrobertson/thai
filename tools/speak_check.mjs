@@ -24,7 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TONES, N, median, trackOf, voiced, contour, hearTone, deadOf } from '../speak.js';
+import { TONES, N, median, trackOf, voiced, contour, moreOf, hearTone, deadOf } from '../speak.js';
 import { train } from './speak_train.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,16 +59,19 @@ const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 let fresh = 0;
 function trackFor(path) {
   const file = path.startsWith(join(ROOT, 'data/audio') + '/') ? path.slice(join(ROOT, 'data/audio').length + 1) : path; // the app's by name, as before
-  if (cache[file]) return cache[file];
+  if (cache[file]?.[0]?.length === 4) return cache[file]; // [t, f, v, db]; older entries had [t, f] (2026-12-16)
   const raw = execFileSync('ffmpeg', ['-v', 'quiet', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1 << 26 });
   const x = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
-  const tr = trackOf(x, 16000, HOW).map((p) => [+p.t.toFixed(3), Math.round(p.f * 10) / 10]);
+  const tr = trackOf(x, 16000, HOW).map((p) => [+p.t.toFixed(3), Math.round(p.f * 10) / 10, +p.v.toFixed(3), +p.db.toFixed(1)]);
   cache[file] = tr;
   if (++fresh % 200 === 0) { process.stderr.write(`  ${fresh} decoded\n`); save(); }
   return tr;
 }
 function save() { mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache)); }
-const ptsOf = (v, w) => { const path = clipPath(v, w.thai); return path ? voiced(trackFor(path).map(([t, f]) => ({ t, f }))) : []; };
+const trackOf_ = (v, w) => { const path = clipPath(v, w.thai); return path ? trackFor(path).map(([t, f, vv, db]) => ({ t, f, v: vv, db })) : []; };
+const ptsOf = (v, w) => voiced(trackOf_(v, w));
+// m (2026-12-16): the voice's strength and loudness, as the app reads a take's (speak.js moreOf)
+const moreFor = (v, w, pts) => moreOf(trackOf_(v, w), pts);
 
 // Each voice's middle: its mid-tone live words' median pitch. Each row: a word in a voice; `i`, the
 // word's place in `words`, decides its fold.
@@ -79,7 +82,7 @@ for (const v of VOICES) {
   let n = 0;
   words.forEach((w, i) => {
     const pts = ptsOf(v, w), c = contour(pts, ref), own = c && contour(pts, median(pts.map((p) => p.f)));
-    if (c) { rows.push({ ...w, i, voice: v, c, own, span: +(pts[pts.length - 1].t - pts[0].t).toFixed(3) }); n++; }
+    if (c) { rows.push({ ...w, i, voice: v, c, own, span: +(pts[pts.length - 1].t - pts[0].t).toFixed(3), m: moreFor(v, w, pts)?.map((x) => +x.toFixed(3)) }); n++; }
   });
   console.log(`${v}: ${n} words (of ${words.length}), its middle ${ref.toFixed(1)} Hz`);
 }
@@ -135,4 +138,4 @@ if (process.argv.includes('--shapes')) {
   }
 }
 const dump = arg('--dump');
-if (dump) writeFileSync(dump, JSON.stringify({ ref, rows: rows.map(({ thai, tl, tone, dead, voice, c, span }) => ({ thai, tl, tone, dead, voice, span, c: c.map((v) => +v.toFixed(2)) })) }));
+if (dump) writeFileSync(dump, JSON.stringify({ ref, rows: rows.map(({ thai, tl, tone, dead, voice, c, span, m }) => ({ thai, tl, tone, dead, voice, span, m, c: c.map((v) => +v.toFixed(2)) })) }));
