@@ -1035,6 +1035,31 @@ const TOPIC_GROUPS = [
   { id: 'northern', name: 'Northern Thai', is: (d) => d.category === 'Northern Thai' },
   { id: 'southern', name: 'Southern Thai', is: (d) => d.category === 'Southern Thai' },
 ];
+// Topics a section teaches, kept as its data but in no list of topics (2026-12-16, the user: "remove those 14 and
+// add the links", once Alphabet and Tones did what their tiles had done). decks.json `section`: where it's taught
+// (SECTION_LINKS). They're still in state.decks: the Alphabet's sets, Tones' pairs and the letters' saved answers
+// come from them. Anything that lists topics, or opens one, asks listedTopic.
+const listedTopic = (d) => !!d && !d.passage && !d.section;
+// The topic a card is named by, of the ids it's in: a listed one first, a story's only if there's no other.
+const topicIdOf = (ids = []) => ids.find((id) => listedTopic(deckOfId(id))) || ids.find((id) => !deckOfId(id)?.passage) || ids[0];
+// The places that took over topics, for the links to them in the picker.
+const SECTION_LINKS = {
+  alphabet: ['Alphabet', 'Letters, vowels, symbols and digits'],
+  tones: ['Tones', 'Letter classes, tone marks and tone pairs'],
+  'alphabet:consonants': ['Alphabet: Letters', 'The 44, in order'],
+  'alphabet:vowels': ['Alphabet: Vowels', 'Short, long and combined'],
+  'alphabet:symbols': ['Alphabet: Symbols', 'Tone marks, vowel marks and other signs'],
+  'tones:learn': ['Tones: Learn', 'Letter classes, tone marks and the rules'],
+  'tones:listen': ['Tones: Listen', 'Words that differ only in tone'],
+};
+function openSectionLink(to) {
+  const [section, at] = to.split(':');
+  if (section === 'tones') return goTonePage(at || 'learn');
+  setPreferences({ alphaPage: 'letters' });
+  if (at) setAlphaSet(at, 'all');
+  setView('alphabet');
+}
+
 let allDecks = [];       // every topic and story, as loaded; state.decks is those shown
 let topicsApplied = '';  // the hidden groups the decks were filtered by, to tell a change
 
@@ -1730,13 +1755,13 @@ function resolveScope(id) {
     [kind, name, decks] = ['all', 'Everything', state.decks.filter((d) => !d.passage)];
   } else if (/^p?cat:/.test(id)) {
     [kind, name] = ['category', id.slice(id.indexOf(':') + 1)];
-    decks = state.decks.filter((d) => catOf(d) === name && ofKind(d));
+    decks = state.decks.filter((d) => !d.section && catOf(d) === name && ofKind(d));
   } else if (/^p?group:/.test(id)) {
     const [cat, group] = id.slice(id.indexOf(':') + 1).split('::');
     [kind, name] = ['group', group];
-    decks = state.decks.filter((d) => catOf(d) === cat && d.group === group && ofKind(d));
+    decks = state.decks.filter((d) => !d.section && catOf(d) === cat && d.group === group && ofKind(d));
   } else {
-    const d = state.decks.find((x) => x.id === id);
+    const d = state.decks.find((x) => x.id === id && !x.section); // one a section took over: a saved choice of it falls back (startScopes)
     if (d) [name, decks] = [d.name, [d]];
   }
   if (!decks.length) return null;
@@ -1783,7 +1808,7 @@ function resolveTryScope(id) {
     const entry = state.cardIndex.get(key);
     if (!entry) continue;
     cards.push(entry.card);
-    deckOf.set(key, deckOfId(entry.deckIds.find((d) => !deckOfId(d)?.passage) || entry.deckIds[0]));
+    deckOf.set(key, deckOfId(topicIdOf(entry.deckIds)));
   }
   const phrases = set.kind === 'phrases';
   return { id, kind: 'try', phrases, name: set.label, decks: [], cards, deckOf, description: `${cards.length} ${kindNoun(phrases ? 'phrases' : 'words', cards.length)}`, label: set.label };
@@ -1801,7 +1826,7 @@ function resolveListScope(id) {
     const entry = state.cardIndex.get(key);
     if (!entry) continue; // its card was edited or removed
     cards.push(entry.card);
-    deckOf.set(key, deckOfId(entry.deckIds.find((d) => !deckOfId(d)?.passage) || entry.deckIds[0]));
+    deckOf.set(key, deckOfId(topicIdOf(entry.deckIds)));
   }
   const n = cards.length;
   const phrases = listKind(list) === 'phrases'; // a phrase list (2026-11-22)
@@ -1829,7 +1854,7 @@ function resolveStoriesScope(id) {
       // Its words only (2026-11-22): a phrase belongs in a phrase list, so Add all stays one kind.
       if (groupOf.has(key) || READING_COMMON.has(c.thai) || isPhraseCard(c)) continue;
       const entry = state.cardIndex.get(key);
-      const topic = deckOfId(entry?.deckIds.find((x) => !deckOfId(x)?.passage));
+      const topic = [deckOfId(topicIdOf(entry?.deckIds))].find((x) => x && !x.passage);
       groupOf.set(key, d);
       deckOf.set(key, topic || d);
       cards.push(topic?.cards.find((t) => cardKey(t) === key) || c);
@@ -2029,6 +2054,8 @@ function pickerModel(q) {
     // Names only: descriptions matched too until word search (2026-10-08), whose results they
     // pushed off a phone screen ("like" found nine topics).
     if (q && ![d.name, cat, d.group || ''].some((s) => s.toLowerCase().includes(q))) continue;
+    // One a section took over: a link to it in its place, in the Words picker (a search for "mid class" still leads somewhere).
+    if (d.section && (state.pickerFor !== 'study' || state.pickerOf === 'stories')) continue;
     if (!cats.has(cat)) {
       cats.set(cat, {
         name: cat,
@@ -2036,9 +2063,14 @@ function pickerModel(q) {
         deckCount: 0,
         items: [],
         groups: new Map(),
+        links: new Set(),
       });
     }
     const c = cats.get(cat);
+    if (d.section) {
+      c.links.add(q && !cat.toLowerCase().includes(q) ? d.section : d.section.split(':')[0]);
+      continue;
+    }
     c.deckCount += 1;
     if (!d.group) {
       c.items.push({ deck: d });
@@ -2346,6 +2378,18 @@ function pickerDeckRow(d, { progress = true } = {}) {
   return row;
 }
 
+// A section's row, in place of the topics it took over (listedTopic).
+function pickerLinkRow(to) {
+  const [name, desc] = SECTION_LINKS[to];
+  const row = popEl('button', 'deck-row section-row');
+  row.type = 'button';
+  const main = popEl('span', 'deck-row-main');
+  main.append(popEl('span', 'deck-row-name', name), popEl('span', 'deck-row-desc', desc));
+  row.append(main, Object.assign(popEl('span', 'section-row-go', '›'), { ariaHidden: 'true' }));
+  row.addEventListener('click', () => { closeDeckPicker(); openSectionLink(to); });
+  return row;
+}
+
 function pickerGroup(g, q, cat) {
   const wrap = document.createElement('div');
   wrap.className = 'sub-group' + (g.open ? '' : ' collapsed');
@@ -2393,9 +2437,10 @@ function renderDeckPicker() {
     const group = document.createElement('div');
     group.className = 'cat-group' + (c.open ? '' : ' collapsed');
     const count = `${c.deckCount} topic${c.deckCount === 1 ? '' : 's'}`;
-    group.appendChild(pickerHead('cat', c.name, count, group, q, state.expandedCategories, c.name, catScopeId(c.name, kind === 'phrases')));
+    if (c.deckCount) group.appendChild(pickerHead('cat', c.name, count, group, q, state.expandedCategories, c.name, catScopeId(c.name, kind === 'phrases')));
     const list = document.createElement('div');
     list.className = 'cat-decks';
+    for (const to of c.links) list.appendChild(pickerLinkRow(to));
     for (const item of c.items) {
       list.appendChild(item.deck ? pickerDeckRow(item.deck, { progress: !stories }) : pickerGroup(item.group, q, c.name));
     }
@@ -2536,7 +2581,8 @@ function looseThai(s) {
 
 function wordSearch(query, { limit = WORD_HITS_SHOWN, keep = null } = {}) {
   if (!searchIndex) {
-    searchIndex = [...state.cardIndex].map(([key, { card, deckIds }]) => ({
+    // Not the Alphabet's and Tones' own cards: they're in no topic, and showed as a nameless "Reading:" (2026-12-16).
+    searchIndex = [...state.cardIndex].filter(([, { card }]) => !card.alpha).map(([key, { card, deckIds }]) => ({
       key, card, deckIds,
       thai: card.thai.replace(/\s/g, ''),
       thaiLoose: looseThai(card.thai),
@@ -2638,13 +2684,18 @@ function wordHitRow(h, inList) {
   main.querySelector('.word-hit-english').textContent = h.card.english;
   // Its topic: the current one if it's there. A word found only in Reading's passages opens the
   // passage instead (they aren't topics on the Topics page).
-  const topicIds = h.deckIds.filter((id) => !isPassage(id));
+  const topicIds = h.deckIds.filter((id) => listedTopic(deckOfId(id)));
+  const section = deckOfId(h.deckIds.find((id) => deckOfId(id)?.section))?.section;
   const deckId = topicIds.includes(state.currentDeckId) ? state.currentDeckId : topicIds[0];
   if (deckId) {
     const others = topicIds.length - 1;
     main.querySelector('.word-hit-topic').textContent = (resolveScope(deckId)?.name || '') + (others ? ` +${others} more` : '');
     main.title = `Show ${h.card.thai} in its topic`;
     main.addEventListener('click', () => showWordInTopic(h.key, deckId));
+  } else if (section) { // in no topic listed: the section that has it
+    main.querySelector('.word-hit-topic').textContent = SECTION_LINKS[section][0];
+    main.title = `Open ${SECTION_LINKS[section][0]}`;
+    main.addEventListener('click', () => { closeDeckPicker(); openSectionLink(section); });
   } else {
     const passageId = h.deckIds[0];
     main.querySelector('.word-hit-topic').textContent = `Reading: ${resolveScope(passageId)?.name || ''}`;
@@ -2860,7 +2911,9 @@ const ALPHA_SETS = {
   // & Symbols' cards, the four tone marks too since 2026-12-14 (the user's call: Tones, the set that had
   // them, became a page of its own), not its ไม้เอก word card. Digits: Thai Numerals' cards written in
   // digits (not its ๐–๙ overview); the ten, then the numbers (renderGlyphGrid's sections).
-  symbols: { label: 'Symbols', topics: ['script-marks'], has: (c) => /^(◌[่้๊๋็ั์]|ๆ|ฯ|ฯลฯ)$/.test(c.thai),
+  // The vowel marks and their names too since 2026-12-16 (the user: "Vowel Symbol Names -> add it to alphabet
+  // symbols?"), their topic's cards; ◌็ and ◌ั, in both topics, once (buildAlphabet).
+  symbols: { label: 'Symbols', topics: ['script-marks', 'script-vowel-names'], has: (c) => /^(◌.|.◌|[ๆฯอยว]|ฯลฯ)$/.test(c.thai),
     hint: 'Tap a symbol to hear its name. Hold it for its details.' },
   digits: { label: 'Digits', topics: ['numbers-thai-numerals'], has: (c) => /^[๐-๙]/.test(c.thai) && !/^[๐-๙] [๐-๙]/.test(c.thai),
     hint: 'Tap a digit or number to hear it. Hold it for its details.' },
@@ -2869,6 +2922,7 @@ const ALPHA_SETS = {
 // Cards, and the words its quizzes ask (pickToneWord). Their cards are still keyed abc:tones:… (cardKey),
 // so their progress came with them.
 const TONES_SET = { label: 'Tones', topics: ['script-read-tone'] };
+const isVowelMark = (thai) => /^(◌[ะาิีืั็ํุู]|[เใไโ]◌|[อยว])$/.test(thai); // a mark vowels are written with, in Symbols
 const isToneMark = (thai) => /^[◌อ][่้๊๋]$/.test(thai); // a tone mark's card, or its Write item on the faint อ
 // The sets drawn as plain tiles (renderGlyphGrid). Which can be written From memory: TRACE_ONLY_SETS.
 const GLYPH_SETS = new Set(['symbols', 'digits']);
@@ -2940,6 +2994,7 @@ const sectionHasDirection = (section, direction) => !['tones', 'grammar'].includ
 function buildAlphabet() {
   for (const [set, def] of Object.entries({ ...ALPHA_SETS, tones: TONES_SET })) {
     const cards = def.topics.flatMap((id) => state.decks.find((d) => d.id === id)?.cards || []).filter(def.has || (() => true))
+      .filter((c, i, all) => all.findIndex((x) => x.thai === c.thai) === i)
       .map((c) => ({ ...c, alpha: true, alphaSet: set, pic: set === 'consonants' ? LETTER_PICS[c.thai] || null : null }));
     const id = `alphabet:${set}`;
     const deck = { id, name: def.label, cards };
@@ -3324,8 +3379,8 @@ function writeItems() {
   // Symbols: a mark on the faint อ, the tone marks among them (theirs was Tones' Write till 2026-12-14);
   // Digits: the ten (2026-12-06).
   if (set === 'symbols') {
-    // Made once: checkWrite knows the item by identity. card: for its dialog.
-    return writeSymbolItems ||= alphaSets.symbols.cards.map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
+    // Made once: checkWrite knows the item by identity. card: for its dialog. The vowel marks are written in Vowels.
+    return writeSymbolItems ||= alphaSets.symbols.cards.filter((c) => !isVowelMark(c.thai) || /[็ั]/.test(c.thai)).map((c) => ({ ...c, thai: c.thai.replace('◌', WRITE_CARRIER), card: c }));
   }
   if (set === 'digits') return alphaSets.digits.cards.filter((c) => /^[๐-๙]$/.test(c.thai));
   return alphaPartCards('consonants');
@@ -4103,7 +4158,8 @@ function renderGlyphGrid(set) {
   const cards = alphaSets[set].cards;
   const sections = set === 'digits'
     ? [{ title: 'The ten digits', cards: cards.filter((c) => /^[๐-๙]$/.test(c.thai)) }, { title: 'Numbers', cards: cards.filter((c) => !/^[๐-๙]$/.test(c.thai)), wide: true }]
-    : [{ title: 'Tone marks', cards: cards.filter((c) => isToneMark(c.thai)) }, { title: 'Other marks and signs', cards: cards.filter((c) => !isToneMark(c.thai)) }];
+    : [{ title: 'Tone marks', cards: cards.filter((c) => isToneMark(c.thai)) }, { title: 'Vowel marks', note: 'their names, for spelling aloud', cards: ['เ◌', 'แ◌', 'โ◌', 'ใ◌', 'ไ◌', '◌ะ', '◌า', '◌ิ', '◌ี', '◌ื', '◌ุ', '◌ู', '◌ั', '◌็', '◌ํ', 'อ', 'ย', 'ว'].map((t) => cards.find((c) => c.thai === t)).filter(Boolean) },
+      { title: 'Other marks and signs', cards: cards.filter((c) => !isToneMark(c.thai) && !isVowelMark(c.thai)) }];
   // A tone mark's dialog is its own (the tone it gives each class), as on the Tones page.
   const open = (b, c) => (isToneMark(c.thai) ? showMarkPop(b, c) : showWordPop(b, c));
   els.alphaGlyphs.dataset.set = set;
@@ -4121,7 +4177,9 @@ function renderGlyphGrid(set) {
       onLongPress(b, () => open(b, c));
       return b;
     }));
-    section.append(el('h3', 'vowel-head', x.title), grid);
+    const head = el('h3', 'vowel-head', x.title);
+    if (x.note) head.append(el('span', 'vowel-head-note', ` · ${x.note}`));
+    section.append(head, grid);
     return section;
   }));
 }
@@ -4724,6 +4782,42 @@ function renderTonesPage() {
     if (i && t && t !== tableTone('M', column)) tr.cells[j + 1].classList.add('tone-differs');
   }));
   const sub = lessonSub;
+  // The classes' memory stories and school rhymes, the class topics' `about` (2026-12-16, kept when the topics left
+  // the list): shut, since they're long and the grid above is what's looked at.
+  const stories = () => {
+    const more = el('details', 'lesson-more');
+    more.append(el('summary', '', 'Stories and rhymes to remember them by'));
+    for (const [id, cls, name] of [['script-mid', 'M', 'Mid class'], ['script-high', 'H', 'High class'], ['script-low-paired', 'L', 'Low class, with a high twin'], ['script-low-sonorant', 'L', 'Low class, the rest']]) {
+      more.append(el('b', `lesson-more-head cls-${CLASS_NAMES[cls]}`, name), ...(toneDeckOf(id)?.about || '').split(/\n\n+/).filter(Boolean).map(text));
+    }
+    return more;
+  };
+  // Tone Chants, a topic till 2026-12-16 (the user: "make it a bit in Tones → Learn"): each chant a row of its
+  // syllables, then the lines schools teach by heart, from its cards.
+  const chantBody = () => {
+    const cards = toneDeck('script-tone-chants');
+    const chant = (th) => {
+      const c = cards.find((x) => x.thai === th), tl = c?.translit.split(' ');
+      return c && chips(th.split(' ').map((t, i) => chip({ thai: t, translit: tl[i], english: `${toneOfTranslit(tl[i])} tone` })), 'tone-fives');
+    };
+    const line = (c) => {
+      const b = el('button', 'lesson-line');
+      b.type = 'button';
+      b.append(thai('span', 'lesson-line-th', c.thai), el('span', 'lesson-line-tr', c.translit), el('span', 'lesson-line-en', c.english));
+      b.addEventListener('click', () => speak(cardSay(c)));
+      return b;
+    };
+    return [
+      text('Thai children learn the chart by chanting it: one syllable run through every mark, class by class (ผันวรรณยุกต์). Say these until they come by themselves. Tap a syllable to hear it.'),
+      sub('Mid class: all five tones'), chant('กา ก่า ก้า ก๊า ก๋า'), chant('ปา ป่า ป้า ป๊า ป๋า'),
+      sub('High class: rising, low, falling'), chant('ขา ข่า ข้า'),
+      sub('Low class: mid, falling, high'), chant('คา ค่า ค้า'),
+      sub('Mid class, dead: low, then the marks'), chant('จะ จ้ะ จ๊ะ'),
+      sub('Across the classes: one sound with a mid, a high and a low letter'), chant('กา ขา คา'), chant('กัด ขัด คัด'), chant('ตาก ถาก ทาก'),
+      sub('The lines learned by heart. Tap one to hear it:'),
+      ...cards.filter((c) => /^(อักษร|คำ)/.test(c.thai)).map(line),
+    ];
+  };
   const practise = lessonPractise; // on to the part of Tones that drills the section (a Cards deck, a Read kind, Listen)
   const deckOf = (set, label) => practise(`Practise: ${label} cards`, () => { setPreferences({ toneDeck: set }); delete sectionEngines.tones; goTonePage('cards'); });
   const readOf = (mode, label) => practise(`Practise: ${label}`, () => { setPreferences({ toneQuizModes: { ...getPreferences().toneQuizModes, read: mode } }); goTonePage('read'); });
@@ -4752,6 +4846,7 @@ function renderTonesPage() {
     ['class', 'Step 1: the consonant’s class', [
       text('Every consonant belongs to one of three classes. The names are only names: a low-class letter isn’t said low. Learn the nine mid and the high ones; every other consonant is low. The dimmed letters are rare. Tap a letter for more on it.'),
       classes,
+      stories(),
       row(deckOf('class', 'Consonant classes')),
     ]],
     ['marks', 'Step 2: the tone marks', [
@@ -4789,6 +4884,7 @@ function renderTonesPage() {
       text('The class comes first: if you can’t tell it at a glance, the chart is no use. So the classes’ cards, then Step by step until the three questions are automatic, then Which tone for speed.'),
       row(deckOf('class', 'Consonant classes'), readOf('steps', 'Step by step'), deckOf('rule', 'The chart'), readOf('tone', 'Which tone')),
     ]],
+    ['chant', 'The school chants', chantBody()],
     ...(lead ? [['lead', 'ห and อ in front', [
       text('The low-class letters ง ญ น ม ย ร ล ว have no high-class twin, so a silent ห is written in front to give them high-class tones.'),
       pairs,
@@ -5936,7 +6032,7 @@ function startScopes(prefs) {
   };
   const saved = prefs.scopes || {};
   const old = prefs.currentDeckId;
-  const first = (phrases) => state.decks.find((d) => !d.passage && !!d.phrases === phrases)?.id || null;
+  const first = (phrases) => state.decks.find((d) => listedTopic(d) && !!d.phrases === phrases)?.id || null;
   const words = ofKind(saved.words, 'words') || ofKind(old, 'words') || first(false);
   const storyList = getStoryLists()[0];
   return {
@@ -11978,7 +12074,7 @@ function phraseWordList(words) {
 // each opening on the Words page's List with it lit (showWordInTopic). Not the stories, which In stories
 // has; none for a letter or a time (in no topic).
 function topicsSection(card, key = cardKey(card)) {
-  const ids = (state.cardIndex.get(key)?.deckIds || []).filter((id) => deckOfId(id) && !isPassage(id));
+  const ids = (state.cardIndex.get(key)?.deckIds || []).filter((id) => listedTopic(deckOfId(id)));
   if (!ids.length) return null;
   const box = popEl('div', 'pop-topics');
   box.append(popEl('div', 'tones-head', ids.length > 1 ? 'Topics' : 'Topic'));
@@ -16330,7 +16426,7 @@ function tryLetters(store) {
 // any (not Thai Script's, which the Alphabet has, nor a dialect's or slang's).
 function tryNextTopic(d, begun) {
   const aside = (x) => VOCAB_ASIDE.has(x.category) || x.category === 'Slang & Swearing';
-  const all = state.decks.filter((x) => !x.passage && !!x.phrases === !!d.phrases && x.cards.length);
+  const all = state.decks.filter((x) => listedTopic(x) && !!x.phrases === !!d.phrases && x.cards.length);
   const after = all.slice(all.indexOf(d) + 1).filter((x) => !begun(x));
   return after.find((x) => x.category === d.category && x.group === d.group)
     || after.find((x) => x.category === d.category) || after.find((x) => !aside(x)) || null;

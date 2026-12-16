@@ -41,6 +41,7 @@ TOPIC_MAX = 25
 # reader splits phrases into words), so a story full of idioms runs past 50; the longer Core Words
 # stories (2026-10-11), eight full sentences each, reach about 80.
 STORY_MAX = 90
+SECTION_LINKS = {'alphabet:consonants', 'alphabet:vowels', 'alphabet:symbols', 'tones:learn', 'tones:listen'}  # app.js
 OVER_MAX_OK = {'script-consonants-all'}
 
 
@@ -73,6 +74,9 @@ def audit(decks):
         # A topic of phrases (Small Talk, Sentence Patterns…), left out of Vocabulary (2026-11-14): true or absent.
         if 'phrases' in dk and dk['phrases'] is not True:
             errors['topic "phrases" not true (leave it out for words)'].append(dk['name'])
+        # Where a topic's taught: it's that section's data, in no list of topics (2026-12-16, app.js SECTION_LINKS).
+        if 'section' in dk and dk['section'] not in SECTION_LINKS:
+            errors['topic "section" not a place in SECTION_LINKS'].append(f"{dk['name']}: {dk['section']}")
         # Left out of Vocabulary's Phrases from your words (2026-11-28): a drill's fill-ins (6 am, two
         # hours, this book). `suggest: false` on a phrase topic or card; `true` on a card brings one back.
         if 'suggest' in dk and (dk['suggest'] is not False or not dk.get('phrases')):

@@ -1481,6 +1481,7 @@
     },
     {
       "id": "script-consonants-all",
+      "section": "alphabet:consonants",
       "category": "Thai Script",
       "group": "Consonants",
       "name": "Alphabet in Order",
@@ -1537,6 +1538,7 @@
     },
     {
       "id": "script-mid",
+      "section": "tones:learn",
       "category": "Thai Script",
       "group": "Consonants",
       "name": "Mid Class",
@@ -1558,6 +1560,7 @@
     },
     {
       "id": "script-high",
+      "section": "tones:learn",
       "category": "Thai Script",
       "group": "Consonants",
       "name": "High Class",
@@ -1581,6 +1584,7 @@
     },
     {
       "id": "script-low-paired",
+      "section": "tones:learn",
       "category": "Thai Script",
       "group": "Consonants",
       "name": "Low Class — Paired",
@@ -1610,6 +1614,7 @@
     },
     {
       "id": "script-low-sonorant",
+      "section": "tones:learn",
       "category": "Thai Script",
       "group": "Consonants",
       "name": "Low Class — Sonorants",
@@ -1694,6 +1699,7 @@
     },
     {
       "id": "script-lookalikes",
+      "section": "alphabet:consonants",
       "category": "Thai Script",
       "group": "Consonants",
       "name": "Look-alike Letters",
@@ -1723,6 +1729,7 @@
     },
     {
       "id": "script-vowels",
+      "section": "alphabet:vowels",
       "category": "Thai Script",
       "group": "Vowels",
       "name": "Short & Long Vowels",
@@ -1752,6 +1759,7 @@
     },
     {
       "id": "script-diphthongs",
+      "section": "alphabet:vowels",
       "category": "Thai Script",
       "group": "Vowels",
       "name": "Diphthongs & Special Vowels",
@@ -1822,11 +1830,12 @@
     },
     {
       "id": "script-vowel-names",
+      "section": "alphabet:symbols",
       "category": "Thai Script",
       "group": "Vowels",
       "name": "Vowel Symbol Names",
       "description": "The names of the vowel marks, which Thais use when spelling a word out loud.",
-      "about": "Thai schools teach 21 vowel forms (รูปสระ) and 32 vowel sounds: most vowels are built from several marks, each with its own name. เอีย is ไม้หน้า, พินทุ์อิ, ฝนทอง and ตัวยอ; แ is two ไม้หน้า. The other four forms are ฤ ฤๅ ฦ ฦๅ (see Diphthongs & Special Vowels).\n\nSpelling a word aloud, Thais call most vowels by their sound (สระอา, สระอี), and use a mark's name where the sound alone wouldn't tell you the spelling: ไม้หันอากาศ, ไม้ไต่คู้, and ไม้ม้วน or ไม้มลาย to tell ใ from ไ.",
+      "about": "Thai schools teach 21 vowel forms (รูปสระ) and 32 vowel sounds: most vowels are built from several marks, each with its own name. เอีย is ไม้หน้า, พินทุ์อิ, ฝนทอง and ตัวยอ; แ is two ไม้หน้า. The other four forms are ฤ ฤๅ ฦ ฦๅ (see Alphabet, Vowels).\n\nSpelling a word aloud, Thais call most vowels by their sound (สระอา, สระอี), and use a mark's name where the sound alone wouldn't tell you the spelling: ไม้หันอากาศ, ไม้ไต่คู้, and ไม้ม้วน or ไม้มลาย to tell ใ from ไ.",
       "board": {"hint": "Tap a mark to hear its name: written before the consonant, after, above, below, and the three letters that double as vowels.", "letters": true, "groups": [["เ◌", "ใ◌", "ไ◌", "โ◌"], ["◌ะ", "◌า"], ["◌ิ", "◌ี", "◌ื"], ["◌ั", "◌็", "◌ํ"], ["◌ุ", "◌ู"], ["อ", "ย", "ว"]]},
       "cards": [
         { "thai": "เ◌", "translit": "mái nâa", "english": "e and ee, and the start of many vowels", "note": "ไม้หน้า, \"front stroke\": สระเอ (เท), and the start of เอาะ เออ เอีย เอือ เอา. แ is two ไม้หน้า.", "say": "ไม้หน้า" },
@@ -1947,6 +1956,7 @@
     },
     {
       "id": "script-leading",
+      "section": "tones:learn",
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Leading ห & อ",
@@ -1983,6 +1993,7 @@
     },
     {
       "id": "script-tone-chants",
+      "section": "tones:learn",
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Tone Chants",
@@ -2381,6 +2392,7 @@
     },
     {
       "id": "script-tone-pairs-common",
+      "section": "tones:listen",
       "category": "Thai Script",
       "group": "Tone Pairs",
       "name": "Tone Pairs: Five Tones & Common Words",
@@ -2410,6 +2422,7 @@
     },
     {
       "id": "script-tone-pairs-body-family",
+      "section": "tones:listen",
       "category": "Thai Script",
       "group": "Tone Pairs",
       "name": "Tone Pairs: Body, Family & Animals",
@@ -2438,6 +2451,7 @@
     },
     {
       "id": "script-tone-pairs-everyday",
+      "section": "tones:listen",
       "category": "Thai Script",
       "group": "Tone Pairs",
       "name": "Tone Pairs: Everyday Words",
@@ -2465,6 +2479,7 @@
     },
     {
       "id": "script-tone-pairs-numbers",
+      "section": "tones:listen",
       "category": "Thai Script",
       "group": "Tone Pairs",
       "name": "Tone Pairs: Numbers, Directions & Particles",
@@ -2493,6 +2508,7 @@
     },
     {
       "id": "script-tone-pairs-body-home",
+      "section": "tones:listen",
       "category": "Thai Script",
       "group": "Tone Pairs",
       "name": "Tone Pairs: Body, Home & Nature",
@@ -2521,6 +2537,7 @@
     },
     {
       "id": "script-tone-pairs-buying-selling",
+      "section": "tones:listen",
       "category": "Thai Script",
       "group": "Tone Pairs",
       "name": "Tone Pairs: Buying, Selling & More",
@@ -80819,7 +80836,8 @@
         { "thai": "เผยแพร่", "translit": "phə̌əi-phrɛ̂ɛ", "english": "to publish, spread (information)" },
         { "thai": "ประพันธ์", "translit": "prà-phan", "english": "to compose, write (poems, songs, novels)" },
         { "thai": "นาม", "translit": "naam", "english": "name (formal); noun", "note": "ในนามของบริษัท = on behalf of the company." },
-        { "thai": "ยาน", "translit": "yaan", "english": "craft, vehicle (formal)", "note": "ยานอวกาศ = spacecraft." }
+        { "thai": "ยาน", "translit": "yaan", "english": "craft, vehicle (formal)", "note": "ยานอวกาศ = spacecraft." },
+        { "thai": "สื่อ", "translit": "sʉ̀ʉ", "english": "media", "note": "Low tone. Compare ซื้อ (high) to buy, ซื่อ (falling) straightforward." }
       ]
     },
     {
@@ -81346,7 +81364,8 @@
         { "thai": "หลากหลาย", "translit": "làak-lǎai", "english": "varied, diverse" },
         { "thai": "ดั้งเดิม", "translit": "dâng-dəəm", "english": "original, traditional" },
         { "thai": "ยาวนาน", "translit": "yaao-naan", "english": "long-lasting, lengthy (in time)" },
-        { "thai": "ลึกซึ้ง", "translit": "lʉ́k-sʉ́ng", "english": "deep, profound" }
+        { "thai": "ลึกซึ้ง", "translit": "lʉ́k-sʉ́ng", "english": "deep, profound" },
+        { "thai": "ไว", "translit": "wai", "english": "quick / fast", "note": "Mid tone. Compare ไหว (rising) able to cope, ไหว้ (falling) to wai." }
       ]
     },
     {
@@ -81416,7 +81435,8 @@
         { "thai": "แสงแดด", "translit": "sɛ̌ɛng-dɛ̀ɛt", "english": "sunlight, sunshine" },
         { "thai": "เงา", "translit": "ngao", "english": "shadow; reflection; shiny" },
         { "thai": "รู", "translit": "ruu", "english": "hole (a small opening)" },
-        { "thai": "หลุม", "translit": "lǔm", "english": "hole in the ground, pit" }
+        { "thai": "หลุม", "translit": "lǔm", "english": "hole in the ground, pit" },
+        { "thai": "ตม", "translit": "tom", "english": "mud / mire", "note": "Mid tone. Compare ต้ม (falling) to boil." }
       ]
     },
     {
@@ -81473,7 +81493,8 @@
         { "thai": "จีบ", "translit": "jìip", "english": "to hit on / court" },
         { "thai": "สายเปย์", "translit": "sǎai-pee", "english": "big spender on others (from \"pay\")" },
         { "thai": "ป้ายยา", "translit": "pâai-yaa", "english": "to get someone hooked on buying (lit. apply medicine)" },
-        { "thai": "เสี่ยว", "translit": "sìao", "english": "cheesy, uncool (Bangkok slang)" }
+        { "thai": "เสี่ยว", "translit": "sìao", "english": "cheesy, uncool (Bangkok slang)" },
+        { "thai": "ซี้", "translit": "síi", "english": "best mate / close friend", "note": "High tone. Compare สี (rising) colour, สี่ (low) four. Casual." }
       ]
     },
     {
@@ -82632,7 +82653,8 @@
         { "thai": "ดุ", "translit": "dù", "english": "stern / to scold" },
         { "thai": "กล้า", "translit": "glâa", "english": "to dare / brave" },
         { "thai": "เกเร", "translit": "gee-ree", "english": "naughty / delinquent" },
-        { "thai": "เข้มแข็ง", "translit": "khêm-khɛ̌ng", "english": "strong / resilient" }
+        { "thai": "เข้มแข็ง", "translit": "khêm-khɛ̌ng", "english": "strong / resilient" },
+        { "thai": "ซื่อ", "translit": "sʉ̂ʉ", "english": "straightforward / naive", "note": "Falling tone. Compare ซื้อ (high) to buy, สื่อ (low) media. ซื่อสัตย์ = honest." }
       ]
     },
     {

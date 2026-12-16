@@ -262,6 +262,7 @@ html { scroll-padding: calc(var(--pinned-h) + 12px) 0 calc(var(--tabbar-h) + env
 
 /* Corner controls shrink so they no longer cover the word (72 px since 2026-10-09, from 48). */
 .card .face { padding: 84px 16px; }
+.card .face:has(> .face-body.pic-beside) { padding-block: 73px; } /* a letter's back in Safari (664): its last line was cut off once the topic button had a row of its own (2026-12-16) */
 .pos-badge { top: 10px; left: 10px; height: 28px; min-width: 56px; padding: 0 10px; font-size: 13px; }
 .speak, .flip-btn, .spell-btn { width: 72px; height: 72px; }
 .flip-btn, .spell-btn { bottom: 10px; }
@@ -303,7 +304,7 @@ html { scroll-padding: calc(var(--pinned-h) + 12px) 0 calc(var(--tabbar-h) + env
 
 /* Type with the keyboard up (html.type-kb, while the box has it: app.js, fitTypeKeyboard): the
    page is the card and the box, down to the keyboard; the rest comes back when it goes. */
-html.type-kb :is(.section-bar, .bar-rest, .tabs) { display: none; }
+html.type-kb :is(.section-bar, .topic-row, .bar-rest, .tabs) { display: none; } /* .topic-row: out of the bar since 2026-12-16, it had stayed */
 html.type-kb body { padding-bottom: 0; }
 html.type-kb .stage { padding-top: 12px; padding-bottom: 12px; }
 html.type-kb .stage[data-order="type"] .type-bar { margin-top: 0; }

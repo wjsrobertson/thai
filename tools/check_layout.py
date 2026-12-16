@@ -248,7 +248,7 @@ def checks(ws, size):
         went = scrolled_by(ws, by=400); time.sleep(0.5)
         line2 = R(ws, '#alpha-hint')
         if went > 0:
-            C(f'Letters ({SET}): the row stays put (pinned) when the page scrolls', same(line, line2, 't'), f"scrolled {went}px, {line['t']:.0f} → {line2 and line2['t']:.0f}")
+            C(f'Letters ({SET}): the row pinned 12 under the page switch when the page scrolls (the set picker over it scrolls away, 2026-12-16)', line2 and near(line2['t'], R(ws, '.section-bar')['b'] + 12, 1.5), f"scrolled {went}px, {line['t']:.0f} → {line2 and line2['t']:.0f}")
         else:
             C(f'Letters ({SET}): the row pinned (the page fits, nothing to scroll)', True, 'skipped')
         js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.3)
@@ -375,7 +375,9 @@ def checks(ws, size):
     tap(ws, '[data-order=practice]', wait=1.0)  # as modes() leaves it, for the checks below
 
     # ---- Card text in proportion (2026-10-16) ----
-    FRONT = """JSON.stringify((() => { const t = document.getElementById('card-thai'), f = t.closest('.face'), cs = getComputedStyle(f), r = t.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    FRONT = """JSON.stringify((() => { const t = document.getElementById('card-thai'), f = t.closest('.face'), cs = getComputedStyle(f), tc = getComputedStyle(t), b = t.getBoundingClientRect(), fr = f.getBoundingClientRect();
+      // Less its own padding: room for tall marks (2026-12-12), taken back by a margin.
+      const r = { left: b.left, right: b.right, width: b.width, top: b.top + parseFloat(tc.paddingTop), bottom: b.bottom - parseFloat(tc.paddingBottom) }; r.height = r.bottom - r.top;
       const room = { l: fr.left + parseFloat(cs.paddingLeft), r: fr.right - parseFloat(cs.paddingRight), t: fr.top + parseFloat(cs.paddingTop), b: fr.bottom - parseFloat(cs.paddingBottom) };
       return { text: t.textContent, px: parseFloat(getComputedStyle(t).fontSize), inside: r.left >= room.l - 1 && r.right <= room.r + 1 && r.top >= room.t - 1 && r.bottom <= room.b + 1,
         fill: Math.max(r.width / (room.r - room.l), r.height / (room.b - room.t)) }; })())"""
@@ -409,7 +411,7 @@ def checks(ws, size):
         js(ws, "document.querySelector('#card .flip-btn').click()"); time.sleep(0.8)
 
     # ---- Tile boards: rows centred, tiles one width (2026-10-13) ----
-    for deck in ('script-vowels', 'script-final-families', 'script-tone-pairs-common'):
+    for deck in ('script-final-families', 'script-sound-pairs-g-kh', 'script-rhyme'):
         open_page(ws, 'words', studyPage='wordlist', currentDeckId=deck)
         t = json.loads(js(ws, """JSON.stringify((() => { const box = document.querySelector('#wordlist-section .letter-groups'); if (!box) return null; const cs = getComputedStyle(box), br = box.getBoundingClientRect();
           const l = br.left + parseFloat(cs.paddingLeft), r = br.right - parseFloat(cs.paddingRight);

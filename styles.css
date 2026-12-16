@@ -674,6 +674,8 @@ html.modal-open body {
   text-overflow: ellipsis;
   margin-top: 2px;
 }
+.deck-row.section-row { grid-template-columns: 1fr auto; } /* a section in place of topics it took over (2026-12-16) */
+.section-row-go { color: var(--accent); font-size: calc(22px * var(--fs, 1)); line-height: 1; }
 .deck-row-desc:empty { display: none; } /* a list's row: its name alone (2026-11-27) */
 .deck-row-bar {
   height: 6px;
@@ -2844,6 +2846,19 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .lesson-odd { display: grid; grid-template-columns: var(--w, calc(132px * var(--fs, 1))) minmax(0, 1fr); align-items: center; gap: 6px 12px; margin-top: 10px; }
 .lesson-odd-why { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 /* On to the part of Tones that drills the section. */
+/* A line to learn by heart (Tones' school chants): its Thai, how it's said, what it says. */
+.lesson-line { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--control-border); border-radius: 12px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lesson-line > span { display: block; }
+.lesson-line-th { font-size: calc(19px * var(--fs, 1)); line-height: 1.5; }
+.lesson-line-tr { color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-style: italic; line-height: 1.4; }
+.lesson-line-en { color: var(--muted); font-size: calc(15px * var(--fs, 1)); line-height: 1.4; }
+/* The classes' stories in Tones' Learn, shut till asked for. */
+.lesson-more { margin-top: 14px; }
+.lesson-more > summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-size: calc(16px * var(--fs, 1)); cursor: pointer; list-style: none; }
+.lesson-more > summary::-webkit-details-marker { display: none; }
+.lesson-more > summary::after { content: '▾'; margin-left: 8px; }
+.lesson-more[open] > summary::after { content: '▴'; }
+.lesson-more-head { display: block; margin: 14px 0 4px; }
 .lesson-practise-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .lesson-practise { min-height: 44px; padding: 8px 14px; border-radius: 12px; color: var(--accent); border-color: var(--accent); font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
 .tones-learn .tone-chart { margin-bottom: 12px; }

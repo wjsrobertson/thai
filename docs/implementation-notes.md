@@ -12719,3 +12719,45 @@ happy to see what you do here".
 The user: "let's change Time seciton back to have Learn | Explore | Quiz as main submenu and 'Time | Date' as second level
 submenu". So Time's top row is as every other section's; Time | Date is the boxed row (`.sub-switch`), names only on a
 phone. Both stay pinned. On a wider screen they're side by side, Learn | Explore | Quiz first.
+
+## Topics the sections took over (2026-12-16)
+
+The user: "Some topics had interactive introductions ... These are now redundant with the app sections". Seventeen Thai
+Script topics (those with tiles to tap) left the topic lists; "remove those 14 and add the links", then Tone Chants "make
+it a bit in Tones → Learn", Vowel Symbol Names "add it to alphabet symbols", Look-alike Letters "just drop this".
+
+- **`section` in decks.json** (`tones:learn`, `alphabet:vowels`…; app.js `SECTION_LINKS`): the topic is that section's
+  data and in no list of topics (`listedTopic`). It's not deleted: the Alphabet's sets, Tones' pairs (Listen, Speak), the
+  letters' look-alikes and saved answers read it, and no card key changed. Categories', groups' and Vocabulary's "All"
+  leave it out; a saved choice of one falls back to the first topic (startScopes).
+- **Links:** Thai Script in the Words picker starts with Alphabet › and Tones ›; a search for an old topic's name
+  ("mid class", "tone pairs") gives the part that has it now. A card only in such a topic is found under its section.
+- **Tones → Learn:** Step 1 ends with the classes' memory stories and school rhymes (the topics' `about`), shut till
+  tapped. A new section, The school chants: each chant a row of syllables, and the lines learned by heart.
+- **Alphabet → Symbols:** the vowel marks with the names used in spelling aloud, after the tone marks (25 cards, 10 till
+  then; ◌็ and ◌ั keep theirs). Write leaves them out: Vowels has them.
+- **Words moved,** so they're still in a topic: สื่อ (Media & Technology), ซื่อ (Personality: Traits), ซี้ (Everyday
+  Slang: People & Antics), ไว (Clear, Different & Complex), ตม (Earth, Fire & Light).
+- **Search in the picker** listed the Alphabet's and Tones' own cards as a nameless "Reading:"; they're left out.
+
+### Still to move into a section (the user: "maintain a list - I think they should all be in sections / Learn really")
+
+Take a topic off this list when it moves.
+
+| Topic | Where it could go |
+|---|---|
+| Final Sound Families, Final Consonant Sounds | Alphabet, a Learn page (or Tones → Learn, Step 3) |
+| English Loan Endings | with the final sounds |
+| Sound Pairs (3) | a Sound Pairs page, Listen's way, in Tones or Alphabet |
+| Homophones & Homographs | a spelling Learn page |
+| Rhyme & Alliteration | a spelling Learn page |
+
+Plain text topics that overlap Tones and Alphabet, not yet compared in detail: The Five Tones, Tone Marks & Symbols, Live &
+Dead Syllables, Tone Rules, Read the Tone, Vowels Before a Final.
+
+### The layout check (2026-12-16)
+
+Eight failures at 390 wide, there before the day's menu change too. Two were real, from the topic button's own row: it
+stayed over Type with the keyboard up (now hidden, `.topic-row`), and a letter's back lost its last line at 664 (73 px of
+padding, not 84, with the picture beside the words). The rest were the check: the card text's own padding counted as text
+(since 12-12), and the Alphabet's line expected where it was before the set picker had a row over it.
