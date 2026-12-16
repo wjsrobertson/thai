@@ -12541,3 +12541,5 @@ All in grammar.js, in the shape of the first two, and no page code. Nothing is r
   ที่ before a number. Mix-up: นี่, นี้.
 - **Where and when** (`where`): ที่, ใน, บน, ใต้, หน้า, หลัง, ข้าง and ข้างบน; จาก, ถึง, ตอน, ตั้งแต่, กับ. Mix-up: ตั้งแต่,
   จาก.
+- **Verbs in a row** (`chain`): ไป and มา before a verb (go and do) and after it (which way); พา, เอา; up,
+  down; ไว้, เสร็จ; trying and not managing (หาไม่เจอ); ดู; … ไป … ไป. Mix-up: เอาไป, เอามา.
