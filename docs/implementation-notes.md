@@ -12965,3 +12965,17 @@ mid etc or vice versa, that is fine I think", with "no new GUI features and no '
 - **Measured:** `SPEAK_SETS=lotus,ccost SPEAK_TRACKER=pyin node tools/speak_net_check.mjs`, its last part: right ones marked wrong, and mistakes
   caught, now and before, for the five and for the pairs. The cost is real: between high and rising about a third of mistakes pass.
 - Headless: learnthai-shots-out/sp_judge.py (clips as the microphone, two pitched voices; `SAY=high … mic low` says another tone than the word's).
+
+## The two menus: one shade, and less room under the tab bar (2026-12-16)
+
+The user: "bottom menu (main menu) - does it have too much bottom padding? 2. Top menu (submenu) - should it have the same background
+shading as main menu?", then yes to both changes proposed.
+
+- **Under the tabs** (`--foot`, mobile.css): the home indicator's strip less 12, so 22 of iOS's 34. The labels ended 39 over the
+  screen's foot, and now 27; the indicator takes about 13. The bar is 78 tall, not 90, and every page has 12 more. In Safari with
+  its toolbar there's no strip, and nothing changes. Whatever sits on the tab bar (toasts, dialogs, the letter panel) uses `--foot`
+  too. The setup's buttons keep the whole strip, as the tab bar isn't there.
+- **The page switch is `--panel`,** as the tab bar, on a phone. Only the switch: the Dictionary's search and Time | Date, pinned under it,
+  keep the page's colour. E-ink is the same (both white). Wider screens unchanged.
+- Headless (bars_probe.py, with a 34 px strip emulated): Words, Alphabet, Dictionary, Numbers, Time and Cards at 390 × 844 Light, 390 × 664
+  Dark and 1280 × 800. **To check on the iPhone:** the status bar's area in Safari takes the switch's shade, and the top doesn't fade.

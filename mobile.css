@@ -35,6 +35,10 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 body { padding-top: env(safe-area-inset-top, 0px); }
 
 :root { --tabbar-h: 56px; } /* without the home-indicator strip */
+/* The room under the tabs for the home indicator: iOS's strip (34) less 12 (2026-12-16, the user: "does it have too
+   much bottom padding?"): the labels ended 39 over the screen's foot, and the indicator takes about 13. 0 where there's
+   no strip (Safari with its toolbar). Anything that sits on the tab bar uses this, not the inset. */
+:root { --foot: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px)); }
 :root { --pinned-h: 54px; } /* the pinned page switch: 53 + its line (4 + 57 + its line for a day; 76 while it was boxed, till 2026-12-16) */
 .tabs {
   position: fixed;
@@ -44,7 +48,7 @@ body { padding-top: env(safe-area-inset-top, 0px); }
   display: grid;
   grid-template-columns: repeat(5, minmax(max-content, 1fr)); /* even, but Classifiers or Dictionary has its width (Settings → Menu) */
   gap: 0;
-  padding: 4px max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
+  padding: 4px max(4px, env(safe-area-inset-right, 0px)) var(--foot) max(4px, env(safe-area-inset-left, 0px));
   background: var(--panel);
   border: 0;
   border-top: 1px solid var(--border);
@@ -87,16 +91,16 @@ html, body { min-height: 100dvh; }
    1.0.452: "Vocabulary page still has the fade. main page." */
 body:has(.stage[data-view="vocab"] .vocab-home:not([hidden])) { min-height: calc(100dvh + 1px); }
 /* Room under the page for the bar, and the toasts above it. */
-body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
-.toast { bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom, 0px)); }
-.update-bar { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom, 0px)); }
+body { padding-bottom: calc(var(--tabbar-h) + var(--foot)); }
+.toast { bottom: calc(var(--tabbar-h) + 16px + var(--foot)); }
+.update-bar { bottom: calc(var(--tabbar-h) + 12px + var(--foot)); }
 /* The new-version bar the page's width, in its gutters (2026-10-19), and a toast above it: the bar's
    12 over the tab bar, its height (--update-h, measured by showUpdateBar since 2026-12-07), and 12. */
 .update-bar { left: 12px; right: 12px; width: auto; }
-.update-bar:not([hidden]) ~ .toast { bottom: calc(var(--tabbar-h) + 24px + var(--update-h, 64px) + env(safe-area-inset-bottom, 0px)); }
+.update-bar:not([hidden]) ~ .toast { bottom: calc(var(--tabbar-h) + 24px + var(--update-h, 64px) + var(--foot)); }
 /* Over No and Yes (or Add) it took the next tap: a word's bookmark on a run's card, Select into's
    Change (2026-11-30). Above them while a run or One by one shows: their 18 or 16 under, 56, and 16. */
-html:has(#vocab-run:not([hidden]), #phrase-sort:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + 92px + env(safe-area-inset-bottom, 0px)); }
+html:has(#vocab-run:not([hidden]), #phrase-sort:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + 92px + var(--foot)); }
 /* A field's keyboard up (html.kb: app.js, syncKeyboardUp): the bar goes, as an app's does under its
    keyboard, and what kept clear of it reaches the foot. iOS leaves the bar at the foot of the page's
    full height, so results scrolled with the keyboard up showed it halfway up the screen (the
@@ -158,7 +162,9 @@ html.kb .tabs { display: none; }
 :is(.section-bar, .dict-top, .time-top) { padding-top: 0; }
 :is(.section-bar, .time-top) { padding-bottom: 0; }
 .section-bar { display: flex; margin-bottom: 12px; }
-.stage .segmented.page-switch { flex: 1 1 auto; max-width: none; gap: 0; margin: 0 -12px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+/* Shaded as the tab bar (2026-12-16, the user: "should it have the same background shading as main menu?"): the switch
+   itself, so what's pinned under it (the Dictionary's search, Time | Date) keeps the page's colour. */
+.stage .segmented.page-switch { flex: 1 1 auto; max-width: none; gap: 0; margin: 0 -12px; padding: 0 4px; background: var(--panel); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
 .stage .page-switch .seg-btn { flex: 1 1 0; min-width: 0; gap: 3px; height: 53px; padding: 0 4px; white-space: nowrap; }
 .page-switch .seg-btn[aria-checked="true"] { background: none; font-weight: inherit; }
 .page-switch .seg-icon.seg-icon { width: 24px; height: 24px; }
@@ -185,6 +191,9 @@ body { background: var(--bg); }
    1.0.450: the top of the row faded at rest). iOS 26 fades what's at the top of the screen unless it's
    a solid fixed or sticky bar; see .top-strip below. */
 :is(.section-bar, .dict-top, .time-top, .vocab-top) { background: var(--bg); }
+/* The row too where the switch is all it holds (2026-12-16): iOS colours the status bar's area from the pinned bar, and
+   which box it reads the colour from isn't documented. */
+:is(.section-bar, .time-top:not(:has(.sub-switch))) { background: var(--panel); }
 html.scrolled :is(.dict-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
 /* A strip of the page's colour across the very top, under the pinned rows (2026-12-01, the user's
    report of a black fade there). iOS 26 fades the top of the page under the status bar unless a solid
@@ -213,9 +222,9 @@ html.scrolled :is(.dict-top, .vocab-top) { box-shadow: 0 1px 0 var(--border); }
 /* The letter last tapped, a sheet over the tab bar (2026-12-16, the user's yes to "a larger panel at the bottom, just
    above the main menu"): fixed, so it's always in one place; the page's foot makes room for it, so the last tiles
    scroll clear, and a toast goes over it. */
-.alpha-panel { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); max-height: 50vh; margin: 0; overflow-y: auto; overscroll-behavior: contain; border-width: 1px 0 0; border-radius: 16px 16px 0 0; }
+.alpha-panel { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + var(--foot)); max-height: 50vh; margin: 0; overflow-y: auto; overscroll-behavior: contain; border-width: 1px 0 0; border-radius: 16px 16px 0 0; }
 .alphabet:has(> .alpha-panel:not([hidden])) { padding-bottom: var(--alpha-panel-h, 160px); }
-html:has(#alphabet-section:not([hidden]) > .alpha-panel:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + var(--alpha-panel-h, 160px) + 12px + env(safe-area-inset-bottom, 0px)); }
+html:has(#alphabet-section:not([hidden]) > .alpha-panel:not([hidden])) .toast { bottom: calc(var(--tabbar-h) + var(--alpha-panel-h, 160px) + 12px + var(--foot)); }
 /* Add words' "Adding words to … Done" pinned the same way, over Add all and Read all (2026-10-20, the
    user's call: it scrolled away). It takes the gutters, so nothing shows beside it; scrolling to a
    row (Read all) keeps it clear of it too. */
@@ -231,7 +240,7 @@ html:has(.stage[data-view="wordlist"] .adding-pin:not([hidden])) { scroll-paddin
 .bar-rest { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .bar-rest > * { margin-bottom: 12px; } /* under a row, none when they're all hidden */
 .tone-deck-button { width: 100%; height: 48px; margin-right: 0; padding: 0 14px; } /* Tones' Cards: its deck, a row of its own */
-html { scroll-padding: calc(var(--pinned-h) + 12px) 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 8px); }
+html { scroll-padding: calc(var(--pinned-h) + 12px) 0 calc(var(--tabbar-h) + var(--foot) + 8px); }
 
 /* ---------- flashcard: full-width card, answer pills, then prev/next under the thumb ---------- */
 .card-wrap {
@@ -417,7 +426,7 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
    Settings is lit in place of the page's tab, and another tab leaves it, so no ✕, and no Settings
    heading either (the user's call: the lit tab says it), so the search is at the top. It's still
    the modal underneath (openSettings), and a dialog on wider screens. */
-#settings-modal { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+#settings-modal { bottom: calc(var(--tabbar-h) + var(--foot)); }
 #settings-modal:not(.in-cat) .modal-head { display: none; }
 /* A section's page (2026-12-03): ‹ and its name where the search was, no ✕ (another tab leaves, as
    from the list), no line under it till the page scrolls under it, as the search. */
@@ -484,7 +493,7 @@ html.settings-open .tab-more { color: var(--accent); }
   top: 0;
   left: 0;
   right: 0;
-  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--tabbar-h) + var(--foot));
   z-index: 105; /* over the Settings page (a .modal, 100) */
   display: flex;
   flex-direction: column;
@@ -534,7 +543,7 @@ html.settings-open .tab-more { color: var(--accent); }
 .modal.word-modal { padding: 0; }
 /* …from under the pinned top row (its foot, --modal-top, set by showWordModal) to the tab bar, so
    neither is covered (the user's call, 2026-10-14); a tap on either closes it. */
-.modal.word-modal { top: var(--modal-top, 0px); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+.modal.word-modal { top: var(--modal-top, 0px); bottom: calc(var(--tabbar-h) + var(--foot)); }
 /* The page is still locked behind it by html's overflow: hidden, but body's `hidden` made body a
    scroll box, and the pinned row then stuck to it, not the screen: scrolled away, it was gone from
    above the dialog. `clip` makes no scroll box. */

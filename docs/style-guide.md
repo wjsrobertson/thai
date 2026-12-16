@@ -25,8 +25,8 @@ The standards it leans on:
   `--page-width` (1000), so moving between pages doesn't shift it (since 2026-11-28, Home's too; Stories
   and Home were 760, Vocabulary and Time 560). Within it the Alphabet's Write keeps to 440.
 - **Safe areas:** the page draws under the notch and home indicator (`viewport-fit=cover`) and keeps
-  clear with `env(safe-area-inset-*)`: the body's sides and top, the tab bar's foot. Anything fixed
-  to the screen's foot sits on `calc(var(--tabbar-h) + env(safe-area-inset-bottom))`.
+  clear with `env(safe-area-inset-*)`: the body's sides and top, the tab bar's foot (`--foot`, the
+  inset less 12). Anything fixed to the screen's foot sits on `calc(var(--tabbar-h) + var(--foot))`.
   ([Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout),
   [WebKit: designing for the notch](https://webkit.org/blog/7929/designing-websites-for-iphone-x/),
   [MDN: env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env))
@@ -51,7 +51,7 @@ In the app (mobile.css "Tap targets at least 44px tall", 2026-10-13):
 - Segmented switches, ghost buttons, the topic button, settings rows and toggles: `min-height: 44px`
   (a switch row is 52 with its border and padding). A boxed switch is a choice within the page; a section's pages
   are the unboxed row at the top (`.page-switch`, 2026-12-16): 24 px icons, 14 px names, the page you're on in the accent. The dialogs' ✕, and the word dialog's ‹: 44 × 44.
-- **‹ ›:** 56 round. **The tab bar:** 56 tall (`--tabbar-h`) plus the home indicator, five tabs of 78.
+- **‹ ›:** 56 round. **The tab bar:** 56 tall (`--tabbar-h`) plus the home indicator's strip less 12 (`--foot`: 22 of iOS's 34), five tabs of 78.
 - Letter tiles: the consonants' 64 wide or more (`minmax(64px, 1fr)`); the vowels' 52 at 390 wide
   (shrunk to fit three pairs to a row, `sizeVowelTiles`).
 - Text in a tap target is 15 px at least, everyday buttons 16 (the same day, the user's call).
@@ -77,7 +77,7 @@ The phone page, top to bottom, at 390 × 664:
 
 | Row | y | Height | Rule |
 |---|---|---|---|
-| The section's page switch (`.page-switch`), in the tab bar's style | 0–54 | 53 + its line | sticky (`--pinned-h`); the Dictionary's search and Time's second switch are pinned under it |
+| The section's page switch (`.page-switch`), in the tab bar's style and shade (`--panel`) | 0–54 | 53 + its line | sticky (`--pinned-h`); the Dictionary's search and Time's second switch are pinned under it |
 | The topic button (`.topic-row`) | 74–122 | 48 | scrolls away |
 | Letter row (Alphabet: Write's letter) | 134–186 | 52 | as Cards' direction row |
 | A list's buttons (Alphabet: Letters; as Words') | 134–178 | 44 | a list's own are two rows |
@@ -85,7 +85,7 @@ The phone page, top to bottom, at 390 × 664:
 | Second switch (Cards' mode; Write's Trace / From memory) | 198–250 | 52 | 12 gaps |
 | The card or the pad | 262–515 | the room left | grows (`sizeCards`, `sizeWritePad`) |
 | ‹ ›; Recognition's answers; Recall's grades | 533–589 | 56 | in the middle of the room under the card: 18 above, 18 below, so the card is one shape in every mode |
-| Tab bar | 608–664 | 56 + safe area | fixed |
+| Tab bar | 608–664 | 56 + `--foot` | fixed |
 
 - **Gutters 12** (the stage's padding), gaps between rows **12**. A pinned row takes the gutters too
   (negative margins), so its background spans the screen.
@@ -101,8 +101,8 @@ The phone page, top to bottom, at 390 × 664:
   (2026-10-18).
 - **Fill, don't float:** on a phone the card and pad grow into the height there is, and the buttons
   stay at the foot, as Cards does; on a short screen they shrink first. No empty bands.
-- **Pinned rows** (`position: sticky`): clear at rest, then the page's colour and a 1 px hairline
-  once the page scrolls (`html.scrolled`), as the tab bar is at the foot. Two pinned rows read as one
+- **Pinned rows** (`position: sticky`): the page switch is the tab bar's shade and hairline, always.
+  What's pinned under it is the page's colour, with a 1 px hairline once the page scrolls (`html.scrolled`). Two pinned rows read as one
   band (one hairline under both). `scroll-padding` keeps a row scrolled to from under them
   ([MDN: position](https://developer.mozilla.org/en-US/docs/Web/CSS/position),
   [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior)).
