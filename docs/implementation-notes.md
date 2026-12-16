@@ -12388,3 +12388,25 @@ tried it: "I think Time | Date should be the top menu and Learn | Explore | Quiz
   neighbours were counted twice round the week's end. Both are fixed.
 - Probes (learnthai-shots-out): date_probe.py (every page, taps, Today, the dialog and Escape, every quiz
   direction), date_fit_probe.py (each page's overflow at a size and text size). No errors.
+
+## Phrases said from parts: one joined clip, without the gaps (2026-12-16)
+
+The user, of Date's Quiz: "there are long gaps between words - is this intentional? sounds very weird
+to me". It wasn't. A phrase said from its parts' clips (a date, and every counted phrase: รถสามคัน,
+`phraseParts`) played each clip whole, one after another. edge-tts pads every clip with about 0.2 s
+of silence before the word and 1.2–1.5 s after, and each new clip took time to load and start. A date
+had some 5 s of silence in it.
+
+- Now `joinedPhraseUrl(text, parts)` makes the phrase one clip. Each part's clip is decoded at 22.05 kHz
+  (`partVoice`) and cut to its voice: from 4% of its peak, less 0.02 s, to where it falls under 1%, plus
+  0.04 s (as `waveformOf` finds them). The voices are joined with 0.06 s of silence between (about 0.13 s
+  between words with their edges) and written as a mono 16-bit WAV (`wavBlob`). That plays through the
+  same player as any clip, so the Thai speed keeps its pitch, and the speakers light as they do for a
+  clip. The parts' voices are kept (a few hundred KB for a page of dates), and the last 40 joined
+  clips as blob URLs.
+- If a part's clip can't be had, the parts play one by one as before, but each only from just before
+  its voice to its `tail` (`playSample`'s new `span`). The speaker stays lit across all the parts (it
+  went dark when the first part's voice ended, for counted phrases too).
+- Measured headless (date_audio_probe.py): วันพุธที่สิบหกธันวาคม is now one play, 2.25 s, its four
+  words in order with short pauses (before: four plays over 4.3 s, plus each clip's tail). A counted
+  phrase (ธนบัตรสองใบ, Classifiers' Quiz) is one joined play too.

@@ -12952,8 +12952,8 @@ function speedFor(lang) {
 }
 
 // Resolves true once the sample has played (or been stopped), false if it couldn't load. Muted, at
-// once, without touching the player.
-function playSample(url, speed) {
+// once, without touching the player. `span` ({ from, to }, seconds): just that stretch of the clip.
+function playSample(url, speed, span = null) {
   if (isMuted()) return Promise.resolve(true);
   if (finishSample) finishSample(true);
   return new Promise((resolve) => {
@@ -12980,6 +12980,21 @@ function playSample(url, speed) {
     sampleAudio.defaultPlaybackRate = speed;
     sampleAudio.src = cachedSampleUrl(url);
     sampleAudio.playbackRate = speed;
+    if (span) {
+      // From the voice's start (set again once the clip's length is known: a seek before can be dropped),
+      // and stopped at its end, watched each frame (timeupdate comes only every quarter second or so).
+      const seek = () => { if (finishSample === finish && sampleAudio.currentTime < span.from) sampleAudio.currentTime = span.from; };
+      seek();
+      sampleAudio.addEventListener('loadedmetadata', seek, { once: true });
+      const watch = () => {
+        if (finishSample !== finish) return;
+        if (sampleAudio.currentTime >= span.to) {
+          sampleAudio.pause();
+          finish(true);
+        } else requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+    }
     // NotAllowedError = autoplay blocked before any user gesture; TTS would be blocked too.
     sampleAudio.play().catch((e) => finish(e.name === 'NotAllowedError'));
   });
@@ -13020,10 +13035,22 @@ async function speakAndWait(text, lang, scale = 1) {
     const parts = lang === 'th' && !url && phraseParts.get(text);
     if (parts) {
       const run = partsRun;
+      // One clip made of the parts' voices (joinedPhraseUrl; 2026-12-16, the user, of Date's Quiz: "there
+      // are long gaps between words… sounds very weird"). Played one after another, each clip's padding
+      // (about 0.2 s before the word, 1.2–1.5 s after) and each start's loading came between them.
+      const joined = await joinedPhraseUrl(text, parts);
+      if (run !== partsRun || seq !== speakSeq) return;
+      if (joined && await playSample(joined, speedFor('th') * scale)) return;
+      // Failing that (a part's clip not to be had), each part just its voice: from 0.03 s before it (its
+      // waveform: waveformOf) to its `tail` (a soft ending, and 0.12 s).
       for (const part of parts) {
         if (run !== partsRun || seq !== speakSeq) return;
         const u = sampleUrl(part, 'th');
-        if (!(u && await playSample(u, speedFor('th') * scale))) await ttsAndWait(sayText.get(part) ?? part, 'th');
+        const wave = u && await waveformOf(u);
+        if (run !== partsRun || seq !== speakSeq) return;
+        const span = wave ? { from: Math.max(0, wave.start - 0.03), to: wave.tail } : null;
+        if (speechOver) { speechOver = false; markSpeakers(); } // lit for the whole phrase: a part's voice ending isn't the phrase's
+        if (!(u && await playSample(u, speedFor('th') * scale, span))) await ttsAndWait(sayText.get(part) ?? part, 'th');
       }
       return;
     }
@@ -13090,6 +13117,75 @@ function speakerPress(btn, thai) {
   }
   if (state.reading.active) stopReadAloud();
   else stopAudio();
+}
+
+// A phrase said from its parts (phraseParts) as one clip (2026-12-16): each part's voice cut from its
+// clip, PHRASE_GAP of silence between them, written as a WAV and played by the same player (so the
+// Thai speed keeps the pitch). Parts decoded at 22.05 kHz, kept as just their voice (a few hundred KB
+// for a page of them); the joined clips, the last 40, as blob URLs.
+const PHRASE_RATE = 22050;
+const PHRASE_GAP = 0.06; // with the voices' own edges, about 0.13 s between words
+const partVoices = new Map(); // a part's clip's URL -> Promise of its voice (Float32Array), or null
+const joinedPhrases = new Map(); // a phrase -> Promise of its joined clip's blob URL, or null
+function partVoice(url) {
+  if (!partVoices.has(url)) {
+    partVoices.set(url, (async () => {
+      const res = await fetch(sampleCache.get(url) || url);
+      if (!res.ok) return null;
+      const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const buf = await res.arrayBuffer();
+      const audio = await new Promise((resolve, reject) => new Ctx(1, 1, PHRASE_RATE).decodeAudioData(buf, resolve, reject));
+      const data = audio.getChannelData(0);
+      let max = 0;
+      for (let i = 0; i < data.length; i++) max = Math.max(max, Math.abs(data[i]));
+      if (!max) return null;
+      // As waveformOf: the voice from 4% of the peak, its end at a gentler 1% (a soft ending), a little either side.
+      let a = 0;
+      while (a < data.length && Math.abs(data[a]) < max * 0.04) a++;
+      let z = data.length - 1;
+      while (z > a && Math.abs(data[z]) < max * 0.01) z--;
+      return data.slice(Math.max(0, a - Math.round(0.02 * PHRASE_RATE)), Math.min(data.length, z + Math.round(0.04 * PHRASE_RATE)));
+    })().catch(() => null).then((v) => {
+      if (!v) partVoices.delete(url); // tried again next time (offline, say)
+      return v;
+    }));
+  }
+  return partVoices.get(url);
+}
+function joinedPhraseUrl(text, parts) {
+  if (!joinedPhrases.has(text)) {
+    joinedPhrases.set(text, (async () => {
+      const urls = parts.filter(Boolean).map((p) => sampleUrl(p, 'th')); // a counted phrase's middle can be empty
+      if (urls.some((u) => !u)) return null;
+      const voices = await Promise.all(urls.map(partVoice));
+      if (voices.some((v) => !v)) return null;
+      const gap = Math.round(PHRASE_GAP * PHRASE_RATE);
+      const pcm = new Float32Array(voices.reduce((n, v) => n + v.length, 0) + gap * (voices.length - 1));
+      let at = 0;
+      voices.forEach((v) => { pcm.set(v, at); at += v.length + gap; });
+      return URL.createObjectURL(wavBlob(pcm, PHRASE_RATE));
+    })().catch(() => null).then((url) => {
+      if (!url) joinedPhrases.delete(text);
+      while (joinedPhrases.size > 40) { // the oldest goes
+        const [old, made] = joinedPhrases.entries().next().value;
+        joinedPhrases.delete(old);
+        made.then((u) => u && URL.revokeObjectURL(u));
+      }
+      return url;
+    }));
+  }
+  return joinedPhrases.get(text);
+}
+// Mono 16-bit PCM WAV.
+function wavBlob(pcm, rate) {
+  const out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const str = (at, t) => [...t].forEach((ch, i) => out.setUint8(at + i, ch.charCodeAt(0)));
+  str(0, 'RIFF'); out.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVE');
+  str(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  str(36, 'data'); out.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  return new Blob([out], { type: 'audio/wav' });
 }
 
 // The Thai being said now (speakAndWait), or null.
