@@ -84,8 +84,10 @@ def card_words():
 # เจมส์, แฮงค์ Hank for "hungover", แนน, โบลท์, นาตาชา, นิวตัน Newton for the unit, ซอ Seo for the fiddle, หลา),
 # and เอกซ์, the letter x; and a word whose count is a mis-split or a spelling of another (มานะ from มา|นะ,
 # การพา, ใจ๋ in เข้าใจ๋, เมือ, ไคร, ไตร- in ไตรภาค), ชาร์ป (Sharp, for "sharp ♯") and ฮู้ (woo-hoo, for Northern "to know").
+# 2026-12-17: โบ (Bo, for "ribbon") and ซับ (the subtitles' own credits, ซับไทยโดย, for "to blot").
 NOT_THE_WORD = {'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์',
-                'มานะ', 'การพา', 'ใจ๋', 'เมือ', 'ไคร', 'ไตร', 'ชาร์ป', 'ฮู้'}
+                'มานะ', 'การพา', 'ใจ๋', 'เมือ', 'ไคร', 'ไตร', 'ชาร์ป', 'ฮู้',
+                'โบ', 'ซับ'}
 
 
 def main():

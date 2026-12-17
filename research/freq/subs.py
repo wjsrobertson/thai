@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 SLANG = HERE.parent / 'slang' / 'lexicon.json'
-DECKS = Path('/home/will/Development/code/learnthai/data/decks.json')
+DECKS = HERE.parents[1] / 'data' / 'decks.json'  # this checkout's own (it named the main one's, wrong in a worktree)
 MIN_COUNT = 1          # entries are phrases, so many genuine ones occur once
 MAX_WORD = 20          # longest dictionary word considered, in code points
 CARDS = '--cards' in sys.argv
@@ -71,8 +71,12 @@ NAME_SYLLABLES = {
     'วาน', 'เลน', 'ชู', 'ติ', 'ไซ', 'โท', 'ดี้', 'ปี้', 'รา', 'เซ', 'ริน', 'เมน', 'เรียว', 'ชาน', 'เคียว', 'ฟา',
     'นานา', 'เดน', 'ชี', 'นากา', 'ซอ', 'แคน', 'เคส', 'รัน', 'ซอล', 'ไพ', 'เอม', 'ฮอด', 'คีย์', 'มอ', 'ยอก',
     'ตู', 'ซึง', 'พอร์ต', 'พู', 'กุ๊ก', 'แกน', 'ฮัว', 'ลิด', 'เหม็ด', 'เร',
+    'ตัน', 'บาร์',  # วอชิงตัน, มิลตัน; บาร์บาร่า, บาร์ท (2026-12-17, carded as "ton" and "bar")
 }
 NOT_NAMES = {'เอ้ย', 'ชิบ', 'ฉิบ', 'ฮ่า', 'ฮึ', 'มัย', 'หละ', 'แห', 'ใม', 'เปน', 'ใช'}
+# Card words that are nearly always two words in speech, so not kept whole (2026-12-17): ขอบคุณ|ที่|มา (thanks for
+# coming) isn't ที่มา (source), nor is ไม่|ว่า|ที่|ไหน ว่าที่ (-to-be). Kept whole, ที่มา came 614th.
+TWO_WORDS = {'ที่มา', 'ว่าที่'}
 DRAWN_OUT = re.compile(r'^(.)\1+$')
 
 WORD_START = re.compile('[\u0e01-\u0e2e\u0e40-\u0e44]')  # consonant or leading vowel เ แ โ ใ ไ
@@ -195,7 +199,7 @@ def build():
     UNK = math.log(0.01 / total_w)  # per character: far less likely than any dictionary word
     cache = {}
     if CARDS:
-        cards = {w for w in card_words() if len(w) <= MAX_WORD and not NOT_THAI_WORD.search(w) and WORD_START.match(w)}
+        cards = {w for w in card_words() - TWO_WORDS if len(w) <= MAX_WORD and not NOT_THAI_WORD.search(w) and WORD_START.match(w)}
         # Only where its letters would split otherwise, shortest first, so a compound is scored over its
         # parts as they end up. (Raising every card, parts too, left เมื่อ|วาน winning: 2026-11-29.)
         added = 0

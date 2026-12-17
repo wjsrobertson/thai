@@ -13174,3 +13174,35 @@ The user: "are there any more open source wordlists, like subtitles that we can 
 - Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
 - Headless (realtalk_probe.py, its own server, 390 × 664): both topics' lists, a word's dialog in each, the five stories each opened and a new
   word tapped, three joined stories (Moving In, The Winter Coat, Long Distance) the same; no script errors, nothing wider than the screen.
+
+## Everyday words from Nilsen's list: 284 words, 69 stories, and Most used rebuilt (2026-12-17)
+
+The user, after a summary of the 806 words in docs/nilsen-gaps.md: "I'd like all useful ones added with stories, we dont' need formal words yet.
+Will we be revising our top 100, 500, 5000 lists, or do they stay the same?"
+
+- **Chosen:** 284 of the 806: what people say or hear in everyday talk and TV drama (คิว, โอน, เมื่อย, อึ้ง, หรู, ข้อเสีย, ทำเอา, ที่แท้, คู่กรณี …), and the
+  few news words everyone says (การเลือกตั้ง, นายก, แถลงข่าว). Evidence: the C-COST interviews (tools/spoken_gaps.py) and subtitle counts, read by
+  hand, as a short word's count is mostly other words' letters (จุ in ปัจจุบัน). Formal, official, legal, royal and literary words stay in the file.
+- **Meanings** checked in Wiktionary, and in the Royal Institute's dictionary for the 63 it lacks (`wordlist_gaps.py lookup`), which has no entry
+  for about 20 of those (ภาพรวม, ดูงาน, แสงสี, ชื่อดัง …): those are by judgement. The English is ours.
+- **14 new topics:** eleven in Core Words (`core-3-cover-grip`, `core-3-sudden-slow`, `core-3-support-adapt`, `core-3-invite-provoke`,
+  `core-4-skill-drive`, `core-4-joy-hurt`, `core-4-causes`, `core-4-space`, `core-4-grand-lively`, `core-4-helpers`, `core-2-customs`), and `biz-plans`, `news-press`
+  and `law-disputes`. The other words went into 55 topics with room.
+- **16 more words** the stories needed and the app lacked: เคล็ดลับ, ใคร ๆ, แบบนั้น, รูปปั้น, แบงก์, ผ้าถุง, ผ้าพันคอ, ซูชิ, สิ้นเดือน, ชานมไข่มุก, วันรุ่งขึ้น, หมากฝรั่ง,
+  ไอติม, คนขาย, ถอนหายใจ, ส่ายหน้า.
+- **69 stories** (tools/specs/stories-2026-12-17-everyday-words.json), 40 Easy and 29 Medium, mostly dialogue, 8 or 9 lines, 2 to 7 of
+  the new words each. Every new word is in at least one.
+- **Joined in 23 older stories:** คนขาย, ตรงกลาง, การเลือกตั้ง, แบบนั้น, รวมตัว, วนเวียน, ถอนหายใจ, ส่ายหน้า, สิ้นเดือน, ความดี, ความยุติธรรม, ทีมงาน. Not คน|จน beside
+  คน|รวย (rs-debt-in-the-village), nor ที่|มา and ว่า|ที่, which are two words there. เวียน is now in no story.
+- **Most used rebuilt** (`subs.py --cards`, then `frequency.py`; last done 2026-12-14): 7,207 words with a rank, from 6,754. By far the most of the change is words carded since
+  then. Into the Top 500: แบบนั้น (200th) and พวกมัน; into the Top 1,000: เท่าที่, ช่วงเวลา, เอ้ย, เช็ค, ขนาดนี้, แล้วกัน, ความทรงจำ too; into the Top 2,000: แถวนี้, คนใหม่,
+  สักพัก, แทบจะ, คิว, เตรียมพร้อม and others. What they push out slips a place or a few, but for words that had been counted inside them: เท่า (437 to
+  927), แทบ, แท้, แถว, ทรง, ใช่ว่า. None is lost.
+  - `subs.py` reads its own checkout's decks; it named the main one's, so a worktree's new cards were missed.
+  - ที่มา came 614th, from ขอบคุณ|ที่|มา ("thanks for coming"), and ว่าที่ 1,425th, from ไม่|ว่า|ที่|ไหน: `TWO_WORDS` keeps them from being joined, so
+    they've no rank. ตัน and บาร์ are name syllables (วอชิงตัน, บาร์บาร่า); โบ (Bo) and ซับ (the subtitles' credits) are in `NOT_THE_WORD`.
+  - Vocabulary keeps answers by the word, so what's been answered stays answered; a band's count can change, as its words do.
+- **Recordings:** 1,389 new mp3s, 19.8 MB, all in the manifest.
+- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Headless (everyday_probe.py, 390 × 664, its own server): the 14 new topics' lists and a word's dialog in each; nine of the stories and a joined one (The Used Car), with a word in each; Vocabulary's Most used, with
+  500 words already answered, all kept. No script errors, nothing wider than the screen.
