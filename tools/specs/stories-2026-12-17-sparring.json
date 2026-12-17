@@ -1,0 +1,14 @@
+[{"id": "rs-the-sparring-partner", "group": "Easy", "name": "The Sparring Partner",
+  "description": "Coach has one rule, and it gets forgotten on day one.",
+  "lines": [
+   ["เดือน|หน้า|พี่|ก้อง|จะ|ขึ้นชก|กับ|แชมป์โลก", "Next month Kong is fighting the world champion."],
+   ["ผม|เป็น|คู่ซ้อม|ของ|เขา", "I'm his sparring partner."],
+   ["กติกา|ของ|ครู|มี|ข้อ|เดียว ห้าม|เตะ|แรง", "Coach has just one rule: no hard kicks."],
+   ["แต่|วัน|แรก|ผม|ก็|ลืม|กติกา", "But on the very first day, I forget the rule."],
+   ["พี่|ก้อง|ล้ม|ลง|กลาง|สังเวียน แล้ว|ไม่|ยอม|ลุก", "Kong goes down in the middle of the ring and won't get up."],
+   ["ครู|ขึ้น|สังเวียน|แล้ว|เริ่ม|นับสิบ", "Coach gets into the ring and starts counting to ten."],
+   ["พอ|นับ|ถึง|เก้า พี่|ก้อง|ก็|ลืมตา|แล้ว|หัวเราะ", "When he gets to nine, Kong opens his eyes and laughs."],
+   ["ก้อง: ตกใจ|ไหม พี่|แกล้ง|เฉย_ๆ", "Kong: \"Did I scare you? I was only pretending.\""],
+   ["ครู: ดี งั้น|ซ้อม|ต่อ|อีก|สิบ|ยก", "Coach: \"Good. Then you can do ten more rounds.\""]
+  ],
+  "picks": {"หน้า": "face / front / next", "ยก": "round", "ล้ม": "to fall over", "ครู": "teacher / coach"}}]

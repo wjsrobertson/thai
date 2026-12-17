@@ -10856,6 +10856,8 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **More decks.** The user often asks for specific topics.
 - **Persist Test-mode locked answers across sessions?** They're session-only at the moment.
 - **English→Thai auto-play** in deck mode still gives away the answer (Today's review doesn't).
+- **Vocabulary keeps its own look** (the user, 2026-12-17, who'd said it "looks very different to the rest of the app"; a top menu, Words |
+  Phrases | Stories, with one tap target a row and one style of arrow, was suggested: "sounds wrong and forced, leave it"). Don't suggest it again.
 - **No second voice** (the user, 2026-12-17: "we won't add a second voice - too much space"). data/audio was 498 MB
   then, and GitHub Pages' limit is 1 GB. Don't suggest it again.
 - **Story audio keeps growing.** Every story sentence is its own recording, on top of each card's,
@@ -13106,3 +13108,19 @@ missing, add them too". คู่ชก had no card, so three stories wrote it �
 - Grammar's own copy of the Young Boxer line (grammar.js) still writes คู่|ชก; its check passes.
 - Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
 - Headless (khuuchok_probe.py, 390 × 664): four stories opened and the word tapped, its own meaning shown, no script errors.
+
+## 28 more words: รับสาย, ระหว่างทาง, แชมป์โลก … (2026-12-17)
+
+The ones "คู่ชก, and other words stories wrote in pieces" left out at its limit; the user: "add the words in the background".
+
+- **23 words stories wrote in two pieces**, each now a card in a topic there was, and joined in 39 stories (their Thai the same but for the
+  `|`s; checked against the version before): รับสาย, ลงท้าย, ระหว่างทาง, กลางทาง, ข้างทาง, ปากซอย, ทางลัด, พยักหน้า, ทำหน้า, ชนท้าย, ตั้งด่าน, ติดหนี้,
+  ขึ้นสนิม, ปล่อยวาง, คุ้นหู, ฟื้นตัว, เท่าตัว, คนนอก, เสียชื่อ, ปากร้าย, เล่นตลก, ทำคลอด, ขวัญเสีย. The phrase ไม่รับสาย is now ไม่ + รับสาย.
+- **Left in pieces, as they mean just that:** กลาง|ทาง in The Stray Kitten (in the middle of the path), ข้าง|ทาง in The Old Railway Line (beside
+  the track), and ทำ|หน้าตา|เฉย in Big Sister's Necklace.
+- **Five in Muay Thai: On Fight Night** (17 cards): คู่ซ้อม, สังเวียน, แชมป์โลก, กติกา, นับสิบ, all in a new story, The Sparring Partner
+  (tools/specs/stories-2026-12-17-sparring.json).
+- พยัก, ลัด and ขวัญ are in no story on their own now: theirs use พยักหน้า, ทางลัด and ขวัญเสีย.
+- Joined by a script on decks.json, not `stories.py export` and `add`, which break two-part idioms.
+- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Headless (words28_probe.py, 390 × 664): three stories opened and the word tapped (นับสิบ, รับสาย, กลางทาง), its own meaning shown, no script errors.

@@ -1208,7 +1208,7 @@
         { "thai": "ไม่ได้ยิน", "translit": "mâi dâai-yin", "english": "I can't hear you", "words": ["ไม่::not / no", "ได้ยิน::to hear"] },
         { "thai": "สัญญาณไม่ดี", "translit": "sǎn-yaan mâi dii", "english": "bad signal", "words": ["สัญญาณ::signal; alarm", "ไม่::not / no", "ดี::good"] },
         { "thai": "สายหลุด", "translit": "sǎai lùt", "english": "the call dropped", "words": ["สาย::late (morning) / line, cable", "หลุด::to come loose, slip off; to drop (a call)"] },
-        { "thai": "ไม่รับสาย", "translit": "mâi ráp sǎai", "english": "not answering (the phone)", "words": ["ไม่::not / no", "รับ::to receive / pick up / accept", "สาย::late (morning) / line, cable"] },
+        { "thai": "ไม่รับสาย", "translit": "mâi ráp sǎai", "english": "not answering (the phone)", "words": ["ไม่::not / no", "รับสาย::to answer the phone"] },
         { "thai": "ขอเบอร์หน่อย", "translit": "khɔ̌ɔ bəə nɔ̀i", "english": "can I have your number?", "words": ["ขอ::to ask for / may I", "เบอร์::number (phone, size, ticket)", "หน่อย::a little / please (softener for requests)"] },
         { "thai": "โทรหาหน่อย", "translit": "thoo hǎa nɔ̀i", "english": "give me a call", "words": ["โทร::to call (phone)", "หา::to look for", "หน่อย::a little / please (softener for requests)"] },
         { "thai": "อยู่ไหน", "translit": "yùu nǎi", "english": "where are you?", "words": ["อยู่::to be at / stay / live", "ไหน::where / which"] },
@@ -1226,6 +1226,7 @@
         { "thai": "ฮัลโหล", "translit": "han-lǒo", "english": "hello? (on the phone)" },
         { "thai": "โทรกลับ", "translit": "thoo glàp", "english": "to call back", "words": ["โทร::to call (phone)", "กลับ::to return / go back"] },
         { "thai": "วางสาย", "translit": "waang-sǎai", "english": "to hang up (the phone)", "note": "Lit. put down the line. The opposite is รับสาย, to pick up." },
+        { "thai": "รับสาย", "translit": "ráp-sǎai", "english": "to answer the phone", "note": "Opposite: วางสาย, to hang up. ไม่รับสาย = not picking up." },
         { "thai": "ไลน์", "translit": "laai", "english": "LINE app", "note": "The chat app nearly everyone uses. ส่งไลน์ = to send a LINE message." },
         { "thai": "แอดไลน์", "translit": "ɛ̀t lai", "english": "to add (someone) on LINE", "words": ["แอด::to add (on an app)", "ไลน์::LINE app"] },
         { "thai": "ทัก", "translit": "thák", "english": "to message (someone)", "note": "Short for ทักแชท or ทักไลน์: ทักมาได้เลย, message me any time. Also to greet someone (ทักทาย)." },
@@ -3379,7 +3380,8 @@
         { "thai": "หลงทาง", "translit": "lǒng-thaang", "english": "lost (the way)", "note": "ผมหลงทาง = I'm lost." },
         { "thai": "ไปรับ", "translit": "pai-ráp", "english": "to pick up (someone)", "note": "ไปรับที่สนามบิน = pick (someone) up at the airport." },
         { "thai": "ต้อนรับ", "translit": "dtɔ̂ɔn-ráp", "english": "to welcome" },
-        { "thai": "ทัก", "translit": "thák", "english": "to greet / say hello" }
+        { "thai": "ทัก", "translit": "thák", "english": "to greet / say hello" },
+        { "thai": "ระหว่างทาง", "translit": "rá-wàang-thaang", "english": "on the way, en route", "note": "ระหว่างทางกลับบ้าน = on the way home." }
       ]
     },
     {
@@ -8735,12 +8737,11 @@
       "group": "Easy",
       "name": "The Flat Tyre",
       "description": "Everything goes wrong.",
-      "passage": [{"th": "ยาง|แตก|กลาง|ทาง", "en": "A tyre bursts halfway there."}, {"th": "เชี่ย ซวย|จริง", "en": "Shit, what bad luck."}, {"th": "โทรศัพท์|แบต|หมด|อีก แม่งเอ๊ย", "en": "And my phone battery's dead. For fuck's sake."}, {"th": "ฝน|ตก|หนัก|โคตร", "en": "It's bloody pouring."}, {"th": "ฉิบหาย|แล้ว", "en": "We're screwed."}, {"th": "ช่างแม่ง เดิน|ไป|ก็|ได้", "en": "Fuck it, I'll walk."}],
+      "passage": [{"th": "ยาง|แตก|กลางทาง", "en": "A tyre bursts halfway there."}, {"th": "เชี่ย ซวย|จริง", "en": "Shit, what bad luck."}, {"th": "โทรศัพท์|แบต|หมด|อีก แม่งเอ๊ย", "en": "And my phone battery's dead. For fuck's sake."}, {"th": "ฝน|ตก|หนัก|โคตร", "en": "It's bloody pouring."}, {"th": "ฉิบหาย|แล้ว", "en": "We're screwed."}, {"th": "ช่างแม่ง เดิน|ไป|ก็|ได้", "en": "Fuck it, I'll walk."}],
       "cards": [
         { "thai": "ยาง", "translit": "yaang", "english": "sap; rubber", "note": "Also = tyre." },
         { "thai": "แตก", "translit": "tɛ̀ɛk", "english": "to break / smash" },
-        { "thai": "กลาง", "translit": "glaang", "english": "middle, centre" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "กลางทาง", "translit": "glaang-thaang", "english": "halfway there, partway through the journey", "note": "Where things go wrong: น้ำมันหมดกลางทาง = to run out of petrol halfway." },
         { "thai": "เชี่ย", "translit": "chîa", "english": "shit! / damn!", "note": "Softened เหี้ย. Strong. The minced version, very common among young people." },
         { "thai": "ซวย", "translit": "suai", "english": "shit luck / screwed", "note": "Mild. ซวยแล้ว = uh-oh." },
         { "thai": "จริง", "translit": "jing", "english": "true / real" },
@@ -11805,7 +11806,7 @@
       "group": "Easy",
       "name": "From Dorm to House",
       "description": "A life in homes.",
-      "passage": [{"th": "ตอน|เรียน|ฉัน|อยู่|หอพัก", "en": "When I was a student I lived in a dorm."}, {"th": "พอ|ทำงาน|ก็|ย้าย|ไป|อยู่|อพาร์ตเมนต์", "en": "Once I was working, I moved to an apartment block."}, {"th": "แต่งงาน|แล้ว|ก็|เช่า|ทาวน์เฮาส์", "en": "After getting married we rented a townhouse."}, {"th": "ตอนนี้|อยาก|ซื้อ|บ้านเดี่ยว", "en": "Now we want to buy a detached house."}, {"th": "เห็น|ป้าย|ประกาศขาย|ข้าง|ทาง", "en": "We see a \"For Sale\" sign by the road."}, {"th": "ผู้เช่า|คน|เก่า|ย้ายออก|แล้ว", "en": "The old tenant has already moved out."}],
+      "passage": [{"th": "ตอน|เรียน|ฉัน|อยู่|หอพัก", "en": "When I was a student I lived in a dorm."}, {"th": "พอ|ทำงาน|ก็|ย้าย|ไป|อยู่|อพาร์ตเมนต์", "en": "Once I was working, I moved to an apartment block."}, {"th": "แต่งงาน|แล้ว|ก็|เช่า|ทาวน์เฮาส์", "en": "After getting married we rented a townhouse."}, {"th": "ตอนนี้|อยาก|ซื้อ|บ้านเดี่ยว", "en": "Now we want to buy a detached house."}, {"th": "เห็น|ป้าย|ประกาศขาย|ข้างทาง", "en": "We see a \"For Sale\" sign by the road."}, {"th": "ผู้เช่า|คน|เก่า|ย้ายออก|แล้ว", "en": "The old tenant has already moved out."}],
       "cards": [
         { "thai": "ตอน", "translit": "tɔɔn", "english": "when / during / part", "note": "ตอนเด็ก = when (I was) a child." },
         { "thai": "เรียน", "translit": "rian", "english": "to study / learn" },
@@ -11829,8 +11830,7 @@
         { "thai": "เห็น", "translit": "hěn", "english": "to see / think (opinion)", "note": "เห็นด้วย = to agree." },
         { "thai": "ป้าย", "translit": "pâai", "english": "sign / label" },
         { "thai": "ประกาศขาย", "translit": "prà-gàat-khǎai", "english": "for sale (sign)" },
-        { "thai": "ข้าง", "translit": "khâang", "english": "side / beside / next to" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ข้างทาง", "translit": "khâang-thaang", "english": "by the road, roadside", "note": "ร้านข้างทาง = a roadside stall." },
         { "thai": "ผู้เช่า", "translit": "phûu-châo", "english": "tenant" },
         { "thai": "คน", "translit": "khon", "english": "person / people" },
         { "thai": "เก่า", "translit": "gào", "english": "old (things)" },
@@ -14882,7 +14882,7 @@
       "group": "Easy",
       "name": "Renting a Scooter",
       "description": "Passport, petrol, puncture.",
-      "passage": [{"th": "ที่|ภูเก็ต|ฉัน|เช่า|มอเตอร์ไซค์", "en": "In Phuket I rent a scooter."}, {"th": "ร้าน|ให้|ฝาก|พาสปอร์ต", "en": "The shop wants my passport as security."}, {"th": "แฟน|ซ้อนท้าย", "en": "My partner rides pillion."}, {"th": "เติมน้ำมัน|แก๊สโซฮอล์|เต็มถัง", "en": "I fill up the tank with gasohol."}, {"th": "ระหว่าง|ทาง|ยางแบน", "en": "On the way, a flat tyre."}, {"th": "ร้านซ่อมรถ|ปะยาง|และ|เติมลม|ให้", "en": "The repair garage patches the tyre and pumps it up."}],
+      "passage": [{"th": "ที่|ภูเก็ต|ฉัน|เช่า|มอเตอร์ไซค์", "en": "In Phuket I rent a scooter."}, {"th": "ร้าน|ให้|ฝาก|พาสปอร์ต", "en": "The shop wants my passport as security."}, {"th": "แฟน|ซ้อนท้าย", "en": "My partner rides pillion."}, {"th": "เติมน้ำมัน|แก๊สโซฮอล์|เต็มถัง", "en": "I fill up the tank with gasohol."}, {"th": "ระหว่างทาง|ยางแบน", "en": "On the way, a flat tyre."}, {"th": "ร้านซ่อมรถ|ปะยาง|และ|เติมลม|ให้", "en": "The repair garage patches the tyre and pumps it up."}],
       "cards": [
         { "thai": "ที่", "translit": "thîi", "english": "at", "note": "ที่บ้าน = at home." },
         { "thai": "ภูเก็ต", "translit": "phuu-gèt", "english": "Phuket" },
@@ -14900,8 +14900,7 @@
         { "thai": "เติมน้ำมัน", "translit": "təəm-nám-man", "english": "to refuel" },
         { "thai": "แก๊สโซฮอล์", "translit": "gɛ́t-soo-hɔɔ", "english": "gasohol" },
         { "thai": "เต็มถัง", "translit": "tem-thǎng", "english": "fill it up (full tank)" },
-        { "thai": "ระหว่าง", "translit": "rá-wàang", "english": "between / during" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ระหว่างทาง", "translit": "rá-wàang-thaang", "english": "on the way, en route", "note": "ระหว่างทางกลับบ้าน = on the way home." },
         { "thai": "ยางแบน", "translit": "yaang-bɛɛn", "english": "flat tyre" },
         { "thai": "ร้านซ่อมรถ", "translit": "ráan-sɔ̂m-rót", "english": "repair garage" },
         { "thai": "ปะยาง", "translit": "pà-yaang", "english": "to patch a tyre" },
@@ -14915,7 +14914,7 @@
       "group": "Easy",
       "name": "The Breakdown",
       "description": "Everything that could go wrong.",
-      "passage": [{"th": "เช่ารถ|ไป|เที่ยว|ภูเขา", "en": "We rent a car to go to the mountains."}, {"th": "ลืม|ดู|น้ำมัน|เลย|น้ำมัน|หมด|กลาง|ทาง", "en": "We forget to check the fuel, so we run out halfway."}, {"th": "เดิน|ไป|ซื้อ|ดีเซล", "en": "We walk to buy diesel."}, {"th": "พอ|กลับ|มา|ก็|แบต|หมด สตาร์ท|ไม่|ติด", "en": "When we get back the battery is flat. It won't start."}, {"th": "แถม|ยางรั่ว|อีก", "en": "On top of that, there's a slow puncture."}, {"th": "ทริป|นี้|ไม่|ลืม|แน่", "en": "We won't forget this trip."}],
+      "passage": [{"th": "เช่ารถ|ไป|เที่ยว|ภูเขา", "en": "We rent a car to go to the mountains."}, {"th": "ลืม|ดู|น้ำมัน|เลย|น้ำมัน|หมด|กลางทาง", "en": "We forget to check the fuel, so we run out halfway."}, {"th": "เดิน|ไป|ซื้อ|ดีเซล", "en": "We walk to buy diesel."}, {"th": "พอ|กลับ|มา|ก็|แบต|หมด สตาร์ท|ไม่|ติด", "en": "When we get back the battery is flat. It won't start."}, {"th": "แถม|ยางรั่ว|อีก", "en": "On top of that, there's a slow puncture."}, {"th": "ทริป|นี้|ไม่|ลืม|แน่", "en": "We won't forget this trip."}],
       "cards": [
         { "thai": "เช่ารถ", "translit": "châo-rót", "english": "to rent a car" },
         { "thai": "ไป", "translit": "pai", "english": "to go", "note": "p. Compare ใบ (b) leaf." },
@@ -14927,8 +14926,7 @@
         { "thai": "เลย", "translit": "ləəi", "english": "so / therefore (casual)", "note": "Different from เลย meaning \"really/at all\" — context decides." },
         { "thai": "น้ำมันหมด", "translit": "nám-man mòt", "english": "out of petrol", "words": ["น้ำมัน::oil", "หมด::all gone / used up"] },
         { "thai": "หมด", "translit": "mòt", "english": "all gone / used up" },
-        { "thai": "กลาง", "translit": "glaang", "english": "middle, centre" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "กลางทาง", "translit": "glaang-thaang", "english": "halfway there, partway through the journey", "note": "Where things go wrong: น้ำมันหมดกลางทาง = to run out of petrol halfway." },
         { "thai": "เดิน", "translit": "dəən", "english": "to walk" },
         { "thai": "ซื้อ", "translit": "sʉ́ʉ", "english": "to buy", "note": "High tone. Compare สื่อ (low) media, ซื่อ (falling) straightforward." },
         { "thai": "ดีเซล", "translit": "dii-seen", "english": "diesel" },
@@ -15147,11 +15145,10 @@
       "group": "Easy",
       "name": "Changing a Tyre",
       "description": "In the rain, of course.",
-      "passage": [{"th": "ยางแบน|กลาง|ทาง", "en": "A flat tyre halfway there."}, {"th": "เปิด|กระโปรงหลัง|เอา|แม่แรง|และ|ล้ออะไหล่|ออก|มา", "en": "I open the boot and get out the jack and the spare wheel."}, {"th": "ถอด|ล้อ|เก่า|ใส่|ล้อ|ใหม่", "en": "I take off the old wheel and put on the new one."}, {"th": "รถ|คัน|อื่น|บีบ|แตร|ใส่", "en": "Other cars honk at me."}, {"th": "ฝน|ตก ต้อง|ปิด|ซันรูฟ", "en": "It rains, and I have to close the sunroof."}, {"th": "มอง|ผ่าน|กระจก|หน้า|รถ|ไม่|เห็น|อะไร|เลย", "en": "I can't see a thing through the windscreen."}],
+      "passage": [{"th": "ยางแบน|กลางทาง", "en": "A flat tyre halfway there."}, {"th": "เปิด|กระโปรงหลัง|เอา|แม่แรง|และ|ล้ออะไหล่|ออก|มา", "en": "I open the boot and get out the jack and the spare wheel."}, {"th": "ถอด|ล้อ|เก่า|ใส่|ล้อ|ใหม่", "en": "I take off the old wheel and put on the new one."}, {"th": "รถ|คัน|อื่น|บีบ|แตร|ใส่", "en": "Other cars honk at me."}, {"th": "ฝน|ตก ต้อง|ปิด|ซันรูฟ", "en": "It rains, and I have to close the sunroof."}, {"th": "มอง|ผ่าน|กระจก|หน้า|รถ|ไม่|เห็น|อะไร|เลย", "en": "I can't see a thing through the windscreen."}],
       "cards": [
         { "thai": "ยางแบน", "translit": "yaang-bɛɛn", "english": "flat tyre" },
-        { "thai": "กลาง", "translit": "glaang", "english": "middle, centre" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "กลางทาง", "translit": "glaang-thaang", "english": "halfway there, partway through the journey", "note": "Where things go wrong: น้ำมันหมดกลางทาง = to run out of petrol halfway." },
         { "thai": "เปิด", "translit": "pə̀ət", "english": "to open / turn on" },
         { "thai": "กระโปรงหลัง", "translit": "grà-proong-lǎng", "english": "boot, trunk", "note": "Lit. back skirt. Also ท้ายรถ." },
         { "thai": "เอา", "translit": "ao", "english": "to take / want (a thing)", "note": "เอาอันนี้ = I'll take this one." },
@@ -23037,7 +23034,7 @@
       "group": "Easy",
       "name": "Acids and Bases",
       "description": "Lime, soap and pH.",
-      "passage": [{"th": "มะนาว|เป็น|กรด", "en": "Lime is an acid."}, {"th": "สบู่|เป็น|ด่าง", "en": "Soap is an alkali."}, {"th": "น้ำเปล่า|เป็นกลาง", "en": "Plain water is neutral."}, {"th": "ค่าพีเอช|ของ|น้ำเปล่า|คือ|เจ็ด", "en": "The pH of water is seven."}, {"th": "กรด|ผสม|กับ|เบส จะ|เกิด|ปฏิกิริยา|เคมี", "en": "When an acid mixes with a base, there's a chemical reaction."}, {"th": "โลหะ|อย่าง|เหล็ก|โดน|น้ำ|นาน_ๆ จะ|ขึ้น|สนิม", "en": "Metals like iron rust if they're left wet for long."}],
+      "passage": [{"th": "มะนาว|เป็น|กรด", "en": "Lime is an acid."}, {"th": "สบู่|เป็น|ด่าง", "en": "Soap is an alkali."}, {"th": "น้ำเปล่า|เป็นกลาง", "en": "Plain water is neutral."}, {"th": "ค่าพีเอช|ของ|น้ำเปล่า|คือ|เจ็ด", "en": "The pH of water is seven."}, {"th": "กรด|ผสม|กับ|เบส จะ|เกิด|ปฏิกิริยา|เคมี", "en": "When an acid mixes with a base, there's a chemical reaction."}, {"th": "โลหะ|อย่าง|เหล็ก|โดน|น้ำ|นาน_ๆ จะ|ขึ้นสนิม", "en": "Metals like iron rust if they're left wet for long."}],
       "cards": [
         { "thai": "มะนาว", "translit": "má-naao", "english": "lime" },
         { "thai": "เป็น", "translit": "pen", "english": "to be (identity / role)", "note": "Links two nouns: เขาเป็นครู. Never before an adjective: เขาสวย, not เขาเป็นสวย." },
@@ -23064,8 +23061,7 @@
         { "thai": "โดน", "translit": "doon", "english": "to get (hit) — bad-news passive", "note": "โดนด่า = got told off." },
         { "thai": "น้ำ", "translit": "náam", "english": "water", "note": "High tone. Compare นำ (mid) to lead." },
         { "thai": "นาน ๆ", "translit": "naan naan", "english": "for a long while" },
-        { "thai": "ขึ้น", "translit": "khʉ̂n", "english": "to go up / get on", "note": "ขึ้นรถ = get in the car / on the bus." },
-        { "thai": "สนิม", "translit": "sà-nǐm", "english": "rust" }
+        { "thai": "ขึ้นสนิม", "translit": "khʉ̂n-sà-nǐm", "english": "to rust, go rusty" }
       ]
     },
     {
@@ -24141,7 +24137,7 @@
       "group": "Easy",
       "name": "Running Late",
       "description": "Where are you? I'll be a bit late.",
-      "passage": [{"th": "เพื่อน|โทร|มา|ถาม|ว่า อยู่|ไหน|แล้ว", "en": "A friend calls: \"Where are you now?\""}, {"th": "ฉัน|บอก|ว่า จะ|ไป|สาย|นิดหน่อย", "en": "I say, \"I'll be a bit late.\""}, {"th": "ถึง|ร้าน|แล้ว|โทร|หา|หน่อย|นะ", "en": "\"Give me a call when you get there.\""}, {"th": "ถึง|แล้ว|โทร|ไป แต่|เขา|ไม่|รับ|สาย", "en": "I get there and call, but he doesn't answer."}, {"th": "สิบ|นาที|ต่อ|มา|เขา|โทร|กลับ", "en": "Ten minutes later he calls back."}],
+      "passage": [{"th": "เพื่อน|โทร|มา|ถาม|ว่า อยู่|ไหน|แล้ว", "en": "A friend calls: \"Where are you now?\""}, {"th": "ฉัน|บอก|ว่า จะ|ไป|สาย|นิดหน่อย", "en": "I say, \"I'll be a bit late.\""}, {"th": "ถึง|ร้าน|แล้ว|โทร|หา|หน่อย|นะ", "en": "\"Give me a call when you get there.\""}, {"th": "ถึง|แล้ว|โทร|ไป แต่|เขา|ไม่|รับสาย", "en": "I get there and call, but he doesn't answer."}, {"th": "สิบ|นาที|ต่อ|มา|เขา|โทร|กลับ", "en": "Ten minutes later he calls back."}],
       "cards": [
         { "thai": "เพื่อน", "translit": "phʉ̂an", "english": "friend" },
         { "thai": "โทร", "translit": "thoo", "english": "to call (phone)" },
@@ -24167,9 +24163,9 @@
         { "thai": "นะ", "translit": "ná", "english": "softener / \"you know?\"", "note": "Softens commands or requests. ไปนะ = let's go, OK?" },
         { "thai": "แต่", "translit": "tɛ̀ɛ", "english": "but" },
         { "thai": "เขา", "translit": "kháo", "english": "he / she / they", "say": "เค้า" },
-        { "thai": "ไม่รับสาย", "translit": "mâi ráp sǎai", "english": "not answering (the phone)", "words": ["ไม่::not / no", "รับ::to receive / pick up / accept", "สาย::late (morning) / line, cable"] },
+        { "thai": "ไม่รับสาย", "translit": "mâi ráp sǎai", "english": "not answering (the phone)", "words": ["ไม่::not / no", "รับสาย::to answer the phone"] },
         { "thai": "ไม่", "translit": "mâi", "english": "not / no", "note": "Falling tone. Compare ไม้ (high) wood, ใหม่ (low) new, ไหม (rising) question word, ไหม้ (falling too) to burn. ไม้ใหม่ไม่ไหม้ = new wood doesn't burn." },
-        { "thai": "รับ", "translit": "ráp", "english": "to receive / pick up / accept" },
+        { "thai": "รับสาย", "translit": "ráp-sǎai", "english": "to answer the phone", "note": "Opposite: วางสาย, to hang up. ไม่รับสาย = not picking up." },
         { "thai": "สิบ", "translit": "sìp", "english": "10 — ten" },
         { "thai": "นาที", "translit": "naa-thii", "english": "minute" },
         { "thai": "ต่อมา", "translit": "tɔ̀ɔ maa", "english": "later / afterwards", "words": ["ต่อ::to continue / connect / per", "มา::to come"] },
@@ -31087,14 +31083,13 @@
       "group": "Easy",
       "name": "The Café by the Bridge",
       "description": "A taxi, and a name I can't remember.",
-      "passage": [{"th": "ฉัน|เรียก|รถแท็กซี่|ที่|ปาก|ซอย", "en": "I hail a taxi at the end of my lane."}, {"th": "คนขับ: ไป|ไหน|ครับ", "en": "Driver: \"Where to?\""}, {"th": "ฉัน: ไปที่… เอ่อ ชื่อ|อะไร|นะ", "en": "Me: \"To… er, what's it called?\""}, {"th": "ฉัน: ร้านกาแฟ|ข้าง|สะพาน|ค่ะ", "en": "Me: \"The café next to the bridge.\""}, {"th": "คนขับ: อ๋อ รู้|แล้ว|ครับ ตรง|ไป|แล้ว|เลี้ยว|ซ้าย|ที่|สี่แยก|ใช่|ไหม|ครับ", "en": "Driver: \"Oh, I know it. Straight on, then left at the crossroads, right?\""}, {"th": "ฉัน: ใช่|ค่ะ ใช้|เวลา|นาน|เท่าไหร่|คะ", "en": "Me: \"That's it. How long will it take?\""}, {"th": "คนขับ: ถ้า|รถ|ไม่|ติด|ก็|สิบ|นาที|ครับ", "en": "Driver: \"If the traffic's moving, ten minutes.\""}, {"th": "คนขับ: ถึง|แล้ว|ครับ ร้าน|อยู่|ข้างขวา|นะ|ครับ", "en": "Driver: \"Here we are. The café's on your right.\""}],
+      "passage": [{"th": "ฉัน|เรียก|รถแท็กซี่|ที่|ปากซอย", "en": "I hail a taxi at the end of my lane."}, {"th": "คนขับ: ไป|ไหน|ครับ", "en": "Driver: \"Where to?\""}, {"th": "ฉัน: ไปที่… เอ่อ ชื่อ|อะไร|นะ", "en": "Me: \"To… er, what's it called?\""}, {"th": "ฉัน: ร้านกาแฟ|ข้าง|สะพาน|ค่ะ", "en": "Me: \"The café next to the bridge.\""}, {"th": "คนขับ: อ๋อ รู้|แล้ว|ครับ ตรง|ไป|แล้ว|เลี้ยว|ซ้าย|ที่|สี่แยก|ใช่|ไหม|ครับ", "en": "Driver: \"Oh, I know it. Straight on, then left at the crossroads, right?\""}, {"th": "ฉัน: ใช่|ค่ะ ใช้|เวลา|นาน|เท่าไหร่|คะ", "en": "Me: \"That's it. How long will it take?\""}, {"th": "คนขับ: ถ้า|รถ|ไม่|ติด|ก็|สิบ|นาที|ครับ", "en": "Driver: \"If the traffic's moving, ten minutes.\""}, {"th": "คนขับ: ถึง|แล้ว|ครับ ร้าน|อยู่|ข้างขวา|นะ|ครับ", "en": "Driver: \"Here we are. The café's on your right.\""}],
       "cards": [
         { "thai": "ฉัน", "translit": "chǎn", "english": "I / me (female, informal)", "note": "Subtitles use it for almost every \"I\"; in real life men usually say ผม." },
         { "thai": "เรียก", "translit": "rîak", "english": "to call (a name / summon)", "note": "เรียกว่าอะไร = what is it called?" },
         { "thai": "รถแท็กซี่", "translit": "rót-thɛ́k-sîi", "english": "taxi" },
         { "thai": "ที่", "translit": "thîi", "english": "at", "note": "ที่บ้าน = at home." },
-        { "thai": "ปาก", "translit": "pàak", "english": "mouth" },
-        { "thai": "ซอย", "translit": "sɔɔi", "english": "side street / lane", "note": "Bangkok addresses use these — \"Sukhumvit Soi 11\" = side street 11 off Sukhumvit." },
+        { "thai": "ปากซอย", "translit": "pàak-sɔɔi", "english": "the end of the soi (where it meets the main road)", "note": "Lit. \"the mouth of the lane\". Where taxis drop you: ส่งปากซอยก็ได้ครับ." },
         { "thai": "คนขับ", "translit": "khon-khàp", "english": "driver", "note": "ขับ = to drive." },
         { "thai": "ไปไหน", "translit": "pai nǎi", "english": "where are you going?", "note": "Also a casual greeting; a vague answer is fine: ไปเที่ยว (out and about) or ไปธุระ (on an errand).", "words": ["ไป::to go", "ไหน::where / which"] },
         { "thai": "ไป", "translit": "pai", "english": "to go", "note": "p. Compare ใบ (b) leaf." },
@@ -32203,7 +32198,7 @@
       "group": "Easy",
       "name": "The Electricity Bill",
       "description": "Who left the air-con on?",
-      "passage": [{"th": "บิล|ค่าไฟ|เดือนนี้|มา|แล้ว", "en": "This month's electricity bill has arrived."}, {"th": "แพง|กว่า|เดือน|ที่แล้ว|เกือบ|เท่า|ตัว", "en": "It's nearly double last month's."}, {"th": "อาทิตย์|ที่แล้ว|ร้อน|มาก แอร์|เลย|เปิด|อยู่|ทั้ง|วัน|ทั้ง|คืน", "en": "Last week was so hot that the air-con was on day and night."}, {"th": "เมื่อวานซืน|ลูก|ไป|เที่ยว|ทะเล แต่|ลืม|ปิด|แอร์|ใน|ห้อง", "en": "The day before yesterday the kids went to the beach but forgot to switch off the air-con in their room."}, {"th": "พ่อ: เดือนหน้า|ใคร|ลืม|ปิด|แอร์|อีก จ่าย|ค่าไฟ|เอง|นะ", "en": "Dad: \"Next month, whoever forgets to switch off the air-con pays the bill themselves.\""}],
+      "passage": [{"th": "บิล|ค่าไฟ|เดือนนี้|มา|แล้ว", "en": "This month's electricity bill has arrived."}, {"th": "แพง|กว่า|เดือน|ที่แล้ว|เกือบ|เท่าตัว", "en": "It's nearly double last month's."}, {"th": "อาทิตย์|ที่แล้ว|ร้อน|มาก แอร์|เลย|เปิด|อยู่|ทั้ง|วัน|ทั้ง|คืน", "en": "Last week was so hot that the air-con was on day and night."}, {"th": "เมื่อวานซืน|ลูก|ไป|เที่ยว|ทะเล แต่|ลืม|ปิด|แอร์|ใน|ห้อง", "en": "The day before yesterday the kids went to the beach but forgot to switch off the air-con in their room."}, {"th": "พ่อ: เดือนหน้า|ใคร|ลืม|ปิด|แอร์|อีก จ่าย|ค่าไฟ|เอง|นะ", "en": "Dad: \"Next month, whoever forgets to switch off the air-con pays the bill themselves.\""}],
       "cards": [
         { "thai": "บิล", "translit": "bin", "english": "bill" },
         { "thai": "ค่าไฟ", "translit": "khâa-fai", "english": "electricity bill" },
@@ -32216,8 +32211,7 @@
         { "thai": "เดือน", "translit": "dʉan", "english": "month" },
         { "thai": "ที่แล้ว", "translit": "thîi-lɛ́ɛo", "english": "last, previous (week, year…)" },
         { "thai": "เกือบ", "translit": "gʉ̀ap", "english": "almost / nearly" },
-        { "thai": "เท่า", "translit": "thâo", "english": "equal / times (as much)" },
-        { "thai": "ตัว", "translit": "tua", "english": "body / self / (classifier for animals)" },
+        { "thai": "เท่าตัว", "translit": "thâo-tua", "english": "double, twice as much", "note": "แพงขึ้นเท่าตัว = it's doubled in price." },
         { "thai": "อาทิตย์ที่แล้ว", "translit": "aa-thít thîi-lɛ́ɛo", "english": "last week", "words": ["อาทิตย์::week / sun / Sunday", "ที่แล้ว::last, previous (week, year…)"] },
         { "thai": "อาทิตย์", "translit": "aa-thít", "english": "week / sun / Sunday", "note": "Means both \"week\" and \"Sunday\" depending on context." },
         { "thai": "ร้อน", "translit": "rɔ́ɔn", "english": "hot" },
@@ -32489,7 +32483,7 @@
       "group": "Easy",
       "name": "Grandma's Orchard",
       "description": "Guavas and corn, in Southern Thai.",
-      "passage": [{"th": "ปิดเทอม|หลาน|ลง|ไป|เยี่ยม|ยาย|ที่|ภาคใต้", "en": "In the school holidays a granddaughter goes down south to visit Grandma."}, {"th": "ยาย: สาวนุ้ย มาต่ะ ไป|แล|สวน|กัน", "en": "Grandma: \"Come here, girl, let's go and look at the orchard.\""}, {"th": "ระหว่าง|ทาง ยาย|สอน|คำ|ว่า หม่า…แหม่ะ ให้ แต่|หลาน|จำ|ไม่|ค่อย|ได้", "en": "On the way Grandma teaches her mâa … mɛ̀ (\"not … at all\"), but she can't quite remember it."}, {"th": "ยาย: ปี|นี้|ใน|สวน|ยัง|ชมพู่|กับ|คง|ราสา", "en": "Grandma: \"This year the orchard has guavas and corn galore.\""}, {"th": "ยาย: เดาะไม้|ปี|นี้|ก็|บาน|สวยหนัด", "en": "Grandma: \"And the flowers are blooming beautifully this year.\""}, {"th": "ใต้|ต้นไม้|มี|ชมพู่|หล่น|เต็ม|พื้น", "en": "Under the tree, guavas have fallen all over the ground."}, {"th": "ยาย: ดายของ|จังหู้ เก็บ|ไป|กิน|ให้|เหม็ด|เลย", "en": "Grandma: \"What a waste! Pick them up and eat the lot.\""}, {"th": "หลาน|ลอง|กัด|ดู|แล้ว|ยิ้ม: หรอย|จังหู้", "en": "The granddaughter takes a bite and smiles: \"Really delicious!\""}],
+      "passage": [{"th": "ปิดเทอม|หลาน|ลง|ไป|เยี่ยม|ยาย|ที่|ภาคใต้", "en": "In the school holidays a granddaughter goes down south to visit Grandma."}, {"th": "ยาย: สาวนุ้ย มาต่ะ ไป|แล|สวน|กัน", "en": "Grandma: \"Come here, girl, let's go and look at the orchard.\""}, {"th": "ระหว่างทาง ยาย|สอน|คำ|ว่า หม่า…แหม่ะ ให้ แต่|หลาน|จำ|ไม่|ค่อย|ได้", "en": "On the way Grandma teaches her mâa … mɛ̀ (\"not … at all\"), but she can't quite remember it."}, {"th": "ยาย: ปี|นี้|ใน|สวน|ยัง|ชมพู่|กับ|คง|ราสา", "en": "Grandma: \"This year the orchard has guavas and corn galore.\""}, {"th": "ยาย: เดาะไม้|ปี|นี้|ก็|บาน|สวยหนัด", "en": "Grandma: \"And the flowers are blooming beautifully this year.\""}, {"th": "ใต้|ต้นไม้|มี|ชมพู่|หล่น|เต็ม|พื้น", "en": "Under the tree, guavas have fallen all over the ground."}, {"th": "ยาย: ดายของ|จังหู้ เก็บ|ไป|กิน|ให้|เหม็ด|เลย", "en": "Grandma: \"What a waste! Pick them up and eat the lot.\""}, {"th": "หลาน|ลอง|กัด|ดู|แล้ว|ยิ้ม: หรอย|จังหู้", "en": "The granddaughter takes a bite and smiles: \"Really delicious!\""}],
       "cards": [
         { "thai": "ปิดเทอม", "translit": "pìt-thəəm", "english": "school holidays" },
         { "thai": "หลาน", "translit": "lǎan", "english": "nephew / niece / grandchild", "note": "Same word for all three. Context disambiguates." },
@@ -32504,8 +32498,7 @@
         { "thai": "แล", "translit": "lɛɛ", "english": "to look", "note": "Central: ดู." },
         { "thai": "สวน", "translit": "sǔan", "english": "garden / park" },
         { "thai": "กัน", "translit": "gan", "english": "together / each other", "note": "g. Compare คัน (kh) itchy." },
-        { "thai": "ระหว่าง", "translit": "rá-wàang", "english": "between / during" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ระหว่างทาง", "translit": "rá-wàang-thaang", "english": "on the way, en route", "note": "ระหว่างทางกลับบ้าน = on the way home." },
         { "thai": "สอน", "translit": "sɔ̌ɔn", "english": "to teach" },
         { "thai": "คำ", "translit": "kham", "english": "word" },
         { "thai": "ว่า", "translit": "wâa", "english": "that (reporting) / to say", "note": "รู้ว่า… = know that…; บอกว่า… = said that…" },
@@ -35068,7 +35061,7 @@
       "group": "Easy",
       "name": "The New Girl at School",
       "description": "The first month at a new school.",
-      "passage": [{"th": "ปี|นี้|ฉัน|ย้าย|มา|เรียน|ที่|โรงเรียน|ใหม่|ใน|เมือง", "en": "This year I moved to a new school in town."}, {"th": "วัน|แรก|ทุก|คน|เป็น|คน|แปลกหน้า|ไป|หมด", "en": "On the first day everyone was a stranger."}, {"th": "ฉัน|รู้สึก|อึดอัด|เพราะ|ไม่|รู้|จะ|คุย|กับ|ใคร", "en": "I felt awkward because I didn't know who to talk to."}, {"th": "เพื่อน|ที่|นี่|พูด|เร็ว|มาก ฟัง|แล้ว|ยัง|ไม่|คุ้น|หู", "en": "The kids here talk really fast, and it doesn't sound familiar to me yet."}, {"th": "แต่|มี|เพื่อน|คน|หนึ่ง|เต็มใจ|พา|เดิน|ดู|รอบ|โรงเรียน", "en": "But one classmate was happy to show me round the school."}, {"th": "ผ่าน|ไป|หนึ่ง|เดือน ฉัน|ก็|เริ่ม|ชิน|กับ|ที่|นี่", "en": "A month later I'd started to get used to the place."}, {"th": "ตอนนี้|ทุก|อย่าง|คุ้นเคย|ไป|หมด|แล้ว เหมือน|อยู่|มา|นาน", "en": "Now everything feels familiar, as if I'd been here for ages."}],
+      "passage": [{"th": "ปี|นี้|ฉัน|ย้าย|มา|เรียน|ที่|โรงเรียน|ใหม่|ใน|เมือง", "en": "This year I moved to a new school in town."}, {"th": "วัน|แรก|ทุก|คน|เป็น|คน|แปลกหน้า|ไป|หมด", "en": "On the first day everyone was a stranger."}, {"th": "ฉัน|รู้สึก|อึดอัด|เพราะ|ไม่|รู้|จะ|คุย|กับ|ใคร", "en": "I felt awkward because I didn't know who to talk to."}, {"th": "เพื่อน|ที่|นี่|พูด|เร็ว|มาก ฟัง|แล้ว|ยัง|ไม่|คุ้นหู", "en": "The kids here talk really fast, and it doesn't sound familiar to me yet."}, {"th": "แต่|มี|เพื่อน|คน|หนึ่ง|เต็มใจ|พา|เดิน|ดู|รอบ|โรงเรียน", "en": "But one classmate was happy to show me round the school."}, {"th": "ผ่าน|ไป|หนึ่ง|เดือน ฉัน|ก็|เริ่ม|ชิน|กับ|ที่|นี่", "en": "A month later I'd started to get used to the place."}, {"th": "ตอนนี้|ทุก|อย่าง|คุ้นเคย|ไป|หมด|แล้ว เหมือน|อยู่|มา|นาน", "en": "Now everything feels familiar, as if I'd been here for ages."}],
       "cards": [
         { "thai": "ปี", "translit": "pii", "english": "year" },
         { "thai": "นี้", "translit": "níi", "english": "this (after a noun)", "note": "คนนี้ = this person. Compare นี่, which stands alone." },
@@ -35106,8 +35099,7 @@
         { "thai": "ฟัง", "translit": "fang", "english": "to listen" },
         { "thai": "แล้ว", "translit": "lɛ́ɛo", "english": "already / and then" },
         { "thai": "ยัง", "translit": "yang", "english": "still / yet / not yet" },
-        { "thai": "คุ้น", "translit": "khún", "english": "familiar (looks or sounds familiar)", "note": "หน้าคุ้น ๆ นะ = You look familiar." },
-        { "thai": "หู", "translit": "hǔu", "english": "ear" },
+        { "thai": "คุ้นหู", "translit": "khún-hǔu", "english": "familiar (to the ear), that rings a bell", "note": "ชื่อนี้คุ้นหู = this name rings a bell. For a face: คุ้นหน้า." },
         { "thai": "แต่", "translit": "tɛ̀ɛ", "english": "but" },
         { "thai": "มี", "translit": "mii", "english": "to have / there is" },
         { "thai": "หนึ่ง", "translit": "nʉ̀ng", "english": "1 — one" },
@@ -39902,7 +39894,7 @@
       "group": "Easy",
       "name": "The Short Cut",
       "description": "The map said it would save ten minutes.",
-      "passage": [{"th": "เรา|ขับ|รถ|ไป|เที่ยว|น้ำตก", "en": "We drive to a waterfall for the day."}, {"th": "เพื่อน: ไป|ทาง|ลัด|ดี|กว่า เร็ว|กว่า", "en": "Friend: \"Let's take the short cut. It's quicker.\""}, {"th": "ถนน|ขรุขระ|และ|ชัน|มาก", "en": "The road is very bumpy and steep."}, {"th": "รถ|เกือบ|คว่ำ ยาง|ก็|แบน", "en": "The car nearly overturns, and a tyre goes flat."}, {"th": "ซอย|เปลี่ยว ไม่|มี|ใคร|ผ่าน|มา|เลย", "en": "The lane is deserted. No one comes past."}, {"th": "สุดท้าย|เรา|ต้อง|ค้างคืน|ใน|รถ", "en": "In the end we have to stay the night in the car."}, {"th": "รุ่งเช้า|มี|ลุง|คน|หนึ่ง|ขับ|รถไถ|ผ่าน|มา", "en": "The next morning a man comes past on a tractor."}, {"th": "ลุง: น้ำตก|อยู่|ตรง|นี้|เอง เดิน|ไป|สาม|นาที", "en": "The man: \"The waterfall's right here. Three minutes' walk.\""}],
+      "passage": [{"th": "เรา|ขับ|รถ|ไป|เที่ยว|น้ำตก", "en": "We drive to a waterfall for the day."}, {"th": "เพื่อน: ไป|ทางลัด|ดี|กว่า เร็ว|กว่า", "en": "Friend: \"Let's take the short cut. It's quicker.\""}, {"th": "ถนน|ขรุขระ|และ|ชัน|มาก", "en": "The road is very bumpy and steep."}, {"th": "รถ|เกือบ|คว่ำ ยาง|ก็|แบน", "en": "The car nearly overturns, and a tyre goes flat."}, {"th": "ซอย|เปลี่ยว ไม่|มี|ใคร|ผ่าน|มา|เลย", "en": "The lane is deserted. No one comes past."}, {"th": "สุดท้าย|เรา|ต้อง|ค้างคืน|ใน|รถ", "en": "In the end we have to stay the night in the car."}, {"th": "รุ่งเช้า|มี|ลุง|คน|หนึ่ง|ขับ|รถไถ|ผ่าน|มา", "en": "The next morning a man comes past on a tractor."}, {"th": "ลุง: น้ำตก|อยู่|ตรง|นี้|เอง เดิน|ไป|สาม|นาที", "en": "The man: \"The waterfall's right here. Three minutes' walk.\""}],
       "cards": [
         { "thai": "เรา", "translit": "rao", "english": "we / us / I (casual)", "note": "Also a casual I, and you from an adult to a child: เราชื่ออะไรจ๊ะ." },
         { "thai": "ขับ", "translit": "khàp", "english": "to drive" },
@@ -39911,8 +39903,7 @@
         { "thai": "เที่ยว", "translit": "thîao", "english": "to go out / travel for fun", "note": "Catch-all for any leisure outing." },
         { "thai": "น้ำตก", "translit": "nám-tòk", "english": "waterfall", "note": "Also a spicy Isan meat salad." },
         { "thai": "เพื่อน", "translit": "phʉ̂an", "english": "friend" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
-        { "thai": "ลัด", "translit": "lát", "english": "to take a short cut", "note": "ทางลัด = a short cut." },
+        { "thai": "ทางลัด", "translit": "thaang-lát", "english": "short cut", "note": "For a road, and for any quick way of doing something." },
         { "thai": "ดีกว่า", "translit": "dii gwàa", "english": "better", "words": ["ดี::good", "กว่า::more … than (comparative)"] },
         { "thai": "ดี", "translit": "dii", "english": "good" },
         { "thai": "กว่า", "translit": "gwàa", "english": "more … than (comparative)", "note": "Adjective + กว่า: ถูกกว่า = cheaper. \"Cheaper than X\" = ถูกกว่า X." },
@@ -40764,12 +40755,11 @@
       "group": "Easy",
       "name": "Breakdown on the Way",
       "description": "We were going to the beach, but we stay in a very small town.",
-      "passage": [{"th": "รถ|เสีย|กลาง|ทาง|ไป|ทะเล", "en": "The car breaks down on the way to the sea."}, {"th": "เรา|เข็น|รถ|เข้า|อู่|ที่|ใกล้|ที่สุด", "en": "We push it into the nearest garage."}, {"th": "ช่าง: ต้อง|รอ|อะไหล่|สอง|วัน", "en": "Mechanic: \"We have to wait two days for the part.\""}, {"th": "ช่าง: ละแวก|นี้|มี|บ้านพัก|ของ|ป้า|ผม", "en": "Mechanic: \"My aunt has lodgings around here.\""}, {"th": "ที่|บ้านพัก|ป้า|ทำ|อาหาร|อร่อย|มาก", "en": "At the lodgings, his aunt cooks very well."}, {"th": "หน้า|บ้าน|มี|ลำธาร|ร่มรื่น", "en": "In front of the house is a shady stream."}, {"th": "สอง|วัน|ต่อ|มา รถ|ซ่อม|เสร็จ", "en": "Two days later, the car is fixed."}, {"th": "ลูก: ไม่|ต้อง|ไป|ทะเล|แล้ว|ก็|ได้|ครับ", "en": "Son: \"We don't need to go to the sea now.\""}],
+      "passage": [{"th": "รถ|เสีย|กลางทาง|ไป|ทะเล", "en": "The car breaks down on the way to the sea."}, {"th": "เรา|เข็น|รถ|เข้า|อู่|ที่|ใกล้|ที่สุด", "en": "We push it into the nearest garage."}, {"th": "ช่าง: ต้อง|รอ|อะไหล่|สอง|วัน", "en": "Mechanic: \"We have to wait two days for the part.\""}, {"th": "ช่าง: ละแวก|นี้|มี|บ้านพัก|ของ|ป้า|ผม", "en": "Mechanic: \"My aunt has lodgings around here.\""}, {"th": "ที่|บ้านพัก|ป้า|ทำ|อาหาร|อร่อย|มาก", "en": "At the lodgings, his aunt cooks very well."}, {"th": "หน้า|บ้าน|มี|ลำธาร|ร่มรื่น", "en": "In front of the house is a shady stream."}, {"th": "สอง|วัน|ต่อ|มา รถ|ซ่อม|เสร็จ", "en": "Two days later, the car is fixed."}, {"th": "ลูก: ไม่|ต้อง|ไป|ทะเล|แล้ว|ก็|ได้|ครับ", "en": "Son: \"We don't need to go to the sea now.\""}],
       "cards": [
         { "thai": "รถ", "translit": "rót", "english": "car / vehicle" },
         { "thai": "เสีย", "translit": "sǐa", "english": "broken / spoiled / to lose", "note": "Rising tone. Compare เสี่ย (low) rich boss." },
-        { "thai": "กลาง", "translit": "glaang", "english": "middle, centre" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "กลางทาง", "translit": "glaang-thaang", "english": "halfway there, partway through the journey", "note": "Where things go wrong: น้ำมันหมดกลางทาง = to run out of petrol halfway." },
         { "thai": "ไป", "translit": "pai", "english": "to go", "note": "p. Compare ใบ (b) leaf." },
         { "thai": "ทะเล", "translit": "thá-lee", "english": "sea / ocean" },
         { "thai": "เรา", "translit": "rao", "english": "we / us / I (casual)", "note": "Also a casual I, and you from an adult to a child: เราชื่ออะไรจ๊ะ." },
@@ -41331,7 +41321,7 @@
       "group": "Easy",
       "name": "The Noodle Shop Boss",
       "description": "He says he's retiring. He says it every year.",
-      "passage": [{"th": "เถ้าแก่|ร้าน|ก๋วยเตี๋ยว|อายุ|แปด|สิบ|แล้ว", "en": "The owner of the noodle shop is eighty."}, {"th": "เขา|มี|กุ๊ก|สอง|คน|กับ|เสมียน|หนึ่ง|คน", "en": "He has two cooks and one clerk."}, {"th": "ลูกชาย|เป็น|ทายาท แต่|ทำงาน|เป็น|เลขา|ใน|เมือง", "en": "His son is the heir, but works as a secretary in town."}, {"th": "เถ้าแก่: ปี|หน้า|จะ|เลิก|แล้ว", "en": "Owner: \"Next year I'll stop.\""}, {"th": "เถ้าแก่|พูด|อย่าง|นี้|ทุก|ปี", "en": "He says this every year."}, {"th": "วันเกิด|เถ้าแก่ เขา|เป็น|เจ้าภาพ|เลี้ยง|ทั้ง|ตลาด", "en": "On his birthday, he hosts a meal for the whole market."}, {"th": "ลูกชาย: พ่อ|พัก|บ้าง|เถอะ", "en": "Son: \"Dad, get some rest.\""}, {"th": "เถ้าแก่|ทำ|หน้า|งง แล้ว|ไป|ต้ม|น้ำซุป|ต่อ", "en": "He looks puzzled, and goes back to boiling the soup."}],
+      "passage": [{"th": "เถ้าแก่|ร้าน|ก๋วยเตี๋ยว|อายุ|แปด|สิบ|แล้ว", "en": "The owner of the noodle shop is eighty."}, {"th": "เขา|มี|กุ๊ก|สอง|คน|กับ|เสมียน|หนึ่ง|คน", "en": "He has two cooks and one clerk."}, {"th": "ลูกชาย|เป็น|ทายาท แต่|ทำงาน|เป็น|เลขา|ใน|เมือง", "en": "His son is the heir, but works as a secretary in town."}, {"th": "เถ้าแก่: ปี|หน้า|จะ|เลิก|แล้ว", "en": "Owner: \"Next year I'll stop.\""}, {"th": "เถ้าแก่|พูด|อย่าง|นี้|ทุก|ปี", "en": "He says this every year."}, {"th": "วันเกิด|เถ้าแก่ เขา|เป็น|เจ้าภาพ|เลี้ยง|ทั้ง|ตลาด", "en": "On his birthday, he hosts a meal for the whole market."}, {"th": "ลูกชาย: พ่อ|พัก|บ้าง|เถอะ", "en": "Son: \"Dad, get some rest.\""}, {"th": "เถ้าแก่|ทำหน้า|งง แล้ว|ไป|ต้ม|น้ำซุป|ต่อ", "en": "He looks puzzled, and goes back to boiling the soup."}],
       "cards": [
         { "thai": "เถ้าแก่", "translit": "thâo-gɛ̀ɛ", "english": "shop owner, boss (Chinese-Thai)" },
         { "thai": "ร้าน", "translit": "ráan", "english": "shop / store" },
@@ -41374,7 +41364,7 @@
         { "thai": "พัก", "translit": "phák", "english": "to rest / stay", "note": "พักที่โรงแรม = stay at a hotel." },
         { "thai": "บ้าง", "translit": "bâang", "english": "some / any (at all)", "note": "มีอะไรบ้าง = what is there?" },
         { "thai": "เถอะ", "translit": "thə̀", "english": "let's / go ahead and (suggestion)", "note": "ไปกันเถอะ = let's go!" },
-        { "thai": "ทำ", "translit": "tham", "english": "to do / to make" },
+        { "thai": "ทำหน้า", "translit": "tham-nâa", "english": "to make a face, to look (puzzled, sad…)", "note": "The look comes after it: ทำหน้างง = to look puzzled." },
         { "thai": "งง", "translit": "ngong", "english": "puzzled, baffled (casual)", "note": "งงเลย ไม่รู้จะไปทางไหน = I'm baffled; I don't know which way to go." },
         { "thai": "ไป", "translit": "pai", "english": "to go", "note": "p. Compare ใบ (b) leaf." },
         { "thai": "ต้ม", "translit": "tôm", "english": "to boil", "note": "Falling tone. Compare ตม (mid) mud." },
@@ -42189,7 +42179,7 @@
       "group": "Easy",
       "name": "The Old Man's Marathon",
       "description": "Sixty-five, sore knees, and he won't stop.",
-      "passage": [{"th": "ลุง|อายุ|หก|สิบ|ห้า|ปี|แล้ว ยัง|จะ|ลง|วิ่ง|มาราธอน", "en": "Uncle is sixty-five, and he's still entered a marathon."}, {"th": "ลูก|บอก|ว่า พ่อ|แก่|แล้ว อย่า|วิ่ง|เลย", "en": "His son says, \"You're old, Dad. Don't run.\""}, {"th": "แต่|ลุง|ไม่|ยอม", "en": "But Uncle won't have it."}, {"th": "กิโล|ที่|สามสิบ ลุง|ปวด|ขา|มาก", "en": "At kilometre thirty his legs ache badly."}, {"th": "ลุง|บอก|ตัวเอง|ว่า ทน|ไว้ อีก|นิด|เดียว", "en": "He tells himself, \"Hang in there, not far now.\""}, {"th": "ข้าง|ทาง|มี|หนุ่ม|คน|หนึ่ง|นั่ง|ลง|บ่น|ว่า ยอม|แล้ว ไม่|ไหว|แล้ว", "en": "By the road a young man sits down, groaning, \"I give up. I can't do it.\""}, {"th": "ลุง|วิ่ง|ผ่าน|เขา|ไป|ช้า_ๆ", "en": "Uncle runs slowly past him."}, {"th": "พอ|ลุง|เข้า|เส้น|ชัย ลูก|ก็|วิ่ง|มา|กอด", "en": "When he crosses the finish line, his son runs to hug him."}, {"th": "ลูก: ยอม|ใจ|เลย|พ่อ", "en": "His son: \"I have to hand it to you, Dad.\""}],
+      "passage": [{"th": "ลุง|อายุ|หก|สิบ|ห้า|ปี|แล้ว ยัง|จะ|ลง|วิ่ง|มาราธอน", "en": "Uncle is sixty-five, and he's still entered a marathon."}, {"th": "ลูก|บอก|ว่า พ่อ|แก่|แล้ว อย่า|วิ่ง|เลย", "en": "His son says, \"You're old, Dad. Don't run.\""}, {"th": "แต่|ลุง|ไม่|ยอม", "en": "But Uncle won't have it."}, {"th": "กิโล|ที่|สามสิบ ลุง|ปวด|ขา|มาก", "en": "At kilometre thirty his legs ache badly."}, {"th": "ลุง|บอก|ตัวเอง|ว่า ทน|ไว้ อีก|นิด|เดียว", "en": "He tells himself, \"Hang in there, not far now.\""}, {"th": "ข้างทาง|มี|หนุ่ม|คน|หนึ่ง|นั่ง|ลง|บ่น|ว่า ยอม|แล้ว ไม่|ไหว|แล้ว", "en": "By the road a young man sits down, groaning, \"I give up. I can't do it.\""}, {"th": "ลุง|วิ่ง|ผ่าน|เขา|ไป|ช้า_ๆ", "en": "Uncle runs slowly past him."}, {"th": "พอ|ลุง|เข้า|เส้น|ชัย ลูก|ก็|วิ่ง|มา|กอด", "en": "When he crosses the finish line, his son runs to hug him."}, {"th": "ลูก: ยอม|ใจ|เลย|พ่อ", "en": "His son: \"I have to hand it to you, Dad.\""}],
       "cards": [
         { "thai": "ลุง", "translit": "lung", "english": "uncle (any older man)" },
         { "thai": "อายุ", "translit": "aa-yú", "english": "age" },
@@ -42227,8 +42217,7 @@
         { "thai": "อีก", "translit": "ìik", "english": "again / more / another" },
         { "thai": "นิด", "translit": "nít", "english": "a little, a bit" },
         { "thai": "เดียว", "translit": "diao", "english": "single / alone / one" },
-        { "thai": "ข้าง", "translit": "khâang", "english": "side / beside / next to" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ข้างทาง", "translit": "khâang-thaang", "english": "by the road, roadside", "note": "ร้านข้างทาง = a roadside stall." },
         { "thai": "มี", "translit": "mii", "english": "to have / there is" },
         { "thai": "หนุ่ม", "translit": "nùm", "english": "young man" },
         { "thai": "คน", "translit": "khon", "english": "person / people" },
@@ -43290,6 +43279,70 @@
         { "thai": "ไม่ใช่ความผิดฉัน", "translit": "mâi châi khwaam-phìt chǎn", "english": "it's not my fault", "note": "Calmer than อย่ามาโทษฉัน. In full, ความผิดของฉัน; speech drops ของ. Men say ผม.", "words": ["ไม่ใช่::is not / not", "ความผิด::guilt, offence, fault", "ฉัน::I / me (female, informal)"] },
         { "thai": "ไม่ใช่", "translit": "mâi châi", "english": "is not / not", "words": ["ไม่::not / no", "ใช่::yes / that's right"] },
         { "thai": "ใคร", "translit": "khrai", "english": "who" }
+      ]
+    },
+    {
+      "id": "rs-the-sparring-partner",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "The Sparring Partner",
+      "description": "Coach has one rule, and it gets forgotten on day one.",
+      "passage": [{"th": "เดือน|หน้า|พี่|ก้อง|จะ|ขึ้นชก|กับ|แชมป์โลก", "en": "Next month Kong is fighting the world champion."}, {"th": "ผม|เป็น|คู่ซ้อม|ของ|เขา", "en": "I'm his sparring partner."}, {"th": "กติกา|ของ|ครู|มี|ข้อ|เดียว ห้าม|เตะ|แรง", "en": "Coach has just one rule: no hard kicks."}, {"th": "แต่|วัน|แรก|ผม|ก็|ลืม|กติกา", "en": "But on the very first day, I forget the rule."}, {"th": "พี่|ก้อง|ล้ม|ลง|กลาง|สังเวียน แล้ว|ไม่|ยอม|ลุก", "en": "Kong goes down in the middle of the ring and won't get up."}, {"th": "ครู|ขึ้น|สังเวียน|แล้ว|เริ่ม|นับสิบ", "en": "Coach gets into the ring and starts counting to ten."}, {"th": "พอ|นับ|ถึง|เก้า พี่|ก้อง|ก็|ลืมตา|แล้ว|หัวเราะ", "en": "When he gets to nine, Kong opens his eyes and laughs."}, {"th": "ก้อง: ตกใจ|ไหม พี่|แกล้ง|เฉย_ๆ", "en": "Kong: \"Did I scare you? I was only pretending.\""}, {"th": "ครู: ดี งั้น|ซ้อม|ต่อ|อีก|สิบ|ยก", "en": "Coach: \"Good. Then you can do ten more rounds.\""}],
+      "cards": [
+        { "thai": "เดือน", "translit": "dʉan", "english": "month" },
+        { "thai": "หน้า", "translit": "nâa", "english": "face / front / next" },
+        { "thai": "พี่", "translit": "phîi", "english": "older sibling; you, I (to or from someone older)", "note": "Also used to address anyone slightly older than you — server, taxi driver, etc." },
+        { "thai": "ก้อง", "translit": "gɔ̂ng", "english": "Kong (nickname; lit. to echo)" },
+        { "thai": "จะ", "translit": "jà", "english": "will / going to", "note": "Before the verb: จะไป = will go." },
+        { "thai": "ขึ้นชก", "translit": "khʉ̂n-chók", "english": "to fight, have a bout", "note": "Lit. to go up and box: up into the ring. ขึ้นชกครั้งแรก = your first fight." },
+        { "thai": "กับ", "translit": "gàp", "english": "with / and", "note": "Used to join nouns: ผมกับเพื่อน = me and a friend." },
+        { "thai": "แชมป์โลก", "translit": "chɛm-lôok", "english": "world champion" },
+        { "thai": "ผม", "translit": "phǒm", "english": "I / me (male)", "note": "Men's everyday I, polite with anyone; pairs with คุณ. Also = hair." },
+        { "thai": "เป็น", "translit": "pen", "english": "to be (identity / role)", "note": "Links two nouns: เขาเป็นครู. Never before an adjective: เขาสวย, not เขาเป็นสวย." },
+        { "thai": "คู่ซ้อม", "translit": "khûu-sɔ́ɔm", "english": "sparring partner" },
+        { "thai": "ของ", "translit": "khɔ̌ɔng", "english": "of / belonging to" },
+        { "thai": "เขา", "translit": "kháo", "english": "he / she / they", "say": "เค้า" },
+        { "thai": "กติกา", "translit": "gà-tì-gaa", "english": "rules (of a game or contest)", "note": "A country's laws and a school's rules are กฎ." },
+        { "thai": "ครู", "translit": "khruu", "english": "teacher / coach" },
+        { "thai": "มี", "translit": "mii", "english": "to have / there is" },
+        { "thai": "ข้อ", "translit": "khɔ̂ɔ", "english": "(classifier) questions, items, points", "note": "ข้อสอบห้าสิบข้อ = a fifty-question exam." },
+        { "thai": "เดียว", "translit": "diao", "english": "single / alone / one" },
+        { "thai": "ห้าม", "translit": "hâam", "english": "to forbid / no (doing)", "note": "On signs: ห้ามสูบบุหรี่ = no smoking." },
+        { "thai": "เตะ", "translit": "tè", "english": "to kick" },
+        { "thai": "แรง", "translit": "rɛɛng", "english": "strong / force" },
+        { "thai": "แต่", "translit": "tɛ̀ɛ", "english": "but" },
+        { "thai": "วัน", "translit": "wan", "english": "day" },
+        { "thai": "แรก", "translit": "rɛ̂ɛk", "english": "first" },
+        { "thai": "ก็", "translit": "gɔ̂", "english": "then / also / well…", "note": "Multi-purpose linker. ก็ได้ = that's OK." },
+        { "thai": "ลืม", "translit": "lʉʉm", "english": "to forget" },
+        { "thai": "ล้ม", "translit": "lóm", "english": "to fall over", "note": "High tone. Compare ลม (mid) wind." },
+        { "thai": "ลง", "translit": "long", "english": "to go down / get off", "note": "ลงรถ = get out of the car / off the bus." },
+        { "thai": "กลาง", "translit": "glaang", "english": "middle, centre" },
+        { "thai": "สังเวียน", "translit": "sǎng-wian", "english": "the (boxing) ring", "note": "ขึ้นสังเวียน = to step into the ring. เวที is also any stage." },
+        { "thai": "แล้ว", "translit": "lɛ́ɛo", "english": "already / and then" },
+        { "thai": "ไม่", "translit": "mâi", "english": "not / no", "note": "Falling tone. Compare ไม้ (high) wood, ใหม่ (low) new, ไหม (rising) question word, ไหม้ (falling too) to burn. ไม้ใหม่ไม่ไหม้ = new wood doesn't burn." },
+        { "thai": "ยอม", "translit": "yɔɔm", "english": "to give in / allow" },
+        { "thai": "ลุก", "translit": "lúk", "english": "to get up / rise" },
+        { "thai": "ขึ้น", "translit": "khʉ̂n", "english": "to go up / get on", "note": "ขึ้นรถ = get in the car / on the bus." },
+        { "thai": "เริ่ม", "translit": "rə̂əm", "english": "to start / begin" },
+        { "thai": "นับสิบ", "translit": "náp-sìp", "english": "to count to ten; to count a fighter out", "note": "The referee's count over a fighter who's down. โดนนับสิบ = to be counted out." },
+        { "thai": "พอ", "translit": "phɔɔ", "english": "enough / as soon as" },
+        { "thai": "นับ", "translit": "náp", "english": "to count" },
+        { "thai": "ถึง", "translit": "thʉ̌ng", "english": "to arrive / reach / until" },
+        { "thai": "เก้า", "translit": "gâao", "english": "9 — nine" },
+        { "thai": "ลืมตา", "translit": "lʉʉm-taa", "english": "to open one's eyes" },
+        { "thai": "หัวเราะ", "translit": "hǔa-rɔ́", "english": "to laugh" },
+        { "thai": "ตกใจ", "translit": "tòk-jai", "english": "startled / shocked", "note": "Literally \"heart-falls\"." },
+        { "thai": "ไหม", "translit": "mǎi", "english": "yes/no question particle", "note": "Rising tone. Compare ไม่ (falling) not, ไม้ (high) wood, ใหม่ (low) new. Also silk." },
+        { "thai": "แกล้ง", "translit": "glɛ̂ɛng", "english": "to tease / bully / pretend" },
+        { "thai": "เฉย ๆ", "translit": "chə̌əi chə̌əi", "english": "just (nothing special) / so-so", "note": "ถามเฉย ๆ = just asking." },
+        { "thai": "ดี", "translit": "dii", "english": "good" },
+        { "thai": "งั้น", "translit": "ngán", "english": "like that / then / in that case", "note": "Spoken อย่างนั้น: งั้นก็ได้ = OK then." },
+        { "thai": "ซ้อม", "translit": "sɔ́ɔm", "english": "to practise, rehearse" },
+        { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "to continue / connect / per" },
+        { "thai": "อีก", "translit": "ìik", "english": "again / more / another" },
+        { "thai": "สิบ", "translit": "sìp", "english": "10 — ten" },
+        { "thai": "ยก", "translit": "yók", "english": "round", "note": "Same word as ยก = lift. A standard fight is 5 ยก of 3 minutes." }
       ]
     },
     {
@@ -45127,7 +45180,7 @@
       "group": "Medium",
       "name": "The Ride Home",
       "description": "A motorbike, a cemetery, and a cobra.",
-      "passage": [{"th": "ขี่|รถเครื่อง|บน|หนน", "en": "Riding a motorbike along the road,"}, {"th": "ผ่าน|เปรว|ตอน|มุ้งมิ้ง", "en": "past the cemetery at dusk,"}, {"th": "เห็น|งูบองหลา", "en": "I see a king cobra."}, {"th": "ตกใจ|จน|ล้ม", "en": "I get such a fright I fall off."}, {"th": "พลิกเหมีย|เข็ด|จังหู้", "en": "A sprained ankle, really sore."}, {"th": "นอน|พัก|ที่|หลา|ข้าง|ทาง", "en": "I rest in a pavilion by the road."}],
+      "passage": [{"th": "ขี่|รถเครื่อง|บน|หนน", "en": "Riding a motorbike along the road,"}, {"th": "ผ่าน|เปรว|ตอน|มุ้งมิ้ง", "en": "past the cemetery at dusk,"}, {"th": "เห็น|งูบองหลา", "en": "I see a king cobra."}, {"th": "ตกใจ|จน|ล้ม", "en": "I get such a fright I fall off."}, {"th": "พลิกเหมีย|เข็ด|จังหู้", "en": "A sprained ankle, really sore."}, {"th": "นอน|พัก|ที่|หลา|ข้างทาง", "en": "I rest in a pavilion by the road."}],
       "cards": [
         { "thai": "ขี่", "translit": "khìi", "english": "to ride (motorbike, bicycle)" },
         { "thai": "รถเครื่อง", "translit": "rót-khrʉ̂ang", "english": "motorbike", "note": "Central: มอเตอร์ไซค์." },
@@ -45149,8 +45202,7 @@
         { "thai": "พัก", "translit": "phák", "english": "to rest / stay", "note": "พักที่โรงแรม = stay at a hotel." },
         { "thai": "ที่", "translit": "thîi", "english": "at", "note": "ที่บ้าน = at home." },
         { "thai": "หลา", "translit": "lǎa", "english": "pavilion / rest hut", "note": "Central: ศาลา." },
-        { "thai": "ข้าง", "translit": "khâang", "english": "side / beside / next to" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" }
+        { "thai": "ข้างทาง", "translit": "khâang-thaang", "english": "by the road, roadside", "note": "ร้านข้างทาง = a roadside stall." }
       ]
     },
     {
@@ -52339,7 +52391,7 @@
       "group": "Medium",
       "name": "The Polite Office",
       "description": "Permission, excuses and a free lunch.",
-      "passage": [{"th": "ขอ|อนุญาต|เข้า|ห้อง|นะ|ครับ", "en": "Excuse me, may I come in?"}, {"th": "ประชุม|เสร็จ|แล้ว เขา|บอก|ว่า ขอ|ตัว|ก่อน|นะ|ครับ", "en": "When the meeting ends he says, \"Excuse me, I must be going.\""}, {"th": "ผู้จัดการ|เลี้ยง|ข้าว|ทีม", "en": "The manager treats the team to lunch."}, {"th": "เพราะ|ทุกคน|ทำงาน|เกิน|เวลา|มา|ทั้ง|อาทิตย์", "en": "Because everyone worked late all week."}, {"th": "อีเมล|จาก|ฝ่าย|บุคคล|ลง|ท้าย|ว่า จึง|เรียน|มา|เพื่อ|ทราบ", "en": "An email from HR ends, \"For your information.\""}, {"th": "ถ้า|มี|ปัญหา|ติดต่อ|สอบถาม|ฝ่าย|บุคคล|ได้", "en": "If there are any problems, contact HR."}],
+      "passage": [{"th": "ขอ|อนุญาต|เข้า|ห้อง|นะ|ครับ", "en": "Excuse me, may I come in?"}, {"th": "ประชุม|เสร็จ|แล้ว เขา|บอก|ว่า ขอ|ตัว|ก่อน|นะ|ครับ", "en": "When the meeting ends he says, \"Excuse me, I must be going.\""}, {"th": "ผู้จัดการ|เลี้ยง|ข้าว|ทีม", "en": "The manager treats the team to lunch."}, {"th": "เพราะ|ทุกคน|ทำงาน|เกิน|เวลา|มา|ทั้ง|อาทิตย์", "en": "Because everyone worked late all week."}, {"th": "อีเมล|จาก|ฝ่าย|บุคคล|ลงท้าย|ว่า จึง|เรียน|มา|เพื่อ|ทราบ", "en": "An email from HR ends, \"For your information.\""}, {"th": "ถ้า|มี|ปัญหา|ติดต่อ|สอบถาม|ฝ่าย|บุคคล|ได้", "en": "If there are any problems, contact HR."}],
       "cards": [
         { "thai": "ขออนุญาต", "translit": "khɔ̌ɔ à-nú-yâat", "english": "with your permission / excuse me", "note": "Before interrupting, leaving early, or speaking up to a senior.", "words": ["ขอ::to ask for / may I", "อนุญาต::to permit, allow"] },
         { "thai": "ขอ", "translit": "khɔ̌ɔ", "english": "to ask for / may I", "note": "Rising tone. Compare คอ (mid) neck, ข้อ (falling) joint." },
@@ -52376,8 +52428,7 @@
         { "thai": "ฝ่ายบุคคล", "translit": "fàai bùk-khon", "english": "HR (department)", "note": "Also just HR (เอชอาร์).", "words": ["ฝ่าย::side / party / department", "บุคคล::person, personnel"] },
         { "thai": "ฝ่าย", "translit": "fàai", "english": "side / party / department" },
         { "thai": "บุคคล", "translit": "bùk-khon", "english": "person, personnel" },
-        { "thai": "ลง", "translit": "long", "english": "to go down / get off", "note": "ลงรถ = get out of the car / off the bus." },
-        { "thai": "ท้าย", "translit": "tháai", "english": "end / last part" },
+        { "thai": "ลงท้าย", "translit": "long-tháai", "english": "to end with (a letter, a message, a word)", "note": "ลงท้ายด้วย… = to end with…: ผู้หญิงพูดลงท้ายด้วย ค่ะ." },
         { "thai": "จึงเรียนมาเพื่อทราบ", "translit": "jʉng rian maa phʉ̂a sâap", "english": "for your information (closing)", "words": ["จึง::so, therefore", "เรียน::Dear (opening an email)", "มา::to come", "เพื่อ::in order to / for (the sake of)", "ทราบ::to know (formal)"] },
         { "thai": "จึง", "translit": "jʉng", "english": "so, therefore" },
         { "thai": "เรียน", "translit": "rian", "english": "Dear (opening an email)", "note": "Also = to study." },
@@ -52502,7 +52553,7 @@
       "group": "Medium",
       "name": "The Product Recall",
       "description": "Refunds, a damaged brand and a loss.",
-      "passage": [{"th": "ผลิตภัณฑ์|ใหม่|มี|ปัญหา", "en": "The new product has a problem."}, {"th": "ลูกค้า|แจ้ง|ปัญหา|เข้า|มา|เยอะ", "en": "Lots of customers report problems."}, {"th": "บริษัท|คืน|เงิน|หรือ|เปลี่ยน|สินค้า|ให้", "en": "The company offers refunds or exchanges."}, {"th": "แบรนด์|เสีย|ชื่อ", "en": "The brand's reputation suffers."}, {"th": "ต้นทุน|สูง|ขึ้น รายได้|ลด|ลง", "en": "Costs go up; revenue goes down."}, {"th": "ไตรมาส|นี้|ขาดทุน", "en": "This quarter is a loss."}],
+      "passage": [{"th": "ผลิตภัณฑ์|ใหม่|มี|ปัญหา", "en": "The new product has a problem."}, {"th": "ลูกค้า|แจ้ง|ปัญหา|เข้า|มา|เยอะ", "en": "Lots of customers report problems."}, {"th": "บริษัท|คืน|เงิน|หรือ|เปลี่ยน|สินค้า|ให้", "en": "The company offers refunds or exchanges."}, {"th": "แบรนด์|เสียชื่อ", "en": "The brand's reputation suffers."}, {"th": "ต้นทุน|สูง|ขึ้น รายได้|ลด|ลง", "en": "Costs go up; revenue goes down."}, {"th": "ไตรมาส|นี้|ขาดทุน", "en": "This quarter is a loss."}],
       "cards": [
         { "thai": "ผลิตภัณฑ์", "translit": "phà-lìt-tà-phan", "english": "product" },
         { "thai": "ใหม่", "translit": "mài", "english": "new / again" },
@@ -52524,8 +52575,7 @@
         { "thai": "สินค้า", "translit": "sǐn-kháa", "english": "goods, product" },
         { "thai": "ให้", "translit": "hâi", "english": "for (someone)", "note": "ซื้อให้แม่ = buy for mum." },
         { "thai": "แบรนด์", "translit": "brɛɛn", "english": "brand" },
-        { "thai": "เสีย", "translit": "sǐa", "english": "broken / spoiled / to lose", "note": "Rising tone. Compare เสี่ย (low) rich boss." },
-        { "thai": "ชื่อ", "translit": "chʉ̂ʉ", "english": "name / to be called" },
+        { "thai": "เสียชื่อ", "translit": "sǐa-chʉ̂ʉ", "english": "to lose one's good name, get a bad reputation" },
         { "thai": "ต้นทุน", "translit": "tôn-thun", "english": "cost (of producing something)" },
         { "thai": "สูง", "translit": "sǔung", "english": "tall / high" },
         { "thai": "ขึ้น", "translit": "khʉ̂n", "english": "to go up / get on", "note": "ขึ้นรถ = get in the car / on the bus." },
@@ -52581,7 +52631,7 @@
       "group": "Medium",
       "name": "The Partnership",
       "description": "Shareholders, a launch and a rival.",
-      "passage": [{"th": "หุ้นส่วน|ใหม่|เซ็น|ข้อตกลง", "en": "A new business partner signs an agreement."}, {"th": "ผู้ถือหุ้น|ทุก|คน|เห็น|ด้วย ข้อตกลง|นี้|ต้อง|ต่อ|สัญญา|ทุก|ปี", "en": "All the shareholders agree; the agreement must be renewed every year."}, {"th": "จะ|เปิดตัว|ผลิตภัณฑ์|ร่วม|กัน", "en": "They'll launch a product together."}, {"th": "รายได้|และ|กระแส|เงินสด|ดี", "en": "Revenue and cash flow are good."}, {"th": "คู่แข่ง|ตกใจ", "en": "The competitors are startled."}, {"th": "ทนายความ|แนบ|เอกสาร|มา|กับ|อีเมล แล้ว|ลง|ท้าย|ว่า จึง|เรียน|มา|เพื่อ|ทราบ", "en": "The lawyer attaches the documents to an email and ends it, \"For your information.\""}],
+      "passage": [{"th": "หุ้นส่วน|ใหม่|เซ็น|ข้อตกลง", "en": "A new business partner signs an agreement."}, {"th": "ผู้ถือหุ้น|ทุก|คน|เห็น|ด้วย ข้อตกลง|นี้|ต้อง|ต่อ|สัญญา|ทุก|ปี", "en": "All the shareholders agree; the agreement must be renewed every year."}, {"th": "จะ|เปิดตัว|ผลิตภัณฑ์|ร่วม|กัน", "en": "They'll launch a product together."}, {"th": "รายได้|และ|กระแส|เงินสด|ดี", "en": "Revenue and cash flow are good."}, {"th": "คู่แข่ง|ตกใจ", "en": "The competitors are startled."}, {"th": "ทนายความ|แนบ|เอกสาร|มา|กับ|อีเมล แล้ว|ลงท้าย|ว่า จึง|เรียน|มา|เพื่อ|ทราบ", "en": "The lawyer attaches the documents to an email and ends it, \"For your information.\""}],
       "cards": [
         { "thai": "หุ้นส่วน", "translit": "hûn-sùan", "english": "business partner" },
         { "thai": "ใหม่", "translit": "mài", "english": "new / again" },
@@ -52619,8 +52669,7 @@
         { "thai": "กับ", "translit": "gàp", "english": "with / and", "note": "Used to join nouns: ผมกับเพื่อน = me and a friend." },
         { "thai": "อีเมล", "translit": "ii-meeo", "english": "email" },
         { "thai": "แล้ว", "translit": "lɛ́ɛo", "english": "already / and then" },
-        { "thai": "ลง", "translit": "long", "english": "to go down / get off", "note": "ลงรถ = get out of the car / off the bus." },
-        { "thai": "ท้าย", "translit": "tháai", "english": "end / last part" },
+        { "thai": "ลงท้าย", "translit": "long-tháai", "english": "to end with (a letter, a message, a word)", "note": "ลงท้ายด้วย… = to end with…: ผู้หญิงพูดลงท้ายด้วย ค่ะ." },
         { "thai": "ว่า", "translit": "wâa", "english": "that (reporting) / to say", "note": "รู้ว่า… = know that…; บอกว่า… = said that…" },
         { "thai": "จึงเรียนมาเพื่อทราบ", "translit": "jʉng rian maa phʉ̂a sâap", "english": "for your information (closing)", "words": ["จึง::so, therefore", "เรียน::Dear (opening an email)", "มา::to come", "เพื่อ::in order to / for (the sake of)", "ทราบ::to know (formal)"] },
         { "thai": "จึง", "translit": "jʉng", "english": "so, therefore" },
@@ -53975,7 +54024,7 @@
       "group": "Medium",
       "name": "The Casino Raid",
       "description": "A godfather, a cheat and a kidnapping.",
-      "passage": [{"th": "ตำรวจ|บุก|บ่อน เจ้ามือ|หนี|ไป|ได้", "en": "Police raid a gambling den; the bookie gets away."}, {"th": "เจ้ามือ|โกง|และ|หลอก|ลูกค้า", "en": "The bookie cheated and deceived customers."}, {"th": "ห้อง|ข้าง|หลัง|มี|โสเภณี บาง|คน|ต้อง|ขายตัว|เพราะ|ติด|หนี้", "en": "In the back room there are prostitutes; some have to sell sex because they're in debt."}, {"th": "ใน|บ่อน|ยัง|เจอ|ยาเสพติด|อย่าง|ยาเค|ด้วย", "en": "Drugs such as ketamine are found in the den too."}, {"th": "เจ้าของ|บ่อน|เป็น|เจ้าพ่อ ลูกน้อง|พก|อาวุธเถื่อน", "en": "The den's owner is a godfather; his henchmen carry illegal weapons."}, {"th": "มี|คน|โดน|ลักพาตัว|ไป|เรียก|ค่าไถ่|ด้วย", "en": "Someone was also kidnapped for ransom."}],
+      "passage": [{"th": "ตำรวจ|บุก|บ่อน เจ้ามือ|หนี|ไป|ได้", "en": "Police raid a gambling den; the bookie gets away."}, {"th": "เจ้ามือ|โกง|และ|หลอก|ลูกค้า", "en": "The bookie cheated and deceived customers."}, {"th": "ห้อง|ข้าง|หลัง|มี|โสเภณี บาง|คน|ต้อง|ขายตัว|เพราะ|ติดหนี้", "en": "In the back room there are prostitutes; some have to sell sex because they're in debt."}, {"th": "ใน|บ่อน|ยัง|เจอ|ยาเสพติด|อย่าง|ยาเค|ด้วย", "en": "Drugs such as ketamine are found in the den too."}, {"th": "เจ้าของ|บ่อน|เป็น|เจ้าพ่อ ลูกน้อง|พก|อาวุธเถื่อน", "en": "The den's owner is a godfather; his henchmen carry illegal weapons."}, {"th": "มี|คน|โดน|ลักพาตัว|ไป|เรียก|ค่าไถ่|ด้วย", "en": "Someone was also kidnapped for ransom."}],
       "cards": [
         { "thai": "ตำรวจ", "translit": "tam-rùat", "english": "police / police officer" },
         { "thai": "บุก", "translit": "bùk", "english": "to invade / storm" },
@@ -53998,8 +54047,7 @@
         { "thai": "ต้อง", "translit": "tɔ̂ng", "english": "must / have to", "note": "ต้อง + verb: ต้องไป = have to go." },
         { "thai": "ขายตัว", "translit": "khǎai-tua", "english": "to sell sex (lit. sell oneself)" },
         { "thai": "เพราะ", "translit": "phrɔ́", "english": "because" },
-        { "thai": "ติด", "translit": "tìt", "english": "to stick / be stuck / hooked" },
-        { "thai": "หนี้", "translit": "nîi", "english": "debt" },
+        { "thai": "ติดหนี้", "translit": "tìt-nîi", "english": "to owe money, be in debt", "note": "ติดหนี้เพื่อน = to owe a friend money." },
         { "thai": "ใน", "translit": "nai", "english": "in / inside" },
         { "thai": "ยัง", "translit": "yang", "english": "still / yet / not yet" },
         { "thai": "เจอ", "translit": "jəə", "english": "to meet / find / run into" },
@@ -54026,7 +54074,7 @@
       "group": "Medium",
       "name": "The Dealer's Son",
       "description": "From ecstasy to juvenile detention.",
-      "passage": [{"th": "ลูกชาย|เสพ|ยาอี|ทุก|คืน", "en": "His son takes ecstasy every night."}, {"th": "เข้า|ก๊วน|เด็กแว้น", "en": "He joins a crew of street racers."}, {"th": "พี่ใหญ่|ใน|ก๊วน|เป็น|ลูกน้อง|เจ้าพ่อ แล้ว|ดึง|เขา|ไป|เป็น|เด็ก|เดินยา", "en": "The crew's big boss works for a godfather, and pulls him in as a drug runner."}, {"th": "พ่อ|ติด|หนี้|เงินกู้|นอกระบบ ดอกเบี้ย|โหด|มาก", "en": "His father owes money to loan sharks, at brutal interest."}, {"th": "ลูกชาย|โดน|จับ|ส่ง|สถานพินิจ", "en": "The son is sent to juvenile detention."}, {"th": "ส่วน|พ่อ|ติดคุก|อยู่|ก่อน|แล้ว", "en": "His father is already in jail."}],
+      "passage": [{"th": "ลูกชาย|เสพ|ยาอี|ทุก|คืน", "en": "His son takes ecstasy every night."}, {"th": "เข้า|ก๊วน|เด็กแว้น", "en": "He joins a crew of street racers."}, {"th": "พี่ใหญ่|ใน|ก๊วน|เป็น|ลูกน้อง|เจ้าพ่อ แล้ว|ดึง|เขา|ไป|เป็น|เด็ก|เดินยา", "en": "The crew's big boss works for a godfather, and pulls him in as a drug runner."}, {"th": "พ่อ|ติดหนี้|เงินกู้|นอกระบบ ดอกเบี้ย|โหด|มาก", "en": "His father owes money to loan sharks, at brutal interest."}, {"th": "ลูกชาย|โดน|จับ|ส่ง|สถานพินิจ", "en": "The son is sent to juvenile detention."}, {"th": "ส่วน|พ่อ|ติดคุก|อยู่|ก่อน|แล้ว", "en": "His father is already in jail."}],
       "cards": [
         { "thai": "ลูกชาย", "translit": "lûuk-chaai", "english": "son" },
         { "thai": "เสพ", "translit": "sèep", "english": "to use (drugs)" },
@@ -54049,8 +54097,7 @@
         { "thai": "เด็ก", "translit": "dèk", "english": "child / kid" },
         { "thai": "เดินยา", "translit": "dəən-yaa", "english": "to run drugs" },
         { "thai": "พ่อ", "translit": "phɔ̂ɔ", "english": "father / dad" },
-        { "thai": "ติด", "translit": "tìt", "english": "to stick / be stuck / hooked" },
-        { "thai": "หนี้", "translit": "nîi", "english": "debt" },
+        { "thai": "ติดหนี้", "translit": "tìt-nîi", "english": "to owe money, be in debt", "note": "ติดหนี้เพื่อน = to owe a friend money." },
         { "thai": "เงินกู้นอกระบบ", "translit": "ngən-gûu nɔ̂ɔk-rá-bòp", "english": "illegal loan / loan sharking (lit. outside the system)", "words": ["เงินกู้::loan", "นอกระบบ::outside the system, informal"] },
         { "thai": "เงินกู้", "translit": "ngən-gûu", "english": "loan" },
         { "thai": "นอกระบบ", "translit": "nɔ̂ɔk-rá-bòp", "english": "outside the system, informal" },
@@ -57101,7 +57148,7 @@
       "group": "Medium",
       "name": "Not Very Spicy",
       "description": "Auntie promised. Auntie lied.",
-      "passage": [{"th": "เพื่อน|บ่น|ว่า หิว|แล้ว|ว่ะ แดก|อะไร|ดี", "en": "My mate grumbles, \"I'm starving. What shall we eat?\""}, {"th": "เรา|แวะ|ร้าน|ส้มตำ|ข้าง|ทาง", "en": "We stop at a roadside som tam stall."}, {"th": "ป้า|คน|ขาย|บอก|ว่า ของ|ป้า|ไม่ค่อย|เผ็ด|หรอก|ลูก", "en": "The auntie selling it says, \"Mine's not very spicy, dear.\""}, {"th": "กิน|ไป|คำ|เดียว น้ำตา|ไหล|เลย", "en": "One bite and the tears are streaming."}, {"th": "เพื่อน|ด่า|ว่า ไม่|เผ็ด|เหี้ย|อะไร|วะ", "en": "My mate swears, \"Not spicy, my fucking arse.\""}, {"th": "เช้า|วัน|ต่อ|มา|เพื่อน|แสบ|รูตูด|ไป|ทั้ง|วัน", "en": "The next morning his arsehole burns all day."}, {"th": "แล้ว|ส่ง|ไลน์|มา|ว่า ไม่|กิน|ร้าน|นั้น|อีก|แล้ว|โว้ย", "en": "Then he sends me a LINE message: \"Never eating there again!\""}],
+      "passage": [{"th": "เพื่อน|บ่น|ว่า หิว|แล้ว|ว่ะ แดก|อะไร|ดี", "en": "My mate grumbles, \"I'm starving. What shall we eat?\""}, {"th": "เรา|แวะ|ร้าน|ส้มตำ|ข้างทาง", "en": "We stop at a roadside som tam stall."}, {"th": "ป้า|คน|ขาย|บอก|ว่า ของ|ป้า|ไม่ค่อย|เผ็ด|หรอก|ลูก", "en": "The auntie selling it says, \"Mine's not very spicy, dear.\""}, {"th": "กิน|ไป|คำ|เดียว น้ำตา|ไหล|เลย", "en": "One bite and the tears are streaming."}, {"th": "เพื่อน|ด่า|ว่า ไม่|เผ็ด|เหี้ย|อะไร|วะ", "en": "My mate swears, \"Not spicy, my fucking arse.\""}, {"th": "เช้า|วัน|ต่อ|มา|เพื่อน|แสบ|รูตูด|ไป|ทั้ง|วัน", "en": "The next morning his arsehole burns all day."}, {"th": "แล้ว|ส่ง|ไลน์|มา|ว่า ไม่|กิน|ร้าน|นั้น|อีก|แล้ว|โว้ย", "en": "Then he sends me a LINE message: \"Never eating there again!\""}],
       "cards": [
         { "thai": "เพื่อน", "translit": "phʉ̂an", "english": "friend" },
         { "thai": "บ่น", "translit": "bòn", "english": "to complain, nag" },
@@ -57116,8 +57163,7 @@
         { "thai": "แวะ", "translit": "wɛ́", "english": "to drop by / stop off", "note": "แวะเซเว่น = stop at 7-Eleven." },
         { "thai": "ร้าน", "translit": "ráan", "english": "shop / store" },
         { "thai": "ส้มตำ", "translit": "sôm-tam", "english": "papaya salad" },
-        { "thai": "ข้าง", "translit": "khâang", "english": "side / beside / next to" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ข้างทาง", "translit": "khâang-thaang", "english": "by the road, roadside", "note": "ร้านข้างทาง = a roadside stall." },
         { "thai": "ป้า", "translit": "pâa", "english": "aunt (older than your parent)", "note": "Either side, older than your mother/father." },
         { "thai": "คน", "translit": "khon", "english": "person / people" },
         { "thai": "ขาย", "translit": "khǎai", "english": "to sell" },
@@ -57519,7 +57565,7 @@
       "group": "Medium",
       "name": "The Market Feud",
       "description": "One filthy insult, one police report, one fine.",
-      "passage": [{"th": "แม่ค้า|สอง|คน|ทะเลาะ|กัน|เรื่อง|ที่|ขาย|ของ", "en": "Two market vendors quarrel over a selling spot."}, {"th": "คน|หนึ่ง|ด่า|อีก|คน|ต่อ|หน้า|คน|ทั้ง|ตลาด|ว่า อีร้อยควย", "en": "In front of the whole market, one calls the other a filthy name for a slut."}, {"th": "คน|ที่|โดน|ด่า|ไม่|ด่า|กลับ แต่|ไป|แจ้งความ", "en": "The woman she insulted doesn't swear back; she goes to the police."}, {"th": "สุดท้าย|ศาล|ตัดสิน|ว่า|คน|ด่า|มี|ความผิด", "en": "In the end the court finds the one who swore guilty."}, {"th": "แม่ค้า|ปาก|ร้าย เลย|ต้อง|จ่าย|ค่าปรับ|ห้า|พัน|บาท", "en": "So the foul-mouthed vendor has to pay a five-thousand-baht fine."}, {"th": "ลูก|บ่น|ว่า เงิน|ห้า|พัน|นี่|ขาย|ผัก|ทั้ง|อาทิตย์|นะ|แม่", "en": "Her son grumbles, \"Five thousand is a whole week of selling vegetables, Mum.\""}],
+      "passage": [{"th": "แม่ค้า|สอง|คน|ทะเลาะ|กัน|เรื่อง|ที่|ขาย|ของ", "en": "Two market vendors quarrel over a selling spot."}, {"th": "คน|หนึ่ง|ด่า|อีก|คน|ต่อ|หน้า|คน|ทั้ง|ตลาด|ว่า อีร้อยควย", "en": "In front of the whole market, one calls the other a filthy name for a slut."}, {"th": "คน|ที่|โดน|ด่า|ไม่|ด่า|กลับ แต่|ไป|แจ้งความ", "en": "The woman she insulted doesn't swear back; she goes to the police."}, {"th": "สุดท้าย|ศาล|ตัดสิน|ว่า|คน|ด่า|มี|ความผิด", "en": "In the end the court finds the one who swore guilty."}, {"th": "แม่ค้า|ปากร้าย เลย|ต้อง|จ่าย|ค่าปรับ|ห้า|พัน|บาท", "en": "So the foul-mouthed vendor has to pay a five-thousand-baht fine."}, {"th": "ลูก|บ่น|ว่า เงิน|ห้า|พัน|นี่|ขาย|ผัก|ทั้ง|อาทิตย์|นะ|แม่", "en": "Her son grumbles, \"Five thousand is a whole week of selling vegetables, Mum.\""}],
       "cards": [
         { "thai": "แม่ค้า", "translit": "mɛ̂ɛ-kháa", "english": "vendor (woman)" },
         { "thai": "สอง", "translit": "sɔ̌ɔng", "english": "2 — two" },
@@ -57552,8 +57598,7 @@
         { "thai": "มีความผิด", "translit": "mii khwaam-phìt", "english": "guilty", "words": ["มี::to have / there is", "ความผิด::guilt, offence, fault"] },
         { "thai": "มี", "translit": "mii", "english": "to have / there is" },
         { "thai": "ความผิด", "translit": "khwaam-phìt", "english": "guilt, offence, fault" },
-        { "thai": "ปาก", "translit": "pàak", "english": "mouth" },
-        { "thai": "ร้าย", "translit": "ráai", "english": "bad / evil" },
+        { "thai": "ปากร้าย", "translit": "pàak-ráai", "english": "sharp-tongued, foul-mouthed", "note": "ปากร้ายใจดี = a sharp tongue but a kind heart." },
         { "thai": "เลย", "translit": "ləəi", "english": "so / therefore (casual)", "note": "Different from เลย meaning \"really/at all\" — context decides." },
         { "thai": "ต้อง", "translit": "tɔ̂ng", "english": "must / have to", "note": "ต้อง + verb: ต้องไป = have to go." },
         { "thai": "จ่าย", "translit": "jàai", "english": "to pay" },
@@ -57699,7 +57744,7 @@
       "group": "Medium",
       "name": "The Witness",
       "description": "A godfather, an order, and a checkpoint.",
-      "passage": [{"th": "เจ้าพ่อ|รู้|ว่า|มี|พยาน|เห็น|ตอน|มือปืน|ของ|เขา|ยิง|คน", "en": "The godfather learns there was a witness when his gunman shot a man."}, {"th": "เขา|สั่ง|ลูกน้อง|ว่า ไป|เก็บ|มัน|ซะ", "en": "He tells his men, \"Go and take him out.\""}, {"th": "แต่|ตำรวจ|พา|พยาน|ไป|ซ่อน|ไว้|ก่อน", "en": "But the police get the witness into hiding first."}, {"th": "ส่วน|มือปืน|ขับ|รถ|หนี|ไป|ทาง|ชายแดน", "en": "The gunman, meanwhile, drives off towards the border."}, {"th": "ตำรวจ|ตั้ง|ด่าน|รอ|อยู่ เลย|โดน|จับ|ได้", "en": "The police have set up a checkpoint, and he is caught."}, {"th": "ตำรวจ|บอก|ว่า|เขา|เป็น|อาชญากร|ที่|หนี|หมายจับ|มา|ห้า|ปี", "en": "Police say he is a criminal who had been on the run from an arrest warrant for five years."}, {"th": "สุดท้าย|เจ้าพ่อ|ก็|โดน|จับ|ตาม|ไป|อีก|คน", "en": "In the end the godfather is arrested too."}],
+      "passage": [{"th": "เจ้าพ่อ|รู้|ว่า|มี|พยาน|เห็น|ตอน|มือปืน|ของ|เขา|ยิง|คน", "en": "The godfather learns there was a witness when his gunman shot a man."}, {"th": "เขา|สั่ง|ลูกน้อง|ว่า ไป|เก็บ|มัน|ซะ", "en": "He tells his men, \"Go and take him out.\""}, {"th": "แต่|ตำรวจ|พา|พยาน|ไป|ซ่อน|ไว้|ก่อน", "en": "But the police get the witness into hiding first."}, {"th": "ส่วน|มือปืน|ขับ|รถ|หนี|ไป|ทาง|ชายแดน", "en": "The gunman, meanwhile, drives off towards the border."}, {"th": "ตำรวจ|ตั้งด่าน|รอ|อยู่ เลย|โดน|จับ|ได้", "en": "The police have set up a checkpoint, and he is caught."}, {"th": "ตำรวจ|บอก|ว่า|เขา|เป็น|อาชญากร|ที่|หนี|หมายจับ|มา|ห้า|ปี", "en": "Police say he is a criminal who had been on the run from an arrest warrant for five years."}, {"th": "สุดท้าย|เจ้าพ่อ|ก็|โดน|จับ|ตาม|ไป|อีก|คน", "en": "In the end the godfather is arrested too."}],
       "cards": [
         { "thai": "เจ้าพ่อ", "translit": "jâo-phɔ̂ɔ", "english": "godfather (crime boss)" },
         { "thai": "รู้", "translit": "rúu", "english": "to know (information)" },
@@ -57731,8 +57776,7 @@
         { "thai": "หนี", "translit": "nǐi", "english": "to flee / run away" },
         { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
         { "thai": "ชายแดน", "translit": "chaai-dɛɛn", "english": "border" },
-        { "thai": "ตั้ง", "translit": "tâng", "english": "to set up / place / a whole lot of" },
-        { "thai": "ด่าน", "translit": "dàan", "english": "police checkpoint" },
+        { "thai": "ตั้งด่าน", "translit": "tâng-dàan", "english": "to set up a (police) checkpoint", "note": "ข้างหน้ามีตำรวจตั้งด่าน = there's a police checkpoint ahead." },
         { "thai": "รอ", "translit": "rɔɔ", "english": "to wait" },
         { "thai": "อยู่", "translit": "yùu", "english": "to be at / stay / live", "note": "Also marks an ongoing action: กินอยู่ = is eating." },
         { "thai": "เลย", "translit": "ləəi", "english": "so / therefore (casual)", "note": "Different from เลย meaning \"really/at all\" — context decides." },
@@ -58731,7 +58775,7 @@
       "group": "Medium",
       "name": "A Family of Healers",
       "description": "Four generations of healers, and one vet.",
-      "passage": [{"th": "บ้าน|ฉัน|ทำงาน|รักษา|คน|กัน|มา|สี่|รุ่น|แล้ว", "en": "My family have been healing people for four generations."}, {"th": "แม่|ของ|ยาย|เคย|เป็น|หมอตำแย ทำ|คลอด|ให้|เด็ก|เกือบ|ทั้ง|หมู่บ้าน", "en": "Grandma's mother was a traditional midwife who delivered almost every child in the village."}, {"th": "ยาย|เคย|เป็น|หมอนวด|อยู่|ที่|กรุงเทพ|มา|สามสิบ|ปี", "en": "Grandma worked as a massage therapist in Bangkok for thirty years."}, {"th": "แม่|เป็น|แพทย์|อยู่|ที่|โรงพยาบาล|ประจำ|จังหวัด", "en": "Mum is a physician at the provincial hospital."}, {"th": "ส่วน|ฉัน|รัก|สัตว์ เลย|เรียน|สัตวแพทย์", "en": "As for me, I love animals, so I studied to be a vet."}, {"th": "ยาย|ชอบ|แซว|ว่า บ้าน|นี้|รักษา|ได้|ทุก|อย่าง|ทั้ง|คน|ทั้ง|หมา", "en": "Grandma likes to joke that this family can treat anything, people and dogs alike."}],
+      "passage": [{"th": "บ้าน|ฉัน|ทำงาน|รักษา|คน|กัน|มา|สี่|รุ่น|แล้ว", "en": "My family have been healing people for four generations."}, {"th": "แม่|ของ|ยาย|เคย|เป็น|หมอตำแย ทำคลอด|ให้|เด็ก|เกือบ|ทั้ง|หมู่บ้าน", "en": "Grandma's mother was a traditional midwife who delivered almost every child in the village."}, {"th": "ยาย|เคย|เป็น|หมอนวด|อยู่|ที่|กรุงเทพ|มา|สามสิบ|ปี", "en": "Grandma worked as a massage therapist in Bangkok for thirty years."}, {"th": "แม่|เป็น|แพทย์|อยู่|ที่|โรงพยาบาล|ประจำ|จังหวัด", "en": "Mum is a physician at the provincial hospital."}, {"th": "ส่วน|ฉัน|รัก|สัตว์ เลย|เรียน|สัตวแพทย์", "en": "As for me, I love animals, so I studied to be a vet."}, {"th": "ยาย|ชอบ|แซว|ว่า บ้าน|นี้|รักษา|ได้|ทุก|อย่าง|ทั้ง|คน|ทั้ง|หมา", "en": "Grandma likes to joke that this family can treat anything, people and dogs alike."}],
       "cards": [
         { "thai": "บ้าน", "translit": "bâan", "english": "house / home" },
         { "thai": "ฉัน", "translit": "chǎn", "english": "I / me (female, informal)", "note": "Subtitles use it for almost every \"I\"; in real life men usually say ผม." },
@@ -58749,8 +58793,7 @@
         { "thai": "เคย", "translit": "khəəi", "english": "have ever / used to (do)", "note": "เคยไปไหม = have you ever been?" },
         { "thai": "เป็น", "translit": "pen", "english": "to be (identity / role)", "note": "Links two nouns: เขาเป็นครู. Never before an adjective: เขาสวย, not เขาเป็นสวย." },
         { "thai": "หมอตำแย", "translit": "mɔ̌ɔ-tam-yɛɛ", "english": "traditional midwife" },
-        { "thai": "ทำ", "translit": "tham", "english": "to do / to make" },
-        { "thai": "คลอด", "translit": "khlɔ̂ɔt", "english": "to give birth" },
+        { "thai": "ทำคลอด", "translit": "tham-khlɔ̂ɔt", "english": "to deliver a baby (of a doctor or midwife)", "note": "The mother คลอด, gives birth; the doctor ทำคลอด." },
         { "thai": "ให้", "translit": "hâi", "english": "to give / let / for", "note": "ให้ฉันไป = let me go. ซื้อให้ = buy for (someone)." },
         { "thai": "เด็ก", "translit": "dèk", "english": "child / kid" },
         { "thai": "เกือบ", "translit": "gʉ̀ap", "english": "almost / nearly" },
@@ -59043,7 +59086,7 @@
       "group": "Medium",
       "name": "The Magic Doll",
       "description": "A folk tale about a poor girl and a kind deed.",
-      "passage": [{"th": "นาน|มา|แล้ว|มี|เด็ก|ผู้หญิง|ยากจน|คน|หนึ่ง|อยู่|กับ|แม่|ที่|ป่วย|หนัก", "en": "Long ago there was a poor girl who lived with her gravely ill mother."}, {"th": "วัน|หนึ่ง|เธอ|แบ่ง|ข้าว|ครึ่ง|หนึ่ง|ให้|หญิง|ชรา|ที่|นั่ง|หิว|อยู่|ข้าง|ทาง", "en": "One day she gave half her rice to an old woman sitting hungry by the road."}, {"th": "หญิง|ชรา|ยิ้ม|แล้ว|มอบ|ตุ๊กตา|ไม้|ตัว|หนึ่ง|ให้", "en": "The old woman smiled and gave her a wooden doll."}, {"th": "นาง|บอก|ว่า นี่|คือ|ตุ๊กตา|วิเศษ ถ้า|เจ้า|ปรารถนา|สิ่ง|ใด ขอ|พร|ได้|หนึ่ง|ข้อ", "en": "She said, \"This is a magic doll. Whatever you desire, you may make one wish.\""}, {"th": "คืน|นั้น|ดวงตา|ของ|ตุ๊กตา|เป็น|ประกาย|อย่าง|ประหลาด", "en": "That night the doll's eyes sparkled strangely."}, {"th": "เด็ก|ผู้หญิง|ไม่|ขอ|เงิน|ทอง แต่|ขอ|ให้|แม่|หาย|ป่วย", "en": "The girl didn't ask for money or gold; she asked for her mother to get well."}, {"th": "เช้า|วัน|ต่อ|มา|แม่|ก็|ลุก|ขึ้น|มา|หุงข้าว|ได้|เหมือน|เดิม", "en": "The next morning her mother got up and cooked the rice just as before."}, {"th": "นิทาน|เรื่อง|นี้|สอน|ให้|รู้|ว่า คน|ที่|มี|เมตตา|ย่อม|ได้|ดี", "en": "This tale teaches us that the kind-hearted are bound to be rewarded."}],
+      "passage": [{"th": "นาน|มา|แล้ว|มี|เด็ก|ผู้หญิง|ยากจน|คน|หนึ่ง|อยู่|กับ|แม่|ที่|ป่วย|หนัก", "en": "Long ago there was a poor girl who lived with her gravely ill mother."}, {"th": "วัน|หนึ่ง|เธอ|แบ่ง|ข้าว|ครึ่ง|หนึ่ง|ให้|หญิง|ชรา|ที่|นั่ง|หิว|อยู่|ข้างทาง", "en": "One day she gave half her rice to an old woman sitting hungry by the road."}, {"th": "หญิง|ชรา|ยิ้ม|แล้ว|มอบ|ตุ๊กตา|ไม้|ตัว|หนึ่ง|ให้", "en": "The old woman smiled and gave her a wooden doll."}, {"th": "นาง|บอก|ว่า นี่|คือ|ตุ๊กตา|วิเศษ ถ้า|เจ้า|ปรารถนา|สิ่ง|ใด ขอ|พร|ได้|หนึ่ง|ข้อ", "en": "She said, \"This is a magic doll. Whatever you desire, you may make one wish.\""}, {"th": "คืน|นั้น|ดวงตา|ของ|ตุ๊กตา|เป็น|ประกาย|อย่าง|ประหลาด", "en": "That night the doll's eyes sparkled strangely."}, {"th": "เด็ก|ผู้หญิง|ไม่|ขอ|เงิน|ทอง แต่|ขอ|ให้|แม่|หาย|ป่วย", "en": "The girl didn't ask for money or gold; she asked for her mother to get well."}, {"th": "เช้า|วัน|ต่อ|มา|แม่|ก็|ลุก|ขึ้น|มา|หุงข้าว|ได้|เหมือน|เดิม", "en": "The next morning her mother got up and cooked the rice just as before."}, {"th": "นิทาน|เรื่อง|นี้|สอน|ให้|รู้|ว่า คน|ที่|มี|เมตตา|ย่อม|ได้|ดี", "en": "This tale teaches us that the kind-hearted are bound to be rewarded."}],
       "cards": [
         { "thai": "นาน", "translit": "naan", "english": "for a long time" },
         { "thai": "มา", "translit": "maa", "english": "to come", "note": "Mid tone. Compare ม้า (high) horse, หมา (rising) dog." },
@@ -59070,8 +59113,7 @@
         { "thai": "ชรา", "translit": "chá-raa", "english": "old, aged (formal)", "note": "หญิงชรา = An old woman." },
         { "thai": "นั่ง", "translit": "nâng", "english": "to sit" },
         { "thai": "หิว", "translit": "hǐu", "english": "hungry" },
-        { "thai": "ข้าง", "translit": "khâang", "english": "side / beside / next to" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ข้างทาง", "translit": "khâang-thaang", "english": "by the road, roadside", "note": "ร้านข้างทาง = a roadside stall." },
         { "thai": "ยิ้ม", "translit": "yím", "english": "to smile" },
         { "thai": "มอบ", "translit": "mɔ̂ɔp", "english": "to give, hand over" },
         { "thai": "ตุ๊กตา", "translit": "túk-gà-taa", "english": "doll; soft toy" },
@@ -59457,7 +59499,7 @@
       "group": "Medium",
       "name": "The Old Railway Line",
       "description": "A walk along a track nobody uses any more.",
-      "passage": [{"th": "ใกล้|หมู่บ้าน|ผม|มี|ทาง|รถไฟ|เก่า|ที่|เลิก|ใช้|ไป|นาน|แล้ว", "en": "Near my village there is an old railway line that stopped being used long ago."}, {"th": "ราง|เหล็ก|ขึ้น|สนิม|และ|มี|หญ้า|ขึ้น|เต็ม", "en": "The steel rails are rusty and overgrown with grass."}, {"th": "ราง|โค้ง|ไป|ตาม|ภูเขา|ก่อน|จะ|หาย|เข้า|ไป|ใน|ป่า", "en": "The track curves round the mountain before vanishing into the forest."}, {"th": "ข้าง|ทาง|ยัง|มี|เสา|ไม้|เก่า ๆ ตั้ง|อยู่|เป็น|แถว", "en": "Beside the track there is still a row of old wooden posts standing."}, {"th": "ที่|สถานี|เก่า|มี|ซาก|รถไฟ|จอด|ทิ้ง|ไว้|ขบวน|หนึ่ง", "en": "At the old station, the wreck of a train has been left behind."}, {"th": "คุณตา|เล่า|ว่า|ทาง|รถไฟ|นี้|มี|ประวัติ|ยาวนาน|กว่า|ร้อย|ปี", "en": "Grandpa says this railway has a history of more than a hundred years."}, {"th": "สถานี|ไม้|หลัง|นั้น|ยังคง|สภาพ|ดั้งเดิม|ไว้|ทุก|อย่าง", "en": "That wooden station is still exactly as it was originally."}],
+      "passage": [{"th": "ใกล้|หมู่บ้าน|ผม|มี|ทาง|รถไฟ|เก่า|ที่|เลิก|ใช้|ไป|นาน|แล้ว", "en": "Near my village there is an old railway line that stopped being used long ago."}, {"th": "ราง|เหล็ก|ขึ้นสนิม|และ|มี|หญ้า|ขึ้น|เต็ม", "en": "The steel rails are rusty and overgrown with grass."}, {"th": "ราง|โค้ง|ไป|ตาม|ภูเขา|ก่อน|จะ|หาย|เข้า|ไป|ใน|ป่า", "en": "The track curves round the mountain before vanishing into the forest."}, {"th": "ข้าง|ทาง|ยัง|มี|เสา|ไม้|เก่า ๆ ตั้ง|อยู่|เป็น|แถว", "en": "Beside the track there is still a row of old wooden posts standing."}, {"th": "ที่|สถานี|เก่า|มี|ซาก|รถไฟ|จอด|ทิ้ง|ไว้|ขบวน|หนึ่ง", "en": "At the old station, the wreck of a train has been left behind."}, {"th": "คุณตา|เล่า|ว่า|ทาง|รถไฟ|นี้|มี|ประวัติ|ยาวนาน|กว่า|ร้อย|ปี", "en": "Grandpa says this railway has a history of more than a hundred years."}, {"th": "สถานี|ไม้|หลัง|นั้น|ยังคง|สภาพ|ดั้งเดิม|ไว้|ทุก|อย่าง", "en": "That wooden station is still exactly as it was originally."}],
       "cards": [
         { "thai": "ใกล้", "translit": "glâi", "english": "near", "note": "Falling tone. Compare ไกล (mid) far. The classic mix-up." },
         { "thai": "หมู่บ้าน", "translit": "mùu-bâan", "english": "village; housing estate" },
@@ -59474,8 +59516,8 @@
         { "thai": "แล้ว", "translit": "lɛ́ɛo", "english": "already / and then" },
         { "thai": "ราง", "translit": "raang", "english": "rail, track; gutter, trough" },
         { "thai": "เหล็ก", "translit": "lèk", "english": "iron / steel" },
+        { "thai": "ขึ้นสนิม", "translit": "khʉ̂n-sà-nǐm", "english": "to rust, go rusty" },
         { "thai": "ขึ้น", "translit": "khʉ̂n", "english": "to go up / get on", "note": "ขึ้นรถ = get in the car / on the bus." },
-        { "thai": "สนิม", "translit": "sà-nǐm", "english": "rust" },
         { "thai": "และ", "translit": "lɛ́", "english": "and", "note": "Formal/written. In speech, items are often listed without a connector." },
         { "thai": "หญ้า", "translit": "yâa", "english": "grass", "note": "Falling tone. Compare ยา (mid) medicine. ย่า (grandmother) sounds the same." },
         { "thai": "เต็ม", "translit": "tem", "english": "full" },
@@ -60733,7 +60775,7 @@
       "group": "Medium",
       "name": "Walking Round the Temple",
       "description": "Makha Bucha night with Grandma, and a pushy auntie.",
-      "passage": [{"th": "คืน|วันมาฆบูชา ยาย|พา|หลาน|ไป|เวียนเทียน|ที่|วัด", "en": "On Makha Bucha night, Grandma takes her granddaughter to the candle procession at the temple."}, {"th": "ทุกคน|ถือ|ดอกไม้|ธูป|เทียน แล้ว|เดิน|รอบ|โบสถ์|สาม|รอบ", "en": "Everyone carries flowers, incense and a candle, and walks three times round the ordination hall."}, {"th": "คน|เยอะ|มาก ขบวน|เลย|เคลื่อน|ไป|ช้า_ๆ", "en": "There are so many people that the procession moves slowly."}, {"th": "มี|ป้า|คน|หนึ่ง|คอย|แทรก|เข้า|มา|ข้างหน้า|ตลอด", "en": "One auntie keeps squeezing in ahead of them."}, {"th": "หลาน|กระซิบ|บอก|ยาย|ว่า ยาย|คะ ป้า|คน|นั้น|แซง|อีก|แล้ว", "en": "The girl whispers to Grandma, \"Grandma, that lady's pushed in again.\""}, {"th": "ยาย|หลีก|ทาง|ให้|ป้า แล้ว|เตือน|หลาน|เบา_ๆ ว่า มา|ทำบุญ อย่า|คิด|มาก|นะ|จ๊ะ", "en": "Grandma steps aside to let her by and gently reminds the girl, \"We're here to make merit. Don't let it bother you.\""}, {"th": "หลาน|พยัก|หน้า|แล้ว|เดิน|ต่อ|ไป|โดย|ไม่|พูด|อะไร", "en": "The girl nods and walks on without a word."}, {"th": "ครบ|สาม|รอบ|แล้ว สอง|ยาย|หลาน|ก็|ก้ม|ลง|กราบ|พระ", "en": "After three rounds, grandmother and granddaughter bow down before the Buddha image."}],
+      "passage": [{"th": "คืน|วันมาฆบูชา ยาย|พา|หลาน|ไป|เวียนเทียน|ที่|วัด", "en": "On Makha Bucha night, Grandma takes her granddaughter to the candle procession at the temple."}, {"th": "ทุกคน|ถือ|ดอกไม้|ธูป|เทียน แล้ว|เดิน|รอบ|โบสถ์|สาม|รอบ", "en": "Everyone carries flowers, incense and a candle, and walks three times round the ordination hall."}, {"th": "คน|เยอะ|มาก ขบวน|เลย|เคลื่อน|ไป|ช้า_ๆ", "en": "There are so many people that the procession moves slowly."}, {"th": "มี|ป้า|คน|หนึ่ง|คอย|แทรก|เข้า|มา|ข้างหน้า|ตลอด", "en": "One auntie keeps squeezing in ahead of them."}, {"th": "หลาน|กระซิบ|บอก|ยาย|ว่า ยาย|คะ ป้า|คน|นั้น|แซง|อีก|แล้ว", "en": "The girl whispers to Grandma, \"Grandma, that lady's pushed in again.\""}, {"th": "ยาย|หลีก|ทาง|ให้|ป้า แล้ว|เตือน|หลาน|เบา_ๆ ว่า มา|ทำบุญ อย่า|คิด|มาก|นะ|จ๊ะ", "en": "Grandma steps aside to let her by and gently reminds the girl, \"We're here to make merit. Don't let it bother you.\""}, {"th": "หลาน|พยักหน้า|แล้ว|เดิน|ต่อ|ไป|โดย|ไม่|พูด|อะไร", "en": "The girl nods and walks on without a word."}, {"th": "ครบ|สาม|รอบ|แล้ว สอง|ยาย|หลาน|ก็|ก้ม|ลง|กราบ|พระ", "en": "After three rounds, grandmother and granddaughter bow down before the Buddha image."}],
       "cards": [
         { "thai": "คืน", "translit": "khʉʉn", "english": "night / to give back" },
         { "thai": "วันมาฆบูชา", "translit": "wan-maa-khá-buu-chaa", "english": "Makha Bucha Day", "note": "Buddhist holiday, full moon of third lunar month." },
@@ -60787,8 +60829,7 @@
         { "thai": "คิด", "translit": "khít", "english": "to think", "note": "คิดถึง = to miss (someone)." },
         { "thai": "นะ", "translit": "ná", "english": "softener / \"you know?\"", "note": "Softens commands or requests. ไปนะ = let's go, OK?" },
         { "thai": "จ๊ะ", "translit": "já", "english": "soft, sweet particle (women; anyone to a child)", "note": "Variant of ค่ะ in informal contexts. Parents of either sex use it with children." },
-        { "thai": "พยัก", "translit": "phá-yák", "english": "to nod", "note": "Nearly always พยักหน้า (lit. nod the face): เขาพยักหน้า = He nodded." },
-        { "thai": "หน้า", "translit": "nâa", "english": "face / front" },
+        { "thai": "พยักหน้า", "translit": "phá-yák-nâa", "english": "to nod (your head)", "note": "The everyday way to say it; พยัก is rarely said alone. To shake your head is ส่ายหน้า." },
         { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "to continue / connect / per" },
         { "thai": "โดย", "translit": "dooi", "english": "by (agent / means)", "note": "เขียนโดย… = written by…" },
         { "thai": "ไม่", "translit": "mâi", "english": "not / no", "note": "Falling tone. Compare ไม้ (high) wood, ใหม่ (low) new, ไหม (rising) question word, ไหม้ (falling too) to burn. ไม้ใหม่ไม่ไหม้ = new wood doesn't burn." },
@@ -61178,7 +61219,7 @@
       "group": "Medium",
       "name": "Flood Volunteers",
       "description": "Students give up their holiday to help a flooded village.",
-      "passage": [{"th": "ปี|นี้|น้ำ|ท่วม|หนัก|ที่|จังหวัด|ข้าง_ๆ", "en": "This year there are bad floods in the next province."}, {"th": "ชาวบ้าน|ออก|มา|วอน|ให้|รัฐ|ส่ง|เรือ|มา|ช่วย", "en": "Villagers come out to appeal for the government to send boats to help."}, {"th": "นักศึกษา|กลุ่ม|หนึ่ง|อาสา|ไป|ช่วย|ทำ|ความ|สะอาด|บ้าน|ที่|โดน|น้ำ|ท่วม", "en": "A group of university students volunteer to help clean the flooded houses."}, {"th": "พวกเขา|สละ|เวลา|ปิดเทอม|ไป|ทั้ง|อาทิตย์", "en": "They give up a whole week of their holidays."}, {"th": "น้ำ|ซึม|เข้า|ผนัง|บ้าน|ทุก|หลัง ที่นอน|ก็|เปียก|หมด ต้อง|ยก|ออก|มา|ตาก|แดด", "en": "Water has soaked into the walls of every house, and the mattresses are all wet, so they have to carry them out to dry in the sun."}, {"th": "บาง|หลัง|มี|ต้นไม้|ล้ม|ทับ|จน|หลังคา|ทะลุ", "en": "At some houses a tree has fallen on the roof and gone right through it."}, {"th": "หน่วย|แพทย์|เคลื่อนที่|มา|ตรวจ|ชาวบ้าน|ที่|วัด", "en": "A mobile medical unit comes to examine the villagers at the temple."}, {"th": "สาม|เดือน|ต่อ|มา หมู่บ้าน|ก็|ค่อย_ๆ ฟื้น|ตัว", "en": "Three months later, the village is slowly getting back on its feet."}],
+      "passage": [{"th": "ปี|นี้|น้ำ|ท่วม|หนัก|ที่|จังหวัด|ข้าง_ๆ", "en": "This year there are bad floods in the next province."}, {"th": "ชาวบ้าน|ออก|มา|วอน|ให้|รัฐ|ส่ง|เรือ|มา|ช่วย", "en": "Villagers come out to appeal for the government to send boats to help."}, {"th": "นักศึกษา|กลุ่ม|หนึ่ง|อาสา|ไป|ช่วย|ทำ|ความ|สะอาด|บ้าน|ที่|โดน|น้ำ|ท่วม", "en": "A group of university students volunteer to help clean the flooded houses."}, {"th": "พวกเขา|สละ|เวลา|ปิดเทอม|ไป|ทั้ง|อาทิตย์", "en": "They give up a whole week of their holidays."}, {"th": "น้ำ|ซึม|เข้า|ผนัง|บ้าน|ทุก|หลัง ที่นอน|ก็|เปียก|หมด ต้อง|ยก|ออก|มา|ตาก|แดด", "en": "Water has soaked into the walls of every house, and the mattresses are all wet, so they have to carry them out to dry in the sun."}, {"th": "บาง|หลัง|มี|ต้นไม้|ล้ม|ทับ|จน|หลังคา|ทะลุ", "en": "At some houses a tree has fallen on the roof and gone right through it."}, {"th": "หน่วย|แพทย์|เคลื่อนที่|มา|ตรวจ|ชาวบ้าน|ที่|วัด", "en": "A mobile medical unit comes to examine the villagers at the temple."}, {"th": "สาม|เดือน|ต่อ|มา หมู่บ้าน|ก็|ค่อย_ๆ ฟื้นตัว", "en": "Three months later, the village is slowly getting back on its feet."}],
       "cards": [
         { "thai": "ปี", "translit": "pii", "english": "year" },
         { "thai": "นี้", "translit": "níi", "english": "this (after a noun)", "note": "คนนี้ = this person. Compare นี่, which stands alone." },
@@ -61246,8 +61287,7 @@
         { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "to continue / connect / per" },
         { "thai": "หมู่บ้าน", "translit": "mùu-bâan", "english": "village; housing estate" },
         { "thai": "ค่อย ๆ", "translit": "khɔ̂i khɔ̂i", "english": "gradually / bit by bit" },
-        { "thai": "ฟื้น", "translit": "fʉ́ʉn", "english": "to recover, come round; to revive" },
-        { "thai": "ตัว", "translit": "tua", "english": "body / self / (classifier for animals)" }
+        { "thai": "ฟื้นตัว", "translit": "fʉ́ʉn-tua", "english": "to recover, get back to normal", "note": "A patient, a town or the economy." }
       ]
     },
     {
@@ -63948,14 +63988,14 @@
       "group": "Medium",
       "name": "What's Up With You?",
       "description": "Three hours in the rain for nothing.",
-      "passage": [{"th": "เพื่อน: เป็นไร|ไป|น่ะ ทำไม|ทำ|หน้า|ยังงั้น", "en": "Friend: \"What's up with you? Why the long face?\""}, {"th": "ฉัน: โธ่ อุตส่าห์|ตื่น|แต่|เช้า|ไป|ต่อ|แถว|ซื้อ|บัตร|คอนเสิร์ต", "en": "Me: \"Ugh. I went to all the trouble of getting up early to queue for concert tickets.\""}, {"th": "ฉัน: ยืน|รอ|กลาง|ฝน|ตั้ง|สาม|ชั่วโมง สุดท้าย|บัตร|ก็|หมด", "en": "Me: \"I stood in the rain for three whole hours, and then they sold out.\""}, {"th": "เพื่อน: แหง|ล่ะ วง|นี้|แฟน|เยอะ|มาก", "en": "Friend: \"Well, obviously. That band has loads of fans.\""}, {"th": "เพื่อน: ถ้า|อยาก|ดู|จริง_ๆ ละก็ รอบ|หน้า|ไป|ด้วยกัน|ไหม", "en": "Friend: \"If you really want to see them, shall we go to the next show together?\""}, {"th": "ฉัน: ก็ได้ งั้น|รอบ|หน้า|ไป|ด้วยกัน|ก็แล้วกัน", "en": "Me: \"OK. The next show together, then.\""}],
+      "passage": [{"th": "เพื่อน: เป็นไร|ไป|น่ะ ทำไม|ทำหน้า|ยังงั้น", "en": "Friend: \"What's up with you? Why the long face?\""}, {"th": "ฉัน: โธ่ อุตส่าห์|ตื่น|แต่|เช้า|ไป|ต่อ|แถว|ซื้อ|บัตร|คอนเสิร์ต", "en": "Me: \"Ugh. I went to all the trouble of getting up early to queue for concert tickets.\""}, {"th": "ฉัน: ยืน|รอ|กลาง|ฝน|ตั้ง|สาม|ชั่วโมง สุดท้าย|บัตร|ก็|หมด", "en": "Me: \"I stood in the rain for three whole hours, and then they sold out.\""}, {"th": "เพื่อน: แหง|ล่ะ วง|นี้|แฟน|เยอะ|มาก", "en": "Friend: \"Well, obviously. That band has loads of fans.\""}, {"th": "เพื่อน: ถ้า|อยาก|ดู|จริง_ๆ ละก็ รอบ|หน้า|ไป|ด้วยกัน|ไหม", "en": "Friend: \"If you really want to see them, shall we go to the next show together?\""}, {"th": "ฉัน: ก็ได้ งั้น|รอบ|หน้า|ไป|ด้วยกัน|ก็แล้วกัน", "en": "Me: \"OK. The next show together, then.\""}],
       "cards": [
         { "thai": "เพื่อน", "translit": "phʉ̂an", "english": "friend" },
         { "thai": "เป็นไร", "translit": "pen-rai", "english": "what's wrong?, what's up? (casual)", "note": "Short for เป็นอะไร. เป็นไรไป = What's up with you?" },
         { "thai": "ไป", "translit": "pai", "english": "to go", "note": "p. Compare ใบ (b) leaf." },
         { "thai": "น่ะ", "translit": "nâ", "english": "you see / as for… (explaining)", "note": "ฉันน่ะเหรอ = me, you mean?" },
         { "thai": "ทำไม", "translit": "tham-mai", "english": "why" },
-        { "thai": "ทำ", "translit": "tham", "english": "to do / to make" },
+        { "thai": "ทำหน้า", "translit": "tham-nâa", "english": "to make a face, to look (puzzled, sad…)", "note": "The look comes after it: ทำหน้างง = to look puzzled." },
         { "thai": "หน้า", "translit": "nâa", "english": "face / front / next" },
         { "thai": "ยังงั้น", "translit": "yang-ngán", "english": "like that, that way (casual)", "note": "Spoken อย่างนั้น. อย่าทำยังงั้นสิ = Don't do that!" },
         { "thai": "ฉัน", "translit": "chǎn", "english": "I / me (female, informal)", "note": "Subtitles use it for almost every \"I\"; in real life men usually say ผม." },
@@ -64594,7 +64634,7 @@
       "group": "Medium",
       "name": "The Witch and the Knight",
       "description": "A spell, a sleeping princess and a hero.",
-      "passage": [{"th": "กาลครั้งหนึ่ง มี|แม่มด|ชั่วร้าย|อาศัย|อยู่|ใน|ป่า|ลึกลับ", "en": "Once upon a time, an evil witch lived in a mysterious forest."}, {"th": "นาง|ใช้|คาถา|ทำ|ให้|เจ้าหญิง|หลับ|ไป|ร้อย|ปี", "en": "She used a spell to make the princess sleep for a hundred years."}, {"th": "อัศวิน|หนุ่ม|คน|หนึ่ง|ออก|เดินทาง|ไป|ช่วย|เจ้าหญิง", "en": "A young knight set off to save the princess."}, {"th": "ระหว่าง|ทาง|มี|นางฟ้า|มา|บอก|ว่า นี่|คือ|โชคชะตา|ของ|เจ้า", "en": "On the way, a fairy came and told him, \"This is your destiny.\""}, {"th": "พอ|อัศวิน|มา|ถึง แม่มด|ก็|หายตัว|ไป", "en": "When the knight arrived, the witch vanished."}, {"th": "อัศวิน|ปลุก|เจ้าหญิง|ได้ ทุก|คน|บอก|ว่า|เป็น|เรื่อง|มหัศจรรย์", "en": "The knight woke the princess, and everyone said it was a miracle."}, {"th": "ตั้งแต่|นั้น|มา อัศวิน|ก็|กลายเป็น|ฮีโร่|ของ|ทุก|คน", "en": "From then on, the knight was everyone's hero."}],
+      "passage": [{"th": "กาลครั้งหนึ่ง มี|แม่มด|ชั่วร้าย|อาศัย|อยู่|ใน|ป่า|ลึกลับ", "en": "Once upon a time, an evil witch lived in a mysterious forest."}, {"th": "นาง|ใช้|คาถา|ทำ|ให้|เจ้าหญิง|หลับ|ไป|ร้อย|ปี", "en": "She used a spell to make the princess sleep for a hundred years."}, {"th": "อัศวิน|หนุ่ม|คน|หนึ่ง|ออก|เดินทาง|ไป|ช่วย|เจ้าหญิง", "en": "A young knight set off to save the princess."}, {"th": "ระหว่างทาง|มี|นางฟ้า|มา|บอก|ว่า นี่|คือ|โชคชะตา|ของ|เจ้า", "en": "On the way, a fairy came and told him, \"This is your destiny.\""}, {"th": "พอ|อัศวิน|มา|ถึง แม่มด|ก็|หายตัว|ไป", "en": "When the knight arrived, the witch vanished."}, {"th": "อัศวิน|ปลุก|เจ้าหญิง|ได้ ทุก|คน|บอก|ว่า|เป็น|เรื่อง|มหัศจรรย์", "en": "The knight woke the princess, and everyone said it was a miracle."}, {"th": "ตั้งแต่|นั้น|มา อัศวิน|ก็|กลายเป็น|ฮีโร่|ของ|ทุก|คน", "en": "From then on, the knight was everyone's hero."}],
       "cards": [
         { "thai": "กาลครั้งหนึ่ง", "translit": "gaan khráng nʉ̀ng", "english": "once upon a time", "note": "How a fairy tale opens, often กาลครั้งหนึ่งนานมาแล้ว (long, long ago)." },
         { "thai": "มี", "translit": "mii", "english": "to have / there is" },
@@ -64622,8 +64662,7 @@
         { "thai": "ออก", "translit": "ɔ̀ɔk", "english": "to go out / exit / leave" },
         { "thai": "เดินทาง", "translit": "dəən-thaang", "english": "to travel", "note": "Literally \"walk-path\"." },
         { "thai": "ช่วย", "translit": "chûai", "english": "to help / please (do)", "note": "ช่วย + verb = please: ช่วยพูดช้าๆ = please speak slowly." },
-        { "thai": "ระหว่าง", "translit": "rá-wàang", "english": "between / during" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ระหว่างทาง", "translit": "rá-wàang-thaang", "english": "on the way, en route", "note": "ระหว่างทางกลับบ้าน = on the way home." },
         { "thai": "นางฟ้า", "translit": "naang-fáa", "english": "angel; fairy" },
         { "thai": "มา", "translit": "maa", "english": "to come", "note": "Mid tone. Compare ม้า (high) horse, หมา (rising) dog." },
         { "thai": "บอก", "translit": "bɔ̀ɔk", "english": "to tell / say" },
@@ -69299,7 +69338,7 @@
       "group": "Medium",
       "name": "Enough Already",
       "description": "Three years of Saturdays, and then one letter.",
-      "passage": [{"th": "หัวหน้า|ให้|ผม|ทำงาน|ทุก|วันเสาร์|มา|สาม|ปี|แล้ว", "en": "My boss has had me working every Saturday for three years."}, {"th": "วัน|หนึ่ง ผม|เขียน|จดหมาย|ลาออก", "en": "One day I write a letter of resignation."}, {"th": "ผม: พอกันที|ครับ ผม|ไม่|ไหว|แล้ว", "en": "Me: \"I've had enough. I can't do it any more.\""}, {"th": "หัวหน้า: พอที อย่า|เล่น|ตลก", "en": "Boss: \"Stop it. Don't joke around.\""}, {"th": "ผม: ไม่|ได้|ล้อเล่น|ครับ", "en": "Me: \"I'm not kidding.\""}, {"th": "หัวหน้า: เอา|เถอะ ถ้า|เปลี่ยนใจ|ก็|กลับ|มา|ได้", "en": "Boss: \"Oh, all right. If you change your mind, you can come back.\""}, {"th": "สาม|เดือน|ต่อ|มา หัวหน้า|โทร|มา", "en": "Three months later, my boss calls."}, {"th": "หัวหน้า: เอา|ล่ะ เงินเดือน|ขึ้น|สอง|เท่า กลับ|มา|ไหม", "en": "Boss: \"Right then. Double the pay. Will you come back?\""}, {"th": "ผม: ขอ|คิด|ดู|ก่อน|ครับ", "en": "Me: \"Let me think about it first.\""}],
+      "passage": [{"th": "หัวหน้า|ให้|ผม|ทำงาน|ทุก|วันเสาร์|มา|สาม|ปี|แล้ว", "en": "My boss has had me working every Saturday for three years."}, {"th": "วัน|หนึ่ง ผม|เขียน|จดหมาย|ลาออก", "en": "One day I write a letter of resignation."}, {"th": "ผม: พอกันที|ครับ ผม|ไม่|ไหว|แล้ว", "en": "Me: \"I've had enough. I can't do it any more.\""}, {"th": "หัวหน้า: พอที อย่า|เล่นตลก", "en": "Boss: \"Stop it. Don't joke around.\""}, {"th": "ผม: ไม่|ได้|ล้อเล่น|ครับ", "en": "Me: \"I'm not kidding.\""}, {"th": "หัวหน้า: เอา|เถอะ ถ้า|เปลี่ยนใจ|ก็|กลับ|มา|ได้", "en": "Boss: \"Oh, all right. If you change your mind, you can come back.\""}, {"th": "สาม|เดือน|ต่อ|มา หัวหน้า|โทร|มา", "en": "Three months later, my boss calls."}, {"th": "หัวหน้า: เอา|ล่ะ เงินเดือน|ขึ้น|สอง|เท่า กลับ|มา|ไหม", "en": "Boss: \"Right then. Double the pay. Will you come back?\""}, {"th": "ผม: ขอ|คิด|ดู|ก่อน|ครับ", "en": "Me: \"Let me think about it first.\""}],
       "cards": [
         { "thai": "หัวหน้า", "translit": "hǔa-nâa", "english": "head / chief / boss" },
         { "thai": "ให้", "translit": "hâi", "english": "to give / let / for", "note": "ให้ฉันไป = let me go. ซื้อให้ = buy for (someone)." },
@@ -69322,8 +69361,7 @@
         { "thai": "ไหว", "translit": "wǎi", "english": "able to cope / manage", "note": "Rising tone. Compare ไว (mid) quick, ไหว้ (falling) to wai. ไม่ไหว = I can't take any more." },
         { "thai": "พอที", "translit": "phɔɔ-thii", "english": "stop it, enough!", "note": "Sharper than พอแล้ว." },
         { "thai": "อย่า", "translit": "yàa", "english": "don't", "note": "อย่า + verb: อย่าลืม = don't forget." },
-        { "thai": "เล่น", "translit": "lên", "english": "to play", "note": "Falling tone. Compare เลน (mid) lane." },
-        { "thai": "ตลก", "translit": "tà-lòk", "english": "funny" },
+        { "thai": "เล่นตลก", "translit": "lên-tà-lòk", "english": "to joke around, play the fool", "note": "Also what a comedian does on stage." },
         { "thai": "ได้", "translit": "dâai", "english": "can / get / did", "note": "After a verb = can: ไปได้. Before a verb = got to / did: ได้ไป." },
         { "thai": "ล้อเล่น", "translit": "lɔ́ɔ-lên", "english": "just kidding", "note": "ล้อ = to tease. พูดเล่น means the same." },
         { "thai": "เอาเถอะ", "translit": "ao thə̀", "english": "oh, all right", "note": "Giving in, or ending an argument.", "words": ["เอา::to take / want (a thing)", "เถอะ::let's / go ahead and (suggestion)"] },
@@ -70209,7 +70247,7 @@
       "group": "Medium",
       "name": "A Whale off the Coast",
       "description": "We set off to see one, with low hopes.",
-      "passage": [{"th": "เรา|นั่ง|เรือ|ออก|จาก|ชายฝั่ง|ตั้งแต่|เช้ามืด", "en": "We leave the coast by boat before dawn."}, {"th": "คน|ขับ|เรือ: ถ้า|โชคดี|จะ|เห็น|ปลาวาฬ", "en": "The boatman: \"If you're lucky you'll see a whale.\""}, {"th": "สาม|ชั่วโมง|ผ่าน|ไป ไม่|เห็น|อะไร|เลย", "en": "Three hours pass, and we see nothing at all."}, {"th": "เรา|จอด|ที่|เกาะ|เล็ก_ๆ มี|ค่าง|อยู่|บน|ต้นไม้", "en": "We stop at a small island, with langurs in the trees."}, {"th": "ค่าง|มา|แย่ง|กล้วย|ใน|มือ|ฉัน", "en": "A langur comes and snatches the banana from my hand."}, {"th": "ระหว่าง|ทาง|กลับ จู่_ๆ น้ำ|ก็|พุ่ง|ขึ้น|มา", "en": "On the way back, suddenly water shoots up."}, {"th": "คน|ขับ|เรือ: ปลาวาฬ", "en": "The boatman: \"A whale!\""}, {"th": "เรา|ทุกคน|ตะโกน|พร้อม|กัน โอ้โฮ", "en": "We all shout together: \"Wow!\""}],
+      "passage": [{"th": "เรา|นั่ง|เรือ|ออก|จาก|ชายฝั่ง|ตั้งแต่|เช้ามืด", "en": "We leave the coast by boat before dawn."}, {"th": "คน|ขับ|เรือ: ถ้า|โชคดี|จะ|เห็น|ปลาวาฬ", "en": "The boatman: \"If you're lucky you'll see a whale.\""}, {"th": "สาม|ชั่วโมง|ผ่าน|ไป ไม่|เห็น|อะไร|เลย", "en": "Three hours pass, and we see nothing at all."}, {"th": "เรา|จอด|ที่|เกาะ|เล็ก_ๆ มี|ค่าง|อยู่|บน|ต้นไม้", "en": "We stop at a small island, with langurs in the trees."}, {"th": "ค่าง|มา|แย่ง|กล้วย|ใน|มือ|ฉัน", "en": "A langur comes and snatches the banana from my hand."}, {"th": "ระหว่างทาง|กลับ จู่_ๆ น้ำ|ก็|พุ่ง|ขึ้น|มา", "en": "On the way back, suddenly water shoots up."}, {"th": "คน|ขับ|เรือ: ปลาวาฬ", "en": "The boatman: \"A whale!\""}, {"th": "เรา|ทุกคน|ตะโกน|พร้อม|กัน โอ้โฮ", "en": "We all shout together: \"Wow!\""}],
       "cards": [
         { "thai": "เรา", "translit": "rao", "english": "we / us / I (casual)", "note": "Also a casual I, and you from an adult to a child: เราชื่ออะไรจ๊ะ." },
         { "thai": "นั่ง", "translit": "nâng", "english": "to sit" },
@@ -70248,8 +70286,7 @@
         { "thai": "ใน", "translit": "nai", "english": "in / inside" },
         { "thai": "มือ", "translit": "mʉʉ", "english": "hand" },
         { "thai": "ฉัน", "translit": "chǎn", "english": "I / me (female, informal)", "note": "Subtitles use it for almost every \"I\"; in real life men usually say ผม." },
-        { "thai": "ระหว่าง", "translit": "rá-wàang", "english": "between / during" },
-        { "thai": "ทาง", "translit": "thaang", "english": "way / path / direction" },
+        { "thai": "ระหว่างทาง", "translit": "rá-wàang-thaang", "english": "on the way, en route", "note": "ระหว่างทางกลับบ้าน = on the way home." },
         { "thai": "กลับ", "translit": "glàp", "english": "to return / go back" },
         { "thai": "จู่ ๆ", "translit": "jùu jùu", "english": "suddenly, out of nowhere", "note": "จู่ ๆ ก็ร้องไห้ = She suddenly burst into tears." },
         { "thai": "น้ำ", "translit": "náam", "english": "water", "note": "High tone. Compare นำ (mid) to lead." },
@@ -70553,7 +70590,7 @@
       "group": "Medium",
       "name": "Learning by Heart",
       "description": "A semester of dialogues and one real conversation.",
-      "passage": [{"th": "ปีการศึกษา|นี้|ผม|เรียน|ภาษา|อังกฤษ", "en": "This academic year I'm studying English."}, {"th": "หลักสูตร|นี้|ให้|ท่องจำ|บทสนทนา|ทุก|อาทิตย์", "en": "This course has us memorise a dialogue every week."}, {"th": "จบ|ภาคเรียน|แรก ผม|ท่อง|ได้|ทุก|บท", "en": "By the end of the first semester, I can recite every one."}, {"th": "วัน|หนึ่ง|มี|ฝรั่ง|มา|ถาม|ทาง", "en": "One day a foreigner asks me the way."}, {"th": "ฝรั่ง: ขอโทษ|ครับ สถานี|อยู่|ไหน", "en": "Foreigner: \"Excuse me, where's the station?\""}, {"th": "ผม: ขอบคุณ|มาก|ครับ ผม|สบาย|ดี", "en": "Me: \"Thank you very much. I'm fine.\""}, {"th": "ฝรั่ง|ทำ|หน้า|งง แล้ว|เดิน|ต่อ", "en": "He looks puzzled and walks on."}, {"th": "ผม: ปริญญา|ก็|ช่วย|ไม่|ได้", "en": "Me: \"A degree couldn't have helped.\""}],
+      "passage": [{"th": "ปีการศึกษา|นี้|ผม|เรียน|ภาษา|อังกฤษ", "en": "This academic year I'm studying English."}, {"th": "หลักสูตร|นี้|ให้|ท่องจำ|บทสนทนา|ทุก|อาทิตย์", "en": "This course has us memorise a dialogue every week."}, {"th": "จบ|ภาคเรียน|แรก ผม|ท่อง|ได้|ทุก|บท", "en": "By the end of the first semester, I can recite every one."}, {"th": "วัน|หนึ่ง|มี|ฝรั่ง|มา|ถาม|ทาง", "en": "One day a foreigner asks me the way."}, {"th": "ฝรั่ง: ขอโทษ|ครับ สถานี|อยู่|ไหน", "en": "Foreigner: \"Excuse me, where's the station?\""}, {"th": "ผม: ขอบคุณ|มาก|ครับ ผม|สบาย|ดี", "en": "Me: \"Thank you very much. I'm fine.\""}, {"th": "ฝรั่ง|ทำหน้า|งง แล้ว|เดิน|ต่อ", "en": "He looks puzzled and walks on."}, {"th": "ผม: ปริญญา|ก็|ช่วย|ไม่|ได้", "en": "Me: \"A degree couldn't have helped.\""}],
       "cards": [
         { "thai": "ปีการศึกษา", "translit": "pii-gaan-sʉ̀k-sǎa", "english": "academic year" },
         { "thai": "นี้", "translit": "níi", "english": "this (after a noun)", "note": "คนนี้ = this person. Compare นี่, which stands alone." },
@@ -70589,8 +70626,7 @@
         { "thai": "มาก", "translit": "mâak", "english": "very / a lot" },
         { "thai": "สบาย", "translit": "sà-baai", "english": "comfortable / well" },
         { "thai": "ดี", "translit": "dii", "english": "good" },
-        { "thai": "ทำ", "translit": "tham", "english": "to do / to make" },
-        { "thai": "หน้า", "translit": "nâa", "english": "face / front" },
+        { "thai": "ทำหน้า", "translit": "tham-nâa", "english": "to make a face, to look (puzzled, sad…)", "note": "The look comes after it: ทำหน้างง = to look puzzled." },
         { "thai": "งง", "translit": "ngong", "english": "puzzled, baffled (casual)", "note": "งงเลย ไม่รู้จะไปทางไหน = I'm baffled; I don't know which way to go." },
         { "thai": "แล้ว", "translit": "lɛ́ɛo", "english": "already / and then" },
         { "thai": "เดิน", "translit": "dəən", "english": "to walk" },
@@ -73394,7 +73430,7 @@
       "group": "Medium",
       "name": "A Scratch on Sukhumvit",
       "description": "A tiny bump in traffic, and a driver who loses it.",
-      "passage": [{"th": "ตอน|เย็น ถนน|สุขุมวิท|รถ|ติด|มาก", "en": "In the evening the traffic on Sukhumvit Road is terrible."}, {"th": "รถกระบะ|คัน|หนึ่ง|ชน|ท้าย|รถ|พี่|อาร์ม|เบาๆ", "en": "A pickup gently bumps the back of Arm's car."}, {"th": "คนขับ|รถกระบะ|ลง|มา|ตะโกน|เหมือน|คน|บ้า", "en": "The pickup driver gets out shouting like a madman."}, {"th": "เขา|โมโห|จน|บ้า|เลือด เตะ|ประตู|รถ|พี่|อาร์ม", "en": "He's so angry he goes berserk and kicks Arm's car door."}, {"th": "พี่|อาร์ม: ใจเย็นๆ|ครับ แค่|รอย|นิดเดียว|เอง", "en": "Arm: \"Calm down. It's only a little scratch.\""}, {"th": "คน|แถว|นั้น|ยก|มือถือ|ขึ้น|มา|ถ่าย|คลิป", "en": "People nearby hold up their phones and film it."}, {"th": "คืน|นั้น|คลิป|ดัง|ไป|ทั่ว|ประเทศ", "en": "That night the clip goes viral across the country."}, {"th": "เรื่อง|ไม่|เป็น|เรื่อง|แท้ๆ สุดท้าย|คนขับ|ต้อง|ไป|โรงพัก", "en": "Such a silly fuss, and in the end the driver has to go to the police station."}, {"th": "ถ้า|ขอโทษ|ตั้งแต่|แรก ก็|จบ|เรื่อง|ไป|แล้ว", "en": "If he'd just said sorry, that would have been the end of it."}],
+      "passage": [{"th": "ตอน|เย็น ถนน|สุขุมวิท|รถ|ติด|มาก", "en": "In the evening the traffic on Sukhumvit Road is terrible."}, {"th": "รถกระบะ|คัน|หนึ่ง|ชนท้าย|รถ|พี่|อาร์ม|เบาๆ", "en": "A pickup gently bumps the back of Arm's car."}, {"th": "คนขับ|รถกระบะ|ลง|มา|ตะโกน|เหมือน|คน|บ้า", "en": "The pickup driver gets out shouting like a madman."}, {"th": "เขา|โมโห|จน|บ้า|เลือด เตะ|ประตู|รถ|พี่|อาร์ม", "en": "He's so angry he goes berserk and kicks Arm's car door."}, {"th": "พี่|อาร์ม: ใจเย็นๆ|ครับ แค่|รอย|นิดเดียว|เอง", "en": "Arm: \"Calm down. It's only a little scratch.\""}, {"th": "คน|แถว|นั้น|ยก|มือถือ|ขึ้น|มา|ถ่าย|คลิป", "en": "People nearby hold up their phones and film it."}, {"th": "คืน|นั้น|คลิป|ดัง|ไป|ทั่ว|ประเทศ", "en": "That night the clip goes viral across the country."}, {"th": "เรื่อง|ไม่|เป็น|เรื่อง|แท้ๆ สุดท้าย|คนขับ|ต้อง|ไป|โรงพัก", "en": "Such a silly fuss, and in the end the driver has to go to the police station."}, {"th": "ถ้า|ขอโทษ|ตั้งแต่|แรก ก็|จบ|เรื่อง|ไป|แล้ว", "en": "If he'd just said sorry, that would have been the end of it."}],
       "cards": [
         { "thai": "ตอน", "translit": "tɔɔn", "english": "when / during / part", "note": "ตอนเด็ก = when (I was) a child." },
         { "thai": "เย็น", "translit": "yen", "english": "evening (4–6 pm) / cool" },
@@ -73406,8 +73442,7 @@
         { "thai": "รถกระบะ", "translit": "rót-grà-bà", "english": "pickup truck", "note": "Thailand's best-selling kind of vehicle." },
         { "thai": "คัน", "translit": "khan", "english": "(classifier) cars, vehicles, umbrellas, spoons" },
         { "thai": "หนึ่ง", "translit": "nʉ̀ng", "english": "1 — one" },
-        { "thai": "ชน", "translit": "chon", "english": "to crash / collide" },
-        { "thai": "ท้าย", "translit": "tháai", "english": "end / last part" },
+        { "thai": "ชนท้าย", "translit": "chon-tháai", "english": "to hit from behind, rear-end (a car)", "note": "โดนชนท้าย = to be rear-ended." },
         { "thai": "พี่", "translit": "phîi", "english": "older sibling; you, I (to or from someone older)", "note": "Also used to address anyone slightly older than you — server, taxi driver, etc." },
         { "thai": "อาร์ม", "translit": "aam", "english": "Arm (nickname, from English)" },
         { "thai": "เบาๆ", "translit": "bao-bao", "english": "softer, gently" },
@@ -74434,7 +74469,7 @@
       "group": "Medium",
       "name": "A Bang in the Night",
       "description": "A storm, a loud bang, and the whole soi goes dark.",
-      "passage": [{"th": "เมื่อคืน|ฝน|ตก|หนัก ลม|ก็|แรง", "en": "Last night it rained hard, and the wind was strong."}, {"th": "สัก|พัก|ก็|มี|เสียง|ดัง|ตูม แล้ว|ไฟ|ก็|ดับ|ทั้ง|ซอย", "en": "After a while there was a loud boom, and the lights went out all down the soi."}, {"th": "แม่: เสียง|อะไร|น่ะ", "en": "Mum: \"What was that noise?\""}, {"th": "พ่อ: หม้อแปลงไฟฟ้า|หน้า|ปาก|ซอย|คง|ระเบิด", "en": "Dad: \"The transformer at the end of the soi must have blown.\""}, {"th": "ทั้ง|ซอย|มืด|หมด เหลือ|แต่|โรงแรม|ที่|มี|เครื่องปั่นไฟ", "en": "The whole soi was dark, except for the hotel, which has a generator."}, {"th": "พอ|เช้า เรา|เห็น|ต้นไม้|ล้ม|ทับ|เสาไฟฟ้า", "en": "In the morning we saw that a tree had fallen on an electricity pole."}, {"th": "ช่างไฟ|มา|ซ่อม|ตั้งแต่|เช้า กว่า|ไฟ|จะ|มา|ก็|เที่ยง", "en": "The electricians were there from early morning, but the power wasn't back until noon."}],
+      "passage": [{"th": "เมื่อคืน|ฝน|ตก|หนัก ลม|ก็|แรง", "en": "Last night it rained hard, and the wind was strong."}, {"th": "สัก|พัก|ก็|มี|เสียง|ดัง|ตูม แล้ว|ไฟ|ก็|ดับ|ทั้ง|ซอย", "en": "After a while there was a loud boom, and the lights went out all down the soi."}, {"th": "แม่: เสียง|อะไร|น่ะ", "en": "Mum: \"What was that noise?\""}, {"th": "พ่อ: หม้อแปลงไฟฟ้า|หน้า|ปากซอย|คง|ระเบิด", "en": "Dad: \"The transformer at the end of the soi must have blown.\""}, {"th": "ทั้ง|ซอย|มืด|หมด เหลือ|แต่|โรงแรม|ที่|มี|เครื่องปั่นไฟ", "en": "The whole soi was dark, except for the hotel, which has a generator."}, {"th": "พอ|เช้า เรา|เห็น|ต้นไม้|ล้ม|ทับ|เสาไฟฟ้า", "en": "In the morning we saw that a tree had fallen on an electricity pole."}, {"th": "ช่างไฟ|มา|ซ่อม|ตั้งแต่|เช้า กว่า|ไฟ|จะ|มา|ก็|เที่ยง", "en": "The electricians were there from early morning, but the power wasn't back until noon."}],
       "cards": [
         { "thai": "เมื่อคืน", "translit": "mʉ̂a-khʉʉn", "english": "last night" },
         { "thai": "ฝน", "translit": "fǒn", "english": "rain" },
@@ -74460,7 +74495,7 @@
         { "thai": "พ่อ", "translit": "phɔ̂ɔ", "english": "father / dad" },
         { "thai": "หม้อแปลงไฟฟ้า", "translit": "mɔ̂ɔ-plɛɛng-fai-fáa", "english": "transformer (electrical)", "note": "หม้อแปลง for short. หม้อแปลงระเบิด, a transformer blowing up, is a usual cause of a power cut." },
         { "thai": "หน้า", "translit": "nâa", "english": "face / front" },
-        { "thai": "ปาก", "translit": "pàak", "english": "mouth" },
+        { "thai": "ปากซอย", "translit": "pàak-sɔɔi", "english": "the end of the soi (where it meets the main road)", "note": "Lit. \"the mouth of the lane\". Where taxis drop you: ส่งปากซอยก็ได้ครับ." },
         { "thai": "คง", "translit": "khong", "english": "probably / surely" },
         { "thai": "ระเบิด", "translit": "rá-bə̀ət", "english": "bomb / to explode / explosion" },
         { "thai": "มืด", "translit": "mʉ̂ʉt", "english": "dark" },
@@ -75639,7 +75674,7 @@
       "group": "Harder",
       "name": "Ten Days of Silence",
       "description": "A meditation retreat at a forest temple.",
-      "passage": [{"th": "เดือน|ที่แล้ว|ฉัน|ไป|นั่ง|สมาธิ|ที่|วัด|ป่า|แห่ง|หนึ่ง|มา|สิบ|วัน", "en": "Last month I spent ten days meditating at a forest temple."}, {"th": "วัน|แรก ๆ รู้สึก|อึดอัด|มาก เพราะ|ห้าม|พูด|กับ|ใคร", "en": "The first few days felt really uncomfortable, because we weren't allowed to talk to anyone."}, {"th": "พระ|อาจารย์|สอน|ให้|ตั้ง|สติ|ดู|ลมหายใจ|เข้า|ออก", "en": "The teaching monk told us to stay aware and watch our breath going in and out."}, {"th": "ตอน|แรก|จิต|ไม่|นิ่ง|เลย คิด|แต่|เรื่อง|งาน", "en": "At first my mind wouldn't settle at all; I thought about nothing but work."}, {"th": "พอ|ผ่าน|ไป|ห้า|วัน|ก็|เริ่ม|มี|สมาธิ|มาก|ขึ้น", "en": "After five days I began to concentrate better."}, {"th": "ท่าน|สอน|ว่า ความ|ทุกข์|เกิด|จาก|ใจ|ที่|ไม่|ยอม|ปล่อย|วาง", "en": "He taught that suffering comes from a mind that will not let go."}, {"th": "ถ้า|กาย|และ|ใจ|สงบ จิตใจ|ก็|จะ|เบา|สบาย", "en": "When body and mind are calm, the heart feels light and at ease."}, {"th": "กลับ|มา|บ้าน|แล้ว ฉัน|ก็|ยัง|นั่ง|สมาธิ|ทุก|เช้า", "en": "Now that I'm home, I still meditate every morning."}],
+      "passage": [{"th": "เดือน|ที่แล้ว|ฉัน|ไป|นั่ง|สมาธิ|ที่|วัด|ป่า|แห่ง|หนึ่ง|มา|สิบ|วัน", "en": "Last month I spent ten days meditating at a forest temple."}, {"th": "วัน|แรก ๆ รู้สึก|อึดอัด|มาก เพราะ|ห้าม|พูด|กับ|ใคร", "en": "The first few days felt really uncomfortable, because we weren't allowed to talk to anyone."}, {"th": "พระ|อาจารย์|สอน|ให้|ตั้ง|สติ|ดู|ลมหายใจ|เข้า|ออก", "en": "The teaching monk told us to stay aware and watch our breath going in and out."}, {"th": "ตอน|แรก|จิต|ไม่|นิ่ง|เลย คิด|แต่|เรื่อง|งาน", "en": "At first my mind wouldn't settle at all; I thought about nothing but work."}, {"th": "พอ|ผ่าน|ไป|ห้า|วัน|ก็|เริ่ม|มี|สมาธิ|มาก|ขึ้น", "en": "After five days I began to concentrate better."}, {"th": "ท่าน|สอน|ว่า ความ|ทุกข์|เกิด|จาก|ใจ|ที่|ไม่|ยอม|ปล่อยวาง", "en": "He taught that suffering comes from a mind that will not let go."}, {"th": "ถ้า|กาย|และ|ใจ|สงบ จิตใจ|ก็|จะ|เบา|สบาย", "en": "When body and mind are calm, the heart feels light and at ease."}, {"th": "กลับ|มา|บ้าน|แล้ว ฉัน|ก็|ยัง|นั่ง|สมาธิ|ทุก|เช้า", "en": "Now that I'm home, I still meditate every morning."}],
       "cards": [
         { "thai": "เดือน", "translit": "dʉan", "english": "month" },
         { "thai": "ที่แล้ว", "translit": "thîi-lɛ́ɛo", "english": "last, previous (week, year…)" },
@@ -75699,8 +75734,7 @@
         { "thai": "จาก", "translit": "jàak", "english": "from" },
         { "thai": "ใจ", "translit": "jai", "english": "heart / mind" },
         { "thai": "ยอม", "translit": "yɔɔm", "english": "to give in / allow" },
-        { "thai": "ปล่อย", "translit": "plɔ̀i", "english": "to let go / release" },
-        { "thai": "วาง", "translit": "waang", "english": "to put down" },
+        { "thai": "ปล่อยวาง", "translit": "plɔ̀i-waang", "english": "to let go (of worries, of what you can't change)", "note": "A Buddhist idea, and everyday advice: ปล่อยวางบ้าง = let it go a little." },
         { "thai": "ถ้า", "translit": "thâa", "english": "if" },
         { "thai": "กาย", "translit": "gaai", "english": "body (formal)", "note": "ทั้งกายและใจ = Both body and mind." },
         { "thai": "และ", "translit": "lɛ́", "english": "and", "note": "Formal/written. In speech, items are often listed without a connector." },
@@ -75935,7 +75969,7 @@
       "group": "Harder",
       "name": "Flash Flood in the North",
       "description": "A news report from a northern village.",
-      "passage": [{"th": "น้ำป่า|ไหล|เข้า|ท่วม|หมู่บ้าน|แห่ง|หนึ่ง|ใน|ภาคเหนือ|เมื่อ|คืน|วันศุกร์", "en": "Flash floods swept into a village in the north on Friday night."}, {"th": "น้ำ|มา|เร็ว|และ|รุนแรง|จน|บ้าน|พัง|ไป|กว่า|สามสิบ|หลัง", "en": "The water came so fast and so hard that more than thirty houses were destroyed."}, {"th": "บาง|หลัง|เหลือ|แต่|เสา ส่วน|สิ่งของ|ใน|บ้าน|ก็|ลอย|ไป|กับ|น้ำ|หมด", "en": "Some were left with nothing but their posts, and everything inside floated away."}, {"th": "พอ|น้ำ|ลด ชาวบ้าน|ต้อง|ช่วย|กัน|ตัก|โคลน|ออก|จาก|บ้าน", "en": "When the water went down, the villagers had to shovel the mud out of their houses together."}, {"th": "ซาก|รถ|หลาย|คัน|ยัง|จม|อยู่|ใน|โคลน", "en": "The wrecks of several cars are still buried in the mud."}, {"th": "ผู้คน|จาก|หมู่บ้าน|ใกล้เคียง|นำ|อาหาร|และ|น้ำ|มา|ช่วย", "en": "People from nearby villages have brought food and water to help."}, {"th": "ชีวิต|ตอน|นี้|ยากลำบาก|มาก หลาย|ครอบครัว|มี|ภาระ|หนี้|เพิ่ม|เพราะ|ต้อง|ซ่อม|บ้าน", "en": "Life is very hard now; many families have more debt to carry because they must repair their homes."}, {"th": "ชาวบ้าน|ยัง|ขวัญ|เสีย|อยู่ แต่|ทุก|คน|ก็|ยัง|มี|กำลังใจ|ที่|จะ|สู้|ต่อ", "en": "The villagers are still shaken, but everyone still has the heart to keep fighting."}],
+      "passage": [{"th": "น้ำป่า|ไหล|เข้า|ท่วม|หมู่บ้าน|แห่ง|หนึ่ง|ใน|ภาคเหนือ|เมื่อ|คืน|วันศุกร์", "en": "Flash floods swept into a village in the north on Friday night."}, {"th": "น้ำ|มา|เร็ว|และ|รุนแรง|จน|บ้าน|พัง|ไป|กว่า|สามสิบ|หลัง", "en": "The water came so fast and so hard that more than thirty houses were destroyed."}, {"th": "บาง|หลัง|เหลือ|แต่|เสา ส่วน|สิ่งของ|ใน|บ้าน|ก็|ลอย|ไป|กับ|น้ำ|หมด", "en": "Some were left with nothing but their posts, and everything inside floated away."}, {"th": "พอ|น้ำ|ลด ชาวบ้าน|ต้อง|ช่วย|กัน|ตัก|โคลน|ออก|จาก|บ้าน", "en": "When the water went down, the villagers had to shovel the mud out of their houses together."}, {"th": "ซาก|รถ|หลาย|คัน|ยัง|จม|อยู่|ใน|โคลน", "en": "The wrecks of several cars are still buried in the mud."}, {"th": "ผู้คน|จาก|หมู่บ้าน|ใกล้เคียง|นำ|อาหาร|และ|น้ำ|มา|ช่วย", "en": "People from nearby villages have brought food and water to help."}, {"th": "ชีวิต|ตอน|นี้|ยากลำบาก|มาก หลาย|ครอบครัว|มี|ภาระ|หนี้|เพิ่ม|เพราะ|ต้อง|ซ่อม|บ้าน", "en": "Life is very hard now; many families have more debt to carry because they must repair their homes."}, {"th": "ชาวบ้าน|ยัง|ขวัญเสีย|อยู่ แต่|ทุก|คน|ก็|ยัง|มี|กำลังใจ|ที่|จะ|สู้|ต่อ", "en": "The villagers are still shaken, but everyone still has the heart to keep fighting."}],
       "cards": [
         { "thai": "น้ำป่า", "translit": "nám-pàa", "english": "flash flood", "note": "Lit. forest water: floods down from the hills." },
         { "thai": "ไหล", "translit": "lǎi", "english": "to flow", "note": "Rising tone. Compare ไหล่ (low) shoulder, ไล่ (falling) to chase away." },
@@ -76004,8 +76038,7 @@
         { "thai": "เพิ่ม", "translit": "phə̂əm", "english": "to add / increase" },
         { "thai": "เพราะ", "translit": "phrɔ́", "english": "because" },
         { "thai": "ซ่อม", "translit": "sɔ̂m", "english": "to repair" },
-        { "thai": "ขวัญ", "translit": "khwǎn", "english": "spirit, nerve, morale", "note": "เด็กขวัญเสียไปหมด = The children were badly shaken." },
-        { "thai": "เสีย", "translit": "sǐa", "english": "broken / spoiled / to lose", "note": "Rising tone. Compare เสี่ย (low) rich boss." },
+        { "thai": "ขวัญเสีย", "translit": "khwǎn-sǐa", "english": "shaken, badly frightened", "note": "ขวัญ is the spirit that keeps you steady; a shock can spoil it or drive it away." },
         { "thai": "ทุก", "translit": "thúk", "english": "every", "note": "ทุกวัน = every day." },
         { "thai": "คน", "translit": "khon", "english": "person / people" },
         { "thai": "กำลังใจ", "translit": "gam-lang-jai", "english": "encouragement, moral support", "note": "ขอบคุณที่ให้กำลังใจ = Thanks for the encouragement." },
@@ -78287,7 +78320,7 @@
       "group": "Harder",
       "name": "New Dorm Rules",
       "description": "A notice in the dormitory lobby.",
-      "passage": [{"th": "ประกาศ|หอพัก เรื่อง กฎ|ใหม่", "en": "Dormitory notice: new rules."}, {"th": "ตั้งแต่|เดือน|หน้า ห้าม|ทำ|อาหาร|ใน|ห้อง รวมทั้ง|ห้าม|ใช้|เตา|ไฟฟ้า", "en": "From next month, cooking in rooms is forbidden, as is the use of electric hotplates."}, {"th": "ผู้|เช่า|ต้อง|รักษา|ความ|สะอาด|ของ|ห้อง|ตลอดจน|ทางเดิน|หน้า|ห้อง", "en": "Tenants must keep their rooms clean, as well as the corridor outside."}, {"th": "การ|พา|คน|นอก|มา|ค้าง|คืน|ถือว่า|ผิด|กฎ", "en": "Bringing outsiders to stay the night counts as breaking the rules."}, {"th": "ใน|กรณี|ที่|ทำ|กุญแจ|หาย ต้อง|จ่าย|ค่า|ทำ|กุญแจ|ใหม่|ห้าร้อย|บาท", "en": "In the event of a lost key, a new one costs five hundred baht."}, {"th": "ถ้าหาก|มี|ปัญหา|นอกเหนือ|จาก|นี้ ให้|แจ้ง|เจ้าหน้าที่|ที่|ชั้น|ล่าง", "en": "For any problems beyond these, tell the staff on the ground floor."}, {"th": "ทั้งนี้ ผู้|เช่า|ทุก|คน|อยู่|ภายใต้|กฎ|เดียวกัน", "en": "All tenants are subject to the same rules."}],
+      "passage": [{"th": "ประกาศ|หอพัก เรื่อง กฎ|ใหม่", "en": "Dormitory notice: new rules."}, {"th": "ตั้งแต่|เดือน|หน้า ห้าม|ทำ|อาหาร|ใน|ห้อง รวมทั้ง|ห้าม|ใช้|เตา|ไฟฟ้า", "en": "From next month, cooking in rooms is forbidden, as is the use of electric hotplates."}, {"th": "ผู้|เช่า|ต้อง|รักษา|ความ|สะอาด|ของ|ห้อง|ตลอดจน|ทางเดิน|หน้า|ห้อง", "en": "Tenants must keep their rooms clean, as well as the corridor outside."}, {"th": "การ|พา|คนนอก|มา|ค้าง|คืน|ถือว่า|ผิด|กฎ", "en": "Bringing outsiders to stay the night counts as breaking the rules."}, {"th": "ใน|กรณี|ที่|ทำ|กุญแจ|หาย ต้อง|จ่าย|ค่า|ทำ|กุญแจ|ใหม่|ห้าร้อย|บาท", "en": "In the event of a lost key, a new one costs five hundred baht."}, {"th": "ถ้าหาก|มี|ปัญหา|นอกเหนือ|จาก|นี้ ให้|แจ้ง|เจ้าหน้าที่|ที่|ชั้น|ล่าง", "en": "For any problems beyond these, tell the staff on the ground floor."}, {"th": "ทั้งนี้ ผู้|เช่า|ทุก|คน|อยู่|ภายใต้|กฎ|เดียวกัน", "en": "All tenants are subject to the same rules."}],
       "cards": [
         { "thai": "ประกาศ", "translit": "prà-gàat", "english": "notice / to announce" },
         { "thai": "หอพัก", "translit": "hɔ̌ɔ-phák", "english": "dormitory / student flats" },
@@ -78317,8 +78350,8 @@
         { "thai": "ทางเดิน", "translit": "thaang-dəən", "english": "aisle, walkway" },
         { "thai": "การ", "translit": "gaan", "english": "(noun-maker: the act of…)", "note": "การ + verb = noun: การกิน = eating." },
         { "thai": "พา", "translit": "phaa", "english": "to take (someone) / lead", "note": "ph, a puff of air. Compare ปา (p) to throw." },
+        { "thai": "คนนอก", "translit": "khon-nɔ̂ɔk", "english": "outsider", "note": "Someone not in the family, the group or the building." },
         { "thai": "คน", "translit": "khon", "english": "person / people" },
-        { "thai": "นอก", "translit": "nɔ̂ɔk", "english": "out of / beyond", "note": "นอกเมือง = out of town." },
         { "thai": "มา", "translit": "maa", "english": "to come", "note": "Mid tone. Compare ม้า (high) horse, หมา (rising) dog." },
         { "thai": "ค้าง", "translit": "kháang", "english": "to stay overnight / be left over", "note": "ค้างบ้านเพื่อน = to stay over at a friend's. งานค้าง = a backlog of work." },
         { "thai": "คืน", "translit": "khʉʉn", "english": "night / to give back" },
@@ -80761,7 +80794,8 @@
         { "thai": "ตรงกันข้าม", "translit": "trong-gan-khâam", "english": "opposite; on the contrary" },
         { "thai": "แต่", "translit": "tɛ̀ɛ", "english": "nothing but, only", "note": "Before what there is only: มีแต่ผู้หญิง = there are only women. ขายแต่ … อย่างเดียว = sells only …." },
         { "thai": "เยอะแยะ", "translit": "yə́-yɛ́", "english": "loads, heaps (casual)" },
-        { "thai": "เต็มไปหมด", "translit": "tem pai mòt", "english": "everywhere, all over the place", "note": "After a thing there's a lot of: คนเต็มไปหมด = there are people everywhere." }
+        { "thai": "เต็มไปหมด", "translit": "tem pai mòt", "english": "everywhere, all over the place", "note": "After a thing there's a lot of: คนเต็มไปหมด = there are people everywhere." },
+        { "thai": "เท่าตัว", "translit": "thâo-tua", "english": "double, twice as much", "note": "แพงขึ้นเท่าตัว = it's doubled in price." }
       ]
     },
     {
@@ -80907,7 +80941,8 @@
         { "thai": "กิจกรรม", "translit": "gìt-jà-gam", "english": "activity, activities" },
         { "thai": "สมาคม", "translit": "sà-maa-khom", "english": "association, club (formal)" },
         { "thai": "ยุติธรรม", "translit": "yút-tì-tham", "english": "fair, just; justice", "note": "แบบนี้ไม่ยุติธรรม = That's not fair." },
-        { "thai": "สถานะ", "translit": "sà-thǎa-ná", "english": "status" }
+        { "thai": "สถานะ", "translit": "sà-thǎa-ná", "english": "status" },
+        { "thai": "คนนอก", "translit": "khon-nɔ̂ɔk", "english": "outsider", "note": "Someone not in the family, the group or the building." }
       ]
     },
     {
@@ -81158,6 +81193,7 @@
         { "thai": "หันหลัง", "translit": "hǎn-lǎng", "english": "to turn one's back", "note": "หันหลังให้ = to turn your back on (someone)." },
         { "thai": "ก้ม", "translit": "gôm", "english": "to bow (the head), bend down", "note": "ก้มหน้า = to look down; ก้มลงเก็บ = to bend down and pick up." },
         { "thai": "พยัก", "translit": "phá-yák", "english": "to nod", "note": "Nearly always พยักหน้า (lit. nod the face): เขาพยักหน้า = He nodded." },
+        { "thai": "พยักหน้า", "translit": "phá-yák-nâa", "english": "to nod (your head)", "note": "The everyday way to say it; พยัก is rarely said alone. To shake your head is ส่ายหน้า." },
         { "thai": "หมอบ", "translit": "mɔ̀ɔp", "english": "to crouch, lie flat (on the ground)", "note": "หมอบลง = Get down!" },
         { "thai": "โดด", "translit": "dòot", "english": "to jump (off or into); to skip (casual)", "note": "โดดน้ำ = to jump into the water; โดดเรียน = to skip class." },
         { "thai": "ปีน", "translit": "piin", "english": "to climb" },
@@ -81338,7 +81374,8 @@
         { "thai": "หมาย", "translit": "mǎai", "english": "to mean, intend; to aim (for)", "note": "หมายจะ = to intend to; หมายความว่า = it means that." },
         { "thai": "ประสงค์", "translit": "prà-sǒng", "english": "to wish, want (formal)", "note": "ผู้ที่ประสงค์จะสมัคร… = Those who wish to apply…." },
         { "thai": "เชื่อถือ", "translit": "chʉ̂a-thʉ̌ʉ", "english": "to trust, believe in", "note": "เชื่อถือได้ = reliable." },
-        { "thai": "รู้ทัน", "translit": "rúu-than", "english": "to see through, be wise to", "note": "Knowing what someone's up to in time: รู้ทันมิจฉาชีพ = to be wise to scammers." }
+        { "thai": "รู้ทัน", "translit": "rúu-than", "english": "to see through, be wise to", "note": "Knowing what someone's up to in time: รู้ทันมิจฉาชีพ = to be wise to scammers." },
+        { "thai": "คุ้นหู", "translit": "khún-hǔu", "english": "familiar (to the ear), that rings a bell", "note": "ชื่อนี้คุ้นหู = this name rings a bell. For a face: คุ้นหน้า." }
       ]
     },
     {
@@ -81369,7 +81406,8 @@
         { "thai": "เสียหาย", "translit": "sǐa-hǎai", "english": "damaged; damage", "note": "ความเสียหาย = damage." },
         { "thai": "ลุกลาม", "translit": "lúk-laam", "english": "to spread (fire, disease); to escalate", "note": "ไฟลุกลาม = the fire spreads." },
         { "thai": "ปรับ", "translit": "pràp", "english": "to adjust", "note": "ปรับตัว: to adapt." },
-        { "thai": "ขยาย", "translit": "khà-yǎai", "english": "to expand, enlarge" }
+        { "thai": "ขยาย", "translit": "khà-yǎai", "english": "to expand, enlarge" },
+        { "thai": "ฟื้นตัว", "translit": "fʉ́ʉn-tua", "english": "to recover, get back to normal", "note": "A patient, a town or the economy." }
       ]
     },
     {
@@ -81444,7 +81482,8 @@
         { "thai": "เผลอ", "translit": "phlə̌ə", "english": "to do without meaning to, slip (into)", "note": "เผลอหลับ = to doze off." },
         { "thai": "มัว", "translit": "mua", "english": "to be taken up with (and neglect something)", "note": "มัวแต่เล่นเกม เลยลืมทำการบ้าน = Too busy gaming, so forgot the homework." },
         { "thai": "ทน", "translit": "thon", "english": "to bear, put up with", "note": "ทนไม่ไหว = can't stand it any more." },
-        { "thai": "เมิน", "translit": "məən", "english": "to ignore, turn away from" }
+        { "thai": "เมิน", "translit": "məən", "english": "to ignore, turn away from" },
+        { "thai": "เล่นตลก", "translit": "lên-tà-lòk", "english": "to joke around, play the fool", "note": "Also what a comedian does on stage." }
       ]
     },
     {
@@ -81588,7 +81627,8 @@
         { "thai": "สวยงาม", "translit": "sǔai-ngaam", "english": "beautiful" },
         { "thai": "งดงาม", "translit": "ngót-ngaam", "english": "lovely, graceful (refined beauty)" },
         { "thai": "ชรา", "translit": "chá-raa", "english": "old, aged (formal)", "note": "หญิงชรา = An old woman." },
-        { "thai": "แก่ตัว", "translit": "gɛ̀ɛ-tua", "english": "to grow old, get on in years" }
+        { "thai": "แก่ตัว", "translit": "gɛ̀ɛ-tua", "english": "to grow old, get on in years" },
+        { "thai": "ทำหน้า", "translit": "tham-nâa", "english": "to make a face, to look (puzzled, sad…)", "note": "The look comes after it: ทำหน้างง = to look puzzled." }
       ]
     },
     {
@@ -82795,7 +82835,8 @@
         { "thai": "ผิดหวัง", "translit": "phìt-wǎng", "english": "disappointed", "note": "Literally \"wrong-hope\"." },
         { "thai": "ภูมิใจ", "translit": "phuum-jai", "english": "proud" },
         { "thai": "ขอบใจ", "translit": "khɔ̀ɔp-jai", "english": "thanks (to a junior / friend)", "note": "Different from ขอบคุณ (the polite thank-you)." },
-        { "thai": "รักนะ", "translit": "rák ná", "english": "love you", "note": "The นะ softens it.", "words": ["รัก::to love", "นะ::softener / \"you know?\""] }
+        { "thai": "รักนะ", "translit": "rák ná", "english": "love you", "note": "The นะ softens it.", "words": ["รัก::to love", "นะ::softener / \"you know?\""] },
+        { "thai": "ขวัญเสีย", "translit": "khwǎn-sǐa", "english": "shaken, badly frightened", "note": "ขวัญ is the spirit that keeps you steady; a shock can spoil it or drive it away." }
       ]
     },
     {
@@ -82929,7 +82970,8 @@
         { "thai": "กล้า", "translit": "glâa", "english": "to dare / brave" },
         { "thai": "เกเร", "translit": "gee-ree", "english": "naughty / delinquent" },
         { "thai": "เข้มแข็ง", "translit": "khêm-khɛ̌ng", "english": "strong / resilient" },
-        { "thai": "ซื่อ", "translit": "sʉ̂ʉ", "english": "straightforward / naive", "note": "Falling tone. Compare ซื้อ (high) to buy, สื่อ (low) media. ซื่อสัตย์ = honest." }
+        { "thai": "ซื่อ", "translit": "sʉ̂ʉ", "english": "straightforward / naive", "note": "Falling tone. Compare ซื้อ (high) to buy, สื่อ (low) media. ซื่อสัตย์ = honest." },
+        { "thai": "ปากร้าย", "translit": "pàak-ráai", "english": "sharp-tongued, foul-mouthed", "note": "ปากร้ายใจดี = a sharp tongue but a kind heart." }
       ]
     },
     {
@@ -83097,7 +83139,8 @@
         { "thai": "ด่า", "translit": "dàa", "english": "to scold harshly, swear at" },
         { "thai": "นินทา", "translit": "nin-thaa", "english": "to gossip about someone" },
         { "thai": "ไม่ได้เรื่อง", "translit": "mâi-dâi-rʉ̂ang", "english": "useless, no good" },
-        { "thai": "ดูถูก", "translit": "duu-thùuk", "english": "to insult / look down on" }
+        { "thai": "ดูถูก", "translit": "duu-thùuk", "english": "to insult / look down on" },
+        { "thai": "เสียชื่อ", "translit": "sǐa-chʉ̂ʉ", "english": "to lose one's good name, get a bad reputation" }
       ]
     },
     {
@@ -83546,7 +83589,8 @@
         { "thai": "ฌาน", "translit": "chaan", "english": "deep meditation (jhana)", "note": "Buddhist: the absorbed states of deep meditation. เข้าฌาน = to enter it." },
         { "thai": "เทศน์", "translit": "thêet", "english": "a sermon; to preach (of a monk)", "note": "พระเทศน์ = a monk gives a sermon; counted กัณฑ์." },
         { "thai": "นะโม", "translit": "ná-moo", "english": "the Namo (homage chant)", "note": "Said three times before chanting: ตั้งนะโมสามจบ." },
-        { "thai": "ธรรม", "translit": "tham", "english": "dharma, righteousness", "note": "Also ธรรมะ." }
+        { "thai": "ธรรม", "translit": "tham", "english": "dharma, righteousness", "note": "Also ธรรมะ." },
+        { "thai": "ปล่อยวาง", "translit": "plɔ̀i-waang", "english": "to let go (of worries, of what you can't change)", "note": "A Buddhist idea, and everyday advice: ปล่อยวางบ้าง = let it go a little." }
       ]
     },
     {
@@ -86049,7 +86093,8 @@
         { "thai": "ธนบัตร", "translit": "thá-ná-bàt", "english": "banknote", "note": "Formal. Day to day: แบงก์." },
         { "thai": "ร่ำรวย", "translit": "râm-ruai", "english": "rich, wealthy" },
         { "thai": "ฟุ่มเฟือย", "translit": "fûm-fʉai", "english": "extravagant" },
-        { "thai": "หมดตัว", "translit": "mòt-tua", "english": "to lose everything, be cleaned out", "note": "หมด = used up, ตัว = oneself: every baht gone, to gambling, a scam or a bad business." }
+        { "thai": "หมดตัว", "translit": "mòt-tua", "english": "to lose everything, be cleaned out", "note": "หมด = used up, ตัว = oneself: every baht gone, to gambling, a scam or a bad business." },
+        { "thai": "ติดหนี้", "translit": "tìt-nîi", "english": "to owe money, be in debt", "note": "ติดหนี้เพื่อน = to owe a friend money." }
       ]
     },
     {
@@ -86254,7 +86299,10 @@
         { "thai": "ขวา", "translit": "khwǎa", "english": "right" },
         { "thai": "หลง", "translit": "lǒng", "english": "to be lost / infatuated" },
         { "thai": "ตรงนั้น", "translit": "trong-nán", "english": "over there" },
-        { "thai": "เลย", "translit": "ləəi", "english": "past / beyond (go past)", "note": "เลยไฟแดงไปนิดเดียว = just past the traffic lights. เลยมาแล้ว = we've gone past it." }
+        { "thai": "เลย", "translit": "ləəi", "english": "past / beyond (go past)", "note": "เลยไฟแดงไปนิดเดียว = just past the traffic lights. เลยมาแล้ว = we've gone past it." },
+        { "thai": "ข้างทาง", "translit": "khâang-thaang", "english": "by the road, roadside", "note": "ร้านข้างทาง = a roadside stall." },
+        { "thai": "ปากซอย", "translit": "pàak-sɔɔi", "english": "the end of the soi (where it meets the main road)", "note": "Lit. \"the mouth of the lane\". Where taxis drop you: ส่งปากซอยก็ได้ครับ." },
+        { "thai": "ทางลัด", "translit": "thaang-lát", "english": "short cut", "note": "For a road, and for any quick way of doing something." }
       ]
     },
     {
@@ -86700,7 +86748,8 @@
         { "thai": "สตาร์ท", "translit": "sà-táat", "english": "to start (an engine)" },
         { "thai": "เอสยูวี", "translit": "éet-yuu-wii", "english": "SUV (the letters)" },
         { "thai": "ปั๊ม", "translit": "pám", "english": "petrol station (casual)", "note": "Short for ปั๊มน้ำมัน. แวะปั๊มก่อนนะ = let's stop at the petrol station first." },
-        { "thai": "ซอง", "translit": "sɔɔng", "english": "parking bay (in a driving test)", "note": "ถอยเข้าซอง = reverse into the bay." }
+        { "thai": "ซอง", "translit": "sɔɔng", "english": "parking bay (in a driving test)", "note": "ถอยเข้าซอง = reverse into the bay." },
+        { "thai": "กลางทาง", "translit": "glaang-thaang", "english": "halfway there, partway through the journey", "note": "Where things go wrong: น้ำมันหมดกลางทาง = to run out of petrol halfway." }
       ]
     },
     {
@@ -87151,7 +87200,8 @@
         { "thai": "ด้วยความเคารพ", "translit": "dûai khwaam khao-róp", "english": "Respectfully (sign-off)", "words": ["ด้วย::with (by means of)", "ความ::(noun-maker for states)", "เคารพ::to respect"] },
         { "thai": "ทราบ", "translit": "sâap", "english": "to know (formal)" },
         { "thai": "อภัย", "translit": "à-phai", "english": "forgiveness, pardon" },
-        { "thai": "จึง", "translit": "jʉng", "english": "so, therefore" }
+        { "thai": "จึง", "translit": "jʉng", "english": "so, therefore" },
+        { "thai": "ลงท้าย", "translit": "long-tháai", "english": "to end with (a letter, a message, a word)", "note": "ลงท้ายด้วย… = to end with…: ผู้หญิงพูดลงท้ายด้วย ค่ะ." }
       ]
     },
     {
@@ -88330,7 +88380,8 @@
         { "thai": "ทารก", "translit": "thaa-rók", "english": "baby / newborn" },
         { "thai": "ให้นมลูก", "translit": "hâi nom lûuk", "english": "to breastfeed", "words": ["ให้::to give / let / for", "นม::milk", "ลูก::child / kid (one's own)"] },
         { "thai": "รก", "translit": "rók", "english": "placenta", "note": "Many Thai families used to bury it under a tree." },
-        { "thai": "แฝด", "translit": "fɛ̀ɛt", "english": "twins", "note": "ได้ลูกแฝด = to have twins." }
+        { "thai": "แฝด", "translit": "fɛ̀ɛt", "english": "twins", "note": "ได้ลูกแฝด = to have twins." },
+        { "thai": "ทำคลอด", "translit": "tham-khlɔ̂ɔt", "english": "to deliver a baby (of a doctor or midwife)", "note": "The mother คลอด, gives birth; the doctor ทำคลอด." }
       ]
     },
     {
@@ -89253,6 +89304,7 @@
       "cards": [
         { "thai": "ขึ้นชก", "translit": "khʉ̂n-chók", "english": "to fight, have a bout", "note": "Lit. to go up and box: up into the ring. ขึ้นชกครั้งแรก = your first fight." },
         { "thai": "เวทีมวย", "translit": "wee-thii-muai", "english": "boxing stadium; boxing ring", "note": "Bangkok's two famous ones are ลุมพินี (Lumpinee) and ราชดำเนิน (Rajadamnern)." },
+        { "thai": "สังเวียน", "translit": "sǎng-wian", "english": "the (boxing) ring", "note": "ขึ้นสังเวียน = to step into the ring. เวที is also any stage." },
         { "thai": "แฟนมวย", "translit": "fɛɛn-muai", "english": "boxing fan" },
         { "thai": "คู่เอก", "translit": "khûu-èek", "english": "main event (the top bout of the night)", "note": "คู่ = pair, เอก = first, top. In full มวยคู่เอก." },
         { "thai": "รุ่น", "translit": "rûn", "english": "weight class", "note": "รุ่นหกสิบกิโล = the 60-kilo class. Also a model, a generation or a year group." },
@@ -89262,7 +89314,11 @@
         { "thai": "พักยก", "translit": "phák-yók", "english": "the break between rounds", "note": "Two minutes in a standard Muay Thai fight. Also used of a pause in an argument." },
         { "thai": "ชนะน็อก", "translit": "chá-ná nɔ́k", "english": "to win by knockout", "note": "Lose by one: แพ้น็อก." },
         { "thai": "ชนะคะแนน", "translit": "chá-ná khá-nɛɛn", "english": "to win on points" },
-        { "thai": "แพ้คะแนน", "translit": "phɛ́ɛ khá-nɛɛn", "english": "to lose on points" }
+        { "thai": "แพ้คะแนน", "translit": "phɛ́ɛ khá-nɛɛn", "english": "to lose on points" },
+        { "thai": "คู่ซ้อม", "translit": "khûu-sɔ́ɔm", "english": "sparring partner" },
+        { "thai": "แชมป์โลก", "translit": "chɛm-lôok", "english": "world champion" },
+        { "thai": "กติกา", "translit": "gà-tì-gaa", "english": "rules (of a game or contest)", "note": "A country's laws and a school's rules are กฎ." },
+        { "thai": "นับสิบ", "translit": "náp-sìp", "english": "to count to ten; to count a fighter out", "note": "The referee's count over a fighter who's down. โดนนับสิบ = to be counted out." }
       ]
     },
     {
@@ -90987,7 +91043,9 @@
         { "thai": "ฝ่า", "translit": "fàa", "english": "to break through, go against" },
         { "thai": "ประกันภัย", "translit": "prà-gan-phai", "english": "insurance" },
         { "thai": "ตำรวจ", "translit": "tam-rùat", "english": "police / police officer" },
-        { "thai": "ค่าปรับ", "translit": "khâa-pràp", "english": "fine (penalty)" }
+        { "thai": "ค่าปรับ", "translit": "khâa-pràp", "english": "fine (penalty)" },
+        { "thai": "ชนท้าย", "translit": "chon-tháai", "english": "to hit from behind, rear-end (a car)", "note": "โดนชนท้าย = to be rear-ended." },
+        { "thai": "ตั้งด่าน", "translit": "tâng-dàan", "english": "to set up a (police) checkpoint", "note": "ข้างหน้ามีตำรวจตั้งด่าน = there's a police checkpoint ahead." }
       ]
     },
     {
@@ -91815,6 +91873,7 @@
         { "thai": "ค่าพีเอช", "translit": "khâa-phii-éet", "english": "pH value" },
         { "thai": "โลหะ", "translit": "loo-hà", "english": "metal" },
         { "thai": "สนิม", "translit": "sà-nǐm", "english": "rust" },
+        { "thai": "ขึ้นสนิม", "translit": "khʉ̂n-sà-nǐm", "english": "to rust, go rusty" },
         { "thai": "เผาไหม้", "translit": "phǎo-mâi", "english": "to burn / combustion" },
         { "thai": "ตัวเร่ง", "translit": "tua-rêng", "english": "accelerator, catalyst" }
       ]
