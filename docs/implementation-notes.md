@@ -12849,6 +12849,8 @@ Headless: learnthai-shots-out/grow.py, the jump on day 2, 8 and 15 of 19.
 
 ## Less room over the page switch (2026-12-16)
 
+*(Undone on 2026-12-17: see "The fade at the top, back".)*
+
 The user, with an iPhone screenshot: "is there too much padding at the top of our app? … I know we had to do some stuff for the
 fading issue, but maybe we don't need so much padding". Measured on it (390 wide): the clock ends at 32, the status bar's
 area at 47, the icons start at 59. The 15 are iOS's; the 12 were ours: 4 over the row, and the icon centred in 57.
@@ -12987,3 +12989,20 @@ then yours. A take can't be played back now, so it's dropped once read (`sp.take
 curve stays over the tone's till the next word. A right take's line is "✓ Heard low." alone: under it was "Hear
 yours after the recording". The recording is still the speaker beside the word. The mock-up keeps its five buttons.
 Headless: sp_judge.py (its state no longer reads the two).
+
+## The fade at the top, back (2026-12-17)
+
+The user, with a screenshot of Tones → Learn in the installed app: "the fading is back at the top … we recently changed the padding at
+the top, perhaps we need to change it back, or half way", then: "we had it before - we added padding and so on to fix it".
+
+- **The room over the page switch is back** as it was till 2026-12-16: 4 over it and 57 tall (`--pinned-h` 62). The 4 is inside the
+  switch, so it has the switch's shade. Don't trim it again.
+- **Short pages are nudged too.** On the screenshot the fade runs to about 33 under the status bar, so it covers the icons at either
+  height: no padding alone clears it, iOS has to take the row for a solid bar. It looks on a scroll, and `nudgeTopEdge` (2026-12-01)
+  skipped a page too short to scroll, as Tones' Learn is. Now such a page is 1px taller for the nudge, about 0.1 s (`html.nudging`),
+  so Vocabulary's permanent 1px has gone.
+- **How WebKit decides** (`LocalFrameView::fixedContainerEdges`, `Page::updateFixedContainerEdges`, the safari-7624 branch): it hit-tests 4px
+  below the middle of the top edge; the fixed or sticky box there must be at least 90% of the screen wide and over 10 tall, with no
+  backdrop-filter; its colour fills the status bar's area and the fade is hidden. A pseudo-element doesn't count (`body::before`, above).
+- Headless: nudge_probe.py (every section: each nudged, nothing left scrolling), bars_probe.py. The fade can't be seen in Chromium.
+  **To check on the iPhone.** If it's still there, the next suspect is the switch's shade (1.0.732): back to the page's colour.

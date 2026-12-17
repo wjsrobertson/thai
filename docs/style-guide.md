@@ -77,7 +77,7 @@ The phone page, top to bottom, at 390 × 664:
 
 | Row | y | Height | Rule |
 |---|---|---|---|
-| The section's page switch (`.page-switch`), in the tab bar's style and shade (`--panel`) | 0–54 | 53 + its line | sticky (`--pinned-h`); the Dictionary's search and Time's second switch are pinned under it |
+| The section's page switch (`.page-switch`), in the tab bar's style and shade (`--panel`) | 0–62 | 4 + 57 + its line | sticky (`--pinned-h`); the Dictionary's search and Time's second switch are pinned under it |
 | The topic button (`.topic-row`) | 74–122 | 48 | scrolls away |
 | Letter row (Alphabet: Write's letter) | 134–186 | 52 | as Cards' direction row |
 | A list's buttons (Alphabet: Letters; as Words') | 134–178 | 44 | a list's own are two rows |

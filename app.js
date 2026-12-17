@@ -6396,18 +6396,22 @@ function goTo(view) {
 // iOS 26 decides whether to fade the page's top under the status bar (no solid bar there) only when it
 // scrolls: Home's or Vocabulary's state stayed on the next page till then (2026-12-01, the user: "if I
 // scroll down the list pages … and back up the fading is gone. It stays gone until I browse to home
-// page or Vocabulary"). So a new page is scrolled 1px and back, which makes it look again, where the
-// page is long enough to scroll. html.scrolled isn't touched meanwhile (markScrolled).
+// page or Vocabulary"). So a new page is scrolled 1px and back, which makes it look again. A page too short
+// to scroll is 1px taller meanwhile (html.nudging, mobile.css): skipped till 2026-12-17, Tones' Learn had the
+// fade over its page switch (the user's screenshot). html.scrolled isn't touched meanwhile (markScrolled).
 let nudgingTop = false;
 function nudgeTopEdge() {
   if (!TOUCH_SCREEN || !PHONE_LAYOUT.matches) return;
   requestAnimationFrame(() => {
-    if (window.scrollY !== 0 || document.documentElement.scrollHeight <= window.innerHeight) return;
+    if (window.scrollY !== 0 || nudgingTop) return;
+    const root = document.documentElement;
     nudgingTop = true;
+    root.classList.toggle('nudging', root.scrollHeight <= window.innerHeight);
     window.scrollTo(0, 1);
     requestAnimationFrame(() => {
       window.scrollTo(0, 0);
-      requestAnimationFrame(() => { nudgingTop = false; });
+      // A moment before the page is its own height again, so iOS has both scrolls first.
+      setTimeout(() => { root.classList.remove('nudging'); nudgingTop = false; }, 100);
     });
   });
 }

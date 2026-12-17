@@ -39,7 +39,7 @@ body { padding-top: env(safe-area-inset-top, 0px); }
    much bottom padding?"): the labels ended 39 over the screen's foot, and the indicator takes about 13. 0 where there's
    no strip (Safari with its toolbar). Anything that sits on the tab bar uses this, not the inset. */
 :root { --foot: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px)); }
-:root { --pinned-h: 54px; } /* the pinned page switch: 53 + its line (4 + 57 + its line for a day; 76 while it was boxed, till 2026-12-16) */
+:root { --pinned-h: 62px; } /* the pinned page switch: 4 + 57 + its line (54 for a day, till 2026-12-17; 76 while it was boxed, till 2026-12-16) */
 .tabs {
   position: fixed;
   left: 0;
@@ -85,11 +85,10 @@ body { padding-top: env(safe-area-inset-top, 0px); }
 /* The page is the visible height, not Safari's 100vh (its height with the toolbars hidden), so a
    page that fits (Flashcards, sized by sizeCards) doesn't scroll. */
 html, body { min-height: 100dvh; }
-/* Vocabulary's main page 1px taller than the screen, so it can always scroll (2026-12-01): iOS 26 only
-   looks for a solid bar at the top (.top-strip) on a scroll, and goTo's nudge (nudgeTopEdge) needs a
-   page that scrolls. Home is long enough already; the list pages have their pinned rows. The user, on
-   1.0.452: "Vocabulary page still has the fade. main page." */
-body:has(.stage[data-view="vocab"] .vocab-home:not([hidden])) { min-height: calc(100dvh + 1px); }
+/* 1px taller than the screen while nudgeTopEdge (app.js) scrolls a short page 1px and back: iOS 26 only looks for a
+   solid bar at the top on a scroll. Vocabulary's main page had it always (2026-12-01); any short page needs it
+   (2026-12-17, the user's screenshot: Tones' Learn faded). */
+html.nudging body { min-height: calc(100dvh + 1px); }
 /* Room under the page for the bar, and the toasts above it. */
 body { padding-bottom: calc(var(--tabbar-h) + var(--foot)); }
 .toast { bottom: calc(var(--tabbar-h) + 16px + var(--foot)); }
@@ -157,15 +156,15 @@ html.kb .tabs { display: none; }
    menu", after a boxed row, then an underline that was "too distracting"): no box, the page you're on told by
    its colour (E-ink: inverted, as its tab), icons 24 as the tabs', names 14, a hairline across the screen. The
    boxed switches left are choices within a page. The 12 under it is outside the row, so it scrolls away. */
-/* Nothing over it, and 53 tall, not the tab bar's 57 (2026-12-16, the user: "too much padding at the top of our app?"):
-   an iPhone's status bar already leaves 15 under its clock. The strip behind (.top-strip) needs no room of its own. */
+/* 4 over it and 57 tall, as the tab bar: don't trim it. It was 0 and 53 for a day (2026-12-16), and iOS's fade was back
+   over the icons (2026-12-17, the user: "we added padding and so on to fix it"). The 4 is the switch's own, so it's shaded. */
 :is(.section-bar, .dict-top, .time-top) { padding-top: 0; }
 :is(.section-bar, .time-top) { padding-bottom: 0; }
 .section-bar { display: flex; margin-bottom: 12px; }
 /* Shaded as the tab bar (2026-12-16, the user: "should it have the same background shading as main menu?"): the switch
    itself, so what's pinned under it (the Dictionary's search, Time | Date) keeps the page's colour. */
-.stage .segmented.page-switch { flex: 1 1 auto; max-width: none; gap: 0; margin: 0 -12px; padding: 0 4px; background: var(--panel); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
-.stage .page-switch .seg-btn { flex: 1 1 0; min-width: 0; gap: 3px; height: 53px; padding: 0 4px; white-space: nowrap; }
+.stage .segmented.page-switch { flex: 1 1 auto; max-width: none; gap: 0; margin: 0 -12px; padding: 4px 4px 0; background: var(--panel); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+.stage .page-switch .seg-btn { flex: 1 1 0; min-width: 0; gap: 3px; height: 57px; padding: 0 4px; white-space: nowrap; }
 .page-switch .seg-btn[aria-checked="true"] { background: none; font-weight: inherit; }
 .page-switch .seg-icon.seg-icon { width: 24px; height: 24px; }
 .page-switch .seg-icon.seg-glyph { font-size: 22px; line-height: 24px; } /* the Dictionary's ก and A */
