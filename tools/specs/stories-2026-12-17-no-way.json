@@ -1,0 +1,49 @@
+[
+ {
+  "id": "rs-no-way-hell-win",
+  "group": "Easy",
+  "name": "No Way He'll Win",
+  "description": "A small boxer, a son who is sure he'll lose, and Dad.",
+  "lines": [
+   [
+    "คืน|นี้|ผม|ดู|มวย|กับ|พ่อ",
+    "Tonight I'm watching the boxing with Dad."
+   ],
+   [
+    "นักมวย|คน|หนึ่ง|ตัว|เล็ก|กว่า|อีก|คน|มาก",
+    "One boxer is much smaller than the other."
+   ],
+   [
+    "เขา|ไม่มีทาง|ชนะ",
+    "There's no way he'll win."
+   ],
+   [
+    "ยก|แรก เขา|โดน|เตะ|ล้ม|สอง|ครั้ง",
+    "In the first round, he gets kicked to the floor twice."
+   ],
+   [
+    "ผม: เห็น|ไหม|พ่อ แพ้|แน่",
+    "Me: \"See, Dad? He's going to lose.\""
+   ],
+   [
+    "แต่|ยก|ที่|สาม เขา|ชนะ|น็อก",
+    "But in the third round, he wins by a knockout."
+   ],
+   [
+    "พ่อ: ใคร|นะ บอก|ว่า|เขา|ไม่มีทาง|ชนะ",
+    "Dad: \"Who was it who said there was no way he'd win?\""
+   ],
+   [
+    "ผม|ไม่มีทาง|ยอมรับ|หรอก",
+    "There's no way I'm owning up."
+   ]
+  ],
+  "picks": {
+   "ยก": "round",
+   "ล้ม": "to fall over",
+   "ตัว": "body / self / (classifier for animals)",
+   "ที่": "-th (ordinal: the second, the third…)",
+   "แพ้": "to lose / be defeated"
+  }
+ }
+]

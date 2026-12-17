@@ -13033,3 +13033,16 @@ The user: "add speak to progress". Speak's takes were kept only for tuning; the 
 - **Not counted as answers:** Tones' Read and Listen (`tq`, `tl`) never have been in `dayAnswers`; only their time counts to the streak.
 - Headless (speak_progress_probe.py, a falling clip as the microphone): right twice on one word counts once, a rising word said
   falling is a miss, the panel shows both, its heading opens Speak, no script errors.
+
+## Grammar → Saying no: ไม่มีทาง + verb (2026-12-17)
+
+The user asked how to say "he will not win", then what ทาง was and whether it was worth a place in Grammar. ทาง alone is a noun the topics
+cover; ไม่มีทาง was a card only as "no way!" (Film Talk), and no card, story or chapter had it before a verb.
+
+- **The pattern** `noway` (card `abc:gr-no:noway`), a section of its own after ไม่ค่อย and ไม่ … เลย: the chapter's 12th. Two lines and a
+  meaning in Quiz. Not in Explore. The card ไม่มีทาง's note gives the pattern too.
+- **The story:** No Way He'll Win (`rs-no-way-hell-win`, Easy; tools/specs/stories-2026-12-17-no-way.json). A line after a speaker's name
+  ("พ่อ: …") can't be a Grammar example (`grammarExample`, by design), so both the pattern's lines are the narrator's own.
+- Left out on purpose: ไม่มีทางไป, which also means "nowhere to go".
+- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Headless (grammar_noway_probe.py, 390 × 664): the section, the card, the three Quiz kinds; nothing cut off, no script errors.

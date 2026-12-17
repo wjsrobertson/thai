@@ -119,7 +119,7 @@ export const CHAPTERS = [
     ],
   },
   {
-    id: 'no', name: 'Saying no', about: 'Not, never, can’t, not yet, don’t',
+    id: 'no', name: 'Saying no', about: 'Not, never, can’t, not yet, don’t, no way',
     say: ['ไม่ได้|ไป', 'ไม่ต้อง|ไป', 'ยังไม่ได้|ไป', 'ไม่|ไป', 'อย่า|ไป', 'ไม่เคย|ไป', 'เขา|ไม่ใช่|หมอ', 'ไม่|เป็น|หมอ'],
     frames: [
       { id: 'mai', ask: 'don’t …, isn’t …', pat: 'ไม่ + verb', tl: 'mâi', ex: 'ไม่เข้าใจ', mix: ['chai', 'dont'] },
@@ -133,6 +133,7 @@ export const CHAPTERS = [
       { id: 'forbid', ask: 'no …-ing (on a sign)', pat: 'ห้าม + verb', tl: 'hâam', ex: 'ห้ามสูบบุหรี่', mix: ['noneed', 'mai'] },
       { id: 'notvery', ask: 'not very …, hardly …', pat: 'ไม่ค่อย + word', tl: 'mâi-khɔ̂i', ex: 'ไม่ค่อยเผ็ด', mix: ['atall', 'never'] },
       { id: 'atall', ask: 'not … at all', pat: 'ไม่ + word + เลย', tl: 'mâi … ləəi', ex: 'ไม่เผ็ดเลย', mix: ['notvery', 'never'] },
+      { id: 'noway', ask: 'there’s no way …', pat: 'ไม่มีทาง + verb', tl: 'mâi mii thaang', ex: 'เขาไม่มีทางชนะ', mix: ['never', 'cant'] },
     ],
     sections: [
       { id: 'which', title: 'Which “no”?', text: ['Thai has no single “not”. Nearly all of them start with ไม่, and where they go matters as much as which one you pick.'], map: true },
@@ -163,6 +164,10 @@ export const CHAPTERS = [
       { id: 'degree', title: 'ไม่ค่อย and ไม่ … เลย', frames: ['notvery', 'atall'],
         text: ['Turn the no down or up. ไม่ค่อย softens it, and is often a polite way to say something’s bad. เลย at the end makes it total.'],
         ex: ['ไม่ค่อยเผ็ด', 'คนไทยไม่ค่อยใช้เงินสด', 'ไม่เผ็ดเลย', 'แอร์ไม่เย็นเลย'], mark: ['ไม่ค่อย', 'ไม่', 'เลย'] },
+      { id: 'noway', title: 'ไม่มีทาง: there’s no way', frames: ['noway'],
+        text: ['ไม่มี is there isn’t and ทาง is a way, so it’s the English word for word. It goes where ไม่ would, before the verb, for something you’re sure won’t happen. On its own it’s “No way!”'],
+        ex: ['เขาไม่มีทางชนะ', 'ผมไม่มีทางยอมรับหรอก'], mark: ['ไม่มีทาง'],
+        tips: [['Remember', 'ไม่เคย looks back: it has never happened. ไม่มีทาง looks ahead: it never will.']] },
       { id: 'mixup', asks: ['didnt', 'cant'], title: 'Mix-up: ไม่ได้ before or after?', text: ['The same words, and only the place is different.'],
         pair: [['ไม่ได้ไป', 'mâi dâai pai', 'didn’t go'], ['ไปไม่ได้', 'pai mâi dâai', 'can’t go']], mark: ['ไม่ได้'],
         tips: [['Remember', 'Before the verb: it didn’t happen. After it: it can’t happen.']], explore: ['can', 'no'] },
@@ -192,6 +197,8 @@ export const CHAPTERS = [
       ['ห้าม|จอด|รถ', 'forbid', 'ห้าม', ['ไม่ใช่', 'ไม่ค่อย', 'ไม่ต้อง'], 'A sign that forbids starts with ห้าม. ไม่ต้อง would say there’s no need to.'],
       ['คนไทย|ไม่ค่อย|ใช้|เงินสด', 'notvery', 'ไม่ค่อย', ['ไม่เคย', 'ไม่ได้', 'ห้าม'], 'Hardly, not often: ไม่ค่อย. ไม่เคย would be never.', { alts: ['เงินสด|คนไทย|ไม่ค่อย|ใช้'] }],
       ['แอร์|ไม่|เย็น|เลย', 'atall', 'เลย', ['แล้ว', 'ไหม', 'ด้วย'], 'ไม่ … เลย is not at all.'],
+      ['เขา|ไม่มีทาง|ชนะ', 'noway', 'ไม่มีทาง', ['ไม่เคย', 'ไม่ได้', 'ยังไม่ได้'], 'No chance of it: ไม่มีทาง. ไม่เคย would say he has never won.'],
+      ['ผม|ไม่มีทาง|ยอมรับ|หรอก', 'noway', 'ไม่มีทาง', ['ยังไม่ได้', 'ไม่ต้อง', 'ไม่ใช่'], 'Something you’re sure you won’t do: ไม่มีทาง, before the verb.'],
     ],
     // [the Thai, how it's said, what it means, three it doesn't, the point, why].
     means: [
@@ -204,6 +211,7 @@ export const CHAPTERS = [
       ['ไม่ไป', 'mâi pai', 'I’m not going', ['I can’t go', 'I didn’t go', 'I haven’t gone yet'], 'mai', 'Plain ไม่: don’t, won’t.'],
       ['ไม่ค่อยเผ็ด', 'mâi-khɔ̂i phèt', 'It’s not very spicy', ['It’s not spicy at all', 'It’s too spicy', 'It’s never spicy'], 'notvery', 'ไม่ค่อย softens the no: not very.'],
       ['ไม่เผ็ดเลย', 'mâi phèt ləəi', 'It’s not spicy at all', ['It’s not very spicy', 'It isn’t spicy yet', 'It’s really spicy'], 'atall', 'เลย after a ไม่ makes it total.'],
+      ['เขาไม่มีทางชนะ', 'kháo mâi mii thaang chá-ná', 'There’s no way he’ll win', ['He has never won', 'He didn’t win', 'He hasn’t won yet'], 'noway', 'ไม่มีทาง: you’re sure it won’t happen.'],
       ['ไม่ได้โกรธ', 'mâi dâai gròot', 'I’m not angry', ['I can’t be angry', 'I’m never angry', 'Don’t be angry'], 'didnt', 'ไม่ได้ before the word: it isn’t so, whatever you think.'],
     ],
   },
