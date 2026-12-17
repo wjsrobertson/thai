@@ -4,7 +4,7 @@ import { KEDMANEE, sameThai, tidy, tidiedNote, firstWrong, clusters, keyHint, on
 import { periodOf, timePhrase, timeEnglish, thaiNumber } from './time.js';
 import * as Numbers from './numbers.js';
 import { WEEKDAYS, MONTHS, RELATIVE, datePhrase, daysIn, buddhistYear } from './date.js';
-import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, SLOT_GAP as GRAMMAR_SLOT_GAP, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
+import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, SLOT_GAP as GRAMMAR_SLOT_GAP, SWEARS as GRAMMAR_SWEARS, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, syllableIn, hearTone, judgeTone, deadOf, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
 import * as Backup from './backup.js';
@@ -14424,11 +14424,15 @@ function grammarCardBack(card, thai, main, note) {
 // ---- Quiz ----
 // Which word: a line with its grammar word out, four to choose from. Put in order: a line's words to put
 // back (as Stories' Build). Meaning: a short sentence, and what it means beside what it's mistaken for.
-// Every question says why. A miss comes back three questions on. Right, the next comes after Cards' pause,
+// Who's talking?: a situation, and the pronoun that suits it. Every question says why. A miss comes back three questions on. Right, the next comes after Cards' pause,
 // and a press in the card holds it, as Tones' quizzes do; wrong, it waits for ›. Put in order says its line once
 // it's right, as Build does, and waits. Its score is its own (the day's gq), not the cards'.
-const GRAMMAR_QUIZ_KINDS = [['word', 'Which word', 'A line with a word out: which fits?'], ['order', 'Put in order', 'Put the words back in their places'], ['mean', 'Meaning', 'What does it say?']];
-const grammarQuizKind = () => (GRAMMAR_QUIZ_KINDS.some(([id]) => id === getPreferences().grammarQuizKind) ? getPreferences().grammarQuizKind : 'word');
+const GRAMMAR_QUIZ_KINDS = [['word', 'Which word', 'A line with a word out: which fits?'], ['order', 'Put in order', 'Put the words back in their places'], ['mean', 'Meaning', 'What does it say?'],
+  ['talk', 'Who’s talking?', 'Who you are and who you’re with: which pronoun?']];
+// Who's talking? (2026-12-17, the user's yes to "you're talking to your boss, or your best friend: which 'you'?") is
+// only a chapter's that has such questions (I, you and they): the others fall back to Which word, the choice kept.
+const grammarKinds = (ch = grammarChapter()) => GRAMMAR_QUIZ_KINDS.filter(([id]) => id !== 'talk' || ch.talk);
+const grammarQuizKind = () => (grammarKinds().some(([id]) => id === getPreferences().grammarQuizKind) ? getPreferences().grammarQuizKind : 'word');
 let grammarTimer = 0;
 function setGrammarQuizKind(kind) {
   if (kind === grammarQuizKind()) return;
@@ -14438,6 +14442,13 @@ function setGrammarQuizKind(kind) {
   renderGrammar();
 }
 function grammarQuestions(ch, kind) {
+  if (kind === 'talk') { // none with swearing in it for someone who's hidden Swearing (Settings → Topics)
+    const clean = (getSettings().hiddenTopics || []).includes('swearing');
+    return (ch.talk || []).map(([who, th, gap, tl, en, why, wrong]) => {
+      const { thai, say } = grammarExample(th);
+      return { kind, point: 'which', id: `talk ${who}`, who, words: th.split('|'), thai, say, tl, en, gap, options: [gap, ...wrong.map(([w]) => w)], how: Object.fromEntries([[gap, why], ...wrong]) };
+    }).filter((q) => !clean || !q.options.some((o) => GRAMMAR_SWEARS.includes(o)) && !q.words.some((w) => GRAMMAR_SWEARS.includes(w)));
+  }
   if (kind === 'mean') return ch.means.map(([th, tl, right, wrong, point, why]) => ({ kind, point, id: th, thai: th, say: th, tl, options: [right, ...wrong], why }));
   return ch.lines.filter(([, , gap, , , o = {}]) => (kind === 'word' ? gap !== null : o.order !== false)).map(([th, point, gap, wrong, why, o = {}]) => {
     const ex = grammarExample(th);
@@ -14459,7 +14470,7 @@ function grammarRun(ch, s) {
     first.push(a);
     if (b) other.push(b);
   });
-  const list = shuffled([...of('mean'), ...first]);
+  const list = shuffled([...of('mean'), ...of('talk'), ...first]); // Who's talking? is the first section's, “Who’s speaking to whom?”
   return [...list, ...(list.length < 4 ? other : [])].slice(0, 8);
 }
 function startGrammarRun(ch, s) {
@@ -14599,14 +14610,14 @@ function renderGrammarQuiz() {
   const modes = popEl('div', 'segmented tl-modes');
   modes.setAttribute('role', 'radiogroup');
   modes.setAttribute('aria-label', 'What to work out');
-  modes.append(...GRAMMAR_QUIZ_KINDS.map(([id, label, title]) => {
+  modes.append(...grammarKinds().map(([id, label, title]) => {
     const b = Object.assign(popEl('button', 'seg-btn', label), { type: 'button', title });
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(id === kind));
     b.addEventListener('click', () => setGrammarQuizKind(id));
     return b;
   }));
-  const ask = { word: 'Which word fits?', order: 'Put it in order', mean: 'What does it mean?' }[kind];
+  const ask = { word: 'Which word fits?', order: 'Put it in order', mean: 'What does it mean?', talk: 'Which one do you say?' }[kind];
   const score = popEl('p', `clf-count gr-score${done ? (quiz.ok ? ' good' : ' bad') : ''}`,
     done ? `${quiz.ok ? '✓ Right' : kind === 'order' ? '✓ There, not first time' : '✗ Not quite'} · ${fmtCount(quiz.right)} of ${fmtCount(quiz.n)}` : `${ask}${quiz.run ? (q.again ? ' · Once more' : ` · ${fmtCount(quiz.n + 1)} of ${fmtCount(quiz.run.total)}`) : ''}`);
   score.setAttribute('role', 'status');
@@ -14614,7 +14625,8 @@ function renderGrammarQuiz() {
   const card = popEl('div', 'clf-q gr-q');
   card.addEventListener('pointerdown', () => clearTimeout(grammarTimer)); // reading or hearing it: it waits for ›
   const thai = Object.assign(popEl('p', 'gr-q-th'), { lang: 'th' });
-  if (kind === 'word') {
+  const gapped = kind === 'word' || kind === 'talk';
+  if (gapped) {
     // The line as it's written, its spaces too, with the word out; once answered, the word in the accent.
     const at = [];
     for (const w of q.words) { const from = q.thai.indexOf(w, at.length ? at[at.length - 1][1] : 0); at.push([from, from + w.length]); }
@@ -14631,12 +14643,15 @@ function renderGrammarQuiz() {
   if (slots) slots.append(...quiz.placed.map((t, k) => Object.assign(tileOf(t, quiz.marks ? (quiz.marks[k] ? ' ok' : ' bad') : done ? ' ok' : '', () => tapGrammarTile('placed', k)), { disabled: done })));
   const en = popEl('p', 'gr-q-en', kind === 'mean' ? (done ? q.options[0] : '') : q.en);
   if (kind === 'order') mid.append(en, slots, Object.assign(popEl('p', 'gr-q-why gr-q-msg', quiz.msg), { role: 'status' }));
-  else mid.append(thai, ...(kind === 'word' ? [en] : []));
+  else mid.append(thai, ...(gapped ? [en] : []));
+  if (kind === 'talk') mid.prepend(popEl('p', 'gr-q-who', q.who));
   card.append(mid);
   // Put in order's is where its tiles were, over Next, so the card keeps its room for the line.
   const reveal = popEl('div', 'gr-q-reveal');
   const text = popEl('div', 'gr-q-text');
-  text.append(popEl('p', 'gr-q-tr', done || kind === 'mean' ? q.tl : ''), noteText(popEl('p', 'gr-q-why'), done ? q.why : ''));
+  // Who's talking? says how the one picked would come across, then why the right one is.
+  const said = kind === 'talk' ? [...new Set([quiz.options[quiz.picked] || q.gap, q.gap])].map((o) => `${o}: ${q.how[o]}.`) : [q.why];
+  text.append(popEl('p', 'gr-q-tr', done || kind === 'mean' ? q.tl : ''), ...said.map((w) => noteText(popEl('p', 'gr-q-why'), done ? w : '')));
   // ▶ once it gives nothing away; › once answered. Their room is kept, so nothing moves.
   const play = grammarSpeaker(q.say, 'Hear it (P)');
   play.disabled = !(done || kind === 'mean');
@@ -14658,8 +14673,8 @@ function renderGrammarQuiz() {
   } else {
     foot.append(...quiz.options.map((o, i) => {
       const right = o === q.options[0];
-      const b = Object.assign(popEl('button', `learn-pill${kind === 'word' ? ' thai-pill' : ''}${done ? (right ? ' correct' : i === quiz.picked ? ' wrong' : ' dimmed') : ''}`, o), { type: 'button', title: `${i + 1}` });
-      if (kind === 'word') b.lang = 'th';
+      const b = Object.assign(popEl('button', `learn-pill${gapped ? ' thai-pill' : ''}${done ? (right ? ' correct' : i === quiz.picked ? ' wrong' : ' dimmed') : ''}`, o), { type: 'button', title: `${i + 1}` });
+      if (gapped) b.lang = 'th';
       b.addEventListener('click', () => answerGrammar(i));
       return b;
     }));

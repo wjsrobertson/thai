@@ -3072,10 +3072,12 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .gr-q-mid { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; }
 .gr-q-th { font-size: calc(32px * var(--fs, 1)); line-height: 1.55; text-wrap: balance; }
 .gr-q-en { font-size: calc(19px * var(--fs, 1)); line-height: 1.4; text-wrap: balance; }
+.gr-q-who { font-size: calc(17px * var(--fs, 1)); line-height: 1.35; text-wrap: balance; } /* Who's talking?: the situation, over its line */
 .gr-q .gr-slots { align-content: center; align-self: stretch; min-height: calc(108px + (var(--fs, 1) - 1) * 60px); } /* two rows of tiles */
 .gr-q-msg { min-height: calc(15px * 1.4 * var(--fs, 1)); color: var(--muted); }
 .grammar-quiz .sp-tile:disabled { opacity: 1; }
 .gr-q-reveal { display: flex; align-items: center; gap: 8px; width: 100%; min-height: calc(92px * var(--fs, 1)); }
+.grammar-quiz[data-kind="talk"] .gr-q-reveal { min-height: max(122px, calc(92px * var(--fs, 1))); } /* a wrong answer's two reasons, so the line above doesn't move */
 .gr-q-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .gr-q-tr { color: var(--accent); font-size: calc(16px * var(--fs, 1)); font-style: italic; line-height: 1.35; }
 .gr-q-why { font-size: calc(15px * var(--fs, 1)); line-height: 1.4; }

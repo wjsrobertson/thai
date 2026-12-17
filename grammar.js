@@ -5,7 +5,7 @@
 // A chapter's grammar is a list of points, each written once here and used by every page:
 // - Learn shows them in sections (`sections`: the frames, what they do, examples, tips);
 // - Cards has one a frame (`frames`);
-// - Quiz asks `lines` (Which word, Put in order) and `means` (Meaning).
+// - Quiz asks `lines` (Which word, Put in order), `means` (Meaning) and, where a chapter has them, `talk` (Who's talking?).
 //
 // Every Thai example is a card's or a story line's own (found by its Thai, spaces aside), so it has its
 // recording and its English is kept in one place. No sentence is recorded for this section (the user's call:
@@ -630,7 +630,8 @@ export const CHAPTERS = [
   },
   {
     id: 'who', name: 'I, you and they', about: 'ผม, ฉัน, คุณ, พี่, เขา, oneself, each other',
-    say: ['ทำ|เอง', 'รัก|กัน', 'รัก|ตัวเอง', 'ไป|ด้วยกัน', 'ไป|คนเดียว', 'พวกเขา|ไป|แล้ว'],
+    say: ['ทำ|เอง', 'รัก|กัน', 'รัก|ตัวเอง', 'ไป|ด้วยกัน', 'ไป|คนเดียว', 'พวกเขา|ไป|แล้ว', 'ผม|จอง|ห้อง|ไว้|ครับ', 'กู|หิว|แล้ว', 'ข้าพเจ้า|เป็น|คนไทย', 'เชิญ|ท่าน|ทาง|นี้|ครับ', 'แก|จะ|กิน|อะไร',
+      'เขา|ไม่ว่าง|ค่ะ', 'ท่าน|ไม่|อยู่|ครับ', 'มัน|บ้า|ไป|แล้ว', 'พวกมัน|เอา|กระเป๋า|ไป|แล้ว'],
     frames: [
       { id: 'phom', ask: 'I (a man, polite)', pat: 'ผม + verb', tl: 'phǒm', ex: 'ผมเพิ่งซื้อโทรศัพท์ใหม่', mix: ['chan', 'rao'] },
       { id: 'chan', ask: 'I (a woman, or in songs)', pat: 'ฉัน + verb', tl: 'chǎn', ex: 'ฉันต้องไปแล้ว', mix: ['phom', 'nuu'] },
@@ -701,6 +702,55 @@ export const CHAPTERS = [
       ['ไปคนเดียว', 'pai khon diao', 'I went alone', ['I went in person', 'We all went', 'Only one person came'], 'alone', 'คนเดียว: with nobody.'],
       ['รักกัน', 'rák gan', 'They love each other', ['They love themselves', 'He loves her', 'She loves everyone'], 'eachother', 'กัน: each to the other.'],
       ['ไปด้วยกัน', 'pai dûai-gan', 'Go together', ['Go alone', 'Go yourself', 'Go to see each other'], 'together', 'ด้วยกัน: in one another’s company.'],
+    ],
+    // Who's talking? (2026-12-17): the situation, the line in tiles, the pronoun left out, how it's said, its English, why
+    // that pronoun, then [one that doesn't fit, how it would come across] three times. Only one of the four may be defensible:
+    // a choice that's just less good (เขา beside มัน among mates) is left out. The reasons are short to fit the card.
+    talk: [
+      ['You’re a man, checking in at a hotel.', 'ผม|จอง|ห้อง|ไว้|ครับ', 'ผม', 'phǒm jɔɔng hɔ̂ng wái khráp', 'I’ve booked a room.', 'a man’s polite “I”, with anyone',
+        [['หนู', 'a girl’s “I”, to her elders'], ['ดิฉัน', 'a woman’s formal “I”'], ['ข้า', 'rough, out of a period drama']]],
+      ['You’re a woman, making a speech at work.', 'ดิฉัน|ดีใจ|มาก|ค่ะ', 'ดิฉัน', 'dì-chǎn dii-jai mâak khâ', 'I’m very happy.', 'a woman’s “I” for formal moments',
+        [['ผม', 'a man’s “I”'], ['กู', 'swearing, at the whole room'], ['เค้า', 'cutesy, for your partner']]],
+      ['You’re a girl of ten. Your teacher asks who helped you.', 'หนู|ทำ|เอง|ค่ะ', 'หนู', 'nǔu tham eeng khâ', 'I did it myself.', 'a girl’s “I”, to her elders',
+        [['พี่', 'makes you older than your teacher'], ['ผม', 'a boy’s or a man’s “I”'], ['ครู', 'that’s your teacher, not you']]],
+      ['You’re leaving work. The younger colleague you look after is staying on.', 'พี่|ไป|ก่อน|นะ', 'พี่', 'phîi pai gɔ̀ɔn ná', 'I’ll head off first.', '“I”, when you’re the older one',
+        [['น้อง', 'makes you the younger one'], ['หนู', 'makes you a child to them'], ['ข้าพเจ้า', 'for official letters and oaths']]],
+      ['You’re a mum. You did warn your son.', 'แม่|บอก|แล้ว|ไง', 'แม่', 'mɛ̂ɛ bɔ̀ɔk lɛ́ɛo ngai', 'I told you so.', 'parents call themselves แม่ or พ่อ',
+        [['หนู', 'that’s what your child says'], ['ดิฉัน', 'like giving him a speech'], ['น้อง', 'makes you younger than him']]],
+      ['You’re with your oldest mate. You always say กู and มึง to each other.', 'กู|หิว|แล้ว', 'กู', 'guu hǐu lɛ́ɛo', 'I’m hungry.', 'rude, but normal between close mates',
+        [['กระผม', 'so humble he’d think you’re joking'], ['ข้าพเจ้า', 'for official letters and oaths'], ['หนู', 'a child’s “I”, to an elder']]],
+      ['You’re filling in an official statement.', 'ข้าพเจ้า|เป็น|คนไทย', 'ข้าพเจ้า', 'khâa-phá-jâo pen khon-thai', 'I am Thai.', '“I” on forms and in oaths',
+        [['เค้า', 'cutesy, for your partner'], ['อั๊ว', 'old Chinatown talk'], ['หนู', 'a child’s “I”, to an elder']]],
+      ['You’re texting your partner, sweetly. You call them ตัวเอง.', 'เค้า|คิดถึง|ตัวเอง', 'เค้า', 'kháo khít-thʉ̌ng tua-eeng', 'I miss you.', 'the cutesy “I” that goes with ตัวเอง',
+        [['กระผม', 'like reporting to an officer'], ['ข้าพเจ้า', 'for official letters and oaths'], ['ครู', 'a teacher’s “I”, to a class']]],
+      ['You’re a waiter. The customer is about your age.', 'คุณ|จะ|กิน|อะไร|ครับ', 'คุณ', 'khun jà gin à-rai khráp', 'What would you like to eat?', 'the polite “you” for customers',
+        [['แก', 'talking down to a customer'], ['ตัวเอง', 'what couples call each other'], ['มึง', 'picking a fight']]],
+      ['You’re forty. A new waiter, about twenty, is serving you.', 'น้อง|ชื่อ|อะไร', 'น้อง', 'nɔ́ɔng chʉ̂ʉ à-rai', 'What’s your name?', 'friendly “you” to someone younger',
+        [['ป้า', 'calls them an old lady'], ['ท่าน', 'for monks and ministers'], ['ลื้อ', 'old Chinatown talk']]],
+      ['You’re a man of thirty. A woman of sixty is selling mangoes.', 'ป้า|ขาย|ยังไง|ครับ', 'ป้า', 'pâa khǎai yang-ngai khráp', 'How much are these?', '“auntie”, for a woman that age',
+        [['น้อง', 'calls her younger than you'], ['แก', 'rude to someone older'], ['หนู', 'calls her a little girl']]],
+      ['You’re a man, phoning your grandma.', 'ยาย|สบายดี|ไหม|ครับ', 'ยาย', 'yaai sà-baai-dii mǎi khráp', 'How are you?', 'family go by their family word',
+        [['เธอ', 'too familiar for an elder'], ['แก', 'rude to her face'], ['น้อง', 'calls her younger than you']]],
+      ['Your oldest mate wasn’t listening. You always swear at each other.', 'กู|บอก|มึง|แล้ว', 'มึง', 'guu bɔ̀ɔk mʉng lɛ́ɛo', 'I told you, man.', 'the “you” that goes with กู',
+        [['คุณ', 'polite: it jars with กู'], ['ท่าน', 'for monks and ministers'], ['หนู', 'makes him a small child']]],
+      ['You’re showing a government minister to his seat.', 'เชิญ|ท่าน|ทาง|นี้|ครับ', 'ท่าน', 'chəən thân thaang níi khráp', 'This way, please, sir.', 'the highest everyday respect',
+        [['แก', 'talking down to a minister'], ['น้อง', 'makes him your junior'], ['ตัวเอง', 'what couples call each other']]],
+      ['You and your best friend are casual, but never swear.', 'แก|จะ|กิน|อะไร', 'แก', 'gɛɛ jà gin à-rai', 'What are you going to eat?', 'a casual “you” between close friends',
+        [['มึง', 'that’s the swearing one'], ['ท่าน', 'for monks and ministers'], ['ป้า', 'calls your friend an old lady']]],
+      ['You’re writing a classic love song. You call yourself ฉัน.', 'ฉัน|รัก|เธอ', 'เธอ', 'chǎn rák thəə', 'I love you.', 'goes with ฉัน in songs and films',
+        [['ท่าน', 'like wooing a minister'], ['ลื้อ', 'old Chinatown talk, with อั๊ว'], ['ป้า', 'calls your love an old lady']]],
+      ['You’re rowing with your partner, and you’ve gone cold and polite.', 'คุณ|จะ|เอา|ยังไง', 'คุณ', 'khun jà ao yang-ngai', 'So what do you want?', 'between partners, polite means cold',
+        [['ตัวเอง', 'far too sweet for a row'], ['ท่าน', 'for monks and ministers'], ['หนู', 'pet talk, not a row']]],
+      ['You’re a woman at work. Your boss wants a colleague, who’s in a meeting.', 'เขา|ไม่ว่าง|ค่ะ', 'เขา', 'kháo mâi wâang khâ', 'He’s busy.', 'neutral, so safe at work',
+        [['มัน', 'an insult: calls him “it”'], ['ไอ้นี่', '“this bastard”, to your boss'], ['ท่าน', 'he’s a colleague, not a minister']]],
+      ['You’re a man, helping at a temple. A visitor asks for the abbot.', 'ท่าน|ไม่|อยู่|ครับ', 'ท่าน', 'thân mâi yùu khráp', 'He’s not here.', '“he” for monks and high officials',
+        [['มัน', 'calls the abbot “it”'], ['หล่อน', 'a catty “she”, from old novels'], ['น้อง', 'makes him younger than you']]],
+      ['Your phone has slipped down somewhere.', 'มัน|อยู่|ใต้|เตียง', 'มัน', 'man yùu tâi tiang', 'It’s under the bed.', '“it”, for things and animals',
+        [['เขา', 'there’s a person under there'], ['ท่าน', 'there’s a monk under there'], ['หล่อน', 'there’s a woman under there']]],
+      ['You’re laughing with a close mate about another, who’s done something daft.', 'มัน|บ้า|ไป|แล้ว', 'มัน', 'man bâa pai lɛ́ɛo', 'He’s lost his mind.', 'rude, but matey among close friends',
+        [['ท่าน', 'for monks and ministers'], ['หล่อน', 'a catty “she”, from old novels'], ['คุณ', 'that’s “you”: your mate’s the mad one']]],
+      ['You’re furious. You’re telling a friend about the thieves.', 'พวกมัน|เอา|กระเป๋า|ไป|แล้ว', 'พวกมัน', 'phûak-man ao grà-pǎo pai lɛ́ɛo', 'They’ve taken my bag.', '“them”, with contempt',
+        [['พวกเรา', '“we”: you’d be owning up'], ['ท่าน', 'deep respect, for thieves'], ['พวกคุณ', '“you lot”: blames your friend']]],
     ],
   },
   {
@@ -1269,6 +1319,10 @@ export const CHAPTERS = [
 ];
 
 // All the chapters' `say`: the Thai -> its words, said one after another.
+// Who's talking?'s swearing: a question with one of these is left out with Settings → Topics' Swearing off (app.js
+// grammarQuestions). แก and มัน stay: they're mild, and the ordinary pronoun topics teach them.
+export const SWEARS = ['กู', 'มึง', 'ไอ้นี่'];
+
 export const SAY = Object.fromEntries(CHAPTERS.flatMap((c) => c.say || []).map((s) => [s.replace(/\|/g, ''), s.split('|')]));
 
 // ---------- Explore: one sentence, changed a tap at a time ----------

@@ -36,7 +36,8 @@ const sayable = (where, th) => { used.add(th); if (!recorded[th] && !(G.SAY[th] 
 for (const [th, parts] of Object.entries(G.SAY)) { if (parts.join('') !== th) bad('SAY', `${th} isn't ${parts.join(' + ')}`); parts.forEach((p) => recorded[p] || bad('SAY', `no recording: ${p}`)); }
 for (const [th, en] of Object.entries(G.CARD)) if (!decks.some((d) => d.cards.some((x) => x.thai === th && x.english === en))) bad('CARD', `no card ${th}: ${en}`);
 for (const w of Object.keys(G.WORDS)) if (!recorded[w]) bad('WORDS', `no recording: ${w}`);
-let lines = 0, means = 0;
+let lines = 0, means = 0, talks = 0;
+const talkAsked = new Set();
 for (const [th, parts] of Object.entries(G.SAY)) for (const p of parts) if (!recorded[p]) bad(`say ${th}`, `no recording: ${p}`);
 const distinct = (where, list) => { if (new Set(list).size !== list.length) bad(where, `the same choice twice: ${list.join(' / ')}`); };
 const ids = new Set();
@@ -78,6 +79,20 @@ for (const ch of G.CHAPTERS) {
     if (gap === null && o.order === false) bad(at, 'used by nothing');
     if (o.order !== false && tiles.length < 3) bad(at, 'too short to put in order');
   }
+  for (const [who, th, gap, tl, en, why, wrong] of ch.talk || []) { // Who's talking?
+    const at = `${ch.id} talk ${th}`; talks += 1;
+    const tiles = th.split('|'), line = tiles.join('');
+    if (talkAsked.has(who)) bad(at, 'the same situation twice'); talkAsked.add(who);
+    if (known.has(line) && recorded[known.get(line)]) used.add(line); else sayable(at, line);
+    spelt(at, line, tl);
+    if (tiles.filter((t) => t === gap).length !== 1) bad(at, `${gap} isn't one tile`);
+    if (wrong.length !== 3) bad(at, 'needs three wrong answers'); distinct(at, [gap, ...wrong.map(([w]) => w)]);
+    for (const w of [gap, ...wrong.map(([x]) => x)]) recorded[w] || bad(at, `no recording: ${w}`);
+    if (!who || !en || !tl) bad(at, 'a part missing');
+    // Two of them show together in the card, beside its buttons: short, or a phone scrolls.
+    for (const h of [why, ...wrong.map(([, x]) => x)]) { if (!h || h.length > 42 || /[.]$/.test(h)) bad(at, `the reason should be 1 to 42 letters with no full stop: ${h}`); for (const run of (h || '').match(/[\u0e00-\u0e7f]+/g) || []) sayable(at, run); }
+  }
+  if (ch.talk && !ch.sections.some((s) => s.id === 'which')) bad(ch.id, 'its talk questions are the section “which”’s');
   for (const [th, tl, right, wrong, point, why] of ch.means) {
     const at = `${ch.id} meaning ${th}`; means += 1;
     sayable(at, th); if (!tl || !why) bad(at, 'no transliteration or why'); else spelt(at, th, tl);
@@ -92,6 +107,6 @@ for (const way of Object.keys(G.WAYS)) for (const [mood] of G.MOODS) for (let w 
   if (/undefined/.test(JSON.stringify(s)) || !s.parts.every((p) => p.gloss && p.tl)) bad('Explore', `${way} ${mood}: ${JSON.stringify(s)}`);
   if (process.argv.includes('--sentences')) console.log(`${s.parts.map((p) => p.th).join(' ')} = ${s.en}`);
 }
-console.log(`${G.CHAPTERS.length} chapters, ${G.CHAPTERS.reduce((n, c) => n + c.frames.length, 0)} frames, ${lines} lines, ${means} meanings, ${said} sentences in Explore`);
+console.log(`${G.CHAPTERS.length} chapters, ${G.CHAPTERS.reduce((n, c) => n + c.frames.length, 0)} frames, ${lines} lines, ${means} meanings, ${talks} situations, ${said} sentences in Explore`);
 if (errors.length) { console.error(`${errors.length} problems:\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log('All fine.');

@@ -757,6 +757,12 @@ html.scrolled .time-top:has(.sub-switch) { box-shadow: 0 1px 0 var(--border); }
   .gr-way { min-height: 44px; }
   .gr-q-reveal { min-height: calc(80px * var(--fs, 1)); }
   .gr-q-mid { gap: 4px; }
+  /* Who's talking? has the most to hold: the situation, the line, and two reasons after a miss (2026-12-17) */
+  .grammar-quiz[data-kind="talk"] .gr-q { padding-block: 4px; }
+  .grammar-quiz[data-kind="talk"] .gr-q-mid { gap: 0; }
+  .grammar-quiz[data-kind="talk"] .gr-q-text { gap: 0; }
+  .grammar-quiz[data-kind="talk"] .gr-q-reveal { min-height: 108px; }
+  .gr-q-who { font-size: calc(16px * var(--fs, 1)); line-height: 1.3; }
   .gr-q-en { font-size: calc(17px * var(--fs, 1)); }
   .gr-q .gr-slots { min-height: calc(104px + (var(--fs, 1) - 1) * 60px); }
   .gr-order > :is(.sp-pool, .gr-q-reveal) { min-height: calc(96px + (var(--fs, 1) - 1) * 60px); }

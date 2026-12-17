@@ -167,7 +167,10 @@
         { "thai": "คุณจะเอายังไง", "translit": "khun jà ao yang-ngai", "english": "so what do you want? (a couple in a row)", "note": "Between partners, a switch to คุณ sounds cold: the start of a row.", "words": ["คุณ::you (polite)", "จะ::will / going to", "เอา::to take / want (a thing)", "ยังไง::how (casual)"] },
         { "thai": "เค้าคิดถึงตัวเอง", "translit": "kháo khít-thʉ̌ng tua-eeng", "english": "I miss you (couple talk)", "note": "Couples: เค้า = I, ตัวเอง = you.", "words": ["เค้า::I, me (cutesy couple talk)", "คิดถึง::to miss (someone)", "ตัวเอง::you (couple talk)"] },
         { "thai": "ฉันรักเธอ", "translit": "chǎn rák thəə", "english": "I love you (songs and films)", "note": "ฉัน and เธอ are the pair of songs, books and subtitles. In real talk, women often say their nickname or เรา instead of ฉัน.", "words": ["ฉัน::I / me (female, informal)", "รัก::to love", "เธอ::you (intimate) / she"] },
-        { "thai": "กูบอกมึงแล้ว", "translit": "guu bɔ̀ɔk mʉng lɛ́ɛo", "english": "I told you, man (close friends)", "note": "กู and มึง: close friends of the same age, or a fight. Mixed with polite words, they jar.", "words": ["กู::I / me (rude)", "บอก::to tell / say", "มึง::you (rude)", "แล้ว::already / and then"], "tag": "Rude" }
+        { "thai": "กูบอกมึงแล้ว", "translit": "guu bɔ̀ɔk mʉng lɛ́ɛo", "english": "I told you, man (close friends)", "note": "กู and มึง: close friends of the same age, or a fight. Mixed with polite words, they jar.", "words": ["กู::I / me (rude)", "บอก::to tell / say", "มึง::you (rude)", "แล้ว::already / and then"], "tag": "Rude" },
+        { "thai": "มันมาสายอีกแล้ว", "translit": "man maa-sǎai ìik lɛ́ɛo", "english": "he's late again (among close friends)", "note": "มัน = he: a matey grumble about a mutual friend. Never of someone your listener looks up to.", "words": ["มัน::it / (rude) he, she", "มาสาย::to be late", "อีก::again / more / another", "แล้ว::already / and then"], "tag": "Rude" },
+        { "thai": "มันเป็นคนดีนะ", "translit": "man pen khon dii ná", "english": "he's a good guy, you know (close friends)", "note": "มัน can even be fond, about a close friend. To anyone else, say เขาเป็นคนดี.", "words": ["มัน::it / (rude) he, she", "เป็น::to be (identity / role)", "คนดี::a good person", "นะ::softener / \"you know?\""], "tag": "Rude" },
+        { "thai": "ไม่ชอบมันเลย", "translit": "mâi chɔ̂ɔp man ləəi", "english": "I can't stand him", "note": "Hostile: ไม่ชอบเขา is the plain way to say you don't like someone. Of a thing, มัน is just it: I don't like it at all.", "words": ["ไม่::not / no", "ชอบ::to like", "มัน::it / (rude) he, she", "เลย::completely / immediately / really"], "tag": "Rude" }
       ]
     },
     {
@@ -81683,6 +81686,7 @@
         { "thai": "แก", "translit": "gɛɛ", "english": "you (very casual / rude)", "note": "Mild–medium. Fine with close friends; talking down otherwise." },
         { "thai": "เอ็ง", "translit": "eng", "english": "you (rough, old-fashioned)", "note": "Medium. Older or rural speakers, or a boss to an underling." },
         { "thai": "มัน", "translit": "man", "english": "it / (rude) he, she", "note": "Medium. Calling a person \"it\" — rude unless among close friends." },
+        { "thai": "พวกมัน", "translit": "phûak-man", "english": "they / them (rude)", "note": "Medium. Contempt: thieves, enemies, the other gang. Ordinary for animals; for people the neutral word is พวกเขา." },
         { "thai": "ไอ้นี่", "translit": "âi-nîi", "english": "this guy (rude)", "note": "Medium. ไอ้นี่มันบ้า = this guy's nuts." },
         { "thai": "อีนี่", "translit": "ii-nîi", "english": "this woman (rude)", "note": "Strong." },
         { "thai": "วะ", "translit": "wá", "english": "(rude question particle, among mates)", "note": "Medium. Among mates: ไปไหนวะ = where you going, man?" },

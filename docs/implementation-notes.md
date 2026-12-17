@@ -13046,3 +13046,27 @@ cover; ไม่มีทาง was a card only as "no way!" (Film Talk), and no
 - Left out on purpose: ไม่มีทางไป, which also means "nowhere to go".
 - Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
 - Headless (grammar_noway_probe.py, 390 × 664): the section, the card, the three Quiz kinds; nothing cut off, no script errors.
+
+## Grammar → I, you and they: Who's talking? (2026-12-17)
+
+The user asked whether มัน was fine for "him", then whether pronouns, the rude ones too, were well covered. The words were; choosing between
+them wasn't practised, and มัน about a person had no phrase. Their yes was to a quiz, a card for พวกมัน and the มัน phrases.
+
+- **The quiz** is a fourth kind in Quiz, only in a chapter with `talk` (grammar.js): who you are and who you're with, a line with its pronoun
+  out, four to pick from. A wrong one says how it would come across, then why the right one fits. 22 situations: eight "I", nine "you",
+  five "he, she, it, they". It counts as Quiz's others do (`gq`, `gc`).
+- **One defensible answer each.** A choice that would only be a little off isn't offered: เขา isn't beside มัน among mates, nor คุณ in the
+  love song. Keep to that when adding one.
+- Another chapter falls back to Which word, and the choice is kept for coming back (`grammarKinds`).
+- The section "Who's speaking to whom?" has a quiz of its own now: eight of the situations.
+- **Swearing hidden** (Settings → Topics): no question with กู, มึง or ไอ้นี่ in it (`SWEARS`), which leaves 16. แก and มัน stay, as the
+  ordinary pronoun topics teach them.
+- The lines are cards' and stories' own where there is one, else said from words' clips; none is recorded for it. `grammar_check.mjs`
+  checks the situations too, and keeps each reason to 42 letters, as two show together in the card.
+- **Cards:** พวกมัน (Rude Pronouns & Particles); มันมาสายอีกแล้ว, มันเป็นคนดีนะ and ไม่ชอบมันเลย (Pronouns in Practice), matey, fond and hostile,
+  tagged Rude in the Dictionary. Stories still write พวก|มัน.
+- **Room:** the reveal keeps room for two reasons, so nothing moves on an answer at Medium. At the largest text a long one scrolls (up to
+  50 px at 844, 162 at 664), as Grammar's other questions do.
+- Headless (grammar_talk_probe.py, its own server on 8790): every situation answered wrong then right at 390 × 664, 763, 844 and 1280 × 800,
+  and the largest text at 664 (Dark and E-ink) and 844; the fallback, the section's quiz, Swearing hidden; no script errors. Not on an iPhone. The Thai and the
+  judgements are mine: no native speaker has read them, and the new recordings haven't been listened to.
