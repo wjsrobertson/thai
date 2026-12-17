@@ -152,3 +152,5 @@
 บุฟ búp          # บุฟเฟต์ búp-fêe: rules low, said high (Wiktionary: บุ๊บ-เฟ่)
 เฟต์ fêe         # บุฟเฟต์ búp-fêe: rules mid, said falling
 เต็นท์ tén       # เต็นท์ tén: rules mid, said high
+คอร์ส khɔ́ɔt      # คอร์ส khɔ́ɔt: rules falling, said high
+เวิร์ค wə́ək      # เวิร์ค wə́ək: rules falling, said high

@@ -13143,3 +13143,34 @@ The user: "look for recent Thai slang on the web", then "yes, add the slang word
 - Thai by me, against docs/thai-writing.md; no native speaker has read it. The recordings haven't been listened to; their lengths are plausible (อิหยังวะ 430 ms,
   สู่ขิต 385, คุณพรี่ 496).
 - Headless (slang_probe.py, 390 × 664, its own server): the topic's list, three words' dialogs, both stories and a word in each; no script errors.
+
+## Spoken words from the interviews: 50 cards and five stories (2026-12-17)
+
+The user: "are there any more open source wordlists, like subtitles that we can use to find top 1000 spoken thai words etc?", then
+"yes, add them in the background with the stories".
+
+- **Sources looked at:**
+  - *C-COST's interviews* (about 7 hours, 49 people, 94,000 words; CC BY-NC-SA 4.0): the best picture of real talk, and what these
+    words come from. `tools/spoken_gaps.py` lists what they say that has no card, and shows a word in use. For finding words, not for the
+    Most used order: one set of questions (school, home, accents) puts those words far too high. Its text and counts aren't committed.
+  - *OpenSubtitles 2024*: a newer, larger set of what `data/frequency.json` is made from (2018's). Still film talk, mostly translated, which has
+    far less of เงี้ย and เนี้ย than people say.
+  - *Leipzig Corpora*: news and web pages, so written Thai, not spoken.
+  - *TUBELEX* (YouTube subtitles): has no Thai.
+  - *GigaSpeech 2* (YouTube speech, Thai among its languages): being looked at separately, for modern slang.
+- **Coverage:** 92.9% of the words said in the interviews had a card before this.
+- **Two topics in Conversation:** Spoken Chunks: Casual Forms (`conv-chunks-casual`, 16: เงี้ย, อย่างเงี้ย, อะไรเงี้ย, เนี้ย, นู่น, นู้น, โห …) and
+  Spoken Chunks: Hedges & Links (`conv-chunks-hedges`, 17: แทบจะ, เท่าที่, ตรงที่, ได้แต่, ถึงขั้น, ไม่ใช่ว่า …). 17 more where they belong
+  (เหน่อ, ปรับตัว, เข้มงวด, ซน, สังสรรค์ …).
+- **Five stories**, all dialogue, Easy (tools/specs/stories-2026-12-17-real-talk.json): Where's That Accent From?, Too Strict?, That House Over
+  There, The Exact Plan, Lesson One. The sentences are ours; none is from the corpus.
+- **Joined in 29 stories** that wrote them in two: ขนาดนี้, ได้แต่, แถวนี้, สมัยนี้, สักพัก, นิดนึง, ตรงเวลา, เท่าที่, แล้วกัน; in four phrases'
+  `words` too. Not ได้|แต่ in The Hospital Bill ("can, but").
+- **Left out:** plain combinations (ไม่ได้, คนอื่น, ที่อื่น, ตอนเย็น, ซื้อของ, คงจะ, ทำได้), as before; ก็แล้วแต่ (ก็ + แล้วแต่, which has a card); สมมุติ
+  (a spelling of สมมติ); อะนะ, whose sense is hard to pin down; pieces of names and loanwords.
+- **The voice:** every casual form's clip has a plausible length (0.26–0.64 s of voice). By its pitch, อะไรเงี้ย ends lower than เงี้ย
+  alone, and เป๊ะ dips where โต๊ะ doesn't; respelling อะไรเงี้ย changed nothing, so both are as the voice says them.
+- เวิร์ค and คอร์ส are in tools/tone_exceptions.txt: high, where the rules give falling (the voice says both level or rising).
+- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Headless (realtalk_probe.py, its own server, 390 × 664): both topics' lists, a word's dialog in each, the five stories each opened and a new
+  word tapped, three joined stories (Moving In, The Winter Coat, Long Distance) the same; no script errors, nothing wider than the screen.
