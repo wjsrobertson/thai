@@ -13070,3 +13070,16 @@ them wasn't practised, and มัน about a person had no phrase. Their yes was
 - Headless (grammar_talk_probe.py, its own server on 8790): every situation answered wrong then right at 390 × 664, 763, 844 and 1280 × 800,
   and the largest text at 664 (Dark and E-ink) and 844; the fallback, the section's quiz, Swearing hidden; no script errors. Not on an iPhone. The Thai and the
   judgements are mine: no native speaker has read them, and the new recordings haven't been listened to.
+
+## Whose fault it is: six phrases and a story (2026-12-17)
+
+The user asked how to say "don't blame me" and whether it was in the app. โทษ and ความผิด were, but only as court words: no story used โทษ as
+"to blame". Then (the same day) "it's his fault" was asked for too.
+
+- **Six phrase cards** in Opinions & Reactions (now 25, full): อย่ามาโทษฉันนะ, ไม่ใช่ความผิดฉัน, ความผิดฉันเอง, อย่าโทษตัวเองเลย, ความผิดเขา,
+  เขาผิดเอง. That topic, as they're what you say back to someone, beside ช่วยไม่ได้; Feelings & Compliments is kind words.
+- **The story:** Whose Fault Is It? (`rs-whose-fault`, Easy; tools/specs/stories-2026-12-17-blame.json): a couple locked out, with the first
+  four. The two about เขา aren't in it: nobody else is there to blame.
+- Thai by me, against docs/thai-writing.md. A web search found no examples of the exact phrases either way; no native speaker has read them, and
+  the recordings haven't been listened to.
+- Headless (blame_probe.py, 390 × 664): the topic's rows, a phrase's dialog, the story and a word in it; no script errors.

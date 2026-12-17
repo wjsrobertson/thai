@@ -1,0 +1,18 @@
+[
+ {"id": "rs-whose-fault", "group": "Easy", "name": "Whose Fault Is It?",
+  "description": "Tum and Ploy are locked out, and each is sure it's the other's fault.",
+  "lines": [
+   ["ตั้ม|กับ|พลอย|กลับ|ถึง|บ้าน แต่|หา|กุญแจ|ไม่|เจอ", "Tum and Ploy get home, but they can't find the key."],
+   ["ตั้ม: ลืม|กุญแจ|อีก|แล้ว|เหรอ", "Tum: \"Did you forget the key again?\""],
+   ["พลอย: อย่ามาโทษฉันนะ ตั้ม|ออก|จาก|บ้าน|ทีหลัง", "Ploy: \"Don't you go blaming me! You left the house after me.\""],
+   ["ทั้ง|สอง|คน|เถียง|กัน|อยู่|หน้า|บ้าน|ครึ่ง|ชั่วโมง", "The two of them argue outside the house for half an hour."],
+   ["แล้ว|พลอย|ก็|เจอ|กุญแจ|ใน|กระเป๋า|ตัวเอง", "Then Ploy finds the key in her own bag."],
+   ["พลอย: ความผิดฉันเอง ขอโทษ|นะ", "Ploy: \"It's my fault. Sorry.\""],
+   ["ตั้ม: อย่าโทษตัวเองเลย", "Tum: \"Don't blame yourself.\""],
+   ["แต่|พอ|จะ|ไข|กุญแจ ก็|เห็น|ว่า|ประตู|ไม่|ได้|ล็อก", "But when they go to unlock the door, they see it isn't locked."],
+   ["พลอย: ไม่ใช่ความผิดฉัน|แล้ว|นะ ใคร|ออก|ทีหลัง", "Ploy: \"So it's not my fault any more! Who left last?\""]
+  ],
+  "picks": {"พลอย": "Ploy (nickname; lit. gemstone)", "ตัวเอง": "oneself / you (cute, between couples)",
+            "หน้า": "in front of", "อยู่": "ongoing (after verb)", "ถึง": "to arrive / reach / until",
+            "ประตู": "door", "ชั่วโมง": "hour", "คน": "(classifier) people", "ผม": "I / me (male)"}}
+]
