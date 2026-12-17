@@ -35,10 +35,10 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 body { padding-top: env(safe-area-inset-top, 0px); }
 
 :root { --tabbar-h: 56px; } /* without the home-indicator strip */
-/* The room under the tabs for the home indicator: iOS's strip (34) less 12 (2026-12-16, the user: "does it have too
-   much bottom padding?"): the labels ended 39 over the screen's foot, and the indicator takes about 13. 0 where there's
+/* The room under the tabs for the home indicator: iOS's strip (34) less 6 (2026-12-16, the user: "does it have too
+   much bottom padding?": less 12; the next day "slightly more"): the labels end 33 over the screen's foot. 0 where there's
    no strip (Safari with its toolbar). Anything that sits on the tab bar uses this, not the inset. */
-:root { --foot: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px)); }
+:root { --foot: max(0px, calc(env(safe-area-inset-bottom, 0px) - 6px)); }
 :root { --pinned-h: 62px; } /* the pinned page switch: 4 + 57 + its line (54 for a day, till 2026-12-17; 76 while it was boxed, till 2026-12-16) */
 .tabs {
   position: fixed;
@@ -71,6 +71,13 @@ body { padding-top: env(safe-area-inset-top, 0px); }
 }
 .tab-svg { display: block; width: 24px; height: 24px; }
 .tab[aria-selected="true"] { background: none; color: var(--accent); }
+/* A bar over the section you're in, on the menu's top line (2026-12-17, the user: "add a highlight bar to the selected
+   section icon"). Not E-ink, whose tab is inverted. More has it for its sections and its
+   list, and then the tab under the list doesn't, as their colours go. Not on the page switch: its underline was "too distracting". */
+.tab { position: relative; }
+:root:not([data-theme="eink"]):not(.more-open, .settings-open) .tab[aria-selected="true"]::before,
+:root:not([data-theme="eink"]) .tab-more:is(.current, [aria-expanded="true"])::before,
+:root.settings-open:not([data-theme="eink"]) .tab-more::before { content: ""; position: absolute; top: -5px; left: 50%; width: 36px; height: 3px; margin-left: -18px; border-radius: 0 0 3px 3px; background: var(--accent); }
 @media (hover: hover) { .tab[aria-selected="true"]:hover { color: var(--accent); } }
 /* ‹ › in the middle of the room under the card, 18 px above and below (2026-10-15, the user's call;
    it was 24 above, 12 below): the row 6 px up into its gap, the page 18 px under it (the stage's

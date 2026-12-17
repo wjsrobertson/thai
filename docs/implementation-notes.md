@@ -13006,3 +13006,12 @@ the top, perhaps we need to change it back, or half way", then: "we had it befor
   backdrop-filter; its colour fills the status bar's area and the fade is hidden. A pseudo-element doesn't count (`body::before`, above).
 - Headless: nudge_probe.py (every section: each nudged, nothing left scrolling), bars_probe.py. The fade can't be seen in Chromium.
   **To check on the iPhone.** If it's still there, the next suspect is the switch's shade (1.0.732): back to the page's colour.
+
+## The tab bar: a bar over the section you're in, a little more foot (2026-12-17)
+
+The user: "can you add slightly more padding to the bottom too. also add a highlight bar to the selected section icon".
+
+- **`--foot` is the strip less 6** (28 of 34; less 12 for a day): the labels end 33 over the screen's foot, the bar 84 tall.
+- **The bar:** 36 × 3, the accent, on the tab bar's top line over the icon (`.tab[aria-selected="true"]::before`). It goes with the colour: on More for a section in its list, and
+  while the list or Settings is open. Phones only; E-ink's
+  tab is inverted already. The page switch has none: its underline was "too distracting" (2026-12-16).
