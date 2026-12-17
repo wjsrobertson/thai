@@ -13005,7 +13005,8 @@ the top, perhaps we need to change it back, or half way", then: "we had it befor
   below the middle of the top edge; the fixed or sticky box there must be at least 90% of the screen wide and over 10 tall, with no
   backdrop-filter; its colour fills the status bar's area and the fade is hidden. A pseudo-element doesn't count (`body::before`, above).
 - Headless: nudge_probe.py (every section: each nudged, nothing left scrolling), bars_probe.py. The fade can't be seen in Chromium.
-  **To check on the iPhone.** If it's still there, the next suspect is the switch's shade (1.0.732): back to the page's colour.
+- **Gone on the iPhone with 1.0.735** (the user, the same day). The padding and the nudge went out together, so which did it isn't known:
+  keep both. The switch's shade stays (the user: "I prefer it").
 
 ## The tab bar: a bar over the section you're in, a little more foot (2026-12-17)
 
