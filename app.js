@@ -848,7 +848,7 @@ function endOfStudyDay(ts = Date.now()) {
 // t seconds by part ({ cards, vocab, stories, quiz, write, other }), tn the Tones flashcards' answers by
 // tone and those right ({ low, lowok, … }, from 2026-12-13), tq and tl the same for Tones' Read and Listen quizzes
 // (from 2026-12-14); qd/qdok Time's Date quiz, qn/qnok Numbers', gq/gqok Grammar's, and gc Grammar's by chapter ({ no, nook, … })
-// (from 2026-12-16).
+// (from 2026-12-16); sp Tones' Speak by tone, as tl (from 2026-12-17: spCount).
 function dayLog(store, now = Date.now()) {
   store.daily ||= {};
   const key = dayKey(now);
@@ -8977,9 +8977,9 @@ const spTracker = () => speakModel?.tracker || 'yin';
 let spCtx = null;
 const spAudio = () => (spCtx ||= new (window.AudioContext || window.webkitAudioContext)());
 // say: the words, in turn (sayFor: the set they're from); pool: every word Speak has (spPool); said: the last
-// take's contour; rec: while recording ({ stop }); clips: a word's clip, decoded
+// take's contour; counted: the word whose first take is in the day's log (spCount); rec: while recording ({ stop }); clips: a word's clip, decoded
 // and tracked, by what's said.
-const sp = { say: [], sayFor: null, sayAt: 0, pool: null, said: null, rec: null, clips: new Map() };
+const sp = { say: [], sayFor: null, sayAt: 0, pool: null, said: null, counted: null, rec: null, clips: new Map() };
 
 async function loadSpeakModel() {
   if (speakModel) return speakModel;
@@ -9288,6 +9288,7 @@ function spVerdict(w, c, span, more = null) {
   const h = hearTone(c, { model, dead: w.dead, span, among: w.among, more });
   const said = judgeTone(h.p, w.tone, w.among);
   spKeepTake(w, h);
+  spCount(w, said !== 'wrong');
   const line = document.createElement('span');
   const tick = () => Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' });
   if (said === 'right') {
@@ -9303,6 +9304,18 @@ function spVerdict(w, c, span, more = null) {
     line.append('.');
     spHeard(line, spSmall(`For ${w.tone}: ${SPEAK_HINT[w.tone].toLowerCase()}`));
   }
+}
+// Progress's count of it (2026-12-17, the user: "add speak to progress"): the day's `sp`, each tone's words said
+// and those right ("Close to" is right too, as its ✓ says). Only a word's first take each time it comes up, as
+// Stories' lines count a first answer: trying it again till it's right is practice, not more answers.
+function spCount(w, ok) {
+  if (sp.counted === w) return;
+  sp.counted = w;
+  const store = loadStore();
+  const log = (dayLog(store).sp ||= {});
+  log[w.tone] = (log[w.tone] || 0) + 1;
+  if (ok) log[`${w.tone}ok`] = (log[`${w.tone}ok`] || 0) + 1;
+  saveStore(store);
 }
 // The takes kept for tuning the guess on a real voice (2026-12-15: the model knows only the recorded one):
 // each one's word, tone, what was heard, and its curve as numbers, never the sound. This device's only
@@ -9357,6 +9370,7 @@ function spStep(by) {
   const n = spSayWords().length;
   if (!n) return;
   sp.sayAt = (sp.sayAt + by + n) % n;
+  sp.counted = null;
   spShowWord();
   const w = spWordNow();
   if (w) speakAndWait(w.say, 'th');
@@ -16728,7 +16742,7 @@ function progressPart() {
   if (state.view === 'flashcards') return 'cards';
   if (state.view === 'alphabet' && getPreferences().alphaPage === 'write') return 'write';
   if (state.view === 'typing') return 'write'; // the script by hand, as Write (2026-12-09)
-  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && ['read', 'listen'].includes(tonePage())) || (state.view === 'grammar' && grammarPage() === 'quiz') || (state.view === 'numbers' && numberPage() === 'quiz')) return 'quiz';
+  if ((state.view === 'time' && timePage() === 'quiz') || (state.view === 'classifiers' && clfPage() === 'quiz') || (state.view === 'tones' && ['read', 'listen', 'speak'].includes(tonePage())) || (state.view === 'grammar' && grammarPage() === 'quiz') || (state.view === 'numbers' && numberPage() === 'quiz')) return 'quiz';
   if (state.view === 'reading') return 'stories';
   return 'other';
 }
@@ -16778,8 +16792,10 @@ function progressDays(n, daily = Backup.combinedDaily(loadStore())) { // this de
 const dayAway = (d) => [(d.aw || 0) + (d.w ? 0 : d.wa || 0), (d.awok || 0) + (d.w ? 0 : d.wa ? d.wok || 0 : 0)];
 const dayWrite = (d) => [(d.wr || 0) + (d.wa ? 0 : d.w || 0), (d.wrok || 0) + (d.wa ? 0 : d.w ? d.wok || 0 : 0)];
 // `gq`/`gqok`: Grammar's Quiz (2026-12-16); `qd`/`qdok`: Time's Date Quiz, `qn`/`qnok`: Numbers' (the same day).
-const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qd || 0) + (d.qn || 0) + (d.qc || 0) + (d.gq || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0);
-const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qdok || 0) + (d.qnok || 0) + (d.qcok || 0) + (d.gqok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0), (d.g || 0) + (d.qt || 0) + (d.qd || 0) + (d.qn || 0) + (d.qc || 0) + (d.gq || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0)];
+// Tones' Speak: [words said, those right] (the day's `sp`, by tone: 2026-12-17).
+const daySpoke = (d) => ['', 'ok'].map((ok) => TONE_LABELS.reduce((a, [t]) => a + (d.sp?.[t + ok] || 0), 0));
+const dayAnswers = (d) => (d.g || 0) + (d.v || 0) + (d.qt || 0) + (d.qd || 0) + (d.qn || 0) + (d.qc || 0) + (d.gq || 0) + (d.w || 0) + (d.wr || 0) + (d.sl || 0) + (d.sb || 0) + (d.ty || 0) + daySpoke(d)[0];
+const dayRight = (d) => [(d.ok || 0) + (d.qtok || 0) + (d.qdok || 0) + (d.qnok || 0) + (d.qcok || 0) + (d.gqok || 0) + dayWrite(d)[1] + (d.slok || 0) + (d.sbok || 0) + (d.tyok || 0) + daySpoke(d)[1], (d.g || 0) + (d.qt || 0) + (d.qd || 0) + (d.qn || 0) + (d.qc || 0) + (d.gq || 0) + dayWrite(d)[0] + (d.sl || 0) + (d.sb || 0) + (d.ty || 0) + daySpoke(d)[0]];
 const daySeconds = (d, parts = null) => Object.entries(d.t || {}).reduce((a, [p, s]) => a + (!parts || parts.includes(p) ? s : 0), 0);
 // A day studied: an answer, a story read, or two minutes on anything but browsing.
 const dayStudied = (d) => dayAnswers(d) > 0 || (d.sr || 0) > 0 || daySeconds(d) - (d.t?.other || 0) >= 120;
@@ -17910,9 +17926,12 @@ function progressTones() {
   const ear = Object.fromEntries(TONES.map(([t]) => [t, heard(t) ? heard(`${t}ok`) / heard(t) : null]));
   const read = TONES.some(([t]) => by[t].reps);
   const listened = TONES.some(([t]) => ear[t] != null) || heard('sd') > 0;
+  // Said aloud (Tones' Speak, 2026-12-17): each tone's words there, the same 4 weeks (dayLog's sp).
+  const spoken = (f) => month.reduce((a, { d }) => a + (d.sp?.[f] || 0), 0);
+  const spoke = TONES.some(([t]) => spoken(t));
   const decks = toneDeckProgress();
   const carded = decks.some((d) => d.begun);
-  if (!read && !listened && !carded) return null;
+  if (!read && !listened && !spoke && !carded) return null;
   const recent = rates[0].recent;
   // The title says how much there's been; each part's heading its share right, so no sentences under the
   // bars, and the rows close together (2026-12-14, the user: the panel "looks bulky and the Tones title is
@@ -17920,7 +17939,7 @@ function progressTones() {
   const p = progressPanel('Tones');
   const readSum = (f) => month.reduce((a, { d }) => a + (d.tn?.[f] || 0) + (d.tq?.[f] || 0), 0);
   const all = (f) => TONES.reduce((a, [t]) => a + f(t), 0);
-  const lately = all(readSum) + all(heard) + heard('sd');
+  const lately = all(readSum) + all(heard) + heard('sd') + all(spoken);
   if (lately) p.firstChild.append(pEl('span', 'ty-h-note', `${fmtCount(lately)} answers in 4 weeks`));
   const share = (ok, n) => (n ? `${Math.round(ok / n * 100)}% right` : '');
   // No Open on the title: each part under it has its own (2026-12-14, the user: "get rid of the Open next to
@@ -17988,9 +18007,13 @@ function progressTones() {
     p.append(bars((t) => ear[t]));
     if (times >= 3) p.append(pEl('p', 'pg-note', `Mixed up most: ${mix.replace('+', ' and ')} (${fmtCount(times)} times).`));
   }
+  if (spoke) {
+    sub('Speak', () => openTonePage('speak'), read || listened, share(all((t) => spoken(`${t}ok`)), all(spoken)));
+    p.append(bars((t) => (spoken(t) ? spoken(`${t}ok`) / spoken(t) : null)));
+  }
   if (carded) { // Cards' decks, two to a row: how far through each (the darker part solid); one opens its deck
     const sum = (f) => decks.reduce((a, d) => a + d[f], 0);
-    sub('Cards', () => openTonePage('cards'), read || listened, `${fmtCount(sum('begun'))} of ${sum('n')} answered${sum('solid') ? `, ${fmtCount(sum('solid'))} solid` : ''}`);
+    sub('Cards', () => openTonePage('cards'), read || listened || spoke, `${fmtCount(sum('begun'))} of ${sum('n')} answered${sum('solid') ? `, ${fmtCount(sum('solid'))} solid` : ''}`);
     const rows = pEl('div', 'pg-decks');
     for (const d of decks) {
       const row = pEl('button', 'pg-deck');

@@ -10856,6 +10856,8 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 - **More decks.** The user often asks for specific topics.
 - **Persist Test-mode locked answers across sessions?** They're session-only at the moment.
 - **English→Thai auto-play** in deck mode still gives away the answer (Today's review doesn't).
+- **No second voice** (the user, 2026-12-17: "we won't add a second voice - too much space"). data/audio was 498 MB
+  then, and GitHub Pages' limit is 1 GB. Don't suggest it again.
 - **Story audio keeps growing.** Every story sentence is its own recording, on top of each card's,
   so each new story adds about six. data/audio was 273 MB on 2026-10-08 and 412 MB (about 32K
   files) on 2026-10-18. The user (2026-10-08): "we need to do something about the story samples.
@@ -13016,3 +13018,18 @@ The user: "can you add slightly more padding to the bottom too. also add a highl
 - **The bar:** 36 × 3, the accent, on the tab bar's top line over the icon (`.tab[aria-selected="true"]::before`). It goes with the colour: on More for a section in its list, and
   while the list or Settings is open. Phones only; E-ink's
   tab is inverted already. The page switch has none: its underline was "too distracting" (2026-12-16).
+
+## Speak in Progress (2026-12-17)
+
+The user: "add speak to progress". Speak's takes were kept only for tuning; the day's log had nothing of them.
+
+- **The day's `sp`** (`spCount`), by tone as Listen's `tl`: `{ falling, fallingok, … }`. Right is what the page ticks, "Close to" too.
+  Only a word's first take each time it comes up counts, as Stories' lines do, so trying a word again till it's right isn't
+  more answers. A take with no verdict (too quick, no voice) doesn't count.
+- **Shown** on Home's Tones panel, a Speak part after Listen: its share right and a bar a tone, the last 4 weeks; its heading opens
+  Speak. Still no score on a take (docs/speaking.md).
+- It counts as answers (`dayAnswers`, `dayRight`: the streak, the calendar, the totals), and time there is Quizzes', not browsing.
+- A day's counters merge by themselves, nested ones too (`addCounters`), so no backup change. It counts from this version on.
+- **Not counted as answers:** Tones' Read and Listen (`tq`, `tl`) never have been in `dayAnswers`; only their time counts to the streak.
+- Headless (speak_progress_probe.py, a falling clip as the microphone): right twice on one word counts once, a rising word said
+  falling is a miss, the panel shows both, its heading opens Speak, no script errors.
