@@ -1,0 +1,36 @@
+[
+{"id":"rs-red-corner-blue-corner","group":"Medium","name":"Red Corner, Blue Corner","description":"A night at the boxing stadium: Dad backs one corner, his daughter the other.","lines":[
+["คืน|นี้|พ่อ|พา|ฉัน|ไป|เวทีมวย", "Tonight Dad takes me to the boxing stadium."],
+["พ่อ|เป็น|แฟนมวย|มา|หลาย|ปี|แล้ว", "He's been a boxing fan for years."],
+["คู่เอก|คืน|นี้|เป็น|รุ่น|หกสิบ|กิโล", "Tonight's main event is in the 60-kilo class."],
+["พ่อ|เชียร์|มุมแดง ฉัน|เลย|เชียร์|มุมน้ำเงิน", "Dad's cheering for the red corner, so I cheer for the blue."],
+["สอง|ยก|แรก มุมแดง|เตะ|หนัก|กว่า", "In the first two rounds, red kicks harder."],
+["พอ|พักยก พี่เลี้ยง|มุมน้ำเงิน|ก็|ตะโกน|ว่า ตี|เข่า|เยอะ ๆ", "At the break, the blue corner's second shouts, \"Use your knees, lots of them!\""],
+["ยก|ที่|สี่ มุมน้ำเงิน|ตี|เข่า|ไม่|หยุด", "In round four, blue knees him non-stop."],
+["พอ|ครบ|ห้า|ยก กรรมการ|ก็|ชู|มือ|มุมน้ำเงิน", "After the full five rounds, the referee raises blue's hand."],
+["มุมน้ำเงิน|ชนะคะแนน ฉัน|ดีใจ|มาก", "Blue wins on points, and I'm delighted."],
+["พ่อ: คราว|หน้า|พ่อ|จะ|เชียร์|ตาม|ลูก", "Dad: \"Next time I'll back whoever you back.\""]],
+"picks":{"รุ่น": "weight class", "พี่เลี้ยง": "cornerman, second", "ยก": "round", "เลย": "so / therefore (casual)", "ที่": "-th (ordinal: the second, the third…)", "เข่า": "knee (strike)", "หน้า": "face / front / next"}},
+{"id":"rs-uncle-in-my-corner","group":"Medium","name":"Uncle in My Corner","description":"A young boxer, a taller opponent, and some advice between rounds.","lines":[
+["ลุง|เคย|เป็น|นักมวย ตอนนี้|มา|เป็น|พี่เลี้ยง|ให้|ผม", "My uncle used to be a boxer. Now he's my cornerman."],
+["คืน|นี้|ผม|ขึ้นชก|เป็น|คู่|ที่|สาม", "Tonight I'm fighting in the third bout."],
+["คู่ชก|ของ|ผม|ตัว|สูง|กว่า|มาก", "My opponent is much taller than me."],
+["ยก|แรก|ผม|โดน|เตะ|จน|เจ็บ|ขา", "In the first round he kicks me until my leg hurts."],
+["พอ|พักยก ลุง|ก็|เอา|น้ำ|ให้|กิน|แล้ว|นวด|ขา|ให้", "At the break, Uncle gives me water and massages my leg."],
+["ลุง: เขา|เตะ|เก่ง|ก็|จริง แต่|หมัด|ช้า", "Uncle: \"He kicks well, sure, but his punches are slow.\""],
+["ลุง: อย่า|ถอย|นะ เดิน|เข้า|ไป|ชก|เลย", "Uncle: \"Don't back off. Walk right in and punch.\""],
+["ยก|ที่|สอง ผม|เดิน|เข้า|ไป|ชก|คาง|เขา|เต็ม|แรง", "In round two I walk in and punch him on the chin as hard as I can."],
+["เขา|ล้ม|แล้ว|ลุก|ไม่|ขึ้น ผม|ชนะน็อก", "He goes down and can't get up. I win by knockout."],
+["ลุง|ดีใจ|กว่า|ผม|อีก", "Uncle's even happier than I am."]],
+"picks":{"พี่เลี้ยง": "cornerman, second", "หมัด": "punch / fist", "ยก": "round", "ที่": "-th (ordinal: the second, the third…)"}},
+{"id":"rs-loser-buys-supper","group":"Medium","name":"Loser Buys Supper","description":"Oat and Mint bet two bowls of rice soup on the main event.","lines":[
+["โอ๊ต|กับ|มิ้นท์|ดู|มวย|อยู่|ที่|ร้าน|ข้าวต้ม","Oat and Mint are watching the boxing at a rice soup place."],
+["โอ๊ต: คู่เอก|แล้ว ถ้า|มุมแดง|ชนะ มิ้นท์|เลี้ยง|นะ","Oat: \"It's the main event. If the red corner wins, you're paying, OK?\""],
+["มิ้นท์: ได้ แต่|ถ้า|มุมน้ำเงิน|ชนะ โอ๊ต|ต้อง|เลี้ยง","Mint: \"Fine. But if blue wins, you have to.\""],
+["สอง|ยก|แรก มุมแดง|ดู|เก่ง|กว่า","In the first two rounds, red looks better."],
+["พอ|พักยก โอ๊ต|ก็|สั่ง|ข้าวต้ม|เพิ่ม|อีก|สอง|ชาม","At the break, Oat orders two more bowls of rice soup."],
+["แต่|ยก|ที่|สาม มุมน้ำเงิน|ชนะน็อก","But in round three, blue wins by knockout."],
+["โอ๊ต|เงียบ|ไป|เลย","Oat goes completely quiet."],
+["มิ้นท์: ขอบคุณ|นะ อร่อย|มาก","Mint: \"Thanks! It's delicious.\""]],
+"picks":{"ยก":"round","ที่":"at"}}
+]
