@@ -13083,3 +13083,26 @@ The user asked how to say "don't blame me" and whether it was in the app. โท
 - Thai by me, against docs/thai-writing.md. A web search found no examples of the exact phrases either way; no native speaker has read them, and
   the recordings haven't been listened to.
 - Headless (blame_probe.py, 390 × 664): the topic's rows, a phrase's dialog, the story and a word in it; no script errors.
+
+## คู่ชก, and other words stories wrote in pieces (2026-12-17)
+
+The user asked how to say "opponent" in a Muay Thai fight, then: "yes, add the card and fix the stories. are there similar words
+missing, add them too". คู่ชก had no card, so three stories wrote it คู่|ชก, and a tap on it said "pairs" or "to punch".
+
+- **Found** by counting side-by-side words in every story against the cards and the frequency lists, then judged by hand: only words whose
+  parts mislead, and only where every occurrence is that one word. They're plain cards (no `words`), so a story keeps each as one word.
+- **19 cards in topics there were:** คู่ชก, วางสาย, แป๊บเดียว, ตกดึก, เต็มไปหมด, ปิดท้าย, กาลครั้งหนึ่ง, ถูกรางวัล, ลงรูป, หมดตัว, เข้าข้าง,
+  รู้ทัน, เอาแต่ใจ, ตัดหน้า, เวียนเทียน, น้ำมนต์, เล่นกล, สอบติด, ลูกโลก.
+- **A new topic, Muay Thai: On Fight Night** (`muay-thai-fight-night`, 12 cards; the other two had room for five between them): ขึ้นชก,
+  เวทีมวย, แฟนมวย, คู่เอก, รุ่น (weight class), มุมแดง, มุมน้ำเงิน, พี่เลี้ยง (cornerman), พักยก, ชนะน็อก, ชนะคะแนน, แพ้คะแนน.
+- **Joined in 47 stories.** Their Thai is the same but for the `|`s.
+- **Three stories** for the fight words none used: Red Corner, Blue Corner; Uncle in My Corner; Loser Buys Supper
+  (tools/specs/stories-2026-12-17-fight-night.json).
+- **`stories.py export` then `add` isn't a clean round trip for idioms in two halves:** it split ไก่เห็นตีนงู_งูเห็นนมไก่ and two like it
+  into words and lost their space. Office Politics and The Ungrateful Lodger were put back and joined by hand. Compare a story's bare Thai
+  before and after.
+- Left out on purpose: จับ|ผิด in Confess or Deny? ("arrest the wrong …", not จับผิด, to find fault) and ได้แต่ (in The Hospital Bill it's
+  ได้ + แต่, "can, but").
+- Grammar's own copy of the Young Boxer line (grammar.js) still writes คู่|ชก; its check passes.
+- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Headless (khuuchok_probe.py, 390 × 664): four stories opened and the word tapped, its own meaning shown, no script errors.
