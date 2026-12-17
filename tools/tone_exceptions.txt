@@ -58,6 +58,7 @@
 ทูบ thúup        # ยูทูบ yuu-thúup: rules falling, said high
 บัส bát          # รถบัส rót-bát: rules low, said high
 โมท móot         # รีโมท rii-móot: rules falling, said high
+เทส théet        # เทสดี théet-dii: rules falling, said high (taste)
 ทูธ thúut        # ลำโพงบลูทูธ lam-phoong bluu-thúut: rules falling, said high
 ลิฟต์ líf        # ลิฟต์ líf: rules mid, said high
 เกอร์ kə̂ə       # ล็อกเกอร์ lɔ́k-kə̂ə: rules mid, said falling

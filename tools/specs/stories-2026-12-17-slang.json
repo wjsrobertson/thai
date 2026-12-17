@@ -1,0 +1,27 @@
+[{"id": "rs-someone-new", "group": "Medium", "name": "Someone New",
+  "description": "Paeng is talking to someone, and he says goodnight every night.",
+  "lines": [
+   ["คืนนี้|แป้ง|ส่ง|รูป|ผู้ชาย|มา|ให้|มิ้นท์|ดู", "Tonight Paeng sends Mint a photo of a man."],
+   ["แป้ง: คน|นี้|คนคุย|เรา|เอง", "Paeng: \"This is the guy I'm talking to.\""],
+   ["มิ้นท์: หล่อ|เกินต้าน|เลย|แก แล้ว|เป็น|แฟน|กัน|ยัง", "Mint: \"He's irresistible! So are you a couple yet?\""],
+   ["แป้ง: ยัง ตอนนี้|เป็น|เฟื่อน|กัน|ไป|ก่อน", "Paeng: \"Not yet. More than friends, less than a couple, for now.\""],
+   ["แป้ง: แต่|เขา|ส่ง|ข้อความ|มา|บอก|ฝันดี|ทุก|คืน|เลย ใจฟู|มาก", "Paeng: \"But he sends me a goodnight message every single night. It makes me so happy.\""],
+   ["มิ้นท์: คลั่งรัก|หนัก|มาก|นะ|แก", "Mint: \"You've got it bad!\""],
+   ["มิ้นท์: เดี๋ยว นี่|มัน|นักร้อง|เกาหลี|นี่", "Mint: \"Hang on, this is a Korean singer!\""],
+   ["มิ้นท์: ข้อความ|นั้น|เขา|ส่ง|ให้|ทั้ง|ด้อม แบบนี้|เรียก|ว่า|แฟน|ทิพย์", "Mint: \"He sends that message to the whole fandom. That's called an imaginary boyfriend.\""],
+   ["แป้ง: แก|พูด|แบบนี้ ช็อตฟีล|เลย", "Paeng: \"Well, that's killed the mood.\""]
+  ], "picks": {}},
+ {"id": "rs-the-lucky-bracelet", "group": "Medium", "name": "The Lucky Bracelet",
+  "description": "One believer, one bracelet, and then the whole office.",
+  "lines": [
+   ["พี่|ก้อง|ที่|ออฟฟิศ|เป็น|สายมู", "Kong at the office is big on lucky charms."],
+   ["วันนี้|เขา|ใส่|กำไล|สีชมพู|มา|ทำงาน", "Today he comes to work in a pink bracelet."],
+   ["ก้อง: ของมันต้องมี|นะ|น้อง ใส่|แล้ว|เงิน|เข้า|ตลอด", "Kong: \"It's a must-have! Put it on and the money never stops coming.\""],
+   ["ได้ยิน|แบบนี้ ทุก|คน|เลย|สั่ง|ตาม|กัน|ฉ่ำ", "Hearing that, everyone orders one too, left and right."],
+   ["พอ|ของ|มา|ถึง ทั้ง|ออฟฟิศ|ก็|ใส่|เข้า|ประชุม", "When they arrive, the whole office wears them to the meeting."],
+   ["หัวหน้า: อิหยังวะ ใคร|เป็น|สารตั้งต้น|คะ|เนี่ย", "Boss: \"What on earth? Who started this?\""],
+   ["ทุก|คน|ชี้|ไป|ที่|พี่|ก้อง", "Everyone points at Kong."],
+   ["พี่|ก้อง|คิด|ใน|ใจ|ว่า สู่ขิต|แน่|เรา", "Kong thinks to himself, \"I'm a dead man.\""],
+   ["แต่|หัวหน้า|เดิน|มา|กระซิบ|ข้าง_ๆ|หู", "But the boss comes over and whispers in his ear."],
+   ["หัวหน้า: ซื้อ|ที่ไหน|คะ คุณพรี่", "Boss: \"So where did you buy it, my dear Kong?\""]
+  ], "picks": {"เลย": "so / therefore (casual)", "ของ": "of, belonging to / thing"}}]

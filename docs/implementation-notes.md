@@ -13124,3 +13124,22 @@ The ones "คู่ชก, and other words stories wrote in pieces" left out at 
 - Joined by a script on decks.json, not `stories.py export` and `add`, which break two-part idioms.
 - Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
 - Headless (words28_probe.py, 390 × 664): three stories opened and the word tapped (นับสิบ, รับสาย, กลางทาง), its own meaning shown, no script errors.
+
+## Recent slang: 21 words and two stories (2026-12-17)
+
+The user: "look for recent Thai slang on the web", then "yes, add the slang words and stories in the background".
+
+- **A new topic, Recent Slang** (`slang-recent`, Slang group, 21 cards): ฉ่ำ, ทำถึง, ตัวตึง, แบบตะโกน, เกินต้าน, เทสดี, ใจฟู, ฮีลใจ, ช็อตฟีล, คนคุย, เฟื่อน,
+  คลั่งรัก, ไอ้ต้าว, ทิพย์, ด้อม, สายมู, ของมันต้องมี, สารตั้งต้น, อิหยังวะ, สู่ขิต, คุณพรี่. Notes give the ordinary sense where there is one (ฉ่ำ, ทิพย์).
+- **Sources:** 2026 lists (Nanitalk, Naewna, Time Out Bangkok, Kapook), Wisesight's yearly counts (ฉ่ำ first and ช็อตฟีล fourth in 2023), and each word
+  looked up: English Wiktionary (สู่ขิต, เฟื่อน, ต้าว, ด้อม, ฉ่ำ), Thai Wiktionary (ช็อตฟีล, ตัวตึง), slang.in.th, SlangZone, Thairath, Sanook, Bangkok Biz News.
+  All 21 are in real use with the meaning given. These are mostly hits of 2021–2023 still in the 2026 lists, not this year's coinages.
+- **สู่ขิต** is from the northern สุขิต, to pass away (Wiktionary), not short for สู่สุคติ, as Nanitalk has it.
+- **เทส** is said high (théet), as loanwords like it are: added to tools/tone_exceptions.txt. My judgement; no source gives its tone.
+- **Two stories** (Medium; tools/specs/stories-2026-12-17-slang.json): Someone New (two friends chatting) and The Lucky Bracelet (an office). Between them
+  they use 15; ทำถึง, ตัวตึง, แบบตะโกน, เทสดี, ฮีลใจ and ไอ้ต้าว are in no story yet, rather than crammed in. No older story writes one of the 21 in pieces.
+- **Left out:** one-off memes (วอดส์, a mangled "what", viral in August 2026; รวยไม่ไหวแล้วโว้ย, an election line; แน่นะวิ, ลาบูต๊อง); Southern Whale's "100 words", marketing
+  copy that's mostly plain English, with Thai no other list has (สวัสบื่อ, อิงเลิด, มินซู); and the rest of Naewna's list, which has no examples to check against.
+- Thai by me, against docs/thai-writing.md; no native speaker has read it. The recordings haven't been listened to; their lengths are plausible (อิหยังวะ 430 ms,
+  สู่ขิต 385, คุณพรี่ 496).
+- Headless (slang_probe.py, 390 × 664, its own server): the topic's list, three words' dialogs, both stories and a word in each; no script errors.
