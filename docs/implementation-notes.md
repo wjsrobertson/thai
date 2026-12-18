@@ -13206,3 +13206,9 @@ Will we be revising our top 100, 500, 5000 lists, or do they stay the same?"
 - Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
 - Headless (everyday_probe.py, 390 × 664, its own server): the 14 new topics' lists and a word's dialog in each; nine of the stories and a joined one (The Used Car), with a word in each; Vocabulary's Most used, with
   500 words already answered, all kept. No script errors, nothing wider than the screen.
+
+## A README (2026-12-18)
+
+The user's request: "a short README file, very brief. Just stating what the app is, that it is
+optimised for phone use." README.md says that and how to serve it locally, nothing more; the detail
+stays in CLAUDE.md and these notes.
