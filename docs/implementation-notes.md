@@ -13265,3 +13265,12 @@ users want to find it?", then "yes, do all of those and push". There's no one st
 - Headless (licence_probe.py, 390 × 664): the link is underlined in the accent colour, goes to the repo in a
   new tab, fits the screen, in the dark, light and e-ink themes; the JSON-LD parses; llms.txt is served. No
   script errors. Not tapped on an iPhone, where an installed app opens a link out in its own browser sheet.
+
+### Credits in the README (2026-12-18)
+
+The user: "I'd like to add credits to the README". A "Credits" section before "Licence", in three parts:
+what's in the app (as Settings → About has it, with links), what was only used to choose words (TNC and
+TTC by way of PyThaiNLP, the Royal Institute Dictionary and Wiktionary, the C-COST interviews, Nilsen's
+list; nothing of theirs is in the app), and that it's built with Claude Code, with a line that no native
+speaker has checked the Thai. The last part is new, not from About: the user's to keep or cut. Also a
+missing comma in About's Speaking credit (after FLEURS).

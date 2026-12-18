@@ -24,6 +24,48 @@ Node; most use only the standard library.
 
 CLAUDE.md says which tool to run when; docs/implementation-notes.md says what was built and why.
 
+## Credits
+
+The app is built on other people's work. Settings → About credits the same in the app.
+
+**In the app**
+
+- **Thai fonts:** Noto Looped Thai and Noto Sans Thai, by Google (SIL Open Font License 1.1).
+- **Recordings:** Microsoft's neural voices, Niwat for Thai and Sonia for English, made with
+  [edge-tts](https://github.com/rany2/edge-tts).
+- **Most used words:** counted from the OpenSubtitles 2018 Thai list in Hermit Dave's
+  [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0), split into words with
+  [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp)'s word lists (CC0).
+- **Scheduling:** FSRS, the Free Spaced Repetition Scheduler, from the
+  [Open Spaced Repetition](https://github.com/open-spaced-repetition) project (MIT).
+- **Handwriting:** Write → From memory recognises letters with a model trained on Burapha-TH,
+  handwriting by over a thousand Thai writers (Onuean et al., *Applied Sciences*, 2022), used for
+  education.
+- **Speaking:** the tone model is trained on real Thai speech: the Gowajee corpus (Chulalongkorn
+  University, Chuangsuwanich et al., 2021; MIT), FLEURS (Google, Conneau et al., 2022; CC BY 4.0),
+  LOTUS (NECTEC, 2005; CC BY-NC-SA 3.0) and the
+  [Chulalongkorn Corpus of Spoken Thai](https://aclanthology.org/2026.lrec-1.247/) (Pittayaporn et al.;
+  CC BY-NC-SA 4.0). Its pitch tracker is our own, written from pYIN (Mauch and Dixon, ICASSP 2014).
+- **QR codes:** qrcode-generator by Kazuhiko Arase (MIT) makes them; jsQR by Cosmo Wolfe (Apache 2.0)
+  reads them where the browser can't. QR Code is a registered trademark of DENSO WAVE.
+- **Sync:** the six words are from the Electronic Frontier Foundation's
+  [large wordlist](https://www.eff.org/dice) (CC BY 3.0 US); signatures by @noble/secp256k1, by Paul
+  Miller (MIT).
+
+**Used to choose which words to teach** (nothing of theirs is copied into the app)
+
+- The Thai National Corpus and Thai Textbook Corpus word frequencies, by way of PyThaiNLP (CC0).
+- The Royal Institute Dictionary and [Wiktionary](https://en.wiktionary.org/), for checking meanings
+  and finding slang.
+- The interviews in the Chulalongkorn Corpus of Spoken Thai, for words people say that film subtitles
+  miss.
+- Jørgen Nilsen's [Thai frequency list](https://thaifrequency.com/), for gaps among the 4,000 most
+  used words.
+
+**Built with** [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, which wrote the
+code, cards and stories with the author. No native speaker has checked the Thai yet: corrections are
+welcome.
+
 ## Licence
 
 Copyright © 2026 wjsrobertson.
@@ -48,4 +90,4 @@ and keep their own terms:
 - **`vendor/` and `fonts/`:** other people's work under their own licences (MIT, Apache 2.0,
   CC BY 3.0 US, SIL Open Font License 1.1), listed in `vendor/README.md` and `fonts/OFL.txt`.
 
-[docs/licensing.md](docs/licensing.md) has the detail. The app credits all of these in Settings → About.
+[docs/licensing.md](docs/licensing.md) has the detail.
