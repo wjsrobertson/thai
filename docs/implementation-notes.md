@@ -13281,3 +13281,13 @@ for what the app uses, as Settings → About has them. Don't add one again.
 
 The section's opening line, "The app is built on other people's work", went too (the user's call): it
 undersold the app. The README states facts about the app and doesn't pass comment on it.
+
+### Dev features gone again (2026-12-18)
+
+The user: "remove the dev settings option from settings - no longer required". Nothing was behind it:
+Speak, the reason it came back on 2026-12-15, has been for everyone since the same day, and no element
+carried `.dev-only`. Out: Settings → Update's switch, `applyDevFeatures`, `html.dev`, the `.dev-only`
+rule in styles.css and More's filter for it. `devFeatures` left `DEFAULT_SETTINGS`; a store's value is
+left there, unread, so a backup still carries it to an older version. Update now runs Install, Updates,
+Speak. Headless (settings_nodev_probe.py, 390 × 664, a store with `devFeatures: true`): no switch, the
+stored value kept, no script errors.

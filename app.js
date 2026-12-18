@@ -378,7 +378,6 @@ const els = {
   psNo: document.getElementById('ps-no'),
   psYes: document.getElementById('ps-yes'),
   setTopicWordGaps: document.getElementById('setting-topic-word-gaps'),
-  setDevFeatures: document.getElementById('setting-dev-features'),
   setReadStoryTitles: document.getElementById('setting-read-story-titles'),
   setMenu: document.getElementById('setting-menu'),
   menuOpen: document.getElementById('setting-menu-open'),
@@ -488,9 +487,9 @@ const DEFAULT_SETTINGS = {
   listOrder: 'newest',            // your lists' words: 'newest' | 'oldest' added first (Settings → List; resolveListScope)
   vocabPhraseOrder: 'topic',      // Vocabulary's Phrases from your words: 'topic' | 'shortest' (Settings → Vocabulary)
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
-  // devFeatures went 2026-12-03 (nothing behind it) and came back 2026-12-15 (the user's call): Speaking's
-  // mock-up in More shows only with it on. A store's old true (from before 2026-12-03) turns it on again.
-  devFeatures: false,             // Settings → Update → Dev features: work in progress shows (applyDevFeatures)
+  // devFeatures went 2026-12-03, came back 2026-12-15 for Speaking's mock-up, and went again 2026-12-18
+  // (the user: "no longer required"; Speak is for everyone). A store's value is left there, unread, so a
+  // backup still carries it to an older version.
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
   writeCheck: 'normal',           // Write → From memory: how sure the model must be, 'lenient' | 'normal' | 'strict' (WRITE_CHECK)
@@ -6308,7 +6307,7 @@ function useSection(section) {
 // 2026-10-22; `state.leftHome`). On a wider screen (2026-11-22) it's a list under its tab of what has
 // no tab there. Which sections are tabs and which are here is the user's since 2026-12-16 (Settings → Menu;
 // index.html's MENU): .no-phone and .no-desk leave a row or a tab out of that layout.
-const moreRows = () => [...els.moreItems].filter((b) => !b.classList.contains(PHONE_LAYOUT.matches ? 'no-phone' : 'no-desk') && (!b.classList.contains('dev-only') || document.documentElement.classList.contains('dev')));
+const moreRows = () => [...els.moreItems].filter((b) => !b.classList.contains(PHONE_LAYOUT.matches ? 'no-phone' : 'no-desk'));
 const moreViews = () => new Set(moreRows().map((b) => b.dataset.view).filter(Boolean));
 
 function openMore() {
@@ -6611,12 +6610,6 @@ function mutedNotice() {
 
 // The Thai font: data-thai-font on <html> switches --thai-font in styles.css (looped is the default,
 // with no attribute). index.html applies the saved one before first paint.
-// Dev features (Settings → App, 2026-10-21 to 2026-12-03; Settings → Update since 2026-12-15, the user's
-// call, for Speaking's mock-up): html.dev shows what's marked .dev-only (styles.css).
-function applyDevFeatures() {
-  document.documentElement.classList.toggle('dev', getSettings().devFeatures === true);
-}
-
 function applyThaiFont() {
   if (getSettings().thaiFont === 'loopless') document.documentElement.dataset.thaiFont = 'loopless';
   else delete document.documentElement.dataset.thaiFont;
@@ -6831,9 +6824,7 @@ function renderSettings() {
   els.setListOrder.value = s.listOrder === 'oldest' ? 'oldest' : 'newest';
   els.setVocabPhraseOrder.value = s.vocabPhraseOrder === 'shortest' ? 'shortest' : 'topic';
   els.setTopicWordGaps.checked = !!s.topicWordGaps;
-  els.setDevFeatures.checked = s.devFeatures === true;
   renderSpeakSettings();
-  applyDevFeatures(); // as a restored backup's settings have it
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
   els.setToneAutoNext.checked = s.toneAutoNext !== false;
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
@@ -6963,10 +6954,6 @@ function bindSettings() {
   els.setReadStoryTitles.addEventListener('change', () => setSettings({ readStoryTitles: els.setReadStoryTitles.checked }));
   els.setToneAutoNext.addEventListener('change', () => setSettings({ toneAutoNext: els.setToneAutoNext.checked }));
   els.setReadStoriesLoop.addEventListener('change', () => setSettings({ readStoriesLoop: els.setReadStoriesLoop.checked }));
-  els.setDevFeatures.addEventListener('change', () => {
-    setSettings({ devFeatures: els.setDevFeatures.checked });
-    applyDevFeatures();
-  });
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
     els.wordtable.classList.toggle('show-spaces', els.setTopicWordGaps.checked);
@@ -13240,7 +13227,6 @@ async function resetSettings() {
   applyTextSize();
   applyTheme();
   applyThaiFont();
-  applyDevFeatures();
   applyLayout();
   applyMute();
   renderSettings();
@@ -22017,7 +22003,6 @@ async function init() {
   applyTextSize(); // before anything renders, so the text never jumps size
   applyTheme();
   applyThaiFont();
-  applyDevFeatures();
   applyLayout();
   applyMute();
   try {

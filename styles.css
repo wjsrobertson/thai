@@ -4757,10 +4757,6 @@ html.dialog-kb .modal.confirm-modal {
 .ty-acts .ty-go { flex: 1 0 100%; }
 .ty-acts .ty-btn2 { flex: 1 1 auto; }
 
-/* Dev features (Settings → Update, applyDevFeatures, 2026-12-15): what's marked .dev-only shows only
-   with it on (html.dev). */
-:root:not(.dev) .dev-only { display: none !important; }
-
 /* ---------- Tones → Speak (2026-12-15; app.js renderSpeaking, from mockups/speaking.html; Speaking, a page
    of its own in More, till the user's call the same day) ---------- */
 /* A column: the word, the stage taking the height left, what it heard, then the foot's buttons. On a wide
