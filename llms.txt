@@ -1,0 +1,20 @@
+# Learn Thai
+
+> A free, open-source web app for learning Thai: words, phrases, stories, grammar, tones, listening,
+> speaking, reading and writing, with recordings. Made for phones; it runs in the browser, with no
+> account and no server, and works offline once installed.
+
+- Site: https://wjsrobertson.github.io/thai/
+- Source code: https://github.com/wjsrobertson/thai
+- Licence: GNU General Public License, version 3 or later. The recordings and the handwriting and tone
+  models are not covered by it; see the README's "Licence".
+
+## For developers and agents
+
+- [README](https://github.com/wjsrobertson/thai/blob/master/README.md): what it is, how to run it, the licence
+- [Working notes](https://github.com/wjsrobertson/thai/blob/master/CLAUDE.md): how the repo is worked on, and which tool to run when
+- [Implementation notes](https://github.com/wjsrobertson/thai/blob/master/docs/implementation-notes.md): what was built and why
+- [Licensing](https://github.com/wjsrobertson/thai/blob/master/docs/licensing.md): what each part's licence is
+
+The page is a single-page app: its content is drawn by JavaScript from data/decks.json, so the HTML
+alone shows little of it.

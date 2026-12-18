@@ -13245,3 +13245,23 @@ this release.
 - No per-file headers: the README's notice covers the repo, and the files' "why" comments stay as they are.
 - Headless (licence_probe.py, 390 × 664): the row shows in About above Credits, nothing is wider than the
   screen, no script errors. Not tried on an iPhone.
+
+### Finding the code from the site (2026-12-18)
+
+The user: "Any way to make the github pages have a link back to the github code page, in case agents or
+users want to find it?", then "yes, do all of those and push". There's no one standard, so several:
+
+- **For people:** the repo's address in Settings → About → Licence is now a link (new tab, `rel=noopener`),
+  the one link out in Settings; `.setting-help.credits a` in styles.css, the accent colour, underlined.
+- **For agents and search engines**, in index.html's head, since they read the HTML without running the app:
+  a `description` naming the source; `<link rel="code-repository">` and `rel="license"`; and schema.org
+  JSON-LD (a WebApplication whose `subjectOf` is a SoftwareSourceCode with `codeRepository`).
+- **`llms.txt`** at the site's root: what the app is, the site, the repo, the licence, and the documents
+  worth reading. A new convention that only some agents read. Not in sw.js's `SHELL`: the app doesn't use it.
+- **The repo's "Website" field** on GitHub is empty (the public API's `homepage`). It can't be set from
+  here: `gh` isn't installed and nothing is installed without asking. The user sets it on the repo's page
+  (About → the gear → Website).
+- No "Fork me" ribbon: it would sit over the app's controls on a phone.
+- Headless (licence_probe.py, 390 × 664): the link is underlined in the accent colour, goes to the repo in a
+  new tab, fits the screen, in the dark, light and e-ink themes; the JSON-LD parses; llms.txt is served. No
+  script errors. Not tapped on an iPhone, where an installed app opens a link out in its own browser sheet.

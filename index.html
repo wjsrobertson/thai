@@ -4,6 +4,34 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Learn Thai</title>
+  <!-- What this is and where its code is, for search engines and agents that read the page without running
+       it (2026-12-18, the user's request: "a link back to the github code page, in case agents or users
+       want to find it"). Also llms.txt, and Settings → About → Licence for people. -->
+  <meta name="description" content="Learn Thai: a free, open-source web app for learning Thai words, phrases, stories, grammar and tones, with recordings. Made for phones. Source code: https://github.com/wjsrobertson/thai" />
+  <link rel="code-repository" href="https://github.com/wjsrobertson/thai" />
+  <link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Learn Thai",
+      "url": "https://wjsrobertson.github.io/thai/",
+      "description": "A web app for learning Thai words, phrases, stories, grammar and tones, with recordings. Made for phones.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "th"],
+      "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "sameAs": "https://github.com/wjsrobertson/thai",
+      "subjectOf": {
+        "@type": "SoftwareSourceCode",
+        "name": "Learn Thai's source code",
+        "codeRepository": "https://github.com/wjsrobertson/thai",
+        "programmingLanguage": "JavaScript",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+      }
+    }
+  </script>
   <link rel="manifest" href="app.webmanifest" />
   <meta name="theme-color" content="#0f1115" />
   <script>
@@ -1161,9 +1189,9 @@
             <div class="setting-row">
               <span class="setting-label">Licence</span>
               <!-- The app's own licence (2026-12-18, the user's call: GPL 3 or later). What it doesn't cover is
-                   in the README's "Licence" and docs/licensing.md. Plain text, no link out, as the rest of About. -->
+                   in the README's "Licence" and docs/licensing.md. The repo's address is a link, the one link out in Settings (2026-12-18, the user's call). -->
               <span class="setting-help credits">
-                <span>Learn Thai is free software, under the GNU General Public License, version 3 or later, with no warranty. Its source is at github.com/wjsrobertson/thai.</span>
+                <span>Learn Thai is free software, under the GNU General Public License, version 3 or later, with no warranty. Its source is at <a href="https://github.com/wjsrobertson/thai" target="_blank" rel="noopener">github.com/wjsrobertson/thai</a>.</span>
                 <span>The recordings, the handwriting model and the speaking model aren't covered by it: they keep the terms of the voices and data they were made from, credited here.</span>
               </span>
             </div>
