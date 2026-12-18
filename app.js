@@ -4970,7 +4970,7 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   มา: 'come', ขอ: 'ask for', จะ: 'will', เท: 'pour', แม่: 'mother', โต: 'big', ไป: 'go', ใจ: 'heart', กิน: 'eat', ดี: 'good', ถึง: 'reach', มือ: 'hand', ดู: 'look', ทุก: 'every',
   เรา: 'we', เสีย: 'broken', เรือ: 'boat', เกาะ: 'island', โต๊ะ: 'table', เธอ: 'you', ที่: 'at', อีก: 'again', เข้า: 'enter', ข้าว: 'rice', กา: 'crow', ขา: 'leg', วัน: 'day', คืน: 'night', เตะ: 'kick',
   เป็น: 'to be', แกะ: 'sheep', แข็ง: 'hard', ล็อก: 'lock', เดิน: 'walk', เคย: 'used to', ตัว: 'body', พวก: 'group', สวย: 'beautiful', ขวด: 'bottle', คน: 'person', ผม: 'I (a man)', รถ: 'car',
-  สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack',
+  สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack', บริษัท: 'company', บริการ: 'service', พร: 'blessing', ละคร: 'TV drama',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
 const VOWEL_CHANGES = [
@@ -5051,6 +5051,9 @@ function renderAlphaLearn() {
       text('With no vowel anywhere in the word, work from the end. The last two letters pair up with an o, and the one left in front takes an a: ถนน is ถะ, then นน.'),
       words('ถนน', 'ขนม'),
       text('Two letters said together at the start have no a between them: ปลา. Nor does a silent ห: หมา.'),
+      // บริษัท's ɔɔ (2026-12-18: the user asked what it was, and for a short line on it).
+      text('In a few words from Pali and Sanskrit the unwritten vowel is a long ɔɔ instead: บ before ริ is said บอ, and a consonant with a last ร after it ends in -ɔɔn.'),
+      words('บริษัท', 'บริการ', 'พร', 'ละคร'),
       sub('ว, a consonant or a vowel?'),
       text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
       words('พวก', 'สวย', 'ขวด'),

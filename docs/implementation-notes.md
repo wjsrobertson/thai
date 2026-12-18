@@ -12925,7 +12925,9 @@ yet". They said yes to a Learn page, after the panel and the lists.
   when the second has its own vowel the first takes a short a (สบาย, สมุด, ตลาด); with no vowel anywhere, work from the end (ถนน,
   ขนม); not in a cluster (ปลา) or after a silent ห (หมา). Before this the a was only in the topics' cards (Where Words Begin and
   End, Clusters & Odd Spellings) and the word dialog's Vowel row; Tones' Learn has it for the class it lends. Every Thai run in the
-  text has a clip already, so name whole words there: a bare ปล has none. Not there: บริษัท's ɔɔ.
+  text has a clip already, so name whole words there: a bare ปล has none.
+  A line on the unwritten ɔɔ ends it (the same day; the user asked what it was): บ before ริ (บริษัท, บริการ), and -ɔɔn before a last
+  ร (พร, ละคร).
 - **A section ends on where it's practised:** Cards or Write on that set and part; the classes' goes to Tones' Learn. Coming back, the
   section is open where it was left.
 - Headless: learnthai-shots-out/le.py (every section, the ways out and back) at 390 × 664, 390 × 844 at the largest text and
