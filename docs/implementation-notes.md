@@ -13225,3 +13225,8 @@ The user asked whether the Python uses conda and an environment file: partly, an
 - Read from the environments only; nothing was installed or changed. **Neither file has been used to build
   an environment**, so they record what's installed, not a tested recipe. Export again after changing one.
 - README.md: a "Developer tools" section pointing at them.
+
+### The site's link in the README (2026-12-18)
+
+The user: "add the github pages link near the top and say the site is available there." Under the first
+paragraph: https://wjsrobertson.github.io/thai/ (GitHub Pages, from `master`; no custom domain).
