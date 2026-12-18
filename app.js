@@ -4970,6 +4970,7 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   มา: 'come', ขอ: 'ask for', จะ: 'will', เท: 'pour', แม่: 'mother', โต: 'big', ไป: 'go', ใจ: 'heart', กิน: 'eat', ดี: 'good', ถึง: 'reach', มือ: 'hand', ดู: 'look', ทุก: 'every',
   เรา: 'we', เสีย: 'broken', เรือ: 'boat', เกาะ: 'island', โต๊ะ: 'table', เธอ: 'you', ที่: 'at', อีก: 'again', เข้า: 'enter', ข้าว: 'rice', กา: 'crow', ขา: 'leg', วัน: 'day', คืน: 'night', เตะ: 'kick',
   เป็น: 'to be', แกะ: 'sheep', แข็ง: 'hard', ล็อก: 'lock', เดิน: 'walk', เคย: 'used to', ตัว: 'body', พวก: 'group', สวย: 'beautiful', ขวด: 'bottle', คน: 'person', ผม: 'I (a man)', รถ: 'car',
+  สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
 const VOWEL_CHANGES = [
@@ -5042,6 +5043,14 @@ function renderAlphaLearn() {
     ['final', 'When a final follows', [
       text('A final is a consonant that closes the syllable: the น of กิน. Most vowels stay as they were. These eight change, so the same sound has two spellings. Tap a vowel for more on it, or a word to hear it.'),
       changes,
+      // The unwritten a (2026-12-18, the user's request: it was only in the topics' cards, Where Words Begin and End and
+      // Clusters & Odd Spellings; Tones' Learn has it for the class it lends, not the vowel). Here, after โอะ's row.
+      sub('No vowel written'),
+      text('Two consonants alone are one syllable, with the short o of the last row: คน. When the second has a vowel of its own, it starts a new syllable, and the first, left alone, is said with a short a: สบาย is สะ, then บาย.'),
+      words('สบาย', 'สมุด', 'ตลาด'),
+      text('With no vowel anywhere in the word, work from the end. The last two letters pair up with an o, and the one left in front takes an a: ถนน is ถะ, then นน.'),
+      words('ถนน', 'ขนม'),
+      text('Two letters said together at the start have no a between them: ปลา. Nor does a silent ห: หมา.'),
       sub('ว, a consonant or a vowel?'),
       text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
       words('พวก', 'สวย', 'ขวด'),

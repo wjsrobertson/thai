@@ -12921,6 +12921,11 @@ yet". They said yes to a Learn page, after the panel and the lists.
 - **When a final follows** has the eight vowels that change, each alone and before a final, with a word for both (ตัว → พวก) and
   what happens; then ว's two jobs, and why พวก is long and so falling.
 - The examples are topics' cards, with short meanings of the page's own (`ALPHA_WORDS`). The text is the page's.
+- **No vowel written** (2026-12-18, the user's request), under the eight, after โอะ's row: two consonants alone have a short o (คน);
+  when the second has its own vowel the first takes a short a (สบาย, สมุด, ตลาด); with no vowel anywhere, work from the end (ถนน,
+  ขนม); not in a cluster (ปลา) or after a silent ห (หมา). Before this the a was only in the topics' cards (Where Words Begin and
+  End, Clusters & Odd Spellings) and the word dialog's Vowel row; Tones' Learn has it for the class it lends. Every Thai run in the
+  text has a clip already, so name whole words there: a bare ปล has none. Not there: บริษัท's ɔɔ.
 - **A section ends on where it's practised:** Cards or Write on that set and part; the classes' goes to Tones' Learn. Coming back, the
   section is open where it was left.
 - Headless: learnthai-shots-out/le.py (every section, the ways out and back) at 390 × 664, 390 × 844 at the largest text and
