@@ -5,7 +5,7 @@ and writing, all with recordings.
 
 **The site is available at <https://wjsrobertson.github.io/thai/>.**
 
-It's made for phones (390–430 px wide) and works best installed to the home screen, where it also
+It's made for phones and works best installed to the home screen, where it also
 runs offline. It works in a desktop browser too.
 
 Plain HTML, CSS and JavaScript, with no build step. To run it locally:
