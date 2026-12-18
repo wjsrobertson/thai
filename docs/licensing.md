@@ -4,6 +4,15 @@ The user asked whether there's any reason not to release the app under the GPL. 
 no licence yet. The user's call: "we won't switch yet, but good to have in the back pocket". This is a
 practical reading of the licences involved, not legal advice.
 
+## Released under GPL 3 or later (2026-12-18)
+
+The user's call: "yes, add GPL 3 or later and push. note it in the README as well". `LICENSE` is the
+GPLv3 text (the same bytes as gnu.org's gpl-3.0.txt); the README's "Licence" has the notice and what
+isn't covered; Settings → About has a Licence row. The cards and stories are covered with the code (a
+separate licence for them was offered and not taken). The rest of this file is the reading from
+2026-12-15 that the release follows. Since then the C-COST interviews and Nilsen's list were used only
+to find missing words; no text or counts from either is in the repo.
+
 ## In short
 
 Nothing stands in the way, if it's **GPL version 3** ("or later" is a choice to make). The code is the

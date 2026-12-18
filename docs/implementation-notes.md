@@ -13230,3 +13230,18 @@ The user asked whether the Python uses conda and an environment file: partly, an
 
 The user: "add the github pages link near the top and say the site is available there." Under the first
 paragraph: https://wjsrobertson.github.io/thai/ (GitHub Pages, from `master`; no custom domain).
+
+## The app's licence: GPL 3 or later (2026-12-18)
+
+The user asked which licence to add, then what GPL 3 or later implies, then: "yes, add GPL 3 or later and
+push. note it in the README as well". It follows docs/licensing.md (2026-12-15), which now starts with
+this release.
+
+- `LICENSE`: the GPLv3 text, byte for byte gnu.org's gpl-3.0.txt.
+- README.md, "Licence": the notice ("or later"), and what it doesn't cover: the recordings, the handwriting
+  and tone models, `data/frequency.json` (CC BY-SA 4.0), `vendor/` and `fonts/`.
+- Settings → About: a Licence row above Credits, two sentences, plain text with the repo's address and no
+  link out. Settings' search doesn't find it: About is never a search result (2026-12-03).
+- No per-file headers: the README's notice covers the repo, and the files' "why" comments stay as they are.
+- Headless (licence_probe.py, 390 × 664): the row shows in About above Credits, nothing is wider than the
+  screen, no script errors. Not tried on an iPhone.
