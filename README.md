@@ -26,7 +26,7 @@ CLAUDE.md says which tool to run when; docs/implementation-notes.md says what wa
 
 ## Credits
 
-The app is built on other people's work. Settings → About credits the same in the app.
+These are also listed in the app, under Settings → About.
 
 **In the app**
 

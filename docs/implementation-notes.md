@@ -13278,3 +13278,6 @@ missing comma in About's Speaking credit (after FLEURS).
 The "Built with" paragraph went the same day (the user: "remove built with. why did you add that. you are
 credited on github commits"), with its line about native speakers. It wasn't asked for: credits here are
 for what the app uses, as Settings → About has them. Don't add one again.
+
+The section's opening line, "The app is built on other people's work", went too (the user's call): it
+undersold the app. The README states facts about the app and doesn't pass comment on it.
