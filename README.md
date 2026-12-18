@@ -62,10 +62,6 @@ The app is built on other people's work. Settings → About credits the same in 
 - Jørgen Nilsen's [Thai frequency list](https://thaifrequency.com/), for gaps among the 4,000 most
   used words.
 
-**Built with** [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, which wrote the
-code, cards and stories with the author. No native speaker has checked the Thai yet: corrections are
-welcome.
-
 ## Licence
 
 Copyright © 2026 wjsrobertson.

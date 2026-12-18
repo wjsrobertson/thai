@@ -13274,3 +13274,7 @@ TTC by way of PyThaiNLP, the Royal Institute Dictionary and Wiktionary, the C-CO
 list; nothing of theirs is in the app), and that it's built with Claude Code, with a line that no native
 speaker has checked the Thai. The last part is new, not from About: the user's to keep or cut. Also a
 missing comma in About's Speaking credit (after FLEURS).
+
+The "Built with" paragraph went the same day (the user: "remove built with. why did you add that. you are
+credited on github commits"), with its line about native speakers. It wasn't asked for: credits here are
+for what the app uses, as Settings → About has them. Don't add one again.
