@@ -13212,3 +13212,16 @@ Will we be revising our top 100, 500, 5000 lists, or do they stay the same?"
 The user's request: "a short README file, very brief. Just stating what the app is, that it is
 optimised for phone use." README.md says that and how to serve it locally, nothing more; the detail
 stays in CLAUDE.md and these notes.
+
+### The tools' environments, written down (2026-12-18)
+
+The user asked whether the Python uses conda and an environment file: partly, and there was none. Added
+(the user: "yes, add them and push"):
+
+- `tools/requirements.txt`: edge-tts 7.3.1 (in the user's site-packages here) and numpy (the system's).
+- `tools/envs/learnthai-train.yml` and `tools/envs/aligner.yml`: `conda env export --no-builds` of the two
+  hand-built environments, the machine's `prefix:` line removed, and PyTorch's wheel indexes added to
+  the pip part (torch 2.15.0+cpu; torch 2.14.1+cu130 and torchaudio +cpu aren't on PyPI under those names).
+- Read from the environments only; nothing was installed or changed. **Neither file has been used to build
+  an environment**, so they record what's installed, not a tested recipe. Export again after changing one.
+- README.md: a "Developer tools" section pointing at them.

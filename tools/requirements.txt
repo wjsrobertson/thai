@@ -1,0 +1,4 @@
+# For the system Python 3 (3.14 here), which runs every tool not named in tools/envs/.
+# Most need nothing beyond the standard library.
+edge-tts==7.3.1   # gen_audio.py, word_timings.py: the recordings and their word timings
+numpy             # speak_train_net.py, speak_pyin_eval.py and the speech_* scoring tools (2.3.5 here, the system's package)
