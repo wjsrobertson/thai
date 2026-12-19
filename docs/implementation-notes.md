@@ -13406,3 +13406,28 @@ submenu, so maybe one page with multiple learning options to start".
   Escape, ✕ and the backdrop back to the quiz; the other pages' topic button; Learn's links and back, the
   section still open; away and back, a reload; the move on after a right answer and the wait after a wrong
   one; Tones' Read's line and Grammar's menu as they were; no script errors.
+
+**Then, the same day: Step by step.** The user: "One of the great things about the tones section is the 'step
+by step' - it guides you to the answer if you have this selected. Can we have similar option buttons in the
+Alphabet/Quiz section"; then, of the switch: "if we switch between step by stp and just the answer, the word
+should stay the same".
+
+- **Step by step | Just the answer**, Read's row of kinds over the line (`#aq-modes`, `prefs.alphaQuizSteps`),
+  for every drill. Step by step is what the page opens on, as Read does.
+- **The steps** (`alphaQuizSteps`), then the drill's own question:
+  - *Vowels:* which letter is its consonant (the word's own letters; the rest is the vowel).
+  - *Short or long:* which vowel it is.
+  - *Vowels before a final:* which letter is its final (the rest is the vowel).
+  - *Final sounds:* the sound the letter starts a syllable with (ช: ch), then how it ends.
+  - *Unwritten vowels:* are the two one of the fifteen blends; if not, does anything follow the second (it
+    starts a new syllable, so a) or not (the two stand alone, so o).
+- As Read's: a step says what it was in the line and moves on by itself (0.7 s right, 1.8 s wrong), what's
+  found is underlined in the word and said under it, and the word is right only if every step was ("✗ -t,
+  after a slip"). A word with nothing to work out goes straight to its question: one letter to choose
+  from (นาน), a cluster or silent ห before an open vowel, a silent ห or ร, ɔɔ, a blend said apart (กรุณา).
+- **The switch keeps the word:** not yet answered, it's asked again the other way from its first step, a
+  step's timer cleared; answered, it stays as it is. The count carries on.
+- A step's answers are the page's three kinds of button (`aq-vowel`, `aq-letter`, `aq-plain`).
+- With the row, the card at 390 × 664 is 206 tall (270 without it) and the word about 59 px.
+- Headless (aq3.py: every drill's steps at 390 × 664 at the usual and the largest text, 390 × 844 Light,
+  1280 × 800; aq4.py: the switch before a step, after one, at the last, once answered, and a reload).

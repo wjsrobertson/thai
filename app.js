@@ -89,6 +89,7 @@ const els = {
   alphaList: document.getElementById('alpha-list'),
   alphaLearn: document.getElementById('alpha-learn'),
   alphaQuiz: document.getElementById('alpha-quiz'), // Quiz (renderAlphaQuiz): Tones' Read's frame
+  aqModes: document.getElementById('aq-modes'),
   aqScore: document.getElementById('aq-score'),
   aqPlay: document.getElementById('aq-play'),
   aqTh: document.getElementById('aq-th'),
@@ -5104,7 +5105,7 @@ function renderAlphaLearn() {
 const alphaPageNow = () => (['learn', 'cards', 'write', 'quiz'].includes(getPreferences().alphaPage) ? getPreferences().alphaPage : 'letters');
 function goAlphaPage(page) {
   if (page !== 'learn') leaveLesson();
-  if (page !== 'quiz') clearTimeout(alphaQuizTimer);
+  if (page !== 'quiz') clearTimeout(alphaQuizTimer); // (a step left half way: showAlphaQuiz asks a new word)
   toggleGrammarMenu(false); // Quiz's drills, left open
   setPreferences({ alphaPage: page });
   if (page === 'cards') setView('flashcards', { section: 'alphabet' });
@@ -5185,7 +5186,7 @@ function alphaQuizPools() {
       const name = one.vowelName;
       const closed = !!one.final?.letter;
       if (t && (AQ_LIVE.has(name) || t.long === t.writtenLong)) {
-        const q = { ...base, closed, finalLetter: one.final?.letter || '', long: t.long };
+        const q = { ...base, closed, finalLetter: one.final?.letter || '', long: t.long, onset: one.onset.letters };
         put(closed ? 'closed' : 'vowel', name, { ...q, answer: name });
         if (!AQ_LIVE.has(name)) put('length', name, { ...q, answer: t.long ? 'long' : 'short' });
       }
@@ -5276,7 +5277,73 @@ function aqText(el, text) {
   return el;
 }
 
-let alphaQuizTimer = 0; // on to the next word after a right answer
+// Step by step (2026-12-19, the user, the day the page was made: "One of the great things about the tones section is
+// the 'step by step' - it guides you to the answer if you have this selected. Can we have similar option buttons in the
+// Alphabet/Quiz section"): the questions that lead to a drill's own, as Read's class and ending lead to the tone. Each
+// says what it was and moves on by itself; what's been found builds up under the word; right only if every step was.
+//   vowel   which letter is the consonant (what's left is the vowel)
+//   length  which vowel it is
+//   closed  which letter is the final (what's left is the vowel)
+//   final   the sound the letter starts a syllable with
+//   hidden  are the two a blend; if not, does anything follow the second (it starts a new syllable: a) or not (o)
+// A step: { ask, options, answer, fact (the line's), under (the same, said in full under the word), kind ('vowel': a vowel's two lines), label, mark (letters to underline once found) }.
+// A word a step has nothing to ask of (one letter to choose from; a silent ห, a ร not said, ɔɔ, which are known, not
+// worked out) goes straight to its question.
+const alphaQuizStepping = () => getPreferences().alphaQuizSteps !== false; // the way in, as Read opens on it
+const AQ_YES_NO = { yes: 'Yes', no: 'No' };
+function alphaQuizSteps(q) {
+  const thai = q.card.thai;
+  // The word's letters to choose among: whole letters, not marks; four at most, the answer among them.
+  const letters = (re, answer) => {
+    const all = [...new Set([...thai].filter((ch) => re.test(ch)))];
+    const out = all.includes(answer) ? [answer, ...shuffled(all.filter((x) => x !== answer)).slice(0, 3)] : [];
+    return out.length > 1 ? shuffled(out) : null;
+  };
+  const self = (o) => o;
+  if (q.drill === 'vowel') {
+    const options = q.onset.length === 1 ? letters(/[ก-ฮะาเ-ไ]/, q.onset) : null;
+    return options ? [{ ask: 'Which letter is its consonant?', options, answer: q.onset, label: self, thai: true, fact: `${q.onset} is the consonant`, under: `${q.onset} is the consonant, and the rest is the vowel`, mark: [thai.indexOf(q.onset)] }] : [];
+  }
+  if (q.drill === 'length') {
+    return [{ ask: 'Which vowel is it?', kind: 'vowel', options: alphaQuizOptions({ ...q, drill: 'closed', answer: q.key }), answer: q.key, label: (o) => `${o} (${aqVowelSound(o)})`, fact: `${q.key} (${aqVowelSound(q.key)})` }];
+  }
+  if (q.drill === 'closed') {
+    const options = letters(/[ก-ฮ]/, q.finalLetter);
+    return options ? [{ ask: 'Which letter is its final?', options, answer: q.finalLetter, label: self, thai: true, fact: `${q.finalLetter} is the final`, under: `${q.finalLetter} is the final, and the rest is the vowel`, mark: [thai.lastIndexOf(q.finalLetter)] }] : [];
+  }
+  if (q.drill === 'final') {
+    const sounds = [...new Set(alphaCards.map((c) => letterFacts(c).sound))].filter((x) => /^[a-z]{1,3}$/.test(x)); // not อ's "silent carrier"
+    const letter = alphaCards.find((c) => c.thai === q.key);
+    const own = letter ? letterFacts(letter).sound : '';
+    if (!sounds.includes(own)) return [];
+    return [{ ask: `What sound does ${q.key} start a syllable with?`, options: shuffled([own, ...shuffled(sounds.filter((x) => x !== own)).slice(0, 3)]), answer: own, label: self, fact: `${q.key} is ${own} at the start` }];
+  }
+  const [a, b] = q.pair;
+  const blend = AQ_BLENDS.has(a + b);
+  if (!['a', 'o', 'blend'].includes(q.key) || (blend && q.key !== 'blend')) return [];
+  const yesNo = { options: ['yes', 'no'], yesNo: true, label: (o) => AQ_YES_NO[o] };
+  return [
+    { ...yesNo, ask: `Are ${a} and ${b} one of the fifteen blends?`, answer: blend ? 'yes' : 'no', fact: blend ? `${a} and ${b} are a blend` : `${a} and ${b} aren’t a blend` },
+    ...(blend ? [] : [{ ...yesNo, ask: `Does anything follow ${b}?`, answer: q.key === 'a' ? 'yes' : 'no', fact: q.key === 'a' ? `${b} starts a new syllable` : 'the two stand alone', under: q.key === 'a' ? `more follows ${b}, so it starts a new syllable` : 'the two stand alone, as one syllable' }]),
+  ];
+}
+function setAlphaQuizStepping(on) {
+  if (on === alphaQuizStepping()) return;
+  setPreferences({ alphaQuizSteps: on });
+  // The word stays (the user, 2026-12-19: "if we switch between step by step and just the answer, the word should stay
+  // the same"; a new word and a new count for a few minutes before): not yet answered, it's asked again the other way,
+  // from its first step; answered, it's left as it is.
+  const quiz = state.alphaQuiz;
+  if (quiz?.q && quiz.picked === null) {
+    clearTimeout(alphaQuizTimer);
+    Object.assign(quiz, { steps: alphaQuizAsked(quiz.q), step: 0, stepPicked: null, slipped: false });
+  }
+  showAlphaQuiz();
+}
+// A word's questions: its steps, if they're on, and the drill's own, the last of them.
+const alphaQuizAsked = (q) => [...(alphaQuizStepping() ? alphaQuizSteps(q) : []), { last: true, ask: aqAsk(q), options: q.options, answer: q.answer, kind: q.drill, label: (o, line) => aqLabel(q, o, line) }];
+
+let alphaQuizTimer = 0; // on to the next step, or the next word after a right answer
 function nextAlphaQuestion() {
   const drill = alphaQuizNow();
   clearTimeout(alphaQuizTimer);
@@ -5303,14 +5370,23 @@ function nextAlphaQuestion() {
       q = { ...q, options: alphaQuizOptions(q) };
     }
   }
-  Object.assign(quiz, { q, picked: null, wasRight: false, last: q?.card.thai || null, lastKey: q?.key || null });
+  const steps = q ? alphaQuizAsked(q) : [];
+  Object.assign(quiz, { q, steps, step: 0, stepPicked: null, slipped: false, picked: null, wasRight: false, last: q?.card.thai || null, lastKey: q?.key || null });
   renderAlphaQuiz();
 }
 // The page: the question there was, if it's this drill's; else a new one.
 function showAlphaQuiz() {
   renderDeckButton();
-  if (state.alphaQuiz?.drill === alphaQuizNow() && state.alphaQuiz.q) renderAlphaQuiz();
-  else nextAlphaQuestion();
+  const stepping = alphaQuizStepping();
+  els.aqModes.replaceChildren(...[[true, 'Step by step', 'The rule a step at a time, up to the answer'], [false, 'Just the answer', 'The question alone']].map(([on, label, title]) => {
+    const b = Object.assign(clfEl('button', 'seg-btn', label), { type: 'button', title });
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(on === stepping));
+    b.addEventListener('click', () => setAlphaQuizStepping(on));
+    return b;
+  }));
+  if (state.alphaQuiz?.drill === alphaQuizNow() && state.alphaQuiz.q && state.alphaQuiz.stepPicked == null) renderAlphaQuiz();
+  else nextAlphaQuestion(); // (a step left half way, its timer gone with the page: a new word)
 }
 function setAlphaQuiz(id) {
   toggleGrammarMenu(false);
@@ -5329,8 +5405,10 @@ function renderAlphaQuiz() {
   const quiz = state.alphaQuiz;
   const { q, picked } = quiz;
   const answered = picked !== null;
+  const step = quiz.steps[quiz.step];
+  const shown = answered ? picked : quiz.stepPicked; // the answer picked at this step, or null
   const tally = quiz.asked ? ` · ${fmtCount(quiz.right)} of ${fmtCount(quiz.asked)} right` : '';
-  els.aqScore.className = `clf-count tl-score${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : ' tl-asking'}`;
+  els.aqScore.className = `clf-count tl-score${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : shown == null ? ' tl-asking' : ''}`;
   els.aqNext.disabled = !answered;
   els.aqPlay.style.visibility = q && answered ? '' : 'hidden'; // its room kept
   if (!q) { // no words: the topics hidden, or not loaded
@@ -5342,15 +5420,22 @@ function renderAlphaQuiz() {
     els.aqAnswers.replaceChildren();
     return;
   }
-  aqText(els.aqScore, (answered ? `${quiz.wasRight ? '✓' : '✗'} ${aqLabel(q, q.answer, true)}${quiz.wasRight ? '' : `, not ${aqLabel(q, q.options[picked], true).replace(/^[A-Z](?=[a-z ])/, (m) => m.toLowerCase())}`}` : aqAsk(q)) + tally);
+  const lower = (t) => t.replace(/^[A-Z](?=[a-z ])/, (m) => m.toLowerCase());
+  const pickedRight = shown != null && step.options[shown] === step.answer;
+  aqText(els.aqScore, (answered ? `${quiz.wasRight ? '✓' : '✗'} ${aqLabel(q, q.answer, true)}${!pickedRight ? `, not ${lower(aqLabel(q, q.options[picked], true))}` : quiz.wasRight ? '' : ', after a slip'}` // the answer right, a step before it not
+    : shown != null ? (pickedRight ? `✓ ${cap(step.fact)}` : `✗ ${cap(step.fact)}${step.yesNo ? '' : `, not ${lower(step.label(step.options[shown], true))}`}`)
+    : step.ask) + tally);
   els.aqPlay.dataset.say = q.say;
   els.aqPlay.classList.toggle('playing', sayingNow(q.say));
   // The word: the letters asked about underlined (by whole letters with their marks, never a mark alone, as
   // toneWordMarked); once answered, a tap opens its dialog.
   const w = clfThai('span', answered ? 'tl-tap' : '', '');
+  // What the steps have found, the one just answered too: its letters underlined, its fact under the word.
+  const found = quiz.steps.slice(0, quiz.step + (shown != null ? 1 : 0)).filter((x) => !x.last);
+  const marks = [...(q.mark || []), ...found.flatMap((x) => x.mark || [])];
   let i = 0;
   for (const c of q.card.thai.match(/[ก-ฮ][ัิ-ฺ็-๎]*|./gu) || [q.card.thai]) {
-    w.append(clfEl('span', q.mark?.includes(i) ? 'tl-end-mark' : '', c));
+    w.append(clfEl('span', marks.includes(i) ? 'tl-end-mark' : '', c));
     i += c.length;
   }
   if (answered) {
@@ -5364,15 +5449,18 @@ function renderAlphaQuiz() {
   fitToneWord(els.aqTh);
   els.aqTr.textContent = answered ? q.card.translit : '';
   els.aqEn.textContent = answered ? q.card.english : '';
-  els.aqWhy.replaceChildren(...(answered ? [aqText(clfEl('span', ''), aqWhy(q))] : [])); // one child: the line is a flex box, to centre it
-  els.aqAnswers.className = `learn-pills tl-answers aq-${q.drill}${answered ? ' locked' : ''}`;
-  els.aqAnswers.replaceChildren(...q.options.map((o, n) => {
+  const under = answered ? aqWhy(q) : found.length ? `${cap(found.map((x) => x.under || x.fact).join('; '))}.` : '';
+  els.aqWhy.replaceChildren(...(under ? [aqText(clfEl('span', ''), under)] : [])); // one child: the line is a flex box, to centre it
+  const locked = shown != null;
+  const vowels = ['vowel', 'closed'].includes(step.kind);
+  els.aqAnswers.className = `learn-pills tl-answers aq-${vowels ? 'vowel' : step.thai ? 'letter' : 'plain'}${locked ? ' locked' : ''}`;
+  els.aqAnswers.replaceChildren(...step.options.map((o, n) => {
     const b = clfEl('button', 'learn-pill');
     b.type = 'button';
-    if (q.drill === 'vowel' || q.drill === 'closed') b.append(clfThai('span', 'tl-opt-th', o), clfEl('span', 'tl-opt-en', aqVowelSound(o)));
-    else b.append(clfEl('b', '', aqLabel(q, o)));
-    b.title = `${aqLabel(q, o, true)} (${n + 1})`;
-    if (answered) b.classList.add(o === q.answer ? 'correct' : n === picked ? 'wrong' : 'dimmed');
+    if (vowels) b.append(clfThai('span', 'tl-opt-th', o), clfEl('span', 'tl-opt-en', aqVowelSound(o)));
+    else b.append(step.thai ? clfThai('b', '', step.label(o)) : clfEl('b', '', step.label(o)));
+    b.title = `${step.label(o, true)} (${n + 1})`;
+    if (locked) b.classList.add(o === step.answer ? 'correct' : n === shown ? 'wrong' : 'dimmed');
     b.addEventListener('click', () => answerAlpha(n));
     return b;
   }));
@@ -5381,8 +5469,21 @@ function renderAlphaQuiz() {
 function answerAlpha(n) {
   const quiz = state.alphaQuiz;
   const q = quiz?.q;
-  if (!q || quiz.picked !== null || q.options[n] == null) return;
-  const right = q.options[n] === q.answer;
+  const step = quiz?.steps[quiz.step];
+  if (!q || quiz.picked !== null || quiz.stepPicked != null || step.options[n] == null) return;
+  if (step.options[n] !== step.answer) quiz.slipped = true;
+  if (!step.last) { // a step: what it was, then the next (longer after a miss), as Read's
+    quiz.stepPicked = n;
+    renderAlphaQuiz();
+    const seq = quiz.seq;
+    alphaQuizTimer = setTimeout(() => {
+      if (state.alphaQuiz !== quiz || quiz.seq !== seq || !onAlphaQuiz()) return;
+      Object.assign(quiz, { step: quiz.step + 1, stepPicked: null });
+      renderAlphaQuiz();
+    }, step.options[n] === step.answer ? 700 : 1800);
+    return;
+  }
+  const right = !quiz.slipped; // every step, and the answer
   Object.assign(quiz, { picked: n, wasRight: right, asked: quiz.asked + 1, right: quiz.right + (right ? 1 : 0) });
   if (!right && !quiz.comebacks.some((c) => c.q.card.thai === q.card.thai)) quiz.comebacks.push({ q, in: 3 });
   // The day's log, by drill and what was asked (aq.final.ส, aq.final.สok): what's asked more of. Not answers towards
