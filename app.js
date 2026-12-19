@@ -5297,11 +5297,15 @@ function alphaQuizPools() {
   const put = (drill, key, q, most = AQ_EACH) => { const list = (by[drill][key] ||= []); if (list.length < most) list.push({ drill, key, ...q }); };
   const ones = []; // the words of one syllable, for Sounds by ear's pairs
   const scriptIds = new Set(state.decks.filter((d) => d.category === 'Thai Script').map((d) => d.id));
+  const storyIds = new Set(state.decks.filter((d) => d.passage).map((d) => d.id));
   const best = new Map(); // thai -> its most used card (addToneDrill's way)
   for (const { card, deckIds } of state.cardIndex.values()) {
     // Single words (no phrases) in Thai letters, of three syllables at most; no ์ (a letter not said is another lesson), ๆ or ฯ.
     if (card.alpha || !card.translit || !/^[ก-ฮะ-ฺเ-ๅ็-๋]+$/.test(card.thai) || /\s/.test(card.translit) || card.translit.split('-').length > 3) continue;
-    if (deckIds.some((id) => scriptIds.has(id))) continue; // Thai Script's own cards (a vowel's name, "the -m final class"), which its stories have too
+    // Thai Script's own cards (a vowel's name, "the -m final class"): every topic they're in is Thai Script's, the
+    // stories that use them aside. (Any topic of Thai Script's, for a few hours of 2026-12-19: that dropped the 396
+    // ordinary words it uses as examples, ไป, ไม่, คน.)
+    if (deckIds.filter((id) => !storyIds.has(id)).every((id) => scriptIds.has(id))) continue;
     if (usageOf(cardKey(card)).length) continue; // slang, rude or regional: not words to learn the rules from
     if ((best.get(card.thai)?.n || 0) >= deckIds.length) continue;
     best.set(card.thai, { card, n: deckIds.length });

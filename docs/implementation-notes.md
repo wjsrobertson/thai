@@ -13527,3 +13527,8 @@ Asked what bugged me about the app, I listed six things; the user: "see if you c
 repo on :8770 with one line added to app.js as it's served (`window.__eval`, a direct eval in the module's scope);
 dbg.py in the shots folder runs an expression through it. Nothing of it is in the app.
 
+**A slip of the same day, put right.** Leaving Thai Script's own cards out of the Quiz's pools was written as "in any
+Thai Script topic", which also dropped the 396 ordinary words Thai Script uses as examples (ไป, ไม่, คน, กิน) from all
+eight drills. Now: every topic the card is in, stories aside, is Thai Script's. Checked through debug_serve: those four
+are back, กม, กง and เอ still out.
+
