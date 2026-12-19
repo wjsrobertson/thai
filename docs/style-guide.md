@@ -83,6 +83,7 @@ The phone page, top to bottom, at 390 × 664:
 | Letter row (Alphabet: Write's letter) | 134–186 | 52 | as Cards' direction row |
 | A list's buttons (Alphabet: Letters; as Words') | 134–178 | 44 | a list's own are two rows |
 | The letter tapped (Alphabet: Letters, `.alpha-panel`) | ends at the tab bar | about 125–225 by its words, at most half the screen | fixed; over the grid's foot, which makes room for it |
+| The Alphabet's Quiz: its line, card and answers | 134–156, 168–438, 450–590 | 22, the room left, 140 | Tones' Read's frame under the topic button; the answers end 18 over the tab bar |
 | Second switch (Cards' mode; Write's Trace / From memory) | 198–250 | 52 | 12 gaps |
 | The card or the pad | 262–515 | the room left | grows (`sizeCards`, `sizeWritePad`) |
 | ‹ ›; Recognition's answers; Recall's grades | 533–589 | 56 | in the middle of the room under the card: 18 above, 18 below, so the card is one shape in every mode |

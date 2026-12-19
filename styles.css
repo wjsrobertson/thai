@@ -2897,11 +2897,11 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* The lines are a set height, not a least one: Thai from another font (in the word, or the reason's ไม้โท)
    made a line a pixel or two taller, and the centred word moved with it (2026-12-14). */
 .tl-q .tl-th { min-height: 62px; } /* 62: Read's Which word has a curve here */
-.tl-q #tl-tr { height: calc(18px * 1.4 * var(--fs, 1)); }
+.tl-q .tl-tr { height: calc(18px * 1.4 * var(--fs, 1)); }
 .tl-q .tl-en { height: calc(16px * 1.4 * var(--fs, 1)); }
 .tl-q .tl-why { flex: 1 1 0; min-width: 0; height: max(56px, calc(14px * 1.35 * 3 * var(--fs, 1))); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 /* Which word: the answers carry each word's sound and meaning, so the card has only the word and why. */
-.tones-quiz[data-mode="word"] :is(#tl-tr, .tl-en) { visibility: hidden; } /* their room kept, so the word is where Which tone has it */
+.tones-quiz[data-mode="word"] :is(.tl-tr, .tl-en) { visibility: hidden; } /* their room kept, so the word is where Which tone has it */
 .tl-th .tl-curve { display: block; width: 110px; height: 62px; margin: 0 auto; } /* Read's Which word: the tone asked for */
 .tl-th .tl-tap { cursor: pointer; }
 .tl-th .tl-then { color: var(--muted); white-space: pre; }
@@ -2952,14 +2952,21 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-answers .learn-pill.wrong::after { content: "✗"; }
 .tl-answers.tl-word.locked .learn-pill { pointer-events: auto; }
 .tl-answers.tl-word .learn-pill.dimmed { opacity: .6; pointer-events: auto; }
-#tl-score { height: calc(min(16px * var(--fs, 1), 4.3vw + 4px) * 1.4); font-size: min(calc(16px * var(--fs, 1)), calc(4.3vw + 4px)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, one height: bold or not */
-#tl-score:is(.tl-good, .tl-bad) { font-weight: 600; }
-#tl-score.tl-asking { color: var(--ink); }
+/* The Alphabet's Quiz's answers (2026-12-19): a sound, Short | Long, or what's between two letters, in the size of
+   Step by step's classes; a vowel's are a word answer's two lines (.tl-opt-th, .tl-opt-en). */
+.tl-answers:is(.aq-final, .aq-length, .aq-hidden) .learn-pill { font-size: min(calc(20px * var(--fs, 1)), 24px); }
+/* A vowel's sound has no accent to leave room for (.tl-opt-en's 1.5): at the largest text its two lines were 2 px over the button. */
+.tl-answers:is(.aq-vowel, .aq-closed) .tl-opt-en { min-height: 0; line-height: 1.3; }
+/* By class since 2026-12-19 (#tl-score till then): the Alphabet's Quiz has a line of its own (#aq-score). With
+   .clf-count, to win over its size and colour further down. */
+.clf-count.tl-score { height: calc(min(16px * var(--fs, 1), 4.3vw + 4px) * 1.4); font-size: min(calc(16px * var(--fs, 1)), calc(4.3vw + 4px)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line, one height: bold or not */
+.clf-count.tl-score:is(.tl-good, .tl-bad) { font-weight: 600; }
+.clf-count.tl-score.tl-asking { color: var(--ink); }
 .tl-ask-mark { position: relative; display: inline; padding: 0 2px; background: none; border: 0; border-bottom: 1px dotted currentColor; border-radius: 0; color: var(--accent); font: inherit; cursor: pointer; }
 .tl-ask-mark b { font-weight: 400; }
 .tl-ask-mark::after { content: ''; position: absolute; inset: -12px -6px; } /* 44 and more to tap */ /* the question, to be read: larger than the 14 it was, and not grey (2026-12-14) */
-#tl-score.tl-good { color: var(--good); }
-#tl-score.tl-bad { color: var(--again); }
+.clf-count.tl-score.tl-good { color: var(--good); }
+.clf-count.tl-score.tl-bad { color: var(--again); }
 .tl-play.playing { color: var(--accent); border-color: var(--accent); background: var(--control); }
 @media (hover: hover) { .tl-play:hover { color: var(--accent); border-color: var(--accent); background: var(--control); } }
 .tl-play[hidden] { display: none; }

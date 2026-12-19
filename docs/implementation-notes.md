@@ -13351,3 +13351,58 @@ story lists' help). Always there, not only on an empty page. A help paragraph at
 2026-11-22; this is a new one, at the top. Headless (vocab_intro_probe.py, 390 × 664, a fresh store):
 three lines at the usual text size, five at the largest, edge to edge with the heading, nothing wider than
 the screen.
+
+### The Alphabet's Quiz (2026-12-19)
+
+The user: "In tones, I find the Read and Listen tasks/games very handy. Can we have something similar in
+Alphabet, to learn some of the things in Alphabet/Learn. For me, the rules around finals and vowels around
+finals need drilling. Beginners may have other requirements. We don't have too much room in the Alphabet
+submenu, so maybe one page with multiple learning options to start".
+
+- **A fifth page, Quiz** (Learn | Letters | Cards | Write | Quiz; `goAlphaPage`, `alphaPageNow`), in Tones'
+  Read's frame: the same classes on ids of its own (`#alpha-quiz`, `aq-…`), so it looks and sits as Read
+  does. `#tl-score` and `#tl-tr` are styled by class now (`.clf-count.tl-score`, `.tl-tr`) for that.
+- **The drill is on the topic button** (`toggleAlphaQuizMenu`, `prefs.alphaQuiz`): five don't fit a second
+  row, and the button is where every section's choice is. The menu is Grammar's chapters' (`topicMenu`,
+  the one element, `#grammar-menu`, so Escape and a tap elsewhere close either).
+- **Five drills** (`ALPHA_QUIZZES`), the first two for a beginner, the last three the user's:
+  - *Vowels:* a word of one syllable with no final; which vowel, of four (the ones it's taken for:
+    `AQ_NEAR`), each on อ with its sound.
+  - *Short or long:* a word of one syllable; Short | Long. Not ไ ใ เ-า ำ.
+  - *Vowels before a final:* one with a final; which vowel. The eight that change shape (`VOWEL_CHANGES`)
+    come twice as often as the ones that don't.
+  - *Final sounds:* a word of one or two syllables, its last letter underlined; which of four sounds. One
+    is always the sound the letter starts a syllable with (ส: -s, ร: -r, บ: -b), the answer that tempts.
+    Only the six sounds -k -t -p -n -m -ng: a final ย or ว isn't asked, nor a loanword's -s or -f.
+  - *Unwritten vowels:* a word's first two consonants, underlined; what's said between them: Nothing (one
+    of the fifteen blends, a silent ห or อ, a ร that isn't said), a, o, or ɔɔ. Loanwords' own blends (บร,
+    ฟร) aren't asked.
+- **The words are the topics' own** (`alphaQuizPools`): every single word in Thai letters of up to three
+  syllables, read by `syllableReading` as the word dialog reads it, the most used first, 40 to a vowel,
+  letter or kind of pair. Left out: Thai Script's spelling examples, slang, rude and regional words
+  (`usageOf`), words with ์ or ๆ, phrases, and words said another length than they're written (เล่น, ได้).
+  Built the first time the page is opened.
+- **What's asked:** by vowel, by last letter, by kind of pair, not by word, so a rare letter (ฬ, ภ) comes
+  as often as น; one with only a word or two, less. What's missed comes up to four times as often as what's
+  sure (Read's weights, `pickReadWord`), and a miss comes back three questions on.
+- **Answered:** ✓ or ✗ and the answer in the line; the word's transliteration and meaning; why, in a line
+  in Learn's words (`aqWhy`: "อัว before a final is written อว. ◌ั goes, and only ว is left."); the speaker
+  (hidden till then: the sound would give it away; P); a tap on the word opens its dialog. Right, the next
+  word after Cards' pause, as Read (`settings.toneAutoNext`, whose help now names this page too); a press in
+  the card or on an answer holds it. Keys: 1–4, P, →.
+- **Saved:** the day's log, `aq`, by drill and what was asked (`aq.final.ส`, `aq.final.สok`): nested
+  counters, which backups already merge (`maxCounters`), so no new section or golden file
+  (`backup_check.mjs` passes). Not answers towards the day's count, as Tones' quizzes aren't; the time
+  counts as quiz (`progressPart`).
+- **Learn's sections end on their drills** too: Where the vowels go (Vowels, Short or long), When a final
+  follows (Vowels before a final, Unwritten vowels), The final sounds (Final sounds).
+- **Not done:** nothing on Home or in Progress shows these answers, and Try next doesn't suggest the page;
+  no drill by ear (a word said, which spelling); the consonants' sounds and classes aren't drills here
+  (Cards' Recognition and Tones' Cards have them); `check_layout.py` has no check for the page (not run).
+- Headless (learnthai-shots-out/aq.py, aq2.py): each drill at 390 × 664 (the usual text and the largest),
+  390 × 763 Light, 390 × 844 E-ink, 430 × 844 and 1280 × 800: the card and answers at the same place before
+  and after an answer, the answers 18 over the tab bar, nothing cut or wider than the screen; about 120
+  questions read through for the right answer and reason; the menu, Escape; the word's dialog closed by
+  Escape, ✕ and the backdrop back to the quiz; the other pages' topic button; Learn's links and back, the
+  section still open; away and back, a reload; the move on after a right answer and the wait after a wrong
+  one; Tones' Read's line and Grammar's menu as they were; no script errors.
