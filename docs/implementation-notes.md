@@ -13498,3 +13498,32 @@ the end", "short o", "2 syllables", "t / th"). A tap opens that drill. The tiles
 above them is the cards' strength. The panel now shows with quiz answers alone, no letter started. It reads the day
 log's `aq` (`alphaQuizRates`), so answers from before this show. Checked headless (aq7.py: 390×664 dark and e-ink at
 the largest text, 1280×800; nothing cut or wide; a tile and Open land on the Quiz at the top).
+
+### The Quiz's later drills, tightened (2026-12-19)
+
+Asked what bugged me about the app, I listed six things; the user: "see if you can improve these - dont' worry about
+1" (1 was whether the voice's recordings really differ for a pair by ear: only ears can tell).
+
+- **Sounds by ear, common words only.** Pairs were found among all words of one syllable, so a common word met a rare
+  one (นม / งม "to grope for underwater", แนน a nickname) and the rare one gave the answer away. Both words must now be
+  in `AQ_EAR_COMMON` (4) topics or more; a contrast left with under three pairs keeps its three best (`aqEarPairs`).
+  30 contrasts, 3 to 20 pairs each (ʉ / ʉʉ has one).
+- **Word breaks, harder.** A break moved by a letter leaves a piece no syllable could be. `breakVariants` now offers
+  first the splits made at syllables' edges (the words' syllables from `syllableReading`'s `start` and `len`): two words
+  run together, a word cut between its syllables, a break moved a syllable along. So the options no longer share a
+  count of words. Still never a split whose pieces are all words in the app. The letter-moved ones
+  (`breakLetterVariants`) only fill up: 238 of 349 lines have three of the harder kind. The right answer is the
+  stories' own division (ทุก · วัน, where ทุกวัน could be argued).
+- **By ear, comparing after a right answer.** A press on an answer already held the next word; the keys 1 and 2 now do
+  too (`answerAlpha` clears the timer).
+- **The menu.** The drill that's on is scrolled into sight when the menu scrolls (eight rows at a larger text size).
+  Left as one menu: moving Word breaks or Sounds by ear elsewhere is the user's call.
+- **Checked what hadn't been.** Tones' Read's weight for a cell never asked, in a browser: with every other cell 10 of
+  10 right, the empty one of 17 was 17.6% of 6,000 picks, a right one 5.2% each. aq2.py (the Quiz's ways in and out)
+  dated from before Step by step and no longer opened the word's dialog; it switches to Just the answer first, and
+  passes.
+
+**tools/debug_serve.py** (new): app.js is a module, so a headless probe couldn't call its functions. This serves the
+repo on :8770 with one line added to app.js as it's served (`window.__eval`, a direct eval in the module's scope);
+dbg.py in the shots folder runs an expression through it. Nothing of it is in the app.
+

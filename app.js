@@ -5201,7 +5201,35 @@ function sayVariants(card, syls) {
 }
 // Word breaks' wrong answers: a break moved one letter left or right. Not one whose every piece is a word too
 // (ตา|กลม against ตาก|ลม), which would be a second right answer.
-function breakVariants(words) {
+// The harder ones (2026-12-19: a break moved by a letter leaves a piece no syllable could be, "ค · นเข้าออก", and can be
+// ruled out without knowing a word) break at syllables' edges only: two words run together, a word of two syllables
+// cut in two, or a break moved a syllable along. Those are `hard`, and are dealt first (alphaQuizOptions).
+function breakVariants(words, cards = []) {
+  const known0 = vocabIndex();
+  const units = [], ends = new Set(); // the line's syllables, and after which of them a word ends
+  words.forEach((w, i) => {
+    const syls = cards[i] ? syllableReading(w, cards[i].translit) : null;
+    const whole = syls?.length > 1 && syls.every((x, j) => x.len > 0 && x.start === (j ? syls[j - 1].start + syls[j - 1].len : 0)) && syls[syls.length - 1].start + syls[syls.length - 1].len === w.length;
+    units.push(...(whole ? syls.map((x) => w.slice(x.start, x.start + x.len)) : [w]));
+    ends.add(units.length);
+  });
+  ends.delete(units.length);
+  const hard = new Set();
+  const offer = (set) => {
+    const v = [];
+    let from = 0;
+    for (let i = 1; i <= units.length; i += 1) if (i === units.length || set.has(i)) { v.push(units.slice(from, i).join('')); from = i; }
+    if (v.length > 1 && v.length <= 5 && !v.every((x) => known0.has(x)) && v.join('|') !== words.join('|')) hard.add(v.join('|'));
+  };
+  const free = [...Array(units.length).keys()].slice(1).filter((i) => !ends.has(i));
+  for (const b of ends) {
+    offer(new Set([...ends].filter((x) => x !== b))); // two words run together
+    for (const f of free) if (Math.abs(f - b) <= 2) offer(new Set([...ends].filter((x) => x !== b).concat(f))); // a break moved
+  }
+  for (const f of free) offer(new Set([...ends, f])); // a word cut in two
+  return [...[...hard].map((s) => ({ s, hard: true })), ...breakLetterVariants(words).filter((x) => !hard.has(x)).map((s) => ({ s, hard: false }))];
+}
+function breakLetterVariants(words) {
   const cluster = /[\u0e01-\u0e2e\u0e30\u0e32\u0e33\u0e40-\u0e44][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]*|./gu;
   const known = vocabIndex();
   const out = new Set();
@@ -5223,10 +5251,15 @@ function breakVariants(words) {
 const AQ_EAR = { onset: [['g', 'kh'], ['t', 'th'], ['p', 'ph'], ['j', 'ch'], ['d', 't'], ['b', 'p'], ['n', 'ng']],
   vowel: [['ʉ', 'u'], ['ʉʉ', 'uu'], ['əə', 'ee'], ['əə', 'oo'], ['ɛɛ', 'ee'], ['ɛ', 'e'], ['ɔɔ', 'oo'], ['ɔ', 'o'], ['ʉa', 'ua'], ['ʉa', 'ia']],
   final: [['k', 't'], ['t', 'p'], ['k', 'p'], ['n', 'ng'], ['n', 'm'], ['m', 'ng']] };
-function aqEarPairs(cards) {
+// Both words of a pair are ones met often (in AQ_EAR_COMMON topics or more): a rare one beside a common one gave the
+// answer away once seen (นม milk against งม "to grope for underwater"), and isn't worth learning here (2026-12-19).
+// A contrast left with under three pairs that way keeps its three best.
+const AQ_EAR_COMMON = 4;
+function aqEarPairs(words) {
   const at = new Map(); // "tone|onset|vowel|final" -> its first (most used) word
+  const uses = new Map(words.map((w) => [w.card, w.n]));
   const parsed = [];
-  for (const c of cards) {
+  for (const { card: c } of words) {
     const m = /^([^aeiouɛɔəʉ]*)([aeiouɛɔəʉ]+)([^aeiouɛɔəʉ]*)$/.exec(c.translit.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
     if (!m) continue;
     const w = { c, tone: toneOfTranslit(c.translit), on: m[1], v: m[2], fin: m[3] };
@@ -5241,13 +5274,19 @@ function aqEarPairs(cards) {
     for (const [x, y] of AQ_EAR.vowel) if (w.v === x) pair(`${x} / ${y}`, w, w.on, y, w.fin);
     for (const [x, y] of AQ_EAR.final) if (w.fin === x) pair(`-${x} / -${y}`, w, w.on, w.v, y);
   }
-  return out;
+  const least = (p) => Math.min(uses.get(p[1]), uses.get(p[2]));
+  const byKey = new Map();
+  for (const p of out) byKey.set(p[0], [...(byKey.get(p[0]) || []), p]);
+  return [...byKey.values()].flatMap((list) => {
+    list.sort((a, b) => least(b) - least(a));
+    return list.filter((p, i) => i < 3 || least(p) >= AQ_EAR_COMMON);
+  });
 }
 const aqEarWhy = (key) => (/^(.) \/ \1\1$/.test(key) ? 'Only the vowel’s length differs.'
   : ['g / kh', 't / th', 'p / ph', 'j / ch'].includes(key) ? `${key.split(' / ')[1]} has a puff of air, and ${key.split(' / ')[0]} has none.`
   : ['d / t', 'b / p'].includes(key) ? `${key[0]} is voiced. ${key.slice(-1)} isn’t, and has no puff of air.`
   : key === 'n / ng' ? 'ng is the end of “sing”, said at the start.'
-  : key.startsWith('-') ? (/[ktp]/.test(key) ? 'The last sound is cut short: hear where the mouth closes.' : 'Only the last sound differs.')
+  : key.startsWith('-') ? (/[ktp]/.test(key) ? 'Hear where the mouth closes at the end.' : 'Only the last sound differs.')
   : key.includes('ʉ') ? 'ʉ is said with the lips spread, not rounded.' : key.includes('ə') ? 'əə is the vowel of “her”, with the lips relaxed.' : 'The mouth is wider open for the first of the two.');
 
 // The drills' words, by what each asks (a vowel, a last letter, a kind of pair), worked out once: a reading each.
@@ -5268,12 +5307,12 @@ function alphaQuizPools() {
     best.set(card.thai, { card, n: deckIds.length });
   }
   const consonant = /[ก-ฮ]/;
-  for (const { card } of [...best.values()].sort((x, y) => y.n - x.n)) {
+  for (const { card, n } of [...best.values()].sort((x, y) => y.n - x.n)) {
     const syls = syllableReading(card.thai, card.translit);
     if (!syls?.length || syls.some((s) => s.special || s.ruu || s.ri || s.rr)) continue;
     const base = { card, say: cardSay(card) };
     const one = syls.length === 1 ? syls[0] : null;
-    if (one) ones.push(card);
+    if (one) ones.push({ card, n });
     const wrong = sayVariants(card, syls);
     if (wrong.length >= 3 && card.translit.length <= 14) put('say', String(syls.length), { ...base, answer: card.translit, wrong, saidAs: syls.map((x) => x.said).join(' ') }, 150);
     const last = syls[syls.length - 1];
@@ -5326,7 +5365,7 @@ function alphaQuizPools() {
     if (words.some((w) => usageOf(cardKey(d.cards.find((c) => c.thai === w) || { thai: w, english: '' })).length)) continue;
     seen.add(thai);
     const cards = words.map((w) => d.cards.find((c) => c.thai === w));
-    const wrong = breakVariants(words);
+    const wrong = breakVariants(words, cards);
     if (wrong.length >= 3) put('breaks', String(words.length), { card: { thai, translit: cards.every(Boolean) ? cards.map((c) => c.translit).join(' ') : '', english: line.en }, say: thai, line: true, answer: words.join('|'), wrong }, 200);
   }
   alphaQuizPool = { decks: state.decks, by };
@@ -5354,7 +5393,7 @@ function alphaQuizOptions(q) {
     const first = shuffled(q.wrong.filter((x) => x.first)).slice(0, 2), others = shuffled(q.wrong.filter((x) => !first.includes(x)));
     return shuffled([q.answer, ...[...first, ...others].slice(0, 3).map((x) => x.tl)]);
   }
-  if (q.drill === 'breaks') return shuffled([q.answer, ...shuffled(q.wrong).slice(0, 3)]);
+  if (q.drill === 'breaks') return shuffled([q.answer, ...[...shuffled(q.wrong.filter((x) => x.hard)), ...shuffled(q.wrong.filter((x) => !x.hard))].slice(0, 3).map((x) => x.s)]); // at syllables' edges first
   const fill = (out, more) => { for (const o of more) if (out.length < 4 && !out.includes(o)) out.push(o); return shuffled(out); };
   if (q.drill === 'final') {
     const letter = alphaCards.find((c) => c.thai === q.key);
@@ -5614,7 +5653,7 @@ function answerAlpha(n) {
   const quiz = state.alphaQuiz;
   const q = quiz?.q;
   const step = quiz?.steps[quiz.step];
-  if (q?.drill === 'ear' && quiz.picked !== null && q.options[n]) { speak(cardSay(q.options[n])); return; } // answered: to compare the two
+  if (q?.drill === 'ear' && quiz.picked !== null && q.options[n]) { clearTimeout(alphaQuizTimer); speak(cardSay(q.options[n])); return; } // answered: to compare the two, the next word waiting for ›
   if (!q || quiz.picked !== null || quiz.stepPicked != null || step.options[n] == null) return;
   if (step.options[n] !== step.answer) quiz.slipped = true;
   if (!step.last) { // a step: what it was, then the next (longer after a miss), as Read's
@@ -14814,6 +14853,7 @@ function topicMenu(open, label, rows) {
   const bottom = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : window.innerHeight;
   const across = Math.min(menu.offsetParent.clientWidth - 2 * b.offsetLeft, 420);
   Object.assign(menu.style, { top: `${b.offsetTop + b.offsetHeight + 6}px`, left: `${b.offsetLeft}px`, width: `${Math.max(b.offsetWidth, 300, across)}px`, maxHeight: `${Math.max(200, bottom - b.getBoundingClientRect().bottom - 18)}px` });
+  menu.querySelector('[aria-checked="true"]')?.scrollIntoView({ block: 'nearest' }); // eight drills scroll at a larger text size (2026-12-19)
   if (!TOUCH_SCREEN) menu.querySelector('[aria-checked="true"]')?.focus();
 }
 
