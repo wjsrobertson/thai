@@ -107,6 +107,17 @@ for (let i = 0; i < good.length; i++) {
   check("future: a key renamed in a version this one hasn't got, found by its description", !!fut.store.items['สามี::husband##th-en']);
   check('future: a card this version lacks, kept under its key', !!fut.store.items['ฟ้าผ่า::lightning (a card from 2027)##th-en']);
   check("future: another device's days kept apart", !!fut.store.dailyOthers?.['d-future01']);
+  // The Alphabet's Quiz (2026-12-19): its answers are counters two deep in a day (aq.final.ร), in no section of their own.
+  const aq = load({}, texts['v2-2026-12-19-alphabet-quiz.json']).store;
+  const aqDay = (st, day) => Backup.combinedDaily(st)[day]?.aq;
+  check('quiz: a day\'s answers kept, by drill and what was asked', aqDay(aq, '2026-12-18')?.final?.['ร'] === 5 && aqDay(aq, '2026-12-18').final['รok'] === 3 && aqDay(aq, '2026-12-19')?.ear?.['t / th'] === 4);
+  const aqFile = JSON.parse(texts['v2-2026-12-19-alphabet-quiz.json']);
+  const later = JSON.parse(JSON.stringify(aqFile));
+  Object.assign(later.sections.days.byDevice['d-quiz0001']['2026-12-19'].aq, { final: { 'ร': 6, 'รok': 5 }, ear: { 't / th': 3, 'p / ph': 2 } });
+  const aqBoth = load(aq, JSON.stringify(later)).store;
+  check('quiz: the same device\'s later file raises a count, never lowers one, and adds a new one',
+    aqDay(aqBoth, '2026-12-19').final['ร'] === 6 && aqDay(aqBoth, '2026-12-19').ear['t / th'] === 4 && aqDay(aqBoth, '2026-12-19').ear['p / ph'] === 2 && aqDay(aqBoth, '2026-12-19').breaks['3ok'] === 5);
+  check('quiz: its answers come back out of an export', JSON.stringify(Backup.exportFrom(aq, ctx).sections.days.byDevice['d-quiz0001']) === JSON.stringify(aqFile.sections.days.byDevice['d-quiz0001']));
   const ty = load({}, texts['v2-2026-12-09-typing.json']).store;
   check('typing: its keys, stages and rounds kept', ty.typing?.keys?.['ฉ']?.n === 6 && ty.typing.stages.top5.done > 0 && ty.typing.rounds.length === 3);
   const tyLater = { typing: { keys: { 'ฉ': { n: 9, ok: 7, r: 0.8, at: Date.parse('2026-12-10T00:00:00Z') } }, stages: { top10: { done: Date.parse('2026-12-10T00:00:00Z'), best: 0.92, rounds: 2, at: Date.parse('2026-12-10T00:00:00Z') } }, rounds: [{ at: Date.parse('2026-12-10T00:00:00Z'), stage: 'top10', cpm: 40, acc: 0.92, words: 10 }] } };

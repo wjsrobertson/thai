@@ -112,5 +112,8 @@ mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings ar
   A new request of that kind gets a check there too.
 - **Screenshots and UI tests:** headless Chromium scripts in ~/snap/chromium/common/learnthai-shots-out
   (built from `read_one.py`). Chromium can only read files under ~/snap/chromium/common.
+  Probes worth keeping are in `tools/probes/` (2026-12-19; `_head.py` is their shared start), their profiles and
+  screenshots still under ~/snap/chromium/common. `tools/debug_serve.py` serves the app on :8770 with a way into
+  app.js's module scope, so a probe can call its functions (`tools/probes/app_eval.py '<expression>'`).
   If the snap won't start ("transient scope could not be started"), run its binary directly:
   `/snap/chromium/current/usr/lib/chromium-browser/chrome --no-sandbox --headless=new …`.

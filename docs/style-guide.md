@@ -83,7 +83,8 @@ The phone page, top to bottom, at 390 × 664:
 | Letter row (Alphabet: Write's letter) | 134–186 | 52 | as Cards' direction row |
 | A list's buttons (Alphabet: Letters; as Words') | 134–178 | 44 | a list's own are two rows |
 | The letter tapped (Alphabet: Letters, `.alpha-panel`) | ends at the tab bar | about 125–225 by its words, at most half the screen | fixed; over the grid's foot, which makes room for it |
-| The Alphabet's Quiz: its line, card and answers | 134–156, 168–438, 450–590 | 22, the room left, 140 | Tones' Read's frame under the topic button; the answers end 18 over the tab bar |
+| The Alphabet's Quiz: Step by step \| Just the answer, its line, card and answers | 134–186, 198–224, 236–438, 450–590 | 52, 26, the room left, 140 | Tones' Read's frame under the topic button; the answers end 18 over the tab bar. The same on all eight drills: a drill with no steps (Whole words, Word breaks, Sounds by ear) keeps the switch's row, empty (`visibility`), and Sounds by ear's waveform (Listen's `.tl-wave`) fills the card where the word would be. Its word's box asks for 48 at least, not Read's 62, so the page fits 664 at the largest text. Kept by check_layout.py |
+| Progress: the Alphabet's Quiz tiles (`.pg-chapters.pg-quizzes`) | under the Alphabet panel's key, 16 down | 52 at least, by their lines (up to three) | Grammar's chapter tiles, two to a row on a phone; no tint, since the key above them is the cards' |
 | Second switch (Cards' mode; Write's Trace / From memory) | 198–250 | 52 | 12 gaps |
 | The card or the pad | 262–515 | the room left | grows (`sizeCards`, `sizeWritePad`) |
 | ‹ ›; Recognition's answers; Recall's grades | 533–589 | 56 | in the middle of the room under the card: 18 above, 18 below, so the card is one shape in every mode |

@@ -426,6 +426,28 @@ def checks(ws, size):
       u['textH'] < 1.5 * u['line'] and u['btnH'] >= 44 and near(u['l'], 12) and near(u['r'], 12) and near(u['gap'], 12),
       f"text {u['textH']:.0f} tall, button {u['btnH']:.0f}, {u['l']:.0f} / {u['r']:.0f} in, {u['gap']:.0f} over the bar")
 
+    # ---- The Alphabet's Quiz (2026-12-19) ----
+    # Not a request of the user's to line something up: nothing here covered the Quiz, and they asked for that to be
+    # put right. Read's frame: the card and the answers where they are on every drill, before and after an answer;
+    # the answers 18 over the tab bar; the page as tall as the screen, no more.
+    open_page(ws, 'alphabet', alphaPage='quiz', alphaQuiz='vowel', alphaQuizSteps=False)
+    tabs = R(ws, '.tabs')
+    first = None
+    for n, name in enumerate(['Vowels', 'Short or long', 'Vowels before a final', 'Final sounds', 'Unwritten vowels', 'Whole words', 'Word breaks', 'Sounds by ear']):
+        if n:
+            tap(ws, '#deck-button', wait=0.5)
+            tap(ws, '#grammar-menu .alpha-set-item', n, wait=1.0)
+        card, ans = R(ws, '#aq-q'), R(ws, '#aq-answers')
+        first = first or (card, ans)
+        over = js(ws, 'document.documentElement.scrollHeight - innerHeight')
+        C(f"Alphabet Quiz ({name}): the card and answers where Vowels' are, the answers 18 over the tab bar, nothing under it",
+          same(card, first[0]) and same(ans, first[1]) and near(tabs['t'] - ans['b'], 18) and over <= 0,
+          f"card {fmt(card)}, answers {fmt(ans)}, {tabs['t'] - ans['b']:.0f} over the bar, page {over} too tall")
+        tap(ws, '#aq-answers .learn-pill', 0, wait=0.4)
+        C(f'Alphabet Quiz ({name}): answering moves neither', same(R(ws, '#aq-q'), card) and same(R(ws, '#aq-answers'), ans), f"card {fmt(R(ws, '#aq-q'))}, answers {fmt(R(ws, '#aq-answers'))}")
+        if n == 0:
+            snap('alphabet-quiz')
+
     errs = json.loads(js(ws, 'JSON.stringify(window.__errs || [])'))
     C('No script errors', not errs, '; '.join(errs)[:200])
     C('No sideways scroll', js(ws, 'document.documentElement.scrollWidth') <= W, f"{js(ws, 'document.documentElement.scrollWidth')} wide")

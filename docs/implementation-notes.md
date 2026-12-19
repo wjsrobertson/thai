@@ -1655,6 +1655,9 @@ user asked:
   Dictionary, Time and Settings, Settings last (10-22; More had Time and Settings from 10-21, Home on
   the bar; Vocabulary from 11-14; Phrases and Stories tabs, Dictionary and Time in More, 11-22;
   Alphabet into More and Vocabulary onto the bar, 11-27).
+- **The Alphabet's Quiz** (12-19; not a request to line something up: nothing covered the Quiz, and the user asked
+  for that to be remedied): on each of the eight drills the card and the answers where Vowels' are, the answers 18
+  over the tab bar, the page no taller than the screen, and answering moves neither.
 - And no script errors, no sideways scroll.
 A new request of the kind gets a check here.
 
@@ -13531,4 +13534,27 @@ dbg.py in the shots folder runs an expression through it. Nothing of it is in th
 Thai Script topic", which also dropped the 396 ordinary words Thai Script uses as examples (ไป, ไม่, คน, กิน) from all
 eight drills. Now: every topic the card is in, stories aside, is Thai Script's. Checked through debug_serve: those four
 are back, กม, กง and เอ still out.
+
+### What still bugged me, remedied (2026-12-19)
+
+The user, to a second list of what bugged me: "remedy the things that are bugging you".
+
+- **The probes are in the repo:** `tools/probes/` (the screenshots folder isn't under git; the story builder was
+  lost that way). `_head.py` is the start they share (it was the top of grammar_probe.py, out there): headless
+  Chromium at a size, theme and text size. `quiz_layout.py` (all eight drills: where things are, what's cut, N
+  questions to read), `quiz_ways.py` (the word's dialog and each way out, Learn's links, the keys),
+  `quiz_steps.py`, `quiz_switch.py` (the switch keeps the word), `quiz_later_ways.py` (the three later drills: the
+  menu, what's said and when), `quiz_progress.py` (Progress's tiles), `app_eval.py` (an expression in app.js's scope,
+  through `tools/debug_serve.py`). Profiles and screenshots still go under ~/snap/chromium/common.
+- **check_layout.py checks the Quiz** (What lines up, above): 18 checks a phone size. Run by themselves, the rest
+  stubbed out: 72 of 72 at 390×664, 763, 844 and 430×932, 18 of 18 at 390×664 at the largest text. The whole run
+  is still only for when the user asks.
+- **The other three themes** (charcoal, night, black; dark, light and e-ink were done): quiz_layout.py on all eight
+  drills at 390×664, nothing over, cut or moved, and the screenshots looked at.
+- **A golden backup with quiz answers:** `v2-2026-12-19-alphabet-quiz.json` (written by hand through `exportFrom`,
+  as `--write-current` exports the first golden file's store, which has none), and three checks in backup_check.mjs:
+  a day's answers kept by drill and what was asked; the same device's later file raises a count, never lowers one,
+  and adds a new one; they come back out of an export. No change to backup.js was needed.
+- **The style guide:** the Quiz's row re-measured with the Step by step row (134–186, 198–224, 236–438, 450–590 at
+  390×664), the row kept empty on the later drills, the waveform, and a row for Progress's tiles.
 

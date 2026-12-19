@@ -1,0 +1,90 @@
+{
+ "format": "learnthai-backup",
+ "schema": 2,
+ "readable_by": 2,
+ "app": "1.0.771",
+ "exported": "2026-12-19T12:00:00.000Z",
+ "device": {
+  "id": "d-quiz0001",
+  "name": "Phone"
+ },
+ "about": "A Learn Thai backup: Settings → App → Backup → Load from a file. Sections are independent, each with its own version; a reader keeps the ones it does not understand.",
+ "sections": {
+  "progress": {
+   "v": 1
+  },
+  "known": {
+   "v": 1
+  },
+  "knownSince": {
+   "v": 1
+  },
+  "lists": {
+   "v": 1
+  },
+  "letters": {
+   "v": 1
+  },
+  "days": {
+   "v": 1,
+   "byDevice": {
+    "d-quiz0001": {
+     "2026-12-18": {
+      "n": 14,
+      "aq": {
+       "final": {
+        "ร": 5,
+        "รok": 3,
+        "ส": 2
+       },
+       "hidden": {
+        "a": 4,
+        "aok": 4,
+        "none": 3,
+        "noneok": 1
+       }
+      }
+     },
+     "2026-12-19": {
+      "n": 9,
+      "aq": {
+       "final": {
+        "ร": 2,
+        "รok": 2
+       },
+       "say": {
+        "2": 6,
+        "2ok": 4
+       },
+       "breaks": {
+        "3": 6,
+        "3ok": 5
+       },
+       "ear": {
+        "t / th": 4,
+        "t / thok": 2,
+        "-k / -t": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "stories": {
+   "v": 1
+  },
+  "choices": {
+   "v": 1
+  },
+  "settings": {
+   "v": 1
+  },
+  "typing": {
+   "v": 1
+  },
+  "cards": {
+   "v": 1,
+   "cards": {}
+  }
+ }
+}
