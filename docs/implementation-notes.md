@@ -13330,3 +13330,13 @@ probed headless (the user: "no need for any headless tests").
   last line to How it went, which stays; Gap and Type right go on; Build right goes on after its line,
   Build wrong stays. No script errors. Not probed: a word's dialog opened during the pause (the guard
   is in the timer), and an iPhone.
+
+### Tones' Read: the answers in a new order each word (2026-12-19)
+
+The user, of Step by step's five tones: "can you randomise the order of the tone answer buttons - the order
+can help users a bit too much as it matches the ton grid. same for the mid/high/low". The tones (Step by
+step's and Which tone's) and Step by step's classes are shuffled when a word's steps are made (`toneSteps`,
+`nextToneQuestion`), so they stay put through that word's redraws. Everything answers by its place in
+`step.options`, the keys 1–5 too, so nothing else changed. Left in order: Live | Dead, short | Dead, long,
+and Listen's tones, where the answer is heard and the order gives nothing away. Not probed headless: a
+syntax check and a read of what uses the options' order.

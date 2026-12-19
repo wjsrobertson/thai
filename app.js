@@ -5796,16 +5796,20 @@ function pickToneSet(quiz) {
 }
 
 // Step by step's steps for a word, from the rules' reading of it (toneBreakdown).
+// Read's tones and classes are dealt afresh for each word (2026-12-19, the user: "randomise the order of the
+// tone answer buttons - the order can help users a bit too much as it matches the ton grid. same for the
+// mid/high/low"): in the chart's order, a button's place was the chart's row or column. Live | Dead keeps its
+// order, as Listen's tones do: there the answer is heard, not read off the chart.
 const TONE_STEP_ENDS = [['live', 'Live'], ['deadShort', 'Dead, short'], ['deadLong', 'Dead, long']];
 function toneSteps(q) {
   const s = toneBreakdown(q.card.thai, q.card.translit)?.[0];
-  if (!s) return [{ ask: 'Which tone is it?', options: TONE_ORDER, answer: q.tone, kind: 'tone' }];
+  if (!s) return [{ ask: 'Which tone is it?', options: shuffled(TONE_ORDER), answer: q.tone, kind: 'tone' }];
   const cls = `${cap(CLASS_NAMES[s.cls])} class${s.clsWhy ? ` (${s.clsWhy})` : ''}`;
   return [
     { ask: 'Which class is its first consonant?', // "first": the user, 2026-12-14, of a word of three consonants, "does that mean which class is the first consonant?"
-      options: CHART_CLASSES, answer: s.cls, kind: 'cls', fact: cls },
+      options: shuffled(CHART_CLASSES), answer: s.cls, kind: 'cls', fact: cls },
     ...(s.mark ? [] : [{ ask: 'Live or dead?', options: TONE_STEP_ENDS.map(([id]) => id), answer: s.column, kind: 'end', fact: TONE_STEP_ENDS.find(([id]) => id === s.column)[1].toLowerCase() }]),
-    { ask: s.mark ? `With ◌${s.mark} (${MARK_NAMES[s.mark]}), which tone?` : 'So which tone?', mark: s.mark, options: TONE_ORDER, answer: s.tone, kind: 'tone' },
+    { ask: s.mark ? `With ◌${s.mark} (${MARK_NAMES[s.mark]}), which tone?` : 'So which tone?', mark: s.mark, options: shuffled(TONE_ORDER), answer: s.tone, kind: 'tone' },
   ];
 }
 
@@ -5831,7 +5835,7 @@ function nextToneQuestion() {
   els.tlPlay.classList.remove('pairing');
   const q = back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : mode === 'word' ? pickToneSet(quiz) : mode === 'same' ? pickTonePair(quiz) : pickToneWord(quiz);
   const steps = !q ? [] : mode === 'steps' ? toneSteps(q)
-    : [{ options: mode === 'word' ? shuffled(q.set) : mode === 'same' ? ['same', 'different'] : TONE_ORDER, kind: mode }];
+    : [{ options: mode === 'word' ? shuffled(q.set) : mode === 'same' ? ['same', 'different'] : page === 'read' ? shuffled(TONE_ORDER) : TONE_ORDER, kind: mode }];
   Object.assign(quiz, { q, steps, step: 0, stepPicked: null, slipped: false, picked: null, wasRight: false, last: q?.card.thai || null });
   if (q) quiz.heard = [...quiz.heard.slice(-1), q.tone];
   renderToneQuiz();
