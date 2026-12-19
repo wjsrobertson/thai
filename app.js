@@ -11357,7 +11357,7 @@ function practiseStory(kind, d) {
 function beginLine(run) {
   const d = storyById(run.ids[run.idx]);
   const line = d.passage[run.lines[run.pos]];
-  Object.assign(run, { picked: null, done: false, ok: null, typed: '', typedA: null, placed: [], marks: null, msg: '', tries: 0 });
+  Object.assign(run, { picked: null, done: false, ok: null, typed: '', typedA: null, placed: [], marks: null, msg: '', tries: 0, hold: false });
   if (run.kind === 'listen') {
     run.q = { meaning: meaningOptions(run, d, line), gap: gapQuestion(run, d, line) };
   } else {
@@ -11484,8 +11484,38 @@ function playPracticeLine(btn = null) {
   const slow = run.kind === 'listen' && getPreferences().listenSlow;
   stopAudio();
   btn?.classList.add('playing');
-  speakAndWait(text, 'th', slow ? Math.max(0.5, getSettings().thaiSpeed * SLOWER) / getSettings().thaiSpeed : 1)
+  return speakAndWait(text, 'th', slow ? Math.max(0.5, getSettings().thaiSpeed * SLOWER) / getSettings().thaiSpeed : 1)
     .finally(() => btn?.classList.remove('playing'));
+}
+
+// Answered right, the next line after Cards' pause, as Cards, Tones and Time's Quiz go on (2026-12-19, the
+// user, of Listen's Meaning: "can we auto-forward here on correct answer? same for build. like cards").
+// Listen says nothing on a right answer, so the pause starts at once; Build says the line built, so it
+// starts when that's been said (`after`). A typed answer that needed tidying has a note to read: the
+// longer pause, as Flashcards' Type gives it. A miss waits for Next line, its line being said again.
+// A press in the card meanwhile (a word of the line, the speaker, Slower), or P, holds it there
+// (holdPracticeNext), as Tones' does; so does anything that moves the run (practiceLine, practiceStory)
+// and a dialog or another page in front of it.
+let practiceNextTimer = 0;
+function practiceAutoNext(run, { after = null, ms = getSettings().learnPauseMs } = {}) {
+  clearTimeout(practiceNextTimer);
+  const [idx, pos] = [run.idx, run.pos];
+  const here = () => state.storyPractice === run && run.idx === idx && run.pos === pos && run.done && !run.ended && !run.hold;
+  Promise.resolve(after).catch(() => {}).then(() => {
+    if (!here()) return;
+    clearTimeout(practiceNextTimer);
+    practiceNextTimer = setTimeout(() => {
+      if (!here() || state.view !== 'reading' || state.kind !== 'stories' || storyPage() !== run.kind || wordPop || document.querySelector('dialog[open]')) return;
+      practiceNext();
+    }, ms);
+  });
+}
+
+function holdPracticeNext() {
+  const run = state.storyPractice;
+  if (!run?.done) return;
+  run.hold = true;
+  clearTimeout(practiceNextTimer);
 }
 
 // A line answered: its first try kept, and the day's count (Progress).
@@ -11529,6 +11559,7 @@ const LINE_STATE = ['q', 'picked', 'done', 'ok', 'typed', 'placed', 'marks', 'ms
 function practiceLine(i) {
   const run = state.storyPractice;
   if (!run || i < 0 || i >= run.lines.length || (i === run.pos && !run.ended)) return;
+  clearTimeout(practiceNextTimer);
   stopAudio();
   if (!run.ended) run.saved[run.pos] = Object.fromEntries(LINE_STATE.map((k) => [k, run[k]]));
   run.ended = false;
@@ -11541,6 +11572,7 @@ function practiceLine(i) {
 function practiceNext() {
   const run = state.storyPractice;
   if (!run) return;
+  clearTimeout(practiceNextTimer);
   stopAudio();
   if (run.pos + 1 < run.lines.length) {
     practiceLine(run.pos + 1);
@@ -11559,6 +11591,7 @@ function practiceNext() {
 function practiceStory(step) {
   const run = state.storyPractice;
   if (!run?.ids.length) return;
+  clearTimeout(practiceNextTimer);
   stopAudio();
   // A story opened on its own (practiseStory) goes back to the page's stories after it.
   if (run.ids.length === 1 && step > 0) {
@@ -11867,6 +11900,7 @@ function listenCard(run, d) {
       }
       renderStoryPractice();
       if (!run.ok) playPracticeLine(); // as a picked answer: again only after a miss (2026-12-02)
+      else practiceAutoNext(run, run.typedA?.note ? { ms: getSettings().wrongPauseMs } : {});
     };
     go.addEventListener('click', check);
     input.addEventListener('keydown', (e) => {
@@ -11904,6 +11938,7 @@ function listenPick(i) {
   // Again, now with its words in front of you: only after a miss (2026-12-02, the user: "when I select
   // the right answer it should not play the sound again").
   if (!ok) playPracticeLine();
+  else practiceAutoNext(run);
 }
 
 function buildCard(run, d) {
@@ -11984,7 +12019,8 @@ function buildCheck() {
     run.marks = null;
     practiceAnswered(run, run.ok ?? true);
     renderStoryPractice();
-    playPracticeLine();
+    // On after it's said, first time or fixed: by then what was out of place has been put right.
+    practiceAutoNext(run, { after: playPracticeLine() });
     return;
   }
   run.ok = false;
@@ -12036,8 +12072,10 @@ function handleStoryPracticeKey(e) {
   if (storyPage() === 'read' || !run || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.tagName === 'INPUT') return;
   const key = e.key.toLowerCase();
-  if (key === 'p') playPracticeLine(els.storyPractice.querySelector('.sp-play'));
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') practiceLine(run.ended ? (e.key === 'ArrowLeft' ? run.lines.length - 1 : -1) : run.pos + (e.key === 'ArrowLeft' ? -1 : 1));
+  if (key === 'p') {
+    holdPracticeNext();
+    playPracticeLine(els.storyPractice.querySelector('.sp-play'));
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') practiceLine(run.ended ? (e.key === 'ArrowLeft' ? run.lines.length - 1 : -1) : run.pos + (e.key === 'ArrowLeft' ? -1 : 1));
   else if (/^[1-4]$/.test(key) && run.kind === 'listen' && !run.done && getPreferences().listenMode !== 'type') listenPick(+key - 1);
   else if (key === 'enter') {
     e.preventDefault();
@@ -20430,6 +20468,7 @@ function bindEvents() {
   // A press in the card or on an answer, once answered, holds the move to the next word (answerTone).
   const holdToneNext = () => { if (state.toneQuiz?.picked != null) clearTimeout(toneStepTimer); };
   [els.tlPlay.closest('.tl-q'), els.tlAnswers].forEach((el) => el.addEventListener('pointerdown', holdToneNext));
+  els.storyPractice.addEventListener('pointerdown', (e) => { if (e.target.closest('.sp-card')) holdPracticeNext(); }); // practiceAutoNext
   els.tlNext.append(nextChev());
   els.tlNext.addEventListener('click', () => nextToneQuestion());
   // The Alphabet: Learn | Letters | Cards | Write, and the grid's class colours.

@@ -13298,3 +13298,26 @@ rule in styles.css and More's filter for it. `devFeatures` left `DEFAULT_SETTING
 left there, unread, so a backup still carries it to an older version. Update now runs Install, Updates,
 Speak. Headless (settings_nodev_probe.py, 390 × 664, a store with `devFeatures: true`): no switch, the
 stored value kept, no script errors.
+
+### Listen and Build go on by themselves (2026-12-19)
+
+The user, of Listen's Meaning answered right: "can we auto-forward here on correct answer? same for build.
+like cards". `practiceAutoNext` (app.js): after a right answer the next line comes (or How it went, after
+the last) once Settings → Flashcards' pause for a right answer has passed (`learnPauseMs`), as Cards, Tones
+and Time's Quiz go on. No setting of its own.
+
+- **Listen** (Meaning, Gap, Type): the pause starts at the answer, nothing being said on a right one. A typed
+  answer that needed tidying shows its note, so it gets the longer pause (`wrongPauseMs`), as Flashcards'
+  Type does. A miss waits for Next line, as before: its line is said again and is there to read.
+- **Build**: the pause starts when the built line has been said. It goes on after a line fixed too, not
+  only one built first time: by then what was out of place has been put right.
+- **Held** by a press in the card once answered (a word of the line, the speaker, Slower) or P
+  (`holdPracticeNext`, `run.hold`), as Tones' is; then Next line goes on. Dropped by anything that moves
+  the run (the bar, ‹ ›, a swipe, Next line itself), and it doesn't fire with a dialog open or another
+  page in front.
+- Next line stays on the card through the pause, for going on sooner.
+- Headless (practice_autonext_probe.py, 390 × 664, muted): Meaning right goes on between 1 and 2 s; wrong
+  is still there after 5 s; a press on the speaker holds it; ← during the pause and no jump after; the
+  last line to How it went, which stays; Gap and Type right go on; Build right goes on after its line,
+  Build wrong stays. No script errors. Not probed: a word's dialog opened during the pause (the guard
+  is in the timer), and an iPhone.
