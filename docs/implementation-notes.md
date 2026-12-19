@@ -12928,6 +12928,10 @@ yet". They said yes to a Learn page, after the panel and the lists.
   text has a clip already, so name whole words there: a bare ปล has none.
   A line on the unwritten ɔɔ ends it (the same day; the user asked what it was): บ before ริ (บริษัท, บริการ), and -ɔɔn before a last
   ร (พร, ละคร).
+- **The fifteen blends** (2026-12-19; the user asked why กล้วย has no vowel between ก and ล, then "add the list of blends to
+  Alphabet Learn"), in No vowel written after ปลา's line: ก ข ค ต ป ผ พ, then ร or ล, or ว after ก ข ค (ต only ร, ผ only ล), and
+  a word for each pair (กระดาษ กลม กว้าง ขรุขระ ขลุ่ย ขวา ครับ คลอง ควัน ตรง ประตู ปลา ผลัก พระ เพลง), all topics' cards with clips.
+  The letters are named singly in the text, a bare pair having no clip. Not said: the loans that split anyway (กรณี, ปริญญา).
 - **A ร that isn't said** (2026-12-19; the user asked why จริงด้วย has no r, then "add the silent ร to Alphabet Learn"), a part of
   its own after No vowel written: a real cluster sounds both (ประตู); in a few words the ร is only written (จริง, สร้าง, เศร้า,
   เสร็จ), and ทร at the start of a few is s (ทราบ, ทราย). All six are topics' cards with clips. Headless (le.py, 390 × 664).

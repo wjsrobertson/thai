@@ -4973,6 +4973,7 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   เรา: 'we', เสีย: 'broken', เรือ: 'boat', เกาะ: 'island', โต๊ะ: 'table', เธอ: 'you', ที่: 'at', อีก: 'again', เข้า: 'enter', ข้าว: 'rice', กา: 'crow', ขา: 'leg', วัน: 'day', คืน: 'night', เตะ: 'kick',
   เป็น: 'to be', แกะ: 'sheep', แข็ง: 'hard', ล็อก: 'lock', เดิน: 'walk', เคย: 'used to', ตัว: 'body', พวก: 'group', สวย: 'beautiful', ขวด: 'bottle', คน: 'person', ผม: 'I (a man)', รถ: 'car',
   สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack', บริษัท: 'company', บริการ: 'service', พร: 'blessing', ละคร: 'TV drama',
+  กระดาษ: 'paper', กลม: 'round', กว้าง: 'wide', ขรุขระ: 'bumpy', ขลุ่ย: 'flute', ขวา: 'right', ครับ: 'polite word (a man)', คลอง: 'canal', ควัน: 'smoke', ตรง: 'straight', ประตู: 'door', ปลา: 'fish', ผลัก: 'push', พระ: 'monk', เพลง: 'song',
   จริง: 'true', สร้าง: 'build', เศร้า: 'sad', เสร็จ: 'finished', ทราบ: 'know (formal)', ทราย: 'sand',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
@@ -5054,6 +5055,10 @@ function renderAlphaLearn() {
       text('With no vowel anywhere in the word, work from the end. The last two letters pair up with an o, and the one left in front takes an a: ถนน is ถะ, then นน.'),
       words('ถนน', 'ขนม'),
       text('Two letters said together at the start have no a between them: ปลา. Nor does a silent ห: หมา.'),
+      // Which pairs (2026-12-19: the user asked why กล้วย has no vowel between ก and ล, then for the list here). The
+      // letters singly, a word a pair: a bare กว has no clip to play on a tap.
+      text('Only fifteen pairs are said together. The first letter is ก, ข, ค, ต, ป, ผ or พ. The second is ร or ล, or ว after ก, ข and ค; ต takes only ร, and ผ only ล. Any other pair splits, and the first letter takes the a.'),
+      words('กระดาษ', 'กลม', 'กว้าง', 'ขรุขระ', 'ขลุ่ย', 'ขวา', 'ครับ', 'คลอง', 'ควัน', 'ตรง', 'ประตู', 'ปลา', 'ผลัก', 'พระ', 'เพลง'),
       // บริษัท's ɔɔ (2026-12-18: the user asked what it was, and for a short line on it).
       text('In a few words from Pali and Sanskrit the unwritten vowel is a long ɔɔ instead: บ before ริ is said บอ, and a consonant with a last ร after it ends in -ɔɔn.'),
       words('บริษัท', 'บริการ', 'พร', 'ละคร'),
