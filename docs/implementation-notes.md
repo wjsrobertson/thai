@@ -13340,3 +13340,14 @@ step's and Which tone's) and Step by step's classes are shuffled when a word's s
 `step.options`, the keys 1–5 too, so nothing else changed. Left in order: Live | Dead, short | Dead, long,
 and Listen's tones, where the answer is heard and the order gives nothing away. Not probed headless: a
 syntax check and a read of what uses the options' order.
+
+### Vocabulary: what the page is for (2026-12-19)
+
+The user: "the vocab seciton needs a one or two sentence description on the page - it is not as intuative as
+other sections for users". Under the heading row ("You know 18 words", ＋ Add list), above the panels:
+"Go through a list and say which words you know. The app counts them, and finds phrases and stories made
+of words you know." (`#vocab-intro`, in index.html; `.vocab-phrase-help`'s muted 15 px, as the phrase and
+story lists' help). Always there, not only on an empty page. A help paragraph at the page's foot went on
+2026-11-22; this is a new one, at the top. Headless (vocab_intro_probe.py, 390 × 664, a fresh store):
+three lines at the usual text size, five at the largest, edge to edge with the heading, nothing wider than
+the screen.
