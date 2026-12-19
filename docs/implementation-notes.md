@@ -13431,3 +13431,13 @@ should stay the same".
 - With the row, the card at 390 × 664 is 206 tall (270 without it) and the word about 59 px.
 - Headless (aq3.py: every drill's steps at 390 × 664 at the usual and the largest text, 390 × 844 Light,
   1280 × 800; aq4.py: the switch before a step, after one, at the last, once answered, and a reload).
+
+### Tones' Read: a rule never asked comes first (2026-12-19)
+
+The user, with Progress's grid showing low class, dead, short as "·" after 93 answers: "Has the app never given
+me a short/low option to test? Are there less of these in the corpus?". Not fewer: 161 such words, 51 of them
+among Read's (each tone's 120 most used), the third largest cell. It was chance. A cell not yet met had a
+weight of 1.5 against 1 to 4 for the others, about one fresh word in thirty, and nearly half the questions
+were misses coming back, so 93 answers could well leave one of 17 cells out. `pickReadWord` now gives a cell
+with no answers in the 4 weeks the worst cell's weight (4); one with 1 to 3 keeps 1.5. Checked in Node
+(scratch): the cells' sizes; not probed headless.

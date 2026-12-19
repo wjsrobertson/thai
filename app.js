@@ -6058,7 +6058,9 @@ function pickReadWord(quiz) {
   if (!ids.length) return null;
   if (ids.length > 2) ids = ids.filter((id) => id !== quiz.lastRule);
   const { n, ok } = toneRules();
-  const id = weighted(ids, (r) => (r === 'other' ? 0.5 : (n[r] || 0) >= 4 ? 1 + 3 * (1 - (ok[r] || 0) / n[r]) : 1.5));
+  // A cell never asked in the 4 weeks comes as often as the worst (4; 1.5 till 2026-12-19, when the user's chart had low
+  // class, dead, short still empty after some 60 words: with misses coming back, about one fresh word in thirty was its).
+  const id = weighted(ids, (r) => (r === 'other' ? 0.5 : !n[r] ? 4 : n[r] >= 4 ? 1 + 3 * (1 - (ok[r] || 0) / n[r]) : 1.5));
   quiz.lastRule = id;
   const pool = by[id].filter((c) => c.thai !== quiz.last);
   return toneWordQ((pool.length ? pool : by[id])[Math.floor(Math.random() * (pool.length || by[id].length))], id === 'other' ? null : id);
