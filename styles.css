@@ -1838,7 +1838,9 @@ body { display: flex; flex-direction: column; }
 /* With Text size, as the topic picker's rows (.deck-row-name, .deck-row-desc) are (2026-12-07, the
    user: "very small text relative to the rest of the app"); it was fixed at 17 and 14. */
 .alpha-set-text b { font-size: calc(17px * var(--fs, 1)); }
-.alpha-set-text span { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+/* line-height: a row whose line has Thai in it (the Quiz's "วัน, พวก") was 4 px taller than the rest, and the eight
+   rows no longer fitted a 664 screen (2026-12-19). */
+.alpha-set-text span { color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.3; }
 .alpha-set-check { color: var(--accent); font-weight: 700; visibility: hidden; }
 .alpha-set-item[aria-checked="true"] b { color: var(--accent); }
 .alpha-set-item[aria-checked="true"] .alpha-set-check { visibility: visible; }
@@ -2954,6 +2956,12 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .tl-answers.tl-word .learn-pill.dimmed { opacity: .6; pointer-events: auto; }
 /* The Alphabet's Quiz's answers (2026-12-19): a sound, Short | Long, or what's between two letters, in the size of
    Step by step's classes; a vowel's are a word answer's two lines (.tl-opt-th, .tl-opt-en). */
+/* A transliteration, and a line split into words: one line each, in a button half the screen wide. */
+.tl-answers.aq-say .learn-pill { font-size: min(calc(17px * var(--fs, 1)), 19px); white-space: nowrap; }
+.tl-answers.aq-breaks .learn-pill b { font-size: min(calc(19px * var(--fs, 1)), 21px); font-weight: 400; line-height: 1.5; white-space: nowrap; }
+/* Step by step at the largest text on a 664 screen was 14 px taller than the page: the word's least height is 48 here
+   (62 is for Read's tone curve), and no more than that is ever asked for. */
+#alpha-quiz .tl-q .tl-th { min-height: 48px; font-size: 20px; } /* 20: its size before it's fitted (fitToneWord), which at Read's 40 held the card open */
 .tl-answers.aq-plain .learn-pill { font-size: min(calc(20px * var(--fs, 1)), 24px); }
 .tl-answers.aq-letter .learn-pill b { font-size: min(calc(30px * var(--fs, 1)), 34px); font-weight: 400; line-height: 1.3; } /* Step by step: one of the word's letters */
 /* A vowel's sound has no accent to leave room for (.tl-opt-en's 1.5): at the largest text its two lines were 2 px over the button. */

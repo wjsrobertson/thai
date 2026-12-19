@@ -13441,3 +13441,48 @@ weight of 1.5 against 1 to 4 for the others, about one fresh word in thirty, and
 were misses coming back, so 93 answers could well leave one of 17 cells out. `pickReadWord` now gives a cell
 with no answers in the 4 weeks the worst cell's weight (4); one with 1 to 3 keeps 1.5. Checked in Node
 (scratch): the cells' sizes; not probed headless.
+
+### The Alphabet's Quiz: Whole words, Word breaks, Sounds by ear (2026-12-19)
+
+The user, asked which quizzes the app was missing, of the three offered (speaking was a fourth: "parked since we can't
+do it reliably", not to be offered again): "1-3 sound good - please add them in the appropriate places and tell me
+where you put them". All three are drills of the Alphabet's Quiz (`ALPHA_QUIZZES`, the topic button's menu, now eight
+rows), since each is about reading or hearing the script and the frame, the counts and the menu were there. Stories
+were weighed for Word breaks and left: a story's Listen and Build work on one story, and this draws from all of them.
+
+- **Whole words** (`say`): a word of one to three syllables, which of four transliterations. The wrong ones are the
+  right one with a slip (`sayVariants`): first the slips the spelling invites (the last letter said as it starts a
+  syllable: รถ "rót" as "róth", อาหาร with -r; an unwritten a left out or said o; คน as "khan"; a blend said apart),
+  then a vowel's length or the first consonant's puff of air. Up to two of the first kind, the rest of the second. Tone
+  marks are kept on every option: the tone is Tones' Read's job. Words whose transliteration is over 14 letters are left
+  out (a button is half a phone wide); an option still too wide is set smaller, down to 11 px (`renderAlphaQuiz`).
+  Counted by the word's syllables (1, 2, 3).
+- **Word breaks** (`breaks`): a story's line of three or four words and at most ten letters, written unbroken; which
+  of four ways of splitting it. Multiple choice, not taps between letters: the gaps would be far under 44 px. The
+  wrong ones move one break one letter (`breakVariants`), never to a split whose pieces are all words too (ตา|กลม,
+  ตาก|ลม), and never starting a word with ะ, า or ำ. Once answered the line is shown with its breaks, its words'
+  transliterations and the story's English; it has no dialog (it isn't a card), and the speaker says the line.
+  Counted by the number of words.
+- **Sounds by ear** (`ear`): a word is said and not shown (the waveform, as Tones' Listen); which of two words. The
+  pairs are found, not listed (`aqEarPairs`): words of one syllable with one tone whose transliterations differ by one
+  sound: long/short, g/kh, t/th, p/ph, j/ch, d/t, b/p, n/ng, the vowels in `AQ_EAR.vowel`, the finals. Either word of
+  the pair is the one said. It's said as it's asked (not on arriving from another tab: `arrivingQuiet`), P or the
+  waveform says it again, and once answered a tap on either answer says that word, to compare. Counted by the
+  contrast ("t / th"), so the weakest contrast comes most. Only pairs with both words recorded, where the voice is the
+  recordings.
+
+None has steps: `AQ_NO_STEPS` hides the Step by step row (its room kept, so the card doesn't move between drills).
+Their counts are in the day log's `aq` beside the others' (no new store part; backup_check passes). Thai Script's own
+cards (a vowel's name, "the -m final class"), which its stories carry too, are now left out of every drill's pool:
+they'd come up as a pair to tell by ear. Learn links: How Thai is written → word breaks; The final sounds → whole
+words, sounds by ear.
+
+Fixed with it, from the Step by step probe (aq3.py): at the largest text on 390×664 the page was 14 px taller than the
+screen. The word's box asked for 62 px and a 40 px font before it was fitted; in the Alphabet's quiz it's 48 and 20
+(`#alpha-quiz .tl-q .tl-th`). Unwritten vowels' answered line was cut ("Nothing between them, not a short a · 3 of 10
+right"): the four names are shorter. The menu's rows with Thai in their second line were 4 px taller, and eight rows
+no longer fitted 664: `.alpha-set-text span` has a line-height.
+
+Checked headless (aq5.py layout and samples at 390×664 text 0 and 2, 390×844 eink, 430×763, 1280×800: nothing over,
+cut or moved; aq6.py: the menu fits, what's said and when, the word's dialog closing to the quiz by Escape, ✕ and the
+backdrop, the keys, a reload keeps the drill).

@@ -92,6 +92,7 @@ const els = {
   aqModes: document.getElementById('aq-modes'),
   aqScore: document.getElementById('aq-score'),
   aqPlay: document.getElementById('aq-play'),
+  aqWave: document.getElementById('aq-wave'),
   aqTh: document.getElementById('aq-th'),
   aqTr: document.getElementById('aq-tr'),
   aqEn: document.getElementById('aq-en'),
@@ -5030,7 +5031,7 @@ function renderAlphaLearn() {
       text('It’s written in syllables. Each has a consonant, and its vowel is written around that consonant.'),
       text('A vowel can’t stand alone. Where a syllable starts with a vowel sound, the silent letter อ holds the consonant’s place: อีก. That’s why the vowels here are shown on อ.'),
       text('A consonant’s name is its sound and a word that has it: ก is กอ ไก่, ไก่ being a chicken. People use the names to spell aloud, as two letters can share a sound.'),
-      lessonRow(cards('consonants', 'consonants'), write('consonants', 'consonants')),
+      lessonRow(cards('consonants', 'consonants'), write('consonants', 'consonants'), quiz('word breaks', 'breaks')),
     ]],
     ['classes', 'The three classes', [
       text('Every consonant is mid, high or low class. The class isn’t how the letter sounds. It helps decide the syllable’s tone: กา has a mid-class letter and a mid tone, ขา a high-class one and a rising tone.'),
@@ -5097,7 +5098,7 @@ function renderAlphaLearn() {
       sub('-n, which ร, ล and ญ become too'), words('กิน', 'อาหาร', 'บุญ'),
       sub('-m and -ng'), words('ชาม', 'ลิง'),
       sub('-i and -o, the glides ย and ว'), words('ยาย', 'ขาว'),
-      lessonRow(quiz('final sounds', 'final')),
+      lessonRow(quiz('final sounds', 'final'), quiz('whole words', 'say'), quiz('sounds by ear', 'ear')),
     ]],
   ], 'alphabet');
 }
@@ -5124,6 +5125,9 @@ function goAlphaPage(page) {
 //   closed  one with a final: which vowel, the eight that change shape (VOWEL_CHANGES) asked twice as often.
 //   final   a word's last letter: which sound it ends in, its own sound at the start among the answers (ส: -s).
 //   hidden  two consonants in a row: nothing between them (a blend, a silent ห or ร), a short a, a short o, or ɔɔ.
+//   say     a word of one to three syllables: which of four transliterations, the wrong ones a slip each (sayVariants).
+//   breaks  a story's line of three or four words, written unbroken: which of four ways of splitting it.
+//   ear     a word is said and not shown: which of two that differ by one sound and have one tone (aqEarPairs).
 // The words are the topics' own, the most used first, read by spell.js as the word dialog reads them, so nothing is
 // written out by hand. What's missed is asked more (the day's log, aq, by drill: a vowel, a last letter, a kind of pair),
 // and a miss comes back three questions on. Not said till answered: its sound would give the answer away.
@@ -5133,7 +5137,12 @@ const ALPHA_QUIZZES = [
   ['closed', 'Vowels before a final', 'The shapes that change: วัน, พวก, เดิน, คน'],
   ['final', 'Final sounds', 'A word’s last letter: how is it said? รถ, อาหาร'],
   ['hidden', 'Unwritten vowels', 'Two consonants in a row: a, o, or nothing?'],
+  // Three more (2026-12-19, the user's "1-3 sound good", of the quizzes the app didn't have), with no steps:
+  ['say', 'Whole words', 'A word: which of four is how it’s said?'],
+  ['breaks', 'Word breaks', 'A line with no spaces: where do its words end?'],
+  ['ear', 'Sounds by ear', 'A word is said: which of two that sound alike?'],
 ];
+const AQ_NO_STEPS = new Set(['say', 'breaks', 'ear']); // their row of Step by step | Just the answer is kept, empty, so nothing moves
 const alphaQuizNow = () => (ALPHA_QUIZZES.some(([id]) => id === getPreferences().alphaQuiz) ? getPreferences().alphaQuiz : ALPHA_QUIZZES[0][0]);
 const onAlphaQuiz = () => state.view === 'alphabet' && alphaPageNow() === 'quiz';
 const AQ_EACH = 40; // a vowel's, a letter's or a kind's most used words in play
@@ -5150,24 +5159,110 @@ const AQ_NEAR = {
   อือ: ['อึ', 'อี', 'เอือ'], อึ: ['อือ', 'อิ', 'อุ'], อิ: ['อี', 'อึ', 'เอะ'], อี: ['อิ', 'อือ', 'เอีย'], อุ: ['อู', 'โอะ', 'อึ'], อู: ['อุ', 'อัว', 'โอ'],
   เอีย: ['อี', 'เอือ', 'เอ'], เอือ: ['อือ', 'เอีย', 'เออ'], เอา: ['อา', 'เอาะ', 'เอ'], ไอ: ['ใอ', 'เอ', 'แอ'], ใอ: ['ไอ', 'เอ', 'โอ'], อำ: ['อา', 'อะ', 'อัว'],
 };
-const AQ_HIDDEN = { none: ['Nothing', 'Nothing between them'], a: ['a', 'A short a'], o: ['o', 'A short o'], aw: ['ɔɔ', 'A long ɔɔ'] }; // an answer's button, and the line once answered
+const AQ_HIDDEN = { none: ['Nothing', 'Nothing'], a: ['a', 'Short a'], o: ['o', 'Short o'], aw: ['ɔɔ', 'Long ɔɔ'] }; // (shorter 2026-12-19: "✗ Nothing between them, not a short a · 3 of 10 right" was cut) // an answer's button, and the line once answered
 const AQ_HIDDEN_SHARE = { a: 3, o: 2, blend: 3, lead: 1.5, silent: 1, aw: 0.7 }; // how often each kind of pair, before what's missed
 // A vowel's sound, from its card in the Alphabet's Vowels ("aa — long …").
 const aqVowelSound = (name) => alphaSets.vowels?.cards.find((c) => c.thai === name)?.english.split(' — ')[0] || '';
 const aqChange = (name) => VOWEL_CHANGES.find(([alone]) => alone === name) || null;
 
+// Whole words' wrong answers: the word's transliteration with one slip, the ones the spelling invites first (a last
+// letter said as it starts a syllable: ร as -r, ส as -s; an unwritten a left out, or said o; an o said a; a blend
+// said apart), then a vowel's length or a first consonant's puff of air. The tone marks stay: the tone is Tones' job.
+const AQ_ONSET_SWAP = { th: 't', t: 'th', kh: 'g', g: 'kh', ph: 'p', p: 'ph', ch: 'j', j: 'ch', d: 't', b: 'p' };
+function sayVariants(card, syls) {
+  const parts = card.translit.normalize('NFD').split('-');
+  if (parts.length !== syls.length) return [];
+  const split = (x) => /^([^aeiouɛɔəʉ]*)((?:[aeiouɛɔəʉ][\u0300-\u036f]*)+)(.*)$/.exec(x);
+  const first = [], rest = [];
+  const add = (list, i, x) => { if (x && x !== parts[i]) list.push(parts.map((y, j) => (j === i ? x : y)).join('-').replace(/-?\u0000-?/, '').normalize('NFC')); };
+  parts.forEach((part, i) => {
+    const m = split(part);
+    const syl = syls[i];
+    if (!m) return;
+    const [, on, nuc, fin] = m;
+    const bare = nuc.replace(/[\u0300-\u036f]/g, '');
+    const mark = nuc.match(/[\u0300-\u036f]/)?.[0] || '';
+    // The last letter, said as it starts a syllable.
+    const letter = syl.final?.letter && !syl.final.inVowel ? alphaCards.find((c) => c.thai === syl.final.letter) : null;
+    const own = letter ? letterFacts(letter).sound : '';
+    if (fin && /^[a-z]{1,2}$/.test(own) && own !== fin && !'yw'.includes(own)) add(first, i, on + nuc + own);
+    if (syl.hiddenA && parts[i + 1]) { // สบาย: sbaai, sò-baai
+      first.push(parts.map((y, j) => (j === i ? on : y)).join('-').replace(`${on}-`, on).normalize('NFC'));
+      add(first, i, on + nuc.replace('a', 'o') + fin);
+    } else if (syl.hidden && bare === 'o') add(first, i, on + nuc.replace('o', 'a') + fin); // คน: khan
+    if (syl.onset.letters.length === 2 && AQ_BLENDS.has(syl.onset.letters) && on.length > 1) add(first, i, `${on.slice(0, -1)}à-${on.slice(-1)}${nuc}${fin}`); // ปลา: pà-laa
+    if (bare.length === 2 && bare[0] === bare[1]) add(rest, i, on + bare[0] + mark + fin);
+    else if (bare.length === 1) add(rest, i, on + bare + mark + bare + fin);
+    const swap = Object.keys(AQ_ONSET_SWAP).sort((x, y) => y.length - x.length).find((k) => on.startsWith(k));
+    if (swap) add(rest, i, AQ_ONSET_SWAP[swap] + on.slice(swap.length) + nuc + fin);
+  });
+  const right = card.translit.normalize('NFC');
+  return [...new Set([...first, ...rest])].filter((x) => x !== right).map((x, n) => ({ tl: x, first: n < first.length }));
+}
+// Word breaks' wrong answers: a break moved one letter left or right. Not one whose every piece is a word too
+// (ตา|กลม against ตาก|ลม), which would be a second right answer.
+function breakVariants(words) {
+  const cluster = /[\u0e01-\u0e2e\u0e30\u0e32\u0e33\u0e40-\u0e44][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]*|./gu;
+  const known = vocabIndex();
+  const out = new Set();
+  for (let i = 0; i < words.length - 1; i += 1) {
+    const a = words[i].match(cluster), b = words[i + 1].match(cluster);
+    const moved = [];
+    if (a.length > 1) moved.push([a.slice(0, -1).join(''), a[a.length - 1] + words[i + 1]]);
+    if (b.length > 1) moved.push([words[i] + b[0], b.slice(1).join('')]);
+    for (const [x, y] of moved) {
+      if (/^[\u0e30\u0e32\u0e33]/.test(y)) continue; // a word can't start with ะ, า or ำ: too easy to rule out
+      const v = [...words.slice(0, i), x, y, ...words.slice(i + 2)];
+      if (!v.every((w) => known.has(w))) out.add(v.join('|'));
+    }
+  }
+  return [...out];
+}
+// Sounds by ear's pairs: two words of one syllable and one tone whose transliterations differ by one sound: a vowel's
+// length, a first consonant, a vowel, a last consonant. [key (the two sounds: "t / th"), card, card], the most used first.
+const AQ_EAR = { onset: [['g', 'kh'], ['t', 'th'], ['p', 'ph'], ['j', 'ch'], ['d', 't'], ['b', 'p'], ['n', 'ng']],
+  vowel: [['ʉ', 'u'], ['ʉʉ', 'uu'], ['əə', 'ee'], ['əə', 'oo'], ['ɛɛ', 'ee'], ['ɛ', 'e'], ['ɔɔ', 'oo'], ['ɔ', 'o'], ['ʉa', 'ua'], ['ʉa', 'ia']],
+  final: [['k', 't'], ['t', 'p'], ['k', 'p'], ['n', 'ng'], ['n', 'm'], ['m', 'ng']] };
+function aqEarPairs(cards) {
+  const at = new Map(); // "tone|onset|vowel|final" -> its first (most used) word
+  const parsed = [];
+  for (const c of cards) {
+    const m = /^([^aeiouɛɔəʉ]*)([aeiouɛɔəʉ]+)([^aeiouɛɔəʉ]*)$/.exec(c.translit.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+    if (!m) continue;
+    const w = { c, tone: toneOfTranslit(c.translit), on: m[1], v: m[2], fin: m[3] };
+    const k = [w.tone, w.on, w.v, w.fin].join('|');
+    if (!at.has(k)) { at.set(k, c); parsed.push(w); }
+  }
+  const out = [];
+  const pair = (key, w, on, v, fin) => { const o = at.get([w.tone, on, v, fin].join('|')); if (o && o.thai !== w.c.thai) out.push([key, w.c, o]); };
+  for (const w of parsed) {
+    if (/^(.)\1$/.test(w.v)) pair(`${w.v[0]} / ${w.v}`, w, w.on, w.v[0], w.fin); // long against short, once
+    for (const [x, y] of AQ_EAR.onset) if (w.on === x) pair(`${x} / ${y}`, w, y, w.v, w.fin);
+    for (const [x, y] of AQ_EAR.vowel) if (w.v === x) pair(`${x} / ${y}`, w, w.on, y, w.fin);
+    for (const [x, y] of AQ_EAR.final) if (w.fin === x) pair(`-${x} / -${y}`, w, w.on, w.v, y);
+  }
+  return out;
+}
+const aqEarWhy = (key) => (/^(.) \/ \1\1$/.test(key) ? 'Only the vowel’s length differs.'
+  : ['g / kh', 't / th', 'p / ph', 'j / ch'].includes(key) ? `${key.split(' / ')[1]} has a puff of air, and ${key.split(' / ')[0]} has none.`
+  : ['d / t', 'b / p'].includes(key) ? `${key[0]} is voiced. ${key.slice(-1)} isn’t, and has no puff of air.`
+  : key === 'n / ng' ? 'ng is the end of “sing”, said at the start.'
+  : key.startsWith('-') ? (/[ktp]/.test(key) ? 'The last sound is cut short: hear where the mouth closes.' : 'Only the last sound differs.')
+  : key.includes('ʉ') ? 'ʉ is said with the lips spread, not rounded.' : key.includes('ə') ? 'əə is the vowel of “her”, with the lips relaxed.' : 'The mouth is wider open for the first of the two.');
+
 // The drills' words, by what each asks (a vowel, a last letter, a kind of pair), worked out once: a reading each.
 let alphaQuizPool = null;
 function alphaQuizPools() {
   if (alphaQuizPool?.decks === state.decks) return alphaQuizPool.by;
-  const by = { vowel: {}, length: {}, closed: {}, final: {}, hidden: {} };
-  const put = (drill, key, q) => { const list = (by[drill][key] ||= []); if (list.length < AQ_EACH) list.push({ drill, key, ...q }); };
+  const by = { vowel: {}, length: {}, closed: {}, final: {}, hidden: {}, say: {}, breaks: {}, ear: {} };
+  const put = (drill, key, q, most = AQ_EACH) => { const list = (by[drill][key] ||= []); if (list.length < most) list.push({ drill, key, ...q }); };
+  const ones = []; // the words of one syllable, for Sounds by ear's pairs
   const scriptIds = new Set(state.decks.filter((d) => d.category === 'Thai Script').map((d) => d.id));
   const best = new Map(); // thai -> its most used card (addToneDrill's way)
   for (const { card, deckIds } of state.cardIndex.values()) {
     // Single words (no phrases) in Thai letters, of three syllables at most; no ์ (a letter not said is another lesson), ๆ or ฯ.
     if (card.alpha || !card.translit || !/^[ก-ฮะ-ฺเ-ๅ็-๋]+$/.test(card.thai) || /\s/.test(card.translit) || card.translit.split('-').length > 3) continue;
-    if (deckIds.every((id) => scriptIds.has(id))) continue; // Thai Script's spelling examples
+    if (deckIds.some((id) => scriptIds.has(id))) continue; // Thai Script's own cards (a vowel's name, "the -m final class"), which its stories have too
     if (usageOf(cardKey(card)).length) continue; // slang, rude or regional: not words to learn the rules from
     if ((best.get(card.thai)?.n || 0) >= deckIds.length) continue;
     best.set(card.thai, { card, n: deckIds.length });
@@ -5178,6 +5273,9 @@ function alphaQuizPools() {
     if (!syls?.length || syls.some((s) => s.special || s.ruu || s.ri || s.rr)) continue;
     const base = { card, say: cardSay(card) };
     const one = syls.length === 1 ? syls[0] : null;
+    if (one) ones.push(card);
+    const wrong = sayVariants(card, syls);
+    if (wrong.length >= 3 && card.translit.length <= 14) put('say', String(syls.length), { ...base, answer: card.translit, wrong, saidAs: syls.map((x) => x.said).join(' ') }, 150);
     const last = syls[syls.length - 1];
     // One syllable, its vowel written: which vowel, and short or long. Not one said another length than it's written
     // (เล่น, ได้), nor the vowel's own name.
@@ -5217,6 +5315,20 @@ function alphaQuizPools() {
     if (card.thai[at[0]] !== pair[0] || card.thai[at[1]] !== pair[1]) continue;
     put('hidden', kind, { ...base, answer: ['a', 'o', 'aw'].includes(kind) ? kind : 'none', pair, mark: at, lastR: kind === 'aw' && !!f.hidden });
   }
+  for (const [key, a, b] of aqEarPairs(ones)) put('ear', key, { card: a, other: b });
+  // Word breaks: the stories' lines of three or four words and at most ten letters (more is small in the card, beside the speaker's room), no speaker's name or spaces.
+  const seen = new Set();
+  const cluster = /[\u0e01-\u0e2e\u0e30\u0e32\u0e33\u0e40-\u0e44][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]*/gu;
+  for (const d of state.decks) for (const line of d.passage || []) {
+    const words = line.th.split('|');
+    const thai = words.join('');
+    if (words.length < 3 || words.length > 4 || seen.has(thai) || !/^[\u0E01-\u0E2E\u0E30-\u0E3A\u0E40-\u0E45\u0E47-\u0E4E]+$/.test(thai) || (thai.match(cluster) || []).length > 10) continue;
+    if (words.some((w) => usageOf(cardKey(d.cards.find((c) => c.thai === w) || { thai: w, english: '' })).length)) continue;
+    seen.add(thai);
+    const cards = words.map((w) => d.cards.find((c) => c.thai === w));
+    const wrong = breakVariants(words);
+    if (wrong.length >= 3) put('breaks', String(words.length), { card: { thai, translit: cards.every(Boolean) ? cards.map((c) => c.translit).join(' ') : '', english: line.en }, say: thai, line: true, answer: words.join('|'), wrong }, 200);
+  }
   alphaQuizPool = { decks: state.decks, by };
   return by;
 }
@@ -5234,6 +5346,12 @@ function alphaQuizRates(drill) {
 function alphaQuizOptions(q) {
   if (q.drill === 'length') return ['short', 'long'];
   if (q.drill === 'hidden') return Object.keys(AQ_HIDDEN);
+  if (q.drill === 'ear') return shuffled([q.answer, q.answer === q.card ? q.other : q.card]);
+  if (q.drill === 'say') { // two the spelling invites, if there are, then others
+    const first = shuffled(q.wrong.filter((x) => x.first)).slice(0, 2), others = shuffled(q.wrong.filter((x) => !first.includes(x)));
+    return shuffled([q.answer, ...[...first, ...others].slice(0, 3).map((x) => x.tl)]);
+  }
+  if (q.drill === 'breaks') return shuffled([q.answer, ...shuffled(q.wrong).slice(0, 3)]);
   const fill = (out, more) => { for (const o of more) if (out.length < 4 && !out.includes(o)) out.push(o); return shuffled(out); };
   if (q.drill === 'final') {
     const letter = alphaCards.find((c) => c.thai === q.key);
@@ -5243,13 +5361,16 @@ function alphaQuizOptions(q) {
   const pool = alphaQuizPools();
   return fill([q.answer], [...(AQ_NEAR[q.answer] || []), ...shuffled(Object.keys({ ...pool.vowel, ...pool.closed }))]);
 }
-const aqLabel = (q, o, line = false) => (q.drill === 'final' ? `-${o}` : q.drill === 'length' ? cap(o) : q.drill === 'hidden' ? AQ_HIDDEN[o][line ? 1 : 0] : `${o} (${aqVowelSound(o)})`);
-const aqAsk = (q) => (q.drill === 'final' ? 'How does it end?' : q.drill === 'length' ? 'Is its vowel short or long?' : q.drill === 'hidden' ? `What’s said between ${q.pair[0]} and ${q.pair[1]}?` : 'Which vowel is it?');
+const aqLabel = (q, o, line = false) => (q.drill === 'ear' ? o.thai : q.drill === 'breaks' ? o.replace(/\|/g, ' · ') : q.drill === 'say' ? o : q.drill === 'final' ? `-${o}` : q.drill === 'length' ? cap(o) : q.drill === 'hidden' ? AQ_HIDDEN[o][line ? 1 : 0] : `${o} (${aqVowelSound(o)})`);
+const aqAsk = (q) => (q.drill === 'ear' ? 'Which word did you hear?' : q.drill === 'say' ? 'How is it said?' : q.drill === 'breaks' ? 'Where do its words end?' : q.drill === 'final' ? 'How does it end?' : q.drill === 'length' ? 'Is its vowel short or long?' : q.drill === 'hidden' ? `What’s said between ${q.pair[0]} and ${q.pair[1]}?` : 'Which vowel is it?');
 // Why, once answered: the rule in a line, in Learn's words.
 function aqWhy(q) {
   const name = q.drill === 'length' || q.drill === 'vowel' || q.drill === 'closed' ? q.key : '';
   const change = q.closed ? aqChange(name) : null;
   const len = q.long ? 'long' : 'short';
+  if (q.drill === 'ear') return `${aqEarWhy(q.key)} Tap a word to hear it.`; // (the two's transliterations are on the answers)
+  if (q.drill === 'say') return q.saidAs.includes(' ') ? `In syllables: ${q.saidAs}.` : '';
+  if (q.drill === 'breaks') return `${q.answer.split('|').length} words.`;
   if (q.drill === 'final') return `${q.key} at the end is -${q.answer}. ${AQ_FINAL_WHY[q.answer]}`;
   if (q.drill === 'hidden') {
     const [a, b] = q.pair;
@@ -5292,6 +5413,7 @@ function aqText(el, text) {
 const alphaQuizStepping = () => getPreferences().alphaQuizSteps !== false; // the way in, as Read opens on it
 const AQ_YES_NO = { yes: 'Yes', no: 'No' };
 function alphaQuizSteps(q) {
+  if (AQ_NO_STEPS.has(q.drill)) return [];
   const thai = q.card.thai;
   // The word's letters to choose among: whole letters, not marks; four at most, the answer among them.
   const letters = (re, answer) => {
@@ -5364,20 +5486,23 @@ function nextAlphaQuestion() {
       const { n, ok } = alphaQuizRates(drill);
       const share = (k) => (drill === 'hidden' ? AQ_HIDDEN_SHARE[k] || 1 : (drill === 'closed' && aqChange(k) ? 2 : 1) * Math.min(1, pool[k].length / 3)); // a letter with a word or two, less often
       const key = weighted(keys, (k) => share(k) * ((n[k] || 0) >= 4 ? 1 + 3 * (1 - (ok[k] || 0) / n[k]) : 1.5)); // Read's weights (pickReadWord)
-      const list = pool[key].filter((x) => x.card.thai !== quiz.last);
+      const list = pool[key].filter((x) => x.card.thai !== quiz.last && (drill !== 'ear' || (toneHearable(x.card) && toneHearable(x.other))));
       const from = list.length ? list : pool[key];
       q = from[Math.floor(Math.random() * from.length)];
+      if (drill === 'ear') { const said = Math.random() < 0.5 ? q.card : q.other; q = { ...q, answer: said, say: cardSay(said) }; } // either of the two
       q = { ...q, options: alphaQuizOptions(q) };
     }
   }
   const steps = q ? alphaQuizAsked(q) : [];
   Object.assign(quiz, { q, steps, step: 0, stepPicked: null, slipped: false, picked: null, wasRight: false, last: q?.card.thai || null, lastKey: q?.key || null });
   renderAlphaQuiz();
+  if (q?.drill === 'ear' && !arrivingQuiet()) speak(q.say); // by ear: said as it's asked (not on arriving from another tab)
 }
 // The page: the question there was, if it's this drill's; else a new one.
 function showAlphaQuiz() {
   renderDeckButton();
   const stepping = alphaQuizStepping();
+  els.aqModes.style.visibility = AQ_NO_STEPS.has(alphaQuizNow()) ? 'hidden' : ''; // nothing to step through: its room kept
   els.aqModes.replaceChildren(...[[true, 'Step by step', 'The rule a step at a time, up to the answer'], [false, 'Just the answer', 'The question alone']].map(([on, label, title]) => {
     const b = Object.assign(clfEl('button', 'seg-btn', label), { type: 'button', title });
     b.setAttribute('role', 'radio');
@@ -5410,7 +5535,8 @@ function renderAlphaQuiz() {
   const tally = quiz.asked ? ` · ${fmtCount(quiz.right)} of ${fmtCount(quiz.asked)} right` : '';
   els.aqScore.className = `clf-count tl-score${answered ? (quiz.wasRight ? ' tl-good' : ' tl-bad') : shown == null ? ' tl-asking' : ''}`;
   els.aqNext.disabled = !answered;
-  els.aqPlay.style.visibility = q && answered ? '' : 'hidden'; // its room kept
+  const ear = q?.drill === 'ear';
+  els.aqPlay.style.visibility = q && (answered || ear) ? '' : 'hidden'; // its room kept; by ear it's there from the start
   if (!q) { // no words: the topics hidden, or not loaded
     els.aqScore.textContent = '';
     els.aqTh.replaceChildren();
@@ -5422,7 +5548,7 @@ function renderAlphaQuiz() {
   }
   const lower = (t) => t.replace(/^[A-Z](?=[a-z ])/, (m) => m.toLowerCase());
   const pickedRight = shown != null && step.options[shown] === step.answer;
-  aqText(els.aqScore, (answered ? `${quiz.wasRight ? '✓' : '✗'} ${aqLabel(q, q.answer, true)}${!pickedRight ? `, not ${lower(aqLabel(q, q.options[picked], true))}` : quiz.wasRight ? '' : ', after a slip'}` // the answer right, a step before it not
+  aqText(els.aqScore, (answered ? `${quiz.wasRight ? '✓' : '✗'} ${aqLabel(q, q.answer, true)}${q.line ? '' : !pickedRight ? `, not ${lower(aqLabel(q, q.options[picked], true))}` : quiz.wasRight ? '' : ', after a slip'}` // the answer right, a step before it not
     : shown != null ? (pickedRight ? `✓ ${cap(step.fact)}` : `✗ ${cap(step.fact)}${step.yesNo ? '' : `, not ${lower(step.label(step.options[shown], true))}`}`)
     : step.ask) + tally);
   els.aqPlay.dataset.say = q.say;
@@ -5442,34 +5568,50 @@ function renderAlphaQuiz() {
     w.tabIndex = 0;
     w.setAttribute('role', 'button');
     w.title = `Open ${q.card.thai}`;
-    w.addEventListener('click', () => showWordPop(w, q.card));
-    w.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); showWordPop(w, q.card); } });
+    w.addEventListener('click', () => showWordPop(w, ear ? q.answer : q.card));
+    w.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); showWordPop(w, ear ? q.answer : q.card); } });
   }
-  els.aqTh.replaceChildren(w);
+  // By ear, the word that was said, once answered; till then its waveform, a tap saying it again, as Tones' Listen.
+  const said = ear ? q.answer : q.card;
+  if (ear) w.replaceChildren(said.thai);
+  if (answered && q.line) { w.className = ''; w.removeAttribute('role'); w.removeAttribute('tabindex'); w.removeAttribute('title'); w.replaceChildren(aqLabel(q, q.answer)); } // a line: its words apart, no dialog
+  els.aqTh.replaceChildren(...(ear && !answered ? [] : [w]));
+  const wave = ear && !answered;
+  if (wave ? els.aqWave.dataset.for !== `${quiz.seq}` : els.aqWave.childElementCount) els.aqWave.replaceChildren(...(wave ? [listenButton(q.say)] : []));
+  els.aqWave.dataset.for = wave ? `${quiz.seq}` : '';
+  els.aqWave.hidden = !wave;
   fitToneWord(els.aqTh);
-  els.aqTr.textContent = answered ? q.card.translit : '';
-  els.aqEn.textContent = answered ? q.card.english : '';
+  els.aqTr.textContent = answered ? said.translit : '';
+  els.aqEn.textContent = answered ? said.english : '';
   const under = answered ? aqWhy(q) : found.length ? `${cap(found.map((x) => x.under || x.fact).join('; '))}.` : '';
   els.aqWhy.replaceChildren(...(under ? [aqText(clfEl('span', ''), under)] : [])); // one child: the line is a flex box, to centre it
   const locked = shown != null;
   const vowels = ['vowel', 'closed'].includes(step.kind);
-  els.aqAnswers.className = `learn-pills tl-answers aq-${vowels ? 'vowel' : step.thai ? 'letter' : 'plain'}${locked ? ' locked' : ''}`;
+  els.aqAnswers.className = `learn-pills tl-answers aq-${vowels ? 'vowel' : ear ? 'ear tl-word' : step.kind === 'say' ? 'say' : step.kind === 'breaks' ? 'breaks' : step.thai ? 'letter' : 'plain'}${locked ? ' locked' : ''}`;
   els.aqAnswers.replaceChildren(...step.options.map((o, n) => {
     const b = clfEl('button', 'learn-pill');
     b.type = 'button';
     if (vowels) b.append(clfThai('span', 'tl-opt-th', o), clfEl('span', 'tl-opt-en', aqVowelSound(o)));
+    else if (ear) b.append(clfThai('span', 'tl-opt-th', o.thai), clfEl('span', 'tl-opt-en', locked ? `${o.translit} · ${o.english}` : o.english)); // Listen's Which word's
+    else if (step.kind === 'breaks') b.append(clfThai('b', '', step.label(o)));
     else b.append(step.thai ? clfThai('b', '', step.label(o)) : clfEl('b', '', step.label(o)));
-    b.title = `${step.label(o, true)} (${n + 1})`;
+    b.title = ear && locked ? `Hear ${o.thai} (${n + 1})` : `${ear ? o.english : step.label(o, true)} (${n + 1})`;
     if (locked) b.classList.add(o === step.answer ? 'correct' : n === shown ? 'wrong' : 'dimmed');
     b.addEventListener('click', () => answerAlpha(n));
     return b;
   }));
+  // A transliteration or a split line is one line: smaller, if that's what it takes to fit its button.
+  if (['say', 'breaks'].includes(step.kind)) for (const b of els.aqAnswers.children) {
+    const t = b.firstElementChild;
+    for (let px = parseFloat(getComputedStyle(t).fontSize); px > 11 && b.scrollWidth > b.clientWidth; px -= 0.5) t.style.fontSize = `${px}px`;
+  }
 }
 
 function answerAlpha(n) {
   const quiz = state.alphaQuiz;
   const q = quiz?.q;
   const step = quiz?.steps[quiz.step];
+  if (q?.drill === 'ear' && quiz.picked !== null && q.options[n]) { speak(cardSay(q.options[n])); return; } // answered: to compare the two
   if (!q || quiz.picked !== null || quiz.stepPicked != null || step.options[n] == null) return;
   if (step.options[n] !== step.answer) quiz.slipped = true;
   if (!step.last) { // a step: what it was, then the next (longer after a miss), as Read's
@@ -5512,7 +5654,7 @@ function handleAlphaQuizKey(e) {
   const key = e.key.toLowerCase();
   const answered = quiz.picked !== null;
   if (/^[1-4]$/.test(key)) answerAlpha(+key - 1);
-  else if (key === 'p' && answered) speak(quiz.q.say);
+  else if (key === 'p' && (answered || quiz.q.drill === 'ear')) speak(quiz.q.say);
   else if (answered && (key === 'arrowright' || ((key === 'enter' || key === ' ') && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button'))) {
     e.preventDefault();
     nextAlphaQuestion();
