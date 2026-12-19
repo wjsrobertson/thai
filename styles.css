@@ -4308,6 +4308,9 @@ html.dialog-kb .modal.confirm-modal {
 .pg-tiles.pg-clfs button { font-size: calc(15px * var(--fs, 1)); } /* Classifiers' everyday 16 (2026-12-07): a word each, not a letter */
 .pg-tiles.pg-chapters button { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: auto; min-height: 52px; padding: 6px 10px; border-radius: 10px; font-size: calc(15px * var(--fs, 1)); line-height: 1.25; text-align: left; }
 .pg-tiles.pg-chapters b { font-weight: 600; }
+/* The Alphabet's Quiz's drills (2026-12-19): under the cards' key, two to a row on a phone. */
+.pg-keys + .pg-head-sub { margin-top: 16px; }
+.pg-tiles.pg-quizzes { margin-bottom: 0; }
 .pg-tiles.pg-chapters span { color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
 .pg-tiles.pg-chapters :not(.pg-s0) > span { color: var(--ink); } /* the muted grey is weak on a tint */
 /* A lighter wash and an edge in the colour (2026-12-02, the user: Young's tiles "a shitty brown/yellow",

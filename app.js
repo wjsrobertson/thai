@@ -5333,6 +5333,9 @@ function alphaQuizPools() {
   return by;
 }
 // A drill's answers over the last 4 weeks, by what was asked: { n, ok } (dayLog's aq.final: "ส" and "สok").
+// What a drill counts by, in words (Progress's "Weakest: …").
+const aqKeyName = (drill, key) => (drill === 'hidden' ? (AQ_HIDDEN[key]?.[1] || key).toLowerCase() : drill === 'say' ? plural(Number(key), 'syllable')
+  : drill === 'breaks' ? `${key} words` : drill === 'final' ? `${key} at the end` : key);
 function alphaQuizRates(drill) {
   const n = {}, ok = {};
   for (const { d } of progressDays(RATE_DAYS)) for (const [k, v] of Object.entries(d.aq?.[drill] || {})) {
@@ -18465,7 +18468,16 @@ function progressAlphabet() {
   const tint = (c) => letterStrength(c, items);
   const cons = alphaSets.consonants?.cards || [];
   const vowels = alphaSets.vowels?.cards || [];
-  if (![...cons, ...vowels].some(tint)) return null;
+  // Its Quiz (2026-12-19, the user, told Progress showed nothing of it: "ok add"): a tile a drill, how often it was
+  // right in the last 4 weeks and what it's weakest at, a tap opening that drill. No tint: the key above is the cards'.
+  const drills = ALPHA_QUIZZES.map(([id, name]) => {
+    const { n, ok } = alphaQuizRates(id);
+    const asked = Object.values(n).reduce((a, v) => a + v, 0), right = Object.values(ok).reduce((a, v) => a + v, 0);
+    const weak = Object.keys(n).filter((k) => n[k] >= 4 && (ok[k] || 0) < n[k]).sort((a, b) => (ok[a] || 0) / n[a] - (ok[b] || 0) / n[b] || n[b] - n[a])[0];
+    return { id, name, asked, right, weak: weak && Object.keys(n).length > 1 ? `${aqKeyName(id, weak)}, ${pctOf(ok[weak] || 0, n[weak])}%` : '' };
+  });
+  const quizzed = drills.reduce((a, d) => a + d.asked, 0);
+  if (![...cons, ...vowels].some(tint) && !quizzed) return null;
   const common = commonConsonants(); // counted without the 9 rare and obsolete, as Try next does (2026-12-13)
   const solidOf = (cards) => cards.filter((c) => tint(c) === 3).length;
   // One card, a line over each grid with its count (2026-12-01, the user: the vowels had "no summary
@@ -18517,7 +18529,20 @@ function progressAlphabet() {
   };
   const keys = pEl('div', 'pg-keys');
   ['Not yet', 'Learning', 'Young', 'Solid'].forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
-  p.append(sub('Consonants', common, ' common'), grid(cons, 'pg-cons'), sub('Vowels', vowels), vowelGrid(), keys);
+  const qh = pEl('h3', 'pg-sub');
+  qh.append(pEl('b', '', 'Quiz'), quizzed ? ` \u00b7 ${pctOf(drills.reduce((a, d) => a + d.right, 0), quizzed)}% right of ${fmtCount(quizzed)}, last 4 weeks` : ' \u00b7 not tried yet');
+  const openQuiz = (id) => { if (id) setPreferences({ alphaQuiz: id }); goAlphaPage('quiz'); };
+  const qg = pEl('div', 'pg-tiles pg-chapters pg-quizzes');
+  for (const d of drills) {
+    const t = pEl('button', 'pg-s0');
+    t.type = 'button';
+    t.append(pEl('b', '', d.name), pEl('span', '', d.asked ? `${pctOf(d.right, d.asked)}% right of ${fmtCount(d.asked)}` : 'Not tried yet'));
+    if (d.weak) t.append(aqText(pEl('span', ''), `Weakest: ${d.weak}`));
+    t.title = `Open ${d.name}`;
+    t.addEventListener('click', () => pgGo(() => openQuiz(d.id)));
+    qg.append(t);
+  }
+  p.append(sub('Consonants', common, ' common'), grid(cons, 'pg-cons'), sub('Vowels', vowels), vowelGrid(), keys, pgLink(qh, () => openQuiz(), 'the Alphabet’s Quiz'), qg);
   return pgFold(p, 'alphabet', { name: 'Alphabet', what: 'letters', line: `${fmtCount(solidOf(common))} of ${common.length} consonants and ${fmtCount(solidOf(vowels))} of ${vowels.length} vowels solid`,
     n: strengthCounts([...common, ...vowels], tint) });
 }

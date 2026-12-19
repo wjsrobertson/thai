@@ -13486,3 +13486,15 @@ no longer fitted 664: `.alpha-set-text span` has a line-height.
 Checked headless (aq5.py layout and samples at 390×664 text 0 and 2, 390×844 eink, 430×763, 1280×800: nothing over,
 cut or moved; aq6.py: the menu fits, what's said and when, the word's dialog closing to the quiz by Escape, ✕ and the
 backdrop, the keys, a reload keeps the drill).
+
+### Progress: the Alphabet's Quiz (2026-12-19)
+
+The user asked whether the Quiz's drills had links or stats on Progress; they had neither ("ok add"). The Alphabet
+panel (`progressAlphabet`) now ends with a Quiz part under the cards' key: a line "Quiz · 32% right of 84, last 4
+weeks" with Open (the Quiz, on the drill last used), then a tile a drill (Grammar's chapter tiles, `.pg-chapters
+.pg-quizzes`, two to a row on a phone): its share right and answers in the last 4 weeks, or "Not tried yet", and
+"Weakest: …", the thing it counts by with the lowest share of at least 4 answers (`aqKeyName` puts it in words: "ร at
+the end", "short o", "2 syllables", "t / th"). A tap opens that drill. The tiles have no tint, since the key just
+above them is the cards' strength. The panel now shows with quiz answers alone, no letter started. It reads the day
+log's `aq` (`alphaQuizRates`), so answers from before this show. Checked headless (aq7.py: 390×664 dark and e-ink at
+the largest text, 1280×800; nothing cut or wide; a tile and Open land on the Quiz at the top).
