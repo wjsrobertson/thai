@@ -13345,7 +13345,7 @@ syntax check and a read of what uses the options' order.
 
 The user: "the vocab seciton needs a one or two sentence description on the page - it is not as intuative as
 other sections for users". Under the heading row ("You know 18 words", ＋ Add list), above the panels:
-"Go through a list and say which words you know. The app counts them, and finds phrases and stories made
+"Go through lists and say which words you know ("lists", not "a list": the user's wording, the same day). The app counts them, and finds phrases and stories made
 of words you know." (`#vocab-intro`, in index.html; `.vocab-phrase-help`'s muted 15 px, as the phrase and
 story lists' help). Always there, not only on an empty page. A help paragraph at the page's foot went on
 2026-11-22; this is a new one, at the top. Headless (vocab_intro_probe.py, 390 × 664, a fresh store):
