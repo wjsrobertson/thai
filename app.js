@@ -387,6 +387,7 @@ const els = {
   menuList: document.getElementById('menu-list'),
   menuSaid: document.getElementById('menu-said'),
   setToneAutoNext: document.getElementById('setting-tone-auto-next'),
+  setStoryAutoNext: document.getElementById('setting-story-auto-next'),
   setReadStoriesLoop: document.getElementById('setting-read-stories-loop'),
   installHelp: document.getElementById('install-help'),
   installActions: document.getElementById('install-actions'),
@@ -480,6 +481,7 @@ const DEFAULT_SETTINGS = {
   readPauseSec: 1.5,              // seconds of silence between words
   readSpeakEnglish: true,         // whether to speak English after Thai
   learnPauseMs: 1500,             // Recognition: pause after a right answer before the next card
+  storyAutoNext: true,            // Stories' Listen and Build: the next line after a right answer, after learnPauseMs (Settings → Stories)
   toneAutoNext: true,             // Tones' Read and Listen: the next word after a right answer, after learnPauseMs (Settings → Tones)
   wrongPauseMs: 4000,             // Recognition: pause after a wrong one (its own setting since 2026-10-08; 3 s at first)
   testOrder: 'random',            // Test-mode card order: 'random' | 'deck' (the deck's own order)
@@ -4971,6 +4973,7 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   เรา: 'we', เสีย: 'broken', เรือ: 'boat', เกาะ: 'island', โต๊ะ: 'table', เธอ: 'you', ที่: 'at', อีก: 'again', เข้า: 'enter', ข้าว: 'rice', กา: 'crow', ขา: 'leg', วัน: 'day', คืน: 'night', เตะ: 'kick',
   เป็น: 'to be', แกะ: 'sheep', แข็ง: 'hard', ล็อก: 'lock', เดิน: 'walk', เคย: 'used to', ตัว: 'body', พวก: 'group', สวย: 'beautiful', ขวด: 'bottle', คน: 'person', ผม: 'I (a man)', รถ: 'car',
   สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack', บริษัท: 'company', บริการ: 'service', พร: 'blessing', ละคร: 'TV drama',
+  จริง: 'true', สร้าง: 'build', เศร้า: 'sad', เสร็จ: 'finished', ทราบ: 'know (formal)', ทราย: 'sand',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
 const VOWEL_CHANGES = [
@@ -5054,6 +5057,13 @@ function renderAlphaLearn() {
       // บริษัท's ɔɔ (2026-12-18: the user asked what it was, and for a short line on it).
       text('In a few words from Pali and Sanskrit the unwritten vowel is a long ɔɔ instead: บ before ริ is said บอ, and a consonant with a last ร after it ends in -ɔɔn.'),
       words('บริษัท', 'บริการ', 'พร', 'ละคร'),
+      // จริง's ร (2026-12-19: the user asked why จริงด้วย has no r, then for it here). With the other letters that
+      // are written one way and said another, there being no section for clusters.
+      sub('A ร that isn’t said'),
+      text('Two consonants said together at the start are both heard: ประตู. In a few words a ร is written after the first and not said: จริง is jing, with no r.'),
+      words('จริง', 'สร้าง', 'เศร้า', 'เสร็จ'),
+      text('In a few more, ทร at the start is said as s:'),
+      words('ทราบ', 'ทราย'),
       sub('ว, a consonant or a vowel?'),
       text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
       words('พวก', 'สวย', 'ขวด'),
@@ -6839,6 +6849,7 @@ function renderSettings() {
   renderSpeakSettings();
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
   els.setToneAutoNext.checked = s.toneAutoNext !== false;
+  els.setStoryAutoNext.checked = s.storyAutoNext !== false;
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
   renderInstall();
   renderOffline();
@@ -6965,6 +6976,7 @@ function bindSettings() {
   });
   els.setReadStoryTitles.addEventListener('change', () => setSettings({ readStoryTitles: els.setReadStoryTitles.checked }));
   els.setToneAutoNext.addEventListener('change', () => setSettings({ toneAutoNext: els.setToneAutoNext.checked }));
+  els.setStoryAutoNext.addEventListener('change', () => setSettings({ storyAutoNext: els.setStoryAutoNext.checked }));
   els.setReadStoriesLoop.addEventListener('change', () => setSettings({ readStoriesLoop: els.setReadStoriesLoop.checked }));
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
@@ -11495,10 +11507,11 @@ function playPracticeLine(btn = null) {
 // longer pause, as Flashcards' Type gives it. A miss waits for Next line, its line being said again.
 // A press in the card meanwhile (a word of the line, the speaker, Slower), or P, holds it there
 // (holdPracticeNext), as Tones' does; so does anything that moves the run (practiceLine, practiceStory)
-// and a dialog or another page in front of it.
+// and a dialog or another page in front of it. Settings → Stories → Move on after a right answer turns it off.
 let practiceNextTimer = 0;
 function practiceAutoNext(run, { after = null, ms = getSettings().learnPauseMs } = {}) {
   clearTimeout(practiceNextTimer);
+  if (getSettings().storyAutoNext === false) return; // Settings → Stories' switch (2026-12-19, the user's call), on by default
   const [idx, pos] = [run.idx, run.pos];
   const here = () => state.storyPractice === run && run.idx === idx && run.pos === pos && run.done && !run.ended && !run.hold;
   Promise.resolve(after).catch(() => {}).then(() => {

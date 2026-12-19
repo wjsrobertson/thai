@@ -12928,6 +12928,9 @@ yet". They said yes to a Learn page, after the panel and the lists.
   text has a clip already, so name whole words there: a bare ปล has none.
   A line on the unwritten ɔɔ ends it (the same day; the user asked what it was): บ before ริ (บริษัท, บริการ), and -ɔɔn before a last
   ร (พร, ละคร).
+- **A ร that isn't said** (2026-12-19; the user asked why จริงด้วย has no r, then "add the silent ร to Alphabet Learn"), a part of
+  its own after No vowel written: a real cluster sounds both (ประตู); in a few words the ร is only written (จริง, สร้าง, เศร้า,
+  เสร็จ), and ทร at the start of a few is s (ทราบ, ทราย). All six are topics' cards with clips. Headless (le.py, 390 × 664).
 - **A section ends on where it's practised:** Cards or Write on that set and part; the classes' goes to Tones' Learn. Coming back, the
   section is open where it was left.
 - Headless: learnthai-shots-out/le.py (every section, the ways out and back) at 390 × 664, 390 × 844 at the largest text and
@@ -13304,7 +13307,9 @@ stored value kept, no script errors.
 The user, of Listen's Meaning answered right: "can we auto-forward here on correct answer? same for build.
 like cards". `practiceAutoNext` (app.js): after a right answer the next line comes (or How it went, after
 the last) once Settings → Flashcards' pause for a right answer has passed (`learnPauseMs`), as Cards, Tones
-and Time's Quiz go on. No setting of its own.
+and Time's Quiz go on. A switch the same day (the user's call, offered and taken): Settings → Sections →
+Stories → Move on after a right answer (`storyAutoNext`, on by default), as Tones' has. The switch wasn't
+probed headless (the user: "no need for any headless tests").
 
 - **Listen** (Meaning, Gap, Type): the pause starts at the answer, nothing being said on a right one. A typed
   answer that needed tidying shows its note, so it gets the longer pause (`wrongPauseMs`), as Flashcards'
