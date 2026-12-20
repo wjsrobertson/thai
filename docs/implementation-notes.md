@@ -13659,3 +13659,6 @@ with the letter/symbol still clickable to open the letter dialog".
 - **Probe:** `tools/probes/letters_list.py [size] [theme] [textSize]`: rows and headings a set, nothing over the
   width or cut, the dialog and its ways out, the speaker, the bookmark, Blocks again, the choice kept, the other four
   pages without the table. Run at 390×664, 390×844 (and at the largest text), 1280×800 light: all as expected.
+- **12 under the switch** (the same day, the user: "need a little bit of top padding on the contents - it is cramped
+  up to the blocks/List buttons"): the tiles and the rows began at the switch's bottom edge, in both layouts.
+  `.alpha-layout` has 12 below as above. Measured at 390×844 and 1280×800: 12 in Blocks and List, each set.
