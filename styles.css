@@ -983,6 +983,14 @@ html.modal-open body {
   cursor: pointer;
 }
 .setting-list .setting-row select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* The name keeps clear of the value: the value's width (--value-w, app.js's fitSettingSelects), its arrow (22px)
+   and a 12px gap. A name that doesn't fit beside it wraps, as a number's does (2026-12-20, the user's report:
+   "Desired retention" ran under "90% (Recommended)"). Never narrower than its longest word. */
+.setting-list .setting-row:has(select) .setting-label {
+  max-width: calc(100% - var(--value-w, 0px) - 34px);
+  min-width: min-content;
+  padding-block: 6px;
+}
 .setting-list .setting-row select option { background: var(--panel-2); color: var(--ink); text-align: left; }
 /* A switch: the knob a white circle drawn as the background, which slides across when it's on. */
 .setting-list .setting-row input[type="checkbox"] {

@@ -13702,3 +13702,24 @@ different page open last, from Home.
   then; Cards and Write are kept, as before.
 - **Left as they are:** a panel's own heading (Alphabet, Classifiers, Grammar, Vocabulary) opens the section where
   it was left, which is what a heading says.
+
+## Settings: a dropdown's name keeps clear of its value (2026-12-20)
+
+The user's report, with a screenshot: "Desired retention" drawn under "90% (Recommended)".
+
+- **Why:** a dropdown's row is the dropdown, the whole width, with the setting's name drawn over its left and the
+  value at its right. Nothing kept the two apart. At the default text size (Larger) "Desired retention" had 3 px
+  to spare in Chromium at 390 wide; one size up (Largest) it ran 39 px under the value, as did "Phrases from your
+  words" (26 px), and Theme under its two longest options.
+- **Fixed:** `fitSettingSelects` (app.js) measures each dropdown's chosen option in the dropdown's own font and sets
+  the row's `--value-w`. The name's width is limited to the row less the value, its arrow (22 px) and a 12 px gap
+  (styles.css), so a name that doesn't fit wraps to a second line, as a number row's name already does. It runs when
+  Settings is filled in, when any dropdown changes, when the text size changes and when a font finishes loading. It
+  needs no layout, so a closed category's rows are measured too.
+- **Two Theme options are shorter**, since a value wider than the row can't be helped by wrapping the name:
+  "E-ink (black and white, for e-readers)" is "E-ink (black and white)", and "Charcoal (easiest on the eyes)" is
+  "Charcoal (restful)". Setup's Theme step shows the same names.
+- **Checked:** `python3 tools/probes/settings_selects.py [size] [theme] [text size]` chooses every option of every
+  dropdown in turn and measures the name's text against the value's left: no row collides at 390x664 (text sizes
+  1 and 2), 430x844 and 1280x800. Desired retention and Phrases from your words take two lines at Largest on a 390
+  phone, one line otherwise.

@@ -1417,7 +1417,7 @@ window.addEventListener('resize', () => {
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitAnswerWords(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) { fitToneWord(els.aqTh); fitAnswerWords(els.aqAnswers); } if (state.view === 'time') fitLessonWords(els.timeLearn); if (state.view === 'numbers') fitNumbers(); });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); fitSettingSelects(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitAnswerWords(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) { fitToneWord(els.aqTh); fitAnswerWords(els.aqAnswers); } if (state.view === 'time') fitLessonWords(els.timeLearn); if (state.view === 'numbers') fitNumbers(); });
 
 function renderCard() {
   renderReviewOnly();
@@ -7407,8 +7407,26 @@ function setView(view, { section = state.kind } = {}) {
 // (cards, wordlist, deck picker, settings) but not the app chrome.
 const TEXT_SCALES = { '-2': 0.8, '-1': 0.9, 0: 1, 1: 1.15, 2: 1.3 };
 
+// A dropdown's row in Settings draws the setting's name over the dropdown's left and its value at the right, on one
+// line. Tell the row how wide the value is (--value-w), so the name wraps when both don't fit, rather than run
+// under it (2026-12-20, the user's report: "Desired retention" under "90% (Recommended)" at the larger text sizes).
+// The width is the chosen option's, measured in the dropdown's own font; it needs no layout, so a closed category's
+// rows are measured too.
+let selectMeasure = null;
+function fitSettingSelects() {
+  selectMeasure ??= document.createElement('canvas').getContext('2d');
+  for (const sel of document.querySelectorAll('.setting-list .setting-row select')) {
+    const cs = getComputedStyle(sel);
+    selectMeasure.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = (sel.selectedOptions[0]?.textContent || '').trim();
+    sel.closest('.setting-row').style.setProperty('--value-w', `${Math.ceil(selectMeasure.measureText(text).width)}px`);
+  }
+}
+document.addEventListener('change', (e) => { if (e.target.matches?.('.setting-list .setting-row select')) fitSettingSelects(); });
+
 function applyTextSize() {
   document.documentElement.style.setProperty('--fs', TEXT_SCALES[getSettings().textSize] ?? 1);
+  fitSettingSelects();
   if (els.thai) fitCardText();
   if (els.wordlistLetterGrid) sizeLetterTiles();
 }
@@ -7670,6 +7688,7 @@ function renderSettings() {
   els.setWrongPause.value = s.wrongPauseMs / 1000;
   els.setTestOrder.value = s.testOrder;
 
+  fitSettingSelects(); // after the dropdowns have their values
 }
 
 function bindSettings() {
