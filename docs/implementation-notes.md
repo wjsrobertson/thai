@@ -13662,3 +13662,19 @@ with the letter/symbol still clickable to open the letter dialog".
 - **12 under the switch** (the same day, the user: "need a little bit of top padding on the contents - it is cramped
   up to the blocks/List buttons"): the tiles and the rows began at the switch's bottom edge, in both layouts.
   `.alpha-layout` has 12 below as above. Measured at 390×844 and 1280×800: 12 in Blocks and List, each set.
+
+## Tones' Read and Listen: a switch of kind keeps the word (2026-12-20)
+
+The user, on Read: "switching between subsections changes the word - can we make it stay the same?" Each kind had a
+quiz of its own, dealt afresh on a switch.
+
+- **`carriedToneQuestion`** (app.js, by `setToneQuizMode`): the switch hands the question on (`toneCarry`, for that
+  one render), and `nextToneQuestion` asks it in the new kind before dealing anything.
+- **A word's kinds** (Read's Step by step and Which tone, Listen's Which tone) take the word as it is; Read's finds
+  the drill's card for its chart cell.
+- **A set's kinds** (Which word, Same?) ask about a Tone Pairs set, so the word's own set is used: it is the answer
+  (Which word), or the first of the two said (Same?). A word in no set (ตรง) can't be asked that way: a new one is
+  dealt. From Same? the word carried is the second said, the one its card holds.
+- The tally still starts again with the kind, as before.
+- **Probe:** `tools/probes/tone_switch.py`: 48 switches on Read and Listen at 390×664, 41 kept; the 7 new are words
+  in no set going to Which word, and Same?'s second word going to Which tone.

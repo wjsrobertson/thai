@@ -6327,10 +6327,41 @@ const toneQuizMode = (page) => {
 };
 function setToneQuizMode(page, mode) {
   if (mode === toneQuizMode(page)) return;
+  const q = state.toneQuiz?.page === page ? state.toneQuiz.q : null;
+  toneCarry = q ? { page, q } : null; // the word goes with it (nextToneQuestion)
   setPreferences({ toneQuizModes: { ...getPreferences().toneQuizModes, [page]: mode } });
   stopAudio();
   clearTimeout(toneStepTimer);
   renderTones();
+  toneCarry = null; // only for the question that switch asked
+}
+// Read's and Listen's kinds keep the word when one is switched for another (2026-12-20, the user, on Read: "switching
+// between subsections changes the word - can we make it stay the same?"; the Alphabet's Quiz's switch has since
+// 2026-12-19). A word's kinds (Step by step, Which tone) take it as it is. Which word and Same? ask about a Tone
+// Pairs set: the word's own set if it's in one, the word the answer (or the first of the two said); a word in no set
+// can't be asked that way, and a new one is dealt. Coming back from a set, the word is the one that was its answer.
+let toneCarry = null;
+function carriedToneQuestion(quiz) {
+  const was = toneCarry?.page === quiz.page ? toneCarry.q : null;
+  if (!was) return null;
+  const thai = was.card.thai;
+  if (quiz.mode === 'word' || quiz.mode === 'same') {
+    const set = toneSets().map((x) => (quiz.page === 'read' ? x : x.filter(toneHearable))).filter((x) => x.length > 1).find((x) => x.some((c) => c.thai === thai));
+    const card = set?.find((c) => c.thai === thai);
+    if (!card) return null;
+    const tone = (c) => toneOfTranslit(c.translit);
+    if (quiz.mode === 'word') return { card, say: cardSay(card), tone: tone(card), set };
+    const others = set.filter((c) => tone(c) !== tone(card));
+    if (!quiz.sameBag?.length) quiz.sameBag = shuffled([true, true, false, false]);
+    const b = quiz.sameBag.pop() || !others.length ? card : others[Math.floor(Math.random() * others.length)];
+    return { card: b, pair: [card, b], same: card === b, say: cardSay(b), tone: tone(b) };
+  }
+  if (quiz.page === 'listen') return toneHearable(was.card) ? { card: was.card, say: cardSay(was.card), tone: toneOfTranslit(was.card.translit) } : null;
+  for (const [id, cards] of Object.entries(toneReadPools())) { // Read's: the drill's card, with its chart cell
+    const c = cards.find((x) => x.thai === thai);
+    if (c) return toneWordQ(c, id === 'other' ? null : id);
+  }
+  return { card: was.card, say: cardSay(was.card), tone: toneOfTranslit(was.card.translit), rule: null }; // a set's word the drill hasn't
 }
 // A word with a clip to play (the recorded voice), or any when the device's own voice says them.
 const toneHearable = (c) => getSettings().audioSource !== 'samples' || !!sampleUrl(cardSay(c), 'th');
@@ -6577,7 +6608,7 @@ function nextToneQuestion() {
   const back = quiz.comebacks.findIndex((c) => c.in <= 0);
   tonePlayRun += 1; // a pair half said stops here
   els.tlPlay.classList.remove('pairing');
-  const q = back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : mode === 'word' ? pickToneSet(quiz) : mode === 'same' ? pickTonePair(quiz) : pickToneWord(quiz);
+  const q = carriedToneQuestion(quiz) || (back >= 0 ? quiz.comebacks.splice(back, 1)[0].q : mode === 'word' ? pickToneSet(quiz) : mode === 'same' ? pickTonePair(quiz) : pickToneWord(quiz));
   const steps = !q ? [] : mode === 'steps' ? toneSteps(q)
     : [{ options: mode === 'word' ? shuffled(q.set) : mode === 'same' ? ['same', 'different'] : page === 'read' ? shuffled(TONE_ORDER) : TONE_ORDER, kind: mode }];
   Object.assign(quiz, { q, steps, step: 0, stepPicked: null, slipped: false, picked: null, wasRight: false, last: q?.card.thai || null });
