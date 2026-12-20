@@ -1404,11 +1404,11 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) fitToneWord(els.aqTh); if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } if (state.view === 'numbers') fitNumbers(); fitToneTitle(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitAnswerWords(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) { fitToneWord(els.aqTh); fitAnswerWords(els.aqAnswers); } if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } if (state.view === 'numbers') fitNumbers(); fitToneTitle(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.
-document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) fitToneWord(els.aqTh); if (state.view === 'time') fitLessonWords(els.timeLearn); if (state.view === 'numbers') fitNumbers(); });
+document.fonts?.addEventListener?.('loadingdone', () => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitAnswerWords(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) { fitToneWord(els.aqTh); fitAnswerWords(els.aqAnswers); } if (state.view === 'time') fitLessonWords(els.timeLearn); if (state.view === 'numbers') fitNumbers(); });
 
 function renderCard() {
   renderReviewOnly();
@@ -3363,7 +3363,7 @@ function renderAlphaList(list) {
     const section = el('section', 'vowel-section');
     const grid = el('div', 'dict-grid glyph-grid');
     grid.append(...cards.map((c) => {
-      const b = el('button', `dict-letter letter-tile${[...c.thai].length > 3 ? ' long' : ''}`, c.thai);
+      const b = el('button', `dict-letter letter-tile${[...c.thai].length > 3 ? ' long' : ''}${c.thai.includes(' ') ? ' two-line' : ''}`, c.thai);
       b.type = 'button';
       b.lang = 'th';
       b.title = `${c.translit}: ${c.english}`;
@@ -3378,6 +3378,25 @@ function renderAlphaList(list) {
     section.append(grid);
     return section;
   }));
+  fitListTiles();
+}
+// A list's tiles, each as large as its tile has room for. Till 2026-12-20 any of more than three characters was 20 px
+// (.long), marks counted: เออะ was 38 wide in a 66 tile, and เอีย 31 (the user's report: "text for one of the vowels
+// is too small - it is long, but I think there is space for a bit larger text"); and three wide letters at the full 44
+// (แอะ, เออ) ran to the tile's edges or past them. Now the stylesheet's size, or what leaves 4 clear each side
+// (เอะ, 58 wide at 44 px, stays as it was).
+function fitListTiles() {
+  if (!els.alphaList?.offsetParent) return; // drawn while hidden: nothing to measure (sizeLetterTiles comes again)
+  const range = document.createRange();
+  for (const t of els.alphaList.querySelectorAll('.letter-tile:not(.two-line)')) { // ๑๙.๓๐ น. stays 20 px on its two lines: 13 on one
+    t.style.fontSize = '';
+    t.classList.remove('long'); // the 20 px is only for a tile not measured yet
+    const base = parseFloat(getComputedStyle(t).fontSize);
+    range.selectNodeContents(t);
+    const w = range.getBoundingClientRect().width;
+    const room = t.clientWidth - 8;
+    if (w > room && room > 0) t.style.fontSize = `${Math.floor(base * (room / w))}px`;
+  }
 }
 // A new set: both pages show it; its cards start afresh (as a new topic does on Cards).
 function setAlphaSet(set) {
@@ -5646,6 +5665,7 @@ function renderAlphaQuiz() {
     b.addEventListener('click', () => answerAlpha(n));
     return b;
   }));
+  fitAnswerWords(els.aqAnswers);
   // A transliteration or a split line is one line: smaller, if that's what it takes to fit its button.
   if (['say', 'breaks'].includes(step.kind)) for (const b of els.aqAnswers.children) {
     const t = b.firstElementChild;
@@ -6507,6 +6527,29 @@ function fitToneWord(el = els.tlTh) { // the Alphabet's Quiz's word too (els.aqT
   el.style.fontSize = `${Math.floor(Math.max(px, Math.min(base, px)))}px`;
 }
 
+// An answer's Thai word, as large as its button has room for (the user, 2026-12-20, of Read's Which word with two
+// answers, each 24 px in a button 140 tall: "the thai text in the buttons is too small... can we make it a bit bigger
+// where there is space"). One size for the set, the tightest button's: its width with a margin each side, and its
+// height over the line under the word. Never under the stylesheet's size, which is all two rows of buttons have room for.
+const ANSWER_WORD_MAX = 44;
+function fitAnswerWords(box = els.tlAnswers) { // the Alphabet's Quiz's too (els.aqAnswers)
+  const words = [...box.querySelectorAll('.tl-opt-th')];
+  for (const w of words) w.style.fontSize = '';
+  if (!words.length || !box.offsetParent) return;
+  const base = parseFloat(getComputedStyle(words[0]).fontSize);
+  let px = ANSWER_WORD_MAX;
+  for (const w of words) {
+    const pill = w.parentElement;
+    const cs = getComputedStyle(pill);
+    const gap = parseFloat(cs.rowGap) || 0;
+    let h = pill.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    for (const k of pill.children) if (k !== w) h -= k.offsetHeight + gap;
+    const room = pill.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 24; // 12 clear each side
+    px = Math.min(px, h / (parseFloat(getComputedStyle(w).lineHeight) / base), base * (room / Math.max(1, w.offsetWidth)));
+  }
+  if (Math.floor(px) > base) for (const w of words) w.style.fontSize = `${Math.floor(px)}px`;
+}
+
 function renderToneQuiz() {
   const quiz = state.toneQuiz;
   const { q, picked, mode, page } = quiz;
@@ -6658,6 +6701,7 @@ function renderToneQuiz() {
     b.addEventListener('click', () => answerTone(i));
     return b;
   }));
+  fitAnswerWords();
 }
 
 function answerTone(i) {
@@ -7902,6 +7946,7 @@ function renderLetterBoard(deck) {
 function sizeLetterTiles() {
   sizeTiles(els.wordlistLetterGrid);
   if (els.alphaVowels) sizeVowelTiles();
+  fitListTiles();
 }
 
 function sizeTiles(grid) {

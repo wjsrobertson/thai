@@ -13558,3 +13558,45 @@ The user, to a second list of what bugged me: "remedy the things that are buggin
 - **The style guide:** the Quiz's row re-measured with the Step by step row (134–186, 198–224, 236–438, 450–590 at
   390×664), the row kept empty on the later drills, the waveform, and a row for Progress's tiles.
 
+
+## Answers' Thai words sized to their buttons (2026-12-20)
+
+The user, with Tones → Read → Which word open on two answers, then the Alphabet's Sounds by ear: "the thai text in
+the buttons is too small. appreciate there may be larger words, but can we make it a bit bigger where there is
+space". The answers' box is 140 tall whatever it holds, so a set of two or three has one row of buttons 140 tall,
+and the word in each was the 24 px that two rows of 66 have room for.
+
+- **`fitAnswerWords(box)`** (app.js, by `fitToneWord`): after the answers are drawn, the words (`.tl-opt-th`) take
+  one size for the set, the tightest button's: its height less the line under the word, its width less 12 each
+  side, 44 at most (`ANSWER_WORD_MAX`). Never under the stylesheet's size, so two rows of buttons (four or five
+  words, the Alphabet's vowels) are as they were. Called by `renderToneQuiz`, the Alphabet's Quiz's render, and with
+  `fitToneWord` on a resize and when fonts load.
+- **Where it shows:** Tones' Read and Listen, Which word, with two or three answers (44; 42 for the widest set of
+  three at 390), and the Alphabet's Sounds by ear (two answers, 44). The line under the word keeps its room before
+  and after an answer, so the size doesn't change on answering.
+- **Probe:** `tools/probes/tone_answers.py <size> [theme] [textSize] [N]`: N questions on each, the sizes by how many
+  answers, any word cut or within 8 of its button's sides, anything that moves on answering. Run at 390×664 (text
+  sizes 0 and 2) and 430×763: nothing cut or moved where the size changed. (On the Alphabet's drills with steps it
+  reports MOVED when a tap goes on to the next step's answers: the probe's, not the page's.)
+- **Not changed, seen by the probe:** five answers at the largest text on 390×664 (Read, Which word): a word's tone
+  mark is within 2 px of its button's top. It was so before; the size there is the stylesheet's 27.
+
+## Letters: a list's long tiles fitted to the tile (2026-12-20)
+
+The user, with a list of vowels open on Alphabet → Letters: "text for one of the vowels is too small - it is long,
+but I think there is space for a bit larger text for that one". `renderAlphaList` gave any tile of more than three
+characters a flat 20 px (`.long`), marks counted as characters: เออะ was 38 wide in a 67 tile, เอีย 31. And three
+wide letters at the full 44 (แอะ, เออ) ran to the tile's edge or past it.
+
+- **`fitListTiles()`** (app.js, after `renderAlphaList`): each tile keeps the stylesheet's 44, or shrinks to leave 4
+  clear each side. Called at the end of `renderAlphaList` and from `sizeLetterTiles` (a resize, fonts loaded).
+  `.long`'s 20 is now only the size before a tile is measured.
+- **One line:** `#alpha-list .letter-tile:not(.two-line)` is `nowrap`: เอียะ at 44 broke into two lines and measured
+  as fitting. A tile with a space in it (๑๙.๓๐ น.) is `two-line` and left at 20 on its two lines (13 on one).
+- **Sizes at 390 (a 67 tile), before → after:** เออะ, เอือะ, เอียะ 20 → 29; เอาะ 20 → 32; อัวะ 20 → 39; เอีย, เอือ
+  20 → 37. At 430 (75): 33–34, 37, 44, 42–43. The tile's text doesn't grow with Text size.
+- **Some got smaller:** those that overflowed or touched the edge: แอะ 44 → 35, เออ 44 → 37, ฯลฯ 44 → 36, ๑๐๐ 44 →
+  29; and by a pixel or three for the margin: เอะ 43, โอะ 41, เอา 42. Single letters and narrow vowels stay 44.
+- **Probe:** `tools/probes/list_tiles.py <size> [theme] [textSize] [key,key…]`. Run at 390×844, 430×844 at the
+  largest text, 390×664 light: nothing cut or over. The Vowels set's own page (`sizeVowelTiles`) and the Topics
+  letter board (`sizeTiles`) size themselves and weren't touched. Not checked on the 1280 screen.

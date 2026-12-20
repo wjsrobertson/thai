@@ -1879,7 +1879,8 @@ body { display: flex; flex-direction: column; }
 @media (hover: hover) { .ap-close:hover { color: var(--ink); } }
 .ap-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--muted); font-size: 18px; cursor: pointer; }
 .alpha-list-empty { margin: 32px 16px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-align: center; }
-#alpha-list .letter-tile.long { font-size: 20px; }
+#alpha-list .letter-tile.long { font-size: 20px; } /* till it's measured (fitListTiles) */
+#alpha-list .letter-tile:not(.two-line) { white-space: nowrap; } /* เอียะ at 44 px broke into two lines, and measured as one (2026-12-20) */
 #alpha-list .letter-tile.taken-out { opacity: .4; }
 /* Write's line (it was over the Letters page's grid too till 2026-12-16). 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory
    where Browse | Recognition | Recall is, the pad where the card is); fixed, as Cards' rows are, so
