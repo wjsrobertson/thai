@@ -13901,3 +13901,25 @@ lines bars, similar to the story back forward buttons just above it".
   Listen and Build: sizes, columns, the ends, a line each way, the bar staying put, nothing past the screen's side.
 - **The stories' ‹ is hidden at story 1** (the same day, the user: going back from story 1 to 20 "looks weird... remove
   it for story one"), its room kept. › still goes round from the last story to the first.
+
+## Double ร: a Learn section and a drill (2026-12-20)
+
+The user, at กรรม's card: "why is the double ร silent here?"; then, to a section on it in Alphabet → Learn: "yes,
+plus add a quiz"; then "does it count as a vowel? is it a short vowel for tone purposes". Only a card of Clusters & Odd
+Spellings said it (ธรรม, "double r reads a").
+
+- **Alphabet → Learn, section 5, "Two ร together"** (`rr`, after When a final follows, whose row of buttons is full):
+  a short a before a final (กรรม), an with none (บรรทัด), a letter under ◌์ not counting (สวรรค์), not a vowel of its
+  own but a second spelling of อะ and short for the tone (พรรค: high), from Sanskrit, and two ร that only meet
+  (การรักษา). Eleven chips, all cards (their short meanings in `ALPHA_WORDS`); every Thai run in the text has a clip.
+- **Alphabet → Quiz, "Double ร"** (`rr` in `ALPHA_QUIZZES`, after Unwritten vowels): the word with its รร underlined,
+  "How is รร said here?", three answers: a, an, Two ร. Step by step asks one thing first, "Is a final said after รร,
+  in its syllable?"; two ร that only meet have no step. Its words are found apart from the other drills' (which skip
+  รร and ◌์): a card of one รร, twelve letters and four syllables at most, read by spell.js (`rr` on the syllable).
+  About 40 said a, 34 an, 4 apart, dealt 3 : 3 : 1.2 before what's missed. Left out: รร before ณ or น at the
+  syllable's end (สุวรรณ is "a" by the rule and still sounds an).
+- The day's log takes it as the other drills' (`aq.rr.a`, `aq.rr.aok`), so Progress and the backup need nothing new.
+- `audit_decks.py` knows `alphabet:rr` as a place a topic's `learn` can name.
+- Checked: `tools/probes/quiz_rr.py` (new; the debug server) at 390x664, 390x844 at the largest text and 1280x800:
+  each kind asked both ways, a miss, the underline, the drill in the menu, the section's chips, a chip playing, its
+  button to the drill. `toneBreakdown` already read รร as short (พรรค: low, dead short, high).

@@ -5155,6 +5155,7 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   เป็น: 'to be', แกะ: 'sheep', แข็ง: 'hard', ล็อก: 'lock', เดิน: 'walk', เคย: 'used to', ตัว: 'body', พวก: 'group', สวย: 'beautiful', ขวด: 'bottle', คน: 'person', ผม: 'I (a man)', รถ: 'car',
   สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack', บริษัท: 'company', บริการ: 'service', พร: 'blessing', ละคร: 'TV drama',
   กระดาษ: 'paper', กลม: 'round', กว้าง: 'wide', ขรุขระ: 'bumpy', ขลุ่ย: 'flute', ขวา: 'right', ครับ: 'polite word (a man)', คลอง: 'canal', ควัน: 'smoke', ตรง: 'straight', ประตู: 'door', ปลา: 'fish', ผลัก: 'push', พระ: 'monk', เพลง: 'song',
+  กรรม: 'karma', ธรรมดา: 'ordinary', พรรค: 'political party', กิจกรรม: 'activity', บรรทัด: 'line of text', บรรทุก: 'to load', กรรไกร: 'scissors', ภรรยา: 'wife', สวรรค์: 'heaven', สร้างสรรค์: 'creative', การรักษา: 'treatment',
   จริง: 'true', สร้าง: 'build', เศร้า: 'sad', เสร็จ: 'finished', ทราบ: 'know (formal)', ทราย: 'sand',
   บัณฑิต: 'graduate', ฤดู: 'season', อังกฤษ: 'England', ฤกษ์: 'lucky time', ญาติ: 'relative', เหตุ: 'cause', อุบัติเหตุ: 'accident',
   กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', กอล์ฟ: 'golf', ฟิล์ม: 'film',
@@ -5268,6 +5269,23 @@ function renderAlphaLearn() {
       text('The shape changes but the length doesn’t. ตัว is long, and so is พวก. That matters for its tone: พ is low class, the vowel is long and it ends in a stop, so it’s falling.'),
       lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels'), quiz('vowels before a final', 'closed'), quiz('unwritten vowels', 'hidden'), topic('script-spellings')),
     ]],
+    // รร (2026-12-20: the user, at กรรม's card, asked why the double ร was silent, then for this and its quiz). A
+    // section of its own: When a final follows has its row of buttons full.
+    ['rr', 'Two ร together', [
+      text('Two ร side by side in one syllable aren’t an r. They’re a vowel, a short a. With a final after them, that’s all they are: กรรม is said gam.'),
+      words('กรรม', 'ธรรมดา', 'พรรค', 'กิจกรรม'),
+      text('With no final after them, they’re an: บรรทัด is ban-thát.'),
+      words('บรรทัด', 'บรรทุก', 'กรรไกร', 'ภรรยา'),
+      text('A letter under ◌์ isn’t said, so it doesn’t count as a final:'),
+      words('สวรรค์', 'สร้างสรรค์'),
+      // (the user, the same day: "does it count as a vowel? is it a short vowel for tone purposes")
+      text('It isn’t a vowel of its own, so it’s not among the vowels: it’s a second way of writing อะ, as ◌ั is. For the tone it’s short like them: พรรค is low class, short and ends in a stop, so it’s high.'),
+      text('The words are from Sanskrit, which said the r: กรรม is karma. Thai kept it in the spelling and stopped saying it.'),
+      sub('Two ร that only meet'),
+      text('Where one syllable ends in ร and the next starts with ร, they’re two letters as usual: the first ends its syllable as -n, and the second is an r.'),
+      words('การรักษา'),
+      lessonRow(quiz('double ร', 'rr'), topic('script-spellings')),
+    ]],
     ['sounds', 'The final sounds', [
       text('A syllable can end in only eight consonant sounds, so many letters sound different at the end. The three stops, -k, -t and -p, are cut off short, with no puff of air.'),
       sub('-k'), words('นก', 'สุข'),
@@ -5331,6 +5349,7 @@ function goAlphaPage(page) {
 //   hidden  two consonants in a row: nothing between them (a blend, a silent ห or ร), a short a, a short o, or ɔɔ.
 //   say     a word of one to three syllables: which of four transliterations, the wrong ones a slip each (sayVariants).
 //   breaks  a story's line of three or four words, written unbroken: which of four ways of splitting it.
+//   rr      a word with รร: is the pair a short a (a final follows), an (none does), or two ร of two syllables (2026-12-20).
 //   ear     a word is said and not shown: which of two that differ by one sound and have one tone (aqEarPairs).
 // The words are the topics' own, the most used first, read by spell.js as the word dialog reads them, so nothing is
 // written out by hand. What's missed is asked more (the day's log, aq, by drill: a vowel, a last letter, a kind of pair),
@@ -5341,6 +5360,8 @@ const ALPHA_QUIZZES = [
   ['closed', 'Vowels before a final', 'The shapes that change: วัน, พวก, เดิน, คน'],
   ['final', 'Final sounds', 'A word’s last letter: how is it said? รถ, อาหาร'],
   ['hidden', 'Unwritten vowels', 'Two consonants in a row: a, o, or nothing?'],
+  // (2026-12-20, the user, of กรรม: "why is the double ร silent here?", then, to a section on it in Learn: "yes, plus add a quiz")
+  ['rr', 'Double ร', 'รร in a word: a, an, or two ร? กรรม, บรรทัด'],
   // Three more (2026-12-19, the user's "1-3 sound good", of the quizzes the app didn't have), with no steps:
   ['say', 'Whole words', 'A word: which of four is how it’s said?'],
   ['breaks', 'Word breaks', 'A line with no spaces: where do its words end?'],
@@ -5364,6 +5385,8 @@ const AQ_NEAR = {
   เอีย: ['อี', 'เอือ', 'เอ'], เอือ: ['อือ', 'เอีย', 'เออ'], เอา: ['อา', 'เอาะ', 'เอ'], ไอ: ['ใอ', 'เอ', 'แอ'], ใอ: ['ไอ', 'เอ', 'โอ'], อำ: ['อา', 'อะ', 'อัว'],
 };
 const AQ_HIDDEN = { none: ['Nothing', 'Nothing'], a: ['a', 'Short a'], o: ['o', 'Short o'], aw: ['ɔɔ', 'Long ɔɔ'] }; // (shorter 2026-12-19: "✗ Nothing between them, not a short a · 3 of 10 right" was cut) // an answer's button, and the line once answered
+const AQ_RR = { a: ['a', 'Said a'], an: ['an', 'Said an'], apart: ['Two ร', 'Two separate ร'] }; // as AQ_HIDDEN
+const AQ_RR_SHARE = { a: 3, an: 3, apart: 1.2 };
 const AQ_HIDDEN_SHARE = { a: 3, o: 2, blend: 3, lead: 1.5, silent: 1, aw: 0.7 }; // how often each kind of pair, before what's missed
 // A vowel's sound, from its card in the Alphabet's Vowels ("aa — long …").
 const aqVowelSound = (name) => alphaSets.vowels?.cards.find((c) => c.thai === name)?.english.split(' — ')[0] || '';
@@ -5497,7 +5520,7 @@ const aqEarWhy = (key) => (/^(.) \/ \1\1$/.test(key) ? 'Only the vowel’s lengt
 let alphaQuizPool = null;
 function alphaQuizPools() {
   if (alphaQuizPool?.decks === state.decks) return alphaQuizPool.by;
-  const by = { vowel: {}, length: {}, closed: {}, final: {}, hidden: {}, say: {}, breaks: {}, ear: {} };
+  const by = { vowel: {}, length: {}, closed: {}, final: {}, hidden: {}, rr: {}, say: {}, breaks: {}, ear: {} };
   const put = (drill, key, q, most = AQ_EACH) => { const list = (by[drill][key] ||= []); if (list.length < most) list.push({ drill, key, ...q }); };
   const ones = []; // the words of one syllable, for Sounds by ear's pairs
   const scriptIds = new Set(state.decks.filter((d) => d.category === 'Thai Script').map((d) => d.id));
@@ -5513,6 +5536,28 @@ function alphaQuizPools() {
     if (usageOf(cardKey(card)).length) continue; // slang, rude or regional: not words to learn the rules from
     if ((best.get(card.thai)?.n || 0) >= deckIds.length) continue;
     best.set(card.thai, { card, n: deckIds.length });
+  }
+  // Double ร: its own words, as the rest leave รร out and take no ◌์ (สวรรค์ is one to ask). A word of four syllables
+  // and twelve letters at most with one รร. Not a pair before ณ or น at the syllable's end (สุวรรณ: a, and still "an").
+  const rrBest = new Map();
+  for (const { card, deckIds } of state.cardIndex.values()) {
+    if (card.alpha || !card.translit || !card.thai.includes('รร') || card.thai.indexOf('รร') !== card.thai.lastIndexOf('รร') || !/^[ก-ฮะ-ฺเ-ๅ็-์]+$/.test(card.thai) || card.thai.length > 12
+      || /\s/.test(card.translit) || card.translit.split('-').length > 4) continue;
+    if (deckIds.filter((id) => !storyIds.has(id)).every((id) => scriptIds.has(id)) || usageOf(cardKey(card)).length) continue;
+    if ((rrBest.get(card.thai)?.n || 0) < deckIds.length) rrBest.set(card.thai, { card, n: deckIds.length });
+  }
+  for (const { card } of [...rrBest.values()].sort((x, y) => y.n - x.n)) {
+    const syls = syllableReading(card.thai, card.translit);
+    if (!syls?.length || syls.some((s) => s.special)) continue;
+    const at = card.thai.indexOf('รร');
+    const syl = syls.find((s) => s.rr);
+    const q = { card, say: cardSay(card), mark: [at, at + 1] };
+    if (!syl) { if (syls.some((s) => s.start + s.len === at + 1)) put('rr', 'apart', { ...q, answer: 'apart' }); } // การ|รักษา
+    else if (syl.start <= at && at < syl.start + syl.len) {
+      const fin = syl.final?.len ? syl.final.letter : '';
+      if (!fin) put('rr', 'an', { ...q, answer: 'an', quiet: /์/.test(card.thai.slice(at + 2, syl.start + syl.len)) });
+      else if (syl.final.sound !== 'n') put('rr', 'a', { ...q, answer: 'a', finalLetter: fin });
+    }
   }
   const consonant = /[ก-ฮ]/;
   for (const { card, n } of [...best.values()].sort((x, y) => y.n - x.n)) {
@@ -5581,7 +5626,7 @@ function alphaQuizPools() {
 }
 // A drill's answers over the last 4 weeks, by what was asked: { n, ok } (dayLog's aq.final: "ส" and "สok").
 // What a drill counts by, in words (Progress's "Weakest: …").
-const aqKeyName = (drill, key) => (drill === 'hidden' ? (AQ_HIDDEN[key]?.[1] || key).toLowerCase() : drill === 'say' ? plural(Number(key), 'syllable')
+const aqKeyName = (drill, key) => (drill === 'rr' ? { a: 'รร as a', an: 'รร as an', apart: 'two separate ร' }[key] || key : drill === 'hidden' ? (AQ_HIDDEN[key]?.[1] || key).toLowerCase() : drill === 'say' ? plural(Number(key), 'syllable')
   : drill === 'breaks' ? `${key} words` : drill === 'final' ? `${key} at the end` : key);
 function alphaQuizRates(drill) {
   const n = {}, ok = {};
@@ -5596,6 +5641,7 @@ function alphaQuizRates(drill) {
 function alphaQuizOptions(q) {
   if (q.drill === 'length') return ['short', 'long'];
   if (q.drill === 'hidden') return Object.keys(AQ_HIDDEN);
+  if (q.drill === 'rr') return Object.keys(AQ_RR);
   if (q.drill === 'ear') return shuffled([q.answer, q.answer === q.card ? q.other : q.card]);
   if (q.drill === 'say') { // two the spelling invites, if there are, then others
     const first = shuffled(q.wrong.filter((x) => x.first)).slice(0, 2), others = shuffled(q.wrong.filter((x) => !first.includes(x)));
@@ -5611,8 +5657,8 @@ function alphaQuizOptions(q) {
   const pool = alphaQuizPools();
   return fill([q.answer], [...(AQ_NEAR[q.answer] || []), ...shuffled(Object.keys({ ...pool.vowel, ...pool.closed }))]);
 }
-const aqLabel = (q, o, line = false) => (q.drill === 'ear' ? o.thai : q.drill === 'breaks' ? o.replace(/\|/g, ' · ') : q.drill === 'say' ? o : q.drill === 'final' ? `-${o}` : q.drill === 'length' ? cap(o) : q.drill === 'hidden' ? AQ_HIDDEN[o][line ? 1 : 0] : `${o} (${aqVowelSound(o)})`);
-const aqAsk = (q) => (q.drill === 'ear' ? 'Which word did you hear?' : q.drill === 'say' ? 'How is it said?' : q.drill === 'breaks' ? 'Where do its words end?' : q.drill === 'final' ? 'How does it end?' : q.drill === 'length' ? 'Is its vowel short or long?' : q.drill === 'hidden' ? `What’s said between ${q.pair[0]} and ${q.pair[1]}?` : 'Which vowel is it?');
+const aqLabel = (q, o, line = false) => (q.drill === 'ear' ? o.thai : q.drill === 'breaks' ? o.replace(/\|/g, ' · ') : q.drill === 'say' ? o : q.drill === 'final' ? `-${o}` : q.drill === 'length' ? cap(o) : q.drill === 'hidden' ? AQ_HIDDEN[o][line ? 1 : 0] : q.drill === 'rr' ? AQ_RR[o][line ? 1 : 0] : `${o} (${aqVowelSound(o)})`);
+const aqAsk = (q) => (q.drill === 'ear' ? 'Which word did you hear?' : q.drill === 'say' ? 'How is it said?' : q.drill === 'breaks' ? 'Where do its words end?' : q.drill === 'final' ? 'How does it end?' : q.drill === 'length' ? 'Is its vowel short or long?' : q.drill === 'hidden' ? `What’s said between ${q.pair[0]} and ${q.pair[1]}?` : q.drill === 'rr' ? 'How is รร said here?' : 'Which vowel is it?');
 // Why, once answered: the rule in a line, in Learn's words.
 function aqWhy(q) {
   const name = q.drill === 'length' || q.drill === 'vowel' || q.drill === 'closed' ? q.key : '';
@@ -5622,6 +5668,9 @@ function aqWhy(q) {
   if (q.drill === 'say') return q.saidAs.includes(' ') ? `In syllables: ${q.saidAs}.` : '';
   if (q.drill === 'breaks') return `${q.answer.split('|').length} words.`;
   if (q.drill === 'final') return `${q.key} at the end is -${q.answer}. ${AQ_FINAL_WHY[q.answer]}`;
+  if (q.drill === 'rr') return q.key === 'a' ? `${q.finalLetter} closes the syllable, so รร is a short a.`
+    : q.key === 'an' ? (q.quiet ? 'The letter under ◌์ isn’t said, so nothing closes the syllable: รร is an.' : 'Nothing closes the syllable, so รร is an.')
+    : 'Two syllables meet here: the first ร ends one, as -n, and the second starts the next.';
   if (q.drill === 'hidden') {
     const [a, b] = q.pair;
     return q.key === 'a' ? (AQ_BLENDS.has(a + b) ? `Here ${a} and ${b} are said apart, and ${a} takes a short a.` : `${a} and ${b} aren’t a blend, so ${a} takes a short a.`)
@@ -5690,6 +5739,10 @@ function alphaQuizSteps(q) {
     if (!sounds.includes(own)) return [];
     return [{ ask: `What sound does ${q.key} start a syllable with?`, options: shuffled([own, ...shuffled(sounds.filter((x) => x !== own)).slice(0, 3)]), answer: own, label: self, fact: `${q.key} is ${own} at the start` }];
   }
+  if (q.drill === 'rr') { // one step, the rule's own question; two ร that only meet have none
+    return q.key === 'apart' ? [] : [{ ask: 'Is a final said after รร, in its syllable?', options: ['yes', 'no'], yesNo: true, label: (o) => AQ_YES_NO[o], answer: q.key === 'a' ? 'yes' : 'no',
+      fact: q.key === 'a' ? `${q.finalLetter} closes the syllable` : 'no final is said after it' }];
+  }
   const [a, b] = q.pair;
   const blend = AQ_BLENDS.has(a + b);
   if (!['a', 'o', 'blend'].includes(q.key) || (blend && q.key !== 'blend')) return [];
@@ -5734,7 +5787,7 @@ function nextAlphaQuestion() {
     if (keys.length > 2) keys = keys.filter((k) => k !== quiz.lastKey);
     if (keys.length) {
       const { n, ok } = alphaQuizRates(drill);
-      const share = (k) => (drill === 'hidden' ? AQ_HIDDEN_SHARE[k] || 1 : (drill === 'closed' && aqChange(k) ? 2 : 1) * Math.min(1, pool[k].length / 3)); // a letter with a word or two, less often
+      const share = (k) => (drill === 'rr' ? AQ_RR_SHARE[k] || 1 : drill === 'hidden' ? AQ_HIDDEN_SHARE[k] || 1 : (drill === 'closed' && aqChange(k) ? 2 : 1) * Math.min(1, pool[k].length / 3)); // a letter with a word or two, less often
       const key = weighted(keys, (k) => share(k) * ((n[k] || 0) >= 4 ? 1 + 3 * (1 - (ok[k] || 0) / n[k]) : 1.5)); // Read's weights (pickReadWord)
       const list = pool[key].filter((x) => x.card.thai !== quiz.last && (drill !== 'ear' || (toneHearable(x.card) && toneHearable(x.other))));
       const from = list.length ? list : pool[key];

@@ -49,7 +49,7 @@ OVER_MAX_OK = {'script-consonants-all'}
 LEARN_PLACES = {
     'tones': {'tones', 'method', 'class', 'marks', 'ends', 'chart', 'chant', 'lead', 'odd'},
     'tones-read': set(),
-    'alphabet': {'written', 'classes', 'vowels', 'final', 'sounds', 'pairs', 'words'},
+    'alphabet': {'written', 'classes', 'vowels', 'final', 'rr', 'sounds', 'pairs', 'words'},
     'time': {'hours', 'minutes', 'parts', 'long'},
     'date': {'days', 'dates'},
     'words': {'origins', 'compounds', 'same', 'rhyme', 'poetic', 'register', 'spelling'},
