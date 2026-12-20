@@ -13628,3 +13628,34 @@ feature further"; "Rename settings/Update to be 'Install & Update'".
   cases, each through another setting's save; off waits and on moves on in Tones' Read and Grammar's quiz; old takes
   cleared with the missed word kept. All as expected at 390×664. Numbers' quiz has the same one-line guard, not
   driven by the probe (it needs the keypad).
+
+## Answers' words: smaller where the button is short (2026-12-20)
+
+The note above's last point, with the user's go-ahead ("if you think this can be improved then please go ahead"):
+five answers at the largest text on 390×664 were 2 px taller than their 66 px buttons, a tone mark at the button's
+top edge. `fitAnswerWords` now also goes under the stylesheet's size where the height alone is too little (never for
+width, and not under 16): 27 → 23 there, and the Alphabet's vowel answers 27 → 26. At the default text size nothing
+changes. tone_answers.py at 390×664, text sizes 0 and 2: nothing cut.
+
+## Alphabet → Letters: Blocks | List (2026-12-20)
+
+The user: "add a new layout option to Alphabet/Letters - list view (current view is block view)… the letters should
+be displayed in a list, styled after the other lists in the app - e.g. words list with bookmark and speaker buttons,
+with the letter/symbol still clickable to open the letter dialog".
+
+- **The switch:** `#alpha-layout`, a segmented Blocks | List under the page's buttons (`.alpha-top`), 420 wide at
+  most on a wide screen. `prefs.alphaLayout` (`'list'`, or blocks), this device's, kept over a reload; a new key in
+  prefs, so no store or backup change.
+- **List** (`renderAlphaRows`, `alphaRow`): one table for any set or list, `#alpha-rows`, the Words table's markup and
+  styles (`.wordtable`), columns in Settings' order (`wordlistColumns`). A row: the letter (a consonant in its class's
+  colour), its name, what it is with its note under it, then the bookmark (`alphaSaveButton`, in a row button's
+  size) and the speaker. The letter opens its dialog (`openLetter`: a consonant's, a vowel's, a tone mark's, or the
+  word dialog), and so do its name and meaning, as a word's row. No panel over the tab bar in List.
+- **Headings** as the tiles have them: the vowels' four sections, Symbols' three and Digits' two (`glyphSections`,
+  taken out of `renderGlyphGrid` so both use it); a list of your own by set when it has more than one.
+- **A list of your own:** a letter taken out fades (`row-removed`) and its bookmark puts it back, as a Words list.
+- **Ways out:** the dialogs are the ones the tiles open, each a dialog in its own right; ✕ and Escape both land
+  back on the list (probed on all four sets).
+- **Probe:** `tools/probes/letters_list.py [size] [theme] [textSize]`: rows and headings a set, nothing over the
+  width or cut, the dialog and its ways out, the speaker, the bookmark, Blocks again, the choice kept, the other four
+  pages without the table. Run at 390×664, 390×844 (and at the largest text), 1280×800 light: all as expected.

@@ -1638,11 +1638,18 @@
       </div>
       <div class="alpha-top">
         <div class="list-actions topic-actions" id="alpha-actions"></div> <!-- renderAlphaActions -->
+        <!-- Blocks | List (2026-12-20, the user's request: "a new layout option to Alphabet/Letters - list view (current
+             view is block view)"): the tiles, or rows as the Words list's (renderAlphaRows). prefs.alphaLayout. -->
+        <div class="segmented alpha-layout" id="alpha-layout" role="radiogroup" aria-label="Layout">
+          <button type="button" role="radio" class="seg-btn" data-alpha-layout="blocks" aria-checked="true" title="A square button a letter"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg>Blocks</button>
+          <button type="button" role="radio" class="seg-btn" data-alpha-layout="list" aria-checked="false" title="A row a letter, with how it's said and what it is"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" /></svg>List</button>
+        </div>
       </div>
       <div class="dict-grid alpha-grid" id="alpha-grid"></div>
       <div class="alpha-vowels" id="alpha-vowels" hidden></div> <!-- renderVowelGrid: three sections -->
       <div class="alpha-glyphs" id="alpha-glyphs" hidden></div> <!-- renderGlyphGrid: Symbols, Digits -->
       <div class="alpha-glyphs" id="alpha-list" hidden></div> <!-- renderAlphaList: one of your own lists -->
+      <table class="wordtable alpha-table" id="alpha-rows" hidden><tbody></tbody></table> <!-- renderAlphaRows: List's rows, any set or list -->
       <!-- The letter last tapped, over the tab bar (pickAlpha, 2026-12-16). -->
       <div class="alpha-panel" id="alpha-panel" role="region" aria-label="The letter tapped" hidden></div>
       <!-- Write (2026-10-14): trace a consonant on the pad, then Check (renderWrite, checkWrite). -->

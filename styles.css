@@ -1882,6 +1882,16 @@ body { display: flex; flex-direction: column; }
 #alpha-list .letter-tile.long { font-size: 20px; } /* till it's measured (fitListTiles) */
 #alpha-list .letter-tile:not(.two-line) { white-space: nowrap; } /* เอียะ at 44 px broke into two lines, and measured as one (2026-12-20) */
 #alpha-list .letter-tile.taken-out { opacity: .4; }
+/* Letters' Blocks | List (2026-12-20), under the page's buttons, and List's rows: the Words table's, the bookmark a
+   letter's own (.alpha-save) in the size of a row's. */
+.alpha-layout { display: flex; max-width: 420px; margin-top: 12px; } /* a phone's fills its row; no wider on a wide screen */
+.alpha-layout .seg-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: calc(15px * var(--fs, 1)); }
+.alpha-layout .seg-icon { width: 18px; height: 18px; }
+.alpha-table[hidden] { display: none; }
+.alpha-table { width: 100%; }
+.alpha-table .alpha-save { position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 50px; height: 50px; margin-right: 4px; padding: 0; }
+.alpha-table .alpha-save .bookmark-icon { width: 27px; height: 27px; }
+.alpha-table .alpha-save.elsewhere::after { top: 10px; right: 10px; }
 /* Write's line (it was over the Letters page's grid too till 2026-12-16). 52 px, as Cards' direction row (2026-10-15, the user's call: from Write to Cards, Trace | From memory
    where Browse | Recognition | Recall is, the pad where the card is); fixed, as Cards' rows are, so
    they line up at any text size: the three lines at 14 px. */

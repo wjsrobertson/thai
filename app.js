@@ -87,6 +87,8 @@ const els = {
   alphaTop: document.querySelector('.alpha-top'),
   alphaPanel: document.getElementById('alpha-panel'),
   alphaList: document.getElementById('alpha-list'),
+  alphaRows: document.getElementById('alpha-rows'),
+  alphaLayout: document.getElementById('alpha-layout'),
   alphaLearn: document.getElementById('alpha-learn'),
   alphaQuiz: document.getElementById('alpha-quiz'), // Quiz (renderAlphaQuiz): Tones' Read's frame
   aqModes: document.getElementById('aq-modes'),
@@ -3151,6 +3153,7 @@ function alphaListsChanged() {
   renderDeckButton();
   renderAlphaActions();
   if (list) els.alphaList.querySelectorAll('.letter-tile').forEach((b) => b.classList.toggle('taken-out', !list.letters.includes(b.dataset.key)));
+  if (list) els.alphaRows.querySelectorAll('tr[data-key]').forEach((tr) => tr.classList.toggle('row-removed', !list.letters.includes(tr.dataset.key))); // faded, its bookmark puts it back (as a Words list's)
 }
 
 // A letter's bookmark (its panel and its dialog), as a classifier's: filled in the target list, a dot in another.
@@ -3358,6 +3361,93 @@ function pickAlphaSet(set) {
 }
 // A letter's dialog, whichever set it's in.
 const openLetter = (b, c) => (c.alphaSet === 'consonants' ? showLetterPop(b, c) : c.alphaSet === 'vowels' ? showVowelPop(b, c) : isToneMark(c.thai) ? showMarkPop(b, c) : showWordPop(b, c));
+// Letters as a list (2026-12-20, the user's request: "the letters should be displayed in a list, styled after the
+// other lists in the app - e.g. words list with bookmark and speaker buttons, with the letter/symbol still clickable
+// to open the letter dialog"): the Words table's rows (.wordtable), a set's sections its headings. The letter opens
+// its dialog; so do its name and what it is, as a word's row. No panel over the tab bar: the row says what it had.
+const alphaLayoutNow = () => (getPreferences().alphaLayout === 'list' ? 'list' : 'blocks');
+function alphaRowSections(list) {
+  if (list) {
+    const groups = Object.keys(ALPHA_SETS).map((s) => ({ title: ALPHA_SETS[s].label, cards: alphaListCards(list, [s]) })).filter((g) => g.cards.length);
+    return groups.length > 1 ? groups : groups.map((g) => ({ cards: g.cards }));
+  }
+  const set = alphaSetNow();
+  if (set === 'vowels') {
+    const byThai = new Map(alphaSets.vowels.cards.map((c) => [c.thai, c]));
+    const placed = new Set(VOWEL_GROUPS.flat());
+    const rest = alphaSets.vowels.cards.filter((c) => !placed.has(c.thai)); // any the sections miss
+    return [...VOWEL_SECTIONS.map((x) => ({ title: x.title, note: x.note, cards: x.groups.flat().map((v) => byThai.get(v)).filter(Boolean) })), ...(rest.length ? [{ title: 'Others', cards: rest }] : [])];
+  }
+  if (GLYPH_SETS.has(set)) return glyphSections(set).filter((x) => x.cards.length);
+  return [{ cards: alphaScope().cards }];
+}
+function alphaRow(c, cols) {
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const tr = el('tr', '');
+  tr.dataset.key = cardKey(c);
+  const open = (from) => openLetter(from, c);
+  let thai = null;
+  for (const key of cols) {
+    const td = el('td', COL_META[key].cls, c[key] || '');
+    if (key === 'thai') {
+      thai = td;
+      td.lang = 'th';
+      td.tabIndex = 0;
+      td.setAttribute('role', 'button');
+      td.title = `Show ${c.thai}`;
+      const cls = c.alphaSet === 'consonants' && CLASS_NAMES[letterFacts(c).cls];
+      if (cls) td.classList.add(`cls-${cls}`); // a consonant in its class's colour, as its tile's panel and dialog have it
+      td.addEventListener('click', (e) => { e.preventDefault(); open(td); });
+      td.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(td); } });
+    } else {
+      td.classList.add('opens-word');
+      td.addEventListener('click', () => open(thai));
+      if (key === 'english' && c.note) td.append(noteText(el('span', 'col-note'), c.note));
+    }
+    tr.append(td);
+  }
+  const tools = el('td', 'col-audio');
+  const say = el('button', 'row-speak' + (sayingNow(cardSay(c)) ? ' playing' : ''));
+  say.type = 'button';
+  say.dataset.say = cardSay(c);
+  say.title = `Hear ${c.thai}`;
+  say.setAttribute('aria-label', say.title);
+  say.append(speakerIcon());
+  say.addEventListener('click', () => speakerPress(say, cardSay(c)));
+  tools.append(alphaSaveButton(c), say);
+  tr.append(tools);
+  return tr;
+}
+function renderAlphaRows(list) {
+  const body = els.alphaRows.tBodies[0];
+  const cols = wordlistColumns();
+  const sections = alphaRowSections(list);
+  if (!sections.length) { // an empty list
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="empty" colspan="4"></td>';
+    tr.firstChild.textContent = 'No letters in this list yet. Add some from a set, or with the bookmark on any letter.';
+    body.replaceChildren(tr);
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const x of sections) {
+    if (x.title) {
+      const head = document.createElement('tr');
+      head.className = 'wl-topic';
+      head.innerHTML = '<td colspan="4"></td>';
+      head.firstChild.textContent = x.note ? `${x.title} · ${x.note}` : x.title;
+      frag.append(head);
+    }
+    for (const c of x.cards) frag.append(alphaRow(c, cols));
+  }
+  body.replaceChildren(frag);
+}
+function setAlphaLayout(layout) {
+  if (layout === alphaLayoutNow()) return;
+  setPreferences({ alphaLayout: layout });
+  renderAlphabet();
+  window.scrollTo(0, 0);
+}
 // A list's own page: its letters by set, as their own grids have them.
 function renderAlphaList(list) {
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
@@ -3464,7 +3554,7 @@ function renderAlphabet() {
   els.alphaQuiz.hidden = !quizzing;
   if (learning || quizzing) {
     closeAlphaPanel();
-    for (const x of [els.alphaTop, els.alphaGrid, els.alphaVowels, els.alphaGlyphs, els.alphaList, els.alphaWrite]) x.hidden = true;
+    for (const x of [els.alphaTop, els.alphaGrid, els.alphaVowels, els.alphaGlyphs, els.alphaList, els.alphaRows, els.alphaWrite]) x.hidden = true;
     if (quizzing) showAlphaQuiz();
     else renderAlphaLearn(); // each time, with the section lessonsOpen has (back from Tones)
     return;
@@ -3475,6 +3565,7 @@ function renderAlphabet() {
   closeAlphaPanel();
   els.alphaTop.hidden = writing;
   els.alphaList.hidden = !list || writing;
+  els.alphaRows.hidden = true;
   if (writing) {
     for (const el of [els.alphaGrid, els.alphaVowels, els.alphaGlyphs]) el.hidden = true;
     if (!writeItems().length) { // a list with none, or only marks Write doesn't have
@@ -3491,6 +3582,14 @@ function renderAlphabet() {
     return;
   }
   renderAlphaActions(); // where a hint was ("Tap a letter to hear its name") till 2026-12-16
+  const rows = alphaLayoutNow() === 'list';
+  for (const b of els.alphaLayout.children) b.setAttribute('aria-checked', String(b.dataset.alphaLayout === alphaLayoutNow()));
+  if (rows) { // List: one table, whichever set or list
+    for (const x of [els.alphaGrid, els.alphaVowels, els.alphaGlyphs, els.alphaList]) x.hidden = true;
+    els.alphaRows.hidden = false;
+    renderAlphaRows(list);
+    return;
+  }
   els.alphaGrid.hidden = set !== 'consonants';
   els.alphaVowels.hidden = set !== 'vowels';
   els.alphaGlyphs.hidden = !GLYPH_SETS.has(set);
@@ -4426,13 +4525,18 @@ const markGlyph = (name) => {
 
 // Symbols' and Digits' tiles (2026-12-06): a section each of the ten digits and of numbers; Symbols one.
 // A tile says its name or number; held, or Details, the word dialog (as a Tones syllable's).
-function renderGlyphGrid(set) {
-  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+// Symbols' and Digits' sections: the tiles' (renderGlyphGrid) and the rows' (renderAlphaRows).
+function glyphSections(set) {
   const cards = alphaSets[set].cards;
-  const sections = set === 'digits'
+  return set === 'digits'
     ? [{ title: 'The ten digits', cards: cards.filter((c) => /^[๐-๙]$/.test(c.thai)) }, { title: 'Numbers', cards: cards.filter((c) => !/^[๐-๙]$/.test(c.thai)), wide: true }]
     : [{ title: 'Tone marks', cards: cards.filter((c) => isToneMark(c.thai)) }, { title: 'Vowel marks', note: 'their names, for spelling aloud', cards: ['เ◌', 'แ◌', 'โ◌', 'ใ◌', 'ไ◌', '◌ะ', '◌า', '◌ิ', '◌ี', '◌ื', '◌ุ', '◌ู', '◌ั', '◌็', '◌ํ', 'อ', 'ย', 'ว'].map((t) => cards.find((c) => c.thai === t)).filter(Boolean) },
       { title: 'Other marks and signs', cards: cards.filter((c) => !isToneMark(c.thai) && !isVowelMark(c.thai)) }];
+}
+function renderGlyphGrid(set) {
+  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const cards = alphaSets[set].cards;
+  const sections = glyphSections(set);
   // A tone mark's dialog is its own (the tone it gives each class), as on the Tones page.
   const open = (b, c) => (isToneMark(c.thai) ? showMarkPop(b, c) : showWordPop(b, c));
   els.alphaGlyphs.dataset.set = set;
@@ -6537,7 +6641,7 @@ function fitToneWord(el = els.tlTh) { // the Alphabet's Quiz's word too (els.aqT
 // An answer's Thai word, as large as its button has room for (the user, 2026-12-20, of Read's Which word with two
 // answers, each 24 px in a button 140 tall: "the thai text in the buttons is too small... can we make it a bit bigger
 // where there is space"). One size for the set, the tightest button's: its width with a margin each side, and its
-// height over the line under the word. Never under the stylesheet's size, which is all two rows of buttons have room for.
+// height over the line under the word. Two rows of buttons have room only for the stylesheet's size.
 const ANSWER_WORD_MAX = 44;
 function fitAnswerWords(box = els.tlAnswers) { // the Alphabet's Quiz's too (els.aqAnswers)
   const words = [...box.querySelectorAll('.tl-opt-th')];
@@ -6545,6 +6649,7 @@ function fitAnswerWords(box = els.tlAnswers) { // the Alphabet's Quiz's too (els
   if (!words.length || !box.offsetParent) return;
   const base = parseFloat(getComputedStyle(words[0]).fontSize);
   let px = ANSWER_WORD_MAX;
+  let tall = Infinity; // what the height alone allows
   for (const w of words) {
     const pill = w.parentElement;
     const cs = getComputedStyle(pill);
@@ -6552,9 +6657,13 @@ function fitAnswerWords(box = els.tlAnswers) { // the Alphabet's Quiz's too (els
     let h = pill.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     for (const k of pill.children) if (k !== w) h -= k.offsetHeight + gap;
     const room = pill.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 24; // 12 clear each side
-    px = Math.min(px, h / (parseFloat(getComputedStyle(w).lineHeight) / base), base * (room / Math.max(1, w.offsetWidth)));
+    tall = Math.min(tall, h / (parseFloat(getComputedStyle(w).lineHeight) / base));
+    px = Math.min(px, tall, base * (room / Math.max(1, w.offsetWidth)));
   }
-  if (Math.floor(px) > base) for (const w of words) w.style.fontSize = `${Math.floor(px)}px`;
+  // Under the stylesheet's size only where the button is too short for it: five answers at the largest text on a 664
+  // screen were 2 px taller than their buttons, a tone mark at the button's top edge (2026-12-20, the user's go-ahead).
+  const to = Math.floor(px) > base ? Math.floor(px) : tall < base ? Math.max(16, Math.floor(tall)) : 0;
+  if (to) for (const w of words) w.style.fontSize = `${to}px`;
 }
 
 function renderToneQuiz() {
@@ -21196,6 +21305,7 @@ function bindEvents() {
   els.aqNext.addEventListener('click', () => nextAlphaQuestion());
   // The Alphabet: Learn | Letters | Cards | Write, and the grid's class colours.
   els.alphaPageButtons.forEach((b) => b.addEventListener('click', () => goAlphaPage(b.dataset.alphaPage)));
+  for (const b of els.alphaLayout.children) b.addEventListener('click', () => setAlphaLayout(b.dataset.alphaLayout)); // Letters' Blocks | List
   els.settingsModal.addEventListener('click', (e) => {
     if (e.target.dataset.close !== undefined) closeSettings();
   });
