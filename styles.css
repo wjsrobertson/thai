@@ -4430,7 +4430,9 @@ html.dialog-kb .modal.confirm-modal {
 .sp-nav:disabled { visibility: hidden; }
 .sp-nav-icon { width: 24px; height: 24px; }
 /* The lines' bar, a segment a line to tap (practiceLine, 2026-12-02): a thin bar in a 32 px tall button. */
-.sp-dots { display: flex; gap: 4px; margin: -6px 0 -8px; }
+/* The lines' row: ‹, the bar, › (2026-12-20), the arrows the stories' own (.sp-nav), under them. */
+.sp-lines { display: flex; align-items: center; gap: 4px; margin: -10px 0 -12px; }
+.sp-dots { flex: 1; min-width: 0; display: flex; gap: 4px; }
 .sp-dot { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; padding: 0; background: none; border: 0; border-radius: 4px; cursor: pointer; }
 .sp-dot::before { content: ''; flex: 1; height: 5px; border-radius: 3px; background: var(--border); transition: height .15s; }
 .sp-dot.done::before { background: var(--accent); }

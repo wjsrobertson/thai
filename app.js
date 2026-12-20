@@ -12503,16 +12503,17 @@ function renderStoryPractice() {
   }
   const d = storyById(run.ids[run.idx]);
   const head = popEl('div', 'sp-head');
-  const nav = (label, step, path) => {
+  const arrow = (label, path, go, off) => {
     const b = popEl('button', 'sp-nav');
     b.type = 'button';
     b.title = label;
     b.setAttribute('aria-label', label);
     b.append(lineIcon('page-icon sp-nav-icon', '0 0 24 24', path));
-    b.addEventListener('click', () => practiceStory(step));
-    b.disabled = run.ids.length < 2;
+    b.addEventListener('click', go);
+    b.disabled = off;
     return b;
   };
+  const nav = (label, step, path) => arrow(label, path, () => practiceStory(step), run.ids.length < 2);
   // The title row is the stories' (‹ › and "Story 3 of 10"; the title opens their list), the bar under it
   // the lines' (a segment a line, "Line 3 of 6" under it): each control by what it moves (2026-12-02).
   const title = popEl('button', 'sp-title', d.name);
@@ -12537,7 +12538,15 @@ function renderStoryPractice() {
     dots.append(b);
   });
   const lineWhere = popEl('div', 'sp-line-where', run.ended ? 'How it went' : `Line ${fmtCount(run.pos + 1)} of ${fmtCount(run.lines.length)}`);
-  const parts = [head, dots, lineWhere];
+  // ‹ › for the lines too, each side of their bar, as the stories' are of the title (2026-12-20, the user: "add
+  // arrows for the line navigation, to each side of the existing lines bars, similar to the story back forward
+  // buttons just above it"). They stop at the ends (hidden there, their room kept, so the bar doesn't move);
+  // from "How it went", ‹ is the last line.
+  const lineRow = popEl('div', 'sp-lines');
+  const last = run.lines.length - 1;
+  lineRow.append(arrow('Previous line', 'M15 5l-7 7 7 7', () => practiceLine(run.ended ? last : run.pos - 1), !run.ended && run.pos === 0),
+    dots, arrow('Next line', 'M9 5l7 7-7 7', () => practiceLine(run.pos + 1), run.ended || run.pos >= last));
+  const parts = [head, lineRow, lineWhere];
   if (run.ended) parts.push(...practiceEnd(run, d));
   else {
     if (kind === 'listen') parts.push(practiceModes(kind), ...listenCard(run, d)); // Build has one way (2026-12-02)

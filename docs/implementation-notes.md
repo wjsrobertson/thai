@@ -13884,3 +13884,18 @@ The user's yes to the first two of three clean-up steps, once no listed topic ha
   refuse either field, and prune the mp3s that have left the manifest since the intros began to go.
 - Checked headless (390x664): the four stories' eight paragraphs under Step 1, a rhyme's line playing; บ's dialog
   "Looks like ป", `lookalikesOf` as before (บ: ป ษ; ร: ธ); a topic's page; a resize; no errors. topic_learn.py: all pass.
+
+## Stories' Listen and Build: ‹ › for the lines (2026-12-20)
+
+The user: "In the Stories/Listen section - please add arrows for the line navigation, to each side of the existing
+lines bars, similar to the story back forward buttons just above it".
+
+- The bar of lines sits in a row, `.sp-lines`: ‹, the bar (`.sp-dots`), ›. The arrows are the stories' own
+  (`.sp-nav`, 44 by 44, the same icon), in the same columns under them. Build has them too: the head is shared
+  (renderStoryPractice).
+- They move a line at a time (`practiceLine`, as a tap on a segment does, so an answered line comes back as it was
+  left). They don't wrap: ‹ is hidden at the first line and › at the last, their room kept, so the bar doesn't move.
+  From "How it went", ‹ is the last line.
+- The row is 4px taller than the bar alone was (44 with margins of -10 and -12, against 32 with -6 and -8).
+- Checked: `tools/probes/story_lines.py` (new) at 390x664, 390x844 at the largest text, 430x763 e-ink and 1280x800,
+  Listen and Build: sizes, columns, the ends, a line each way, the bar staying put, nothing past the screen's side.
