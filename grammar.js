@@ -631,7 +631,7 @@ export const CHAPTERS = [
   {
     id: 'who', name: 'I, you and they', about: 'ผม, ฉัน, คุณ, พี่, เขา, oneself, each other',
     say: ['ทำ|เอง', 'รัก|กัน', 'รัก|ตัวเอง', 'ไป|ด้วยกัน', 'ไป|คนเดียว', 'พวกเขา|ไป|แล้ว', 'ผม|จอง|ห้อง|ไว้|ครับ', 'กู|หิว|แล้ว', 'ข้าพเจ้า|เป็น|คนไทย', 'เชิญ|ท่าน|ทาง|นี้|ครับ', 'แก|จะ|กิน|อะไร',
-      'เขา|ไม่ว่าง|ค่ะ', 'ท่าน|ไม่|อยู่|ครับ', 'มัน|บ้า|ไป|แล้ว', 'พวกมัน|เอา|กระเป๋า|ไป|แล้ว'],
+      'เขา|ไม่ว่าง|ค่ะ', 'ท่าน|ไม่|อยู่|ครับ', 'มัน|บ้า|ไป|แล้ว', 'พวกมัน|เอา|กระเป๋า|ไป|แล้ว', 'พี่|โอ๊ต', 'น้อง|แพร'],
     frames: [
       { id: 'phom', ask: 'I (a man, polite)', pat: 'ผม + verb', tl: 'phǒm', ex: 'ผมเพิ่งซื้อโทรศัพท์ใหม่', mix: ['chan', 'rao'] },
       { id: 'chan', ask: 'I (a woman, or in songs)', pat: 'ฉัน + verb', tl: 'chǎn', ex: 'ฉันต้องไปแล้ว', mix: ['phom', 'nuu'] },
@@ -664,6 +664,10 @@ export const CHAPTERS = [
       { id: 'they', title: 'เขา, มัน, เรา and พวก', frames: ['he', 'it', 'rao', 'they'],
         text: ['เขา is he, she or they, and is said with a high tone. มัน is for things and animals, and is rude about a person. พวก in front makes a group: พวกเขา, พวกเรา.'],
         ex: ['เขาตอบไลน์แล้ว', 'มันอยู่ใต้เตียง', 'เราต้องคุยกัน', 'สุดท้ายพวกเราก็เดินไปด้วยกัน'], mark: ['พวกเรา', 'เขา', 'มัน', 'เรา'] },
+      // From Nicknames' intro (2026-12-20, as the next).
+      { id: 'nick', title: 'Nicknames',
+        text: ['Almost every Thai has a ชื่อเล่น, a nickname given at birth: a syllable or two, used for life by everyone from family to colleagues. The ชื่อจริง, the real name, is long and lives on forms, at school and in the news.', 'A nickname works as “I” and “you”. People call themselves by theirs, and others by พี่ or น้อง and the nickname: พี่โอ๊ต, น้องแพร.'],
+        ex: ['แพรไม่รู้ค่ะ', 'เรียกชื่อเล่นก็ได้'], mark: ['ชื่อเล่น', 'แพร'] },
       // From Pronouns in Practice's intro (2026-12-20, when the topics' intros went: app.js learnPlace).
       { id: 'pairs', title: 'I and you go in pairs',
         text: ['The words come in sets, and mixing them jars. ผม or ดิฉัน goes with คุณ. ฉัน goes with เธอ, in songs and films and between close friends. Couples say เค้า and ตัวเอง. กู and มึง are for close mates, or a fight.', 'เรา is “we”, and a casual “I” as well. From an adult to a child it can be “you”.'],

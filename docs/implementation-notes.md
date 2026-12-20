@@ -12758,7 +12758,7 @@ sounds, the loan endings and the Sound Pairs are in the Alphabet's Learn now, an
 | Homophones & Homographs (intro, tiles) | a spelling section of the Alphabet's Learn |
 | Rhyme & Alliteration (intro, tiles) | the same |
 | Reading Compounds, Native or Borrowed, Borrowed from Further Afield, Commonly Misspelt Words, The 20 ใ Words (intros) | the same, or their own |
-| Nicknames, Saying No Without Saying No, Staying Vague, Smiles, Peoples, Gender & Disability, Monks, Register Ladders, the four poetry topics (intros) | no Learn page has their subject |
+| Saying No Without Saying No, Staying Vague, Smiles, Peoples, Gender & Disability, Monks, Register Ladders, the four poetry topics (intros) | no Learn page has their subject |
 
 ### The layout check (2026-12-16)
 
@@ -13817,3 +13817,12 @@ said how counting works; eleven Grammar → Classifiers topics each opened with 
 - Checked: `tools/probes/topic_learn.py` at 390x664, 390x844 at the largest text and 1280x800: the eleven topics' buttons
   land on their sections, the six sections open with nothing past the screen's side, the switch's four pages (the set
   button gone on Learn only), three buttons out (a set's Quiz, a set's List, Grammar), and a chip plays.
+
+## Nicknames' intro goes (2026-12-20)
+
+The user's yes to treating it as stage one's. Grammar → I, you and they has a Nicknames section (`nick`, before I and
+you go in pairs): the ชื่อเล่น and the ชื่อจริง, and a nickname as "I" and "you" (พี่โอ๊ต, น้องแพร, said from their
+words' clips: the chapter's `say`), with แพรไม่รู้ค่ะ and เรียกชื่อเล่นก็ได้. The topic's `about` went and it has
+`learn: grammar-who:nick`. Where nicknames come from (looks, animals, English brands) wasn't carried over: ชื่อเล่น's
+card note says it, and the cards are the nicknames. 29 of the 46 intros are gone; 17 remain (the table under "Still to
+move into a section"). Checked: grammar_check, audit, backup_check, topic_learn.py at 390x664.

@@ -178,7 +178,7 @@
       "category": "Basics",
       "group": "First Words",
       "name": "Nicknames",
-      "about": "Almost every Thai has a ชื่อเล่น, a nickname given by their parents at birth: one or two syllables, used by everyone from family to colleagues for life. The ชื่อจริง, the real name, is often long and grand, and lives on forms, at school and in the news.\n\nNicknames come from everywhere: how the baby looked (เล็ก small, อ้วน fat, ดำ dark), animals and food (นก, หมู, ไก่, ปู, ส้ม), lovely things (แพร silk, พลอย a gem), and, more and more, English words and brands (Mint, Beer, Benz, Bank, Golf). Many are ordinary words, so นก is a bird or a person: context decides.\n\nNicknames work as pronouns. People call themselves by their nickname (แพรไม่รู้ค่ะ, I don't know), and others by พี่ or น้อง and the nickname: พี่โอ๊ต, น้องแพร. Pronouns in Practice has more.",
+      "learn": "grammar-who:nick",
       "cards": [
         { "thai": "ชื่อเล่น", "translit": "chʉ̂ʉ-lên", "english": "nickname", "note": "Almost every Thai has one and uses it daily, often an English word, a fruit or an animal: Nok, Lek, Ben…" },
         { "thai": "ชื่อจริง", "translit": "chʉ̂ʉ-jing", "english": "real (formal) name" },
