@@ -1781,7 +1781,7 @@ body { display: flex; flex-direction: column; }
 .stage[data-view="typing"] .typing-switch { display: inline-flex; } /* Typing's Type | Keys (2026-12-10) */
 .stage:is([data-view="classifiers"], [data-section="classifiers"]) .clf-switch { display: inline-flex; } /* Classifiers' List | Flashcards | Quiz (2026-11-29), its Flashcards the Flashcards page */
 .study-switch { display: none; }
-.stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"]):not([data-section="alphabet"], [data-section="classifiers"], [data-section="tones"], [data-section="grammar"]) .study-switch { display: inline-flex; }
+.stage:is([data-view="wordlist"], [data-view="flashcards"], [data-view="reading"], [data-view="learn"]):not([data-section="alphabet"], [data-section="classifiers"], [data-section="tones"], [data-section="grammar"]) .study-switch { display: inline-flex; }
 .alpha-switch { display: none; }
 .stage[data-view="alphabet"] .alpha-switch,
 .stage[data-section="alphabet"] .alpha-switch { display: inline-flex; }
@@ -2115,6 +2115,16 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .letter-word-tr { color: var(--accent); font-size: calc(15px * var(--fs, 1)); font-style: italic; }
 .glyph-words-more { display: block; }
 .glyph-words-more[hidden] { display: none; }
+
+/* Words' and Phrases' Learn (2026-12-20): the lesson alone, with no topic to choose. */
+.stage[data-view="learn"] { display: block; }
+.stage[data-view="learn"] .card-wrap,
+.stage[data-view="learn"] .flashcards-only,
+.stage[data-view="learn"] .wordlist-only,
+.stage[data-view="learn"] .topic-row {
+  display: none !important;
+}
+.study-learn { max-width: var(--page-width); margin: 0 auto; }
 
 /* Wordlist view */
 .stage[data-view="wordlist"] {

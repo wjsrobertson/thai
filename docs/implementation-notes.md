@@ -12750,15 +12750,14 @@ it a bit in Tones → Learn", Vowel Symbol Names "add it to alphabet symbols", L
 
 ### Still to move into a section (the user: "maintain a list - I think they should all be in sections / Learn really")
 
-Take a topic off this list when it moves. Brought up to date 2026-12-20 ("The topics' intros go", below): the final
-sounds, the loan endings and the Sound Pairs are in the Alphabet's Learn now, and their topics are plain lists.
+Take a topic off this list when it moves. Brought up to date 2026-12-20 (the notes from "The topics' intros go: stage
+one" on): 43 of the 46 intros are on Learn pages, and their topics are plain lists.
 
 | Topic | Where it could go |
 |---|---|
-| Homophones & Homographs (intro, tiles) | a spelling section of the Alphabet's Learn |
-| Rhyme & Alliteration (intro, tiles) | the same |
-| Reading Compounds, Native or Borrowed, Borrowed from Further Afield, Commonly Misspelt Words, The 20 ใ Words (intros) | the same, or their own |
-| Saying No Without Saying No, Staying Vague, Smiles, Peoples, Gender & Disability, Monks, Register Ladders, the four poetry topics (intros) | no Learn page has their subject |
+| Smiles (intro) | no Learn page has its subject |
+| Peoples: The Polite Names (intro) | the same |
+| Gender & Disability: The Polite Words (intro) | the same |
 
 ### The layout check (2026-12-16)
 
@@ -13826,3 +13825,40 @@ words' clips: the chapter's `say`), with แพรไม่รู้ค่ะ an
 `learn: grammar-who:nick`. Where nicknames come from (looks, animals, English brands) wasn't carried over: ชื่อเล่น's
 card note says it, and the cards are the nicknames. 29 of the 46 intros are gone; 17 remain (the table under "Still to
 move into a section"). Checked: grammar_check, audit, backup_check, topic_learn.py at 390x664.
+
+## Words → Learn and Phrases → Learn; fourteen more intros go (2026-12-20)
+
+The user, of the intros no Learn page had a place for: "some of this could go in new subsections in the Words
+section", "I meant Learn", "Phrases -> Learn sounds cool, let's try it".
+
+- **A view of its own, `learn`,** first in Words' and Phrases' switch: Learn | List | Cards (`STUDY_VIEWS`, so the
+  tab lit, the page saved in `prefs.pages` and the kind are Words' or Phrases'; `kindPage` takes it; Stories' kind
+  turns it into Read, as it does List). `#study-learn-section`, drawn by `renderStudyLearn` on each arrival: Words'
+  lesson or Phrases' (buildLesson keys 'words', 'phrases'). No topic to choose, so the topic button goes
+  (`.stage[data-view="learn"]`). List still opens the first time. The switch leaves Learn for the other page's top and
+  comes back to where the lesson was left (`goStudyLearn`).
+- **Words' seven sections:** where Thai words come from (Native or Borrowed, Borrowed from Further Afield); long words:
+  how they join (Reading Compounds); same sound, same spelling (Homophones & Homographs, its six tile sets now rows of
+  chips); rhyme and verse (Rhyme & Alliteration's tiles the same, Poetry: How Verse Works); words for verse (the two
+  Poetic Words); one idea, many words (Register Ladders, and Monks: Talking To and About); spellings people get wrong
+  (Commonly Misspelt Words, and The 20 ใ Words' school rhyme, a line a tap).
+- **Phrases' five:** saying no: putting it off; a reason nobody checks; offers go round twice; hearing a yes, hearing
+  a no (all Saying No Without Saying No); nosy questions, vague answers (Staying Vague).
+- **The examples are the topics' cards** (a chip says its card), and a section ends on "Topic: <name> ›", its List
+  (`openTopicList`); the switch's Learn then comes back with the section open. Native or Borrowed's cards have the
+  rule as their English, so their chips have a short meaning of the page's own.
+- **The fourteen topics' `about` and `board` went,** each with `learn: words:<section>` or `phrases:<section>`
+  (`learnPlace`: from a Words topic to Words' Learn is the same tab, so nothing "arrives" and it opens the section
+  itself). `audit_decks.py` knows the two places. No topic has tiles now but the Alphabet's and Tones' data topics;
+  `renderLetterBoard` is still there for a `board`, with none to draw.
+- **data/learn-phrases.json** (new; `tools/gen_audio.py` records it, keyed like a card's Thai): Thai a lesson's text
+  says that no card, note or story has. The intros had been recorded as topic paragraphs; once they went, สมาส, สนธิ,
+  คำพ้องเสียง, คำพ้องรูป and คำไวพจน์ would have lost their clips. The rhyme was one recording of all six lines; it's
+  six now, the only new mp3s. Add to the file when a lesson names Thai that nothing else has.
+- **Not carried over:** the tones that line ends favour in กลอนแปด, คำเอก and คำโท's counts in โคลง, เสื่อผืนหมอนใบ
+  (it was Peoples', which keeps its intro), ก็ได้ and ไม่สะดวก (not cards of Saying No), the Khmer prefixes in Thai
+  (written bang-, ban-, bam-: the bare syllables had clips only from the intro).
+- Checked: `tools/probes/topic_learn.py` at 390x664, 390x844 at the largest text and 1280x800: the fourteen topics'
+  buttons land on their sections; all twelve sections open with nothing past the screen's side and the chips counted
+  (none missing); each switch's three pages (the topic button gone on Learn only, the right tab lit); out to a topic's
+  list and back to the section. A rhyme line plays. audit, backup_check, stories check, grammar_check: fine.

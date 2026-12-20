@@ -405,6 +405,8 @@
            Phrases have List | Cards (2026-11-22, the user's call: the stories are Stories' now, Read
            only, without the switch: styles.css). -->
       <div class="segmented page-switch study-switch" role="radiogroup" aria-label="Page">
+        <!-- Learn (2026-12-20): Words' and Phrases' lessons, what their topics' intros said (renderStudyLearn). -->
+        <button type="button" role="radio" class="seg-btn" data-study-page="learn" aria-checked="false" aria-label="Learn" title="Learn"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14" /></svg><span class="seg-label">Learn</span></button>
         <button type="button" role="radio" class="seg-btn" data-study-page="wordlist" aria-checked="true" aria-label="List" title="The topic\'s words"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 10v9" /></svg><span class="seg-label">List</span></button>
         <button type="button" role="radio" class="seg-btn" data-study-page="flashcards" aria-checked="false" aria-label="Cards" title="Cards"><svg class="seg-icon page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM7 3h12a2 2 0 0 1 2 2v12" /></svg><span class="seg-label">Cards</span></button> <!-- "Cards" till 2026-11-27 (the user's call) -->
       </div>
@@ -1681,6 +1683,11 @@
         </div>
         </div>
       </div>
+    </section>
+
+    <!-- Words' and Phrases' Learn (renderStudyLearn; 2026-12-20): a lesson each, as Tones' Learn. -->
+    <section class="study-learn" id="study-learn-section" hidden>
+      <div class="tones-learn" id="study-learn"></div>
     </section>
 
     <section class="wordlist" id="wordlist-section" hidden>

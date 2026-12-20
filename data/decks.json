@@ -1144,8 +1144,8 @@
       "id": "conv-saying-no",
       "category": "Conversation",
       "name": "Saying No Without Saying No",
-      "about": "Between adults who aren't close, a flat ไม่ is rare, and to someone older or senior it's hardly ever said: it costs them face and makes you look rude. Thais say no by putting things off, giving a reason, or staying vague, and the listener hears the no.\n\nPutting it off: ไว้คราวหน้า, ไว้ก่อน, เดี๋ยวดูก่อน, ขอคิดดูก่อน, เดี๋ยวค่อยว่ากัน. \"Next time\" is a no unless a day comes with it.\n\nA reason nobody checks: ไม่สะดวก, ไม่ค่อยว่าง, ติดธุระ. \"Not very free\" answers the invitation; it isn't a report on your diary, and asking what the ธุระ is, is pushing.\n\nOffers go round twice. Offered food, a lift or help, many people decline once out of เกรงใจ (เกรงใจจัง, ไม่เป็นไร, ไม่ต้องหรอก). A good host insists (ไม่ต้องเกรงใจ), and the second offer is taken. A real no comes again, with a reason or a full stomach: อิ่มแล้ว.\n\nHearing a yes: ก็ได้ and แล้วแต่ are yeses with a shrug, ได้มั้ง hardly a yes at all, and คงไม่ได้ is a no. ไม่เอา is fine with family and close friends, and blunt anywhere else; ไม่ได้จริง ๆ is the no that comes after the soft ones.",
       "phrases": true,
+      "learn": "phrases:later",
       "cards": [
         { "thai": "ไม่ค่อยว่าง", "translit": "mâi khɔ̂i wâang", "english": "I'm a bit busy (lit. not very free)", "note": "Means: I'm not coming. An answer to the invitation, not a report on the diary.", "words": ["ไม่ค่อย::not really / not often / hardly", "ว่าง::empty / free / available"] },
         { "thai": "ไว้คราวหน้า", "translit": "wái khraao-nâa", "english": "next time", "note": "Usually a no to this time. A real yes comes with a day.", "words": ["ไว้::(keep / for later)", "คราวหน้า::next time"] },
@@ -1170,8 +1170,8 @@
       "category": "Conversation",
       "name": "Staying Vague: Nosy Questions",
       "description": "Thais ask about pay, age and love life freely; a vague answer is just as normal.",
-      "about": "Thais ask what you earn, what you paid and why you aren't married without meaning to pry, and a vague answer is just as normal: nobody presses for the number. Each question here comes before its answers.\n\nMoney: พอกินพอใช้ is the usual answer about pay, and พอมีพอกิน about how well off you are. หรอก softens a no: ไม่มากหรอก, ไม่แพงหรอก. ไม่บอกหรอก and ทายดูสิ are for friends, with a smile.\n\nAny question: ประมาณนั้น, เรื่องมันยาว and ไว้ค่อยเล่าให้ฟัง close it politely, and the asker hears that you'd rather not say.",
       "phrases": true,
+      "learn": "phrases:vague",
       "cards": [
         { "thai": "เงินเดือนเท่าไหร่", "translit": "ngən-dʉan thâo-rài", "english": "how much do you earn? (lit. salary how much)", "note": "Thais ask it freely; a vague answer is normal. Also ได้เงินเดือนเท่าไหร่.", "words": ["เงินเดือน::salary", "เท่าไหร่::how much / how many"] },
         { "thai": "พอกินพอใช้", "translit": "phɔɔ gin phɔɔ chái", "english": "enough to get by (lit. enough to eat, enough to spend)", "note": "The usual answer about pay: not rich, not poor.", "words": ["พอ::enough / as soon as", "กิน::to eat", "พอ::enough / as soon as", "ใช้::to use"] },
@@ -1873,7 +1873,7 @@
       "group": "Vowels",
       "name": "The 20 ใ Words",
       "description": "Two letters write the vowel ai: ใ (ไม้ม้วน) and ไ (ไม้มลาย). Only these 20 words use ใ; every other ai word uses ไ.",
-      "about": "Thai schoolchildren learn them with a rhyme: ผู้ใหญ่หาผ้าใหม่ ให้สะใภ้ใช้คล้องคอ ใฝ่ใจเอาใส่ห่อ มิหลงใหลใครขอดู จะใคร่ลงเรือใบ ดูน้ำใสและปลาปู สิ่งใดอยู่ในตู้ มิใช่อยู่ใต้ตั่งเตียง บ้าใบ้ถือใยบัว หูตามัวมาใกล้เคียง เล่าเท่าอยู่ในเพียง ยี่สิบม้วนจำจงดี. It ends \"that's all twenty ไม้ม้วน, remember them well\".",
+      "learn": "words:spelling",
       "cards": [
         { "thai": "ใหญ่", "translit": "yài", "english": "big" },
         { "thai": "ใหม่", "translit": "mài", "english": "new / again" },
@@ -2280,7 +2280,7 @@
       "group": "Words & Spelling",
       "name": "Reading Compounds",
       "description": "Pali and Sanskrit compounds: a linking sound (รัฐบาล rát-thà-baan), or two sounds merged (ธนาคาร).",
-      "about": "Pali and Sanskrit words join with no space between them, and schools teach two ways the join is read.\n\nสมาส: the words sit side by side, and the last letter of the first is said again with a short vowel: รัฐ rát + บาล baan = รัฐบาล rát-thà-baan. A written ◌ิ or ◌ุ that is silent at the end of a word comes back: ภูมิ phuum, ภูมิศาสตร์ phuu-mí-sàat. A native Thai word added on isn't linked (ภูมิใจ phuum-jai), though a few are linked anyway (ผลไม้).\n\nสนธิ: the meeting vowels merge into one: ธน + อาคาร = ธนาคาร (bank), สุข + อุทัย = สุโขทัย.",
+      "learn": "words:compounds",
       "cards": [
         { "thai": "รัฐบาล", "translit": "rát-thà-baan", "english": "government", "note": "รัฐ rát (state) + บาล (keeping): the ฐ is said again, rát-thà." },
         { "thai": "ราชการ", "translit": "râat-chá-gaan", "english": "government service / civil service", "note": "ราช râat (royal) + การ (work): râat-chá-gaan." },
@@ -2307,8 +2307,7 @@
       "group": "Words & Spelling",
       "name": "Homophones & Homographs",
       "description": "One sound, several spellings (บาท, บาตร); one spelling, two readings (สระ sà, sà-rà).",
-      "about": "คำพ้องเสียง: one sound, several spellings, often a native word beside a Pali or Sanskrit one with its silent letters: บาท (baht) and บาตร (alms bowl) are both bàat.\n\nคำพ้องรูป: one spelling, two readings, and only the sentence tells you which: สระ is sà (pond) or sà-rà (vowel).\n\nMany words are both, one spelling and one sound with several meanings: ขัน is a bowl, a rooster's crow, to tighten and funny.",
-      "board": {"hint": "Tap through each set: different spellings, the same sound.", "groups": [["ค่า", "ฆ่า", "ข้า"], ["บาท", "บาตร"], ["ศาล", "สาร", "สาน"], ["พัน", "พันธุ์", "ภัณฑ์"], ["จันทร์", "จันทน์"], ["โจทย์", "โจทก์"]]},
+      "learn": "words:same",
       "cards": [
         { "thai": "ค่า", "translit": "khâa", "english": "value", "note": "Also cost, fee. The same sound as ฆ่า (to kill) and ข้า (I, rough)." },
         { "thai": "ฆ่า", "translit": "khâa", "english": "to kill", "note": "The same sound as ค่า (value) and ข้า (I)." },
@@ -2338,7 +2337,7 @@
       "group": "Words & Spelling",
       "name": "Native or Borrowed",
       "description": "How to tell a native Thai word from a Pali, Sanskrit, Khmer, Chinese or English loan.",
-      "about": "Thai has borrowed from Pali and Sanskrit (religion, learning, the state), Khmer (royal and formal words), Chinese (food, trade) and English. Schools teach the signs.\n\nNative words (คำไทยแท้) are mostly one syllable, spell each final with the plain letter of its family (ก ด บ ง น ม ย ว), often carry tone marks, and have no silent letters. Pali and Sanskrit words are longer, use the rare letters (ฆ ฌ ฎ ฏ ฐ ฑ ฒ ณ ศ ษ ฬ ฤ), odd finals and silent letters, and almost never take a tone mark. Khmer words start บัง- บัน- บำ- บรร-, add ◌ำ, end in จ ญ ร ล ส, and often have a leading letter. Chinese words bring ◌๊ and ◌๋; English ones bring finals like ฟ and ล, silent letters, and tones the rules don't give.",
+      "learn": "words:origins",
       "cards": [
         { "thai": "พ่อ", "translit": "phɔ̂ɔ", "english": "native Thai: one syllable, with a tone mark", "note": "father / dad. Pali and Sanskrit loans almost never carry tone marks." },
         { "thai": "กิน", "translit": "gin", "english": "native Thai: a plain final letter", "note": "to eat. Native words spell each final with its family's plain letter: น for -n, ก for -k, ด for -t, บ for -p." },
@@ -2367,7 +2366,7 @@
       "category": "Thai Script",
       "group": "Words & Spelling",
       "name": "Borrowed from Further Afield",
-      "about": "Ayutthaya was a trading port. Persian and Indian merchants lived there, Malays traded from the south, the Portuguese arrived in 1511 as the first Europeans, and French missionaries and embassies followed in the 1660s to 80s. Each left words, mostly for things they brought: fruit, food, soap, coins, religion.\n\nMalay also gave many southern place names, and Lao shares words with Isan. Japanese is the newest source, through food and pop culture.\n\nOrigins here are from Wiktionary's etymologies (2026-10-15).",
+      "learn": "words:origins",
       "cards": [
         { "thai": "ทุเรียน", "translit": "thú-rian", "english": "durian", "note": "Malay: durian, from duri, \"thorn\"." },
         { "thai": "มังคุด", "translit": "mang-khút", "english": "mangosteen", "note": "Malay: manggustan, a form of manggis." },
@@ -2400,7 +2399,7 @@
       "category": "Thai Script",
       "group": "Words & Spelling",
       "name": "Commonly Misspelt Words",
-      "about": "Schools drill these because Thais get them wrong too, so you'll see the wrong forms on signs and in chat. Each note gives the usual mistake.",
+      "learn": "words:spelling",
       "cards": [
         { "thai": "สังเกต", "translit": "sǎng-gèet", "english": "to observe / notice", "note": "Not สังเกตุ: nothing after the ต." },
         { "thai": "อนุญาต", "translit": "à-nú-yâat", "english": "to permit, allow", "note": "Not อนุญาติ: nothing after the ต." },
@@ -2430,8 +2429,7 @@
       "group": "Words & Spelling",
       "name": "Rhyme & Alliteration",
       "description": "When two Thai syllables rhyme (กิน, ดิน, หิน), when they don't (กัน, การ), and alliteration (ร่าเริง).",
-      "about": "Thai verse is built on สัมผัส, rhyme. Two syllables rhyme (สัมผัสสระ) when they share the vowel, its length, and the final: กิน, ดิน, หิน. The tone and the first consonant don't matter: ดาว, ขาว and ข้าว all rhyme. A short vowel doesn't rhyme with a long one (กัน, การ), and different vowels don't rhyme even with the same final (เรียน, เรือน).\n\nสัมผัสอักษร is alliteration: syllables that start with the same sound, as in ร่าเริง and ยิ้มแย้ม. Poets put it inside a line, for its music.",
-      "board": {"hint": "Tap through each set: six rhyming sets (the tones differ, the rhyme holds), two pairs that don't rhyme, and three alliterating words.", "groups": [["กิน", "ดิน", "หิน"], ["ใจ", "ไป", "ไฟ"], ["มา", "ปลา", "ขา"], ["รัก", "พัก", "ผัก"], ["คน", "บน", "ฝน"], ["ดาว", "ข้าว", "ขาว"], ["กัน", "การ"], ["เรียน", "เรือน"], ["ร่าเริง", "ยิ้มแย้ม", "จริงจัง"]]},
+      "learn": "words:rhyme",
       "cards": [
         { "thai": "กิน", "translit": "gin", "english": "to eat", "note": "Rhymes with ดิน and หิน: the vowel i and the final n." },
         { "thai": "ดิน", "translit": "din", "english": "soil / earth", "note": "Rhymes with กิน and หิน, though หิน is rising." },
@@ -88704,7 +88702,7 @@
       "group": "Beliefs & Traditions",
       "name": "Monks: Talking To and About",
       "description": "Monks have their own words for eat, sleep, fall ill and die.",
-      "about": "Monks have their own words, as royalty do, and laypeople switch to them when talking to or about a monk. Monks are called by rank and age: หลวงพ่อ for an abbot or a senior monk, หลวงพี่ for a younger one, หลวงตา for an old one, เณร for a novice.\n\nA monk calls himself อาตมา and a layperson โยม, and says เจริญพร where you would say ครับ. You นิมนต์ (invite) a monk, ถวาย or ประเคน (offer, hand) things to him, and กราบ (bow to the floor) three times.\n\nEveryday verbs change too: a monk ฉัน (eats), จำวัด (sleeps), อาพาธ (is ill) and มรณภาพ (dies). Monks eat nothing after noon, and a woman never touches a monk: she lays an offering on a cloth he puts down.",
+      "learn": "words:register",
       "cards": [
         { "thai": "หลวงพ่อ", "translit": "lǔang-phɔ̂ɔ", "english": "Luang Por (a senior monk; lit. royal father)", "note": "For an abbot or a respected older monk, and before a famous monk's name." },
         { "thai": "หลวงพี่", "translit": "lǔang-phîi", "english": "a younger monk (lit. royal elder brother)", "note": "For a monk not much older than you." },
@@ -88969,7 +88967,7 @@
       "group": "Language & Literature",
       "name": "Register Ladders: Eat, Sleep, Ill, Die",
       "description": "One idea, many words: from rude to royal, by who is doing it and where you are.",
-      "about": "Thai changes the verb itself, not just the tone of voice, depending on who is doing it and where you are. Four ladders you meet every day: eat, sleep, be ill, die.\n\nEat: แดก (rude), กิน (everyday), ทาน (polite, to guests and elders), รับประทาน (formal: labels, speeches); a monk ฉัน, the king เสวย. Sleep: นอน; a monk จำวัด; the king บรรทม. Ill: ไม่สบาย, ป่วย; a monk อาพาธ; royalty ประชวร.\n\nDie has the most rungs: ซี้แหงแก๋ and ตาย among friends, or for animals; เสีย, gently, in the family; เสียชีวิต in the news; ถึงแก่กรรม for the honoured; มรณภาพ for a monk; สวรรคต for a king. ไปสบายแล้ว softens it further.\n\nThe word follows the person, not the listener: the abbot ฉัน even when you tell a friend, and you would hardly say your own grandmother ตาย.",
+      "learn": "words:register",
       "cards": [
         { "thai": "แดก", "translit": "dɛ̀ɛk", "english": "to eat (rude)", "note": "Like \"stuff your face\". Fine among close friends, rude otherwise." },
         { "thai": "กิน", "translit": "gin", "english": "to eat", "note": "Also to take medicine: กินยา. Polite: ทาน." },
@@ -89615,7 +89613,7 @@
       "category": "Culture & Values",
       "group": "Language & Literature",
       "name": "Poetry: How Verse Works",
-      "about": "กลอนแปด is the commonest form. A บท (stanza) has four วรรค (lines) of about eight syllables, called สดับ, รับ, รอง and ส่ง. The rhymes chain together: the end of สดับ rhymes with the 3rd or 5th syllable of รับ; the end of รับ with the end of รอง; the end of รอง with the 3rd or 5th syllable of ส่ง; and the end of each stanza with the end of the next stanza's รับ. Line ends favour certain tones: a rising one for รับ, a mid or high one for รอง and ส่ง. Poem: The Morning Market, on the Reading page, follows all of this.\n\nกาพย์ยานี ๑๑ has lines of 5 + 6 syllables. โคลงสี่สุภาพ has four lines, with seven คำเอก and four คำโท in fixed places. ฉันท์ is built from patterns of ครุ (heavy) and ลหุ (light) syllables, after Pali and Sanskrit metres.",
+      "learn": "words:rhyme",
       "cards": [
         { "thai": "บท", "translit": "bòt", "english": "piece (of writing), lesson, verse", "note": "In verse, a stanza: a กลอนแปด บท has four วรรค." },
         { "thai": "วรรค", "translit": "wák", "english": "space (between words); line of verse", "note": "In a กลอนแปด, a line of about eight syllables. เว้นวรรค is to leave a space." },
@@ -89645,7 +89643,7 @@
       "group": "Language & Literature",
       "name": "Poetic Words: Nature",
       "description": "Verse and song use many words for the same thing (คำไวพจน์).",
-      "about": "Thai verse needs words of different sounds for the same thing, to fit the rhymes and tones, so it keeps several for each, mostly from Pali and Sanskrit. Schools teach them as คำไวพจน์, synonyms. You'll meet them in poems, song lyrics, and names: ศศิธร and กาญจนา are girls' names.",
+      "learn": "words:poetic",
       "cards": [
         { "thai": "จันทร์", "translit": "jan", "english": "the moon (literary)", "note": "The everyday word is พระจันทร์. Also Monday, วันจันทร์." },
         { "thai": "จันทรา", "translit": "jan-thraa", "english": "moon (poetic, from Sanskrit)", "note": "แสงจันทรา, moonlight." },
@@ -89679,7 +89677,7 @@
       "category": "Culture & Values",
       "group": "Language & Literature",
       "name": "Poetic Words: People & Things",
-      "about": "More of verse's synonyms. Love poems and old songs are full of words for a beautiful woman (นงคราญ, ทรามวัย, กัลยา), and some live on in modern names and places: สุวรรณภูมิ airport is \"the golden land\".",
+      "learn": "words:poetic",
       "cards": [
         { "thai": "นารี", "translit": "naa-rii", "english": "woman (poetic)", "note": "The everyday word is ผู้หญิง." },
         { "thai": "สตรี", "translit": "sà-trii", "english": "woman (formal)", "note": "Formal and in verse: ห้องน้ำสตรี, ladies' toilets." },

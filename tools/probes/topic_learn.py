@@ -24,14 +24,14 @@ exec(head + r'''
           const bar = [...document.querySelectorAll('.page-switch')].find((x) => x.getClientRects().length)?.getBoundingClientRect();
           return JSON.stringify({ view: document.querySelector('main.stage').dataset.view, open: h?.id || '', title: h?.innerText.replace(/\\s+/g, ' '), top: r && Math.round(r.top), bar: bar && Math.round(bar.bottom),
             on: [...document.querySelectorAll('.page-switch .seg-btn[aria-checked="true"]')].filter((x) => x.getClientRects().length).map((x) => x.innerText.trim() || x.getAttribute('aria-label')) }); })()"""))
-        want = {'tones': 'tones', 'tones-read': 'tones', 'alphabet': 'alphabet', 'time': 'time', 'date': 'time', 'classifiers': 'classifiers'}.get(place, 'grammar')
+        want = {'tones': 'tones', 'tones-read': 'tones', 'alphabet': 'alphabet', 'time': 'time', 'date': 'time', 'classifiers': 'classifiers', 'words': 'learn', 'phrases': 'learn'}.get(place, 'grammar')
         ok = a['label'] and not a['about'] and not a['board'] and not a['over'] and a['h'] >= 44 and b['view'] == want
         if sec: ok = ok and b['open'].endswith('-' + sec) and b['top'] is not None and 0 <= b['top'] < H * .45
         bad += not ok
         print('ok ' if ok else 'BAD', id, '|', to, '|', a, '|', b)
         if to not in seen: shot(ws, f'{O}/{tag}-{to.replace(":", "_")}.png'); seen.add(to)
     # Every section of the Learn pages landed on: opened, nothing thrown, nothing wider than the screen.
-    for go in ["goTonePage('learn')", "goAlphaPage('learn')", "(setPreferences({ timePage: 'learn', timeKind: 'date' }), goTo('time'))", "goClfPage('learn')"]:
+    for go in ["goTonePage('learn')", "goAlphaPage('learn')", "(setPreferences({ timePage: 'learn', timeKind: 'date' }), goTo('time'))", "goClfPage('learn')", "goStudyLearn('words')", "goStudyLearn('phrases')"]:
         ev(f"({go}, 1)"); time.sleep(.8)
         n = int(js(ws, "[...document.querySelectorAll('.lesson-head')].filter((x) => x.offsetParent).length"))
         for i in range(n):
@@ -60,6 +60,24 @@ exec(head + r'''
     ev("(goClfPage('learn'), 1)"); time.sleep(.6); js(ws, "document.querySelector('#clf-learn-everyday').click()"); time.sleep(.4)
     js(ws, "window.__plays.length = 0; [...document.querySelectorAll('#clf-learn .lesson-word')].find((b) => b.offsetParent).click()"); time.sleep(2.5)
     print('plays after a chip', js(ws, 'window.__plays.length'))
+    # Words' and Phrases' Learn: the switch's three pages (the topic button gone on Learn only), the tab lit, a
+    # section's button out to its topic's list, and back to Learn with the section still open.
+    for kind, sec, topic in [('words', 'same', 'Homophones & Homographs'), ('phrases', 'vague', 'Staying Vague: Nosy Questions')]:
+        ev(f"(goTo('{kind}'), 1)"); time.sleep(.6)
+        for page in ['learn', 'wordlist', 'flashcards', 'learn']:
+            js(ws, f"document.querySelector('.study-switch [data-study-page={page}]').click()"); time.sleep(.9)
+            m = json.loads(js(ws, f"""(() => {{ const vis = {vis}; return JSON.stringify({{ on: [...document.querySelectorAll('.study-switch .seg-btn[aria-checked="true"]')].map((b) => b.dataset.studyPage),
+              n: [...document.querySelectorAll('.study-switch .seg-btn')].filter((b) => b.getClientRects().length).length, topic: vis('#deck-button'), learn: vis('#study-learn'), list: vis('#wordlist-section'), card: vis('.card-wrap'),
+              tab: document.querySelector('.tabs [aria-selected="true"]')?.dataset.view, heads: [...document.querySelectorAll('#study-learn .lesson-head')].length, y: Math.round(scrollY), over: document.documentElement.scrollWidth > innerWidth }}); }})()"""))
+            ok = m['on'] == [page] and m['n'] == 3 and m['topic'] == (page != 'learn') and m['learn'] == (page == 'learn') and m['list'] == (page == 'wordlist') and m['card'] == (page == 'flashcards') and m['tab'] == kind and not m['over'] and m['heads'] == (7 if kind == 'words' else 5)
+            bad += not ok; print('ok ' if ok else 'BAD', kind, page, m)
+        js(ws, f"document.querySelector('#study-learn-{sec}').click()"); time.sleep(.4)
+        js(ws, "[...document.querySelectorAll('#study-learn .lesson-practise')].find((b) => b.offsetParent).click()"); time.sleep(.9)
+        m = json.loads(js(ws, """JSON.stringify({ view: document.querySelector('main.stage').dataset.view, deck: document.querySelector('#deck-button')?.innerText.replace(/\\s+/g, ' ').trim(), y: Math.round(scrollY) })"""))
+        js(ws, "document.querySelector('.study-switch [data-study-page=learn]').click()"); time.sleep(.8)
+        back = js(ws, """[...document.querySelectorAll('.lesson-head[aria-expanded="true"]')].find((x) => x.offsetParent)?.id || ''""")
+        ok = m['view'] == 'wordlist' and topic in m['deck'] and back == f'study-learn-{sec}'
+        bad += not ok; print('ok ' if ok else 'BAD', kind, 'out and back', m, back)
     print('bad', bad, '| errs', js(ws, 'JSON.stringify(window.__errs)'))
 finally: proc.terminate()
 ''')

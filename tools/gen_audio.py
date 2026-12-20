@@ -38,6 +38,7 @@ MANIFEST = AUDIO_DIR / 'manifest.json'
 CLASSIFIERS = ROOT / 'data' / 'classifiers.json'  # its counted phrases aren't recorded (see the notes' loop)
 SPELLING_PARTS = ROOT / 'data' / 'spelling-parts.json'
 TIME_PHRASES = ROOT / 'data' / 'time-phrases.json'
+LEARN_PHRASES = ROOT / 'data' / 'learn-phrases.json'
 
 # manifest language -> card field
 FIELDS = {'th': 'thai', 'en': 'english'}
@@ -292,6 +293,17 @@ async def main():
     # The Time section's times and their parts (data/time-phrases.json, written by
     # `node tools/time_phrases.mjs --write`; the Time spike, 2026-10-21), keyed under 'th' like a
     # card's Thai. One that is a card's Thai (บ่าย, เที่ยงคืน) keeps that card's sample.
+    # Thai that a Learn page's text says and no card, note or story has (data/learn-phrases.json, kept by hand;
+    # 2026-12-20, when the topics' intros, which had been recorded, moved into the lessons: app.js
+    # renderStudyLearn), keyed under 'th' like a card's Thai.
+    if LEARN_PHRASES.exists():
+        for text in json.loads(LEARN_PHRASES.read_text()):
+            if ('th', text) in entries:
+                continue
+            said = spoken_text(text, 'th')
+            name = sample_name(said, voices['th'], args.rate)
+            entries[('th', text)] = name
+            samples[name] = (said, voices['th'], False)
     if TIME_PHRASES.exists():
         for text in json.loads(TIME_PHRASES.read_text()):
             if ('th', text) in entries:
