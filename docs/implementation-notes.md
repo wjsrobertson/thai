@@ -12750,18 +12750,15 @@ it a bit in Tones → Learn", Vowel Symbol Names "add it to alphabet symbols", L
 
 ### Still to move into a section (the user: "maintain a list - I think they should all be in sections / Learn really")
 
-Take a topic off this list when it moves.
+Take a topic off this list when it moves. Brought up to date 2026-12-20 ("The topics' intros go", below): the final
+sounds, the loan endings and the Sound Pairs are in the Alphabet's Learn now, and their topics are plain lists.
 
 | Topic | Where it could go |
 |---|---|
-| Final Sound Families, Final Consonant Sounds | Alphabet, a Learn page (or Tones → Learn, Step 3) |
-| English Loan Endings | with the final sounds |
-| Sound Pairs (3) | a Sound Pairs page, Listen's way, in Tones or Alphabet |
-| Homophones & Homographs | a spelling Learn page |
-| Rhyme & Alliteration | a spelling Learn page |
-
-Plain text topics that overlap Tones and Alphabet, not yet compared in detail: The Five Tones, Tone Marks & Symbols, Live &
-Dead Syllables, Tone Rules, Read the Tone, Vowels Before a Final.
+| Homophones & Homographs (intro, tiles) | a spelling section of the Alphabet's Learn |
+| Rhyme & Alliteration (intro, tiles) | the same |
+| Reading Compounds, Native or Borrowed, Borrowed from Further Afield, Commonly Misspelt Words, The 20 ใ Words (intros) | the same, or their own |
+| Nicknames, Saying No Without Saying No, Staying Vague, Smiles, Peoples, Gender & Disability, Monks, Register Ladders, the four poetry topics (intros) | no Learn page has their subject |
 
 ### The layout check (2026-12-16)
 
@@ -13755,3 +13752,40 @@ base and give them titles (as Home's Typing panel has had since 2026-12-15).
 - Checked: `tools/probes/typing_keys.py` at 390x664, 390x844, 430x763 (Light, Largest) and 1280x800:
   two titles in order, no switch, no key past the page's sides, a key on each layer putting its detail
   under that layer and above the tab bar.
+
+## The topics' intros go: stage one (2026-12-20)
+
+The user: "review the topics with special features / large intros to see if we have covered the information in Learn
+sections. Ideally I'd like to get rid of all the special intros and just have the topics as word/phrase lists", then
+"do stage one first … add links to other app sections / learn pages if appropriate". 46 listed topics had an `about`,
+8 of them a `board` of tiles too. Stage one is the 17 a Learn page covered, or nearly.
+
+- **Gone from decks.json** (`about`, and `board` where there was one): Live & Dead Syllables, Tone Rules, Read the
+  Tone, Tone Marks & Symbols, Grammar Terms: Sounds & Tones, Days of the Week, Polite Particles, Classifiers: This One,
+  How Many & Each, Pronouns in Practice, Final Sound Families, the three Sound Pairs, English Loan Endings, Clusters &
+  Odd Spellings, Where Words Begin and End, Poetry: Words in the Poems. No card changed. Tone Rules' description lost
+  "see Tone Chants" (a topic that left the lists on 12-16).
+- **What only an intro said is on a Learn page now.** Tones: the five tones as English intonation (section 1), the
+  marks' names counting one to four (Step 2), ฉัน said high (When the rules don't hold). Alphabet: ฑ, ฤ and the unread
+  -ti and -tu (When a final follows), English endings (The final sounds), and two new sections, **Sounds to tell
+  apart** (the Sound Pairs' hand-in-front-of-the-mouth test and twelve of their pairs to tap; Quiz's by-ear drill
+  moved here from The final sounds) and **Where a word ends** (◌์ and ๆ, the rare letters, the grammar signposts,
+  ตากลม, r dropping in speech). Grammar: I and you go in pairs (a new section of I, you and they), parents', teachers'
+  and doctors' titles, นึง and ละ after a classifier, "the mark means telling" for ค่ะ and คะ.
+- **Not carried over:** คุณ's origin as a title, the Royal Institute's name for its loan rules, "each mark is fancier
+  than the last", and the tiles themselves (the pairs' words are chips in the lesson; the rest are the topics' cards).
+- **`learn` in decks.json** (app.js `learnPlace`, `openLearnPlace`): where a listed topic's subject is taught, a place
+  or place:lesson section (`tones:ends`, `tones-read`, `alphabet:pairs`, `date:days`, `grammar-who:pairs`). The topic's
+  page has a button under its name, a lesson's Practise button the other way round ("Learn: Tones ›", "Learn: Grammar,
+  I, you and they ›"), which opens that page with the section open and its heading under the bar. The 17, and Final
+  Consonant Sounds and The Five Tones, which never had an intro. `audit_decks.py --errors` checks the place and the
+  section (`LEARN_PLACES`; Grammar's against grammar.js).
+- **A lesson drawn once opens its section on arriving** (`arriveLessons`, buildLesson's `show`): Tones' Learn is
+  built once, so a section asked for on a second visit stayed shut. That was so coming back from a deck's cards too.
+- **Recordings:** ten Thai runs that only an intro or a tile had left the manifest (ก ค, ตัวนี้, ตุ, พฤหัส, พุธ, อังคาร,
+  เสาร์, อันไหน, แมวสองตัวนี้, the Royal Institute's rules' name); their mp3s are still in data/audio, unreferenced.
+  Nothing new was recorded: every Thai run in the new text is a card's or a note's.
+- Checked: `tools/probes/topic_learn.py` (needs debug_serve.py) at 390x664, 390x844 at the largest text and 1280x800:
+  each of the 19 topics shows the button and no intro, lands on the right page and section, and every section of
+  Tones', the Alphabet's and Date's Learn opens with nothing past the screen's side. grammar_check, numbers_check,
+  backup_check, stories check: fine.

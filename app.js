@@ -404,6 +404,7 @@ const els = {
   installBtn: document.getElementById('install-btn'),
   offlineHelp: document.getElementById('offline-help'),
   wordlistAbout: document.getElementById('wordlist-about'),
+  wordlistLearn: document.getElementById('wordlist-learn'),
   wordlistLetters: document.getElementById('wordlist-letters'),
   wordlistLetterGrid: document.getElementById('wordlist-letter-grid'),
   wordlistLettersHint: document.getElementById('wordlist-letters-hint'),
@@ -1070,6 +1071,33 @@ const SECTION_LINKS = {
   'tones:learn': ['Tones: Learn', 'Letter classes, tone marks and the rules'],
   'tones:listen': ['Tones: Listen', 'Words that differ only in tone'],
 };
+// A listed topic's way to where its subject is taught (decks.json `learn`; 2026-12-20, the user, of the topics'
+// intros: "get rid of all the special intros and just have the topics as word/phrase lists … add links to other
+// app sections / learn pages"). A place, or place:the lesson's section to open there. What an intro said is on that
+// page now; the topic's page has a button to it under its name (renderWordlist). tools/audit_decks.py knows the places.
+function learnPlace(to = '') {
+  const [place, sec = ''] = to.split(':');
+  const lesson = (key, label, go, page = place) => ({ label: `Learn: ${label}`, go: () => {
+    if (sec) lessonBack = { page, to: null, open: new Map([[key, sec]]), left: null }; // arriveLessons opens it
+    go();
+  } });
+  if (place === 'tones') return lesson('tones', 'Tones', () => goTonePage('learn'));
+  if (place === 'tones-read') return { label: 'Practise: Tones, Read', go: () => goTonePage('read') };
+  if (place === 'alphabet') return lesson('alphabet', 'Alphabet', () => goAlphaPage('learn'));
+  if (place === 'time' || place === 'date') return lesson(place, place === 'date' ? 'Date' : 'Time', () => { setPreferences({ timePage: 'learn', timeKind: place }); goTo('time'); }, 'time');
+  if (place.startsWith('grammar-')) {
+    const ch = GRAMMAR_CHAPTERS.find((c) => c.id === place.slice(8));
+    return ch ? lesson(`grammar-${ch.id}`, `Grammar, ${ch.name}`, () => openGrammar(ch.id, 'learn'), 'grammar') : null;
+  }
+  return null;
+}
+function openLearnPlace(to) {
+  const at = learnPlace(to);
+  if (!at) return;
+  at.go();
+  // The section it opened, to the top (under the bar: scroll-margin), as a tap on its heading leaves it.
+  [...document.querySelectorAll('.lesson-head[aria-expanded="true"]')].find((h) => h.offsetParent)?.scrollIntoView({ block: 'start' });
+}
 function openSectionLink(to) {
   const [section, at] = to.split(':');
   if (section === 'tones') return goTonePage(at || 'learn');
@@ -5055,6 +5083,11 @@ function arriveLessons(page) {
   if (back?.page === page) {
     back.open.forEach((id, key) => lessonsOpen.set(key, id));
     lessonLeft = back.left;
+    // A lesson drawn once (Tones') isn't built again on arriving, so its section is opened here (2026-12-20: a
+    // topic's Learn button opened nothing on a second visit, nor did coming back from a deck's cards). Its words
+    // are measured once the page shows.
+    lessons.forEach(({ key, show }) => show(lessonsOpen.get(key) || ''));
+    requestAnimationFrame(() => lessons.forEach((_, box) => { if (box.offsetParent) fitLessonWords(box); }));
   }
   if (back?.to !== page) lessonBack = null;
 }
@@ -5080,10 +5113,10 @@ function buildLesson(box, sections, key) {
       if (on) h.scrollIntoView({ block: 'start' }); // its heading to the top (under the bar: scroll-margin)
     });
     sec.append(h, inner);
-    return { sec, set };
+    return { sec, set, id };
   });
   box.replaceChildren(...parts.map((p) => p.sec));
-  lessons.set(box, { key, shut: () => parts.forEach((p) => p.set(false)) });
+  lessons.set(box, { key, shut: () => parts.forEach((p) => p.set(false)), show: (id) => parts.forEach((p) => p.set(p.id === id)) });
   fitLessonWords(box);
 }
 
@@ -5119,6 +5152,9 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   สบาย: 'well', สมุด: 'exercise book', ตลาด: 'market', ถนน: 'road', ขนม: 'snack', บริษัท: 'company', บริการ: 'service', พร: 'blessing', ละคร: 'TV drama',
   กระดาษ: 'paper', กลม: 'round', กว้าง: 'wide', ขรุขระ: 'bumpy', ขลุ่ย: 'flute', ขวา: 'right', ครับ: 'polite word (a man)', คลอง: 'canal', ควัน: 'smoke', ตรง: 'straight', ประตู: 'door', ปลา: 'fish', ผลัก: 'push', พระ: 'monk', เพลง: 'song',
   จริง: 'true', สร้าง: 'build', เศร้า: 'sad', เสร็จ: 'finished', ทราบ: 'know (formal)', ทราย: 'sand',
+  บัณฑิต: 'graduate', ฤดู: 'season', อังกฤษ: 'England', ฤกษ์: 'lucky time', ญาติ: 'relative', เหตุ: 'cause', อุบัติเหตุ: 'accident',
+  กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', กอล์ฟ: 'golf', ฟิล์ม: 'film',
+  ไก่: 'chicken', ไข่: 'egg', จาน: 'plate', ชาน: 'porch', เป็ด: 'duck', เผ็ด: 'spicy', ป้า: 'aunt', ผ้า: 'cloth', ตา: 'eye', ทา: 'spread on', บ้า: 'crazy', ใบ: 'leaf', ตี: 'hit',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
 const VOWEL_CHANGES = [
@@ -5139,6 +5175,7 @@ function renderAlphaLearn() {
   const cards = (label, set) => lessonPractise(`Cards: ${label}`, () => { setAlphaSet(set); goAlphaPage('cards'); });
   const write = (label, set) => lessonPractise(`Write: ${label}`, () => { setAlphaSet(set); goAlphaPage('write'); });
   const quiz = (label, id) => lessonPractise(`Quiz: ${label}`, () => { setPreferences({ alphaQuiz: id }); goAlphaPage('quiz'); }); // 2026-12-19
+  const topic = (id) => { const d = deckOfId(id); return d ? lessonPractise(`Cards: ${d.name}`, () => openTopicCards(id)) : null; }; // a topic's own cards, as Time's Learn has them
   const changes = el('div', 'al-changes');
   changes.append(...VOWEL_CHANGES.map(([alone, before, a, b, why]) => {
     const row = el('div', 'al-change');
@@ -5214,11 +5251,18 @@ function renderAlphaLearn() {
       words('จริง', 'สร้าง', 'เศร้า', 'เสร็จ'),
       text('In a few more, ทร at the start is said as s:'),
       words('ทราบ', 'ทราย'),
+      // ฑ, ฤ and the silent ติ: Clusters & Odd Spellings' intro, here when the topics' intros went (2026-12-20, the
+      // user: "get rid of all the special intros and just have the topics as word/phrase lists").
+      sub('Letters from Pali and Sanskrit'),
+      text('ฑ is usually th, and d in a few words. ฤ is a vowel written as a letter: rʉ on its own, ri after some consonants, and rəə in one word.'),
+      words('บัณฑิต', 'ฤดู', 'อังกฤษ', 'ฤกษ์'),
+      text('A last -ti or -tu is often written and not read. The -ti comes back inside many longer words.'),
+      words('ญาติ', 'เหตุ', 'อุบัติเหตุ'),
       sub('ว, a consonant or a vowel?'),
       text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
       words('พวก', 'สวย', 'ขวด'),
       text('The shape changes but the length doesn’t. ตัว is long, and so is พวก. That matters for its tone: พ is low class, the vowel is long and it ends in a stop, so it’s falling.'),
-      lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels'), quiz('vowels before a final', 'closed'), quiz('unwritten vowels', 'hidden')),
+      lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels'), quiz('vowels before a final', 'closed'), quiz('unwritten vowels', 'hidden'), topic('script-spellings')),
     ]],
     ['sounds', 'The final sounds', [
       text('A syllable can end in only eight consonant sounds, so many letters sound different at the end. The three stops, -k, -t and -p, are cut off short, with no puff of air.'),
@@ -5228,7 +5272,33 @@ function renderAlphaLearn() {
       sub('-n, which ร, ล and ญ become too'), words('กิน', 'อาหาร', 'บุญ'),
       sub('-m and -ng'), words('ชาม', 'ลิง'),
       sub('-i and -o, the glides ย and ว'), words('ยาย', 'ขาว'),
-      lessonRow(quiz('final sounds', 'final'), quiz('whole words', 'say'), quiz('sounds by ear', 'ear')),
+      // English Loan Endings' intro (2026-12-20).
+      sub('Words from English'),
+      text('An English ending that Thai doesn’t have takes the nearest of the eight: f and v become -p, s, sh and ch become -t, and l becomes -n, or -w in speech.'),
+      words('กราฟ', 'แก๊ส', 'โค้ช', 'บิล', 'อีเมล'),
+      text('A last r isn’t said, and of two consonants at the end one is left silent. ◌์ over a letter says it’s written and not read.'),
+      words('เบอร์', 'กอล์ฟ', 'ฟิล์ม'),
+      lessonRow(quiz('final sounds', 'final'), quiz('whole words', 'say'), topic('script-finals'), topic('script-loan-endings')),
+    ]],
+    // The Sound Pairs topics' intros and tiles (2026-12-20): the pairs to tap, and Quiz's by-ear drill.
+    ['pairs', 'Sounds to tell apart', [
+      text('Thai keeps apart some sounds that English hears as one. Hold a hand in front of your mouth: kh, ch, ph and th send out a puff of air, and g, j, p and t send none.'),
+      sub('g and kh, j and ch'), words('ไก่', 'ไข่'), words('จาน', 'ชาน'),
+      sub('p and ph, t and th'), words('เป็ด', 'เผ็ด'), words('ป้า', 'ผ้า'), words('ตา', 'ทา'),
+      text('ป and ต have no puff, so to English ears they sound like b and d. But บ and ด are a true b and d, and each pair here is two words.'),
+      sub('b and p, d and t'), words('บ้า', 'ป้า'), words('ใบ', 'ไป'), words('ดี', 'ตี'),
+      lessonRow(quiz('sounds by ear', 'ear'), topic('script-sound-pairs-g-kh'), topic('script-sound-pairs-p-ph'), topic('script-sound-pairs-b-p')),
+    ]],
+    // Where Words Begin and End's intro (2026-12-20): where a syllable starts is in the sections above.
+    ['words', 'Where a word ends', [
+      text('With no spaces, reading is finding where each word stops. Native Thai words are mostly one syllable, so take each syllable as a word first.'),
+      text('A syllable with an unwritten a leans on the next one, so its word goes on. ◌์ and ๆ end a word.'),
+      text('The rare letters ศ, ษ, ธ, ภ, ฐ and ณ mark a longer word, from Pali or Sanskrit.'),
+      text('The small grammar words are signposts: จะ, ไม่ and กำลัง come just before a verb, and ครับ, ค่ะ, นะ and ไหม end a sentence.'),
+      text('A few strings read two ways, and only the sentence decides: ตากลม is ตา กลม, round eyes, or ตาก ลม, to sit out in the breeze.'),
+      sub('In speech'),
+      text('Blends soften when people talk fast: the r often drops, so ครับ is kháp. Many say r as l, and รถ is lót.'),
+      lessonRow(quiz('word breaks', 'breaks'), topic('script-word-breaks')),
     ]],
   ], 'alphabet');
 }
@@ -5999,6 +6069,8 @@ function renderTonesPage() {
     ['tones', 'The five tones', [
       text('Every Thai syllable is said on one of five tones, and the tone is part of the word: change it and it’s another word. Tap a tone for more on it.'),
       tones,
+      // From Grammar Terms: Sounds & Tones' intro (2026-12-20, when the topics' intros went: LEARN_PLACES).
+      text('English has all five shapes, as intonation: mid is ordinary speech, low a flat, bored “hmm”, falling a firm “No!”, high a surprised “Huh!” and rising a questioning “Really?”'),
       ...(fives.length ? [sub('All five on one syllable. Tap each to hear it:'), ...fives] : []),
       row(practise('Practise: Listen', () => goTonePage('listen')), deckOf('tone', 'The five tones')),
     ]],
@@ -6018,6 +6090,7 @@ function renderTonesPage() {
     ['marks', 'Step 2: the tone marks', [
       text('A mark sits over the first consonant and decides the tone with its class, whatever the ending. ◌่ and ◌้ are the common two; ไม้ตรี and ไม้จัตวา go on mid-class letters only.'),
       marks,
+      text('The names count up: ไม้เอก is the first mark, ไม้โท the second, ไม้ตรี the third and ไม้จัตวา the fourth. เอก, โท, ตรี and จัตวา are old words for first to fourth.'), // Tone Marks & Symbols' intro (2026-12-20)
       text('On a low-class letter a mark gives the tone one step on from a mid- or high-class one: ◌่ is falling, not low; ◌้ is high, not falling. So ไม่ is falling and ไม้ high, while ป่า is low and ป้า falling.'),
       row(deckOf('mark', 'Tone marks')),
     ]],
@@ -6063,6 +6136,7 @@ function renderTonesPage() {
     ['odd', 'When the rules don’t hold', [
       text('The rules give nearly every Thai word its tone. A few common words are said otherwise, and these are worth knowing by heart:'),
       (() => { const box = el('div', 'lesson-odds'); box.append(...['เขา', 'ไหม', 'ก็'].map(odd).filter(Boolean)); return box; })(),
+      text('ฉัน is spelt rising too, and said high in everyday speech. Read aloud carefully, all three keep the tone they’re written with.'), // Clusters & Odd Spellings' intro (2026-12-20)
       ...(loans.length ? [text('Words borrowed from English keep the tones Thai speakers gave them, often high on the last syllable, whatever the spelling says:'), chips(loans.map((c) => chip(c)))] : []),
     ]],
   ];
@@ -8178,6 +8252,9 @@ function renderWordlist() {
     }
     return el;
   }));
+  const learn = deck.kind === 'topic' ? learnPlace(deck.decks[0].learn) : null;
+  els.wordlistLearn.hidden = !learn;
+  els.wordlistLearn.replaceChildren(...(learn ? [lessonPractise(learn.label, () => openLearnPlace(deck.decks[0].learn))] : []));
   renderLetterBoard(deck);
   const kind = scopeKind(deck); // a choice of phrases adds to your phrase list (2026-11-22)
   const words = targetWords(kind);

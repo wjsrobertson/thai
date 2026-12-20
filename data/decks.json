@@ -149,8 +149,8 @@
       "category": "Basics",
       "group": "First Words",
       "name": "Pronouns in Practice",
-      "about": "Thai has many words for I and you, and choosing one says who you are to each other: older or younger, close or not, man or woman, at home or at work. Often the best choice is none. Thai drops pronouns whenever it's clear who is meant: ไปไหนมา, กินข้าวหรือยัง.\n\nFamily and role words do the work instead. Someone older is พี่ and calls themself พี่; someone younger is น้อง. Parents are แม่ and พ่อ to their children of any age; teachers are ครู, doctors หมอ. Strangers get the same words by age: ป้า, ลุง, พี่, น้อง.\n\nMany people, women especially, call themselves by their nickname: แพรไม่รู้ค่ะ. It sounds warm and modest. ฉัน, the textbook I, can sound bookish or blunt in real conversation; it lives in songs, books and subtitles. Girls and young women say หนู to elders. เรา is we, a casual I, or you from an adult to a child.\n\nคุณ is the polite you for strangers, customers and colleagues. Its root is virtue, merit (บุญคุณ, คุณภาพ), and it began as a title (คุณแม่, คุณหมอ), so between close people it sounds distant, and between partners like the start of a row.\n\nThe words come in pairs, and mixing them jars: ผม or ดิฉัน with คุณ (polite), ฉัน with เธอ (songs, films, close friends), เค้า with ตัวเอง (couples), กู with มึง (close mates, or a fight), อั๊ว with ลื้อ (old Chinatown).",
       "phrases": true,
+      "learn": "grammar-who:pairs",
       "cards": [
         { "thai": "ไปไหนมา", "translit": "pai nǎi maa", "english": "where have you been?", "note": "Often just a greeting; ไปธุระมา (been out on errands) is a fine answer.", "words": ["ไป::to go", "ไหน::where / which", "มา::to come"] },
         { "thai": "กินข้าวหรือยัง", "translit": "gin khâao rʉ̌ʉ-yang", "english": "have you eaten yet?", "note": "Really a greeting, like \"how are you?\". …หรือยัง = …yet? Answer กินแล้ว, or ยัง (not yet).", "words": ["กิน::to eat", "ข้าว::rice", "หรือยัง::… yet? (question tag)"] },
@@ -936,7 +936,7 @@
       "group": "Time & Date",
       "name": "Days of the Week",
       "description": "วัน (wan) means \"day\". Each day is named after a planet.",
-      "about": "The days are named after the same planets as in French and Spanish: จันทร์ is the moon, as in Monday and lundi; อังคาร Mars, as in mardi; พุธ Mercury; พฤหัส Jupiter; ศุกร์ Venus; เสาร์ Saturn; and อาทิตย์ the sun.\n\nEach day has a colour too, and many Thais wear their birthday's: Monday yellow, Tuesday pink, Wednesday green, Thursday orange, Friday blue, Saturday purple, Sunday red.",
+      "learn": "date:days",
       "cards": [
         { "thai": "วัน", "translit": "wan", "english": "day" },
         { "thai": "สัปดาห์", "translit": "sàp-daa", "english": "week", "note": "Formal. In speech, อาทิตย์ (aa-thít) — literally \"sun\" — is more common for \"week\"." },
@@ -1470,7 +1470,7 @@
       "id": "lang-grammar-grammar-terms-sounds-tones",
       "category": "Talking About Language",
       "name": "Grammar Terms: Sounds & Tones",
-      "about": "Hear the tones in English intonation: falling like a firm \"No!\", rising like a questioning \"Really?\", high like a surprised \"Huh!\", low like a flat, bored \"hmm\", and mid like ordinary speech.",
+      "learn": "tones:tones",
       "cards": [
         { "thai": "พยัญชนะ", "translit": "phá-yan-chá-ná", "english": "consonant" },
         { "thai": "สระ", "translit": "sà-rà", "english": "vowel" },
@@ -1932,6 +1932,7 @@
       "group": "Tones & Reading",
       "name": "The Five Tones",
       "description": "What each of the five tones sounds like, with a familiar word to hear it in. Start here, then see Tone Marks, Live & Dead Syllables and Tone Rules for how spelling decides the tone.",
+      "learn": "tones:tones",
       "cards": [
         { "thai": "ปลา", "translit": "plaa", "english": "mid tone: level, at your normal pitch", "note": "เสียงสามัญ. Keep the pitch flat in the middle of your voice, like a calm, unemphatic \"ah\". Shape: → (level, middle). ปลา = fish. Also mid: มา to come, กิน to eat, ตา eye." },
         { "thai": "ไก่", "translit": "gài", "english": "low tone: level, below your normal pitch", "note": "เสียงเอก. Steady and lower than your normal voice, a little flat and heavy; don't let it rise at the end. Shape: → (level, low). ไก่ = chicken. Also low: ป่า forest, สี่ four, ข่า galangal." },
@@ -1949,7 +1950,7 @@
       "group": "Tones & Reading",
       "name": "Tone Marks & Symbols",
       "description": "The audio says each mark's name.",
-      "about": "The names count up: ไม้เอก ◌่ is 1, ไม้โท ◌้ 2, ไม้ตรี ◌๊ 3 and ไม้จัตวา ◌๋ 4. เอก, โท, ตรี and จัตวา are old words for first to fourth, and each mark is fancier than the last.\n\nไม้ตรี and ไม้จัตวา only go on mid-class letters in standard spelling, so either one tells you the letter's class. Slang and sound words sometimes break the rule.",
+      "learn": "tones:marks",
       "cards": [
         { "thai": "◌่", "translit": "mái èek", "english": "tone mark 1", "note": "Mid and high class: low tone (ป่า pàa, forest). Low class: falling (แม่ mɛ̂ɛ, mother).", "say": "ไม้เอก" },
         { "thai": "◌้", "translit": "mái thoo", "english": "tone mark 2", "note": "Mid and high class: falling tone (ข้าว khâao, rice). Low class: high (ม้า máa, horse).", "say": "ไม้โท" },
@@ -1970,7 +1971,7 @@
       "group": "Tones & Reading",
       "name": "Live & Dead Syllables",
       "description": "Every syllable is live or dead, by how it ends. With no tone mark, that decides its tone: see Tone Rules.",
-      "about": "Hum the end of the syllable. If the sound can go on, it's live (คำเป็น); if it stops short, it's dead (คำตาย).\n\nLive: a long vowel, or a final -m, -n, -ng, -i or -o. ◌ำ, ไ, ใ and เ-า end in -m, -i and -o, so they're always live. Dead: a short vowel with nothing after it, or a final -k, -t or -p, however long the vowel.\n\nOnly the ending counts, so a long vowel can be dead (ปาก) and a short one live (กิน). And live or dead only changes the tone when there's no tone mark.",
+      "learn": "tones:ends",
       "cards": [
         { "thai": "คำเป็น", "translit": "kham-pen", "english": "live syllable: it ends in a sound you can hold", "note": "คำ = word or syllable, เป็น = alive. Hum the end: if it can go on, it's live." },
         { "thai": "คำตาย", "translit": "kham-taai", "english": "dead syllable: it stops short", "note": "ตาย = dead. A short vowel, or a final -k, -t or -p, cuts the sound off." },
@@ -1999,8 +2000,8 @@
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Tone Rules",
-      "description": "Tone = consonant class + live or dead syllable (see Live & Dead Syllables) + tone mark. One example word per rule; its meaning is in the note. To learn them by heart, see Tone Chants.",
-      "about": "Live or dead? Try to hum the end. A syllable ending in a long vowel or in m, n, ng, y or w can be held, so it's live; one that stops short, on a short vowel or a k, p or t, is dead. Then two defaults: high-class letters with no mark rise (ขา, สี, หู), and dead syllables on mid- and high-class letters are low (กัด, ขับ).\n\nA shortcut for low-class letters: a tone mark gives the tone one step higher than on a mid-class letter. With ◌่ they're falling, not low; with ◌้ they're high, not falling. So ไม่ (not) is falling and ไม้ (wood) high, while ป่า (forest) is low and ป้า (aunt) falling.",
+      "description": "Tone = consonant class + live or dead syllable (see Live & Dead Syllables) + tone mark. One example word per rule; its meaning is in the note.",
+      "learn": "tones:chart",
       "cards": [
         { "thai": "ตา", "translit": "taa", "english": "mid class, live syllable, no mark: mid tone", "note": "eye. Live = ends in a long vowel or in -m, -n, -ng, -i, -o." },
         { "thai": "ป่า", "translit": "pàa", "english": "mid class + tone mark 1: low tone", "note": "forest" },
@@ -2093,7 +2094,7 @@
       "group": "Tones & Reading",
       "name": "Read the Tone",
       "description": "Twenty-five syllables to read the tone of, five for each tone: the class, the mark, live or dead.",
-      "about": "Each card is a syllable whose tone you work out from the rules: its first letter's class, its tone mark, and whether it's live or dead. Five of each tone, across the three classes, the four marks, live and dead syllables, and a leading ห or อ.\n\nOn the Alphabet's Cards page, with Tones chosen, Recognition offers tones as the answers: hear or read the syllable, then pick its tone.",
+      "learn": "tones-read",
       "cards": [
         { "thai": "กา", "translit": "gaa", "english": "mid tone — crow", "note": "Mid class, live, no mark: mid." },
         { "thai": "ปลา", "translit": "plaa", "english": "mid tone — fish", "note": "A cluster takes its first letter's class: ป is mid. Live, no mark: mid." },
@@ -2128,6 +2129,7 @@
       "group": "Tones & Reading",
       "name": "Final Consonant Sounds",
       "description": "Thai has only 8 final sounds, so many letters change sound at the end of a syllable. -k, -t and -p are unreleased. Thai schools group them into families: see Final Sound Families.",
+      "learn": "alphabet:sounds",
       "cards": [
         { "thai": "นก", "translit": "nók", "english": "final sound -k", "note": "bird. Unreleased: stop the k without a puff of air. Letters: ก ข ค ฆ." },
         { "thai": "มด", "translit": "mót", "english": "final sound -t", "note": "ant. Unreleased t. Letters: ด ต ถ ท ธ จ ช ซ ศ ษ ส ฎ ฏ ฐ ฑ ฒ." },
@@ -2154,7 +2156,7 @@
       "group": "Tones & Reading",
       "name": "Final Sound Families",
       "description": "Thai schools sort final consonants into \"mothers\" (แม่), each named after a sample word: dozens of final letters, only eight end sounds.",
-      "board": {"hint": "Tap to hear each final: none (แม่ ก กา), then -k -t -p, then -ng -n -m -y -w.", "groups": [["กา"], ["กก", "กด", "กบ"], ["กง", "กน", "กม", "เกย", "เกอว"]]},
+      "learn": "alphabet:sounds",
       "cards": [
         { "thai": "แม่ ก กา", "translit": "mɛ̂ɛ gɔɔ gaa", "english": "no final consonant (open syllable)", "note": "e.g. มา, ดี, ไป." },
         { "thai": "แม่กก", "translit": "mɛ̂ɛ gòk", "english": "the -k family", "note": "Ends in ก ข ค ฆ. e.g. นก (bird), สุข (happy).", "words": ["แม่::mother / mum", "กก::gok, the -k final class (in mae gok)"] },
@@ -2182,8 +2184,7 @@
       "group": "Tones & Reading",
       "name": "English Loan Endings",
       "description": "English words end in sounds a Thai syllable can't: f, v, s, z, ch, th, l, r, two consonants together. Each becomes one of Thai's eight endings, or is written and not said.",
-      "about": "A Thai syllable ends in one of eight sounds: -m, -n, -ng, -y, -w, or -p, -t, -k, unreleased (see Final Consonant Sounds). An English loan's spelling follows the Royal Institute's rules for writing English in Thai (หลักเกณฑ์การทับศัพท์ภาษาอังกฤษ), and the Thai ending decides the sound:\n\n-p, -b, -f, -v → said -p (written ป บ พ ฟ)\n\n-t, -d, -s, -z, -sh, -ch, -j, -th → said -t (ต ด ท ส ซ ช ธ)\n\n-k, -g → said -k (ก ค)\n\n-l → said -n (ล), often -w in speech\n\n-r → not said (ร์)\n\n-m, -n, -ng → as in English\n\nTwo consonants at the end: the extra ones are written with ์ (การันต์) and not said.\n\nNewer loans sometimes keep a real f or s, and loans ending in -p, -t or -k usually take a high tone, whatever the tone rules give.",
-      "board": {"hint": "Tap to hear them, grouped by the ending Thai gives: -p, -t, -k, then -l, then letters left silent.", "groups": [["แอป", "กราฟ", "กอล์ฟ"], ["เสิร์ฟ", "ลิฟต์"], ["เน็ต", "การ์ด", "เทนนิส"], ["แก๊ส", "โค้ช", "บลูทูธ"], ["เค้ก", "บล็อก", "เฟซบุ๊ก"], ["บิล", "อีเมล"], ["ไฟล์", "ไลน์"], ["เบอร์", "แบรนด์", "ฟิล์ม"]]},
+      "learn": "alphabet:sounds",
       "cards": [
         { "thai": "แอป", "translit": "ɛ́p", "english": "app", "note": "English -p stays -p, but unreleased: the lips close with no puff of air. -b ends the same way (คลับ, club: khláp)." },
         { "thai": "กราฟ", "translit": "gráap", "english": "graph", "note": "English -f: ฟ at the end is in the -p family, so it's said -p." },
@@ -2215,7 +2216,7 @@
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Clusters & Odd Spellings",
-      "about": "ฑ, ฤ and the silent endings come from Pali and Sanskrit words, spelt as in those languages. ฑ is usually th, but d in a few words such as บัณฑิต. ฤ is a vowel letter: rʉ on its own and after ค น พ ม ห, ri after ก ต ท ป ศ ส, and rəə in ฤกษ์. A final ติ or ตุ is often not read (ญาติ yâat), but the ติ comes back in many compounds (อุบัติเหตุ ù-bàt-tì-hèet).\n\nฉัน, ไหม and เขา are spelt to be rising but said high in everyday speech; read aloud carefully, they keep the written tone.",
+      "learn": "alphabet:final",
       "cards": [
         { "thai": "ปลา", "translit": "plaa", "english": "true cluster: both letters are said", "note": "fish. The 15 clusters: กร กล กว ขร ขล ขว คร คล คว ตร ปร ปล ผล พร พล." },
         { "thai": "ขวา", "translit": "khwǎa", "english": "a cluster takes the first letter's class", "note": "right (side). ข is high class, so it is rising." },
@@ -2249,7 +2250,7 @@
       "group": "Tones & Reading",
       "name": "Where Words Begin and End",
       "description": "Thai writes no spaces between words.",
-      "about": "Thai leaves no spaces between words, only between phrases and sentences. Reading it comes down to where each syllable starts and which syllables make a word.\n\nWhere a syllable starts: a front vowel (เ แ โ ไ ใ) is written before the consonant it's said after, so a syllable starts at it, and a tone mark sits over the letter a syllable starts with. Where two letters have no vowel written between them, look at the second: if it ends the syllable, the vowel is o (คน khon); if it starts the next one, the first letter takes a short a (สมุด sà-mùt). With no vowels at all, work from the end (ถนน thà-nǒn). A true cluster counts as one letter (กลม glom), and a front vowel before two letters that aren't a cluster belongs to the second (เสมอ sà-mə̌ə).\n\nWhere a word ends: native Thai words are mostly one syllable, so take each syllable as a word first. A syllable with an unwritten a leans on the next, so its word goes on. ◌์ and ๆ end a word. Letters such as ศ ษ ธ ภ ฐ ณ mark a long word from Pali or Sanskrit. The small grammar words are signposts: จะ, ไม่ and กำลัง come just before a verb, and ครับ, ค่ะ, นะ and ไหม end a sentence. A few strings read two ways, and only the sentence decides: ตากลม is ตา กลม, round eyes, or ตาก ลม, to sit out in the breeze.\n\nIn speech, clusters soften: the r often drops (ครับ as kháp) or turns to l (รถ as lót). English loans bring clusters Thai doesn't have, such as f + r in ฟรี.",
+      "learn": "alphabet:words",
       "cards": [
         { "thai": "คน", "translit": "khon", "english": "two letters alone: an unwritten o between them", "note": "person. Nothing follows the second letter, so it ends the syllable, with an o before it: นก nók (bird), รถ rót (car), ผม phǒm (I; hair)." },
         { "thai": "สมุด", "translit": "sà-mùt", "english": "the second letter has its own vowel: an unwritten a before it", "note": "exercise book. ม has its own vowel, ◌ุ, so it starts the second syllable, and ส, left alone, takes a short a. Also สนุก sà-nùk (fun), สบาย sà-baai (well)." },
@@ -2636,8 +2637,7 @@
       "group": "Sound Pairs",
       "name": "Sound Pairs: g and kh, j and ch",
       "description": "ก (g) and จ (j) have no puff of air; ข/ค (kh) and ช/ฉ (ch) have one.",
-      "about": "Hold a hand in front of your mouth: the aspirated one (kh, ch, ph, th) puffs air, the other doesn't. Each pair has the same tone and vowel, so only the first sound differs.\n\nFor a listening drill, switch Flashcards to Listen → English.",
-      "board": {"hint": "Tap each pair: ก and จ on the left have no puff of air, the letters on the right have one.", "groups": [["ไก่", "ไข่"], ["กา", "คา"], ["กาง", "คาง"], ["กัน", "คัน"], ["กว้าง", "ขว้าง"], ["จาน", "ชาน"], ["จุด", "ฉุด"]]},
+      "learn": "alphabet:pairs",
       "cards": [
         { "thai": "ไก่", "translit": "gài", "english": "chicken", "note": "g, no puff. Compare ไข่ (kh) egg.", "partners": ["ไข่::egg"] },
         { "thai": "ไข่", "translit": "khài", "english": "egg", "note": "kh, a puff of air. Compare ไก่ (g) chicken.", "partners": ["ไก่::chicken"] },
@@ -2661,8 +2661,7 @@
       "group": "Sound Pairs",
       "name": "Sound Pairs: p and ph, t and th",
       "description": "ป (p) and ต (t) have no puff of air; พ/ผ (ph) and ท/ถ (th) have one. Duck or spicy, close or wrong depend on it.",
-      "about": "Hold a hand in front of your mouth: the aspirated one (kh, ch, ph, th) puffs air, the other doesn't. Each pair has the same tone and vowel, so only the first sound differs.\n\nFor a listening drill, switch Flashcards to Listen → English.",
-      "board": {"hint": "Tap each pair: ป and ต on the left have no puff of air, the letters on the right have one.", "groups": [["ปา", "พา"], ["เป็ด", "เผ็ด"], ["ปิด", "ผิด"], ["ป้า", "ผ้า"], ["ตา", "ทา"], ["ไต", "ไทย"], ["ตก", "ถก"], ["ตี", "ที"]]},
+      "learn": "alphabet:pairs",
       "cards": [
         { "thai": "ปา", "translit": "paa", "english": "to throw", "note": "p, no puff. Compare พา (ph) to take someone along.", "partners": ["พา::to take (someone) / lead"] },
         { "thai": "พา", "translit": "phaa", "english": "to take (someone) / lead", "note": "ph, a puff of air. Compare ปา (p) to throw.", "partners": ["ปา::to throw"] },
@@ -2688,8 +2687,7 @@
       "group": "Sound Pairs",
       "name": "Sound Pairs: b and p, d and t",
       "description": "Real b and d against ป and ต, which English ears hear as b and d.",
-      "about": "ป and ต have no puff of air, so to English ears they sound like b and d. But บ and ด are true b and d, so crazy and aunt, good and hit are different words. Each pair has the same tone and vowel, so only the first sound differs.\n\nFor a listening drill, switch Flashcards to Listen → English.",
-      "board": {"hint": "Tap each pair: บ and ด on the left are voiced (b, d), ป and ต on the right aren't (p, t).", "groups": [["บ้า", "ป้า"], ["ใบ", "ไป"], ["บ่า", "ป่า"], ["บก", "ปก"], ["ดี", "ตี"], ["ดำ", "ตำ"]]},
+      "learn": "alphabet:pairs",
       "cards": [
         { "thai": "บ้า", "translit": "bâa", "english": "crazy / mad", "note": "b. Compare ป้า (p) aunt. Calling your aunt crazy is the classic slip.", "partners": ["ป้า::aunt (older than your parent)"] },
         { "thai": "ป้า", "translit": "pâa", "english": "aunt (older than your parent)", "note": "p. Compare บ้า (b) crazy.", "partners": ["บ้า::crazy / mad"] },
@@ -2776,9 +2774,9 @@
       "group": "Classifiers",
       "name": "Classifiers: This One, How Many & Each",
       "description": "Where the classifier goes. Each card is a short phrase; the note gives the pattern.",
-      "about": "To count: noun + number + classifier (แมวสามตัว). To point: noun + classifier + นี้, นั้น or ไหน (แมวตัวนี้). Both: noun + number + classifier + นี้ (แมวสองตัวนี้). กี่, ทุก, แต่ละ, หลาย, บาง and อีก come before the classifier; นึง, เดียว and ละ after it. Once it's clear what's meant, the classifier alone stands for the noun: ตัวนี้, อันไหน, ตัวสีแดง.",
       "phrases": true,
       "suggest": false,
+      "learn": "grammar-which:count",
       "cards": [
         { "thai": "หนังสือเล่มนี้", "translit": "nǎng-sʉ̌ʉ lêm níi", "english": "this book", "note": "Noun + classifier + นี้ = this …: รถคันนี้, แมวตัวนี้.", "words": ["หนังสือ::book", "เล่ม::(classifier) books, knives", "นี้::this (after a noun)"] },
         { "thai": "รถคันนั้น", "translit": "rót khan nán", "english": "that car", "note": "Noun + classifier + นั้น = that …; โน้น = that … over there.", "words": ["รถ::car / vehicle", "คัน::(classifier) cars, vehicles, umbrellas, spoons", "นั้น::that (after a noun)"] },
@@ -3096,7 +3094,7 @@
       "category": "Grammar",
       "name": "Polite Particles (Deep Dive)",
       "description": "These tiny end-of-sentence words change tone, politeness, and gender. Skipping them sounds blunt; using them right = native-feeling speech.",
-      "about": "ค่ะ or คะ? The mark means telling. ค่ะ, with ◌่ and a falling tone, ends a statement or says yes. คะ, with no mark and a high tone, asks a question, and softens a request as นะคะ. Men use ครับ for both.",
+      "learn": "grammar-polite:polite",
       "cards": [
         { "thai": "ครับ", "translit": "khráp", "english": "polite particle (male)", "note": "The polite ending for men, statement or question. Also the everyday yes: ครับ alone agrees or shows you're listening, and ครับ? answers when someone calls you." },
         { "thai": "ค่ะ", "translit": "khâ", "english": "polite particle (female, statement)", "note": "Falling tone, for statements; คะ (high) asks. Also the everyday yes: ค่ะ alone agrees or shows you're listening." },
@@ -89714,7 +89712,6 @@
       "group": "Language & Literature",
       "name": "Poetry: Words in the Poems",
       "description": "Words from the poems on the Reading page.",
-      "about": "The words the four poems on the Reading page use that no other topic has: Poem: First Rain, Poem: The Morning Market, Poem: O Moon, Dear Moon, and Poem: Two Verses by Sunthorn Phu.",
       "cards": [
         { "thai": "ครึ้ม", "translit": "khrʉ́m", "english": "overcast, dark and heavy (sky)", "note": "ฟ้าครึ้ม, a heavy, cloudy sky." },
         { "thai": "เย็นฉ่ำ", "translit": "yen-chàm", "english": "cool and fresh", "note": "Of rain, wind or a drink." },

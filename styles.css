@@ -3576,6 +3576,9 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wordlist-about p + p { margin-top: 10px; }
 .wordlist-about[hidden] { display: none; }
 .wordlist-about .nowrap { white-space: nowrap; }
+/* A topic's way to where it's taught (its `learn`): a lesson's Practise button, the other way round. */
+.wordlist-learn { margin: -4px 0 16px; }
+.wordlist-learn[hidden] { display: none; }
 
 .read-aloud {
   white-space: nowrap;
