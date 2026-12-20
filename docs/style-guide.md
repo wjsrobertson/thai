@@ -107,6 +107,8 @@ The phone page, top to bottom, at 390 × 664:
 - **Fill, don't float:** on a phone the card and pad grow into the height there is, and the buttons
   stay at the foot, as Cards does; on a short screen they shrink first. No empty bands.
 - **Pinned rows** (`position: sticky`): the page switch is the tab bar's shade and hairline, always.
+  The page you're on has the tab bar's bar (36 × 3, `--accent`), upside down on the switch's bottom line; the tab's is on the
+  bar's top line. Not E-ink, where both are inverted instead.
   What's pinned under it is the page's colour, with a 1 px hairline once the page scrolls (`html.scrolled`). Two pinned rows read as one
   band (one hairline under both). `scroll-padding` keeps a row scrolled to from under them
   ([MDN: position](https://developer.mozilla.org/en-US/docs/Web/CSS/position),

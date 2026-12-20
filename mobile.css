@@ -73,7 +73,7 @@ body { padding-top: env(safe-area-inset-top, 0px); }
 .tab[aria-selected="true"] { background: none; color: var(--accent); }
 /* A bar over the section you're in, on the menu's top line (2026-12-17, the user: "add a highlight bar to the selected
    section icon"). Not E-ink, whose tab is inverted. More has it for its sections and its
-   list, and then the tab under the list doesn't, as their colours go. Not on the page switch: its underline was "too distracting". */
+   list, and then the tab under the list doesn't, as their colours go. The page switch has the same, upside down (below). */
 .tab { position: relative; }
 :root:not([data-theme="eink"]):not(.more-open, .settings-open) .tab[aria-selected="true"]::before,
 :root:not([data-theme="eink"]) .tab-more:is(.current, [aria-expanded="true"])::before,
@@ -173,6 +173,11 @@ html.kb .tabs { display: none; }
 .stage .segmented.page-switch { flex: 1 1 auto; max-width: none; gap: 0; margin: 0 -12px; padding: 4px 4px 0; background: var(--panel); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
 .stage .page-switch .seg-btn { flex: 1 1 0; min-width: 0; gap: 3px; height: 57px; padding: 0 4px; white-space: nowrap; }
 .page-switch .seg-btn[aria-checked="true"] { background: none; font-weight: inherit; }
+/* The tab bar's bar, upside down: on the switch's bottom line, under the page you're on (2026-12-20, the user: "make the
+   submenu (top) have a similar bar highlight that the main menu (bottom) does"). Its size and colour; not E-ink, whose
+   button is inverted. Not the underline of 2026-12-16 ("too distracting"), which was before the tab bar had this. */
+.page-switch .seg-btn { position: relative; }
+:root:not([data-theme="eink"]) .page-switch .seg-btn[aria-checked="true"]::after { content: ""; position: absolute; bottom: -1px; left: 50%; width: 36px; height: 3px; margin-left: -18px; border-radius: 3px 3px 0 0; background: var(--accent); }
 .page-switch .seg-icon.seg-icon { width: 24px; height: 24px; }
 .page-switch .seg-icon.seg-glyph { font-size: 22px; line-height: 24px; } /* the Dictionary's ก and A */
 /* The Dictionary's Thai | English across the screen, the search the row under it, both pinned (2026-12-16,

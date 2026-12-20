@@ -13036,7 +13036,7 @@ The user: "can you add slightly more padding to the bottom too. also add a highl
 - **`--foot` is the strip less 6** (28 of 34; less 12 for a day): the labels end 33 over the screen's foot, the bar 84 tall.
 - **The bar:** 36 × 3, the accent, on the tab bar's top line over the icon (`.tab[aria-selected="true"]::before`). It goes with the colour: on More for a section in its list, and
   while the list or Settings is open. Phones only; E-ink's
-  tab is inverted already. The page switch has none: its underline was "too distracting" (2026-12-16).
+  tab is inverted already. The page switch had none then (its underline was "too distracting", 2026-12-16); it has this bar since 2026-12-20.
 
 ## Speak in Progress (2026-12-17)
 
@@ -13723,3 +13723,18 @@ The user's report, with a screenshot: "Desired retention" drawn under "90% (Reco
   dropdown in turn and measures the name's text against the value's left: no row collides at 390x664 (text sizes
   1 and 2), 430x844 and 1280x800. Desired retention and Phrases from your words take two lines at Largest on a 390
   phone, one line otherwise.
+
+## The page switch's bar (2026-12-20)
+
+The user: "On phones - can you make the submenu (top) have a similar bar highlight that the main menu (bottom) does."
+
+- **The bar:** the tab bar's, upside down: 36 × 3 in the accent, on the switch's bottom line under the middle of the
+  page you're on, its top corners rounded (`.page-switch .seg-btn[aria-checked="true"]::after`, mobile.css). It covers the
+  hairline there, as the tab's covers the tab bar's top line. Nothing moved: the row is still 62 (`--pinned-h`).
+- **Every section's switch** has it, by `.page-switch`. A choice within a page (a boxed switch: Time | Date, a quiz's
+  kind) doesn't. Phones only; not E-ink, whose button is inverted.
+- **Not the underline of 2026-12-16**, which was "too distracting": that was before the tab bar had its bar
+  (2026-12-17), and this is that bar's size, not the button's width.
+- **Probe:** `tools/probes/switch_bar.py [size] [theme] [textSize]`: every page of all eleven sections' switches: one
+  bar, 36 × 3, the lit name's colour, under its middle, its foot on the line's foot, nothing clipping it. None bad at
+  390×664 dark, 390×664 light at Largest, and 390×844 E-ink (where none is drawn).
