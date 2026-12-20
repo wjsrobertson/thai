@@ -52,6 +52,7 @@ LEARN_PLACES = {
     'alphabet': {'written', 'classes', 'vowels', 'final', 'sounds', 'pairs', 'words'},
     'time': {'hours', 'minutes', 'parts', 'long'},
     'date': {'days', 'dates'},
+    'classifiers': {'count', 'everyday', 'container', 'self', 'kinds', 'respect'},
 }
 
 

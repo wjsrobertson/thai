@@ -31,7 +31,7 @@ exec(head + r'''
         print('ok ' if ok else 'BAD', id, '|', to, '|', a, '|', b)
         if to not in seen: shot(ws, f'{O}/{tag}-{to.replace(":", "_")}.png'); seen.add(to)
     # Every section of the Learn pages landed on: opened, nothing thrown, nothing wider than the screen.
-    for go in ["goTonePage('learn')", "goAlphaPage('learn')", "(setPreferences({ timePage: 'learn', timeKind: 'date' }), goTo('time'))", "goTo('classifiers')"]:
+    for go in ["goTonePage('learn')", "goAlphaPage('learn')", "(setPreferences({ timePage: 'learn', timeKind: 'date' }), goTo('time'))", "goClfPage('learn')"]:
         ev(f"({go}, 1)"); time.sleep(.8)
         n = int(js(ws, "[...document.querySelectorAll('.lesson-head')].filter((x) => x.offsetParent).length"))
         for i in range(n):
@@ -41,6 +41,25 @@ exec(head + r'''
               return JSON.stringify({{ t: h.innerText.replace(/\\s+/g, ' '), chips: body.querySelectorAll('.lesson-word').length, buttons: body.querySelectorAll('.lesson-practise').length, wide, over: document.documentElement.scrollWidth > innerWidth }}); }})()"""))
             if m['wide'] or m['over']: bad += 1
             print(go[:22], '|', m)
+    # Classifiers' Learn: its switch (the set button gone on Learn only), and a section's buttons out to a set.
+    vis = "(q) => !!document.querySelector(q)?.getClientRects().length"
+    for page in ['learn', 'list', 'quiz', 'flashcards', 'learn']:
+        js(ws, f"document.querySelector('.clf-switch [data-clf-page={page}]').click()"); time.sleep(.9)
+        m = json.loads(js(ws, f"""(() => {{ const vis = {vis}; return JSON.stringify({{ on: [...document.querySelectorAll('.clf-switch .seg-btn[aria-checked="true"]')].map((b) => b.dataset.clfPage),
+          n: [...document.querySelectorAll('.clf-switch .seg-btn')].filter((b) => b.getClientRects().length).length, topic: vis('#deck-button'), learn: vis('#clf-learn'), list: vis('#clf-explore'), quiz: vis('#clf-quiz'), y: Math.round(scrollY), over: document.documentElement.scrollWidth > innerWidth }}); }})()"""))
+        ok = m['on'] == [page] and m['n'] == 4 and m['topic'] == (page != 'learn') and m['learn'] == (page == 'learn') and m['list'] == (page == 'list') and m['quiz'] == (page == 'quiz') and not m['over']
+        bad += not ok; print('ok ' if ok else 'BAD', 'clf', page, m)
+    for sec, label in [('container', 'Quiz: Food & drink'), ('respect', 'List: Royal & religious'), ('count', 'Grammar: Whose and which one')]:
+        ev("(goClfPage('learn'), 1)"); time.sleep(.6)
+        js(ws, f"document.querySelector('#clf-learn-{sec}').click()"); time.sleep(.4)
+        js(ws, f"[...document.querySelectorAll('#clf-learn .lesson-practise')].find((b) => b.offsetParent && b.innerText.startsWith('{label}')).click()"); time.sleep(1)
+        m = json.loads(js(ws, """JSON.stringify({ view: document.querySelector('main.stage').dataset.view, on: [...document.querySelectorAll('.page-switch .seg-btn[aria-checked="true"]')].filter((x) => x.getClientRects().length).map((x) => x.innerText.trim()),
+          deck: document.querySelector('#deck-button-label')?.innerText || [...document.querySelectorAll('.topic-row button')].find((b) => b.getClientRects().length)?.innerText.trim(), open: [...document.querySelectorAll('.lesson-head[aria-expanded="true"]')].find((x) => x.offsetParent)?.id || '' })"""))
+        print('out', sec, '|', label, '|', m)
+    # A chip says its phrase: something plays.
+    ev("(goClfPage('learn'), 1)"); time.sleep(.6); js(ws, "document.querySelector('#clf-learn-everyday').click()"); time.sleep(.4)
+    js(ws, "window.__plays.length = 0; [...document.querySelectorAll('#clf-learn .lesson-word')].find((b) => b.offsetParent).click()"); time.sleep(2.5)
+    print('plays after a chip', js(ws, 'window.__plays.length'))
     print('bad', bad, '| errs', js(ws, 'JSON.stringify(window.__errs)'))
 finally: proc.terminate()
 ''')

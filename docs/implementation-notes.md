@@ -13789,3 +13789,31 @@ sections. Ideally I'd like to get rid of all the special intros and just have th
   each of the 19 topics shows the button and no intro, lands on the right page and section, and every section of
   Tones', the Alphabet's and Date's Learn opens with nothing past the screen's side. grammar_check, numbers_check,
   backup_check, stories check: fine.
+
+## Classifiers → Learn; the topics' intros, stage two (2026-12-20)
+
+The user: "Then add Classifiers → Learn and move that across". Classifiers had List, Cards and Quiz and nothing that
+said how counting works; eleven Grammar → Classifiers topics each opened with a paragraph of rules of thumb.
+
+- **Learn | List | Cards | Quiz** (`clfPage` takes 'learn'; `goClfPage`, `renderClf`): Learn first in the switch, as
+  Tones' and the Alphabet's. List still opens the first time. Learn has nothing to choose, so the set button goes on it
+  (`.stage.clf-learning`), as on the Alphabet's.
+- **Six sections** (`renderClfLearn`, `buildLesson`, key 'classifiers', `#clf-learn`): counting takes a classifier; the
+  everyday ones (คน, ตัว, ใบ, เล่ม, คัน, ลูก, หลัง, ลำ, อัน, each by what the thing is like); containers and measures
+  (the container counts; packs; units; a market's price with ละ; ไร่ and งาน, กระสอบ and ถัง); nouns that count
+  themselves (ห้าคน; a longer noun by its first word); kinds, shapes and uses (อย่าง, แบบ, ชนิด; ไม้, เข็ม, ด้าน);
+  respect and formal writing (ท่าน, รูป, องค์; ประการ giving way to ข้อ).
+- **The examples** are counted phrases of data/classifiers.json (`nouns`, `more`, `self`), said from their words' clips
+  as the List's are, each syllable of the transliteration in its tone's colour. The one that isn't is the market
+  price, a card of Classifiers: This One, How Many & Each. Every Thai word in the text is a classifier's card. Nothing
+  was recorded.
+- **A section ends on a set's List or Quiz** (Everyday, Food & drink, Shopping & packaging, Measures & money, Kinds &
+  types, Shapes & materials, Royal & religious, Formal & official, People & groups), and the first on Grammar → Whose
+  and which one, its Counting section open: the patterns (this one, which, each) are Grammar's.
+- **The eleven topics' `about` went,** and each has `learn: classifiers:<section>` (`learnPlace`; the lesson needs the
+  classifiers loaded, so `openLearnPlace` waits for them). With stage one that is 28 of the 46 intros.
+- **Not carried over:** แห่ง and ที่ for places, the เกวียน, and the four topics' "Added 2026-12-02 from the word
+  dialog's nouns". Three more Thai runs left the manifest with the intros (กล้วยหวีละสามสิบ, สามประการ, เหตุผลสามข้อ).
+- Checked: `tools/probes/topic_learn.py` at 390x664, 390x844 at the largest text and 1280x800: the eleven topics' buttons
+  land on their sections, the six sections open with nothing past the screen's side, the switch's four pages (the set
+  button gone on Learn only), three buttons out (a set's Quiz, a set's List, Grammar), and a chip plays.

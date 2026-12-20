@@ -357,6 +357,7 @@ const els = {
   clfSection: document.getElementById('clf-section'),
   clfPageButtons: [...document.querySelectorAll('[data-clf-page]')],
   clfExplore: document.getElementById('clf-explore'),
+  clfLearn: document.getElementById('clf-learn'),
   clfList: document.getElementById('clf-list'),
   clfTitle: document.getElementById('clf-title'),
   clfActions: document.getElementById('clf-actions'),
@@ -1085,15 +1086,17 @@ function learnPlace(to = '') {
   if (place === 'tones-read') return { label: 'Practise: Tones, Read', go: () => goTonePage('read') };
   if (place === 'alphabet') return lesson('alphabet', 'Alphabet', () => goAlphaPage('learn'));
   if (place === 'time' || place === 'date') return lesson(place, place === 'date' ? 'Date' : 'Time', () => { setPreferences({ timePage: 'learn', timeKind: place }); goTo('time'); }, 'time');
+  if (place === 'classifiers') return lesson('classifiers', 'Classifiers', () => goClfPage('learn'));
   if (place.startsWith('grammar-')) {
     const ch = GRAMMAR_CHAPTERS.find((c) => c.id === place.slice(8));
     return ch ? lesson(`grammar-${ch.id}`, `Grammar, ${ch.name}`, () => openGrammar(ch.id, 'learn'), 'grammar') : null;
   }
   return null;
 }
-function openLearnPlace(to) {
+async function openLearnPlace(to) {
   const at = learnPlace(to);
   if (!at) return;
+  if (to.startsWith('classifiers') && !clfData) await loadClf(); // its lesson is drawn from them
   at.go();
   // The section it opened, to the top (under the bar: scroll-margin), as a tap on its heading leaves it.
   [...document.querySelectorAll('.lesson-head[aria-expanded="true"]')].find((h) => h.offsetParent)?.scrollIntoView({ block: 'start' });
@@ -16729,7 +16732,7 @@ function renderNumbersLearn() {
 //   questions later.
 let clfData = null;  // { classifiers } once fetched (loadClf)
 let clfLoad = null;
-const clfPage = () => (['flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list'); // flashcards: the Flashcards page (goClfPage)
+const clfPage = () => (['learn', 'flashcards', 'quiz'].includes(getPreferences().clfPage) ? getPreferences().clfPage : 'list'); // flashcards: the Flashcards page (goClfPage)
 // The set: 'everyday' (tier 1), 'more' (tier 2), or one of your lists, 'list:' + its id. For an hour it
 // could be one classifier ('clf:' + its Thai), each a row under its set in the picker; the user's call,
 // the same day: "People should not be a subsection in the picker as teacher etc. is not a different
@@ -16788,6 +16791,8 @@ function paintClfSwitch() {
   els.clfPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.clfPage === page)));
 }
 async function goClfPage(page) {
+  const wasLearn = state.view === 'classifiers' && clfPage() === 'learn';
+  if (page !== 'learn') leaveLesson();
   setPreferences({ clfPage: page });
   stopReadAllClf();
   if (page === 'flashcards') {
@@ -16799,6 +16804,8 @@ async function goClfPage(page) {
     renderClf();
   }
   paintClfSwitch();
+  if (page === 'learn') window.scrollTo(0, lessonTop()); // where it was left, as Tones'
+  else if (wasLearn) window.scrollTo(0, 0); // off a long lesson: the page's top
 }
 
 // A Thai word's card, for its dialog (every classifier and noun has one: tools/classifiers.py).
@@ -16820,11 +16827,96 @@ function renderClf() {
     return;
   }
   paintClfSwitch();
+  els.clfLearn.hidden = page !== 'learn';
   els.clfExplore.hidden = page !== 'list';
   els.clfQuiz.hidden = page !== 'quiz';
-  if (page === 'list') renderClfExplore();
+  els.stage.classList.toggle('clf-learning', page === 'learn'); // its set button goes: nothing to choose (styles.css)
+  if (page === 'learn') renderClfLearn();
+  else if (page === 'list') renderClfExplore();
   else if (!state.clfQuiz || state.clfQuiz.scope !== clfSet() || state.clfQuiz.picked !== null) nextClfQuestion();
   else renderClfQuiz();
+}
+
+// ---------- Classifiers' Learn (2026-12-20) ----------
+// The user, of the topics' intros: "add Classifiers → Learn and move that across". Twelve Grammar → Classifiers
+// topics each opened with a paragraph of rules of thumb; they're one lesson here (buildLesson, as Tones'), and the
+// topics are plain lists with a button to it (decks.json `learn`: learnPlace). The text is this page's own. Every
+// example is a counted phrase of data/classifiers.json, said from its words' clips as the List's are, and every Thai
+// word in the text a classifier's card. A section ends on where it's practised: a set's List or Quiz.
+function renderClfLearn() {
+  const text = lessonText, sub = lessonSub;
+  const phrases = new Map();
+  for (const c of clfData.classifiers) for (const n of [...c.nouns, ...(c.more || [])]) phrases.set(n.phrase, n);
+  for (const n of clfData.self || []) phrases.set(n.phrase, n);
+  const chip = (n) => {
+    if (!n) return null;
+    const b = lessonChip({ thai: n.phrase, translit: n.phraseTranslit, english: n.phraseEnglish }, n.phraseEnglish);
+    // Each syllable in its own tone's colour: a phrase has several, and lessonChip gives a word one.
+    const tl = b.children[1];
+    tl.className = '';
+    tl.replaceChildren(...n.phraseTranslit.split(/([ -])/).map((w, i) => (i % 2 ? w : lessonEl('span', `tone-${toneOfTranslit(w)}`, w))));
+    return b;
+  };
+  const ex = (...list) => lessonChips(list.map((p) => chip(phrases.get(p))));
+  const set = (page, id) => (id === CLF_EVERYDAY || clfCategory(id) ? lessonPractise(`${page === 'quiz' ? 'Quiz' : 'List'}: ${clfSetLabel(id)}`, () => { applyClfSet(id); goClfPage(page); }) : null);
+  const each = deckOfId('classifiers-patterns')?.cards.find((c) => c.thai === 'ลูกละยี่สิบบาท');
+  buildLesson(els.clfLearn, [
+    ['count', 'Counting takes a classifier', [
+      text('To count anything, Thai says the thing, the number, and then a word for what kind of thing it is. English does this now and then, as in two sheets of paper. Thai does it every time.'),
+      ex('แมวสามตัว', 'รถสามคัน', 'ครูสามคน'),
+      text('The classifier stays when you point or ask: this one, which one, how many, each. Grammar has those patterns.'),
+      lessonRow(lessonPractise('Grammar: Whose and which one', () => { leaveLesson(); lessonBack = { page: 'grammar', to: null, open: new Map([['grammar-which', 'count']]), left: null }; openGrammar('which', 'learn'); }), set('list', CLF_EVERYDAY)),
+    ]],
+    ['everyday', 'The everyday ones', [
+      text('A handful do most of the work, and each goes by what the thing is like. คน is for people.'),
+      ex('ครูสามคน', 'เพื่อนห้าคน'),
+      text('ตัว is for anything with a body or legs: animals, and so clothes, tables and chairs too.'),
+      ex('หมาสองตัว', 'เสื้อสามตัว', 'โต๊ะสองตัว'),
+      text('ใบ is for flat or hollow things: leaves, tickets, bags, hats, plates.'),
+      ex('ตั๋วสี่ใบ', 'กระเป๋าสองใบ', 'จานหกใบ'),
+      text('เล่ม is for books and knives. คัน is for things with a handle: cars, bicycles, umbrellas, spoons.'),
+      ex('หนังสือห้าเล่ม', 'มีดสองเล่ม', 'จักรยานสองคัน', 'ร่มสองคัน'),
+      text('ลูก is for round things, หลัง for houses, and ลำ for boats and planes.'),
+      ex('ส้มห้าลูก', 'บ้านสามหลัง', 'เรือสามลำ'),
+      text('อัน is for small things, and the one to reach for when you don’t know. People will understand.'),
+      ex('ไม้บรรทัดสองอัน'),
+      lessonRow(set('quiz', CLF_EVERYDAY), set('list', CLF_EVERYDAY)),
+    ]],
+    ['container', 'Containers and measures', [
+      text('A drink or a dish is counted by what it comes in, so the container is the classifier.'),
+      ex('กาแฟสองแก้ว', 'น้ำสามขวด', 'ข้าวผัดสองจาน'),
+      text('Anything sold packed goes the same way: ถุง, กล่อง, กระป๋อง.'),
+      ex('ขนมสองถุง', 'นมสองกล่อง', 'เบียร์หกกระป๋อง'),
+      text('A unit of measure stands where the classifier does. ขีด is 100 grams.'),
+      ex('ข้าวสารสองกิโล', 'หมูสองขีด'),
+      ...(each ? [text('At a market the price follows the classifier, with ละ for “each”:'), lessonChips([lessonChip(each, each.english)])] : []),
+      text('Land keeps its old measures: one ไร่ is four งาน, or 1,600 square metres. Rice is sold by the กระสอบ and the ถัง.'),
+      ex('ที่ดินห้าไร่', 'ข้าวสารสองกระสอบ'),
+      lessonRow(set('quiz', 'cat:food'), set('quiz', 'cat:packs'), set('list', 'cat:measures')),
+    ]],
+    ['self', 'Nouns that count themselves', [
+      text('Some nouns are their own classifier: the number goes in front, and nothing follows.'),
+      ex('ห้าคน', 'เจ็ดห้อง', 'แปดประเทศ', 'หกภาษา'),
+      text('A longer noun is often counted by its own first word. A flower shop is a ร้าน, and a sales department a ฝ่าย.'),
+      ex('ร้านดอกไม้สองร้าน', 'ฝ่ายขายสองฝ่าย', 'ห้องนอนสามห้อง', 'เพลงสามเพลง'),
+      text('Much of school and office Thai counts this way.'),
+      ex('ระบบนิเวศสามระบบ', 'วาระการประชุมห้าวาระ'),
+    ]],
+    ['kinds', 'Kinds, shapes and uses', [
+      text('อย่าง counts kinds of a thing, not the things. แบบ is for styles, and ชนิด for species.'),
+      ex('ผลไม้สามอย่าง', 'เสื้อสามแบบ', 'นกสิบชนิด'),
+      text('Elsewhere the shape or the use picks the word. A skewer of satay is a ไม้, a vaccine dose a เข็ม, and a wall a ด้าน.'),
+      ex('สะเต๊ะสิบไม้', 'วัคซีนสองเข็ม', 'กำแพงสี่ด้าน'),
+      lessonRow(set('quiz', 'cat:kinds'), set('quiz', 'cat:shapes')),
+    ]],
+    ['respect', 'Respect and formal writing', [
+      text('Respect shows in the classifier. ท่าน is for guests and elders, รูป for monks, and องค์ for kings, gods and Buddha images.'),
+      ex('แขกสามท่าน', 'พระเก้ารูป', 'พระพุทธรูปสามองค์'),
+      text('The royal, temple and formal ones are read and heard more than said: in ceremonies, the news, documents and bills. In everyday speech most give way to a common one, as ประการ does to ข้อ.'),
+      ex('เหตุผลสามประการ', 'กฎสามข้อ'),
+      lessonRow(set('list', 'cat:royal'), set('list', 'cat:formal'), set('quiz', 'cat:people')),
+    ]],
+  ], 'classifiers');
 }
 
 const clfEl = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });

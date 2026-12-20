@@ -81,7 +81,9 @@ A topic holds at most 25 cards, and every word in a story needs a topic card. In
 phrases, a drill's fill-ins (6 am, two hours, this book) get `"suggest": false`, so Vocabulary
 doesn't offer them as phrases to learn. A slang, rude or regional word is marked in the Dictionary from its
 topic; `"tag"` on a topic or card overrides it (`false`: an ordinary word there; or one of `USAGE_TAGS`). Commit only the new
-mp3s that `data/audio/manifest.json` refers to. The voice's known misreadings are respelt in
+mp3s that `data/audio/manifest.json` refers to. A listed topic can name where its subject is taught
+(`"learn"`: `tones:ends`, `grammar-who:pairs`, `classifiers:self`; `audit_decks.py` knows the places): its page gets
+a button there. What explains a subject goes on that Learn page, not in a topic's `about` (the user's call, 2026-12-20). The voice's known misreadings are respelt in
 `spoken_text()` (tools/gen_audio.py); a new one goes there.
 
 ## Other parts

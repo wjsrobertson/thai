@@ -2709,7 +2709,7 @@
       "group": "Classifiers",
       "name": "Classifiers: People, Animals & Objects",
       "description": "Every noun has a classifier: noun + number + classifier. \"Two books\" = หนังสือสองเล่ม.",
-      "about": "Rules of thumb: คน for people; ตัว for anything with a body or legs, so animals, but also clothes, tables and chairs; ใบ for flat or hollow things: leaves, tickets, bowls, hats; เล่ม for books and knives; and อัน for small things, or when in doubt.",
+      "learn": "classifiers:everyday",
       "cards": [
         { "thai": "คน", "translit": "khon", "english": "(classifier) people", "note": "Two people = คนสองคน. Also the word for \"person\"." },
         { "thai": "ตัว", "translit": "tua", "english": "(classifier) animals, clothing, furniture", "note": "Three cats = แมวสามตัว. Also covers shirts and chairs." },
@@ -2743,7 +2743,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Food, Vehicles, Places & Time",
-      "about": "Rules of thumb: คัน for things with a handle: cars, bikes, umbrellas, spoons; ลำ for boats and planes; หลัง for houses; แห่ง or ที่ for places. For drinks and dishes the container is the classifier: กาแฟสองแก้ว = two (glasses of) coffee.",
+      "learn": "classifiers:container",
       "cards": [
         { "thai": "ขวด", "translit": "khùat", "english": "(classifier) bottles", "note": "Also the word for \"bottle\"." },
         { "thai": "แก้ว", "translit": "gɛ̂ɛo", "english": "(classifier) glasses (drinking)" },
@@ -2803,7 +2803,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Shops, Packs & Bunches",
-      "about": "Anything sold in a container takes the container as its classifier, as drinks do: ส้มสองถุง, เบียร์สี่กระป๋อง. At the market the price goes with the classifier and ละ: กล้วยหวีละสามสิบ = thirty baht a hand of bananas.",
+      "learn": "classifiers:container",
       "cards": [
         { "thai": "ชาม", "translit": "chaam", "english": "(classifier) bowls", "note": "ก๋วยเตี๋ยวสองชาม = two bowls of noodles." },
         { "thai": "ถุง", "translit": "thǔng", "english": "(classifier) bags (of)", "note": "ส้มสองถุง = two bags of oranges." },
@@ -2835,7 +2835,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Monks, Films & More",
-      "about": "Respect shows in the classifier: ท่าน for guests and elders, รูป for monks, องค์ for kings, gods and Buddha images. Some nouns count themselves: เพลงสามเพลง, ห้องสองห้อง, คนสามคน.",
+      "learn": "classifiers:respect",
       "cards": [
         { "thai": "ท่าน", "translit": "thân", "english": "(classifier) people (polite)", "note": "กี่ท่านคะ = How many of you? (at a restaurant). คน is everyday; ท่าน is for guests and elders." },
         { "thai": "รูป", "translit": "rûup", "english": "(classifier) monks, pictures", "note": "พระห้ารูป = five monks. ถ่ายไปสิบรูป = took ten pictures." },
@@ -2861,7 +2861,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Kinds, Times & Measures",
-      "about": "อย่าง counts kinds of things (ผลไม้สามอย่าง = three kinds of fruit), แบบ styles and ชนิด species. Units of measure go where a classifier goes: ข้าวสารสองกิโล = two kilos of rice, หมูสองขีด = 200 grams of pork.",
+      "learn": "classifiers:kinds",
       "cards": [
         { "thai": "อย่าง", "translit": "yàang", "english": "(classifier) kinds, sorts; things, items", "note": "ผลไม้สามอย่าง = three kinds of fruit." },
         { "thai": "แบบ", "translit": "bɛ̀ɛp", "english": "(classifier) styles, designs, models", "note": "เสื้อสามแบบ = three styles of shirt." },
@@ -2892,7 +2892,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Royal, Religious & Formal",
-      "about": "You read and hear these more than you say them: the royal and temple ones in ceremonies and the news, the formal ones in documents, adverts and bills. In everyday speech most give way to a common one: เหตุผลสามข้อ for สามประการ.",
+      "learn": "classifiers:respect",
       "cards": [
         { "thai": "พระองค์", "translit": "phrá-ong", "english": "(classifier) kings, senior royals and the Buddha", "note": "พระมหากษัตริย์สองพระองค์ = two kings." },
         { "thai": "ช้าง", "translit": "cháang", "english": "(classifier) royal elephants (white elephants)", "note": "ช้างเผือกสามช้าง = three white elephants." },
@@ -2914,7 +2914,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Farming, Crafts & Old Measures",
-      "about": "Land is still measured the old way: one ไร่ is four งาน, and one งาน 100 ตารางวา (one ไร่ = 1,600 m²). Rice is sold by the กระสอบ, the ถัง and, as paddy, the เกวียน.",
+      "learn": "classifiers:container",
       "cards": [
         { "thai": "ไร่", "translit": "râi", "english": "(classifier) rai (land: 1,600 m²)", "note": "ที่ดินห้าไร่ = five rai of land." },
         { "thai": "งาน", "translit": "ngaan", "english": "(classifier) events, jobs; ngan (land: 400 m²)", "note": "ที่ดินสองงาน = two ngan of land." },
@@ -2942,7 +2942,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Shops, Groups & Plans",
-      "about": "Many of these are the noun itself doing the counting, as ร้าน does: ร้านดอกไม้สองร้าน = two florists, ฝ่ายขายสองฝ่าย = two sales departments. Added 2026-12-02 from the word dialog's nouns.",
+      "learn": "classifiers:self",
       "cards": [
         { "thai": "ร้าน", "translit": "ráan", "english": "(classifier) shops, stalls", "note": "ข้าวแกงสองร้าน = two curry-on-rice stalls." },
         { "thai": "ฝ่าย", "translit": "fàai", "english": "(classifier) departments, sides", "note": "ฝ่ายขายสองฝ่าย = two sales departments." },
@@ -2973,7 +2973,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Nests, Logs, Holes & Jabs",
-      "about": "Shape and use pick the counter: a skewer of satay is a ไม้ (สะเต๊ะสิบไม้), a vaccine dose a เข็ม (วัคซีนสองเข็ม), a wall a ด้าน (กำแพงสี่ด้าน). Added 2026-12-02 from the word dialog's nouns.",
+      "learn": "classifiers:kinds",
       "cards": [
         { "thai": "รัง", "translit": "rang", "english": "(classifier) nests, hives", "note": "รังนกสองรัง = two birds' nests." },
         { "thai": "กิ่ง", "translit": "gìng", "english": "(classifier) branches, tusks", "note": "กิ่งไม้สามกิ่ง = three branches." },
@@ -3003,7 +3003,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Systems, Values & Lines",
-      "about": "Much of school and office Thai counts a noun by its own head word: ระบบนิเวศสามระบบ = three ecosystems, ฟังก์ชันเชิงเส้นสามฟังก์ชัน = three linear functions, วาระการประชุมห้าวาระ = five agenda items. Added 2026-12-02 from the word dialog's nouns.",
+      "learn": "classifiers:self",
       "cards": [
         { "thai": "ขั้น", "translit": "khân", "english": "(classifier) steps, grades (rank, salary)", "note": "ยศสองขั้น = two ranks." },
         { "thai": "ข้อหา", "translit": "khɔ̂ɔ-hǎa", "english": "(classifier) charges (offences)", "note": "ความผิดสามข้อหา = three offences." },
@@ -3032,7 +3032,7 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Punches, Wheels & Shelves",
-      "about": "Everyday counters you meet in the gym, the garage and the temple: หมัดตรงสามหมัด = three straight punches, ล้ออะไหล่สองล้อ = two spare wheels, สวดอภิธรรมเจ็ดคืน = seven nights of funeral chanting. Added 2026-12-02 from the word dialog's nouns.",
+      "learn": "classifiers:self",
       "cards": [
         { "thai": "คืน", "translit": "khʉʉn", "english": "(classifier) nights", "note": "สวดอภิธรรมเจ็ดคืน = seven nights of funeral chanting." },
         { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "(classifier) stacked discounts", "note": "ส่วนลดสองต่อ = two stacked discounts. ลดสองต่อ: two discounts on top of each other." },
