@@ -4706,13 +4706,17 @@ html.dialog-kb .modal.confirm-modal {
 .ty-btn2 { background: var(--control); border: 1px solid var(--control-border); color: var(--ink); }
 .ty-nowrap { white-space: nowrap; }
 .pg-title .ty-h-note { margin-left: 8px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 400; }
-.ty-layer { align-self: flex-start; margin-bottom: 12px; }
 /* Home's layers (progressTyping, 2026-12-15): the base, then the shifted, each under its line. */
 .ty-layer-box { margin-top: 16px; }
 .pg-panel .ty-keys { grid-template-columns: minmax(0, 1fr); } /* its rows as wide as the panel, not past its edge (2026-12-13) */
 /* Keys (2026-12-10): the keyboard as a grid of keys to tap, as the Alphabet's letters are. */
 .ty-keys-page { display: flex; flex-direction: column; max-width: 640px; margin: 0 auto; }
-.ty-keys-page .ty-layer { align-self: center; }
+/* Its two layers, each under its title (2026-12-20): the shifted under the base, no switch. */
+.ty-keys-page .ty-layer-box:first-child { margin-top: 0; }
+.ty-keys-page .ty-layer-box + .ty-layer-box { margin-top: 24px; }
+.ty-keys-page .ty-key-detail { scroll-margin-bottom: 104px; } /* a tapped key's, scrolled into view clear of the phone's tab bar */
+.ty-keys-page .ty-layer-box + .pg-keys { margin-top: 14px; } /* the legend clear of a shifted key's detail above it */
+.ty-layer-title { margin: 0 0 8px; color: var(--ink); font-size: calc(17px * var(--fs, 1)); font-weight: 600; }
 .ty-keys-big { gap: 6px; }
 .ty-keys-big .ty-krow { gap: 5px; }
 .ty-keys.ty-keys-big :is(span, button) { max-width: 56px; height: 48px; aspect-ratio: auto; padding: 0; border-radius: 8px; font: inherit; font-size: calc(20px * var(--fs, 1)); cursor: pointer; } /* a set height, as a phone keyboard's: by its 4:5 shape a button's 44 minimum height made it too wide for 12 in a row */

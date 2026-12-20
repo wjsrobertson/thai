@@ -9424,25 +9424,22 @@ function typingFacts(t) {
 // Keys (2026-12-10, the user's call): the keyboard itself, as the Alphabet's letters are a grid, each
 // key tinted by how well it's known and the choice's keys outlined; a key tapped says where it is and
 // how it's going, with a round of words that use it.
+// Both layers, the shifted under the base, each under its title (2026-12-20, the user's call: a
+// Base layer | Shifted layer switch wasn't worth having). A tapped key's detail sits under its own
+// layer, so it's by the key and not below the other keyboard.
 function renderTypingKeys() {
-  const shift = getPreferences().typingLayer === 'shifted';
   const choice = typingChoice();
   const t = loadStore().typing;
-  const chosen = state.typingKey && keyPlace(state.typingKey)?.shift === shift ? state.typingKey : null;
-  const seg = pEl('div', 'segmented ty-layer');
-  seg.setAttribute('role', 'radiogroup');
-  seg.setAttribute('aria-label', 'Keyboard layer');
-  for (const [val, label] of [['base', 'Base layer'], ['shifted', 'Shifted layer']]) {
-    const sb = pEl('button', 'seg-btn', label);
-    sb.type = 'button';
-    sb.setAttribute('role', 'radio');
-    sb.setAttribute('aria-checked', String((val === 'shifted') === shift));
-    sb.addEventListener('click', () => { setPreferences({ typingLayer: val }); renderTypingKeys(); });
-    seg.append(sb);
-  }
+  const chosen = state.typingKey && keyPlace(state.typingKey) ? state.typingKey : null;
   const outline = choice.own ? null : stageKeys(choice);
-  const tiles = tyKeyTiles(shift, { pick: (ch) => { state.typingKey = ch; renderTypingKeys(); }, outline, chosen });
-  const parts = [seg, tiles, tyKeyLegend(outline ? choice.name : null)];
+  const layer = (shift) => {
+    const box = pEl('section', 'ty-layer-box');
+    const mine = chosen && keyPlace(chosen).shift === shift ? chosen : null;
+    box.append(pEl('h2', 'ty-layer-title', shift ? 'Shifted layer' : 'Base layer'), tyKeyTiles(shift, { pick: (ch) => { state.typingKey = ch; renderTypingKeys(); els.tyKeysPage.querySelector('.ty-key-detail')?.scrollIntoView({ block: 'nearest' }); }, outline, chosen: mine }));
+    return box;
+  };
+  const layers = [layer(false), layer(true)];
+  const parts = [...layers, tyKeyLegend(outline ? choice.name : null)];
   if (chosen) {
     const k = t?.keys?.[chosen];
     const s = keyStrength(k);
@@ -9460,7 +9457,7 @@ function renderTypingKeys() {
       window.scrollTo(0, 0);
     });
     d.append(big, txt, go);
-    parts.push(d);
+    layers[keyPlace(chosen).shift ? 1 : 0].append(d);
   } else {
     const f = typingFacts(t);
     parts.push(pEl('p', 'pg-note', `Tap a key for where it is and how it's going.${f.acc == null ? '' : ` ${Math.round(f.acc * 100)}% right first time in the last 4 weeks.`} Every word typed counts: here, on Cards' Type and in Stories.`));
@@ -9753,9 +9750,9 @@ function progressTyping() {
   const keys = t?.keys || {};
   const weakest = Object.entries(keys).filter(([, k]) => k.n >= 5 && keyStrength(k) < 3).sort((a, b) => a[1].r - b[1].r).slice(0, 4);
   // Both layers, each under a line as the Alphabet's sets are, its count solid and Open for Typing's
-  // Keys on that layer (2026-12-15, the user's call: in place of a Base layer | Shifted layer switch;
-  // briefly a "Show shifted layer ▾" too, but opening the panel is choosing to see it, so both show).
-  // prefs.typingLayer is the Keys page's own.
+  // Keys (2026-12-15, the user's call: in place of a Base layer | Shifted layer switch; briefly a
+  // "Show shifted layer ▾" too, but opening the panel is choosing to see it, so both show). The Keys
+  // page shows both too (2026-12-20); prefs.typingLayer, its old switch's, is no longer read.
   const layerKeys = (shift) => [1, 2, 3, 4].flatMap((r) => rowKeys(r, shift));
   const layer = (shift) => {
     const name = shift ? 'Shifted layer' : 'Base layer';
@@ -9764,7 +9761,7 @@ function progressTyping() {
     h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(all.filter((ch) => keyStrength(keys[ch]) === 3).length)} of ${all.length} solid`);
     const box = pEl('div', 'ty-layer-box');
     box.append(h, tyKeyTiles(shift));
-    pgLink(h, () => { setPreferences({ typingPage: 'keys', typingLayer: shift ? 'shifted' : 'base' }); goTo('typing'); }, `Typing’s keys, ${name.toLowerCase()}`);
+    pgLink(h, () => { setPreferences({ typingPage: 'keys' }); goTo('typing'); }, `Typing’s keys, ${name.toLowerCase()}`);
     return box;
   };
   p.append(facts, layer(false), layer(true), tyKeyLegend());

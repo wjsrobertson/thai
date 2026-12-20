@@ -11116,7 +11116,7 @@ From a topic or list, in bordered panels) is gone.
   row stage's six most used), ✓ and its best, or Next; the choice is the row marked current. Topics:
   word and phrase topics both (a category's or group's All is its words). My Lists: your word and phrase
   lists. It opens on the choice's tab.
-- **Keys** (`renderTypingKeys`): the keyboard as the iPhone has it, Base layer | Shifted layer, each
+- **Keys** (`renderTypingKeys`): the keyboard as the iPhone has it, Base layer | Shifted layer (a switch until 2026-12-20, now both shown: "Typing's Keys: both layers, no switch"), each
   key a button tinted by strength, the choice's keys outlined (a path stage's or set's; the legend names
   it). A key tapped: where it is (`keyHint`), how it's going, and Practise it: a round of words using it
   from every key (`TYPING_ALL`). Keys are 48 tall (60 from 700 wide) with their width shrinking, as a
@@ -13738,3 +13738,20 @@ The user: "On phones - can you make the submenu (top) have a similar bar highlig
 - **Probe:** `tools/probes/switch_bar.py [size] [theme] [textSize]`: every page of all eleven sections' switches: one
   bar, 36 × 3, the lit name's colour, under its middle, its foot on the line's foot, nothing clipping it. None bad at
   390×664 dark, 390×664 light at Largest, and 390×844 E-ink (where none is drawn).
+
+## Typing's Keys: both layers, no switch (2026-12-20)
+
+The Keys page had a Base layer | Shifted layer switch (`prefs.typingLayer`) swapping one keyboard for
+the other. The user's call: an interactive split isn't worth having; show the shifted layer under the
+base and give them titles (as Home's Typing panel has had since 2026-12-15).
+
+- `renderTypingKeys` draws two `.ty-layer-box` sections, each an `h2.ty-layer-title` (17, weight 600)
+  over its keys, 24 between them; the legend and the note follow once, under both.
+- **A tapped key's detail** sits under its own layer, not at the page's foot (under the other
+  keyboard), and is scrolled into view (`block: 'nearest'`, `scroll-margin-bottom` 104 to clear the
+  phone's tab bar): a shifted key's was below the fold at 390x664.
+- `prefs.typingLayer` is no longer read or written; a saved one is left where it is (prefs aren't
+  pruned, and a backup carries it as before). Home's two Opens both go to the Keys page's top.
+- Checked: `tools/probes/typing_keys.py` at 390x664, 390x844, 430x763 (Light, Largest) and 1280x800:
+  two titles in order, no switch, no key past the page's sides, a key on each layer putting its detail
+  under that layer and above the tab bar.
