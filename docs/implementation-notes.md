@@ -13600,3 +13600,31 @@ wide letters at the full 44 (แอะ, เออ) ran to the tile's edge or pas
 - **Probe:** `tools/probes/list_tiles.py <size> [theme] [textSize] [key,key…]`. Run at 390×844, 430×844 at the
   largest text, 390×664 light: nothing cut or over. The Vowels set's own page (`sizeVowelTiles`) and the Topics
   letter board (`sizeTiles`) size themselves and weren't touched. Not checked on the 1280 screen.
+
+## Settings: one Move on switch, Install & Update, Speak's takes gone (2026-12-20)
+
+The user's three: "make 'move on after a right answer' a single setting across the app. Only show it once… in a new
+space of its own"; "remove the Speak/Copy Takes feature. Stop saving user input for this, we will not be taking this
+feature further"; "Rename settings/Update to be 'Install & Update'".
+
+- **One switch:** Settings → Sections → Quizzes (a new heading, first), `#setting-auto-next`, `settings.autoNext`.
+  Stories' and Tones' own (`storyAutoNext`, `toneAutoNext`) are gone from the page, and Tones' heading with it.
+- **What it covers:** every quiz that waits for a tap after a wrong answer: Stories' Listen and Build, Tones' Read and
+  Listen, the Alphabet's Quiz, and now Grammar's and Numbers' quizzes, which moved on always. Not covered: Cards'
+  Recognition and Type, Time's and Classifiers' quizzes, which move on after a wrong answer too and have no Next to
+  tap; they're as they were.
+- **Saved settings follow it** (`autoNextOn`, app.js by `getSettings`): a store or backup from before has only the
+  two old keys, so with no `autoNext` either of them off reads as off. Read each time, not a one-off migration, so
+  an old backup loaded later counts too. `setSettings` saves in full, so it puts that value in before the default
+  can overwrite it. The switch writes all three keys, so an older app loading a newer file follows it. No change to
+  backup.js: settings are one part, copied whole; backup_check passes (9 golden files).
+- **Takes:** `spKeepTake`, `SPEAK_TAKES_KEY`'s list, Copy takes and its Settings row are removed; no pitch curve or
+  what was heard is saved any more. Speak's "Missed lately" set read the takes, so it has a list of its own:
+  `learnthai:speak-missed`, the words whose last take sounded like another tone (the words only, 200 at most, this
+  device's localStorage, not the store or backups). At startup (`spMissed`, from `setupSpeaking`) an earlier version's
+  takes are turned into that list and deleted.
+- **Install & Update:** the category's name only; `data-cat="update"` stays.
+- **Probe:** `tools/probes/settings_auto_next.py`: the switch once, under Quizzes; the names; the four old-store
+  cases, each through another setting's save; off waits and on moves on in Tones' Read and Grammar's quiz; old takes
+  cleared with the missed word kept. All as expected at 390×664. Numbers' quiz has the same one-line guard, not
+  driven by the probe (it needs the keypad).

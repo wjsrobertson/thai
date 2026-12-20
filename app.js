@@ -160,8 +160,6 @@ const els = {
   spEn: document.getElementById('sk-en'),
   spTone: document.getElementById('sk-tone'),
   spListen: document.getElementById('sk-listen'),
-  speakTakesHelp: document.getElementById('speak-takes-help'),
-  speakTakesCopy: document.getElementById('speak-takes-copy'),
   spCanvas: document.getElementById('sk-canvas'),
   spKey: document.getElementById('sk-key'),
   spHeard: document.getElementById('sk-heard'),
@@ -397,8 +395,7 @@ const els = {
   menuNote: document.getElementById('menu-note'),
   menuList: document.getElementById('menu-list'),
   menuSaid: document.getElementById('menu-said'),
-  setToneAutoNext: document.getElementById('setting-tone-auto-next'),
-  setStoryAutoNext: document.getElementById('setting-story-auto-next'),
+  setAutoNext: document.getElementById('setting-auto-next'),
   setReadStoriesLoop: document.getElementById('setting-read-stories-loop'),
   installHelp: document.getElementById('install-help'),
   installActions: document.getElementById('install-actions'),
@@ -492,8 +489,7 @@ const DEFAULT_SETTINGS = {
   readPauseSec: 1.5,              // seconds of silence between words
   readSpeakEnglish: true,         // whether to speak English after Thai
   learnPauseMs: 1500,             // Recognition: pause after a right answer before the next card
-  storyAutoNext: true,            // Stories' Listen and Build: the next line after a right answer, after learnPauseMs (Settings → Stories)
-  toneAutoNext: true,             // Tones' Read and Listen, and the Alphabet's Quiz: the next word after a right answer, after learnPauseMs (Settings → Tones)
+  autoNext: true,                 // a quiz's next question after a right answer, after learnPauseMs (Settings → Sections → Quizzes; autoNextOn). storyAutoNext and toneAutoNext till 2026-12-20, one each for Stories and Tones
   wrongPauseMs: 4000,             // Recognition: pause after a wrong one (its own setting since 2026-10-08; 3 s at first)
   testOrder: 'random',            // Test-mode card order: 'random' | 'deck' (the deck's own order)
   wordlistFirst: 'thai',          // the Topics page's first column: 'thai' | 'english' (Settings → List)
@@ -628,6 +624,15 @@ function getSettings() {
   const store = loadStore();
   return { ...DEFAULT_SETTINGS, ...(store.settings || {}) };
 }
+// Move on after a right answer: one switch for the app (2026-12-20, the user's call). Stories and Tones had one each
+// (storyAutoNext, toneAutoNext): settings saved before then, here or in a backup from any earlier version, have only
+// those, so with no autoNext either of them off is off. Read here, not moved once by a migration, so an old backup
+// loaded later still counts. setAutoNext writes the old two as well, for an older app that loads a newer file.
+function autoNextOn() {
+  const s = loadStore().settings || {};
+  return typeof s.autoNext === 'boolean' ? s.autoNext : s.storyAutoNext !== false && s.toneAutoNext !== false;
+}
+const setAutoNext = (on) => setSettings({ autoNext: on, storyAutoNext: on, toneAutoNext: on });
 
 // One-off moves of saved settings onto a new default. Settings are saved in full, so a save made
 // before a default changed still holds the old one. Each step runs once per browser (recorded in
@@ -677,7 +682,9 @@ function migrateSettings() {
 
 function setSettings(patch) {
   const store = loadStore();
-  store.settings = { ...DEFAULT_SETTINGS, ...(store.settings || {}), ...patch };
+  // Saved in full, so autoNext's default would be written over a store that has only the two switches it took the
+  // place of (2026-12-20): what they come to goes in first (autoNextOn).
+  store.settings = { ...DEFAULT_SETTINGS, ...(store.settings || {}), autoNext: autoNextOn(), ...patch };
   saveStore(store);
 }
 
@@ -5702,9 +5709,9 @@ function answerAlpha(n) {
   if (right) log[`${q.key}ok`] = (log[`${q.key}ok`] || 0) + 1;
   saveStore(store);
   renderAlphaQuiz();
-  // Right, the next word after Cards' pause, as Tones' Read (its setting too: Settings → Tones, Move on). Wrong, it
+  // Right, the next word after Cards' pause, as Tones' Read (its setting too: Settings → Sections → Quizzes, Move on). Wrong, it
   // waits for ›. A press in the card or on an answer meanwhile holds it there.
-  if (right && getSettings().toneAutoNext !== false) {
+  if (right && autoNextOn()) {
     const seq = quiz.seq;
     alphaQuizTimer = setTimeout(() => {
       if (state.alphaQuiz !== quiz || quiz.seq !== seq || !onAlphaQuiz()) return;
@@ -6756,9 +6763,9 @@ function answerTone(i) {
   // on a word says it.
   // Right, the next word after Cards' pause, as Cards and Time's Quiz do (2026-12-16, the user: "it should
   // auto-progress to the next word after a pause, like cards do… a setting… auto-progress after a pause is
-  // the default"; Settings → Tones). Wrong, it waits for ›. A press in the card or on an answer meanwhile
+  // the default"; Settings → Sections → Quizzes since 2026-12-20). Wrong, it waits for ›. A press in the card or on an answer meanwhile
   // (to hear it, to compare) holds it there (holdToneNext).
-  if (allRight && getSettings().toneAutoNext !== false) {
+  if (allRight && autoNextOn()) {
     const seq = quiz.seq;
     toneStepTimer = setTimeout(() => {
       if (state.toneQuiz !== quiz || quiz.seq !== seq || state.view !== 'tones' || !['read', 'listen'].includes(tonePage())) return;
@@ -7511,10 +7518,8 @@ function renderSettings() {
   els.setListOrder.value = s.listOrder === 'oldest' ? 'oldest' : 'newest';
   els.setVocabPhraseOrder.value = s.vocabPhraseOrder === 'shortest' ? 'shortest' : 'topic';
   els.setTopicWordGaps.checked = !!s.topicWordGaps;
-  renderSpeakSettings();
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
-  els.setToneAutoNext.checked = s.toneAutoNext !== false;
-  els.setStoryAutoNext.checked = s.storyAutoNext !== false;
+  els.setAutoNext.checked = autoNextOn();
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
   renderInstall();
   renderOffline();
@@ -7640,8 +7645,7 @@ function bindSettings() {
     toast('Downloaded audio deleted');
   });
   els.setReadStoryTitles.addEventListener('change', () => setSettings({ readStoryTitles: els.setReadStoryTitles.checked }));
-  els.setToneAutoNext.addEventListener('change', () => setSettings({ toneAutoNext: els.setToneAutoNext.checked }));
-  els.setStoryAutoNext.addEventListener('change', () => setSettings({ storyAutoNext: els.setStoryAutoNext.checked }));
+  els.setAutoNext.addEventListener('change', () => setAutoNext(els.setAutoNext.checked));
   els.setReadStoriesLoop.addEventListener('change', () => setSettings({ readStoriesLoop: els.setReadStoriesLoop.checked }));
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
@@ -9721,8 +9725,7 @@ function spSets() {
       words: () => spDeal(TONE_ORDER.map((t) => [...new Map((scope?.cards || []).map((c) => [c.thai, spPool().all.get(c.thai)]).filter(([, w]) => w?.tone === t)).values()])) },
     { id: 'missed', label: 'Missed lately', description: 'Words that last sounded like another tone, the latest first.', words: () => {
       const last = new Map();
-      for (const t of spTakes()) last.set(t.thai, t); // the latest take of each word wins
-      return [...last.values()].reverse().filter((t) => judgeTone(t.p || {}, t.tone, t.among) === 'wrong').map((t) => spPool().all.get(t.thai)).filter(Boolean);
+      return spMissed().slice().reverse().map((thai) => spPool().all.get(thai)).filter(Boolean); // the latest first
     } },
     ...TONE_ORDER.map((t) => ({ id: `tone-${t}`, label: `${SPEAK_TONE_NAME[t]} only`, description: SPEAK_HINT[t], words: () => shuffled(by[t].slice(0, 80)) })),
     ...[['high', 'rising'], ['mid', 'low'], ['falling', 'high']].map(([a, b]) => ({ id: `pair-${a}-${b}`, label: `${SPEAK_TONE_NAME[a]} or ${b}`,
@@ -9964,7 +9967,7 @@ function spVerdict(w, c, span, more = null) {
   // the time, against 29%: docs/implementation-notes.md, "Pair models and speaker range").
   const h = hearTone(c, { model, dead: w.dead, span, among: w.among, more });
   const said = judgeTone(h.p, w.tone, w.among);
-  spKeepTake(w, h);
+  spNoteMissed(w.card.thai, said === 'wrong');
   spCount(w, said !== 'wrong');
   const line = document.createElement('span');
   const tick = () => Object.assign(document.createElement('span'), { className: 'ok', textContent: '✓ ' });
@@ -9994,22 +9997,34 @@ function spCount(w, ok) {
   if (ok) log[`${w.tone}ok`] = (log[`${w.tone}ok`] || 0) + 1;
   saveStore(store);
 }
-// The takes kept for tuning the guess on a real voice (2026-12-15: the model knows only the recorded one):
-// each one's word, tone, what was heard, and its curve as numbers, never the sound. This device's only
-// (localStorage, not the store or backups), the last 400; Settings → Update → Speaking's Copy takes hands them over.
-const SPEAK_TAKES_KEY = 'learnthai:speak-takes';
-const spTakes = () => { try { return JSON.parse(localStorage.getItem(SPEAK_TAKES_KEY)) || []; } catch { return []; } };
-function spKeepTake(w, h) {
-  const pts = sp.lastPts;
-  if (!pts?.length) return;
-  const own = median(pts.map((p) => p.f));
-  const takes = spTakes();
-  takes.push({
-    at: new Date().toISOString(), thai: w.card.thai, tl: w.card.translit, tone: w.tone, dead: w.dead, heard: h.tone, among: w.among,
-    p: Object.fromEntries(Object.entries(h.p).map(([k, v]) => [k, +v.toFixed(3)])), own: +own.toFixed(1),
-    secs: +(pts[pts.length - 1].t - pts[0].t).toFixed(2), c: contour(pts, own).map((v) => +v.toFixed(2)), // from its own middle
-  });
-  try { localStorage.setItem(SPEAK_TAKES_KEY, JSON.stringify(takes.slice(-400))); } catch { /* full: not kept */ }
+// Missed lately's words: those whose last take sounded like another tone, the latest last, 200 at most. Only the
+// words, on this device (localStorage, not the store or backups). Till 2026-12-20 every take was kept for tuning the
+// guess (its word, what was heard, its pitch curve as numbers), and Settings → Update had Copy takes to hand them
+// over (the user: "remove the Speak/Copy Takes feature. Stop saving user input for this, we will not be taking this
+// feature further"). What a device had kept is cleared once, its missed words carried over first.
+const SPEAK_MISSED_KEY = 'learnthai:speak-missed';
+const SPEAK_TAKES_KEY = 'learnthai:speak-takes'; // only to clear it
+let spMissedList = null;
+function spMissed() {
+  if (spMissedList) return spMissedList;
+  try { spMissedList = JSON.parse(localStorage.getItem(SPEAK_MISSED_KEY)) || []; } catch { spMissedList = []; }
+  try {
+    const old = localStorage.getItem(SPEAK_TAKES_KEY);
+    if (old !== null) {
+      const last = new Map();
+      for (const t of JSON.parse(old) || []) { last.delete(t.thai); last.set(t.thai, t); } // each word's latest take, in the order said
+      if (!spMissedList.length) spMissedList = [...last.values()].filter((t) => judgeTone(t.p || {}, t.tone, t.among) === 'wrong').map((t) => t.thai);
+      localStorage.setItem(SPEAK_MISSED_KEY, JSON.stringify(spMissedList));
+      localStorage.removeItem(SPEAK_TAKES_KEY);
+    }
+  } catch { try { localStorage.removeItem(SPEAK_TAKES_KEY); } catch { /* no storage */ } }
+  return spMissedList;
+}
+function spNoteMissed(thai, missed) {
+  spMissedList = spMissed().filter((t) => t !== thai);
+  if (missed) spMissedList.push(thai);
+  spMissedList = spMissedList.slice(-200);
+  try { localStorage.setItem(SPEAK_MISSED_KEY, JSON.stringify(spMissedList)); } catch { /* full: not kept */ }
 }
 async function spSay() {
   const w = spWordNow();
@@ -10026,16 +10041,10 @@ async function spSay() {
   const span = got.pts[got.pts.length - 1].t - got.pts[0].t;
   if (span < 0.12) { spHeard(spSmall('Too quick to tell. Say it a little slower, holding the vowel.')); sp.said = c; spDrawWord(); return; }
   sp.said = c;
-  sp.lastPts = got.pts; // for spKeepTake
   spVerdict(w, c, span, got.more);
   spDrawWord();
 }
 
-// Settings → Update's Speak line: the takes kept.
-function renderSpeakSettings() {
-  els.speakTakesHelp.textContent = `${plural(spTakes().length, 'take')} kept on this device for tuning: pitch curves, no sound.`;
-  els.speakTakesCopy.disabled = !spTakes().length;
-}
 // ---- The page (renderTones shows it) ----
 function renderSpeaking() {
   spStopAll();
@@ -10066,9 +10075,7 @@ function setupSpeaking() {
   els.spListen.append(speakerIcon()); // the word's speaker, top right (2026-12-15, the user: it showed empty)
   els.spListen.addEventListener('click', () => { const w = spWordNow(); if (w) speakAndWait(w.say, 'th'); });
   els.spThai.addEventListener('click', () => { const w = spWordNow(); if (w) showWordPop(els.spThai, w.card); });
-  els.speakTakesCopy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(JSON.stringify(spTakes())); toast(`Copied ${plural(spTakes().length, 'take')}: paste them to Claude`); } catch { toast('Couldn’t copy'); }
-  });
+  spMissed(); // clears the takes an earlier version kept (2026-12-20), whether or not Speak is opened
   addEventListener('resize', () => { if (onSpeak() && !sp.rec) spDrawWord(); });
 }
 
@@ -12173,11 +12180,11 @@ function playPracticeLine(btn = null) {
 // longer pause, as Flashcards' Type gives it. A miss waits for Next line, its line being said again.
 // A press in the card meanwhile (a word of the line, the speaker, Slower), or P, holds it there
 // (holdPracticeNext), as Tones' does; so does anything that moves the run (practiceLine, practiceStory)
-// and a dialog or another page in front of it. Settings → Stories → Move on after a right answer turns it off.
+// and a dialog or another page in front of it. Settings → Sections → Quizzes → Move on after a right answer turns it off.
 let practiceNextTimer = 0;
 function practiceAutoNext(run, { after = null, ms = getSettings().learnPauseMs } = {}) {
   clearTimeout(practiceNextTimer);
-  if (getSettings().storyAutoNext === false) return; // Settings → Stories' switch (2026-12-19, the user's call), on by default
+  if (!autoNextOn()) return; // Settings' switch (2026-12-19, the user's call; one for the app since 2026-12-20), on by default
   const [idx, pos] = [run.idx, run.pos];
   const here = () => state.storyPractice === run && run.idx === idx && run.pos === pos && run.done && !run.ended && !run.hold;
   Promise.resolve(after).catch(() => {}).then(() => {
@@ -15264,7 +15271,7 @@ function answerGrammar(i) {
   quiz.done = true;
   grammarAnswered(quiz.options[i] === quiz.q.options[0]);
   renderGrammarQuiz();
-  if (!quiz.ok) return;
+  if (!quiz.ok || !autoNextOn()) return; // Settings' switch, the app's one since 2026-12-20: off, it waits for ›
   const { seq } = quiz;
   grammarTimer = setTimeout(() => {
     if (state.grammarQuiz !== quiz || quiz.seq !== seq || state.view !== 'grammar' || grammarPage() !== 'quiz') return;
@@ -16379,7 +16386,7 @@ async function numberAnswered(ok) {
   const here = () => state.numberQuiz === quiz && quiz.seq === seq && state.view === 'numbers' && numberPage() === 'quiz';
   // Written, it's said now; heard wrong, it's said again beside its Thai.
   if (timeSaysOnChange() && (quiz.options || quiz.dir === 'digits' || !ok)) speak(sayNumber(Numbers.sayQuestion(quiz.q)));
-  if (!ok) return;
+  if (!ok || !autoNextOn()) return; // Settings' switch, the app's one since 2026-12-20: off, it waits for Next
   // On after Cards' pause, or half a second after the voice if that's later (not the clip's end: it has a second
   // and more of silence).
   const th = Numbers.sayQuestion(quiz.q).th;
@@ -21705,7 +21712,7 @@ function bindEvents() {
 
 // ---------- install & offline ----------
 // sw.js caches the app files, and saves each audio clip as it's fetched (audio-store.js,
-// IndexedDB). Here: Settings → Update (install), Settings → Audio → Offline audio
+// IndexedDB). Here: Settings → Install & Update (install), Settings → Audio → Offline audio
 // ("Download all audio"), and keeping the saved clips in step with the manifest.
 
 const PUBLIC_URL = 'https://wjsrobertson.github.io/thai/';
@@ -21743,7 +21750,7 @@ window.addEventListener('appinstalled', () => {
 });
 
 function registerServiceWorker() {
-  renderUpdateRow(); // Settings → Update → Updates: its line, with or without a worker
+  renderUpdateRow(); // Settings → Install & Update → Updates: its line, with or without a worker
   if (!('serviceWorker' in navigator)) return; // also absent over plain http on a LAN address
   // The app opens from the saved copy; sw.js checks for a new version in the background and
   // says so when it has stored one with new code or looks, and a reload then shows it. New cards
@@ -21770,7 +21777,7 @@ function registerServiceWorker() {
   navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker failed:', e));
 }
 
-// Settings → Update → Updates (in App till 2026-12-08; 2026-11-27, the user's request: a push could take a long time to reach the
+// Settings → Install & Update → Updates (in App till 2026-12-08; 2026-11-27, the user's request: a push could take a long time to reach the
 // phone, even after restarting the app). The line says which version this is (the saved app.js's
 // date: the server's Last-Modified, a deploy's time on GitHub Pages); Check for updates asks the
 // server now. A new sw.js installs and takes over by itself (registration.update); otherwise the

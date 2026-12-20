@@ -977,6 +977,19 @@
            app, so a new one's settings go here. -->
       <details class="settings-cat" data-cat="pages">
         <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" /></svg>Sections</summary>
+        <!-- One switch for every quiz that waits for a tap after a wrong answer (2026-12-20, the user: "make 'move on
+             after a right answer' a single setting across the app. Only show it once… in a new space of its own").
+             Stories and Tones had one each (2026-12-19, 2026-12-16); Grammar's and Numbers' quizzes had none. -->
+        <p class="setting-list-head">Quizzes</p>
+        <div class="setting-list">
+          <div class="setting-group" data-search="quiz quizzes stories listen build tones read alphabet grammar numbers auto progress advance forward move on next line word question pause right answer">
+            <label class="setting-row">
+              <span class="setting-label">Move on after a right answer</span>
+              <input type="checkbox" id="setting-auto-next" />
+              <span class="setting-help">In Stories' Listen and Build and the quizzes of Tones, the Alphabet, Grammar and Numbers, the next one comes after Lists &amp; Cards' Pause after a right answer. After a wrong one, tap Next when you're ready.</span>
+            </label>
+          </div>
+        </div>
         <p class="setting-list-head">Stories</p>
         <div class="setting-list">
           <div class="setting-group" data-search="reading stories read title name english say announce">
@@ -991,14 +1004,6 @@
               <span class="setting-label">Loop</span>
               <input type="checkbox" id="setting-read-stories-loop" />
               <span class="setting-help">Read plays the story again when it ends.</span>
-            </label>
-          </div>
-          <!-- 2026-12-19, the user's call: a switch for it, as Tones' has. -->
-          <div class="setting-group" data-search="stories listen build auto progress advance forward move on next line pause right answer">
-            <label class="setting-row">
-              <span class="setting-label">Move on after a right answer</span>
-              <input type="checkbox" id="setting-story-auto-next" />
-              <span class="setting-help">In Listen and Build, the next line comes after Lists &amp; Cards' Pause after a right answer. After a wrong one, tap Next line when you're ready.</span>
             </label>
           </div>
         </div>
@@ -1026,17 +1031,6 @@
                 <option value="strict">Strict</option>
               </select>
               <span class="setting-help" id="setting-write-check-help"></span>
-            </label>
-          </div>
-        </div>
-        <!-- Tones (2026-12-16): a section of its own first, then here the same day (the user's call). -->
-        <p class="setting-list-head">Tones</p>
-        <div class="setting-list">
-          <div class="setting-group" data-search="tones read listen alphabet quiz auto progress advance move on next word pause right answer">
-            <label class="setting-row">
-              <span class="setting-label">Move on after a right answer</span>
-              <input type="checkbox" id="setting-tone-auto-next" />
-              <span class="setting-help">In Read and Listen, and the Alphabet's Quiz, the next word comes after Lists &amp; Cards' Pause after a right answer. After a wrong one, tap › when you're ready.</span>
             </label>
           </div>
         </div>
@@ -1089,11 +1083,12 @@
         </div>
       </details>
 
-      <!-- Update and Reset, App split in two (2026-12-08, the user: "split the App settings page into Update
+      <!-- "Install & Update" since 2026-12-20 (the user's call; "Update" till then, with Install in it all along).
+           Update and Reset, App split in two (2026-12-08, the user: "split the App settings page into Update
            and Reset pages… order Sync&Backup, Update, Reset, About"). Install stays with Updates: both are
            about the app itself. -->
       <details class="settings-cat" data-cat="update">
-        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5M12 8v5l3 2" /></svg>Update</summary>
+        <summary><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5M12 8v5l3 2" /></svg>Install &amp; Update</summary>
         <div class="setting-list">
           <div class="setting-group" data-search="install app home screen iphone add pwa">
             <div class="setting-row">
@@ -1114,17 +1109,6 @@
               <button type="button" id="update-check" class="setting-action" data-icon="refresh">Check for updates</button>
               <!-- Shown when an update couldn't be installed (2026-11-29): clears the app's saved files, not your progress or audio. -->
               <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
-            </div>
-          </div>
-          <!-- Speak's (2026-12-15): the takes kept for tuning the guess (and, till 2026-12-16, your voice's
-               middle and Reset my voice: no voice is learnt now). For everyone, as Speak is (behind Dev features till the same day). -->
-          <div class="setting-group" data-search="speaking voice pitch takes copy microphone tone">
-            <div class="setting-row">
-              <span class="setting-label">Speak</span>
-              <span class="setting-help" id="speak-takes-help"></span>
-            </div>
-            <div class="setting-actions">
-              <button type="button" id="speak-takes-copy" class="setting-action">Copy takes</button>
             </div>
           </div>
         </div>
