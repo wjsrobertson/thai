@@ -13899,3 +13899,5 @@ lines bars, similar to the story back forward buttons just above it".
 - The row is 4px taller than the bar alone was (44 with margins of -10 and -12, against 32 with -6 and -8).
 - Checked: `tools/probes/story_lines.py` (new) at 390x664, 390x844 at the largest text, 430x763 e-ink and 1280x800,
   Listen and Build: sizes, columns, the ends, a line each way, the bar staying put, nothing past the screen's side.
+- **The stories' ‹ is hidden at story 1** (the same day, the user: going back from story 1 to 20 "looks weird... remove
+  it for story one"), its room kept. › still goes round from the last story to the first.

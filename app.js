@@ -12513,7 +12513,9 @@ function renderStoryPractice() {
     b.disabled = off;
     return b;
   };
-  const nav = (label, step, path) => arrow(label, path, () => practiceStory(step), run.ids.length < 2);
+  // ‹ is hidden at the first story (2026-12-20, the user: back from story 1 to 20 "looks weird"); › still goes
+  // round from the last to the first, as Next story does.
+  const nav = (label, step, path) => arrow(label, path, () => practiceStory(step), run.ids.length < 2 || (step < 0 && run.idx === 0));
   // The title row is the stories' (‹ › and "Story 3 of 10"; the title opens their list), the bar under it
   // the lines' (a segment a line, "Line 3 of 6" under it): each control by what it moves (2026-12-02).
   const title = popEl('button', 'sp-title', d.name);

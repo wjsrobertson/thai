@@ -17,6 +17,13 @@ exec(head.split("    def fit(")[0].replace('9421', '9551').replace('learnthai-gr
         ok = m['off'] == [True, False] and m['now'] == 0 and not m['over'] and all(b[2] == 44 and b[3] == 44 for b in m['line']) \
             and [b[0] for b in m['line']] == [b[0] for b in m['story']] and m['line'][0][1] >= m['story'][0][1] + m['story'][0][3]
         bad += not ok; print('ok ' if ok else 'BAD', page, 'first', m)
+        st = json.loads(js(ws, "JSON.stringify([...document.querySelectorAll('.sp-head .sp-nav')].map((b) => b.disabled))"))
+        js(ws, "document.querySelectorAll('.sp-head .sp-nav')[1].click()"); time.sleep(.6)
+        st2 = json.loads(js(ws, "JSON.stringify([...document.querySelectorAll('.sp-head .sp-nav')].map((b) => b.disabled))"))
+        js(ws, "document.querySelectorAll('.sp-head .sp-nav')[0].click()"); time.sleep(.6)
+        w = js(ws, "document.querySelector('.sp-where').innerText")
+        ok = st == [True, False] and st2 == [False, False] and w.startswith('Story 1 of'); bad += not ok
+        print('ok ' if ok else 'BAD', page, 'story 1 has no back', st, st2, w)
         if page == 'listen': shot(ws, O + f'/{tag}-first.png')
         for i in range(1, n):
             js(ws, "document.querySelectorAll('.sp-lines .sp-nav')[1].click()"); time.sleep(.5)
