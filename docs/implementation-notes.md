@@ -12748,16 +12748,10 @@ it a bit in Tones → Learn", Vowel Symbol Names "add it to alphabet symbols", L
   Slang: People & Antics), ไว (Clear, Different & Complex), ตม (Earth, Fire & Light).
 - **Search in the picker** listed the Alphabet's and Tones' own cards as a nameless "Reading:"; they're left out.
 
-### Still to move into a section (the user: "maintain a list - I think they should all be in sections / Learn really")
+### Still to move into a section
 
-Take a topic off this list when it moves. Brought up to date 2026-12-20 (the notes from "The topics' intros go: stage
-one" on): 43 of the 46 intros are on Learn pages, and their topics are plain lists.
-
-| Topic | Where it could go |
-|---|---|
-| Smiles (intro) | no Learn page has its subject |
-| Peoples: The Polite Names (intro) | the same |
-| Gender & Disability: The Polite Words (intro) | the same |
+Nothing: no listed topic has an `about` or a `board` since 2026-12-20 ("The last three intros dropped", at the end).
+The table that was here listed what was left as the intros moved into Learn pages.
 
 ### The layout check (2026-12-16)
 
@@ -13862,3 +13856,12 @@ section", "I meant Learn", "Phrases -> Learn sounds cool, let's try it".
   buttons land on their sections; all twelve sections open with nothing past the screen's side and the chips counted
   (none missing); each switch's three pages (the topic button gone on Learn only, the right tab lit); out to a topic's
   list and back to the section. A rhyme line plays. audit, backup_check, stories check, grammar_check: fine.
+
+## The last three intros dropped (2026-12-20)
+
+Smiles, Peoples: The Polite Names and Gender & Disability: The Polite Words kept their `about` after the rest had
+moved to Learn pages. The user: "just drop the three remaining intros - they are out of place in this app anyway".
+Removed from decks.json, with nothing moved and no `learn`; Smiles keeps its one-line description. Every Thai run
+in them was a card's or a note's, so no recording left the manifest. No listed topic has an `about` or a `board`
+now. Still there, unused or unseen: `renderLetterBoard` and `#wordlist-about` (nothing to draw), and the `about`
+and `board` of the seventeen Alphabet and Tones data topics, which Tones' Learn and the letters' look-alikes read.

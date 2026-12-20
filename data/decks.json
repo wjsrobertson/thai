@@ -87974,7 +87974,6 @@
       "group": "Character & Feelings",
       "name": "Smiles",
       "description": "The land of smiles has a word for each kind.",
-      "about": "Thais smile a lot, and not always because they're happy. A smile smooths over embarrassment, an apology, a mistake or a bad moment, and saves face all round, so it matters which smile it is.\n\nHappy: ยิ้มหวาน, ยิ้มแป้น, ยิ้มกริ่ม, ยิ้มแย้ม. Awkward: ยิ้มแห้ง, ยิ้มเจื่อน, ยิ้มแหย. Unkind: ยิ้มเยาะ, ยิ้มมุมปาก. Brave: ยิ้มสู้, ยิ้มรับ, ยิ้มทั้งน้ำตา.\n\nSo a smile at bad news isn't laughing at it, and a smiling ไม่เป็นไร may hide a lot. When nobody can smile (ยิ้มไม่ออก, หน้าบึ้ง), something is really wrong.",
       "cards": [
         { "thai": "ยิ้ม", "translit": "yím", "english": "to smile" },
         { "thai": "สยามเมืองยิ้ม", "translit": "sà-yǎam mʉang yím", "english": "Siam, the land of smiles", "note": "The old tourism slogan, and what Thais say of themselves." },
@@ -88535,7 +88534,6 @@
       "category": "Culture & Values",
       "group": "Values & Etiquette",
       "name": "Peoples: The Polite Names",
-      "about": "Every slur in Slang & Swearing has a word to use instead; these are the ones for peoples and places. Ethnic groups prefer their own names: ม้ง not แม้ว, อาข่า not อีก้อ, ไทใหญ่ not เงี้ยว, มันนิ not ซาไก. กลุ่มชาติพันธุ์ has replaced ชาวเขา.\n\nRegional names are neutral and often proud: คนอีสาน, คนเหนือ, คนใต้. A name turns into an insult with ไอ้ in front, or when ลาว or บ้านนอก is aimed at a person.\n\nMany Thais have Chinese ancestors. ลูกจีน and คนไทยเชื้อสายจีน are the neutral words, and เสื่อผืนหมอนใบ is the story told about the first generation.",
       "cards": [
         { "thai": "คนผิวสี", "translit": "khon-phǐu-sǐi", "english": "Black person (polite; lit. person of colour)", "note": "The polite word, not นิโกร or ไอ้มืด." },
         { "thai": "คนผิวดำ", "translit": "khon-phǐu-dam", "english": "Black person (plain)", "note": "Plain and fine; คนผิวสี is a little politer." },
@@ -88562,7 +88560,6 @@
       "category": "Culture & Values",
       "group": "Values & Etiquette",
       "name": "Gender & Disability: The Polite Words",
-      "about": "The slang topics have the words people use among themselves, and the slur topics the insults; these are the ones for the news, for strangers, and for anyone you don't know well.\n\nGender: คนข้ามเพศ, ผู้หญิงข้ามเพศ, ผู้ชายข้ามเพศ; หญิงรักหญิง and ชายรักชาย; ความหลากหลายทางเพศ for LGBTQ+. Thailand's marriage equality law came into force in January 2025.\n\nDisability: คนพิการ in speech, ผู้พิการ in writing. Name the thing plainly (คนตาบอด, หูหนวก), and never put ไอ้ before it.",
       "cards": [
         { "thai": "เกย์", "translit": "gee", "english": "gay" },
         { "thai": "คนข้ามเพศ", "translit": "khon-khâam-phêet", "english": "transgender person", "note": "The respectful term." },
