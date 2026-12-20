@@ -1742,9 +1742,6 @@ body { display: flex; flex-direction: column; }
 .dict-letter:disabled { opacity: .35; cursor: default; }
 .dict-empty { color: var(--muted); }
 /* Alphabet in Order's letter tiles (renderLetterBoard), the Words grid's: lit while the name plays. */
-.letter-board { margin: 0 0 20px; }
-.letter-board[hidden] { display: none; }
-.letter-board-hint { margin: 0 0 10px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .letter-tile.playing { border-color: var(--accent); color: var(--accent); }
 /* Tiles in groups (a board's `groups`): a group stays on one line, the groups flow on. A tile is at
    least a pair's half and grows for a long word; `letters` makes them square, the letter large. */
@@ -3576,17 +3573,6 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   .reader-th { font-size: calc(24px * var(--fs, 1)); }
 }
 
-/* A topic's `about` paragraphs (e.g. the consonant classes' memory scenes). */
-.wordlist-about {
-  margin: -4px 0 16px;
-  color: var(--muted);
-  font-size: calc(16px * var(--fs, 1));
-  line-height: 1.5;
-}
-.wordlist-about p { margin: 0; }
-.wordlist-about p + p { margin-top: 10px; }
-.wordlist-about[hidden] { display: none; }
-.wordlist-about .nowrap { white-space: nowrap; }
 /* A topic's way to where it's taught (its `learn`): a lesson's Practise button, the other way round. */
 .wordlist-learn { margin: -4px 0 16px; }
 .wordlist-learn[hidden] { display: none; }

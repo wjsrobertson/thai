@@ -13865,3 +13865,22 @@ Removed from decks.json, with nothing moved and no `learn`; Smiles keeps its one
 in them was a card's or a note's, so no recording left the manifest. No listed topic has an `about` or a `board`
 now. Still there, unused or unseen: `renderLetterBoard` and `#wordlist-about` (nothing to draw), and the `about`
 and `board` of the seventeen Alphabet and Tones data topics, which Tones' Learn and the letters' look-alikes read.
+
+## The intro and tile code goes; nothing reads `about` or `board` (2026-12-20)
+
+The user's yes to the first two of three clean-up steps, once no listed topic had an intro or tiles.
+
+- **The topic page's unused parts are gone:** `renderLetterBoard`, the `about` paragraphs in `renderWordlist`,
+  `#wordlist-about`, `#wordlist-letters` and their styles (`.wordlist-about`, `.letter-board`). `sizeLetterTiles` stays,
+  the Alphabet's now (its vowel rows and list); the `.letter-groups` and `.letter-tile` styles stay for the same reason.
+- **Tones' Learn has its own text for the classes' stories and rhymes** (`TONE_CLASS_STORIES`, app.js): it read the
+  four class topics' `about` from decks.json.
+- **The look-alike groups are in the code** (`LOOKALIKE_GROUPS`, beside `MORE_LOOKALIKES`): Recognition's wrong
+  answers and the letter dialog's "Looks like" read Look-alike Letters' `board`.
+- **Still to do, the third step:** the seventeen Alphabet and Tones data topics keep `about` and `board` in decks.json,
+  read by nothing in the app but by `tools/gen_audio.py`, which records their Thai. Some of it is still said (the
+  stories' rhymes, the chants' syllables, vowel tiles). Before deleting: rebuild the manifest without them, diff it,
+  put what's still said in data/learn-phrases.json, then drop gen_audio's `about` and `board` handling, have the audit
+  refuse either field, and prune the mp3s that have left the manifest since the intros began to go.
+- Checked headless (390x664): the four stories' eight paragraphs under Step 1, a rhyme's line playing; บ's dialog
+  "Looks like ป", `lookalikesOf` as before (บ: ป ษ; ร: ธ); a topic's page; a resize; no errors. topic_learn.py: all pass.

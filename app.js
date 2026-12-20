@@ -406,11 +406,7 @@ const els = {
   installActions: document.getElementById('install-actions'),
   installBtn: document.getElementById('install-btn'),
   offlineHelp: document.getElementById('offline-help'),
-  wordlistAbout: document.getElementById('wordlist-about'),
   wordlistLearn: document.getElementById('wordlist-learn'),
-  wordlistLetters: document.getElementById('wordlist-letters'),
-  wordlistLetterGrid: document.getElementById('wordlist-letter-grid'),
-  wordlistLettersHint: document.getElementById('wordlist-letters-hint'),
   readingSection: document.getElementById('reading-section'),
   readingLibrary: document.getElementById('reading-library'),
   readingList: document.getElementById('reading-list'),
@@ -3758,16 +3754,17 @@ const write = { strokes: [], drawing: false, result: null, back: [], shown: null
 // A set here would be Trace only.
 const TRACE_ONLY_SETS = new Set();
 const writeMemory = () => getPreferences().writeMode === 'memory' && !TRACE_ONLY_SETS.has(writeSet());
-// Consonants a learner mixes up by their look: the Look-alike Letters topic's groups (its board, read
-// from decks.json, so the topic stays the source) and these, which it doesn't have. The Alphabet's
+// Consonants a learner mixes up by their look: the Look-alike Letters topic's groups (LOOKALIKE_GROUPS: its
+// board in decks.json till 2026-12-20, when topics' boards went; the letter's dialog shows these as "Looks
+// like") and these, which it didn't have. The Alphabet's
 // Recognition offers them as the wrong answers (2026-12-02, the user's call: "too easy as-is", with
 // ด/ต, ค/ฅ and ผ/พ as examples). Written for Write's messages (WRITE_LOOKALIKES), which never used them;
 // its check scores all 44. ฌ/ณ added from a pixel comparison of the app's font (0.94, as close as ม/ฆ).
 const MORE_LOOKALIKES = [['บ', 'ป', 'ษ'], ['ค', 'ศ', 'ฅ'], ['ด', 'ต', 'ค'], ['ข', 'ช', 'ซ', 'ฃ'], ['ผ', 'พ'], ['ฝ', 'ฟ'],
   ['ถ', 'ภ'], ['ฎ', 'ฏ'], ['ท', 'ฑ'], ['ม', 'ฆ'], ['น', 'ม'], ['ห', 'ฬ'], ['ฌ', 'ณ']];
+const LOOKALIKE_GROUPS = [['บ', 'ป'], ['ผ', 'ฝ'], ['พ', 'ฟ'], ['ค', 'ศ'], ['ร', 'ธ'], ['ด', 'ต'], ['ข', 'ช', 'ซ'], ['ล', 'ส'], ['อ', 'ฮ']];
 const lookalikesOf = (ch) => {
-  const board = state.decks.find((d) => d.id === 'script-lookalikes')?.board?.groups || [];
-  return [...new Set([...board, ...MORE_LOOKALIKES].filter((g) => g.includes(ch)).flat())].filter((x) => x !== ch);
+  return [...new Set([...LOOKALIKE_GROUPS, ...MORE_LOOKALIKES].filter((g) => g.includes(ch)).flat())].filter((x) => x !== ch);
 };
 const writeShapes = new Map(); // letter -> { target, band, count, head }
 
@@ -5915,6 +5912,27 @@ function handleAlphaQuizKey(e) {
   }
 }
 
+// The classes' memory stories and school rhymes: the four class topics' `about` till 2026-12-20, read from
+// decks.json; the page's own text now, as every Learn page's is. A paragraph each. Its Thai was recorded as those
+// topics' paragraphs: when their `about` goes from decks.json, what no card has belongs in data/learn-phrases.json.
+const TONE_CLASS_STORIES = {
+  'script-mid': [
+    'Remember them: on the ground, a dancing child (ด เด็ก) wearing a headdress (ฎ ชฎา) pokes a fish (ป ปลา) in a basin (อ อ่าง) with an ox goad (ฏ ปฏัก), feeds a leaf (บ ใบไม้) to a turtle (ต เต่า), and puts a chicken (ก ไก่) on a plate (จ จาน).',
+    'Thai schoolchildren learn them as ไก่จิกเด็กตายบนปากโอ่ง, “a chicken pecked a child to death on the rim of a jar”. Its เด็ก and ตาย also stand for ฎ and ฏ, which have the same sounds, and the full form names them: ไก่จิก เด็กตาย เฎ็กฏาย บนปากโอ่ง.',
+  ],
+  'script-high': [
+    'Remember them: a tiger (ส เสือ) wants breakfast. It sniffs out a bag (ถ ถุง) of eggs (ข ไข่) and a bottle (ฃ ขวด) hidden in a chest (ห หีบ) under a pavilion (ศ ศาลา). It noses the lid (ฝ ฝา) open, and a bee (ผ ผึ้ง) stings it on the nose. Up on his stone seat (ฐ ฐาน), a hermit (ษ ฤๅษี) laughs and clashes his cymbals (ฉ ฉิ่ง).',
+    'Thai schoolchildren learn them as ผีฝากถุงข้าวสารให้ฉัน, “a ghost left a bag of rice with me”. The other letters join the word with their sound: ฐ with ถุง, ศ ษ with สาร, and the obsolete ฃ with ข้าว.',
+  ],
+  'script-low-paired': [
+    'Thai schoolchildren learn them as พ่อค้าฟันทองซื้อช้างฮ่อ, “a gold-toothed merchant buys a Haw elephant” (the Haw were Yunnanese caravan traders). Each word gives one sound, and the rarer letters with that sound join it: พ่อ for พ ภ, ค้า for ค ฅ ฆ, ฟัน for ฟ, ทอง for ท ธ ฑ ฒ, ซื้อ for ซ, ช้าง for ช ฌ, ฮ่อ for ฮ. Some schools use โชคภูโซ พุทโธ ไฮไฟ instead, which names ช ค ภ ซ พ ท ธ ฮ ฟ and leaves ฅ ฆ ฌ ฑ ฒ to learn by rote.',
+    'Each of them is the low twin of a high-class letter with the same sound. The high rhyme ผีฝากถุงข้าวสารให้ฉัน gives ผ ฝ ถ ข ส ห ฉ, and their twins are พ ฟ ท ค ซ ฮ ช: the merchant’s rhyme again, in another order. And a shortcut for any letter: if it isn’t in the mid rhyme or the high rhyme, it’s low.',
+  ],
+  'script-low-sonorant': [
+    'Remember them: out on the river, a giant (ย ยักษ์) rows a boat (ร เรือ) with a woman (ญ หญิง) and a novice monk (ณ เณร) aboard. A monkey (ล ลิง) snatches the woman’s ring (ว แหวน) and leaps onto a horse (ม ม้า) on the bank, while a snake (ง งู) chases a mouse (น หนู) up the string of a star-shaped kite (ฬ จุฬา).',
+    'Thai schoolchildren learn them as งูใหญ่นอนอยู่ ณ ริมวัด โมฬีโลก, “a big snake lies beside Wat Molilok”.',
+  ],
+};
 function renderTonesPage() {
   const head = (text) => Object.assign(document.createElement('p'), { className: 'alpha-tones-head', textContent: text });
   const el = lessonEl;
@@ -6025,13 +6043,13 @@ function renderTonesPage() {
     if (i && t && t !== tableTone('M', column)) tr.cells[j + 1].classList.add('tone-differs');
   }));
   const sub = lessonSub;
-  // The classes' memory stories and school rhymes, the class topics' `about` (2026-12-16, kept when the topics left
-  // the list): shut, since they're long and the grid above is what's looked at.
+  // The classes' memory stories and school rhymes (TONE_CLASS_STORIES): shut, since they're long and the grid
+  // above is what's looked at.
   const stories = () => {
     const more = el('details', 'lesson-more');
     more.append(el('summary', '', 'Stories and rhymes to remember them by'));
     for (const [id, cls, name] of [['script-mid', 'M', 'Mid class'], ['script-high', 'H', 'High class'], ['script-low-paired', 'L', 'Low class, with a high twin'], ['script-low-sonorant', 'L', 'Low class, the rest']]) {
-      more.append(el('b', `lesson-more-head cls-${CLASS_NAMES[cls]}`, name), ...(toneDeckOf(id)?.about || '').split(/\n\n+/).filter(Boolean).map(text));
+      more.append(el('b', `lesson-more-head cls-${CLASS_NAMES[cls]}`, name), ...TONE_CLASS_STORIES[id].map(text));
     }
     return more;
   };
@@ -7156,7 +7174,7 @@ function showLetterPop(anchor, c) {
     : `${f.sound} at the start; ${f.final ? `${f.final} at the end` : 'never at the end'}`);
   const same = alphaCards.filter((o) => o !== c && !/silent/.test(f.sound) && o.english.split(' — ')[0] === f.sound);
   if (same.length) fact('Same sound', chips(same));
-  const looks = state.decks.find((d) => d.id === 'script-lookalikes')?.board?.groups?.find((g) => g.includes(c.thai)) || [];
+  const looks = LOOKALIKE_GROUPS.find((g) => g.includes(c.thai)) || [];
   const alike = alphaCards.filter((o) => o !== c && looks.includes(o.thai));
   if (alike.length) fact('Looks like', chips(alike));
 
@@ -7429,7 +7447,6 @@ function setView(view, { section = state.kind } = {}) {
     state.addedHere.clear();
     renderWordlist();
   }
-  if (view === 'wordlist') sizeLetterTiles(); // a board drawn while Topics was hidden had nothing to measure
   els.readingSection.hidden = view !== 'reading';
   els.dictSection.hidden = view !== 'dictionary';
   if (view === 'dictionary') renderDictionary();
@@ -7511,7 +7528,7 @@ function applyTextSize() {
   document.documentElement.style.setProperty('--fs', TEXT_SCALES[getSettings().textSize] ?? 1);
   fitSettingSelects();
   if (els.thai) fitCardText();
-  if (els.wordlistLetterGrid) sizeLetterTiles();
+  sizeLetterTiles();
 }
 
 // The colour theme: data-theme on <html> picks a palette in styles.css (dark is the default, with
@@ -8144,53 +8161,10 @@ function setDirection(direction) {
 
 // ---------- wordlist ----------
 
-// A topic's tiles to tap and hear, under its text (2026-10-12, the user's requests): its `board` in
-// decks.json, with a `hint` line over them and either
-// - `tiles`: square tiles in a grid, as on the Words page (Alphabet in Order), or
-// - `groups`: tiles in groups, a group kept on one line: short/long vowel pairs, sound and tone
-//   pairs, tone chants, letters that sound or look alike. `letters`: the tiles are single letters,
-//   square and large.
-// A tile plays its Thai's sound (gen_audio records any that isn't a card's): a letter says its name,
-// as its card does (ก: กอ ไก่). It's lit while it plays (markSpeakers), so Read all lights them too.
-function renderLetterBoard(deck) {
-  const topic = deck.kind === 'topic' && deck.decks[0].board ? deck.decks[0] : null;
-  els.wordlistLetters.hidden = !topic;
-  if (topic && els.wordlistLetterGrid.dataset.topic === topic.id) sizeLetterTiles();
-  if (!topic || els.wordlistLetterGrid.dataset.topic === topic.id) return;
-  const { hint, tiles, groups, letters } = topic.board;
-  els.wordlistLetterGrid.dataset.topic = topic.id;
-  els.wordlistLettersHint.textContent = hint || '';
-  els.wordlistLetterGrid.className = groups ? 'letter-groups' + (letters ? ' letters' : '') : 'dict-grid';
-  const tile = (thai) => {
-    const card = topic.cards.find((c) => c.thai === thai);
-    const say = card ? cardSay(card) : thai;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dict-letter letter-tile' + (sayingNow(say) ? ' playing' : '');
-    b.lang = 'th';
-    b.textContent = thai;
-    b.dataset.say = say;
-    if (card) b.title = `${card.translit}: ${card.english}`;
-    b.setAttribute('aria-label', card ? `${thai}, ${card.translit}` : thai);
-    b.addEventListener('click', () => speakerPress(b, say));
-    return b;
-  };
-  els.wordlistLetterGrid.replaceChildren(...(groups
-    ? groups.map((group) => {
-      const g = document.createElement('div');
-      g.className = 'letter-group';
-      g.append(...group.map(tile));
-      return g;
-    })
-    : tiles.map(tile)));
-  sizeLetterTiles();
-}
-
 // Grouped tiles all take the widest one's width (เออะ is wider than อะ), so the columns line up
 // when the rows are centred (2026-10-13, the user's call). Measured with the tiles at their own
 // width, again when the fonts arrive, the window resizes or the text size changes.
-function sizeLetterTiles() {
-  sizeTiles(els.wordlistLetterGrid);
+function sizeLetterTiles() { // the Alphabet's now: a topic's board, which this was written for, went on 2026-12-20
   if (els.alphaVowels) sizeVowelTiles();
   fitListTiles();
 }
@@ -8241,30 +8215,12 @@ function renderWordlist() {
   // A list's "N words" isn't shown here (the user's call, 2026-10-20); the picker's row has it.
   const desc = deck.description && deck.kind !== 'list' ? [textWithArrows(Object.assign(document.createElement('span'), { className: 'wordlist-desc' }), deck.description)] : [];
   els.wordlistDeckName.replaceChildren(title, ...desc);
-  // A topic's optional `about` (decks.json), e.g. the consonant classes' memory scenes: text under
-  // the heading. A blank line (\n\n) starts a new paragraph, so what Thai schools teach stands
-  // apart from our own tricks (the user's request, 2026-10-08).
-  const about = deck.kind === 'topic' ? deck.decks[0].about || '' : '';
-  els.wordlistAbout.hidden = !about;
-  // Keep each bracketed pair, e.g. "(ฮ นกฮูก)", on one line: a line can otherwise break at the space,
-  // or inside a Thai word (นก|ฮูก).
-  els.wordlistAbout.replaceChildren(...about.split(/\n\n+/).map((para) => {
-    const el = document.createElement('p');
-    for (const part of para.split(/(\([^()]*\))/)) {
-      if (!part.startsWith('(')) appendNoteText(el, part);
-      else {
-        const span = document.createElement('span');
-        span.className = 'nowrap';
-        appendNoteText(span, part);
-        el.append(span);
-      }
-    }
-    return el;
-  }));
+  // No intro or tiles under the name since 2026-12-20 (the user: "get rid of all the special intros and just have
+  // the topics as word/phrase lists"): a topic's `about` and `board` drew here till then. What they said is on the
+  // Learn pages, and the topic has a button to its place there.
   const learn = deck.kind === 'topic' ? learnPlace(deck.decks[0].learn) : null;
   els.wordlistLearn.hidden = !learn;
   els.wordlistLearn.replaceChildren(...(learn ? [lessonPractise(learn.label, () => openLearnPlace(deck.decks[0].learn))] : []));
-  renderLetterBoard(deck);
   const kind = scopeKind(deck); // a choice of phrases adds to your phrase list (2026-11-22)
   const words = targetWords(kind);
   const target = targetList(kind);
