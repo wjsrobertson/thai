@@ -1884,7 +1884,7 @@ body { display: flex; flex-direction: column; }
 #alpha-list .letter-tile.taken-out { opacity: .4; }
 /* Letters' Blocks | List (2026-12-20), under the page's buttons, and List's rows: the Words table's, the bookmark a
    letter's own (.alpha-save) in the size of a row's. */
-.alpha-layout { display: flex; max-width: 420px; margin: 12px 0; } /* a phone's fills its row; no wider on a wide screen. 12 under it too: the letters were hard up against it (the user's report, the same day) */
+.alpha-layout { display: flex; max-width: 420px; margin: 0 0 12px; } /* a phone's fills its row; no wider on a wide screen. Over the list's buttons since the same day (the user's call), 12 between each: the topic button, it, the buttons, the letters */
 .alpha-layout .seg-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: calc(15px * var(--fs, 1)); }
 .alpha-layout .seg-icon { width: 18px; height: 18px; }
 .alpha-table[hidden] { display: none; }

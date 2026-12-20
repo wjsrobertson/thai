@@ -13678,3 +13678,8 @@ quiz of its own, dealt afresh on a switch.
 - The tally still starts again with the kind, as before.
 - **Probe:** `tools/probes/tone_switch.py`: 48 switches on Read and Listen at 390×664, 41 kept; the 7 new are words
   in no set going to Which word, and Same?'s second word going to Which tone.
+- **Over the list's buttons, and "Block view | List view"** (the same day, the user: "move the Blocks/List buttons
+  above the 'select into list' and 'add all to list buttons'. ensure padding is kept consistent"; "If there is space,
+  change the text to say 'Block view' and 'List view'"): the switch is first in `.alpha-top`, 12 under the topic
+  button, 12 to the buttons, 12 from them to the letters (measured at 390×844, both layouts; 12 and 12 at 1280).
+  The longer names fit at the largest text on 390.
