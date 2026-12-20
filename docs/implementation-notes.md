@@ -13683,3 +13683,22 @@ quiz of its own, dealt afresh on a switch.
   change the text to say 'Block view' and 'List view'"): the switch is first in `.alpha-top`, 12 under the topic
   button, 12 to the buttons, 12 from them to the letters (measured at 390×844, both layouts; 12 and 12 at 1280).
   The longer names fit at the largest text on 390.
+
+## Home's links, checked against the page last open (2026-12-20)
+
+The user: "Read suggestion should open in read page, not listen or whatever was open last. Check for other deep
+links from home page that can be improved too please". Each opener was run through `tools/debug_serve.py` with a
+different page open last, from Home.
+
+- **Land where they say already:** Tones' Read, Listen, Learn and a deck of Cards (`openTonePage`, `openToneDeck`,
+  with Listen, Cards or Speak last); the Alphabet's Cards (`openAlphaCards`, with Quiz or Learn last); Grammar's
+  lesson, cards and Quiz (`openGrammar`); Stories' Listen and Build (`practiseStory`); Carry on and Start a topic;
+  Write, Typing, Numbers, Time and Date (each sets its page). "Read “a story”" opens the story's dialog over Home,
+  and closes back to Home, whatever Stories page was last (a real click, with Listen last). **The Read case the user
+  saw wasn't reproduced:** which link it was is still to be asked.
+- **Fixed:** "Tell the tones by ear" (a word is said, pick its tone) opened Listen on the kind last used, Same? or
+  Which word: now Which tone. Home's Alphabet panel's "Consonants · Open" and "Vowels · Open" chose the set but opened
+  the page last on, so with Learn or Quiz last (which show no set) they landed on a lesson or a drill: now Letters
+  then; Cards and Write are kept, as before.
+- **Left as they are:** a panel's own heading (Alphabet, Classifiers, Grammar, Vocabulary) opens the section where
+  it was left, which is what a heading says.

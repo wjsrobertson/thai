@@ -17994,7 +17994,7 @@ function trySuggestions(known) {
   const heardLately = progressDays(RATE_DAYS).reduce((a, { d }) => a + TONE_LABELS.reduce((n, [t]) => n + (d.tl?.[t] || 0), 0), 0);
   if (toneRates(items).some((t) => t.reps) && heardLately < 20) add('tones-listen', 'alphabet', 52, {
     title: 'Tell the tones by ear', why: 'You’ve read a word’s tone from its spelling. Now a word is said, not shown: pick its tone.',
-    label: 'Listen', go: () => openTonePage('listen'),
+    label: 'Listen', go: () => openTonePage('listen', 'tone'), // Which tone, as it says: not Same? or Which word, if one was last on (2026-12-20)
   });
   if (letters.reads && !(alphaSets.digits?.cards || []).some((c) => letters.strength(c) > 0)) add('digits', 'alphabet', 40, {
     title: 'Learn the Thai digits', why: '๐ to ๙, as you’ll see on signs and prices.',
@@ -18723,8 +18723,9 @@ function progressAlphabet() {
   const sub = (name, cards, what = '') => {
     const h = pEl('h3', 'pg-sub');
     h.append(pEl('b', '', name), ` \u00b7 ${fmtCount(solidOf(cards))} of ${cards.length}${what} solid`);
-    // The Alphabet on that set, on whichever of its pages you were last on.
-    return pgLink(h, () => { setAlphaSet(name.toLowerCase()); goTo('alphabet'); });
+    // The Alphabet on that set, on whichever of its pages you were last on; Letters if that was Learn or Quiz, which
+    // have no set to show (2026-12-20: "Consonants · Open" landed on a lesson or a drill).
+    return pgLink(h, () => { setAlphaSet(name.toLowerCase()); if (['learn', 'quiz'].includes(alphaPageNow())) setPreferences({ alphaPage: 'letters' }); goTo('alphabet'); });
   };
   const tile = (c, cls) => {
     const t = pEl('button', `pg-s${tint(c)}`, c.thai);
