@@ -5165,7 +5165,7 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   กรรม: 'karma', ธรรมดา: 'ordinary', พรรค: 'political party', กิจกรรม: 'activity', บรรทัด: 'line of text', บรรทุก: 'to load', กรรไกร: 'scissors', ภรรยา: 'wife', สวรรค์: 'heaven', สร้างสรรค์: 'creative', การรักษา: 'treatment',
   จริง: 'true', สร้าง: 'build', เศร้า: 'sad', เสร็จ: 'finished', ทราบ: 'know (formal)', ทราย: 'sand',
   บัณฑิต: 'graduate', ฤดู: 'season', อังกฤษ: 'England', ฤกษ์: 'lucky time', ญาติ: 'relative', เหตุ: 'cause', อุบัติเหตุ: 'accident',
-  กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', เบียร์: 'beer', กีตาร์: 'guitar', กอล์ฟ: 'golf', ฟิล์ม: 'film',
+  กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', เบียร์: 'beer', กีตาร์: 'guitar', โทร: 'to phone', โทรศัพท์: 'telephone', กอล์ฟ: 'golf', ฟิล์ม: 'film',
   ไก่: 'chicken', ไข่: 'egg', จาน: 'plate', ชาน: 'porch', เป็ด: 'duck', เผ็ด: 'spicy', ป้า: 'aunt', ผ้า: 'cloth', ตา: 'eye', ทา: 'spread on', บ้า: 'crazy', ใบ: 'leaf', ตี: 'hit',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
@@ -5306,8 +5306,11 @@ function renderAlphaLearn() {
       text('An English ending that Thai doesn’t have takes the nearest of the eight: f and v become -p, s, sh and ch become -t, and l becomes -n, or -w in speech.'),
       words('กราฟ', 'แก๊ส', 'โค้ช', 'บิล', 'อีเมล'),
       // Two sentences, the last r with words of its own (2026-12-21, the user's request).
-      text('A last r isn’t said. It’s written, with ◌์ over it: the mark for a letter that’s written and not read.'),
+      // "In an English word", and โทร (2026-12-21, the user: this "isn't quite true of" โทร, "silent but has no marker").
+      text('In an English word, a last r isn’t said. It’s written, with ◌์ over it: the mark for a letter that’s written and not read.'),
       words('เบอร์', 'เบียร์', 'กีตาร์'),
+      text('Not every silent letter has the mark. โทร, to phone, is said thoo: it’s short for โทรศัพท์, where the ร is said.'),
+      words('โทร', 'โทรศัพท์'),
       text('Of two consonants at the end, one is left silent, under ◌์ too.'),
       words('กอล์ฟ', 'ฟิล์ม'),
       lessonRow(quiz('final sounds', 'final'), quiz('whole words', 'say'), topic('script-finals'), topic('script-loan-endings')),

@@ -14017,3 +14017,12 @@ meaning", the format.
   and not the classifier's, each list's view, a run's No / Undo / Yes on the classifier, the dialog's button on each
   card, a story with each meaning, a one-card spelling still by spelling. `node tools/backup_check.mjs`: 13 checks
   "by meaning" and a golden file.
+
+## Alphabet → Learn, The final sounds: the last r is an English word's, and โทร (2026-12-21)
+
+The user, of "A last r isn’t said. It’s written, with ◌์ over it…": "This isn't quite true of" โทร, "silent but has
+no marker". The sentence sat under Words from English but read as a rule for any word (and the same section has ร as
+-n in อาหาร). Now "In an English word, a last r isn’t said…", and after its chips: "Not every silent letter has the
+mark. โทร, to phone, is said thoo: it’s short for โทรศัพท์, where the ร is said." over โทร and โทรศัพท์ (both cards).
+Checked headless at 390x664: the sentences, the two new chips, one playing its clip, nothing wide.
+
