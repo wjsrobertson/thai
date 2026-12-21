@@ -14034,3 +14034,17 @@ and unmarked (บัตร, มิตร, สมัคร: this kind wasn't on t
 โทรศัพท์, moved up from Words from English, which keeps "In an English word, a last r isn’t said…". All cards.
 Checked headless at 390x664: the heading, its four sentences, eight chips, one playing, nothing wide.
 
+## Alphabet → Learn: four reading rules that were missing (2026-12-21)
+
+The user: "are there any other rules like the R rule that we are missing". Checked against the three Learn pages and
+the Thai Script topics: the linking syllable, a leading letter's class, ทร as s, the unread -ti and -tu and the odd
+tones were there. These four had a card at most and no text; the user: "yes please".
+
+- **Where the vowels go → Written short, said long:** ◌ำ, ไ and เ-า said long in น้ำ, ได้, ไม้, เก้า, เช้า, เท้า; ไม่ short
+  beside ไม้; no rule for which, and the tone is the same either way (they're live both ways).
+- **The final sounds → Is a last ร said?:** a ร just before the final, สามารถ.
+- **The final sounds → Other letters that aren't said** (new, before Words from English): ◌์ over more than its own
+  letter (จันทร์, ศักดิ์สิทธิ์), and ไทย's ย.
+- Checked headless at 390x664: each sentence, its chips with their readings (náam, dâai, máai, gâao, cháao, tháao;
+  sǎa-mâat, jan, sàk-sìt, thai), a chip playing, nothing wide.
+

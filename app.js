@@ -5165,7 +5165,8 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   กรรม: 'karma', ธรรมดา: 'ordinary', พรรค: 'political party', กิจกรรม: 'activity', บรรทัด: 'line of text', บรรทุก: 'to load', กรรไกร: 'scissors', ภรรยา: 'wife', สวรรค์: 'heaven', สร้างสรรค์: 'creative', การรักษา: 'treatment',
   จริง: 'true', สร้าง: 'build', เศร้า: 'sad', เสร็จ: 'finished', ทราบ: 'know (formal)', ทราย: 'sand',
   บัณฑิต: 'graduate', ฤดู: 'season', อังกฤษ: 'England', ฤกษ์: 'lucky time', ญาติ: 'relative', เหตุ: 'cause', อุบัติเหตุ: 'accident',
-  กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', เบียร์: 'beer', กีตาร์: 'guitar', โทร: 'to phone', โทรศัพท์: 'telephone', ควร: 'should', บัตร: 'card', มิตร: 'friend', สมัคร: 'apply', กอล์ฟ: 'golf', ฟิล์ม: 'film',
+  กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', เบียร์: 'beer', กีตาร์: 'guitar', โทร: 'to phone', โทรศัพท์: 'telephone', ควร: 'should', บัตร: 'card', มิตร: 'friend', สมัคร: 'apply', สามารถ: 'be able to', จันทร์: 'moon', ศักดิ์สิทธิ์: 'sacred', ไทย: 'Thai',
+  น้ำ: 'water', ได้: 'can', ไม้: 'wood', เก้า: 'nine', เช้า: 'morning', เท้า: 'foot', กอล์ฟ: 'golf', ฟิล์ม: 'film',
   ไก่: 'chicken', ไข่: 'egg', จาน: 'plate', ชาน: 'porch', เป็ด: 'duck', เผ็ด: 'spicy', ป้า: 'aunt', ผ้า: 'cloth', ตา: 'eye', ทา: 'spread on', บ้า: 'crazy', ใบ: 'leaf', ตี: 'hit',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
@@ -5236,6 +5237,12 @@ function renderAlphaLearn() {
       sub('Short and long'),
       text('Nine vowels come in pairs, a short and a long, and the length can be the only difference between two words:'),
       words('เข้า', 'ข้าว'),
+      // Four things no Learn page said (2026-12-21, the user: "are there any other rules like the R rule that we are
+      // missing", and yes to these): this, ◌์ over more than its letter, สามารถ's ร and ไทย's ย (The final sounds).
+      sub('Written short, said long'),
+      text('◌ำ, ไ and เ-า are short vowels, but a few very common words say them long: น้ำ is náam, not nám.'),
+      words('น้ำ', 'ได้', 'ไม้', 'เก้า', 'เช้า', 'เท้า'),
+      text('Nothing in the spelling tells you which. ไม่, not, stays short, and ไม้, wood, is long. They’re learnt word by word, and the tone is the same either way.'),
       lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels'), quiz('vowels', 'vowel'), quiz('short or long', 'length')),
     ]],
     ['final', 'When a final follows', [
@@ -5309,8 +5316,15 @@ function renderAlphaLearn() {
       text('After another consonant at the end, it isn’t said, with no mark. The consonant before it is the final:'),
       words('บัตร', 'มิตร', 'สมัคร'),
       text('Under ◌์ it isn’t said (เบอร์, below). And รร isn’t an r at all: the double ร, above.'),
+      text('In a few words a ร just before the final isn’t said either:'),
+      words('สามารถ'),
       text('โทร, to phone, is one to learn by itself. It’s said thoo, short for โทรศัพท์, where the ร is said.'),
       words('โทร', 'โทรศัพท์'),
+      sub('Other letters that aren’t said'),
+      text('◌์ can silence the letter before its own as well, or a vowel with its letter:'),
+      words('จันทร์', 'ศักดิ์สิทธิ์'),
+      text('ไทย has a last ย that’s written and not said: ไ already ends in that sound.'),
+      words('ไทย'),
       // English Loan Endings' intro (2026-12-20).
       sub('Words from English'),
       text('An English ending that Thai doesn’t have takes the nearest of the eight: f and v become -p, s, sh and ch become -t, and l becomes -n, or -w in speech.'),
