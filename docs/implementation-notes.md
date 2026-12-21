@@ -13956,3 +13956,12 @@ selected... a bit weird", and to what was proposed: "sounds good - please go ahe
   drops it too (`setView`), so Typing reopens at Keys. Closing the keyboard keeps it.
 - Checked: `tools/probes/typing_key_practice.py` (new) at 390x664 and 1280x800: each of those, then Type giving a
   round of the choice with its button.
+
+## Alphabet → Learn, The final sounds: the last r on its own (2026-12-21)
+
+Words from English ended on one sentence for two things ("A last r isn’t said, and of two consonants at the end one
+is left silent"), over เบอร์, กอล์ฟ, ฟิล์ม. The user: split it, the last r with a word or two of its own.
+
+- Now: "A last r isn’t said. It’s written, with ◌์ over it…" over เบอร์, เบียร์, กีตาร์ (all cards; `ALPHA_WORDS` has
+  beer and guitar now), then "Of two consonants at the end, one is left silent, under ◌์ too." over กอล์ฟ, ฟิล์ม.
+- Checked headless at 390x844: the two sentences, each over its chips, a new chip playing its clip, nothing wide.
