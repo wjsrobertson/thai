@@ -5076,7 +5076,7 @@ const lessonRow = (...buttons) => { const r = lessonEl('div', 'lesson-practise-r
 const lessonsOpen = new Map(); // a lesson's key -> the id of its open section
 const lessons = new Map(); // its box -> { key, shut }: shut closes them all, for one that's drawn once
 let lessonLeft = null; // { key, y }: where a lesson was left for another page, to come back to
-let lessonBack = null; // a Practise link out to a topic's cards: { page, to, open, left }, the way back (openTopicCards)
+let lessonBack = null; // a link out of a lesson, or in to one: { page, to, open, left }, the way back (no lesson opens a topic's cards since 2026-12-21: the user's call)
 const lessonShown = () => [...lessons].find(([box]) => box.offsetParent)?.[1].key;
 function leaveLesson() {
   const key = lessonShown();
@@ -16032,17 +16032,6 @@ function goTimePage(page) {
   else renderTimeSection();
   window.scrollTo(0, lessonTop());
 }
-// A topic's cards (Words or Phrases → Cards on it), as Home's Carry on opens them.
-function openTopicCards(id) {
-  const d = deckOfId(id);
-  if (!d) return;
-  const to = d.phrases ? 'phrases' : 'words';
-  const key = lessonShown();
-  if (key) lessonBack = { page: pageNow(), to, open: new Map(lessonsOpen), left: { key, y: window.scrollY } };
-  setView('flashcards', { section: to });
-  if (state.currentDeckId !== id) selectDeck(id);
-  window.scrollTo(0, 0);
-}
 function renderTimeLearn(kind = timeKind()) {
   const el = lessonEl, text = lessonText, sub = lessonSub, row = lessonRow;
   const card = (deck, th) => allDecks.find((d) => d.id === deck)?.cards.find((c) => c.thai === th) || null;
@@ -16902,7 +16891,6 @@ function renderNumbersLearn() {
   const said = (th, translit, parts, label) => { sayNumber({ th, parts }); return lessonChip({ thai: th, translit, english: label }, label); };
   const explore = (n) => lessonPractise(`Try it: Explore ${Numbers.commas(n)}`, () => { state.number = n; goNumberPage('explore'); });
   const quiz = (label, dir, set) => lessonPractise(`Practise: ${label}`, () => { setPreferences({ numberQuizDir: dir, numberQuizSet: set }); state.numberQuiz = null; goNumberPage('quiz'); });
-  const cardsOf = (id) => { const d = deckOfId(id); return d ? lessonPractise(`Practise: ${d.name} cards`, () => openTopicCards(id)) : null; };
   const BIG = 'numbers-big-numbers-counting', MONEY = 'shopping-money';
   buildLesson(els.numbersLearn, [
     ['ninety-nine', 'One to ninety-nine', [
@@ -16913,7 +16901,7 @@ function renderNumbersLearn() {
       sub('Two to watch:'),
       text('A one at the end of a bigger number is เอ็ด, not หนึ่ง. And twenty is ยี่สิบ, not สองสิบ.'),
       nums(11, 20, 21, 22, 31),
-      row(explore(21), quiz('hear 1–99', 'listen', '99'), cardsOf('numbers'), cardsOf('numbers-numbers-21-999')),
+      row(explore(21), quiz('hear 1–99', 'listen', '99')),
     ]],
     ['thousands', 'Hundreds and thousands', [
       text('ร้อย is a hundred and พัน a thousand. Say the biggest first and carry on down. There’s no “and”, and a place with a nought is just left out.'),
@@ -16931,7 +16919,7 @@ function renderNumbersLearn() {
       text('Count the noughts. พัน has three, หมื่น four, แสน five, ล้าน six.'),
       text('From a million up, say how many millions, then ล้าน, and start again for the rest. A billion is a thousand million.'),
       nums(10000000, 70000000, 1000000000),
-      row(explore(250000), quiz('hear big numbers', 'listen', 'big'), cardsOf(BIG)),
+      row(explore(250000), quiz('hear big numbers', 'listen', 'big')),
     ]],
     ['prices', 'Prices', [
       text('The number, then บาท. In a shop บาท is often left off.'),
@@ -16943,20 +16931,19 @@ function renderNumbersLearn() {
       words([MONEY, 'เท่าไหร่'], [MONEY, 'กี่บาท'], ['classifiers-patterns', 'ลูกละยี่สิบบาท']),
       text('กว่า after a number is “and something”: over three hundred, but not four.'),
       lessonChips([said('สามร้อยกว่าบาท', 'sǎam-rɔ́ɔi gwàa bàat', ['สาม', 'ร้อย', 'กว่า', 'บาท'], '300-odd baht')]),
-      row(quiz('hear prices', 'listen', 'price'), cardsOf(MONEY)),
+      row(quiz('hear prices', 'listen', 'price')),
     ]],
     ['other', 'Decimals and first, second, third', [
       text('A decimal point is จุด, and the digits after it are read one at a time.'),
       lessonChips([said('สามจุดห้า', 'sǎam jùt hâa', ['สาม', 'จุด', 'ห้า'], '3.5'), said('เจ็ดเปอร์เซ็นต์', 'jèt pəə-sen', ['เจ็ด', 'เปอร์เซ็นต์'], '7%')]),
       text('ที่ before a number makes it first, second, third.'),
       words([BIG, 'ที่หนึ่ง'], [BIG, 'ที่สอง'], [BIG, 'ที่สาม']),
-      row(cardsOf(BIG)),
     ]],
     ['digits', 'Thai digits', [
       text('Most Thai writing uses the digits you know. You’ll still see these on official papers, temple signs and some prices.'),
       lessonChips(Numbers.DIGITS.map((d, i) => lessonChip({ thai: Numbers.thaiDigits(i), translit: d.tl, english: String(i), say: d.th }, String(i)))),
       text('They work as ours do: ๒๕๐ is 250. Mind ๔ and ๕: five has the extra curl.'),
-      row(quiz('read Thai digits', 'digits', '99'), cardsOf('numbers-thai-numerals')),
+      row(quiz('read Thai digits', 'digits', '99')),
     ]],
   ], 'numbers');
 }

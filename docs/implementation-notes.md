@@ -14134,3 +14134,10 @@ The user: "remove the time ones too". The eight "Practise: … cards" buttons we
 Time of Day, How Long, Days of the Week, Months, Saying the Date); two rows that held nothing else went with them.
 Explore and Quiz stay. Numbers → Learn still has its seven. Headless (app_eval): every section of both lessons opened,
 only Explore and Quiz buttons left, no errors.
+
+## Numbers → Learn: no buttons to topics' cards (2026-12-21)
+
+The user: "remove the numbers ones". Its seven "Practise: … cards" buttons went (Numbers, 21–999, big numbers twice,
+money, Thai numerals), and the one row that held nothing else. So no Learn page opens a topic now: `openTopicCards`
+is gone. The other way is as it was: 30 listed topics have a "Learn: …" button to their lesson (`learn`). Headless
+(app_eval): all six sections opened, only Explore and Quiz buttons left, no errors.
