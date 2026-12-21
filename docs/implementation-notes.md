@@ -14067,7 +14067,7 @@ seven topics - move them". The 23 topics still listed after 2026-12-16 ("Topics 
   Tone Rules (Tones → Learn and Cards), Read the Tone (`tones:read`); Final Consonant Sounds, Final Sound Families,
   English Loan Endings, Clusters & Odd Spellings, Where Words Begin and End and the three Sound Pairs
   (`alphabet:learn`); Native or Borrowed.
-- **`practise: true`** (decks.json; audit_decks.py checks it): a section's topic its Learn page still opens, by the
+- **`practise: true`, gone within the hour (see "No Learn buttons to a section's topic", below).** It was (decks.json; audit_decks.py checked it): a section's topic its Learn page still opens, by the
   Cards or Topic button that was already there (`resolveScope`). Eight have it: the seven the Alphabet's Learn has
   buttons for, and Native or Borrowed. Such a topic keeps its `learn`, the button back; it's in no list, and the picker
   opened from it has no row marked. A saved choice of one still resolves; of one without it, or of Thai Script's
@@ -14095,3 +14095,27 @@ seven topics - move them". The 23 topics still listed after 2026-12-16 ("Topics 
   (Core Society: Work, Trade & Money), สำเภา (Boats: Types). Left where they were, the letters' rarer name words (เฌอ,
   ปฏัก, มณโฑ, จุฬา, ผู้เฒ่า), คา, and the finals' school names. Thai Script's words were never in the Dictionary or
   Vocabulary, so these 24 are new there.
+
+## No Learn buttons to a section's topic (2026-12-21)
+
+The user, of the eight topics that still opened from their Learn page: "Are these useful? I don't really want links back
+to topics from Learn sections. Can we inline in Learn where useful and succinct?" Each repeated its lesson, which has a
+quiz beside it, so the eight buttons went, and `practise` with them (app.js, decks.json, audit_decks.py): all 34 Thai
+Script topics are plain section data now, in no list and not opened as topics. A saved choice of one falls back to the
+first topic.
+
+What the lessons lacked, from the topics' cards:
+
+- **Alphabet → Learn, The final sounds:** ฟุตบอล on the -n line (a last ล). Words from English: th among the endings
+  said -t, เสิร์ฟ and บลูทูธ, and a line on ไ taking no final (ไฟล์, ไลน์).
+- **Sounds to tell apart:** three more pairs, กัน and คัน, ปิด and ผิด, ดำ and ตำ.
+- **Where a word ends** had text and no word to hear: nine examples under its lines (แม่ไปตลาด; ขนมปัง, สัปดาห์, เด็ก ๆ;
+  ประวัติศาสตร์; พรุ่งนี้จะไปทะเล, ไปไหนครับ), and a new line, that a vowel written in front starts a syllable and a tone
+  mark sits over the consonant its syllable starts with (รถไฟ, พี่น้อง).
+- **Words → Learn, Where Thai words come from:** a word that came in twice, วิชา (Pali) and วิทยา (Sanskrit). Its row
+  keeps Topic: Borrowed from Further Afield, a listed topic.
+- Nothing added from Final Consonant Sounds' or Clusters & Odd Spellings' other cards: the lessons had them (ก็, ฉัน, ไหม
+  and เขา are Tones → Learn's odd tones).
+- Still there, untouched: the Learn pages' buttons to listed topics (Words', Phrases', Time's).
+- Headless (app_eval, 390x664): each new chip with its reading and label, none wider than the page; no Cards or Topic
+  button for a Thai Script topic on the Alphabet's or Words' Learn; `script-finals` no longer resolves; no errors.

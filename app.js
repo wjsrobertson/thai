@@ -1065,9 +1065,10 @@ const TOPIC_GROUPS = [
 // (SECTION_LINKS). They're still in state.decks: the Alphabet's sets, Tones' pairs and the letters' saved answers
 // come from them. Anything that lists topics, or opens one, asks listedTopic.
 // The rest of Thai Script went the same way on 2026-12-21 (the user: "completely remove the Thai script section from
-// the Topics", as the Alphabet, Tones and Words have it), so the category is in no list now. With `practise: true`
-// (decks.json), a section's topic can still be opened, by the Cards or Topic button its Learn page has for it
-// (resolveScope), and keeps its `learn` for the way back.
+// the Topics", as the Alphabet, Tones and Words have it), so the category is in no list now. Eight of them could
+// still be opened from their Learn page's button, for an hour: the user, "I don't really want links back to topics
+// from Learn sections. Can we inline in Learn where useful and succinct?", so what they had that the lessons lacked
+// is on the lessons, and no Learn page opens a section's topic.
 const listedTopic = (d) => !!d && !d.passage && !d.section;
 // The topic a card is named by, of the ids it's in: a listed one first, a story's only if there's no other.
 const topicIdOf = (ids = []) => ids.find((id) => listedTopic(deckOfId(id))) || ids.find((id) => !deckOfId(id)?.passage) || ids[0];
@@ -1825,8 +1826,7 @@ function resolveScope(id) {
     [kind, name] = ['group', group];
     decks = state.decks.filter((d) => !d.section && catOf(d) === cat && d.group === group && ofKind(d));
   } else {
-    // One a section took over: a saved choice of it falls back (startScopes), unless its Learn page still opens it (`practise`).
-    const d = state.decks.find((x) => x.id === id && (!x.section || x.practise));
+    const d = state.decks.find((x) => x.id === id && !x.section); // one a section took over: a saved choice of it falls back (startScopes)
     if (d) [name, decks] = [d.name, [d]];
   }
   if (!decks.length) return null;
@@ -5178,6 +5178,9 @@ const ALPHA_WORDS = { // a word -> what it's called here, short
   กราฟ: 'graph', แก๊ส: 'gas', โค้ช: 'coach', บิล: 'bill', อีเมล: 'email', เบอร์: 'number', เบียร์: 'beer', กีตาร์: 'guitar', โทร: 'to phone', โทรศัพท์: 'telephone', ควร: 'should', บัตร: 'card', มิตร: 'friend', สมัคร: 'apply', สามารถ: 'be able to', จันทร์: 'moon', ศักดิ์สิทธิ์: 'sacred', ไทย: 'Thai',
   น้ำ: 'water', ได้: 'can', ไม้: 'wood', เก้า: 'nine', เช้า: 'morning', เท้า: 'foot', กอล์ฟ: 'golf', ฟิล์ม: 'film',
   ไก่: 'chicken', ไข่: 'egg', จาน: 'plate', ชาน: 'porch', เป็ด: 'duck', เผ็ด: 'spicy', ป้า: 'aunt', ผ้า: 'cloth', ตา: 'eye', ทา: 'spread on', บ้า: 'crazy', ใบ: 'leaf', ตี: 'hit',
+  ฟุตบอล: 'football', เสิร์ฟ: 'serve', บลูทูธ: 'Bluetooth', ไฟล์: 'file', ไลน์: 'LINE', กัน: 'each other', คัน: 'itchy', ปิด: 'close', ผิด: 'wrong', ดำ: 'black', ตำ: 'pound',
+  แม่ไปตลาด: 'Mum’s gone to the market', รถไฟ: 'train', พี่น้อง: 'brothers and sisters', ขนมปัง: 'bread', สัปดาห์: 'week', 'เด็ก ๆ': 'the kids', ประวัติศาสตร์: 'history',
+  พรุ่งนี้จะไปทะเล: 'going to the sea tomorrow', ไปไหนครับ: 'where are you going?',
   นก: 'bird', สุข: 'happy', มด: 'ant', อาจ: 'may', โอกาส: 'chance', ชอบ: 'like', ภาพ: 'picture', ชาม: 'bowl', อาหาร: 'food', บุญ: 'merit', ลิง: 'monkey', ยาย: 'grandmother', ขาว: 'white' };
 // The vowels that change before a final (VOWEL_FORM_OF): alone, then before one, a word for each, and what happens.
 const VOWEL_CHANGES = [
@@ -5198,7 +5201,6 @@ function renderAlphaLearn() {
   const cards = (label, set) => lessonPractise(`Cards: ${label}`, () => { setAlphaSet(set); goAlphaPage('cards'); });
   const write = (label, set) => lessonPractise(`Write: ${label}`, () => { setAlphaSet(set); goAlphaPage('write'); });
   const quiz = (label, id) => lessonPractise(`Quiz: ${label}`, () => { setPreferences({ alphaQuiz: id }); goAlphaPage('quiz'); }); // 2026-12-19
-  const topic = (id) => { const d = deckOfId(id); return d ? lessonPractise(`Cards: ${d.name}`, () => openTopicCards(id)) : null; }; // a topic's own cards, as Time's Learn has them
   const changes = el('div', 'al-changes');
   changes.append(...VOWEL_CHANGES.map(([alone, before, a, b, why]) => {
     const row = el('div', 'al-change');
@@ -5291,7 +5293,7 @@ function renderAlphaLearn() {
       text('It’s one letter with two jobs. First in a syllable, it’s w: วัน. Last, it’s a glide: ขาว. Between two consonants, with no other vowel written, it’s the vowel ua:'),
       words('พวก', 'สวย', 'ขวด'),
       text('The shape changes but the length doesn’t. ตัว is long, and so is พวก. That matters for its tone: พ is low class, the vowel is long and it ends in a stop, so it’s falling.'),
-      lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels'), quiz('vowels before a final', 'closed'), quiz('unwritten vowels', 'hidden'), topic('script-spellings')),
+      lessonRow(cards('vowels', 'vowels'), write('vowels', 'vowels'), quiz('vowels before a final', 'closed'), quiz('unwritten vowels', 'hidden')),
     ]],
     // รร (2026-12-20: the user, at กรรม's card, asked why the double ร was silent, then for this and its quiz). A
     // section of its own: When a final follows has its row of buttons full.
@@ -5308,14 +5310,14 @@ function renderAlphaLearn() {
       sub('Two ร that only meet'),
       text('Where one syllable ends in ร and the next starts with ร, they’re two letters as usual: the first ends its syllable as -n, and the second is an r.'),
       words('การรักษา'),
-      lessonRow(quiz('double ร', 'rr'), topic('script-spellings')),
+      lessonRow(quiz('double ร', 'rr')),
     ]],
     ['sounds', 'The final sounds', [
       text('A syllable can end in only eight consonant sounds, so many letters sound different at the end. The three stops, -k, -t and -p, are cut off short, with no puff of air.'),
       sub('-k'), words('นก', 'สุข'),
       sub('-t, which s, j, ch and th sounds become too'), words('มด', 'รถ', 'อาจ', 'โอกาส'),
       sub('-p'), words('ชอบ', 'ภาพ'),
-      sub('-n, which ร, ล and ญ become too'), words('กิน', 'อาหาร', 'บุญ'),
+      sub('-n, which ร, ล and ญ become too'), words('กิน', 'อาหาร', 'ฟุตบอล', 'บุญ'),
       sub('-m and -ng'), words('ชาม', 'ลิง'),
       sub('-i and -o, the glides ย and ว'), words('ยาย', 'ขาว'),
       // The schools' names for the groups: Final Sound Families' cards, here when Thai Script left the topics
@@ -5342,8 +5344,10 @@ function renderAlphaLearn() {
       words('ไทย'),
       // English Loan Endings' intro (2026-12-20).
       sub('Words from English'),
-      text('An English ending that Thai doesn’t have takes the nearest of the eight: f and v become -p, s, sh and ch become -t, and l becomes -n, or -w in speech.'),
-      words('กราฟ', 'แก๊ส', 'โค้ช', 'บิล', 'อีเมล'),
+      // เสิร์ฟ, บลูทูธ, and ไฟล์ and ไลน์ below: English Loan Endings' cards, here when its button went (2026-12-21, the user:
+      // "inline in Learn where useful and succinct").
+      text('An English ending that Thai doesn’t have takes the nearest of the eight: f and v become -p, s, sh, ch and th become -t, and l becomes -n, or -w in speech.'),
+      words('กราฟ', 'เสิร์ฟ', 'แก๊ส', 'โค้ช', 'บลูทูธ', 'บิล', 'อีเมล'),
       // Two sentences, the last r with words of its own (2026-12-21, the user's request).
       // "In an English word" (2026-12-21, the user: this "isn't quite true of" โทร, "silent but has no marker"; โทร is
       // in Is a last ร said?, above).
@@ -5351,27 +5355,38 @@ function renderAlphaLearn() {
       words('เบอร์', 'เบียร์', 'กีตาร์'),
       text('Of two consonants at the end, one is left silent, under ◌์ too.'),
       words('กอล์ฟ', 'ฟิล์ม'),
-      lessonRow(quiz('final sounds', 'final'), quiz('whole words', 'say'), topic('script-finals'), topic('script-loan-endings')),
+      text('ไ already ends in its own sound, so a consonant after it is written and not said:'),
+      words('ไฟล์', 'ไลน์'),
+      lessonRow(quiz('final sounds', 'final'), quiz('whole words', 'say')),
     ]],
     // The Sound Pairs topics' intros and tiles (2026-12-20): the pairs to tap, and Quiz's by-ear drill.
     ['pairs', 'Sounds to tell apart', [
       text('Thai keeps apart some sounds that English hears as one. Hold a hand in front of your mouth: kh, ch, ph and th send out a puff of air, and g, j, p and t send none.'),
-      sub('g and kh, j and ch'), words('ไก่', 'ไข่'), words('จาน', 'ชาน'),
-      sub('p and ph, t and th'), words('เป็ด', 'เผ็ด'), words('ป้า', 'ผ้า'), words('ตา', 'ทา'),
+      // กัน and คัน, ปิด and ผิด, ดำ and ตำ: from the Sound Pairs topics, when their buttons went (2026-12-21).
+      sub('g and kh, j and ch'), words('ไก่', 'ไข่'), words('กัน', 'คัน'), words('จาน', 'ชาน'),
+      sub('p and ph, t and th'), words('เป็ด', 'เผ็ด'), words('ปิด', 'ผิด'), words('ป้า', 'ผ้า'), words('ตา', 'ทา'),
       text('ป and ต have no puff, so to English ears they sound like b and d. But บ and ด are a true b and d, and each pair here is two words.'),
-      sub('b and p, d and t'), words('บ้า', 'ป้า'), words('ใบ', 'ไป'), words('ดี', 'ตี'),
-      lessonRow(quiz('sounds by ear', 'ear'), topic('script-sound-pairs-g-kh'), topic('script-sound-pairs-p-ph'), topic('script-sound-pairs-b-p')),
+      sub('b and p, d and t'), words('บ้า', 'ป้า'), words('ใบ', 'ไป'), words('ดี', 'ตี'), words('ดำ', 'ตำ'),
+      lessonRow(quiz('sounds by ear', 'ear')),
     ]],
     // Where Words Begin and End's intro (2026-12-20): where a syllable starts is in the sections above.
     ['words', 'Where a word ends', [
+      // The examples, and the line on front vowels and tone marks: Where Words Begin and End's cards, here when its
+      // button went (2026-12-21). The section had text and no word to hear.
       text('With no spaces, reading is finding where each word stops. Native Thai words are mostly one syllable, so take each syllable as a word first.'),
+      words('แม่ไปตลาด'),
+      text('A vowel written in front of its consonant starts a syllable, and a tone mark sits over the consonant its syllable starts with.'),
+      words('รถไฟ', 'พี่น้อง'),
       text('A syllable with an unwritten a leans on the next one, so its word goes on. ◌์ and ๆ end a word.'),
+      words('ขนมปัง', 'สัปดาห์', 'เด็ก ๆ'),
       text('The rare letters ศ, ษ, ธ, ภ, ฐ and ณ mark a longer word, from Pali or Sanskrit.'),
+      words('ประวัติศาสตร์'),
       text('The small grammar words are signposts: จะ, ไม่ and กำลัง come just before a verb, and ครับ, ค่ะ, นะ and ไหม end a sentence.'),
+      words('พรุ่งนี้จะไปทะเล', 'ไปไหนครับ'),
       text('A few strings read two ways, and only the sentence decides: ตากลม is ตา กลม, round eyes, or ตาก ลม, to sit out in the breeze.'),
       sub('In speech'),
       text('Blends soften when people talk fast: the r often drops, so ครับ is kháp. Many say r as l, and รถ is lót.'),
-      lessonRow(quiz('word breaks', 'breaks'), topic('script-word-breaks')),
+      lessonRow(quiz('word breaks', 'breaks')),
     ]],
   ], 'alphabet');
 }
@@ -16158,6 +16173,9 @@ function renderStudyLearn() {
         sub('Pali and Sanskrit'),
         text('Longer, with the rare letters such as ฆ, ศ, ษ and ฬ, odd finals and silent letters, and almost never a tone mark.'),
         words(LW, ['ศึกษา', 'study'], ['เมฆ', 'cloud'], ['ทุกข์', 'suffering'], ['กีฬา', 'sport']),
+        // Native or Borrowed's pair, here when its button went (2026-12-21).
+        text('Some words came in twice, once from each: วิชา is the Pali form and วิทยา the Sanskrit.'),
+        words(LW, ['วิชา', 'school subject'], ['วิทยา', 'knowledge, -ology']),
         sub('Khmer'),
         text('Many start with bang-, ban- or bam-, or add ◌ำ to a shorter word. They end in letters such as จ, ร and ล, and often have a leading letter.'),
         words(LW, ['บังคับ', 'force'], ['บันได', 'stairs'], ['ตำรวจ', 'police'], ['ถนน', 'road'], ['เสด็จ', 'go (royal)']),
@@ -16167,7 +16185,7 @@ function renderStudyLearn() {
         sub('From further afield'),
         text('Ayutthaya was a trading port. Persian and Indian merchants lived there, Malays traded from the south, the Portuguese came in 1511 and the French in the 1660s. Each left words, mostly for what they brought: fruit, food, soap, coins, religion. Japanese is the newest source, through food and pop culture.'),
         words(MORE, 'สบู่', 'ขนมปัง', 'กาแฟ', 'องุ่น', 'กุหลาบ', 'ทุเรียน', 'สุกี้', 'คาราโอเกะ'),
-        topics(LW, MORE),
+        topics(MORE),
       ]],
       ['compounds', 'Long words: how they join', [
         text('Pali and Sanskrit words join with no space, and schools teach two ways the join is read.'),

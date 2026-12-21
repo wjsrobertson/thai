@@ -2287,12 +2287,10 @@
     {
       "id": "script-finals",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Final Consonant Sounds",
       "description": "Thai has only 8 final sounds, so many letters change sound at the end of a syllable. -k, -t and -p are unreleased. Thai schools group them into families: see Final Sound Families.",
-      "learn": "alphabet:sounds",
       "cards": [
         { "thai": "นก", "translit": "nók", "english": "final sound -k", "note": "bird. Unreleased: stop the k without a puff of air. Letters: ก ข ค ฆ." },
         { "thai": "มด", "translit": "mót", "english": "final sound -t", "note": "ant. Unreleased t. Letters: ด ต ถ ท ธ จ ช ซ ศ ษ ส ฎ ฏ ฐ ฑ ฒ." },
@@ -2344,12 +2342,10 @@
     {
       "id": "script-loan-endings",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "English Loan Endings",
       "description": "English words end in sounds a Thai syllable can't: f, v, s, z, ch, th, l, r, two consonants together. Each becomes one of Thai's eight endings, or is written and not said.",
-      "learn": "alphabet:sounds",
       "cards": [
         { "thai": "แอป", "translit": "ɛ́p", "english": "app", "note": "English -p stays -p, but unreleased: the lips close with no puff of air. -b ends the same way (คลับ, club: khláp)." },
         { "thai": "กราฟ", "translit": "gráap", "english": "graph", "note": "English -f: ฟ at the end is in the -p family, so it's said -p." },
@@ -2379,11 +2375,9 @@
     {
       "id": "script-spellings",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Clusters & Odd Spellings",
-      "learn": "alphabet:final",
       "cards": [
         { "thai": "ปลา", "translit": "plaa", "english": "true cluster: both letters are said", "note": "fish. The 15 clusters: กร กล กว ขร ขล ขว คร คล คว ตร ปร ปล ผล พร พล." },
         { "thai": "ขวา", "translit": "khwǎa", "english": "a cluster takes the first letter's class", "note": "right (side). ข is high class, so it is rising." },
@@ -2414,12 +2408,10 @@
     {
       "id": "script-word-breaks",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Tones & Reading",
       "name": "Where Words Begin and End",
       "description": "Thai writes no spaces between words.",
-      "learn": "alphabet:words",
       "cards": [
         { "thai": "คน", "translit": "khon", "english": "two letters alone: an unwritten o between them", "note": "person. Nothing follows the second letter, so it ends the syllable, with an o before it: นก nók (bird), รถ rót (car), ผม phǒm (I; hair)." },
         { "thai": "สมุด", "translit": "sà-mùt", "english": "the second letter has its own vowel: an unwritten a before it", "note": "exercise book. ม has its own vowel, ◌ุ, so it starts the second syllable, and ส, left alone, takes a short a. Also สนุก sà-nùk (fun), สบาย sà-baai (well)." },
@@ -2446,12 +2438,10 @@
     {
       "id": "script-loanwords",
       "section": "words:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Words & Spelling",
       "name": "Native or Borrowed",
       "description": "How to tell a native Thai word from a Pali, Sanskrit, Khmer, Chinese or English loan.",
-      "learn": "words:origins",
       "cards": [
         { "thai": "พ่อ", "translit": "phɔ̂ɔ", "english": "native Thai: one syllable, with a tone mark", "note": "father / dad. Pali and Sanskrit loans almost never carry tone marks." },
         { "thai": "กิน", "translit": "gin", "english": "native Thai: a plain final letter", "note": "to eat. Native words spell each final with its family's plain letter: น for -n, ก for -k, ด for -t, บ for -p." },
@@ -2649,12 +2639,10 @@
     {
       "id": "script-sound-pairs-g-kh",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Sound Pairs",
       "name": "Sound Pairs: g and kh, j and ch",
       "description": "ก (g) and จ (j) have no puff of air; ข/ค (kh) and ช/ฉ (ch) have one.",
-      "learn": "alphabet:pairs",
       "cards": [
         { "thai": "ไก่", "translit": "gài", "english": "chicken", "note": "g, no puff. Compare ไข่ (kh) egg.", "partners": ["ไข่::egg"] },
         { "thai": "ไข่", "translit": "khài", "english": "egg", "note": "kh, a puff of air. Compare ไก่ (g) chicken.", "partners": ["ไก่::chicken"] },
@@ -2675,12 +2663,10 @@
     {
       "id": "script-sound-pairs-p-ph",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Sound Pairs",
       "name": "Sound Pairs: p and ph, t and th",
       "description": "ป (p) and ต (t) have no puff of air; พ/ผ (ph) and ท/ถ (th) have one. Duck or spicy, close or wrong depend on it.",
-      "learn": "alphabet:pairs",
       "cards": [
         { "thai": "ปา", "translit": "paa", "english": "to throw", "note": "p, no puff. Compare พา (ph) to take someone along.", "partners": ["พา::to take (someone) / lead"] },
         { "thai": "พา", "translit": "phaa", "english": "to take (someone) / lead", "note": "ph, a puff of air. Compare ปา (p) to throw.", "partners": ["ปา::to throw"] },
@@ -2703,12 +2689,10 @@
     {
       "id": "script-sound-pairs-b-p",
       "section": "alphabet:learn",
-      "practise": true,
       "category": "Thai Script",
       "group": "Sound Pairs",
       "name": "Sound Pairs: b and p, d and t",
       "description": "Real b and d against ป and ต, which English ears hear as b and d.",
-      "learn": "alphabet:pairs",
       "cards": [
         { "thai": "บ้า", "translit": "bâa", "english": "crazy / mad", "note": "b. Compare ป้า (p) aunt. Calling your aunt crazy is the classic slip.", "partners": ["ป้า::aunt (older than your parent)"] },
         { "thai": "ป้า", "translit": "pâa", "english": "aunt (older than your parent)", "note": "p. Compare บ้า (b) crazy.", "partners": ["บ้า::crazy / mad"] },
