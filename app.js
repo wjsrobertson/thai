@@ -9436,6 +9436,7 @@ function chooseTyping(stage, opts) {
 }
 function paintTypingSwitch() {
   const page = getPreferences().typingPage === 'keys' ? 'keys' : 'type';
+  els.stage.dataset.typingPage = page; // Keys is of every key: the choice's button goes (styles.css; 2026-12-21, the user's call)
   els.typingPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.typingPage === page)));
 }
 function setTypingPage(page) {

@@ -13923,3 +13923,16 @@ Spellings said it (ธรรม, "double r reads a").
 - Checked: `tools/probes/quiz_rr.py` (new; the debug server) at 390x664, 390x844 at the largest text and 1280x800:
   each kind asked both ways, a miss, the underline, the drill in the menu, the section's chips, a chip playing, its
   button to the drill. `toneBreakdown` already read รร as short (พรรค: low, dead short, high).
+
+## Typing's Keys: no choice button (2026-12-21)
+
+The user's screenshot of Typing → Keys with "Messaging: replies" on the button over the keyboards: "I don't think it
+makes sense to have the category in view". Keys is of every key, whatever's chosen to type.
+
+- `paintTypingSwitch` puts the page on the stage (`data-typing-page`, as Grammar's `data-grammar-page`), and
+  styles.css hides `.topic-row` on Keys (as Grammar's Explore, and the Alphabet's and Classifiers' Learn): the row on
+  a phone, the button beside the switch on a wider screen. The keyboards start 62 higher on a phone.
+- **Kept:** the choice's keys are still outlined, and the legend's last entry still names whose they are (the only
+  place the choice is named there). The choice is made on Type, as before.
+- Checked: `tools/probes/typing_keys.py` (now also: no button on Keys, there again on Type) at 390x664, 390x844 and
+  1280x800.
