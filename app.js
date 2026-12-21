@@ -968,6 +968,13 @@ function followCardHistory() {
     words[to] = Math.min(at, words[to] ?? at);
     delete words[key];
   }
+  const byCard = store.knownCards || {}; // Vocabulary's answers by meaning (2026-12-21): the later of two
+  for (const [key, e] of Object.entries(byCard)) {
+    const to = moved(key);
+    if (to === key) continue;
+    if (!byCard[to] || (e.at || 0) > (byCard[to].at || 0)) byCard[to] = e;
+    delete byCard[key];
+  }
   const keyList = (keys) => [...new Set(keys.map(moved))]; // in order, a merged card once
   for (const l of store.lists || []) l.words = keyList(l.words || []);
   for (const t of Object.values(store.trySets || {})) if (t.keys) t.keys = keyList(t.keys);
@@ -11946,7 +11953,9 @@ function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   }
   if (markNew) {
     const known = knownMap();
-    els.readerLines.querySelectorAll('.rw').forEach((w) => w.classList.toggle('rw-new', known[w.textContent] !== 1));
+    const look = knownLook();
+    storyWordsOf(d); // its own cards (storyKnows)
+    els.readerLines.querySelectorAll('.rw').forEach((w) => w.classList.toggle('rw-new', !storyKnows(d, w.textContent, known, look)));
   }
   if (word) {
     const spans = [...els.readerLines.querySelectorAll('.rw')].filter((w) => w.textContent === word);
@@ -13252,7 +13261,7 @@ function showWordPop(anchor, card) {
   actions.append(play);
   // Vocabulary's answer (2026-11-22), on a row of its own under the round buttons (2026-12-01, the
   // user's call: at 390 it sat beside them, and jumped under them once known, "✓" making it wider).
-  if (!card.alpha && !card.time) actions.append(Object.assign(document.createElement('div'), { className: 'know-row' }).appendChild(knowButton(card.thai)).parentNode);
+  if (!card.alpha && !card.time) actions.append(Object.assign(document.createElement('div'), { className: 'know-row' }).appendChild(knowButton(card)).parentNode);
   // Under them, the word's tones (tones.js), closed to a row until tapped; then the word in the
   // stories (contextSection); then its topics (topicsSection, 2026-11-22).
   const tones = toneSection(card, big);
@@ -13440,7 +13449,7 @@ function showPhrasePop(anchor, card) {
   const actions = playButton(cardSay(card), `Play ${card.thai}`);
   actions.prepend(reviewButton(key, card.thai));
   const know = popEl('div', 'know-row');
-  know.append(knowButton(card.thai, 'phrase'));
+  know.append(knowButton(card, 'phrase'));
   actions.append(know);
   const parts = [wordBox, actions];
   if (card.note) parts.push(noteText(popEl('p', 'letter-note'), card.note));
@@ -17805,7 +17814,8 @@ function bindClf() {
 // - An answer is kept per Thai word, not per card (store.known: Thai -> 1 known, 0 not; store.knownAt
 //   when, for going through again), so ไป counts
 //   once however many topics have it, and a list skips the words answered in another. A word with two
-//   meanings (ผม "I" and "hair") is one answer.
+//   meanings (ผม "I" and "hair") was one answer till 2026-12-21: now each card of such a spelling has its own
+//   (Known by meaning, below), and store.known says whether any of them is known.
 // - "Most used" is data/frequency.json (tools/frequency.py): the words with a card, in the subtitle
 //   list's order, but not slang or swearing (vocabSlangOnly). Slang & Swearing was a list of its own
 //   on the page till 2026-11-26; now it's a category like any other, from ＋ Another topic or list.
@@ -17821,6 +17831,96 @@ let vocabFreqLoad = null;
 let vocabByThai = null;  // Thai -> { cards: [{ card, decks }], phrase }, built once (vocabIndex)
 
 const knownMap = () => loadStore().known || {};
+
+// ---------- Known by meaning (2026-12-21) ----------
+// The user: หลัง came up as the classifier for houses "marked as a known word. I do not know this word as such. I
+// know the same spelling as 'back'", then "marking words as known by Thai spelling alone is wrong and must be
+// remedied". Of 8,980 spellings, 493 have more than one card (215 of the 1,000 most used; 171 a classifier beside
+// an ordinary word). What was agreed:
+// - An answer is for one card: a word's dialog its card; a topic's list that topic's card; Most used the card it
+//   leads with (vocabWordCard's), not the other meanings under it: หลัง there has the classifier as its second
+//   line, which is how a Yes meant for "back" came to cover it. Kept per card for such a spelling:
+//   store.knownCards, a card's key -> { k: 1 or 0, at }.
+// - A card is known when every meaning in its gloss is in one you've said you know: Yes to "back / behind / after"
+//   covers "back", "after" and "behind / after"; Yes to "back" covers none of them; neither is the classifier. Its
+//   own No stands unless a later Yes covers it.
+// - store.known, knownAt and knownSince stay, by spelling: known if any meaning is (backup.js reconcileKnown). The
+//   count of words known, the charts and Phrases from your words (a phrase lists its words by spelling) read that,
+//   as does an older app given a newer backup.
+// - An answer from before this, or from an older app, is by spelling: it goes to the card Most used leads with for
+//   the word, or to every card of a spelling not in Most used (reconcileKnown, at each start and after a load).
+//   Until that has run for a spelling (Most used's list not fetched), its cards all read its answer, as before.
+let mostUsedWords = null;
+const multiCard = (thai) => (vocabIndex().get(thai)?.cards.length || 0) > 1;
+function knownSenses(thai) {
+  if (!multiCard(thai)) return null;
+  const keys = vocabIndex().get(thai).cards.map((x) => cardKey(x.card));
+  if (!vocabFreq) return { keys, mains: null };
+  mostUsedWords ||= new Set(vocabFreq.words);
+  return { keys, mains: mostUsedWords.has(thai) ? [cardKey(vocabWordCard(thai).card)] : keys };
+}
+// At each start once Most used's list has come, and after a file or a sync is merged in (backup.js does it there).
+function reconcileKnownNow() {
+  const store = loadStore();
+  if (!Backup.reconcileKnown(store, knownSenses)) return;
+  saveStore(store);
+  if (state.view === 'vocab') renderVocab();
+  else if (state.view === 'home' && !setupPending()) renderProgress();
+}
+
+// The answers as they stand, read by card: card(c) is 1, 0 or undefined (not answered); cardAt(c) when.
+function knownLook(store = loadStore()) {
+  const known = store.known || {};
+  const at = store.knownAt || {};
+  const byThai = new Map(); // Thai -> its cards' answers, each with its gloss's meanings
+  for (const [key, e] of Object.entries(store.knownCards || {})) {
+    const i = key.indexOf('::');
+    if (i < 0 || !e) continue;
+    const thai = key.slice(0, i);
+    (byThai.get(thai) || byThai.set(thai, []).get(thai)).push({ key, k: e.k, at: e.at || 0, parts: glossParts(key.slice(i + 2)) });
+  }
+  const split = (thai) => byThai.has(thai) && multiCard(thai);
+  const card = (c) => {
+    if (!split(c.thai)) return known[c.thai];
+    const list = byThai.get(c.thai);
+    const own = list.find((x) => x.key === cardKey(c));
+    if (own?.k === 1) return 1;
+    const have = new Set(list.filter((x) => x.k === 1 && (!own || x.at > own.at)).flatMap((x) => x.parts));
+    if (glossParts(c.english).every((m) => have.has(m))) return 1;
+    return own ? 0 : undefined;
+  };
+  const cardAt = (c) => {
+    if (!split(c.thai)) return at[c.thai];
+    const list = byThai.get(c.thai);
+    return (list.find((x) => x.key === cardKey(c)) || { at: Math.max(...list.map((x) => x.at)) }).at;
+  };
+  return { known, at, split, card, cardAt };
+}
+
+// A list's words read as it shows them (src.shown): Thai -> 1 or 0, and -> when, for what goes by a word
+// (vocabProgress, a pass, the run). หลัง in Classifiers is the classifier's answer, in Body Parts the back's.
+function knownView(src, look = knownLook()) {
+  const known = {};
+  const at = {};
+  for (const w of src.words) {
+    const c = look.split(w) && src.shown(w)?.card;
+    const [k, t] = c ? [look.card(c), look.cardAt(c)] : [look.known[w], look.at[w]];
+    if (k !== undefined) known[w] = k;
+    if (t !== undefined) at[w] = t;
+  }
+  return { known, at };
+}
+
+// An answer kept for cards of one spelling: per card where the spelling has several, else by spelling (markKnown).
+function markCards(store, thai, cards, yes, now = Date.now()) {
+  const s = knownSenses(thai);
+  if (!s || !cards.length) return markKnown(store, thai, yes, now);
+  // An answer by spelling not yet given to its meanings (Most used's list hasn't come): to them all, as it's counted till now.
+  Backup.reconcileKnown(store, (t) => (t === thai ? { keys: s.keys, mains: s.mains || s.keys } : null));
+  const entries = (store.knownCards ||= {});
+  for (const c of cards) entries[cardKey(c)] = { k: yes ? 1 : 0, at: now };
+  return markKnown(store, thai, s.keys.some((k) => entries[k]?.k === 1), now);
+}
 const fmtCount = (n) => n.toLocaleString('en');
 const plural = (n, word) => `${fmtCount(n)} ${word}${n === 1 ? '' : 's'}`;
 
@@ -18251,7 +18351,9 @@ function trySuggestions(known) {
 
   // The most used words you've said in Vocabulary that you don't know, not yet on Cards.
   const cardOfWord = (w) => vocabWordCard(w)?.card;
-  const fresh = (vocabFreq?.words || []).filter((w) => store.known?.[w] === 0 && !known.has(w)).map(cardOfWord)
+  const mostSrc = vocabSource(VOCAB_MOST_USED);
+  const notKnown = mostSrc ? knownView(mostSrc).known : {};
+  const fresh = (mostSrc?.words || []).filter((w) => notKnown[w] === 0 && !known.has(w)).map(cardOfWord)
     .filter((c) => c && !isPhraseCard(c) && state.cardIndex.has(cardKey(c)) && !started(cardKey(c))).slice(0, 10);
   if (fresh.length >= 5) add('new-words', 'cards', 62 - cardsToday, {
     title: `Learn ${fresh.length} new words`, why: `Common ones you’ve said you don’t know: ${names(fresh)}…`,
@@ -18282,16 +18384,16 @@ function trySuggestions(known) {
   // Stories you can read now and haven't, not turned down in Vocabulary: the best one, then two others.
   const readIds = store.storiesRead || {};
   const wanted = (d) => store.storyChoices?.[d.id] !== 0;
-  const sets = vocabStorySets(knownMapNow);
+  const sets = vocabStorySets(knownMapNow, { solid: true });
   sets.ready.filter((x) => !readIds[x.story.id] && wanted(x.story)).slice(0, 3).forEach((x, i) => add('story', 'stories', 70 - i * 15 - ((today.sr || 0) ? 30 : 0), {
     title: `Read “${x.story.name}”`, why: x.missing.length ? `You know all its words but ${x.missing[0]}.` : 'You know every word in it now.',
     label: 'Read it', go: () => showStoryPop(null, x.story),
   }));
   // One a few words short: those words first.
-  const almost = sets.almost.find((x) => !readIds[x.story.id] && wanted(x.story) && x.missing.every(cardOfWord));
+  const almost = sets.almost.find((x) => !readIds[x.story.id] && wanted(x.story) && x.missing.every((w) => storyNewCard(x.story, w)));
   if (almost) add('story-words', 'stories', 52, {
-    title: `Learn ${plural(almost.missing.length, 'word')} for “${almost.story.name}”`, why: `${names(almost.missing.map(cardOfWord))}: then you’ll know all its words.`,
-    label: 'Learn them', go: () => openTrySet('story-words', `Words for “${almost.story.name}”`, almost.missing.map((w) => cardKey(cardOfWord(w)))),
+    title: `Learn ${plural(almost.missing.length, 'word')} for “${almost.story.name}”`, why: `${names(almost.missing.map((w) => storyNewCard(almost.story, w)))}: then you’ll know all its words.`,
+    label: 'Learn them', go: () => openTrySet('story-words', `Words for “${almost.story.name}”`, almost.missing.map((w) => cardKey(storyNewCard(almost.story, w)))),
   });
 
   // A story you've read but not listened to (2026-12-01, with Stories' Listen); one read or heard but not
@@ -19497,7 +19599,7 @@ function progressMore(known) {
   const knownMapNow = Object.fromEntries([...known.keys()].map((t) => [t, 1]));
   // Not those read already, nor turned down in Vocabulary (2026-12-13), as Try next's.
   const { storiesRead = {}, storyChoices: choices = {} } = loadStore();
-  const ready = vocabStorySets(knownMapNow).ready.filter((x) => !storiesRead[x.story.id] && choices[x.story.id] !== 0);
+  const ready = vocabStorySets(knownMapNow, { solid: true }).ready.filter((x) => !storiesRead[x.story.id] && choices[x.story.id] !== 0);
   const openStory = (d) => (btn) => showStoryPop(btn, d);
   const read = Object.entries(loadStore().storiesRead || {}).map(([id, ts]) => ({ d: storyById(id), ts })).filter((r) => r.d).sort((a, b) => b.ts - a.ts);
   if (!ready.length && !read.length) return null;
@@ -19551,8 +19653,8 @@ function renderVocabHome() {
   const t = vocabTotals();
   // One line (the user's call, 2026-11-26: "this massive title is not needed… 'you know 18 words'").
   els.vocabTotal.textContent = `You know ${plural(t.words, 'word')}`; // words only, not phrases (the user's call, the same day)
-  const at = knownAtMap();
-  els.vocabSources.replaceChildren(...[vocabSourceRow(VOCAB_MOST_USED, known, at), ...vocabTree(known, at)].filter(Boolean));
+  const look = knownLook();
+  els.vocabSources.replaceChildren(...[vocabSourceRow(VOCAB_MOST_USED, look), ...vocabTree(look)].filter(Boolean));
   renderPhrasePanel(known);
   renderStoryPanel(known);
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(vocabPopId)}"] .vocab-row-main`), { refresh: true });
@@ -19573,7 +19675,7 @@ function vocabTreeCat(id) {
   return state.decks.find((d) => d.id === id)?.category || 'Uncategorized';
 }
 
-function vocabTree(known, at) {
+function vocabTree(look) {
   const order = new Map(); // category -> its place; a topic -> its place
   state.decks.forEach((d, i) => {
     const cat = d.category || 'Uncategorized';
@@ -19603,6 +19705,7 @@ function vocabTree(known, at) {
     // No count of its topics (2026-11-30, the user's call: "not needed").
     top.append(el('span', 'vp-caret', isOpen ? '▾' : '▸'), el('span', 'vocab-row-name', cat));
     top.firstChild.setAttribute('aria-hidden', 'true');
+    const known = Object.assign({}, ...srcs.map((src) => knownView(src, look).known).reverse()); // a word in two of them: the first's
     head.append(top, vocabBar(vocabProgress([...new Set(srcs.flatMap((src) => src.words))], known)));
     head.addEventListener('click', () => {
       const now = new Set(getPreferences().vocabOpen || []);
@@ -19613,7 +19716,7 @@ function vocabTree(known, at) {
     });
     box.append(head);
     if (isOpen) box.append(el('div', 'vocab-cat-rows'));
-    if (isOpen) box.lastChild.append(...ids.map((id) => vocabSourceRow(id, known, at)).filter(Boolean));
+    if (isOpen) box.lastChild.append(...ids.map((id) => vocabSourceRow(id, look)).filter(Boolean));
     return box;
   }).filter(Boolean);
 }
@@ -19963,15 +20066,18 @@ const VOCAB_STORY_READY = 1;  // new words at most, for Ready
 const VOCAB_STORY_ALMOST = 3; // and for Almost
 let storyWordCache = null; // story id -> its words' Thai, each once, in the order they come
 let storyWordCard = null;  // Thai -> a story's card for it, for a word with no topic card shown (vocabWordCard)
+let storyOwnCards = null;  // story id -> Thai -> its own card for the word: the meaning it has there (2026-12-21)
 
 function storyWordsOf(d) {
   if (!storyWordCache) { // every story's at once, so storyWordCard has every word
     storyWordCache = new Map();
     storyWordCard = new Map();
+    storyOwnCards = new Map();
     for (const x of state.decks) if (x.passage) storyWordsOf(x);
   }
   if (!storyWordCache.has(d.id)) {
     const own = new Map(d.cards.map((c) => [c.thai, c]));
+    storyOwnCards.set(d.id, own);
     const out = new Set();
     for (const line of d.passage) {
       for (const chunk of line.th.split(' ')) {
@@ -19990,13 +20096,26 @@ function storyWordsOf(d) {
 
 // Every story with its new words (those not answered Yes), Ready's and Almost's, fewest new first,
 // then fewest words, then by title.
-function vocabStorySets(known = knownMap()) {
+// A story's word is known in the meaning it has there (Known by meaning, 2026-12-21): หลัง the classifier is new
+// in a story about houses though its "back" is known. `known` is by spelling (any meaning; Try next's and Home's
+// count a card solid on Flashcards too, `solid`); where the spelling's answers are by card, the story's own decides.
+function storyKnows(d, t, known, look, solid = false) {
+  if (known[t] !== 1) return false;
+  const c = look.split(t) && storyOwnCards?.get(d.id)?.get(t);
+  if (!c || look.card(c) === 1) return true;
+  return solid && (loadStore().items?.[itemKeyOf(cardKey(c), 'th-en')]?.s || 0) >= PROGRESS_SOLID;
+}
+// The card a story's new word opens and is asked by: its own where the spelling has several, else as Most used shows it.
+const storyNewCard = (d, t) => (multiCard(t) && storyOwnCards?.get(d.id)?.get(t)) || storyWordShown(t).card;
+
+function vocabStorySets(known = knownMap(), { solid = false } = {}) {
   const ready = [];
   const almost = [];
+  const look = knownLook();
   for (const d of state.decks) {
     if (!d.passage) continue;
     const words = storyWordsOf(d);
-    const missing = words.filter((t) => known[t] !== 1);
+    const missing = words.filter((t) => !storyKnows(d, t, known, look, solid));
     if (missing.length > VOCAB_STORY_ALMOST) continue;
     (missing.length <= VOCAB_STORY_READY ? ready : almost).push({ story: d, words, missing });
   }
@@ -20121,7 +20240,7 @@ function vocabStoryEntry(s, choices, isDone) {
     line.append(s.missing.length === 1 ? 'New word: ' : 'New words: ');
     s.missing.forEach((t, i) => {
       if (i) line.append(' · ');
-      const card = storyWordShown(t).card;
+      const card = storyNewCard(d, t);
       const w = el('span', 'vp-missing', t);
       w.lang = 'th';
       w.tabIndex = 0;
@@ -20155,10 +20274,19 @@ function storyWordShown(thai) {
 }
 
 // The new words of these stories not answered yet, each once, in the stories' order.
+// Where a spelling's answers are by card, by the story's own (2026-12-21), which the run then asks by
+// (`.cards` on the list returned: Thai -> that card), so answering it is answering what the story needs.
 function storyUnanswered(list, known) {
-  const seen = new Set();
-  for (const s of list) for (const t of s.missing) if (known[t] === undefined) seen.add(t);
-  return [...seen];
+  const look = knownLook();
+  const seen = new Map();
+  for (const s of list) {
+    for (const t of s.missing) {
+      if (seen.has(t)) continue;
+      const own = multiCard(t) && storyOwnCards?.get(s.story.id)?.get(t);
+      if (own && look.split(t) ? look.card(own) === undefined : known[t] === undefined) seen.set(t, own || null);
+    }
+  }
+  return Object.assign([...seen.keys()], { cards: seen });
 }
 
 // Check new words: a run of its own, its words fixed as it begins (so the count holds as stories move
@@ -20167,7 +20295,9 @@ const VOCAB_STORY_WORDS = 'story-words';
 let storyCheckSrc = null;
 function checkStoryWords(words) {
   if (!words.length) return;
-  storyCheckSrc = { id: VOCAB_STORY_WORDS, name: 'New words in these stories', words, shown: storyWordShown };
+  const own = (t) => words.cards?.get(t);
+  storyCheckSrc = { id: VOCAB_STORY_WORDS, name: 'New words in these stories', words: [...words],
+    shown: (t) => (own(t) ? { card: own(t), meanings: [own(t).english] } : storyWordShown(t)) };
   setVocabPass(VOCAB_STORY_WORDS, null); // a pass left from an earlier one is for other words
   startVocabRun(VOCAB_STORY_WORDS);
 }
@@ -20261,7 +20391,7 @@ function openPhraseSort() {
 
 // The words of a Vocabulary list you said No to, not in your word list nor sorted yet: { card, deck }
 // (the card the list shows, its first topic).
-function wordSortQueue(src, known = knownMap()) {
+function wordSortQueue(src, known = knownView(src).known) {
   const choices = sortChoices('words');
   const target = targetWords('words');
   const seen = new Set();
@@ -20536,7 +20666,7 @@ function renderPhraseSortCard({ say = true } = {}) {
     if (p.newWords) {
       const line2 = el('p', 'ps-missing', p.newWords.length ? (p.newWords.length === 1 ? 'New word: ' : 'New words: ') : 'No new words');
       p.newWords.forEach((t, i) => {
-        const card = storyWordShown(t).card;
+        const card = storyNewCard(d, t);
         line2.append(...(i ? [' · '] : []), tapWord(card, t, 'ps-word vp-missing'), ` ${card.english}`);
       });
       fresh.push(line2);
@@ -20945,11 +21075,14 @@ function handlePhraseSortKey(e) {
 // answer for a word, from its dialog, one tap either way; a phrase one word short moves over when its
 // word is known. It's the same answer a run gives (store.known, with its time).
 // A phrase's too (2026-12-14): its dialog had none, so a phrase could hardly be marked known.
-function knowButton(thai, noun = 'word') {
+// By card since 2026-12-21 (Known by meaning): หลัง's classifier isn't known because its "back" is.
+function knowButton(card, noun = 'word') {
+  const { thai } = card;
   const b = document.createElement('button');
   b.type = 'button';
+  const isKnown = () => knownLook().card(card) === 1;
   const paint = () => {
-    const known = knownMap()[thai] === 1;
+    const known = isKnown();
     b.className = 'know-btn' + (known ? ' known' : '');
     b.textContent = `${known ? '✓ ' : ''}I know this ${noun}`;
     b.setAttribute('aria-pressed', String(known));
@@ -20957,15 +21090,15 @@ function knowButton(thai, noun = 'word') {
   };
   paint();
   b.addEventListener('click', () => {
-    setKnown(thai, knownMap()[thai] !== 1);
+    setKnown(card, !isKnown());
     paint();
   });
   return b;
 }
 
-function setKnown(thai, yes) {
+function setKnown(card, yes) {
   const store = loadStore();
-  markKnown(store, thai, yes);
+  markCards(store, card.thai, [card], yes);
   saveStore(store);
   if (state.view === 'vocab') renderVocab(); // a run's word, the counts, a phrase list
   if (state.view === 'home' && !setupPending()) renderProgress(); // Home is Progress: its counts
@@ -20976,18 +21109,17 @@ function setKnown(thai, yes) {
 // (prefs.vocabPasses[id]: { mode, since, total }) is due the words answered before it began: mode
 // 'unknown' those you said No to, 'all' every one. An answer anywhere counts, so a word met in another
 // list meanwhile is done. A pass pauses as a run does, and is over when nothing's left (or Stop).
-const knownAtMap = () => loadStore().knownAt || {};
 
 // An answer kept: known or not, and when. knownAt is the last time of asking, which a pass goes by; a word
 // still known keeps when it was first known in knownSince (2026-12-14: going through a list again gave every
 // Yes today's date, so old words counted as this week's and jumped up the Words known chart).
-function markKnown(store, thai, yes) {
+function markKnown(store, thai, yes, now = Date.now()) {
   const at = store.knownAt?.[thai];
   const still = yes && store.known?.[thai] === 1;
   if (!still) delete store.knownSince?.[thai];
   else if (at && !store.knownSince?.[thai]) (store.knownSince ||= {})[thai] = at;
   (store.known ||= {})[thai] = yes ? 1 : 0;
-  (store.knownAt ||= {})[thai] = Date.now();
+  (store.knownAt ||= {})[thai] = now;
 }
 
 // Check words you know, and phrases (Try next, 2026-12-14): the 20 to ask about again. Marked known at least
@@ -21005,9 +21137,11 @@ function knownToCheck(kind, store = loadStore()) {
   const now = Date.now();
   const onCards = (e) => e.cards.some(({ card }) => ['th-en', 'en-th'].some((dir) => items[itemKeyOf(cardKey(card), dir)]));
   const due = [];
+  const look = knownLook(store);
   for (const [thai, k] of Object.entries(store.known || {})) {
     const e = k === 1 && index.get(thai);
     if (!e || !!e.phrase !== (kind === 'phrases')) continue;
+    if (look.split(thai) && look.card(vocabWordCard(thai).card) !== 1) continue; // known in a meaning the run wouldn't ask by
     const at = store.knownAt?.[thai] || 0;
     const since = store.knownSince?.[thai] || at;
     if (now - at < Math.max(KNOWN_CHECK_AFTER, at - since) || onCards(e)) continue;
@@ -21049,9 +21183,10 @@ function setVocabPass(id, pass) {
 // the band you're in, the first not all answered), known/total and a ›, a bar of it (known, not known,
 // the rest to go), and Start, Continue or See, plain; going through it again, how many are left. A tap
 // on the rest opens its dialog (showVocabPop).
-function vocabRowInfo(id, known, at) {
+function vocabRowInfo(id, look = knownLook()) {
   const src = vocabSource(id);
   if (!src || !src.words.length) return null; // Most used before its list has come, or a list since deleted or emptied
+  const { known, at } = knownView(src, look); // its words as it shows them (Known by meaning, 2026-12-21)
   const p = vocabProgress(src.words, known);
   let pass = vocabPasses()[id] || null;
   const left = pass ? vocabPassLeft(src.words, pass, known, at) : 0;
@@ -21065,7 +21200,7 @@ function vocabRowInfo(id, known, at) {
   // Most used by its band, "Top 500 words" ("Most used words · Top 500" wrapped on a phone).
   const title = sizes.length > 1 && n < src.words.length ? `Top ${fmtCount(n)} words` : src.name;
   const goText = pass ? 'Continue' : p.answered === p.total ? 'See' : p.answered ? 'Continue' : 'Start';
-  return { src, p, pass, left, sizes, n, band, title, goText };
+  return { src, p, pass, left, sizes, n, band, title, goText, known };
 }
 
 function vocabGoButton(id, { src, goText }) {
@@ -21078,8 +21213,8 @@ function vocabGoButton(id, { src, goText }) {
 
 const vocabPassLine = ({ pass, left }) => Object.assign(document.createElement('span'), { className: 'vocab-row-sub', textContent: `Again: ${fmtCount(left)} of ${fmtCount(pass.total)} to go` }); // which (Didn't know or All) wrapped on a phone
 
-function vocabSourceRow(id, known, at) {
-  const info = vocabRowInfo(id, known, at);
+function vocabSourceRow(id, look) {
+  const info = vocabRowInfo(id, look);
   if (!info) return null;
   const { band, title } = info;
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
@@ -21105,13 +21240,12 @@ function vocabSourceRow(id, known, at) {
 // the accent, then Again, the words you didn't know and Remove (vocabActions). Drawn again after each
 // change while it's open (renderVocabHome); Start and the Again buttons close it (startVocabRun).
 function showVocabPop(id, anchor, { refresh = false } = {}) {
-  const known = knownMap();
-  const info = vocabRowInfo(id, known, knownAtMap());
+  const info = vocabRowInfo(id);
   if (!info) {
     hideWordPop();
     return;
   }
-  const { src, p, pass, sizes, n } = info;
+  const { src, p, pass, sizes, n, known } = info;
   if (!refresh) popEnter(() => showVocabPop(id, anchor), { home: true }); // a dialog of its own: anything opened over it closes back to it
   vocabPopId = id;
   popAnchor?.classList.remove('on');
@@ -21178,7 +21312,7 @@ function vocabButton(text, label, onClick, icon = '') {
 // The words' pair: Sort one by one goes through those not in your word list nor sorted (openSort);
 // Add all asks first, with Change (confirmDialog's `change`). Each word's card is the one the list
 // shows (src.shown); a phrase among them isn't added.
-function vocabActions(id, src, p, known = knownMap(), { pass = null, removable = false } = {}) {
+function vocabActions(id, src, p, known = knownView(src).known, { pass = null, removable = false } = {}) {
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   const grid = el('div', 'vocab-actions');
   const head = (text) => grid.append(el('p', 'vocab-actions-head', text));
@@ -21291,7 +21425,8 @@ async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STORY_WORD
   if (mode === 'new') setVocabPass(id, null);
   else if (mode) {
     const pass = { mode, since: Date.now(), total: 0 };
-    pass.total = vocabPassLeft(src.words, pass, knownMap(), knownAtMap());
+    const view = knownView(src);
+    pass.total = vocabPassLeft(src.words, pass, view.known, view.at);
     setVocabPass(id, pass);
   }
   if (!dialog) closeVocabCheck();
@@ -21334,8 +21469,7 @@ function leaveVocabRun() {
 // leaving and coming back, or an Undo, picks up in the right place.
 function renderVocabRun({ say = true } = {}) {
   const run = state.vocabRun;
-  const known = knownMap();
-  const at = knownAtMap();
+  const { known, at } = knownView(run.src); // its words as it shows them (Known by meaning, 2026-12-21)
   const { words } = run.src;
   const pass = vocabPasses()[run.id] || null;
   const due = pass ? (w) => vocabPassDue(pass, w, known, at) : (w) => known[w] === undefined;
@@ -21438,8 +21572,11 @@ function answerVocab(yes) {
   const run = state.vocabRun;
   if (!run?.thai) return;
   const store = loadStore();
-  run.history.push({ thai: run.thai, prev: store.known?.[run.thai], prevAt: store.knownAt?.[run.thai], prevSince: store.knownSince?.[run.thai] });
-  markKnown(store, run.thai, yes);
+  // For the card it's asked by (Known by meaning, 2026-12-21); Undo puts the spelling's cards back as they were.
+  const keys = knownSenses(run.thai)?.keys || [];
+  run.history.push({ thai: run.thai, prev: store.known?.[run.thai], prevAt: store.knownAt?.[run.thai], prevSince: store.knownSince?.[run.thai],
+    prevCards: keys.map((k) => [k, store.knownCards?.[k]]) });
+  markCards(store, run.thai, [run.card], yes);
   const day = dayLog(store); // for Progress
   day.v = (day.v || 0) + 1;
   saveStore(store);
@@ -21460,6 +21597,10 @@ function undoVocab() {
   put((store.known ||= {}), last.prev);
   put((store.knownAt ||= {}), last.prevAt);
   put((store.knownSince ||= {}), last.prevSince);
+  for (const [k, e] of last.prevCards || []) {
+    if (e === undefined) delete store.knownCards?.[k];
+    else (store.knownCards ||= {})[k] = e;
+  }
   saveStore(store);
   renderVocabRun();
 }
@@ -21497,6 +21638,7 @@ async function resetVocab() {
   delete store.known;
   delete store.knownAt;
   delete store.knownSince;
+  delete store.knownCards;
   saveStore(store);
   setPreferences({ vocabPasses: {} });
   if (state.vocabRun) state.vocabRun.history = [];
@@ -22658,6 +22800,7 @@ function backupContext() {
   return Backup.makeContext({
     decks: state.decks, history: cardHistory, deviceId: deviceId(), deviceName: deviceLabel(), app: APP_VERSION,
     isPhrase: (key) => keyKind(key) === 'phrases', settingsMigrations: SETTINGS_MIGRATIONS.map(([name]) => name),
+    senses: knownSenses,
   });
 }
 
@@ -23343,6 +23486,7 @@ async function init() {
   migrateLists(); // after the history, which fixes the old words in Cards it's made from
   migratePhraseLists(); // phrases out of word lists (2026-11-22)
   applyHeldParts();
+  loadVocabFreq().then(reconcileKnownNow); // Vocabulary's answers by spelling to their meanings (2026-12-21)
 
   const prefs = getPreferences();
   // 2026-10-06: Wordlists' "Show first" moved from the page (prefs.primaryCol) to Settings.

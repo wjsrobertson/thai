@@ -25,6 +25,11 @@ const SECTIONS = {
   // When each word still known was first known (2026-12-14; knownAt is when it was last asked). A section of
   // its own, not a new version of `known`, which an older app would hold instead of merging.
   knownSince: { v: 1, parts: ['knownSince'] },
+  // Vocabulary's answers by meaning (2026-12-21, the user: "marking words as known by Thai spelling alone is wrong
+  // and must be remedied"; หลัง known as "back" had its classifier known too). A card's key -> { k: 1 known or 0
+  // not, at: when }, for a spelling with more than one card. A section of its own, so an older app still merges
+  // `known` (which stays, by spelling: 1 if any meaning is known) and holds this for a newer one. reconcileKnown.
+  knownCards: { v: 1, parts: ['knownCards'] },
   lists: { v: 1, parts: ['lists', 'storyLists', 'clfLists', 'listsGone', 'phraseListsMoved'] },
   // Your own lists of letters (2026-12-16): a section of its own, as knownSince is, so an older app still merges `lists`.
   letters: { v: 1, parts: ['alphaLists'] },
@@ -47,7 +52,8 @@ const clone = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)
 
 // What the merge needs to know about this version's cards, from the decks and data/card-history.json.
 // isPhrase is app.js's (a phrase's key goes in a phrase list).
-export function makeContext({ decks, history = {}, deviceId, deviceName = '', app = '', isPhrase = () => false, settingsMigrations = [], now = Date.now() }) {
+// senses is app.js's knownSenses: a spelling's cards where it has more than one, for reconcileKnown.
+export function makeContext({ decks, history = {}, deviceId, deviceName = '', app = '', isPhrase = () => false, settingsMigrations = [], now = Date.now(), senses = () => null }) {
   const cards = new Map();
   const byThai = new Map();
   for (const d of decks) {
@@ -60,7 +66,7 @@ export function makeContext({ decks, history = {}, deviceId, deviceName = '', ap
       cards.get(key).topics.push(d.id);
     }
   }
-  return { cards, byThai, history, deviceId, deviceName, app, isPhrase, settingsMigrations: new Set(settingsMigrations), now };
+  return { cards, byThai, history, deviceId, deviceName, app, isPhrase, settingsMigrations: new Set(settingsMigrations), now, senses };
 }
 
 // A saved key's card in this version: { key, how } with how 'same', 'moved' (the history, or the
@@ -135,6 +141,7 @@ export function exportFrom(store, ctx) {
   Object.keys(store.reviewWords || {}).forEach(noteKey);
   Object.keys(store.wordChoices || {}).forEach(noteKey);
   Object.keys(store.phraseChoices || {}).forEach(noteKey);
+  Object.keys(store.knownCards || {}).forEach(noteKey);
   for (const t of Object.values(store.trySets || {})) (t.keys || []).forEach(noteKey);
   const cards = {};
   for (const k of [...keysUsed].sort()) {
@@ -400,6 +407,19 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
     else delete store.knownSince?.[w];
   }
 
+  // The same by meaning (2026-12-21): per card, the later; on a tie, the Yes. Then the two made to agree.
+  if (isObj(s.knownCards?.knownCards)) {
+    const mine = (store.knownCards ||= {});
+    for (const [key, e] of Object.entries(s.knownCards.knownCards)) {
+      if (!isObj(e)) continue;
+      const r = resolveKey(key, desc[key], ctx);
+      if ((r.how === 'removed' || r.how === 'unknown') && desc[key]) heldCards[key] = desc[key];
+      const have = mine[r.key];
+      if (!isObj(have) || (e.at || 0) > (have.at || 0) || ((e.at || 0) === (have.at || 0) && (e.k || 0) > (have.k || 0))) mine[r.key] = clone(e);
+    }
+  }
+  reconcileKnown(store, ctx.senses);
+
   // Lists.
   const goneLists = { ...(s.lists?.listsGone || {}) };
   for (const [id, t] of Object.entries(store.listsGone || {})) goneLists[id] = Math.max(goneLists[id] || 0, t);
@@ -483,6 +503,47 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
   if (Object.keys(heldCards).length) held.cards = { ...(held.cards || {}), ...heldCards };
   if (Object.keys(held).length) store.held = held;
   return { store, report };
+}
+
+// Vocabulary's answers by spelling (known, knownAt) and by meaning (knownCards) made to agree (2026-12-21), for
+// each spelling with more than one card. `senses(thai)` is app.js's knownSenses: null for a spelling with one card
+// or none (its answer by spelling is all there is), else { keys: its cards' keys, mains: the one Most used leads
+// with for it, every one where it isn't in Most used, or null while that list hasn't come }.
+// - An answer by spelling later than every answer by meaning, or with none, was given before 2026-12-21 or in an
+//   older app since. Which meaning was on screen wasn't kept, so it becomes the mains' answer at its own time
+//   (the user's call: หลัง known is "back / behind / after", not the classifier too). With mains null it waits.
+// - Then the spelling's answer is what its meanings give: known if any is, asked when the last of them was. An
+//   older app reads that, as it always has.
+// Changes the store in place; true if anything changed. Twice is once, and so is either order of two files:
+// an answer by spelling counts as its mains' answers at its time, and each card keeps its latest.
+export function reconcileKnown(store, senses) {
+  if (typeof senses !== 'function') return false;
+  const cards = isObj(store.knownCards) ? store.knownCards : {};
+  const known = isObj(store.known) ? store.known : {};
+  const knownAt = isObj(store.knownAt) ? store.knownAt : {};
+  const thais = new Set([...Object.keys(known), ...Object.keys(cards).map((k) => k.split('::')[0])]);
+  let changed = false;
+  for (const thai of thais) {
+    const s = senses(thai);
+    if (!s) continue;
+    const answered = () => s.keys.filter((k) => isObj(cards[k]));
+    const lastAt = () => Math.max(0, ...answered().map((k) => cards[k].at || 0));
+    if (thai in known && (!answered().length || (knownAt[thai] || 0) > lastAt())) {
+      if (!s.mains) continue;
+      for (const k of s.mains) cards[k] = { k: known[thai] === 1 ? 1 : 0, at: knownAt[thai] || 0 };
+      changed = true;
+    }
+    if (!answered().length) continue;
+    const any = answered().some((k) => cards[k].k === 1) ? 1 : 0;
+    const at = lastAt();
+    if (known[thai] === any && (knownAt[thai] || 0) === at) continue;
+    if (!(any === 1 && known[thai] === 1)) delete store.knownSince?.[thai]; // no longer known, or known only now
+    known[thai] = any;
+    if (at) knownAt[thai] = at; else delete knownAt[thai];
+    changed = true;
+  }
+  if (changed) Object.assign(store, { known, knownAt, knownCards: cards });
+  return changed;
 }
 
 // What a store holds, in a line: for the preview and the golden files' checks.

@@ -13976,3 +13976,44 @@ with submenu" (Read | Listen | Build over the page).
   bookmark, the Show toggles, the lines.
 - `practiseStory` stays: Home's Try next (Listen to "…", Build it, again after missed lines) opens one story's run.
 - Checked headless at 390x844: a story's dialog has no such buttons, and the toggles follow Read.
+
+## Fading words: only a card got right once (2026-12-21)
+
+The user had หลัง, the classifier, come up in Fading words: a meaning never known. Try next's fading set took any
+card answered before with recall under 90%, so a card met once and missed led it. Now a card needs a right answer
+(`gotRight`: a 1 in its last eight, `h`; an older item, more answers than misses). One only ever missed is
+Slipping words' once it's missed twice.
+
+## Known by meaning (2026-12-21)
+
+The same หลัง was "marked as a known word. I do not know this word as such. I know the same spelling as 'back'".
+Vocabulary's answers were by Thai spelling (`store.known`), so every card spelt หลัง was known. The user: "marking
+words as known by Thai spelling alone is wrong and must be remedied", and to the proposal: "sounds like a good
+compromise, please go ahead". The comment over `knownSenses` in app.js has the rules; docs/backup.md, "Known by
+meaning", the format.
+
+- **Per card, for a spelling with several** (493 of 8,980; 215 of the 1,000 most used; 171 a classifier beside an
+  ordinary word): `store.knownCards`, a card's key -> `{ k, at }`. A spelling with one card is as it was.
+- **Whose answer it is:** the word dialog's "I know this word", that card (`knowButton(card)`); a topic's or list's
+  run, the card it shows; Most used, **the card it leads with only**. The proposal said the other meanings it
+  shows too, but หลัง's second line there is the classifier, which is how the user's Yes for "back" covered it.
+  The other meanings still show on the question, quieter, as before.
+- **A card is known** when every meaning in its gloss (`glossParts`) is in a card answered Yes: "back / behind /
+  after" covers "back", "after", "behind / after"; "back" covers none. A card's own No stands unless a later Yes
+  covers it (`knownLook().card`).
+- **A list reads its words by its own cards** (`knownView(src)`: `vocabRowInfo`, the run, a pass, the words you
+  didn't know): หลัง in Classifiers is unanswered though known in Body Parts. A category's bar takes a word in two
+  of its lists from the first.
+- **By spelling still** (`store.known`: known if any card is): the count of words known, Progress's charts,
+  Phrases from your words (a phrase lists its words by spelling), Try next's coverage sum.
+- **Stories** go by the story's own card (`storyKnows`, `storyNewCard`): Stories from your words, the new words
+  lit in a story, Check new words (which asks by that card, `storyUnanswered().cards`), Try next's words for a story.
+- **Old answers** (`Backup.reconcileKnown`, `reconcileKnownNow` at each start once frequency.json is in): to the card
+  Most used leads with; a spelling not in Most used, to all its cards. An answer given in a topic's own list for
+  another meaning is unanswered again (the compromise). Before the list is fetched, all its cards read the old answer.
+- **Undo** in a run puts the spelling's cards back (`prevCards`); Clear vocabulary clears them; `followCardHistory`
+  moves them with a renamed card.
+- Checked: `tools/probes/known_meanings.py` (390x844; needs `tools/debug_serve.py`): an old Yes to หลัง is the back's
+  and not the classifier's, each list's view, a run's No / Undo / Yes on the classifier, the dialog's button on each
+  card, a story with each meaning, a one-card spelling still by spelling. `node tools/backup_check.mjs`: 13 checks
+  "by meaning" and a golden file.

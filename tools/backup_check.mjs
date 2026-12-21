@@ -138,6 +138,50 @@ for (let i = 0; i < good.length; i++) {
   check('future after v1: the later review of สามี wins', both.items['สามี::husband##th-en']?.reps === 12);
 }
 
+// Vocabulary's answers by meaning (2026-12-21): a spelling with several cards is answered per card; `known` stays, by
+// spelling. `senses` here stands in for app.js's knownSenses: หลัง's main card as Most used leads with it.
+{
+  const perThai = new Map();
+  for (const d of decks) if (!d.passage) for (const c of d.cards) { const k = `${c.thai}::${c.english}`; const l = perThai.get(c.thai) || perThai.set(c.thai, []).get(c.thai); if (!l.includes(k)) l.push(k); }
+  const MAIN = { 'หลัง': 'หลัง::back / behind / after' };
+  const senses = (thai) => ((perThai.get(thai) || []).length > 1 ? { keys: perThai.get(thai), mains: MAIN[thai] ? [MAIN[thai]] : perThai.get(thai) } : null);
+  const kctx = Object.assign(ctxFor('d-checker'), { senses });
+  const kload = (store, text, opts) => Backup.mergeInto(store, Backup.readFile(text), kctx, opts);
+  const [BACK, CLF, ALL] = ['หลัง::back', 'หลัง::(classifier) houses, mosquito nets', 'หลัง::back / behind / after'];
+  const gold = texts['v2-2026-12-21-known-cards.json'];
+  const g = kload({}, gold).store;
+  check('by meaning: each card its own answer', g.knownCards?.[BACK]?.k === 1 && g.knownCards[CLF]?.k === 0 && g.known['หลัง'] === 1);
+  check('by meaning: an answer under a card\'s old key follows it', g.knownCards['กะ::with / and']?.k === 1 && !g.knownCards['กะ::with']);
+  check('by meaning: loading it again changes nothing', same(kload(g, gold).store, g));
+  check('by meaning: export and load back', same(kload({}, JSON.stringify(Backup.exportFrom(g, kctx)), { mode: 'replace' }).store, kload({}, gold, { mode: 'replace' }).store));
+  // An app from before it: the section is one it doesn't know, so it's held and written out again; `known` still merges.
+  const oldApp = JSON.parse(gold);
+  oldApp.sections.futureKnown = oldApp.sections.knownCards; delete oldApp.sections.knownCards;
+  const o = load({}, JSON.stringify(oldApp));
+  check('by meaning: a reader that doesn\'t know the section holds it and still has the answer by spelling', o.report.held.includes('futureKnown') && o.store.known['หลัง'] === 1 && 'futureKnown' in JSON.parse(JSON.stringify(Backup.exportFrom(o.store, ctx))).sections.held.sections);
+  // A file from before it: an answer by spelling goes to the main card, at its time.
+  const before = kload({}, texts['v2-2026-12-14-known-since.json']).store;
+  check('by meaning: an old file with no such spellings is as it was', same({ ...before, knownCards: undefined }, load({}, texts['v2-2026-12-14-known-since.json']).store) && Object.keys(before.knownCards || {}).every((k) => !k.startsWith('หลัง')));
+  const legacy = { known: { 'หลัง': 1 }, knownAt: { 'หลัง': 5 } };
+  const lg = kload({}, JSON.stringify(Backup.exportFrom(legacy, ctxFor('d-other')))).store;
+  check('by meaning: an answer by spelling becomes its main card\'s, not the classifier\'s', lg.knownCards?.[ALL]?.k === 1 && lg.knownCards[ALL].at === 5 && !lg.knownCards[CLF] && lg.known['หลัง'] === 1 && lg.knownAt['หลัง'] === 5);
+  // Two devices, either order: each card the later; the spelling known if any meaning is.
+  const a = { known: { 'หลัง': 1 }, knownAt: { 'หลัง': 100 }, knownCards: { [BACK]: { k: 1, at: 100 } } };
+  const b = { known: { 'หลัง': 0 }, knownAt: { 'หลัง': 200 }, knownCards: { [CLF]: { k: 0, at: 200 }, [BACK]: { k: 0, at: 50 } } };
+  const toFile = (st) => JSON.stringify(Backup.exportFrom(st, ctxFor('d-other')));
+  const [ab, ba] = [kload(a, toFile(b)).store, kload(b, toFile(a)).store];
+  check('by meaning: two devices, either order the same', same(ab, ba));
+  check('by meaning: known on one, the classifier not on the other: the spelling known, asked when the later was', ab.known['หลัง'] === 1 && ab.knownAt['หลัง'] === 200 && ab.knownCards[BACK].k === 1 && ab.knownCards[CLF].k === 0);
+  // Back from an older app that changed the answer by spelling: later than every card, so it's the main card's.
+  const viaOld = { known: { 'หลัง': 0 }, knownAt: { 'หลัง': 900 }, knownCards: { [CLF]: { k: 1, at: 300 } } };
+  const vo = kload({}, toFile(viaOld)).store;
+  check('by meaning: a later answer by spelling (an older app\'s) is the main card\'s; the classifier keeps its own', vo.knownCards[ALL]?.k === 0 && vo.knownCards[ALL].at === 900 && vo.knownCards[CLF].k === 1 && vo.known['หลัง'] === 1 && vo.knownAt['หลัง'] === 900);
+  check('by meaning: and settles: again changes nothing', !Backup.reconcileKnown(JSON.parse(JSON.stringify(vo)), senses));
+  check('by meaning: Most used not fetched yet (no main card): the answer by spelling waits', !Backup.reconcileKnown({ known: { 'หลัง': 1 }, knownAt: { 'หลัง': 5 } }, (t) => (senses(t) ? { ...senses(t), mains: null } : null)));
+  const held = Backup.releaseHeld({ known: { 'หลัง': 1 }, knownAt: { 'หลัง': 100 }, held: { sections: { knownCards: { v: 1, knownCards: { [CLF]: { k: 0, at: 100 } } } } } }, kctx);
+  check('by meaning: held by an older app, merged in once this one knows it', held?.knownCards?.[CLF]?.k === 0 && !held.held);
+}
+
 // A word taken out of a list on one device stays out when the other's copy is merged.
 {
   const a = { lists: [{ id: 'L', name: 'Mine', words: ['สามี::husband'], at: { 'สามี::husband': 100 } }] };

@@ -96,6 +96,7 @@ Four parts:
     "progress": { "v": 1, "…": "FSRS items" },
     "known":    { "v": 1, "…": "Vocabulary's answers" },
     "knownSince": { "v": 1, "…": "when each word still known was first known (since 2026-12-14)" },
+    "knownCards": { "v": 1, "…": "Vocabulary's answers by meaning, per card (since 2026-12-21)" },
     "lists":    { "v": 1, "…": "word, phrase, story and classifier lists" },
     "days":     { "v": 1, "…": "the day logs, per device" },
     "stories":  { "v": 1, "…": "read, practised, sorted" },
@@ -199,6 +200,7 @@ twice changes nothing:
 |---|---|
 | progress (items) | Per card and direction, the copy reviewed most recently (`last`); a tie goes to more reps |
 | known | Per word, the later answer (`knownAt`) |
+| knownCards | Per card, the later answer (`at`; a tie, the Yes). Then `reconcileKnown`: see "Known by meaning" |
 | lists | A list by its id. A word is in if it was added after it was last removed. This needs a time for each word added or removed in the store; adding those is part of building this. |
 | a deleted list | Kept deleted if it was deleted after its last change elsewhere |
 | days | Per day **per device**, the larger of each counter; the day's total is the sum over devices (see below) |
@@ -376,3 +378,24 @@ late, out of order or twice.
   need one each before diffs, a small store change with its own migration.
 - **What relays see:** only encrypted bytes. That includes how big each event is and when it's sent,
   so diffs would show roughly when you study. Snapshots on a timer show less.
+
+## Known by meaning (2026-12-21)
+
+The user: หลัง, the classifier for houses, was "marked as a known word… I know the same spelling as 'back'", then
+"marking words as known by Thai spelling alone is wrong and must be remedied", and of the format: "we should make
+the data backwards/forwards compatible, falling back to current behaviour possibly".
+
+- **`knownCards`**: a card's key -> `{ k: 1 | 0, at }`, only for a spelling with more than one card (493 of 8,980).
+  A section of its own, as `knownSince` was, so `known` keeps its version and an older app still merges it.
+- **`known`, `knownAt`, `knownSince` stay, by spelling**, and are always written: for such a spelling, known if any
+  of its cards is, asked when the last of them was. That's the current behaviour an older app falls back to.
+- **Newer file, older app:** it merges `known` as ever, holds `knownCards` and writes it out again.
+- **Older file, newer app** (and a store from before): an answer by spelling with no answer by card, or later than
+  every one (an older app changed it since), is the answer of the card Most used leads with for that spelling, at
+  its own time; of every card where the spelling isn't in Most used. `reconcileKnown` (backup.js) does this after
+  every merge and at every start (app.js `reconcileKnownNow`, once Most used's list is fetched; until then such a
+  spelling's cards all read its answer, as before). It then rewrites the spelling's answer from its cards. Twice is
+  once; two files in either order give the same.
+- **Card keys:** an answer follows `data/card-history.json` as an item does (`followCardHistory`, and `resolveKey`
+  on a load), the later of two that land on one card.
+- Golden file: `v2-2026-12-21-known-cards.json`; `tools/backup_check.mjs`, "by meaning".
