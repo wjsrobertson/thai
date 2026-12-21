@@ -14085,3 +14085,13 @@ seven topics - move them". The 23 topics still listed after 2026-12-16 ("Topics 
   searches' links and where each of the five kinds of link lands; a `practise` topic opened from its lesson, its Learn
   button back, the picker over it, its saved choice after; a Tone Rules choice falling back; the nine chips and the
   twister on their pages; every main page with no error.
+- **Words given an ordinary topic** (the same card, so the same key and progress): 24 everyday words that only Thai
+  Script's topics had, most of them in stories. คาง (Appearance: Hair & Face), บ่า (Body: More Parts), กว้าง (Adjectives:
+  Size, Looks & Age), แหวน (Jewels, Machines & Fuel), ฝา (Kitchen: Equipment), อ่าง (Bathroom: Toilets & Fittings), หีบ
+  (House & Home: Furniture), ศาลา and พาน (Religion: Temples & Monks), ฤๅษี and ยักษ์ (Core Society: Beliefs, Legends &
+  Magic), ธง (Countries: Nationality), ไทย (Countries: Asia & ASEAN), ฐาน (Temples, Beliefs & Spirits), ทา (Bathroom:
+  Washing & Toiletries), กาง, ขว้าง and ฉุด (Everyday Actions: Handling Things), ปา (Core Verbs: Moving the Body), ปก
+  (Reading & Writing: Letters & Dictionaries), บก (Land, Water & Fields), ชาน (House & Home: Rooms & Structure), ค้า
+  (Core Society: Work, Trade & Money), สำเภา (Boats: Types). Left where they were, the letters' rarer name words (เฌอ,
+  ปฏัก, มณโฑ, จุฬา, ผู้เฒ่า), คา, and the finals' school names. Thai Script's words were never in the Dictionary or
+  Vocabulary, so these 24 are new there.
