@@ -2860,7 +2860,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* The Alphabet's Learn: a vowel alone, then before a final, what changes, and a word for each. */
 .stage.alpha-learning[data-view="alphabet"] .topic-row { display: none; }
 .stage.clf-learning[data-view="classifiers"] .topic-row { display: none; } /* Classifiers' Learn: no set to choose either (2026-12-20) */
-.stage[data-view="typing"][data-typing-page="keys"] .topic-row { display: none; } /* Typing's Keys: every key, whatever's chosen to type (2026-12-21, the user's call) */
+.stage[data-view="typing"]:is([data-typing-page="keys"], [data-typing-page="practice"]) .topic-row { display: none; } /* Typing's Keys, and a key's practice from it: every key, whatever's chosen to type (2026-12-21, the user's call) */
 .al-changes { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .al-change { padding: 10px 12px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
 .al-change-head { display: flex; align-items: center; gap: 10px; }

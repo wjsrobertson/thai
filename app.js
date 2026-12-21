@@ -7452,6 +7452,7 @@ function setView(view, { section = state.kind } = {}) {
   const leavingSection = state.section;
   const leavingKind = state.kind;
   const leavingPage = pageNow();
+  if (leaving === 'typing' && view !== 'typing' && keysPractice()) state.typingRun = null; // Keys' practice, left part-way: back at Keys on return (2026-12-21)
   // Quiet from the start, as switchKind and useSection below can draw a card that says itself; kept only
   // if the tab changes (below).
   const quietBefore = [arriveQuietUntil, arriveQuietAt];
@@ -9400,10 +9401,11 @@ function startTypingScope(id) {
 // A round. `tap`: started in a tap (or on a computer), so the box can take the focus: a phone's
 // keyboard opens only in one, and focused outside one the page went to its keyboard-up layout
 // (html.type-kb) with no keyboard.
-function startTyping(stage, focus = null, { tap = true } = {}) {
+// `fromKeys`: a key's practice from the Keys page (keysPractice, below).
+function startTyping(stage, focus = null, { tap = true, fromKeys = false } = {}) {
   const words = typingRoundWords(stage, focus);
   if (!words.length) return toast('No words for that yet');
-  state.typingRun = { stage, focus, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
+  state.typingRun = { stage, focus, fromKeys, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
   tyNewWord();
   renderTyping();
   if (tap || !TOUCH_SCREEN) els.tyBox.focus({ preventScroll: true });
@@ -9434,12 +9436,31 @@ function chooseTyping(stage, opts) {
   paintTypingSwitch();
   startTyping(stage, null, opts);
 }
+// A key's practice from Keys is Keys' own (2026-12-21, the user: after it "the page remains on Type and has
+// whatever category was previously selected... a bit weird"): it shows where Type is, but the page stays
+// Keys (prefs.typingPage isn't changed), nothing of the choice is on it, it ends back at Keys, and leaving it
+// part-way (the switch's Keys, or another section) drops it. Closing the keyboard doesn't.
+const keysPractice = () => !!state.typingRun?.fromKeys;
+const typingPageNow = () => (keysPractice() ? 'type' : getPreferences().typingPage === 'keys' ? 'keys' : 'type');
+function backToTypingKeys() {
+  state.typingRun = null;
+  setPreferences({ typingPage: 'keys' });
+  if (document.activeElement === els.tyBox) els.tyBox.blur();
+  renderTyping();
+  window.scrollTo(0, 0);
+}
 function paintTypingSwitch() {
-  const page = getPreferences().typingPage === 'keys' ? 'keys' : 'type';
-  els.stage.dataset.typingPage = page; // Keys is of every key: the choice's button goes (styles.css; 2026-12-21, the user's call)
+  const page = typingPageNow();
+  // Keys is of every key, and so is its practice: the choice's button goes (styles.css; 2026-12-21, the user's call)
+  els.stage.dataset.typingPage = keysPractice() ? 'practice' : page;
   els.typingPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.typingPage === page)));
 }
 function setTypingPage(page) {
+  if (keysPractice()) { // Keys: back to it, the practice dropped; Type: it's showing
+    if (page === 'keys') backToTypingKeys();
+    else if (!state.typingRun.done) els.tyBox.focus({ preventScroll: true });
+    return;
+  }
   setPreferences({ typingPage: page });
   paintTypingSwitch();
   if (page === 'keys' && document.activeElement === els.tyBox) els.tyBox.blur();
@@ -9453,7 +9474,7 @@ async function renderTyping() {
   if (state.view !== 'typing') return;
   renderDeckButton();
   paintTypingSwitch();
-  const keys = getPreferences().typingPage === 'keys';
+  const keys = typingPageNow() === 'keys';
   // Type opens on a round of the choice: there's no menu before it (the path is in the picker).
   if (!keys && !state.typingRun) {
     const stage = typingChoice();
@@ -9545,9 +9566,7 @@ function renderTypingKeys() {
     const go = pEl('button', 'ty-go', `Practise ${onCircle(chosen)}`);
     go.type = 'button';
     go.addEventListener('click', () => {
-      setPreferences({ typingPage: 'type' });
-      paintTypingSwitch();
-      startTyping(TYPING_ALL, new Set([chosen]));
+      startTyping(TYPING_ALL, new Set([chosen]), { fromKeys: true }); // Keys' own: the page stays Keys (keysPractice)
       window.scrollTo(0, 0);
     });
     d.append(big, txt, go);
@@ -9812,12 +9831,17 @@ function renderTypingDone() {
   // The stage after: the path's next, or Messaging's; none after a topic or list.
   const seq = TYPING_STAGES.includes(run.stage) ? TYPING_STAGES : MESSAGING_SETS.includes(run.stage) ? MESSAGING_SETS : [];
   const after = seq[seq.indexOf(run.stage) + 1];
-  if (slipped.length) btn(`Practise ${slipped.length <= 4 ? slipped.map(onCircle).join(' ') : `${slipped.length} slipped keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped)));
+  if (slipped.length) btn(`Practise ${slipped.length <= 4 ? slipped.map(onCircle).join(' ') : `${slipped.length} slipped keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped), { fromKeys: run.fromKeys }));
   if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => chooseTyping(after));
   // Again, or after a key's practice the choice again (Keys' is of every key). Typing (to the menu) went
   // with the menu (2026-12-10): another stage is the bar's button.
+  // Keys' practice (keysPractice): back to Keys, or the same keys again; the choice isn't its business.
+  if (run.fromKeys) {
+    btn('Back to Keys', slipped.length ? 'ty-btn2' : 'ty-go', backToTypingKeys);
+    btn('Again', 'ty-btn2', () => startTyping(run.stage, run.focus, { fromKeys: true }));
+  }
   const back = run.focus ? typingChoice() : run.stage;
-  btn(run.focus ? `Back to ${back.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length || (run.passed && after) ? 'ty-btn2' : 'ty-go', () => startTyping(back));
+  if (!run.fromKeys) btn(run.focus ? `Back to ${back.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length || (run.passed && after) ? 'ty-btn2' : 'ty-go', () => startTyping(back));
   const note = run.focus || run.stage.own ? '' : run.passed ? '✓ Stage done' : `${Math.round(TYPING_PASS * 100)}% right first time finishes the stage`;
   // The summary, what next, then the details to scroll to (2026-12-12, the user's call: the buttons came
   // last, under the fold). What slipped first, then every word.
@@ -9875,7 +9899,7 @@ function progressTyping() {
 function handleTypingKey(e) {
   // Away from the box, in a round: a letter key goes back to it (on a computer), so typing carries on.
   const run = state.typingRun;
-  if (!run || run.done || TOUCH_SCREEN || getPreferences().typingPage === 'keys') return;
+  if (!run || run.done || TOUCH_SCREEN || typingPageNow() === 'keys') return;
   if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== els.tyBox && !(e.key === ' ' && e.target.closest?.('button'))) {
     els.tyBox.focus({ preventScroll: true });
     if (typeThaiKey(e, els.tyBox)) onTyInput();

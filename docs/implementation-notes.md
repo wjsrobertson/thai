@@ -13937,3 +13937,22 @@ makes sense to have the category in view". Keys is of every key, whatever's chos
   `outline`, `tyKeyLegend` no label, `.ty-in` and `.ty-in-key` are gone. The legend is the four strengths.
 - Checked: `tools/probes/typing_keys.py` (now also: no button, outline or fifth legend entry on Keys; the button there again on Type) at 390x664, 390x844 and
   1280x800.
+
+## Typing: a key's practice is Keys' own (2026-12-21)
+
+The user: Practise on a key "jumps to the Type page with typing open - which is fine. However, when we close the
+keyboard and exit (probably if we complete too), the page remains on Type and has whatever category was previously
+selected... a bit weird", and to what was proposed: "sounds good - please go ahead".
+
+- **`fromKeys` on the run** (`startTyping`'s option; `keysPractice()`): set by Keys' Practise, and kept by "Practise
+  the slipped keys" at such a round's end. Home's suggestion of weak keys and a stage round's slipped keys aren't
+  it: they began from a stage, and still end "Back to <the choice>".
+- **The saved page stays Keys** (`prefs.typingPage` isn't set to Type any more): `typingPageNow()` shows Type while
+  the practice is there. So a reload, or anything that drops the run, is back at Keys with nothing to undo.
+- **No choice button over it** (`data-typing-page="practice"` on the stage, styles.css, with Keys' rule).
+- **Its end:** Back to Keys (`backToTypingKeys`: the key still chosen, so its detail shows how it went) and Again
+  (the same keys); the slipped keys' button first when there are any.
+- **Left part-way:** the switch's Keys drops it (Type, tapped, only gives the box the focus back); another section
+  drops it too (`setView`), so Typing reopens at Keys. Closing the keyboard keeps it.
+- Checked: `tools/probes/typing_key_practice.py` (new) at 390x664 and 1280x800: each of those, then Type giving a
+  round of the choice with its button.
