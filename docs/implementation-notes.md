@@ -14196,3 +14196,22 @@ Thai Wiktionary, trueplookpanya, gotoknow). Fixed from it: สายฟ้าฟ
 อโหสิกรรม is Buddhist forgiveness (เลิกแล้วต่อกัน for "let bygones be bygones"); ใจเร็วด่วนได้ describes
 someone rash, not "haste makes waste"; the usual forms ไม่เข้าถ้ำเสือ ย่อมไม่ได้ลูกเสือ, หลงรักหัวปักหัวปำ,
 ซุกปัญหาไว้ใต้พรม, ดีใจเหมือนกระดี่ได้น้ำ, ต้องข้ามศพฉันไปก่อน. No cards added: it's a list to add from.
+
+## 103 sayings from the English-idioms list (2026-12-21)
+
+The user's call on docs/english-idioms.md: "please go ahead with 2. Please add those in 3 as well -
+giving the thai meaning in English. Then push". Five new phrase topics in Culture & Values → Language &
+Literature, after Talk & Character, all in tools/topic_kinds.py's IDIOM_TOPICS:
+- **Talk, Secrets & Stirring** (24): ถูกเผง, ความแตก, หลุดปาก, ตายยาก, อย่ามาอำ, ทำหูทวนลม, ว่าแต่เขา อิเหนาเป็นเอง…
+- **People, Love & Loyalty** (23): มากหมอมากความ, เลือดข้นกว่าน้ำ, ไกลตาไกลใจ, รู้อย่างเป็ด, ไม้แก่ดัดยาก, แทงกั๊ก…
+- **Effort, Risk & Trouble** (22): ดูตาม้าตาเรือ, สร้างวิมานในอากาศ, ฟางเส้นสุดท้าย, สิบเบี้ยใกล้มือ…
+- **Luck, Money & Joy** (14): ส้มหล่น, แพงหูฉี่, ของฟรีไม่มีในโลก, ดีใจเหมือนกระดี่ได้น้ำ…
+- **English Idioms, Plain Thai** (20): section 3. Its English gives what the Thai means, and the note names
+  the English idiom it stands in for, or says it's only near one (ละลายพฤติกรรม, รู้มากยากนาน, อโหสิกรรม…).
+29 new words in **Words in English Idioms** (25) and **… 2** (4). Words used only in one saying (เผง,
+หูฉี่, ปำ, ชอบมาพากล) say "(in one set phrase)". Left out as already cards: ปลาข้องเดียวกัน, ไม่ใช่เรื่องของคุณ,
+ม่องเท่ง, เสียหน้า, นาน ๆ ที, แล้วแต่คุณ. Senses were set by hand where add_idioms.py's pick was wrong (ตา eye
+not grandfather; ตา "turn" in ดูตาม้าตาเรือ and ตาคุณแล้ว; เป็น "to be", not "alive"; กา crow). add_idioms.py's
+spelling check now ignores spaces on both sides, as a word can hold one (บ่อย ๆ). The spec is
+tools/specs/idioms-2026-12-21-english.json. audit (0 errors), backup_check, stories check, spelling,
+grammar_check; 295 clips recorded.

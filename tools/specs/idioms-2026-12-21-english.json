@@ -1,0 +1,1347 @@
+{
+ "after": "cul-idioms-talk-character",
+ "words_after": "idiom-words-talk-character",
+ "topics": [
+  {
+   "id": "cul-idioms-talk-secrets",
+   "name": "Idioms & Proverbs: Talk, Secrets & Stirring",
+   "description": "English gives the meaning (an English idiom where there's a match); the note gives the literal image.",
+   "cards": [
+    {
+     "thai": "ถูกเผง",
+     "english": "spot on, to hit the nail on the head",
+     "note": "เผง is only used in this phrase: bang on.",
+     "words": [
+      "ถูก",
+      "เผง"
+     ]
+    },
+    {
+     "thai": "แทงใจดำ",
+     "english": "to hit a nerve",
+     "note": "Lit. \"stab the black heart\": to say what someone privately feels, and it stings.",
+     "words": [
+      "แทง",
+      "ใจ",
+      "ดำ"
+     ]
+    },
+    {
+     "thai": "ความแตก",
+     "english": "the secret's out, the cat's out of the bag",
+     "note": "Lit. \"the matter breaks\".",
+     "words": [
+      "ความ",
+      "แตก"
+     ]
+    },
+    {
+     "thai": "หลุดปาก",
+     "english": "to let it slip, spill the beans",
+     "note": "Lit. \"slip from the mouth\".",
+     "words": [
+      "หลุด",
+      "ปาก"
+     ]
+    },
+    {
+     "thai": "พูดอ้อมค้อม",
+     "english": "to beat around the bush",
+     "note": "Lit. \"talk the long way round\".",
+     "words": [
+      "พูด",
+      "อ้อมค้อม"
+     ]
+    },
+    {
+     "thai": "ตายยาก",
+     "english": "speak of the devil",
+     "note": "Lit. \"hard to kill\": said, as a joke, when the person you were talking about turns up.",
+     "words": [
+      "ตาย",
+      "ยาก"
+     ]
+    },
+    {
+     "thai": "พูดถึงก็มาพอดี",
+     "english": "talk of them and they turn up",
+     "note": "The plain way to say \"speak of the devil\".",
+     "words": [
+      "พูด",
+      "ถึง",
+      "ก็",
+      "มา",
+      "พอดี"
+     ]
+    },
+    {
+     "thai": "อย่ามาอำ",
+     "english": "you're pulling my leg",
+     "note": "Lit. \"don't come kidding me\".",
+     "words": [
+      "อย่า",
+      "มา",
+      "อำ"
+     ]
+    },
+    {
+     "thai": "ทำหูทวนลม",
+     "english": "to turn a deaf ear",
+     "note": "Lit. \"make your ears go against the wind\".",
+     "words": [
+      "ทำ",
+      "หู",
+      "ทวน",
+      "ลม"
+     ]
+    },
+    {
+     "thai": "เข้าหูซ้ายทะลุหูขวา",
+     "english": "in one ear and out the other",
+     "note": "Lit. \"in the left ear, out through the right\".",
+     "words": [
+      "เข้า",
+      "หู",
+      "ซ้าย",
+      "ทะลุ",
+      "หู",
+      "ขวา"
+     ]
+    },
+    {
+     "thai": "ฟังหูไว้หู",
+     "english": "to take it with a pinch of salt",
+     "note": "Lit. \"listen with one ear, keep the other ear back\".",
+     "words": [
+      "ฟัง",
+      "หู",
+      "ไว้",
+      "หู"
+     ]
+    },
+    {
+     "thai": "กำแพงมีหู ประตูมีช่อง",
+     "english": "walls have ears",
+     "note": "Lit. \"walls have ears, doors have gaps\".",
+     "words": [
+      "กำแพง",
+      "มี",
+      "หู",
+      "ประตู",
+      "มี",
+      "ช่อง"
+     ]
+    },
+    {
+     "thai": "สาวไส้ให้กากิน",
+     "english": "to wash your dirty linen in public",
+     "note": "Lit. \"pull out your guts for the crows to eat\".",
+     "words": [
+      "สาว",
+      "ไส้",
+      "ให้",
+      "กา",
+      "กิน"
+     ]
+    },
+    {
+     "thai": "ไฟในอย่านำออก ไฟนอกอย่านำเข้า",
+     "english": "keep family troubles in the family",
+     "note": "Lit. \"don't carry the fire inside out, or the fire outside in\".",
+     "words": [
+      "ไฟ",
+      "ใน",
+      "อย่า",
+      "นำ",
+      "ออก",
+      "ไฟ",
+      "นอก",
+      "อย่า",
+      "นำ",
+      "เข้า"
+     ]
+    },
+    {
+     "thai": "ยกตนข่มท่าน",
+     "english": "to blow your own trumpet (and put others down)",
+     "note": "Lit. \"raise yourself, press others down\".",
+     "words": [
+      "ยก",
+      "ตน",
+      "ข่ม",
+      "ท่าน"
+     ]
+    },
+    {
+     "thai": "ว่าแต่เขา อิเหนาเป็นเอง",
+     "english": "the pot calling the kettle black",
+     "note": "Lit. \"you blame him, but Inao does it himself\": in the Thai epic, Inao scolds a prince for falling for Busba, then falls for her himself.",
+     "words": [
+      "ว่า::to tell off",
+      "แต่::nothing but, only",
+      "เขา",
+      "อิเหนา",
+      "เป็น",
+      "เอง"
+     ]
+    },
+    {
+     "thai": "ยุให้รำ ตำให้รั่ว",
+     "english": "to stir up trouble between people",
+     "note": "Lit. \"egg them on to dance, pound till the mortar leaks\".",
+     "words": [
+      "ยุ",
+      "ให้",
+      "รำ",
+      "ตำ",
+      "ให้",
+      "รั่ว"
+     ]
+    },
+    {
+     "thai": "เติมเชื้อไฟ",
+     "english": "to add fuel to the fire",
+     "note": "Lit. \"add kindling\".",
+     "words": [
+      "เติม",
+      "เชื้อไฟ"
+     ]
+    },
+    {
+     "thai": "แหย่รังแตน",
+     "english": "to stir up a hornet's nest",
+     "note": "Lit. \"poke a hornets' nest\".",
+     "words": [
+      "แหย่",
+      "รัง",
+      "แตน"
+     ]
+    },
+    {
+     "thai": "อย่าแกว่งเท้าหาเสี้ยน",
+     "english": "let sleeping dogs lie, don't go looking for trouble",
+     "note": "Lit. \"don't swing your foot looking for a splinter\".",
+     "words": [
+      "อย่า",
+      "แกว่ง",
+      "เท้า",
+      "หา",
+      "เสี้ยน"
+     ]
+    },
+    {
+     "thai": "โยนกลอง",
+     "english": "to pass the buck",
+     "note": "Lit. \"toss the drum\".",
+     "words": [
+      "โยน",
+      "กลอง"
+     ]
+    },
+    {
+     "thai": "แพะรับบาป",
+     "english": "a scapegoat",
+     "note": "Lit. \"the goat that takes the sin\".",
+     "words": [
+      "แพะ",
+      "รับ",
+      "บาป"
+     ]
+    },
+    {
+     "thai": "ไม่ชอบมาพากล",
+     "english": "fishy, something's not right",
+     "note": "An old set phrase: suspicious, not above board.",
+     "words": [
+      "ไม่",
+      "ชอบมาพากล"
+     ]
+    },
+    {
+     "thai": "ขโมยซีน",
+     "english": "to steal the show",
+     "note": "Lit. \"steal the scene\".",
+     "words": [
+      "ขโมย",
+      "ซีน"
+     ]
+    }
+   ],
+   "category": "Culture & Values",
+   "group": "Language & Literature"
+  },
+  {
+   "id": "cul-idioms-people-loyalty",
+   "name": "Idioms & Proverbs: People, Love & Loyalty",
+   "description": "English gives the meaning (an English idiom where there's a match); the note gives the literal image.",
+   "cards": [
+    {
+     "thai": "มากหมอมากความ",
+     "english": "too many cooks spoil the broth",
+     "note": "Lit. \"many doctors, many opinions\".",
+     "words": [
+      "มาก",
+      "หมอ",
+      "มาก",
+      "ความ"
+     ]
+    },
+    {
+     "thai": "สองหัวดีกว่าหัวเดียว",
+     "english": "two heads are better than one",
+     "note": "Lit. \"two heads are better than one head\".",
+     "words": [
+      "สอง",
+      "หัว",
+      "ดี",
+      "กว่า",
+      "หัว",
+      "เดียว"
+     ]
+    },
+    {
+     "thai": "เชื้อไม่ทิ้งแถว",
+     "english": "like father, like son",
+     "note": "Lit. \"the stock doesn't leave the line\".",
+     "words": [
+      "เชื้อ",
+      "ไม่",
+      "ทิ้ง",
+      "แถว"
+     ]
+    },
+    {
+     "thai": "หักหลัง",
+     "english": "to stab someone in the back, betray",
+     "note": "Lit. \"break the back\".",
+     "words": [
+      "หัก",
+      "หลัง"
+     ]
+    },
+    {
+     "thai": "ร่วมทุกข์ร่วมสุข",
+     "english": "through thick and thin",
+     "note": "Lit. \"share sorrow, share joy\".",
+     "words": [
+      "ร่วม",
+      "ทุกข์",
+      "ร่วม",
+      "สุข"
+     ]
+    },
+    {
+     "thai": "เลือดข้นกว่าน้ำ",
+     "english": "blood is thicker than water",
+     "note": "Lit. \"blood is thicker than water\".",
+     "words": [
+      "เลือด",
+      "ข้น",
+      "กว่า",
+      "น้ำ"
+     ]
+    },
+    {
+     "thai": "ไกลตาไกลใจ",
+     "english": "out of sight, out of mind",
+     "note": "Lit. \"far from the eye, far from the heart\".",
+     "words": [
+      "ไกล",
+      "ตา",
+      "ไกล",
+      "ใจ"
+     ]
+    },
+    {
+     "thai": "ความรักทำให้คนตาบอด",
+     "english": "love is blind",
+     "note": "Lit. \"love makes people blind\".",
+     "words": [
+      "ความรัก",
+      "ทำให้",
+      "คน",
+      "ตาบอด"
+     ]
+    },
+    {
+     "thai": "หลงรักหัวปักหัวปำ",
+     "english": "head over heels in love",
+     "note": "Lit. \"in love head first, head down\".",
+     "words": [
+      "หลงรัก",
+      "หัว",
+      "ปัก",
+      "หัว",
+      "ปำ"
+     ]
+    },
+    {
+     "thai": "คืนดีกัน",
+     "english": "to make up, bury the hatchet",
+     "note": "Lit. \"go back to good with each other\".",
+     "words": [
+      "คืน",
+      "ดี",
+      "กัน"
+     ]
+    },
+    {
+     "thai": "เกลือจิ้มเกลือ",
+     "english": "tit for tat, to meet your match",
+     "note": "Lit. \"salt dipped in salt\".",
+     "words": [
+      "เกลือ",
+      "จิ้ม",
+      "เกลือ"
+     ]
+    },
+    {
+     "thai": "ตาต่อตา ฟันต่อฟัน",
+     "english": "an eye for an eye",
+     "note": "Lit. \"an eye for an eye, a tooth for a tooth\".",
+     "words": [
+      "ตา",
+      "ต่อ",
+      "ตา",
+      "ฟัน",
+      "ต่อ",
+      "ฟัน"
+     ]
+    },
+    {
+     "thai": "เลียแข้งเลียขา",
+     "english": "to lick someone's boots",
+     "note": "Lit. \"lick shins, lick legs\". Contemptuous; ประจบ is milder.",
+     "words": [
+      "เลีย",
+      "แข้ง",
+      "เลีย",
+      "ขา"
+     ]
+    },
+    {
+     "thai": "รู้อย่างเป็ด",
+     "english": "jack of all trades, master of none",
+     "note": "Lit. \"know like a duck\": it walks, swims and flies, all badly.",
+     "words": [
+      "รู้",
+      "อย่าง",
+      "เป็ด"
+     ]
+    },
+    {
+     "thai": "ไม้แก่ดัดยาก",
+     "english": "you can't teach an old dog new tricks",
+     "note": "Lit. \"old wood is hard to bend\".",
+     "words": [
+      "ไม้",
+      "แก่",
+      "ดัด",
+      "ยาก"
+     ]
+    },
+    {
+     "thai": "เหยียบเรือสองแคม",
+     "english": "to keep a foot in both camps",
+     "note": "Lit. \"stand on the sides of two boats\".",
+     "words": [
+      "เหยียบ",
+      "เรือ",
+      "สอง",
+      "แคม"
+     ]
+    },
+    {
+     "thai": "แทงกั๊ก",
+     "english": "to hedge your bets",
+     "note": "Lit. \"bet on two sides\", from the gambling game po.",
+     "words": [
+      "แทง",
+      "กั๊ก"
+     ]
+    },
+    {
+     "thai": "ใช้เส้น",
+     "english": "to pull strings",
+     "note": "Lit. \"use your line\": your connections. A เด็กเส้น got in that way.",
+     "words": [
+      "ใช้",
+      "เส้น::connections"
+     ]
+    },
+    {
+     "thai": "ผ้าขี้ริ้วห่อทอง",
+     "english": "don't judge a book by its cover",
+     "note": "Lit. \"gold wrapped in a rag\": someone rich or able who doesn't look it.",
+     "words": [
+      "ผ้าขี้ริ้ว",
+      "ห่อ",
+      "ทอง"
+     ]
+    },
+    {
+     "thai": "ซ้ำเติม",
+     "english": "to kick someone when they're down, rub it in",
+     "note": "Lit. \"repeat and add to it\".",
+     "words": [
+      "ซ้ำ",
+      "เติม"
+     ]
+    },
+    {
+     "thai": "เหนือชั้น",
+     "english": "head and shoulders above",
+     "note": "Lit. \"above the class\".",
+     "words": [
+      "เหนือ",
+      "ชั้น"
+     ]
+    },
+    {
+     "thai": "ทีใครทีมัน",
+     "english": "every dog has its day",
+     "note": "Lit. \"each one gets a turn\".",
+     "words": [
+      "ที",
+      "ใคร",
+      "ที",
+      "มัน"
+     ]
+    },
+    {
+     "thai": "ครูพักลักจำ",
+     "english": "to learn the ropes by watching",
+     "note": "Lit. \"remember what you steal from the teacher\": learning without being taught.",
+     "words": [
+      "ครู",
+      "พัก",
+      "ลัก",
+      "จำ"
+     ]
+    }
+   ],
+   "category": "Culture & Values",
+   "group": "Language & Literature"
+  },
+  {
+   "id": "cul-idioms-effort-risk",
+   "name": "Idioms & Proverbs: Effort, Risk & Trouble",
+   "description": "English gives the meaning (an English idiom where there's a match); the note gives the literal image.",
+   "cards": [
+    {
+     "thai": "กัดฟันสู้",
+     "english": "to bite the bullet",
+     "note": "Lit. \"grit your teeth and fight\".",
+     "words": [
+      "กัด",
+      "ฟัน",
+      "สู้"
+     ]
+    },
+    {
+     "thai": "เรื่องบานปลาย",
+     "english": "to get out of hand",
+     "note": "Lit. \"the matter flares out at the end\".",
+     "words": [
+      "เรื่อง",
+      "บาน",
+      "ปลาย"
+     ]
+    },
+    {
+     "thai": "หามรุ่งหามค่ำ",
+     "english": "to burn the midnight oil",
+     "note": "Lit. \"through dawn and through dusk\".",
+     "words": [
+      "หาม",
+      "รุ่ง",
+      "หาม",
+      "ค่ำ"
+     ]
+    },
+    {
+     "thai": "แขวนอยู่บนเส้นด้าย",
+     "english": "hanging by a thread",
+     "note": "Lit. \"hanging on a thread\".",
+     "words": [
+      "แขวน",
+      "อยู่",
+      "บน",
+      "เส้นด้าย"
+     ]
+    },
+    {
+     "thai": "เส้นยาแดงผ่าแปด",
+     "english": "by the skin of your teeth",
+     "note": "Lit. \"a thin red line split eight ways\".",
+     "words": [
+      "เส้น::line",
+      "ยาแดง",
+      "ผ่า",
+      "แปด"
+     ]
+    },
+    {
+     "thai": "ดูตาม้าตาเรือ",
+     "english": "to look before you leap",
+     "note": "Lit. \"watch the knight's and the rook's moves\", from Thai chess. Mostly negative: ไม่ดูตาม้าตาเรือ, reckless.",
+     "words": [
+      "ดู",
+      "ตา::eye / grandpa (mother's side) / turn",
+      "ม้า",
+      "ตา::eye / grandpa (mother's side) / turn",
+      "เรือ"
+     ]
+    },
+    {
+     "thai": "สร้างวิมานในอากาศ",
+     "english": "to build castles in the air",
+     "note": "Lit. \"build a palace in the air\".",
+     "words": [
+      "สร้าง",
+      "วิมาน",
+      "ใน",
+      "อากาศ"
+     ]
+    },
+    {
+     "thai": "อดเปรี้ยวไว้กินหวาน",
+     "english": "no pain, no gain (wait for the reward)",
+     "note": "Lit. \"go without the sour to eat the sweet\".",
+     "words": [
+      "อด",
+      "เปรี้ยว",
+      "ไว้",
+      "กิน",
+      "หวาน"
+     ]
+    },
+    {
+     "thai": "ฟางเส้นสุดท้าย",
+     "english": "the last straw",
+     "note": "Lit. \"the last strand of straw\".",
+     "words": [
+      "ฟาง",
+      "เส้น",
+      "สุดท้าย"
+     ]
+    },
+    {
+     "thai": "ยอดภูเขาน้ำแข็ง",
+     "english": "the tip of the iceberg",
+     "note": "Lit. \"the top of the ice mountain\".",
+     "words": [
+      "ยอด",
+      "ภูเขา",
+      "น้ำแข็ง"
+     ]
+    },
+    {
+     "thai": "โหนกระแส",
+     "english": "to jump on the bandwagon",
+     "note": "Lit. \"swing on the current\".",
+     "words": [
+      "โหน",
+      "กระแส"
+     ]
+    },
+    {
+     "thai": "กลับไปนับหนึ่งใหม่",
+     "english": "back to square one",
+     "note": "Lit. \"go back to counting from one\".",
+     "words": [
+      "กลับ",
+      "ไป",
+      "นับ",
+      "หนึ่ง",
+      "ใหม่"
+     ]
+    },
+    {
+     "thai": "ซุกปัญหาไว้ใต้พรม",
+     "english": "to sweep it under the carpet",
+     "note": "Lit. \"tuck the problem under the rug\".",
+     "words": [
+      "ซุก",
+      "ปัญหา",
+      "ไว้",
+      "ใต้",
+      "พรม"
+     ]
+    },
+    {
+     "thai": "ปอดแหก",
+     "english": "to get cold feet, chicken out",
+     "note": "Lit. \"torn lungs\". Slang, a bit rude.",
+     "words": [
+      "ปอด",
+      "แหก"
+     ]
+    },
+    {
+     "thai": "พลิกแผ่นดินหา",
+     "english": "to leave no stone unturned",
+     "note": "Lit. \"turn the land over looking\".",
+     "words": [
+      "พลิก",
+      "แผ่นดิน",
+      "หา"
+     ]
+    },
+    {
+     "thai": "เอามือซุกหีบ",
+     "english": "to shoot yourself in the foot",
+     "note": "Lit. \"put your hand in the chest\".",
+     "words": [
+      "เอา",
+      "มือ",
+      "ซุก",
+      "หีบ"
+     ]
+    },
+    {
+     "thai": "ไม่เข้าถ้ำเสือ ย่อมไม่ได้ลูกเสือ",
+     "english": "nothing ventured, nothing gained",
+     "note": "Lit. \"go into no tiger's cave and you get no tiger cub\".",
+     "words": [
+      "ไม่",
+      "เข้า",
+      "ถ้ำ",
+      "เสือ",
+      "ย่อม",
+      "ไม่",
+      "ได้",
+      "ลูก",
+      "เสือ"
+     ]
+    },
+    {
+     "thai": "สิบเบี้ยใกล้มือ",
+     "english": "a bird in the hand is worth two in the bush",
+     "note": "Lit. \"ten cowries near the hand\".",
+     "words": [
+      "สิบ",
+      "เบี้ย",
+      "ใกล้",
+      "มือ"
+     ]
+    },
+    {
+     "thai": "ต้องข้ามศพฉันไปก่อน",
+     "english": "over my dead body",
+     "note": "Lit. \"you'll have to step over my corpse first\".",
+     "words": [
+      "ต้อง",
+      "ข้าม",
+      "ศพ",
+      "ฉัน",
+      "ไป",
+      "ก่อน"
+     ]
+    },
+    {
+     "thai": "ครั่นเนื้อครั่นตัว",
+     "english": "under the weather",
+     "note": "Feverish and achy, as a cold comes on.",
+     "words": [
+      "ครั่น",
+      "เนื้อ",
+      "ครั่น",
+      "ตัว"
+     ]
+    },
+    {
+     "thai": "ฝนตกไม่ลืมหูลืมตา",
+     "english": "raining cats and dogs",
+     "note": "Lit. \"raining so you can't open your ears or eyes\". ลืมตา = to open your eyes.",
+     "words": [
+      "ฝน",
+      "ตก",
+      "ไม่",
+      "ลืม",
+      "หู",
+      "ลืม",
+      "ตา"
+     ]
+    },
+    {
+     "thai": "จากร้ายกลายเป็นดี",
+     "english": "a blessing in disguise",
+     "note": "Lit. \"from bad, turned good\".",
+     "words": [
+      "จาก",
+      "ร้าย",
+      "กลาย",
+      "เป็น",
+      "ดี"
+     ]
+    }
+   ],
+   "category": "Culture & Values",
+   "group": "Language & Literature"
+  },
+  {
+   "id": "cul-idioms-luck-money",
+   "name": "Idioms & Proverbs: Luck, Money & Joy",
+   "description": "English gives the meaning (an English idiom where there's a match); the note gives the literal image.",
+   "cards": [
+    {
+     "thai": "ง่ายเหมือนปอกกล้วยเข้าปาก",
+     "english": "a piece of cake",
+     "note": "Lit. \"as easy as peeling a banana into your mouth\".",
+     "words": [
+      "ง่าย",
+      "เหมือน",
+      "ปอก",
+      "กล้วย",
+      "เข้า",
+      "ปาก"
+     ]
+    },
+    {
+     "thai": "แพงหูฉี่",
+     "english": "to cost an arm and a leg",
+     "note": "หูฉี่ is only used in this phrase: outrageously.",
+     "words": [
+      "แพง",
+      "หูฉี่"
+     ]
+    },
+    {
+     "thai": "ของฟรีไม่มีในโลก",
+     "english": "there's no such thing as a free lunch",
+     "note": "Lit. \"there's nothing free in the world\".",
+     "words": [
+      "ของ",
+      "ฟรี",
+      "ไม่",
+      "มี",
+      "ใน",
+      "โลก"
+     ]
+    },
+    {
+     "thai": "เสียน้อยเสียยาก เสียมากเสียง่าย",
+     "english": "penny wise, pound foolish",
+     "note": "Lit. \"loath to lose a little, quick to lose a lot\".",
+     "words": [
+      "เสีย",
+      "น้อย",
+      "เสีย",
+      "ยาก",
+      "เสีย",
+      "มาก",
+      "เสีย",
+      "ง่าย"
+     ]
+    },
+    {
+     "thai": "โดนฟันหัวแบะ",
+     "english": "to pay through the nose, get ripped off",
+     "note": "Lit. \"get your head split open\". Slang.",
+     "words": [
+      "โดน",
+      "ฟัน::to slash, hack (with a blade or elbow)",
+      "หัว",
+      "แบะ"
+     ]
+    },
+    {
+     "thai": "จากดินสู่ดาว",
+     "english": "from rags to riches",
+     "note": "Lit. \"from the earth to the stars\".",
+     "words": [
+      "จาก",
+      "ดิน",
+      "สู่",
+      "ดาว"
+     ]
+    },
+    {
+     "thai": "ส้มหล่น",
+     "english": "a windfall",
+     "note": "Lit. \"the orange drops\".",
+     "words": [
+      "ส้ม",
+      "หล่น"
+     ]
+    },
+    {
+     "thai": "โอกาสทอง",
+     "english": "a golden opportunity",
+     "note": "Lit. \"a golden chance\".",
+     "words": [
+      "โอกาส",
+      "ทอง"
+     ]
+    },
+    {
+     "thai": "คาบช้อนเงินช้อนทองมาเกิด",
+     "english": "born with a silver spoon in your mouth",
+     "note": "Lit. \"born with a silver spoon and a gold spoon in your mouth\".",
+     "words": [
+      "คาบ",
+      "ช้อน",
+      "เงิน",
+      "ช้อน",
+      "ทอง",
+      "มา",
+      "เกิด"
+     ]
+    },
+    {
+     "thai": "ขายดีเป็นเทน้ำเทท่า",
+     "english": "selling like hot cakes",
+     "note": "Lit. \"selling like water pouring out\".",
+     "words": [
+      "ขาย",
+      "ดี",
+      "เป็น",
+      "เทน้ำเทท่า"
+     ]
+    },
+    {
+     "thai": "ใช้เงินเป็นเบี้ย",
+     "english": "to spend money like water",
+     "note": "Lit. \"spend money like cowrie shells\".",
+     "words": [
+      "ใช้",
+      "เงิน",
+      "เป็น",
+      "เบี้ย"
+     ]
+    },
+    {
+     "thai": "ดีใจจนเนื้อเต้น",
+     "english": "over the moon",
+     "note": "Lit. \"so happy your flesh jumps\".",
+     "words": [
+      "ดีใจ",
+      "จน",
+      "เนื้อ",
+      "เต้น"
+     ]
+    },
+    {
+     "thai": "ดีใจเหมือนกระดี่ได้น้ำ",
+     "english": "over the moon (a bit too excited)",
+     "note": "Lit. \"happy as a gourami put back in water\".",
+     "words": [
+      "ดีใจ",
+      "เหมือน",
+      "กระดี่",
+      "ได้",
+      "น้ำ"
+     ]
+    },
+    {
+     "thai": "ไม่ใช่แนวฉัน",
+     "english": "not my cup of tea",
+     "note": "Lit. \"not my style\". Casual.",
+     "words": [
+      "ไม่ใช่",
+      "แนว",
+      "ฉัน"
+     ]
+    }
+   ],
+   "category": "Culture & Values",
+   "group": "Language & Literature"
+  },
+  {
+   "id": "cul-idioms-said-plainly",
+   "name": "Idioms & Proverbs: English Idioms, Plain Thai",
+   "description": "English idioms Thai has no saying for: the plain way to say them, and sayings that only look like a match. English gives what the Thai means; the note names the idiom.",
+   "cards": [
+    {
+     "thai": "ชวนคุยให้หายเกร็ง",
+     "english": "to chat with someone until they relax",
+     "note": "For \"break the ice\": Thai has no saying for it.",
+     "words": [
+      "ชวน",
+      "คุย",
+      "ให้",
+      "หาย",
+      "เกร็ง"
+     ]
+    },
+    {
+     "thai": "ละลายพฤติกรรม",
+     "english": "icebreaker games (at a camp or a training course)",
+     "note": "Lit. \"melt behaviour\". Not for two people getting talking.",
+     "words": [
+      "ละลาย",
+      "พฤติกรรม"
+     ]
+    },
+    {
+     "thai": "ตาคุณแล้ว",
+     "english": "it's your turn, your move",
+     "note": "For \"the ball is in your court\": Thai has no saying for it.",
+     "words": [
+      "ตา::eye / grandpa (mother's side) / turn",
+      "คุณ",
+      "แล้ว"
+     ]
+    },
+    {
+     "thai": "การกระทำสำคัญกว่าคำพูด",
+     "english": "what you do matters more than what you say",
+     "note": "For \"actions speak louder than words\": Thai has no saying for it.",
+     "words": [
+      "การกระทำ",
+      "สำคัญ",
+      "กว่า",
+      "คำพูด"
+     ]
+    },
+    {
+     "thai": "ทำให้ดู อยู่ให้เห็น",
+     "english": "lead by example",
+     "note": "Lit. \"do it for them to see, live it for them to witness\". A motto, not quite \"actions speak louder than words\".",
+     "words": [
+      "ทำ",
+      "ให้",
+      "ดู",
+      "อยู่",
+      "ให้",
+      "เห็น"
+     ]
+    },
+    {
+     "thai": "รู้มากยากนาน",
+     "english": "the more you know, the more trouble you're in",
+     "note": "Lit. \"know much, long trouble\". Near \"curiosity killed the cat\", but about knowing, not prying.",
+     "words": [
+      "รู้",
+      "มาก",
+      "ยาก",
+      "นาน"
+     ]
+    },
+    {
+     "thai": "ฝึกบ่อย ๆ ก็เก่งเอง",
+     "english": "practise often and you'll get good",
+     "note": "For \"practice makes perfect\": Thai has no saying for it.",
+     "words": [
+      "ฝึก",
+      "บ่อย ๆ",
+      "ก็",
+      "เก่ง",
+      "เอง"
+     ]
+    },
+    {
+     "thai": "ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น",
+     "english": "where there's effort, there's success",
+     "note": "A modern motto, near \"where there's a will, there's a way\".",
+     "words": [
+      "ความพยายาม",
+      "อยู่",
+      "ที่ไหน",
+      "ความสำเร็จ",
+      "อยู่",
+      "ที่นั่น"
+     ]
+    },
+    {
+     "thai": "มีเงินนับเป็นน้อง มีทองนับเป็นพี่",
+     "english": "have money and people treat you as family",
+     "note": "Lit. \"have money, you're counted a younger sibling; have gold, an elder\". Not quite \"money talks\", which Thai has no saying for.",
+     "words": [
+      "มี",
+      "เงิน",
+      "นับ",
+      "เป็น",
+      "น้อง",
+      "มี",
+      "ทอง",
+      "นับ",
+      "เป็น",
+      "พี่"
+     ]
+    },
+    {
+     "thai": "เวลาผ่านไปไวเหมือนโกหก",
+     "english": "time went by unbelievably fast",
+     "note": "For \"time flies\". Lit. \"time went by as fast as a lie\".",
+     "words": [
+      "เวลา",
+      "ผ่าน",
+      "ไป",
+      "ไว",
+      "เหมือน",
+      "โกหก"
+     ]
+    },
+    {
+     "thai": "ธุระไม่ใช่",
+     "english": "not my business (so I keep out of it)",
+     "note": "Said of yourself, not to tell someone off.",
+     "words": [
+      "ธุระ",
+      "ไม่ใช่"
+     ]
+    },
+    {
+     "thai": "ใจเร็วด่วนได้",
+     "english": "rash, wanting results at once",
+     "note": "Lit. \"quick heart, hasty gain\". It describes a person; not quite \"haste makes waste\".",
+     "words": [
+      "ใจ",
+      "เร็ว",
+      "ด่วน",
+      "ได้"
+     ]
+    },
+    {
+     "thai": "ทำลวก ๆ",
+     "english": "to do a slapdash job",
+     "note": "For \"cut corners\".",
+     "words": [
+      "ทำ",
+      "ลวก ๆ"
+     ]
+    },
+    {
+     "thai": "ลัดขั้นตอน",
+     "english": "to skip steps",
+     "note": "For \"cut corners\". Lit. \"take a short cut through the steps\".",
+     "words": [
+      "ลัด",
+      "ขั้นตอน"
+     ]
+    },
+    {
+     "thai": "ทำแบบขอไปที",
+     "english": "to do just enough to get it over with",
+     "note": "Near \"cut corners\".",
+     "words": [
+      "ทำ",
+      "แบบ",
+      "ขอไปที"
+     ]
+    },
+    {
+     "thai": "เหมือนฟ้าผ่า",
+     "english": "a terrible shock",
+     "note": "Lit. \"like lightning striking\". For \"a bolt from the blue\".",
+     "words": [
+      "เหมือน",
+      "ฟ้าผ่า"
+     ]
+    },
+    {
+     "thai": "ไม่ทันตั้งตัว",
+     "english": "caught off guard",
+     "note": "Lit. \"no time to brace yourself\". For \"out of the blue\".",
+     "words": [
+      "ไม่",
+      "ทัน",
+      "ตั้งตัว"
+     ]
+    },
+    {
+     "thai": "เลิกแล้วต่อกัน",
+     "english": "let's call it quits, it's over and done with",
+     "note": "For \"let bygones be bygones\".",
+     "words": [
+      "เลิก",
+      "แล้ว",
+      "ต่อ",
+      "กัน"
+     ]
+    },
+    {
+     "thai": "อโหสิกรรม",
+     "english": "to forgive, let a wrong go",
+     "note": "Buddhist and formal: to let the karma between you go.",
+     "words": [
+      "อโหสิ",
+      "กรรม"
+     ]
+    },
+    {
+     "thai": "ข้างนอกสุกใส ข้างในเป็นโพรง",
+     "english": "fine outside, hollow inside",
+     "note": "Something that looks good and isn't: the reverse of \"don't judge a book by its cover\".",
+     "words": [
+      "ข้าง",
+      "นอก",
+      "สุกใส",
+      "ข้าง",
+      "ใน",
+      "เป็น",
+      "โพรง"
+     ]
+    }
+   ],
+   "category": "Culture & Values",
+   "group": "Language & Literature"
+  }
+ ],
+ "new_words": {
+  "ทวน::against (the wind, the current)": [
+   "thuan",
+   "against (the wind, the current)"
+  ],
+  "ช่อง::gap, opening": [
+   "chɔ̂ng",
+   "gap, opening"
+  ],
+  "เผง": [
+   "phěng",
+   "exactly (in one set phrase)"
+  ],
+  "อ้อมค้อม": [
+   "ɔ̂ɔm-khɔ́ɔm",
+   "roundabout, indirect"
+  ],
+  "อิเหนา": [
+   "ì-nǎo",
+   "Inao (hero of a Thai epic)"
+  ],
+  "เชื้อไฟ": [
+   "chʉ́a-fai",
+   "kindling, fuel"
+  ],
+  "แหย่": [
+   "yɛ̀ɛ",
+   "to poke, provoke"
+  ],
+  "เสี้ยน": [
+   "sîan",
+   "splinter"
+  ],
+  "ชอบมาพากล": [
+   "chɔ̂ɔp-maa-phaa-gon",
+   "proper, above board (in one set phrase)"
+  ],
+  "ซีน": [
+   "siin",
+   "scene (in a film)"
+  ],
+  "ข้น": [
+   "khôn",
+   "thick (of a liquid)"
+  ],
+  "ปำ": [
+   "pam",
+   "head down (in one set phrase)"
+  ],
+  "แคม": [
+   "khɛɛm",
+   "side of a boat, gunwale"
+  ],
+  "กั๊ก": [
+   "gák",
+   "to hedge, hold back (from the game po)"
+  ],
+  "เส้นด้าย": [
+   "sên-dâai",
+   "thread"
+  ],
+  "ยาแดง": [
+   "yaa-dɛɛng",
+   "red antiseptic (mercurochrome)"
+  ],
+  "วิมาน": [
+   "wí-maan",
+   "heavenly palace"
+  ],
+  "โหน": [
+   "hǒon",
+   "to swing on, hang from"
+  ],
+  "แหก": [
+   "hɛ̀ɛk",
+   "to tear open, split"
+  ],
+  "ครั่น": [
+   "khrân",
+   "to have a feverish chill"
+  ],
+  "หูฉี่": [
+   "hǔu-chìi",
+   "outrageously (in one set phrase)"
+  ],
+  "แบะ": [
+   "bɛ̀",
+   "split open, gaping"
+  ],
+  "เทน้ำเทท่า": [
+   "thee-náam-thee-thâa",
+   "in floods, pouring out"
+  ],
+  "กระดี่": [
+   "grà-dìi",
+   "gourami (a small fish)"
+  ],
+  "การกระทำ": [
+   "gaan-grà-tham",
+   "action, deed"
+  ],
+  "ลวก ๆ": [
+   "lûak lûak",
+   "slapdash, rushed"
+  ],
+  "ขอไปที": [
+   "khɔ̌ɔ-pai-thii",
+   "perfunctory, just to get it over with"
+  ],
+  "อโหสิ": [
+   "à-hǒo-sì",
+   "forgiveness (Buddhist)"
+  ],
+  "สุกใส": [
+   "sùk-sǎi",
+   "bright, gleaming"
+  ]
+ },
+ "senses": {
+  "ถูก": "correct / cheap / (passive) get …ed",
+  "กา": "crow / kettle",
+  "เป็น": "to be (identity / role)",
+  "รัง": "nest",
+  "แถว": "row",
+  "ตา": "eye",
+  "คืน": "night / to give back",
+  "กัน": "together / each other",
+  "ต่อ": "to continue / connect / per",
+  "ฟัน": "tooth / teeth",
+  "ชั้น": "(classifier) floors, storeys, layers",
+  "เรื่อง": "story / matter / about",
+  "บาน": "to bloom",
+  "ยอด": "top / peak",
+  "ลูก": "young (of an animal)",
+  "ข้าม": "to cross",
+  "เนื้อ": "flesh, body",
+  "ตัว": "body / self / (classifier for animals)",
+  "ของ": "of, belonging to / thing",
+  "แนว": "line, row; style",
+  "ผ่าน": "to pass / through",
+  "แบบ": "kind / style / like…",
+  "กรรม": "karma",
+  "ข้าง": "side / beside / next to",
+  "สาว": "to pull in, hand over hand",
+  "ทวน": "against (the wind, the current)",
+  "ช่อง": "gap, opening"
+ },
+ "word_topics": [
+  {
+   "id": "idiom-words-english-idioms",
+   "name": "Idioms & Proverbs: Words in English Idioms",
+   "description": "The words the English-idiom sayings are built from."
+  },
+  {
+   "id": "idiom-words-english-idioms-2",
+   "name": "Idioms & Proverbs: Words in English Idioms 2",
+   "description": "The words the English-idiom sayings are built from."
+  },
+  {
+   "id": "idiom-words-english-idioms-3",
+   "name": "Idioms & Proverbs: Words in English Idioms 3",
+   "description": "The words the English-idiom sayings are built from."
+  }
+ ]
+}

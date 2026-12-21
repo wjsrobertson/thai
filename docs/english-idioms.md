@@ -4,7 +4,11 @@ Researched 2026-12-21, at the user's request: "find the top 50 (or more - 100 if
 and research Thai equivalents". About 120 common English idioms. The Thai was drafted, then each saying
 not already in the app was checked on the web by three agents, mostly against the Royal Institute
 dictionary (as Longdo shows it), Thai Wiktionary, trueplookpanya and gotoknow. The usual wording is given
-where it differed from the draft. Nothing here is a card yet; this is a list to add from.
+where it differed from the draft. Sections 2 and 3 became cards the same day (the user's call), in five
+topics under Culture & Values → Language & Literature: Talk, Secrets & Stirring; People, Love & Loyalty;
+Effort, Risk & Trouble; Luck, Money & Joy; and English Idioms, Plain Thai (section 3, whose English gives
+what the Thai means). Left out as cards already: ม่องเท่ง, เสียหน้า, ปลาข้องเดียวกัน, ไม่ใช่เรื่องของคุณ, นานๆ ที,
+แล้วแต่คุณ; อำ is in อย่ามาอำ "you're pulling my leg".
 
 **Match:** *exact* = same meaning and use; *close* = nearly, see the note; *loose* = related only.
 **RID** = in the Royal Institute dictionary.
@@ -59,7 +63,7 @@ where it differed from the draft. Nothing here is a card yet; this is a list to 
 | narrow-minded (frog in a well) | กบในกะลา | narrow-minded |
 | all talk and no action | ดีแต่พูด, เก่งแต่ปาก | same (added 2026-12-21) |
 
-## 2. A good Thai equivalent, not in the app yet
+## 2. A good Thai equivalent (cards since 2026-12-21)
 
 | English | Thai | Thai meaning (literal image) | Match | Register / note |
 |---|---|---|---|---|

@@ -96,7 +96,8 @@ def main():
             words = [resolve(w, where) for w in s['words']]
             if None in words:
                 continue
-            if ''.join(w['thai'] for w in words) != s['thai'].replace(' ', ''):
+            # Spaces aside on both sides: a word can hold one (บ่อย ๆ, 2026-12-21).
+            if ''.join(w['thai'] for w in words).replace(' ', '') != s['thai'].replace(' ', ''):
                 problems.append(f"{where}: words spell {''.join(w['thai'] for w in words)}")
                 continue
             card = {'thai': s['thai'], 'translit': ' '.join(w['translit'] for w in words), 'english': s['english']}
