@@ -11931,19 +11931,10 @@ function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   const actions = popEl('div', 'story-actions');
   els.readingRead.hidden = false;
   actions.append(els.readingRead, storySaveButton(d));
-  // Listen and Build on just this story (2026-12-01), under Read: practiseStory.
-  const practise = popEl('div', 'story-practise');
-  for (const [kind, label, icon] of [['listen', 'Listen', STORY_ICONS.listen], ['build', 'Build', STORY_ICONS.build]]) {
-    if (!practiceLines(kind, d).length) continue;
-    const b = popEl('button', 'ghost story-practise-btn');
-    b.type = 'button';
-    b.title = kind === 'listen' ? 'Hear each line and show you understood it' : 'Put each line back together';
-    b.append(lineIcon('page-icon', '0 0 24 24', icon), label);
-    b.addEventListener('click', () => practiseStory(kind, d));
-    practise.append(b);
-  }
+  // No Listen and Build buttons here (2026-12-21, the user's call: "user can navigate fine with submenu"; they were
+  // under Read from 2026-12-01). Read | Listen | Build over the page does it; Home's Try next still opens one story's.
   els.reader.hidden = false;
-  els.wordModalBody.replaceChildren(...(d.description ? [popEl('p', 'story-desc', d.description)] : []), actions, ...(practise.children.length ? [practise] : []), els.reader);
+  els.wordModalBody.replaceChildren(...(d.description ? [popEl('p', 'story-desc', d.description)] : []), actions, els.reader);
   els.wordModal.classList.add('story');
   showWordModal();
   els.wordModalBody.scrollTop = 0;
@@ -12300,8 +12291,8 @@ function beginStory(run) {
   if (d) beginLine(run);
 }
 
-// A story opened from its dialog's Listen or Build: the run is the page's stories with it current, or
-// just it when it isn't one of them.
+// One story's Listen or Build (Home's Try next; till 2026-12-21 the story dialog's buttons too): the run is the
+// page's stories with it current, or just it when it isn't one of them.
 function practiseStory(kind, d) {
   hideWordPop();
   setPreferences({ storyPage: kind });

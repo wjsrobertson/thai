@@ -4530,10 +4530,6 @@ html.dialog-kb .modal.confirm-modal {
 .sp-end-th { font-size: calc(18px * var(--fs, 1)); }
 .sp-end-en { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
 .sp-end-note { margin: 6px 0 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
-/* The story dialog's Listen and Build, under Read, sharing a row. */
-.story-practise { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -2px 0 12px; }
-.story-practise-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin: 0; }
-.story-practise-btn .page-icon { width: 18px; height: 18px; }
 
 /* ---------- E-ink (2026-12-03, the user's request; the plan is docs/eink-theme.md) ----------
    The theme's colours are on :root[data-theme="eink"] at the top. Every rule here is scoped to it,

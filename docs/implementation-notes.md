@@ -4426,7 +4426,8 @@ possible version of it?" A mock-up (an Artifact), then: "love it, please impleme
   heard, M built this week". Try next suggests **Listen to "…"** for a story read and not yet heard
   (58; 25 less once you've listened today).
 - **The story dialog** has Listen and Build under Read (`.story-practise`), for just that story
-  (practiseStory): the dialog closes and the page opens on it.
+  (practiseStory): the dialog closes and the page opens on it. (Removed 2026-12-21: see "The story dialog: no Listen
+  and Build buttons".)
 - **Keys:** 1–4 answer, P plays, Enter goes on (Next line, Check, Next story).
 - **Tightened (the same day, the user's screenshot: an answered card ran under the tab bar, "is it
   possible to make it a bit more compact or rejig so that it doesn't go below the fold"):** answered,
@@ -13965,3 +13966,13 @@ is left silent"), over เบอร์, กอล์ฟ, ฟิล์ม. The us
 - Now: "A last r isn’t said. It’s written, with ◌์ over it…" over เบอร์, เบียร์, กีตาร์ (all cards; `ALPHA_WORDS` has
   beer and guitar now), then "Of two consonants at the end, one is left silent, under ◌์ too." over กอล์ฟ, ฟิล์ม.
 - Checked headless at 390x844: the two sentences, each over its chips, a new chip playing its clip, nothing wide.
+
+## The story dialog: no Listen and Build buttons (2026-12-21)
+
+The user, of the story dialog's Listen and Build under Read: "remove listen and build button - user can navigate fine
+with submenu" (Read | Listen | Build over the page).
+
+- Gone from `showStoryPop`, with `.story-practise` in styles.css. The dialog is its description, Read and the
+  bookmark, the Show toggles, the lines.
+- `practiseStory` stays: Home's Try next (Listen to "…", Build it, again after missed lines) opens one story's run.
+- Checked headless at 390x844: a story's dialog has no such buttons, and the toggles follow Read.
