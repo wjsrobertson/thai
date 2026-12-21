@@ -14215,3 +14215,15 @@ not grandfather; ตา "turn" in ดูตาม้าตาเรือ and �
 spelling check now ignores spaces on both sides, as a word can hold one (บ่อย ๆ). The spec is
 tools/specs/idioms-2026-12-21-english.json. audit (0 errors), backup_check, stories check, spelling,
 grammar_check; 295 clips recorded.
+
+## Idioms topics hold only sayings (2026-12-22)
+
+The user asked whether the five new topics were all idioms; they weren't, so (the user's call) section 3's
+topic is renamed "Phrases: English Idioms in Plain Thai" (cul-idioms-said-plainly), and 16 cards that are
+everyday words or slang, not sayings, moved from the four idiom topics to a new one, "Phrases: English Idioms
+in Everyday Thai & Slang" (cul-idioms-said-everyday): พูดอ้อมค้อม, พูดถึงก็มาพอดี, หักหลัง, คืนดีกัน, ซ้ำเติม,
+เหนือชั้น, กลับไปนับหนึ่งใหม่, ครั่นเนื้อครั่นตัว, จากร้ายกลายเป็นดี, and the slang อย่ามาอำ, ขโมยซีน, แทงกั๊ก,
+ใช้เส้น, ปอดแหก, โดนฟันหัวแบะ, ไม่ใช่แนวฉัน (each with `"tag": "Slang"`, so the Dictionary marks it). Calques
+now common in Thai (ยอดภูเขาน้ำแข็ง, โอกาสทอง …) stayed as sayings. Both Phrases topics left IDIOM_TOPICS
+(tools/topic_kinds.py). No card's Thai or English changed, so no keys moved. Checked headless: both topics
+load, the slang cards carry their tag.

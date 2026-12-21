@@ -89203,10 +89203,7 @@
         { "thai": "แทงใจดำ", "translit": "thɛɛng jai dam", "english": "to hit a nerve", "note": "Lit. \"stab the black heart\": to say what someone privately feels, and it stings.", "words": ["แทง::to stab", "ใจ::heart / mind", "ดำ::black"] },
         { "thai": "ความแตก", "translit": "khwaam tɛ̀ɛk", "english": "the secret's out, the cat's out of the bag", "note": "Lit. \"the matter breaks\".", "words": ["ความ::a matter, an affair", "แตก::to break / smash"] },
         { "thai": "หลุดปาก", "translit": "lùt pàak", "english": "to let it slip, spill the beans", "note": "Lit. \"slip from the mouth\".", "words": ["หลุด::to come loose, slip off; to drop (a call)", "ปาก::mouth"] },
-        { "thai": "พูดอ้อมค้อม", "translit": "phûut ɔ̂ɔm-khɔ́ɔm", "english": "to beat around the bush", "note": "Lit. \"talk the long way round\".", "words": ["พูด::to speak / say", "อ้อมค้อม::roundabout, indirect"] },
         { "thai": "ตายยาก", "translit": "taai yâak", "english": "speak of the devil", "note": "Lit. \"hard to kill\": said, as a joke, when the person you were talking about turns up.", "words": ["ตาย::to die / dead", "ยาก::difficult"] },
-        { "thai": "พูดถึงก็มาพอดี", "translit": "phûut thʉ̌ng gɔ̂ maa phɔɔ-dii", "english": "talk of them and they turn up", "note": "The plain way to say \"speak of the devil\".", "words": ["พูด::to speak / say", "ถึง::to / until / reaching", "ก็::then / also / well…", "มา::to come", "พอดี::just right / fits perfectly"] },
-        { "thai": "อย่ามาอำ", "translit": "yàa maa am", "english": "you're pulling my leg", "note": "Lit. \"don't come kidding me\".", "words": ["อย่า::don't", "มา::to come", "อำ::am — short a plus m"] },
         { "thai": "ทำหูทวนลม", "translit": "tham hǔu thuan lom", "english": "to turn a deaf ear", "note": "Lit. \"make your ears go against the wind\".", "words": ["ทำ::to do / to make", "หู::ear", "ทวน::against (the wind, the current)", "ลม::wind"] },
         { "thai": "เข้าหูซ้ายทะลุหูขวา", "translit": "khâo hǔu sáai thá-lú hǔu khwǎa", "english": "in one ear and out the other", "note": "Lit. \"in the left ear, out through the right\".", "words": ["เข้า::to enter / go in", "หู::ear", "ซ้าย::left", "ทะลุ::to go through, pierce", "หู::ear", "ขวา::right"] },
         { "thai": "ฟังหูไว้หู", "translit": "fang hǔu wái hǔu", "english": "to take it with a pinch of salt", "note": "Lit. \"listen with one ear, keep the other ear back\".", "words": ["ฟัง::to listen", "หู::ear", "ไว้::(keep / for later)", "หู::ear"] },
@@ -89221,8 +89218,7 @@
         { "thai": "อย่าแกว่งเท้าหาเสี้ยน", "translit": "yàa gwɛ̀ng tháao hǎa sîan", "english": "let sleeping dogs lie, don't go looking for trouble", "note": "Lit. \"don't swing your foot looking for a splinter\".", "words": ["อย่า::don't", "แกว่ง::to swing, sway", "เท้า::foot", "หา::to look for", "เสี้ยน::splinter"] },
         { "thai": "โยนกลอง", "translit": "yoon glɔɔng", "english": "to pass the buck", "note": "Lit. \"toss the drum\".", "words": ["โยน::to throw", "กลอง::drum"] },
         { "thai": "แพะรับบาป", "translit": "phɛ́ ráp bàap", "english": "a scapegoat", "note": "Lit. \"the goat that takes the sin\".", "words": ["แพะ::goat", "รับ::to receive / pick up / accept", "บาป::sin / bad karma"] },
-        { "thai": "ไม่ชอบมาพากล", "translit": "mâi chɔ̂ɔp-maa-phaa-gon", "english": "fishy, something's not right", "note": "An old set phrase: suspicious, not above board.", "words": ["ไม่::not / no", "ชอบมาพากล::proper, above board (in one set phrase)"] },
-        { "thai": "ขโมยซีน", "translit": "khà-mooi siin", "english": "to steal the show", "note": "Lit. \"steal the scene\".", "words": ["ขโมย::to steal / thief", "ซีน::scene (in a film)"] }
+        { "thai": "ไม่ชอบมาพากล", "translit": "mâi chɔ̂ɔp-maa-phaa-gon", "english": "fishy, something's not right", "note": "An old set phrase: suspicious, not above board.", "words": ["ไม่::not / no", "ชอบมาพากล::proper, above board (in one set phrase)"] }
       ]
     },
     {
@@ -89236,24 +89232,18 @@
         { "thai": "มากหมอมากความ", "translit": "mâak mɔ̌ɔ mâak khwaam", "english": "too many cooks spoil the broth", "note": "Lit. \"many doctors, many opinions\".", "words": ["มาก::very / a lot", "หมอ::doctor", "มาก::very / a lot", "ความ::a matter, an affair"] },
         { "thai": "สองหัวดีกว่าหัวเดียว", "translit": "sɔ̌ɔng hǔa dii gwàa hǔa diao", "english": "two heads are better than one", "note": "Lit. \"two heads are better than one head\".", "words": ["สอง::2 — two", "หัว::head", "ดี::good", "กว่า::more … than (comparative)", "หัว::head", "เดียว::single / alone / one"] },
         { "thai": "เชื้อไม่ทิ้งแถว", "translit": "chʉ́a mâi thíng thɛ̌ɛo", "english": "like father, like son", "note": "Lit. \"the stock doesn't leave the line\".", "words": ["เชื้อ::germ, infection; fuel; strain", "ไม่::not / no", "ทิ้ง::to throw away / leave behind", "แถว::row"] },
-        { "thai": "หักหลัง", "translit": "hàk lǎng", "english": "to stab someone in the back, betray", "note": "Lit. \"break the back\".", "words": ["หัก::to break (snap)", "หลัง::back"] },
         { "thai": "ร่วมทุกข์ร่วมสุข", "translit": "rûam thúk rûam sùk", "english": "through thick and thin", "note": "Lit. \"share sorrow, share joy\".", "words": ["ร่วม::to join / co-", "ทุกข์::suffering; unhappy", "ร่วม::to join / co-", "สุข::happiness"] },
         { "thai": "เลือดข้นกว่าน้ำ", "translit": "lʉ̂at khôn gwàa náam", "english": "blood is thicker than water", "note": "Lit. \"blood is thicker than water\".", "words": ["เลือด::blood", "ข้น::thick (of a liquid)", "กว่า::more … than (comparative)", "น้ำ::water"] },
         { "thai": "ไกลตาไกลใจ", "translit": "glai taa glai jai", "english": "out of sight, out of mind", "note": "Lit. \"far from the eye, far from the heart\".", "words": ["ไกล::far (from)", "ตา::eye", "ไกล::far (from)", "ใจ::heart / mind"] },
         { "thai": "ความรักทำให้คนตาบอด", "translit": "khwaam-rák tham-hâi khon taa-bɔ̀ɔt", "english": "love is blind", "note": "Lit. \"love makes people blind\".", "words": ["ความรัก::love", "ทำให้::to make / cause", "คน::person / people", "ตาบอด::blind (neutral)"] },
         { "thai": "หลงรักหัวปักหัวปำ", "translit": "lǒng-rák hǔa pàk hǔa pam", "english": "head over heels in love", "note": "Lit. \"in love head first, head down\".", "words": ["หลงรัก::to fall in love", "หัว::head", "ปัก::to stick (into the ground); to embroider", "หัว::head", "ปำ::head down (in one set phrase)"] },
-        { "thai": "คืนดีกัน", "translit": "khʉʉn dii gan", "english": "to make up, bury the hatchet", "note": "Lit. \"go back to good with each other\".", "words": ["คืน::night / to give back", "ดี::good", "กัน::together / each other"] },
         { "thai": "เกลือจิ้มเกลือ", "translit": "glʉa jîm glʉa", "english": "tit for tat, to meet your match", "note": "Lit. \"salt dipped in salt\".", "words": ["เกลือ::salt", "จิ้ม::to dip", "เกลือ::salt"] },
         { "thai": "ตาต่อตา ฟันต่อฟัน", "translit": "taa tɔ̀ɔ taa fan tɔ̀ɔ fan", "english": "an eye for an eye", "note": "Lit. \"an eye for an eye, a tooth for a tooth\".", "words": ["ตา::eye", "ต่อ::to continue / connect / per", "ตา::eye", "ฟัน::tooth / teeth", "ต่อ::to continue / connect / per", "ฟัน::tooth / teeth"] },
         { "thai": "เลียแข้งเลียขา", "translit": "lia khɛ̂ng lia khǎa", "english": "to lick someone's boots", "note": "Lit. \"lick shins, lick legs\". Contemptuous; ประจบ is milder.", "words": ["เลีย::to lick", "แข้ง::shin", "เลีย::to lick", "ขา::leg"] },
         { "thai": "รู้อย่างเป็ด", "translit": "rúu yàang pèt", "english": "jack of all trades, master of none", "note": "Lit. \"know like a duck\": it walks, swims and flies, all badly.", "words": ["รู้::to know (information)", "อย่าง::kind / like / as", "เป็ด::duck"] },
         { "thai": "ไม้แก่ดัดยาก", "translit": "máai gɛ̀ɛ dàt yâak", "english": "you can't teach an old dog new tricks", "note": "Lit. \"old wood is hard to bend\".", "words": ["ไม้::wood", "แก่::old (people)", "ดัด::to bend into shape", "ยาก::difficult"] },
         { "thai": "เหยียบเรือสองแคม", "translit": "yìap rʉa sɔ̌ɔng khɛɛm", "english": "to keep a foot in both camps", "note": "Lit. \"stand on the sides of two boats\".", "words": ["เหยียบ::to step on / press (a pedal)", "เรือ::boat, ship", "สอง::2 — two", "แคม::side of a boat, gunwale"] },
-        { "thai": "แทงกั๊ก", "translit": "thɛɛng gák", "english": "to hedge your bets", "note": "Lit. \"bet on two sides\", from the gambling game po.", "words": ["แทง::to stab", "กั๊ก::to hedge, hold back (from the game po)"] },
-        { "thai": "ใช้เส้น", "translit": "chái sên", "english": "to pull strings", "note": "Lit. \"use your line\": your connections. A เด็กเส้น got in that way.", "words": ["ใช้::to use", "เส้น::connections"] },
         { "thai": "ผ้าขี้ริ้วห่อทอง", "translit": "phâa-khîi-ríu hɔ̀ɔ thɔɔng", "english": "don't judge a book by its cover", "note": "Lit. \"gold wrapped in a rag\": someone rich or able who doesn't look it.", "words": ["ผ้าขี้ริ้ว::cleaning rag", "ห่อ::to wrap", "ทอง::gold"] },
-        { "thai": "ซ้ำเติม", "translit": "sám təəm", "english": "to kick someone when they're down, rub it in", "note": "Lit. \"repeat and add to it\".", "words": ["ซ้ำ::again / to repeat", "เติม::to add, top up, fill in"] },
-        { "thai": "เหนือชั้น", "translit": "nʉ̌a chán", "english": "head and shoulders above", "note": "Lit. \"above the class\".", "words": ["เหนือ::north / above", "ชั้น::(classifier) floors, storeys, layers"] },
         { "thai": "ทีใครทีมัน", "translit": "thii khrai thii man", "english": "every dog has its day", "note": "Lit. \"each one gets a turn\".", "words": ["ที::once (softener) / time", "ใคร::who", "ที::once (softener) / time", "มัน::it / (rude) he, she"] },
         { "thai": "ครูพักลักจำ", "translit": "khruu phák lák jam", "english": "to learn the ropes by watching", "note": "Lit. \"remember what you steal from the teacher\": learning without being taught.", "words": ["ครู::teacher / coach", "พัก::to rest / stay", "ลัก::to steal (old-fashioned)", "จำ::to remember"] }
       ]
@@ -89277,17 +89267,13 @@
         { "thai": "ฟางเส้นสุดท้าย", "translit": "faang sên sùt-tháai", "english": "the last straw", "note": "Lit. \"the last strand of straw\".", "words": ["ฟาง::straw", "เส้น::(classifier) lines, roads, ropes, necklaces", "สุดท้าย::last / final"] },
         { "thai": "ยอดภูเขาน้ำแข็ง", "translit": "yɔ̂ɔt phuu-khǎo nám-khɛ̌ng", "english": "the tip of the iceberg", "note": "Lit. \"the top of the ice mountain\".", "words": ["ยอด::top / peak", "ภูเขา::mountain", "น้ำแข็ง::ice"] },
         { "thai": "โหนกระแส", "translit": "hǒon grà-sɛ̌ɛ", "english": "to jump on the bandwagon", "note": "Lit. \"swing on the current\".", "words": ["โหน::to swing on, hang from", "กระแส::trend, buzz"] },
-        { "thai": "กลับไปนับหนึ่งใหม่", "translit": "glàp pai náp nʉ̀ng mài", "english": "back to square one", "note": "Lit. \"go back to counting from one\".", "words": ["กลับ::to return / go back", "ไป::to go", "นับ::to count", "หนึ่ง::1 — one", "ใหม่::new / again"] },
         { "thai": "ซุกปัญหาไว้ใต้พรม", "translit": "súk pan-hǎa wái tâi phrom", "english": "to sweep it under the carpet", "note": "Lit. \"tuck the problem under the rug\".", "words": ["ซุก::to tuck away, hide", "ปัญหา::problem", "ไว้::(keep / for later)", "ใต้::under / beneath", "พรม::rug / carpet"] },
-        { "thai": "ปอดแหก", "translit": "pɔ̀ɔt hɛ̀ɛk", "english": "to get cold feet, chicken out", "note": "Lit. \"torn lungs\". Slang, a bit rude.", "words": ["ปอด::lungs", "แหก::to tear open, split"] },
         { "thai": "พลิกแผ่นดินหา", "translit": "phlík phɛ̀n-din hǎa", "english": "to leave no stone unturned", "note": "Lit. \"turn the land over looking\".", "words": ["พลิก::to flip, turn over", "แผ่นดิน::land, the realm; a reign", "หา::to look for"] },
         { "thai": "เอามือซุกหีบ", "translit": "ao mʉʉ súk hìip", "english": "to shoot yourself in the foot", "note": "Lit. \"put your hand in the chest\".", "words": ["เอา::to take / want (a thing)", "มือ::hand", "ซุก::to tuck away, hide", "หีบ::chest / trunk"] },
         { "thai": "ไม่เข้าถ้ำเสือ ย่อมไม่ได้ลูกเสือ", "translit": "mâi khâo thâm sʉ̌a yɔ̂m mâi dâai lûuk sʉ̌a", "english": "nothing ventured, nothing gained", "note": "Lit. \"go into no tiger's cave and you get no tiger cub\".", "words": ["ไม่::not / no", "เข้า::to enter / go in", "ถ้ำ::cave", "เสือ::tiger", "ย่อม::naturally, bound to", "ไม่::not / no", "ได้::can / get / did", "ลูก::young (of an animal)", "เสือ::tiger"] },
         { "thai": "สิบเบี้ยใกล้มือ", "translit": "sìp bîa glâi mʉʉ", "english": "a bird in the hand is worth two in the bush", "note": "Lit. \"ten cowries near the hand\".", "words": ["สิบ::10 — ten", "เบี้ย::cowrie shell (old money)", "ใกล้::near", "มือ::hand"] },
         { "thai": "ต้องข้ามศพฉันไปก่อน", "translit": "tɔ̂ng khâam sòp chǎn pai gɔ̀ɔn", "english": "over my dead body", "note": "Lit. \"you'll have to step over my corpse first\".", "words": ["ต้อง::must / have to", "ข้าม::to cross", "ศพ::corpse / dead body", "ฉัน::I / me (female, informal)", "ไป::to go", "ก่อน::before / first"] },
-        { "thai": "ครั่นเนื้อครั่นตัว", "translit": "khrân nʉ́a khrân tua", "english": "under the weather", "note": "Feverish and achy, as a cold comes on.", "words": ["ครั่น::to have a feverish chill", "เนื้อ::flesh, body", "ครั่น::to have a feverish chill", "ตัว::body / self / (classifier for animals)"] },
-        { "thai": "ฝนตกไม่ลืมหูลืมตา", "translit": "fǒn tòk mâi lʉʉm hǔu lʉʉm taa", "english": "raining cats and dogs", "note": "Lit. \"raining so you can't open your ears or eyes\". ลืมตา = to open your eyes.", "words": ["ฝน::rain", "ตก::to fall / drop / fail", "ไม่::not / no", "ลืม::to forget", "หู::ear", "ลืม::to forget", "ตา::eye"] },
-        { "thai": "จากร้ายกลายเป็นดี", "translit": "jàak ráai glaai pen dii", "english": "a blessing in disguise", "note": "Lit. \"from bad, turned good\".", "words": ["จาก::from", "ร้าย::bad / evil", "กลาย::to turn (into), change (into)", "เป็น::to be (identity / role)", "ดี::good"] }
+        { "thai": "ฝนตกไม่ลืมหูลืมตา", "translit": "fǒn tòk mâi lʉʉm hǔu lʉʉm taa", "english": "raining cats and dogs", "note": "Lit. \"raining so you can't open your ears or eyes\". ลืมตา = to open your eyes.", "words": ["ฝน::rain", "ตก::to fall / drop / fail", "ไม่::not / no", "ลืม::to forget", "หู::ear", "ลืม::to forget", "ตา::eye"] }
       ]
     },
     {
@@ -89302,7 +89288,6 @@
         { "thai": "แพงหูฉี่", "translit": "phɛɛng hǔu-chìi", "english": "to cost an arm and a leg", "note": "หูฉี่ is only used in this phrase: outrageously.", "words": ["แพง::expensive", "หูฉี่::outrageously (in one set phrase)"] },
         { "thai": "ของฟรีไม่มีในโลก", "translit": "khɔ̌ɔng frii mâi mii nai lôok", "english": "there's no such thing as a free lunch", "note": "Lit. \"there's nothing free in the world\".", "words": ["ของ::of, belonging to / thing", "ฟรี::free (of charge)", "ไม่::not / no", "มี::to have / there is", "ใน::in / inside", "โลก::world / earth"] },
         { "thai": "เสียน้อยเสียยาก เสียมากเสียง่าย", "translit": "sǐa nɔ́ɔi sǐa yâak sǐa mâak sǐa ngâai", "english": "penny wise, pound foolish", "note": "Lit. \"loath to lose a little, quick to lose a lot\".", "words": ["เสีย::broken / spoiled / to lose", "น้อย::little / few", "เสีย::broken / spoiled / to lose", "ยาก::difficult", "เสีย::broken / spoiled / to lose", "มาก::very / a lot", "เสีย::broken / spoiled / to lose", "ง่าย::easy"] },
-        { "thai": "โดนฟันหัวแบะ", "translit": "doon fan hǔa bɛ̀", "english": "to pay through the nose, get ripped off", "note": "Lit. \"get your head split open\". Slang.", "words": ["โดน::to get (hit) — bad-news passive", "ฟัน::to slash, hack (with a blade or elbow)", "หัว::head", "แบะ::split open, gaping"] },
         { "thai": "จากดินสู่ดาว", "translit": "jàak din sùu daao", "english": "from rags to riches", "note": "Lit. \"from the earth to the stars\".", "words": ["จาก::from", "ดิน::soil / earth", "สู่::to / towards", "ดาว::star"] },
         { "thai": "ส้มหล่น", "translit": "sôm lòn", "english": "a windfall", "note": "Lit. \"the orange drops\".", "words": ["ส้ม::orange", "หล่น::to fall, drop"] },
         { "thai": "โอกาสทอง", "translit": "oo-gàat thɔɔng", "english": "a golden opportunity", "note": "Lit. \"a golden chance\".", "words": ["โอกาส::chance / opportunity", "ทอง::gold"] },
@@ -89310,13 +89295,12 @@
         { "thai": "ขายดีเป็นเทน้ำเทท่า", "translit": "khǎai dii pen thee-náam-thee-thâa", "english": "selling like hot cakes", "note": "Lit. \"selling like water pouring out\".", "words": ["ขาย::to sell", "ดี::good", "เป็น::to be (identity / role)", "เทน้ำเทท่า::in floods, pouring out"] },
         { "thai": "ใช้เงินเป็นเบี้ย", "translit": "chái ngən pen bîa", "english": "to spend money like water", "note": "Lit. \"spend money like cowrie shells\".", "words": ["ใช้::to use", "เงิน::money / silver", "เป็น::to be (identity / role)", "เบี้ย::cowrie shell (old money)"] },
         { "thai": "ดีใจจนเนื้อเต้น", "translit": "dii-jai jon nʉ́a tên", "english": "over the moon", "note": "Lit. \"so happy your flesh jumps\".", "words": ["ดีใจ::happy / glad", "จน::until / poor", "เนื้อ::flesh, body", "เต้น::to dance"] },
-        { "thai": "ดีใจเหมือนกระดี่ได้น้ำ", "translit": "dii-jai mʉ̌an grà-dìi dâai náam", "english": "over the moon (a bit too excited)", "note": "Lit. \"happy as a gourami put back in water\".", "words": ["ดีใจ::happy / glad", "เหมือน::like / as / similar", "กระดี่::gourami (a small fish)", "ได้::can / get / did", "น้ำ::water"] },
-        { "thai": "ไม่ใช่แนวฉัน", "translit": "mâi châi nɛɛo chǎn", "english": "not my cup of tea", "note": "Lit. \"not my style\". Casual.", "words": ["ไม่ใช่::is not / not", "แนว::line, row; style", "ฉัน::I / me (female, informal)"] }
+        { "thai": "ดีใจเหมือนกระดี่ได้น้ำ", "translit": "dii-jai mʉ̌an grà-dìi dâai náam", "english": "over the moon (a bit too excited)", "note": "Lit. \"happy as a gourami put back in water\".", "words": ["ดีใจ::happy / glad", "เหมือน::like / as / similar", "กระดี่::gourami (a small fish)", "ได้::can / get / did", "น้ำ::water"] }
       ]
     },
     {
       "id": "cul-idioms-said-plainly",
-      "name": "Idioms & Proverbs: English Idioms, Plain Thai",
+      "name": "Phrases: English Idioms in Plain Thai",
       "description": "English idioms Thai has no saying for: the plain way to say them, and sayings that only look like a match. English gives what the Thai means; the note names the idiom.",
       "category": "Culture & Values",
       "group": "Language & Literature",
@@ -89342,6 +89326,32 @@
         { "thai": "เลิกแล้วต่อกัน", "translit": "lə̂ək lɛ́ɛo tɔ̀ɔ gan", "english": "let's call it quits, it's over and done with", "note": "For \"let bygones be bygones\".", "words": ["เลิก::to stop / quit / break up", "แล้ว::already / and then", "ต่อ::to continue / connect / per", "กัน::together / each other"] },
         { "thai": "อโหสิกรรม", "translit": "à-hǒo-sì gam", "english": "to forgive, let a wrong go", "note": "Buddhist and formal: to let the karma between you go.", "words": ["อโหสิ::forgiveness (Buddhist)", "กรรม::karma"] },
         { "thai": "ข้างนอกสุกใส ข้างในเป็นโพรง", "translit": "khâang nɔ̂ɔk sùk-sǎi khâang nai pen phroong", "english": "fine outside, hollow inside", "note": "Something that looks good and isn't: the reverse of \"don't judge a book by its cover\".", "words": ["ข้าง::side / beside / next to", "นอก::out of / beyond", "สุกใส::bright, gleaming", "ข้าง::side / beside / next to", "ใน::in / inside", "เป็น::to be (identity / role)", "โพรง::burrow, hollow"] }
+      ]
+    },
+    {
+      "id": "cul-idioms-said-everyday",
+      "name": "Phrases: English Idioms in Everyday Thai & Slang",
+      "description": "Where English uses an idiom, Thai often uses an everyday word or slang. English gives the idiom; the note gives the literal Thai.",
+      "category": "Culture & Values",
+      "group": "Language & Literature",
+      "phrases": true,
+      "cards": [
+        { "thai": "พูดอ้อมค้อม", "translit": "phûut ɔ̂ɔm-khɔ́ɔm", "english": "to beat around the bush", "note": "Lit. \"talk the long way round\".", "words": ["พูด::to speak / say", "อ้อมค้อม::roundabout, indirect"] },
+        { "thai": "พูดถึงก็มาพอดี", "translit": "phûut thʉ̌ng gɔ̂ maa phɔɔ-dii", "english": "talk of them and they turn up", "note": "The plain way to say \"speak of the devil\".", "words": ["พูด::to speak / say", "ถึง::to / until / reaching", "ก็::then / also / well…", "มา::to come", "พอดี::just right / fits perfectly"] },
+        { "thai": "อย่ามาอำ", "translit": "yàa maa am", "english": "you're pulling my leg", "note": "Lit. \"don't come kidding me\".", "words": ["อย่า::don't", "มา::to come", "อำ::am — short a plus m"], "tag": "Slang" },
+        { "thai": "ขโมยซีน", "translit": "khà-mooi siin", "english": "to steal the show", "note": "Lit. \"steal the scene\".", "words": ["ขโมย::to steal / thief", "ซีน::scene (in a film)"], "tag": "Slang" },
+        { "thai": "หักหลัง", "translit": "hàk lǎng", "english": "to stab someone in the back, betray", "note": "Lit. \"break the back\".", "words": ["หัก::to break (snap)", "หลัง::back"] },
+        { "thai": "คืนดีกัน", "translit": "khʉʉn dii gan", "english": "to make up, bury the hatchet", "note": "Lit. \"go back to good with each other\".", "words": ["คืน::night / to give back", "ดี::good", "กัน::together / each other"] },
+        { "thai": "แทงกั๊ก", "translit": "thɛɛng gák", "english": "to hedge your bets", "note": "Lit. \"bet on two sides\", from the gambling game po.", "words": ["แทง::to stab", "กั๊ก::to hedge, hold back (from the game po)"], "tag": "Slang" },
+        { "thai": "ใช้เส้น", "translit": "chái sên", "english": "to pull strings", "note": "Lit. \"use your line\": your connections. A เด็กเส้น got in that way.", "words": ["ใช้::to use", "เส้น::connections"], "tag": "Slang" },
+        { "thai": "ซ้ำเติม", "translit": "sám təəm", "english": "to kick someone when they're down, rub it in", "note": "Lit. \"repeat and add to it\".", "words": ["ซ้ำ::again / to repeat", "เติม::to add, top up, fill in"] },
+        { "thai": "เหนือชั้น", "translit": "nʉ̌a chán", "english": "head and shoulders above", "note": "Lit. \"above the class\".", "words": ["เหนือ::north / above", "ชั้น::(classifier) floors, storeys, layers"] },
+        { "thai": "กลับไปนับหนึ่งใหม่", "translit": "glàp pai náp nʉ̀ng mài", "english": "back to square one", "note": "Lit. \"go back to counting from one\".", "words": ["กลับ::to return / go back", "ไป::to go", "นับ::to count", "หนึ่ง::1 — one", "ใหม่::new / again"] },
+        { "thai": "ปอดแหก", "translit": "pɔ̀ɔt hɛ̀ɛk", "english": "to get cold feet, chicken out", "note": "Lit. \"torn lungs\". Slang, a bit rude.", "words": ["ปอด::lungs", "แหก::to tear open, split"], "tag": "Slang" },
+        { "thai": "ครั่นเนื้อครั่นตัว", "translit": "khrân nʉ́a khrân tua", "english": "under the weather", "note": "Feverish and achy, as a cold comes on.", "words": ["ครั่น::to have a feverish chill", "เนื้อ::flesh, body", "ครั่น::to have a feverish chill", "ตัว::body / self / (classifier for animals)"] },
+        { "thai": "จากร้ายกลายเป็นดี", "translit": "jàak ráai glaai pen dii", "english": "a blessing in disguise", "note": "Lit. \"from bad, turned good\".", "words": ["จาก::from", "ร้าย::bad / evil", "กลาย::to turn (into), change (into)", "เป็น::to be (identity / role)", "ดี::good"] },
+        { "thai": "โดนฟันหัวแบะ", "translit": "doon fan hǔa bɛ̀", "english": "to pay through the nose, get ripped off", "note": "Lit. \"get your head split open\". Slang.", "words": ["โดน::to get (hit) — bad-news passive", "ฟัน::to slash, hack (with a blade or elbow)", "หัว::head", "แบะ::split open, gaping"], "tag": "Slang" },
+        { "thai": "ไม่ใช่แนวฉัน", "translit": "mâi châi nɛɛo chǎn", "english": "not my cup of tea", "note": "Lit. \"not my style\". Casual.", "words": ["ไม่ใช่::is not / not", "แนว::line, row; style", "ฉัน::I / me (female, informal)"], "tag": "Slang" }
       ]
     },
     {

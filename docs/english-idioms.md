@@ -7,7 +7,9 @@ dictionary (as Longdo shows it), Thai Wiktionary, trueplookpanya and gotoknow. T
 where it differed from the draft. Sections 2 and 3 became cards the same day (the user's call), in five
 topics under Culture & Values → Language & Literature: Talk, Secrets & Stirring; People, Love & Loyalty;
 Effort, Risk & Trouble; Luck, Money & Joy; and English Idioms, Plain Thai (section 3, whose English gives
-what the Thai means). Left out as cards already: ม่องเท่ง, เสียหน้า, ปลาข้องเดียวกัน, ไม่ใช่เรื่องของคุณ, นานๆ ที,
+what the Thai means). On 2026-12-22 (the user's call) only the real sayings stayed under Idioms & Proverbs:
+section 3 is "Phrases: English Idioms in Plain Thai", and the everyday words and slang from section 2
+(หักหลัง, คืนดีกัน, ใช้เส้น, ปอดแหก …) are "Phrases: English Idioms in Everyday Thai & Slang". Left out as cards already: ม่องเท่ง, เสียหน้า, ปลาข้องเดียวกัน, ไม่ใช่เรื่องของคุณ, นานๆ ที,
 แล้วแต่คุณ; อำ is in อย่ามาอำ "you're pulling my leg".
 
 **Match:** *exact* = same meaning and use; *close* = nearly, see the note; *loose* = related only.

@@ -29,7 +29,7 @@ IDIOM_TOPICS = {'cul-idioms', 'cul-idioms-idioms-proverbs-people-behaviour', 'cu
                 'cul-idioms-talk-relationships', 'south-idioms',
                 'cul-idioms-animals', 'cul-idioms-caution-effort', 'cul-idioms-talk-character',  # 2026-11-28
                 'cul-idioms-talk-secrets', 'cul-idioms-people-loyalty', 'cul-idioms-effort-risk',
-                'cul-idioms-luck-money', 'cul-idioms-said-plainly'}  # 2026-12-21, English idioms' Thai
+                'cul-idioms-luck-money'}  # 2026-12-21, English idioms' Thai (the Phrases: English Idioms topics aren't sayings)
 
 # Reviewed by hand (2026-11-14). A Thai, or a "thai::english" key where the Thai has other senses.
 WORDS = {w.replace('_', ' ') for w in '''ราตรีสวัสดิ์ เรื่อย_ๆ ขอให้ สู้_ๆ เอา สวัสดิ์ ไม่ดี กี่โมง เที่ยง โมง นาฬิกา สิบสี่ พุทธศักราช คริสต์ศักราช
