@@ -89185,7 +89185,10 @@
         { "thai": "เห็นกงจักรเป็นดอกบัว", "translit": "hěn gong-jàk pen dɔ̀ɔk-bua", "english": "to mistake something bad for something good", "note": "Lit. \"see a spinning blade as a lotus flower\".", "words": ["เห็น::to see / think (opinion)", "กงจักร::bladed discus (a weapon of the gods)", "เป็น::to be (a…) / can (a skill)", "ดอกบัว::lotus flower"] },
         { "thai": "รักพี่เสียดายน้อง", "translit": "rák phîi sǐa-daai nɔ́ɔng", "english": "torn between two choices", "note": "Lit. \"love the elder sister, can't bear to lose the younger\".", "words": ["รัก::to love", "พี่::older sibling; you, I (to or from someone older)", "เสียดาย::what a pity / that's a shame", "น้อง::younger sibling; you (to someone younger)"] },
         { "thai": "เข้าตามตรอก ออกตามประตู", "translit": "khâo taam trɔ̀ɔk ɔ̀ɔk taam prà-tuu", "english": "to do things the proper way (asking her parents first)", "note": "Lit. \"come in by the lane, leave by the gate\".", "words": ["เข้า::to enter / go in", "ตาม::to follow / according to", "ตรอก::alley, narrow lane", "ออก::to go out / exit / leave", "ตาม::to follow / according to", "ประตู::door"] },
-        { "thai": "ฝากเนื้อไว้กับเสือ", "translit": "fàak nʉ́a wái gàp sʉ̌a", "english": "to trust the wrong person with something", "note": "Lit. \"leave meat with a tiger\".", "words": ["ฝาก::to leave (with someone) / deposit", "เนื้อ::flesh, body", "ไว้::(keep / for later)", "กับ::with / and", "เสือ::tiger"] }
+        { "thai": "ฝากเนื้อไว้กับเสือ", "translit": "fàak nʉ́a wái gàp sʉ̌a", "english": "to trust the wrong person with something", "note": "Lit. \"leave meat with a tiger\".", "words": ["ฝาก::to leave (with someone) / deposit", "เนื้อ::flesh, body", "ไว้::(keep / for later)", "กับ::with / and", "เสือ::tiger"] },
+        { "thai": "ดีแต่พูด", "translit": "dii tɛ̀ɛ phûut", "english": "all talk and no action", "note": "Lit. \"good only at talking\". Also ดีแต่ปาก.", "words": ["ดี::good", "แต่::nothing but, only", "พูด::to speak / say"] },
+        { "thai": "เก่งแต่ปาก", "translit": "gèng tɛ̀ɛ pàak", "english": "all mouth and no trousers", "note": "Lit. \"clever only with the mouth\": talks big and can't do it.", "words": ["เก่ง::good at / clever", "แต่::nothing but, only", "ปาก::mouth"] },
+        { "thai": "ท่าดีทีเหลว", "translit": "thâa dii thii lěeo", "english": "to look the part, then flop", "note": "Lit. \"a fine stance, but feeble when the moment comes\".", "words": ["ท่า::pose, stance; a move", "ดี::good", "ที::once (softener) / time", "เหลว::feeble, useless; runny (liquid)"] }
       ]
     },
     {
@@ -89523,7 +89526,8 @@
         { "thai": "รัน", "translit": "ran", "english": "to strike, beat (old word)" },
         { "thai": "เนื้อ", "translit": "nʉ́a", "english": "texture (of cloth, wood)" },
         { "thai": "กงจักร", "translit": "gong-jàk", "english": "bladed discus (a weapon of the gods)" },
-        { "thai": "ตรอก", "translit": "trɔ̀ɔk", "english": "alley, narrow lane" }
+        { "thai": "ตรอก", "translit": "trɔ̀ɔk", "english": "alley, narrow lane" },
+        { "thai": "เหลว", "translit": "lěeo", "english": "feeble, useless; runny (liquid)" }
       ]
     },
     {

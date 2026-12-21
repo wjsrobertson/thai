@@ -1,0 +1,20 @@
+{
+  "after": "cul-idioms-talk-relationships",
+  "words_after": "idiom-words-work-talk",
+  "topics": [
+    {
+      "id": "cul-idioms-talk-character",
+      "category": "Culture & Values",
+      "group": "Language & Literature",
+      "name": "Idioms & Proverbs: Talk & Character",
+      "cards": [
+        {"thai": "ดีแต่พูด", "english": "all talk and no action", "note": "Lit. \"good only at talking\". Also ดีแต่ปาก.", "words": ["ดี", "แต่", "พูด"]},
+        {"thai": "เก่งแต่ปาก", "english": "all mouth and no trousers", "note": "Lit. \"clever only with the mouth\": talks big and can't do it.", "words": ["เก่ง", "แต่", "ปาก"]},
+        {"thai": "ท่าดีทีเหลว", "english": "to look the part, then flop", "note": "Lit. \"a fine stance, but feeble when the moment comes\".", "words": ["ท่า", "ดี", "ที", "เหลว"]}
+      ]
+    }
+  ],
+  "new_words": {"เหลว": ["lěeo", "feeble, useless; runny (liquid)"]},
+  "senses": {"แต่": "nothing but, only", "ท่า": "pose, stance; a move", "ที": "once (softener) / time", "ดี": "good", "ปาก": "mouth"},
+  "word_topics": [{"id": "idiom-words-talk-character", "name": "Idioms & Proverbs: Words in Talk & Character", "description": ""}]
+}

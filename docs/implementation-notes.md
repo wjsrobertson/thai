@@ -14166,3 +14166,22 @@ count lines differently. No store change.
 - Headless (app_eval, Greetings' 20 stories): Listen moved to story 4, Build opened on it; Build moved to story 6,
   Listen opened on it; Listen → Read → Build kept it; a story on its own kept both ways; no errors. The first 20
   stories had none without a Build line, so that case is by the code only.
+
+## Three "all talk" sayings (2026-12-21)
+
+The user asked whether the app had sayings like "too big for his boots", "all talk and no trousers"
+and "his bark is worse than his bite". It had คางคกขึ้นวอ, กิ้งก่าได้ทอง, วัวลืมตีน (Animals) and
+หมาเห่าใบตองแห้ง (Talk & Relationships), but not the everyday ones for "all talk"; the user's call to add
+them. In **Idioms & Proverbs: Talk & Character** (21 → 24):
+- **ดีแต่พูด** "all talk and no action" (the note names ดีแต่ปาก too, which has no card),
+- **เก่งแต่ปาก** "all mouth and no trousers",
+- **ท่าดีทีเหลว** "to look the part, then flop".
+One new word, เหลว "feeble, useless; runny (liquid)", in Words in Talk & Character (8 → 9). แต่ is the
+"nothing but, only" card, ที "once (softener) / time".
+**Checked on the web** (docs/thai-writing.md, "Sayings in their usual words"): ท่าดีทีเหลว and เก่งแต่ปาก
+have their own entries in the Royal Institute's dictionary (2554) and Thai Wiktionary; ดีแต่พูด is the
+Royal Institute's example under ดี "เก่ง" and in Longdo as "all talk".
+**tools/add_idioms.py** now adds to a topic that exists (cards go at its end; it refuses a card or a
+Thai the topic has, or more than 25), since it could only make new topics. The spec is
+tools/specs/idioms-2026-12-21-all-talk.json. audit_decks (0 errors), backup_check, stories.py check,
+spelling.mjs, grammar_check run; 9 clips recorded.

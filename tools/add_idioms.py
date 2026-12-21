@@ -13,7 +13,9 @@ A card's `words` are Thai (or "thai::english" for one sense), which together spe
 Each is resolved to a card that exists (`thai::english`; with only the Thai, its sense in an
 Idioms "Words in…" topic, else in a word topic, else any, and the report lists the choice when there
 were several), else made from `new_words` into the word topics, 25 to a topic. The saying's translit
-is its words' joined with spaces. Phrase topics get `"phrases": true`. Then run the data steps in
+is its words' joined with spaces. Phrase topics get `"phrases": true`. A topic (or word topic) whose
+id exists already gets the cards added to its end, its name and description left as they are
+(2026-12-21, for three "all talk" sayings into Talk & Character). Then run the data steps in
 CLAUDE.md (audit, stories check, spelling, gen_audio)."""
 import json
 import sys
@@ -128,14 +130,32 @@ def main():
         return
     if problems:
         sys.exit('not applied: problems above')
+    # A topic that exists takes the cards at its end (2026-12-21); a new one goes in after `after`.
+    by_id = {d['id']: d for d in decks}
+    for t in topics + word_topics:
+        d = by_id.get(t['id'])
+        if d is None:
+            continue
+        have = {decks_io.key(c) for c in d['cards']}
+        if any(decks_io.key(c) in have for c in t['cards']):
+            sys.exit(f"not applied: {t['id']} has one of these cards already")
+        if any(c['thai'] in {x['thai'] for x in d['cards']} for c in t['cards']):
+            sys.exit(f"not applied: {t['id']} has this Thai already (a topic can't hold the same Thai twice)")
+        if len(d['cards']) + len(t['cards']) > TOPIC_MAX:
+            sys.exit(f"not applied: {t['id']} would have {len(d['cards']) + len(t['cards'])} cards, over {TOPIC_MAX}")
+    for t in topics + word_topics:
+        if t['id'] in by_id:
+            by_id[t['id']]['cards'].extend(t['cards'])
+    topics = [t for t in topics if t['id'] not in by_id]
+    word_topics = [t for t in word_topics if t['id'] not in by_id]
     ids = [d['id'] for d in decks]
-    if any(t['id'] in ids for t in topics + word_topics):
-        sys.exit('not applied: a topic id exists already')
-    at = ids.index(spec['after']) + 1
-    decks[at:at] = topics
+    if topics:
+        at = ids.index(spec['after']) + 1
+        decks[at:at] = topics
     ids = [d['id'] for d in decks]
-    at = ids.index(spec['words_after']) + 1
-    decks[at:at] = word_topics
+    if word_topics:
+        at = ids.index(spec['words_after']) + 1
+        decks[at:at] = word_topics
     decks_io.save(data)
     print('written')
 
