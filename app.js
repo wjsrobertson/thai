@@ -16049,7 +16049,6 @@ function renderTimeLearn(kind = timeKind()) {
   // A topic's words as chips, each with its English beside it (or `label`).
   const words = (deck, list, label = (c) => c.english) => lessonChips(list.map((th) => card(deck, th)).filter(Boolean).map((c) => lessonChip(c, label(c))));
   const go = (label, page) => lessonPractise(`Practise: ${label}`, () => goTimePage(page));
-  const cardsOf = (id) => { const d = deckOfId(id); return d ? lessonPractise(`Practise: ${d.name} cards`, () => openTopicCards(id)) : null; };
   const DAY = 'time-telling-day', NIGHT = 'time-telling-night', MIN = 'time-telling-minutes', TOD = 'time-of-day';
   // The months by their endings: -คม 31 days, -ยน 30, and February.
   const months = (allDecks.find((d) => d.id === 'months-calendar')?.cards || []).filter((c) => /(คม|ยน|พันธ์)$/.test(c.thai));
@@ -16069,7 +16068,7 @@ function renderTimeLearn(kind = timeKind()) {
       text('The words were sounds once: โมง the gong struck for the daytime hours, ทุ่ม the drum beaten in the evening, and ตี is “to strike”.'),
       sub('Asking the time:'),
       words(TOD, ['กี่โมง']),
-      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf(DAY), cardsOf(NIGHT)),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz')),
     ]],
     ['minutes', 'Minutes, half past and the 24-hour clock', [
       // No examples of these: Explore says any time (the user's call, 2026-12-16: "Some of them in section 2 too").
@@ -16080,7 +16079,7 @@ function renderTimeLearn(kind = timeKind()) {
       words(MIN, ['แปดนาฬิกา', 'สิบสี่นาฬิกา', 'สิบเก้านาฬิกาสามสิบนาที', 'ศูนย์นาฬิกา']),
       sub('Asking:'),
       words(MIN, ['ตอนนี้กี่โมงแล้ว', 'เจอกันกี่โมง']),
-      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf(MIN)),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz')),
     ]],
     ['parts', 'Parts of the day', [
       text('To say when without a clock, there’s a word for each stretch of the day.'),
@@ -16089,7 +16088,6 @@ function renderTimeLearn(kind = timeKind()) {
       sub('Now, soon and later:'),
       words(TOD, ['ตอนนี้', 'เมื่อกี้', 'เดี๋ยว', 'ทีหลัง', 'เร็ว ๆ นี้', 'เมื่อคืน']),
       text('เดี๋ยว stretches: a second, or the whole afternoon.'),
-      row(cardsOf(TOD)),
     ]],
     ['long', 'How long, and how long ago', [
       text('ชั่วโมง is how long, โมง what time: สองชั่วโมง is two hours, บ่ายสองโมง 2 pm.'),
@@ -16100,7 +16098,6 @@ function renderTimeLearn(kind = timeKind()) {
       words('time-how-long', ['อยู่ที่นี่มาสองปีแล้ว']),
       sub('Asking:'),
       words('time-how-long', ['นานเท่าไหร่', 'ใช้เวลาประมาณสองชั่วโมง', 'รอนานไหม', 'ไม่นานเลย']),
-      row(cardsOf('time-how-long')),
     ]],
     ['days', 'Days of the week', [
       text('Each day is วัน and a planet, the same planets as in French and Spanish: จันทร์ is the moon, as in Monday and lundi. Each has a colour too, and many Thais wear their birthday’s.'),
@@ -16109,7 +16106,7 @@ function renderTimeLearn(kind = timeKind()) {
       sub('Around today:'),
       words('days-of-week', ['เมื่อวานซืน', 'เมื่อวาน', 'วันนี้', 'พรุ่งนี้', 'มะรืนนี้']),
       words('days-of-week', ['อาทิตย์ที่แล้ว', 'อาทิตย์หน้า', 'สุดสัปดาห์', 'วันหยุด']),
-      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf('days-of-week')),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz')),
     ]],
     ['dates', 'Months and the date', [
       text('A month’s ending gives its length. -คม has 31 days:'),
@@ -16125,7 +16122,7 @@ function renderTimeLearn(kind = timeKind()) {
       words('time-saying-the-date', ['ปีสองพันห้าร้อยหกสิบเก้า']),
       sub('Asking:'),
       words('time-saying-the-date', ['วันนี้วันที่เท่าไหร่', 'วันนี้วันอะไร', 'วันเกิดวันที่เท่าไหร่']),
-      row(go('Explore', 'explore'), go('Quiz', 'quiz'), cardsOf('months-calendar'), cardsOf('time-saying-the-date')),
+      row(go('Explore', 'explore'), go('Quiz', 'quiz')),
     ]],
   ];
   // Date's Learn the last two, Time's the rest (2026-12-16, the user's pick: "Split it").

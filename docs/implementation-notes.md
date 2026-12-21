@@ -14127,3 +14127,10 @@ buttons". The twelve rows are gone (`topics`, `openTopicList`); the sections' te
 topic's own page keeps its "Learn: …" button to the lesson. Time's and Numbers' Learn still have their "Practise: …
 cards" buttons, which weren't asked about. tools/probes/topic_learn.py now checks an open section has no button out
 (it used to follow one and come back); it passes.
+
+## Time → Learn and Date → Learn: no buttons to topics' cards (2026-12-21)
+
+The user: "remove the time ones too". The eight "Practise: … cards" buttons went (Telling the Time's three topics,
+Time of Day, How Long, Days of the Week, Months, Saying the Date); two rows that held nothing else went with them.
+Explore and Quiz stay. Numbers → Learn still has its seven. Headless (app_eval): every section of both lessons opened,
+only Explore and Quiz buttons left, no errors.
