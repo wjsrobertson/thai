@@ -13932,7 +13932,8 @@ makes sense to have the category in view". Keys is of every key, whatever's chos
 - `paintTypingSwitch` puts the page on the stage (`data-typing-page`, as Grammar's `data-grammar-page`), and
   styles.css hides `.topic-row` on Keys (as Grammar's Explore, and the Alphabet's and Classifiers' Learn): the row on
   a phone, the button beside the switch on a wider screen. The keyboards start 62 higher on a phone.
-- **Kept:** the choice's keys are still outlined, and the legend's last entry still names whose they are (the only
-  place the choice is named there). The choice is made on Type, as before.
-- Checked: `tools/probes/typing_keys.py` (now also: no button on Keys, there again on Type) at 390x664, 390x844 and
+- **The outline and the legend's entry went too** (the same day, the user: "drop all trace from Keys page"): the
+  choice's keys were outlined in the accent, the legend's fifth entry naming whose they were. `tyKeyTiles` has no
+  `outline`, `tyKeyLegend` no label, `.ty-in` and `.ty-in-key` are gone. The legend is the four strengths.
+- Checked: `tools/probes/typing_keys.py` (now also: no button, outline or fifth legend entry on Keys; the button there again on Type) at 390x664, 390x844 and
   1280x800.

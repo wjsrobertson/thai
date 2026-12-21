@@ -4725,9 +4725,7 @@ html.dialog-kb .modal.confirm-modal {
 .ty-keys.ty-keys-big :is(span, button) { max-width: 56px; height: 48px; aspect-ratio: auto; padding: 0; border-radius: 8px; font: inherit; font-size: calc(20px * var(--fs, 1)); cursor: pointer; } /* a set height, as a phone keyboard's: by its 4:5 shape a button's 44 minimum height made it too wide for 12 in a row */
 @media (min-width: 700px) { .ty-keys.ty-keys-big :is(span, button) { height: 60px; } }
 .ty-keys button { display: grid; flex: 1 1 0; place-items: center; aspect-ratio: 4 / 5; min-width: 0; background: var(--panel-2); border: 1px solid var(--border); color: var(--ink); }
-.ty-keys .ty-in { outline: 2px solid var(--accent); outline-offset: 1px; } /* the choice's keys */
 .ty-keys .ty-chosen { box-shadow: 0 0 0 3px var(--accent); background: var(--accent); color: var(--on-accent); }
-.pg-keys .ty-in-key { background: none; outline: 2px solid var(--accent); outline-offset: -2px; }
 .ty-key-detail { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; margin-top: 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
 .ty-key-big { grid-row: span 2; font-size: calc(44px * var(--fs, 1)); line-height: 1.2; }
 .ty-key-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: calc(16px * var(--fs, 1)); }

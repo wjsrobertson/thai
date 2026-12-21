@@ -9477,8 +9477,8 @@ async function renderTyping() {
 }
 
 // The keys of one layer as the iPhone has them, tinted by strength. `pick`: Keys' (tiles you tap, the
-// choice's keys outlined, `chosen` marked); Home's card has plain tiles.
-function tyKeyTiles(shift, { pick = null, outline = null, chosen = null } = {}) {
+// `chosen` marked); Home's card has plain tiles.
+function tyKeyTiles(shift, { pick = null, chosen = null } = {}) {
   const keys = loadStore().typing?.keys || {};
   const box = pEl('div', `ty-keys${pick ? ' ty-keys-big' : ''}`);
   box.lang = 'th';
@@ -9488,7 +9488,7 @@ function tyKeyTiles(shift, { pick = null, outline = null, chosen = null } = {}) 
       const ch = KEDMANEE[code][shift ? 1 : 0];
       const k = keys[ch];
       const s = keyStrength(k);
-      const t = pEl(pick ? 'button' : 'span', `pg-s${s}${outline?.has(ch) ? ' ty-in' : ''}${ch === chosen ? ' ty-chosen' : ''}`, onCircle(ch));
+      const t = pEl(pick ? 'button' : 'span', `pg-s${s}${ch === chosen ? ' ty-chosen' : ''}`, onCircle(ch));
       t.title = `${onCircle(ch)}: ${TY_STRENGTH[s].toLowerCase()}${k?.n ? `, ${plural(k.n, 'time')} typed` : ''}`;
       if (pick) {
         t.type = 'button';
@@ -9502,10 +9502,9 @@ function tyKeyTiles(shift, { pick = null, outline = null, chosen = null } = {}) 
   }
   return box;
 }
-function tyKeyLegend(inLabel = null) {
+function tyKeyLegend() {
   const keys = pEl('div', 'pg-keys');
   TY_STRENGTH.forEach((label, i) => { const k = pEl('span', '', label); k.prepend(pEl('i', `pg-s${i}`)); keys.append(k); });
-  if (inLabel) { const k = pEl('span', '', inLabel); k.prepend(pEl('i', 'ty-in-key')); keys.append(k); }
   return keys;
 }
 // The last round's speed and the rounds' share right in the last 4 weeks.
@@ -9518,24 +9517,23 @@ function typingFacts(t) {
 }
 
 // Keys (2026-12-10, the user's call): the keyboard itself, as the Alphabet's letters are a grid, each
-// key tinted by how well it's known and the choice's keys outlined; a key tapped says where it is and
-// how it's going, with a round of words that use it.
+// key tinted by how well it's known; a key tapped says where it is and how it's going, with a round of
+// words that use it. Nothing of what's chosen to type is here (2026-12-21, the user's call: its button,
+// its keys' outline and its name in the legend went).
 // Both layers, the shifted under the base, each under its title (2026-12-20, the user's call: a
 // Base layer | Shifted layer switch wasn't worth having). A tapped key's detail sits under its own
 // layer, so it's by the key and not below the other keyboard.
 function renderTypingKeys() {
-  const choice = typingChoice();
   const t = loadStore().typing;
   const chosen = state.typingKey && keyPlace(state.typingKey) ? state.typingKey : null;
-  const outline = choice.own ? null : stageKeys(choice);
   const layer = (shift) => {
     const box = pEl('section', 'ty-layer-box');
     const mine = chosen && keyPlace(chosen).shift === shift ? chosen : null;
-    box.append(pEl('h2', 'ty-layer-title', shift ? 'Shifted layer' : 'Base layer'), tyKeyTiles(shift, { pick: (ch) => { state.typingKey = ch; renderTypingKeys(); els.tyKeysPage.querySelector('.ty-key-detail')?.scrollIntoView({ block: 'nearest' }); }, outline, chosen: mine }));
+    box.append(pEl('h2', 'ty-layer-title', shift ? 'Shifted layer' : 'Base layer'), tyKeyTiles(shift, { pick: (ch) => { state.typingKey = ch; renderTypingKeys(); els.tyKeysPage.querySelector('.ty-key-detail')?.scrollIntoView({ block: 'nearest' }); }, chosen: mine }));
     return box;
   };
   const layers = [layer(false), layer(true)];
-  const parts = [...layers, tyKeyLegend(outline ? choice.name : null)];
+  const parts = [...layers, tyKeyLegend()];
   if (chosen) {
     const k = t?.keys?.[chosen];
     const s = keyStrength(k);

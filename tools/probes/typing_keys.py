@@ -17,7 +17,7 @@ exec(head + r'''
           past: keys.filter(q => q.left < 0 || q.right > W + .5).length, kw: Math.round(Math.min(...keys.map(q => q.width))), kh: Math.round(keys[0].height),
           detail: !!b.querySelector('.ty-key-detail'), chosen: b.querySelectorAll('.ty-chosen').length }; });
       const d = p.querySelector('.ty-key-detail'), dr = d && d.getBoundingClientRect();
-      return JSON.stringify({ boxes, topic: document.querySelector('#deck-button').getClientRects().length, seg: p.querySelectorAll('.segmented').length, wide: document.documentElement.scrollWidth > W, pageH: document.documentElement.scrollHeight,
+      return JSON.stringify({ boxes, topic: document.querySelector('#deck-button').getClientRects().length + p.querySelectorAll('.ty-in, .ty-in-key').length + (p.querySelectorAll('.pg-keys > span').length !== 4), seg: p.querySelectorAll('.segmented').length, wide: document.documentElement.scrollWidth > W, pageH: document.documentElement.scrollHeight,
         detail: d && { top: Math.round(dr.top), foot: Math.round(dr.bottom), go: !!d.querySelector('.ty-go') }, vh: Math.min(innerHeight, ...[...document.querySelectorAll('.tabs')].filter(x => x.getClientRects().length && getComputedStyle(x).position === 'fixed' && x.getBoundingClientRect().top > innerHeight / 2).map(x => x.getBoundingClientRect().top)), errs: __errs }); })()"""
     m = json.loads(js(ws, M)); print(m); shot(ws, f'{O}/{tag}-keys.png')
     bad = not (len(m['boxes']) == 2 and [b['title'] for b in m['boxes']] == ['Base layer', 'Shifted layer'] and m['boxes'][0]['foot'] <= m['boxes'][1]['top']
