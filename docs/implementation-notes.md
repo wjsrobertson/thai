@@ -14154,3 +14154,15 @@ topics become just a list of words, phrases and stories". So nothing links a top
 - tools/probes/topic_learn.py lost its first part, which tapped each topic's button; it still opens every section of
   the Learn pages and checks Classifiers', Words' and Phrases' switches.
 - Headless (app_eval): Rhyme & Alliteration, Days of the Week and Staying Vague open as lists with no button, no errors.
+
+## Stories: Listen and Build keep each other's story (2026-12-21)
+
+The user: "When jumping between Listen and Build - let's keep the story we were viewing on the other section". Each
+started its own run on a switch (the first story with a miss, else the first not done). Now `practiceRun`, with the
+same choice of stories, starts on the story the other was on, from its first line; by way of Read too, as the run
+isn't dropped there. A story opened on its own (Home's Try next) that isn't among the page's stories stays on its own.
+A story with no line Build can use (none of 3 to 12 words) starts Build as before. The line isn't carried: the two
+count lines differently. No store change.
+- Headless (app_eval, Greetings' 20 stories): Listen moved to story 4, Build opened on it; Build moved to story 6,
+  Listen opened on it; Listen → Read → Build kept it; a story on its own kept both ways; no errors. The first 20
+  stories had none without a Build line, so that case is by the code only.

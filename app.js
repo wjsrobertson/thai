@@ -12307,13 +12307,19 @@ const practiceRecord = (kind) => loadStore().storyPractice?.[kind] || {};
 // The run for the page showing: kept while its scope and kind stay (so a word's dialog, or another
 // page and back, finds it where it was), else started afresh: the first story with a missed line, else
 // the first not yet done, else the first.
+// From the other of Listen and Build, with the same choice of stories, it starts on the story that one was on
+// (2026-12-21, the user: "When jumping between Listen and Build - let's keep the story we were viewing on the
+// other section"), from its first line; a story with no line Build can use starts afresh as above.
 function practiceRun(kind) {
   const scope = currentScope();
   const run = state.storyPractice;
   if (run && run.kind === kind && run.scopeId === (scope?.id || null)) return run;
   const ids = listedStories(scope).map((d) => d.id).filter((id) => practiceLines(kind, storyById(id)).length);
   const rec = practiceRecord(kind);
-  const start = ids.find((id) => rec[id]?.r?.includes(0)) ?? ids.find((id) => !rec[id]) ?? ids[0];
+  const other = run && run.scopeId === (scope?.id || null) ? run.ids[run.idx] : null;
+  // One opened on its own that isn't among the page's stories (practiseStory) stays on its own.
+  if (other && !ids.includes(other) && practiceLines(kind, storyById(other)).length) ids.splice(0, ids.length, other);
+  const start = (ids.includes(other) ? other : null) ?? ids.find((id) => rec[id]?.r?.includes(0)) ?? ids.find((id) => !rec[id]) ?? ids[0];
   state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: Math.max(0, ids.indexOf(start)) };
   beginStory(state.storyPractice);
   return state.storyPractice;
