@@ -14026,3 +14026,11 @@ no marker". The sentence sat under Words from English but read as a rule for any
 mark. โทร, to phone, is said thoo: it’s short for โทรศัพท์, where the ร is said." over โทร and โทรศัพท์ (both cards).
 Checked headless at 390x664: the sentences, the two new chips, one playing its clip, nothing wide.
 
+## Alphabet → Learn, The final sounds: Is a last ร said? (2026-12-21)
+
+The user: "how do I know if a final R is silent or becomes -n", and yes to a summary. A sub-section before Words
+from English, the four cases: alone after a vowel, -n (อาหาร, ควร, ละคร); after another consonant at the end, not said
+and unmarked (บัตร, มิตร, สมัคร: this kind wasn't on the page); under ◌์, not said; รร, the double ร above. Then โทร and
+โทรศัพท์, moved up from Words from English, which keeps "In an English word, a last r isn’t said…". All cards.
+Checked headless at 390x664: the heading, its four sentences, eight chips, one playing, nothing wide.
+
