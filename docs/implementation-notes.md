@@ -14048,3 +14048,40 @@ tones were there. These four had a card at most and no text; the user: "yes plea
 - Checked headless at 390x664: each sentence, its chips with their readings (náam, dâai, máai, gâao, cháao, tháao;
   sǎa-mâat, jan, sàk-sìt, thai), a chip playing, nothing wide.
 
+
+## Thai Script out of the topic lists (2026-12-21)
+
+The user: "I think we should completely remove the Thai script section from the Topics. I believe it is now redundant
+with Alphabet section", then, asked what that would lose and whether any of it belonged on a Learn page: "go ahead.
+seven topics - move them". The 23 topics still listed after 2026-12-16 ("Topics the sections took over") went three ways.
+
+- **Six moved** to Talking About Language, as its group Words & Spelling: The 20 ใ Words, Reading Compounds, Homophones &
+  Homographs, Borrowed from Further Afield, Commonly Misspelt Words, Rhyme & Alliteration. Their words are ordinary
+  words, so they're now in the Dictionary, Vocabulary and the quizzes' pools as any topic's are. Ids, cards and `learn`
+  unchanged.
+- **Native or Borrowed, the seventh, wasn't moved:** its cards' English is a rule ("native Thai: one syllable, with a
+  tone mark"), which outside Thai Script would be listed as พ่อ's meaning. It's Words → Learn's data (`words:learn`),
+  opened by that page's Topic button.
+- **Seventeen became their sections' data** (`section`), as the first seventeen did: Letter-Name Words (both) and
+  Vowels Before a Final (the Alphabet's sets have them); The Five Tones, Tone Marks & Symbols, Live & Dead Syllables,
+  Tone Rules (Tones → Learn and Cards), Read the Tone (`tones:read`); Final Consonant Sounds, Final Sound Families,
+  English Loan Endings, Clusters & Odd Spellings, Where Words Begin and End and the three Sound Pairs
+  (`alphabet:learn`); Native or Borrowed.
+- **`practise: true`** (decks.json; audit_decks.py checks it): a section's topic its Learn page still opens, by the
+  Cards or Topic button that was already there (`resolveScope`). Eight have it: the seven the Alphabet's Learn has
+  buttons for, and Native or Borrowed. Such a topic keeps its `learn`, the button back; it's in no list, and the picker
+  opened from it has no row marked. A saved choice of one still resolves; of one without it, or of Thai Script's
+  category or a group of it, falls back to the first topic as before.
+- **The picker** has no Thai Script, and no Alphabet › or Tones › rows: a section's link is given for a search only
+  ("final", "tone rules", "thai script"), each to its own part. `SECTION_LINKS` gained Alphabet: Learn, Tones: Read and
+  Words: Learn, and lost the bare Alphabet and Tones.
+- **Onto Learn pages,** what no page had: the schools' names for the final groups (แม่ ก กา, แม่กก … แม่เกอว, Final Sound
+  Families' cards) in Alphabet → Learn, The final sounds, "What Thai schools call them"; and The Five Tones'
+  tongue-twister ไม้ใหม่ไม่ไหม้ไหม in Tones → Learn, under All five on one syllable.
+- **Lost:** those nine unopenable topics as decks of their own (their cards are the Alphabet's sets', Tones' Cards'
+  and the lessons' chips), and Stories' choice of a Thai Script topic.
+- No card key changed; no store or backup change (backup_check passes). Stories' sync changed nothing.
+- Headless (app_eval): the picker's categories (no Thai Script; Talking About Language's new group of six); the three
+  searches' links and where each of the five kinds of link lands; a `practise` topic opened from its lesson, its Learn
+  button back, the picker over it, its saved choice after; a Tone Rules choice falling back; the nine chips and the
+  twister on their pages; every main page with no error.

@@ -1064,18 +1064,23 @@ const TOPIC_GROUPS = [
 // add the links", once Alphabet and Tones did what their tiles had done). decks.json `section`: where it's taught
 // (SECTION_LINKS). They're still in state.decks: the Alphabet's sets, Tones' pairs and the letters' saved answers
 // come from them. Anything that lists topics, or opens one, asks listedTopic.
+// The rest of Thai Script went the same way on 2026-12-21 (the user: "completely remove the Thai script section from
+// the Topics", as the Alphabet, Tones and Words have it), so the category is in no list now. With `practise: true`
+// (decks.json), a section's topic can still be opened, by the Cards or Topic button its Learn page has for it
+// (resolveScope), and keeps its `learn` for the way back.
 const listedTopic = (d) => !!d && !d.passage && !d.section;
 // The topic a card is named by, of the ids it's in: a listed one first, a story's only if there's no other.
 const topicIdOf = (ids = []) => ids.find((id) => listedTopic(deckOfId(id))) || ids.find((id) => !deckOfId(id)?.passage) || ids[0];
 // The places that took over topics, for the links to them in the picker.
 const SECTION_LINKS = {
-  alphabet: ['Alphabet', 'Letters, vowels, symbols and digits'],
-  tones: ['Tones', 'Letter classes, tone marks and tone pairs'],
   'alphabet:consonants': ['Alphabet: Letters', 'The 44, in order'],
   'alphabet:vowels': ['Alphabet: Vowels', 'Short, long and combined'],
   'alphabet:symbols': ['Alphabet: Symbols', 'Tone marks, vowel marks and other signs'],
   'tones:learn': ['Tones: Learn', 'Letter classes, tone marks and the rules'],
   'tones:listen': ['Tones: Listen', 'Words that differ only in tone'],
+  'alphabet:learn': ['Alphabet: Learn', 'Final sounds, odd spellings, word breaks and sound pairs'],
+  'tones:read': ['Tones: Read', 'A word’s tone from its spelling'],
+  'words:learn': ['Words: Learn', 'Where Thai words come from'],
 };
 // A listed topic's way to where its subject is taught (decks.json `learn`; 2026-12-20, the user, of the topics'
 // intros: "get rid of all the special intros and just have the topics as word/phrase lists … add links to other
@@ -1111,6 +1116,8 @@ async function openLearnPlace(to) {
 function openSectionLink(to) {
   const [section, at] = to.split(':');
   if (section === 'tones') return goTonePage(at || 'learn');
+  if (section === 'words') return goStudyLearn('words');
+  if (at === 'learn') return goAlphaPage('learn');
   setPreferences({ alphaPage: 'letters' });
   if (at) setAlphaSet(at);
   setView('alphabet');
@@ -1818,7 +1825,8 @@ function resolveScope(id) {
     [kind, name] = ['group', group];
     decks = state.decks.filter((d) => !d.section && catOf(d) === cat && d.group === group && ofKind(d));
   } else {
-    const d = state.decks.find((x) => x.id === id && !x.section); // one a section took over: a saved choice of it falls back (startScopes)
+    // One a section took over: a saved choice of it falls back (startScopes), unless its Learn page still opens it (`practise`).
+    const d = state.decks.find((x) => x.id === id && (!x.section || x.practise));
     if (d) [name, decks] = [d.name, [d]];
   }
   if (!decks.length) return null;
@@ -2101,8 +2109,10 @@ function pickerModel(q) {
     // Names only: descriptions matched too until word search (2026-10-08), whose results they
     // pushed off a phone screen ("like" found nine topics).
     if (q && ![d.name, cat, d.group || ''].some((s) => s.toLowerCase().includes(q))) continue;
-    // One a section took over: a link to it in its place, in the Words picker (a search for "mid class" still leads somewhere).
-    if (d.section && (state.pickerFor !== 'study' || state.pickerOf === 'stories')) continue;
+    // One a section took over: a link to it in its place, in the Words picker, for a search ("mid class" still leads
+    // somewhere). With no search there's none (2026-12-21): every Thai Script topic is a section's now, and the
+    // category's two rows, Alphabet › and Tones ›, went with it (the user's call).
+    if (d.section && (!q || state.pickerFor !== 'study' || state.pickerOf === 'stories')) continue;
     if (!cats.has(cat)) {
       cats.set(cat, {
         name: cat,
@@ -2115,7 +2125,7 @@ function pickerModel(q) {
     }
     const c = cats.get(cat);
     if (d.section) {
-      c.links.add(q && !cat.toLowerCase().includes(q) ? d.section : d.section.split(':')[0]);
+      c.links.add(d.section);
       continue;
     }
     c.deckCount += 1;
@@ -5308,6 +5318,11 @@ function renderAlphaLearn() {
       sub('-n, which ร, ล and ญ become too'), words('กิน', 'อาหาร', 'บุญ'),
       sub('-m and -ng'), words('ชาม', 'ลิง'),
       sub('-i and -o, the glides ย and ว'), words('ยาย', 'ขาว'),
+      // The schools' names for the groups: Final Sound Families' cards, here when Thai Script left the topics
+      // (2026-12-21, the user's yes to moving them).
+      sub('What Thai schools call them'),
+      text('Each group is a “mother”, แม่, named for a syllable that ends in its sound. A syllable with no final is in แม่ ก กา.'),
+      words('แม่ ก กา', 'แม่กก', 'แม่กด', 'แม่กบ', 'แม่กง', 'แม่กน', 'แม่กม', 'แม่เกย', 'แม่เกอว'),
       // The four cases together (2026-12-21, the user: "how do I know if a final R is silent or becomes -n", and yes to
       // this). บัตร's kind wasn't here; โทร's note came up from Words from English, where it was added earlier in the day.
       sub('Is a last ร said?'),
@@ -6050,6 +6065,8 @@ function renderTonesPage() {
     const tl = c.translit.split(' ');
     return chips(c.thai.split(' ').map((th, i) => chip({ thai: th, translit: tl[i], english: `${toneOfTranslit(tl[i])} tone` })), 'tone-fives');
   });
+  // The Five Tones' tongue-twister, here when Thai Script left the topics (2026-12-21, the user's yes to moving it).
+  const twister = fiveTones().find((c) => c.thai === 'ไม้ใหม่ไม่ไหม้ไหม');
   const classes = classGrid();
   // A word of any topic, by its Thai (the examples below are the topics' words).
   const word = (th) => { for (const d of allDecks) { const c = d.cards.find((x) => x.thai === th); if (c) return c; } return null; };
@@ -6186,6 +6203,7 @@ function renderTonesPage() {
       // From Grammar Terms: Sounds & Tones' intro (2026-12-20, when the topics' intros went: LEARN_PLACES).
       text('English has all five shapes, as intonation: mid is ordinary speech, low a flat, bored “hmm”, falling a firm “No!”, high a surprised “Huh!” and rising a questioning “Really?”'),
       ...(fives.length ? [sub('All five on one syllable. Tap each to hear it:'), ...fives] : []),
+      ...(twister ? [text('A tongue-twister on them, said high, low, falling, falling, rising:'), chips([chip(twister)])] : []),
       row(practise('Practise: Listen', () => goTonePage('listen')), deckOf('tone', 'The five tones')),
     ]],
     ['method', 'How to read a word’s tone', [

@@ -42,7 +42,8 @@ TOPIC_MAX = 25
 # stories (2026-10-11), eight full sentences each, reach about 80.
 STORY_MAX = 90
 USAGE_TAGS = {'Slang', 'Rude', 'Offensive', 'Southern', 'Isan', 'Northern'}  # app.js
-SECTION_LINKS = {'alphabet:consonants', 'alphabet:vowels', 'alphabet:symbols', 'tones:learn', 'tones:listen'}  # app.js
+SECTION_LINKS = {'alphabet:consonants', 'alphabet:vowels', 'alphabet:symbols', 'alphabet:learn', 'tones:learn', 'tones:listen',
+                 'tones:read', 'words:learn'}  # app.js
 OVER_MAX_OK = {'script-consonants-all'}
 # Where a listed topic's subject is taught (its `learn`; app.js learnPlace, 2026-12-20): a place, or
 # place:a section of that place's lesson. Grammar's are grammar-<chapter>, its sections grammar.js's.
@@ -102,7 +103,11 @@ def audit(decks):
         # Where a topic's taught: it's that section's data, in no list of topics (2026-12-16, app.js SECTION_LINKS).
         if 'section' in dk and dk['section'] not in SECTION_LINKS:
             errors['topic "section" not a place in SECTION_LINKS'].append(f"{dk['name']}: {dk['section']}")
-        if 'learn' in dk and (dk.get('section') or dk.get('passage') or not learn_place_ok(dk['learn'])):
+        # A section's topic its Learn page still opens (2026-12-21, app.js resolveScope): true or absent, and it keeps
+        # its `learn`, the way back.
+        if 'practise' in dk and (dk['practise'] is not True or not dk.get('section')):
+            errors['topic "practise" not true, or not on a section\'s topic'].append(dk['name'])
+        if 'learn' in dk and ((dk.get('section') and not dk.get('practise')) or dk.get('passage') or not learn_place_ok(dk['learn'])):
             errors['topic "learn" not a place in LEARN_PLACES (or on a topic that isn\'t listed)'].append(f"{dk['name']}: {dk['learn']}")
         # Left out of Vocabulary's Phrases from your words (2026-11-28): a drill's fill-ins (6 am, two
         # hours, this book). `suggest: false` on a phrase topic or card; `true` on a card brings one back.
