@@ -14116,6 +14116,14 @@ What the lessons lacked, from the topics' cards:
   keeps Topic: Borrowed from Further Afield, a listed topic.
 - Nothing added from Final Consonant Sounds' or Clusters & Odd Spellings' other cards: the lessons had them (ก็, ฉัน, ไหม
   and เขา are Tones → Learn's odd tones).
-- Still there, untouched: the Learn pages' buttons to listed topics (Words', Phrases', Time's).
+- Words' and Phrases' buttons to listed topics went next (below); Time's and Numbers' are still there.
 - Headless (app_eval, 390x664): each new chip with its reading and label, none wider than the page; no Cards or Topic
   button for a Thai Script topic on the Alphabet's or Words' Learn; `script-finals` no longer resolves; no errors.
+
+## Words → Learn and Phrases → Learn: no Topic buttons (2026-12-21)
+
+The user, told these two pages still ended their sections on "Topic: …" buttons to listed topics: "remove those
+buttons". The twelve rows are gone (`topics`, `openTopicList`); the sections' text and chips are as they were, and a
+topic's own page keeps its "Learn: …" button to the lesson. Time's and Numbers' Learn still have their "Practise: …
+cards" buttons, which weren't asked about. tools/probes/topic_learn.py now checks an open section has no button out
+(it used to follow one and come back); it passes.

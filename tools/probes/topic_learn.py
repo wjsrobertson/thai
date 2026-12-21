@@ -61,7 +61,7 @@ exec(head + r'''
     js(ws, "window.__plays.length = 0; [...document.querySelectorAll('#clf-learn .lesson-word')].find((b) => b.offsetParent).click()"); time.sleep(2.5)
     print('plays after a chip', js(ws, 'window.__plays.length'))
     # Words' and Phrases' Learn: the switch's three pages (the topic button gone on Learn only), the tab lit, a
-    # section's button out to its topic's list, and back to Learn with the section still open.
+    # section with no button out to a topic (there was one till 2026-12-21).
     for kind, sec, topic in [('words', 'same', 'Homophones & Homographs'), ('phrases', 'vague', 'Staying Vague: Nosy Questions')]:
         ev(f"(goTo('{kind}'), 1)"); time.sleep(.6)
         for page in ['learn', 'wordlist', 'flashcards', 'learn']:
@@ -72,12 +72,10 @@ exec(head + r'''
             ok = m['on'] == [page] and m['n'] == 3 and m['topic'] == (page != 'learn') and m['learn'] == (page == 'learn') and m['list'] == (page == 'wordlist') and m['card'] == (page == 'flashcards') and m['tab'] == kind and not m['over'] and m['heads'] == (7 if kind == 'words' else 5)
             bad += not ok; print('ok ' if ok else 'BAD', kind, page, m)
         js(ws, f"document.querySelector('#study-learn-{sec}').click()"); time.sleep(.4)
-        js(ws, "[...document.querySelectorAll('#study-learn .lesson-practise')].find((b) => b.offsetParent).click()"); time.sleep(.9)
-        m = json.loads(js(ws, """JSON.stringify({ view: document.querySelector('main.stage').dataset.view, deck: document.querySelector('#deck-button')?.innerText.replace(/\\s+/g, ' ').trim(), y: Math.round(scrollY) })"""))
-        js(ws, "document.querySelector('.study-switch [data-study-page=learn]').click()"); time.sleep(.8)
-        back = js(ws, """[...document.querySelectorAll('.lesson-head[aria-expanded="true"]')].find((x) => x.offsetParent)?.id || ''""")
-        ok = m['view'] == 'wordlist' and topic in m['deck'] and back == f'study-learn-{sec}'
-        bad += not ok; print('ok ' if ok else 'BAD', kind, 'out and back', m, back)
+        # No button out to a topic (2026-12-21, the user: "remove those buttons"): an open section has none.
+        n = js(ws, "[...document.querySelectorAll('#study-learn .lesson-practise')].filter((b) => b.offsetParent).length")
+        ok = str(n) == '0'
+        bad += not ok; print('ok ' if ok else 'BAD', kind, 'no buttons out', n)
     print('bad', bad, '| errs', js(ws, 'JSON.stringify(window.__errs)'))
 finally: proc.terminate()
 ''')
