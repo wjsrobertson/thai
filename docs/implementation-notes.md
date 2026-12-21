@@ -14185,3 +14185,14 @@ Royal Institute's example under ดี "เก่ง" and in Longdo as "all talk
 Thai the topic has, or more than 25), since it could only make new topics. The spec is
 tools/specs/idioms-2026-12-21-all-talk.json. audit_decks (0 errors), backup_check, stories.py check,
 spelling.mjs, grammar_check run; 9 clips recorded.
+
+## English idioms and Thai equivalents (2026-12-21)
+
+The user asked for "the top 50 (or more - 100 if easy) English idioms and research Thai equivalents".
+**docs/english-idioms.md** has about 120: 46 whose Thai is already a card, 85 sayings with a good Thai
+equivalent not yet in the app, and 14 with no real Thai idiom (the plain way to say them). The draft's
+101 Thai candidates not in the idiom topics were checked on the web by three agents (RID via Longdo,
+Thai Wiktionary, trueplookpanya, gotoknow). Fixed from it: สายฟ้าฟาด isn't figurative (เหมือนฟ้าผ่า is);
+อโหสิกรรม is Buddhist forgiveness (เลิกแล้วต่อกัน for "let bygones be bygones"); ใจเร็วด่วนได้ describes
+someone rash, not "haste makes waste"; the usual forms ไม่เข้าถ้ำเสือ ย่อมไม่ได้ลูกเสือ, หลงรักหัวปักหัวปำ,
+ซุกปัญหาไว้ใต้พรม, ดีใจเหมือนกระดี่ได้น้ำ, ต้องข้ามศพฉันไปก่อน. No cards added: it's a list to add from.
