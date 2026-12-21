@@ -18204,7 +18204,10 @@ function trySuggestions(known) {
   // 20 phrases link"): a phrase is a card in a topic of phrases (isPhraseCard), as slipping words go.
   const dir = ['th-en', 'en-th'].includes(state.direction) ? state.direction : 'th-en';
   const now = Date.now();
-  const faded = Object.entries(items).filter(([ik, it]) => ik.endsWith(`##${dir}`) && !ik.startsWith('abc:') && it.s && it.last)
+  // Only a card you've got right at least once (2026-12-21, the user: หลัง as a classifier came up, a meaning never
+  // known; one miss gave it the lowest recall of all, so it led the list). A card only ever missed is Slipping's.
+  const gotRight = (it) => (it.h ? it.h.includes('1') : (it.reps || 0) > itemMisses(it));
+  const faded = Object.entries(items).filter(([ik, it]) => ik.endsWith(`##${dir}`) && !ik.startsWith('abc:') && it.s && it.last && gotRight(it))
     .map(([ik, it]) => ({ key: ik.slice(0, -(dir.length + 2)), r: fsrsR((now - it.last) / DAY, it.s) }))
     .filter((e) => e.r < 0.9 && state.cardIndex.has(e.key)).sort((a, b) => a.r - b.r);
   const phraseOf = (e) => isPhraseCard(state.cardIndex.get(e.key).card);
