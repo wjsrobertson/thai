@@ -150,7 +150,6 @@
       "group": "First Words",
       "name": "Pronouns in Practice",
       "phrases": true,
-      "learn": "grammar-who:pairs",
       "cards": [
         { "thai": "ไปไหนมา", "translit": "pai nǎi maa", "english": "where have you been?", "note": "Often just a greeting; ไปธุระมา (been out on errands) is a fine answer.", "words": ["ไป::to go", "ไหน::where / which", "มา::to come"] },
         { "thai": "กินข้าวหรือยัง", "translit": "gin khâao rʉ̌ʉ-yang", "english": "have you eaten yet?", "note": "Really a greeting, like \"how are you?\". …หรือยัง = …yet? Answer กินแล้ว, or ยัง (not yet).", "words": ["กิน::to eat", "ข้าว::rice", "หรือยัง::… yet? (question tag)"] },
@@ -178,7 +177,6 @@
       "category": "Basics",
       "group": "First Words",
       "name": "Nicknames",
-      "learn": "grammar-who:nick",
       "cards": [
         { "thai": "ชื่อเล่น", "translit": "chʉ̂ʉ-lên", "english": "nickname", "note": "Almost every Thai has one and uses it daily, often an English word, a fruit or an animal: Nok, Lek, Ben…" },
         { "thai": "ชื่อจริง", "translit": "chʉ̂ʉ-jing", "english": "real (formal) name" },
@@ -939,7 +937,6 @@
       "group": "Time & Date",
       "name": "Days of the Week",
       "description": "วัน (wan) means \"day\". Each day is named after a planet.",
-      "learn": "date:days",
       "cards": [
         { "thai": "วัน", "translit": "wan", "english": "day" },
         { "thai": "สัปดาห์", "translit": "sàp-daa", "english": "week", "note": "Formal. In speech, อาทิตย์ (aa-thít) — literally \"sun\" — is more common for \"week\"." },
@@ -1148,7 +1145,6 @@
       "category": "Conversation",
       "name": "Saying No Without Saying No",
       "phrases": true,
-      "learn": "phrases:later",
       "cards": [
         { "thai": "ไม่ค่อยว่าง", "translit": "mâi khɔ̂i wâang", "english": "I'm a bit busy (lit. not very free)", "note": "Means: I'm not coming. An answer to the invitation, not a report on the diary.", "words": ["ไม่ค่อย::not really / not often / hardly", "ว่าง::empty / free / available"] },
         { "thai": "ไว้คราวหน้า", "translit": "wái khraao-nâa", "english": "next time", "note": "Usually a no to this time. A real yes comes with a day.", "words": ["ไว้::(keep / for later)", "คราวหน้า::next time"] },
@@ -1174,7 +1170,6 @@
       "name": "Staying Vague: Nosy Questions",
       "description": "Thais ask about pay, age and love life freely; a vague answer is just as normal.",
       "phrases": true,
-      "learn": "phrases:vague",
       "cards": [
         { "thai": "เงินเดือนเท่าไหร่", "translit": "ngən-dʉan thâo-rài", "english": "how much do you earn? (lit. salary how much)", "note": "Thais ask it freely; a vague answer is normal. Also ได้เงินเดือนเท่าไหร่.", "words": ["เงินเดือน::salary", "เท่าไหร่::how much / how many"] },
         { "thai": "พอกินพอใช้", "translit": "phɔɔ gin phɔɔ chái", "english": "enough to get by (lit. enough to eat, enough to spend)", "note": "The usual answer about pay: not rich, not poor.", "words": ["พอ::enough / as soon as", "กิน::to eat", "พอ::enough / as soon as", "ใช้::to use"] },
@@ -1473,7 +1468,6 @@
       "id": "lang-grammar-grammar-terms-sounds-tones",
       "category": "Talking About Language",
       "name": "Grammar Terms: Sounds & Tones",
-      "learn": "tones:tones",
       "cards": [
         { "thai": "พยัญชนะ", "translit": "phá-yan-chá-ná", "english": "consonant" },
         { "thai": "สระ", "translit": "sà-rà", "english": "vowel" },
@@ -1558,7 +1552,6 @@
       "group": "Words & Spelling",
       "name": "The 20 ใ Words",
       "description": "Two letters write the vowel ai: ใ (ไม้ม้วน) and ไ (ไม้มลาย). Only these 20 words use ใ; every other ai word uses ไ.",
-      "learn": "words:spelling",
       "cards": [
         { "thai": "ใหญ่", "translit": "yài", "english": "big" },
         { "thai": "ใหม่", "translit": "mài", "english": "new / again" },
@@ -1588,7 +1581,6 @@
       "group": "Words & Spelling",
       "name": "Reading Compounds",
       "description": "Pali and Sanskrit compounds: a linking sound (รัฐบาล rát-thà-baan), or two sounds merged (ธนาคาร).",
-      "learn": "words:compounds",
       "cards": [
         { "thai": "รัฐบาล", "translit": "rát-thà-baan", "english": "government", "note": "รัฐ rát (state) + บาล (keeping): the ฐ is said again, rát-thà." },
         { "thai": "ราชการ", "translit": "râat-chá-gaan", "english": "government service / civil service", "note": "ราช râat (royal) + การ (work): râat-chá-gaan." },
@@ -1615,7 +1607,6 @@
       "group": "Words & Spelling",
       "name": "Homophones & Homographs",
       "description": "One sound, several spellings (บาท, บาตร); one spelling, two readings (สระ sà, sà-rà).",
-      "learn": "words:same",
       "cards": [
         { "thai": "ค่า", "translit": "khâa", "english": "value", "note": "Also cost, fee. The same sound as ฆ่า (to kill) and ข้า (I, rough)." },
         { "thai": "ฆ่า", "translit": "khâa", "english": "to kill", "note": "The same sound as ค่า (value) and ข้า (I)." },
@@ -1644,7 +1635,6 @@
       "category": "Talking About Language",
       "group": "Words & Spelling",
       "name": "Borrowed from Further Afield",
-      "learn": "words:origins",
       "cards": [
         { "thai": "ทุเรียน", "translit": "thú-rian", "english": "durian", "note": "Malay: durian, from duri, \"thorn\"." },
         { "thai": "มังคุด", "translit": "mang-khút", "english": "mangosteen", "note": "Malay: manggustan, a form of manggis." },
@@ -1677,7 +1667,6 @@
       "category": "Talking About Language",
       "group": "Words & Spelling",
       "name": "Commonly Misspelt Words",
-      "learn": "words:spelling",
       "cards": [
         { "thai": "สังเกต", "translit": "sǎng-gèet", "english": "to observe / notice", "note": "Not สังเกตุ: nothing after the ต." },
         { "thai": "อนุญาต", "translit": "à-nú-yâat", "english": "to permit, allow", "note": "Not อนุญาติ: nothing after the ต." },
@@ -1707,7 +1696,6 @@
       "group": "Words & Spelling",
       "name": "Rhyme & Alliteration",
       "description": "When two Thai syllables rhyme (กิน, ดิน, หิน), when they don't (กัน, การ), and alliteration (ร่าเริง).",
-      "learn": "words:rhyme",
       "cards": [
         { "thai": "กิน", "translit": "gin", "english": "to eat", "note": "Rhymes with ดิน and หิน: the vowel i and the final n." },
         { "thai": "ดิน", "translit": "din", "english": "soil / earth", "note": "Rhymes with กิน and หิน, though หิน is rising." },
@@ -2714,7 +2702,6 @@
       "group": "Classifiers",
       "name": "Classifiers: People, Animals & Objects",
       "description": "Every noun has a classifier: noun + number + classifier. \"Two books\" = หนังสือสองเล่ม.",
-      "learn": "classifiers:everyday",
       "cards": [
         { "thai": "คน", "translit": "khon", "english": "(classifier) people", "note": "Two people = คนสองคน. Also the word for \"person\"." },
         { "thai": "ตัว", "translit": "tua", "english": "(classifier) animals, clothing, furniture", "note": "Three cats = แมวสามตัว. Also covers shirts and chairs." },
@@ -2748,7 +2735,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Food, Vehicles, Places & Time",
-      "learn": "classifiers:container",
       "cards": [
         { "thai": "ขวด", "translit": "khùat", "english": "(classifier) bottles", "note": "Also the word for \"bottle\"." },
         { "thai": "แก้ว", "translit": "gɛ̂ɛo", "english": "(classifier) glasses (drinking)" },
@@ -2781,7 +2767,6 @@
       "description": "Where the classifier goes. Each card is a short phrase; the note gives the pattern.",
       "phrases": true,
       "suggest": false,
-      "learn": "grammar-which:count",
       "cards": [
         { "thai": "หนังสือเล่มนี้", "translit": "nǎng-sʉ̌ʉ lêm níi", "english": "this book", "note": "Noun + classifier + นี้ = this …: รถคันนี้, แมวตัวนี้.", "words": ["หนังสือ::book", "เล่ม::(classifier) books, knives", "นี้::this (after a noun)"] },
         { "thai": "รถคันนั้น", "translit": "rót khan nán", "english": "that car", "note": "Noun + classifier + นั้น = that …; โน้น = that … over there.", "words": ["รถ::car / vehicle", "คัน::(classifier) cars, vehicles, umbrellas, spoons", "นั้น::that (after a noun)"] },
@@ -2808,7 +2793,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Shops, Packs & Bunches",
-      "learn": "classifiers:container",
       "cards": [
         { "thai": "ชาม", "translit": "chaam", "english": "(classifier) bowls", "note": "ก๋วยเตี๋ยวสองชาม = two bowls of noodles." },
         { "thai": "ถุง", "translit": "thǔng", "english": "(classifier) bags (of)", "note": "ส้มสองถุง = two bags of oranges." },
@@ -2840,7 +2824,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Monks, Films & More",
-      "learn": "classifiers:respect",
       "cards": [
         { "thai": "ท่าน", "translit": "thân", "english": "(classifier) people (polite)", "note": "กี่ท่านคะ = How many of you? (at a restaurant). คน is everyday; ท่าน is for guests and elders." },
         { "thai": "รูป", "translit": "rûup", "english": "(classifier) monks, pictures", "note": "พระห้ารูป = five monks. ถ่ายไปสิบรูป = took ten pictures." },
@@ -2866,7 +2849,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Kinds, Times & Measures",
-      "learn": "classifiers:kinds",
       "cards": [
         { "thai": "อย่าง", "translit": "yàang", "english": "(classifier) kinds, sorts; things, items", "note": "ผลไม้สามอย่าง = three kinds of fruit." },
         { "thai": "แบบ", "translit": "bɛ̀ɛp", "english": "(classifier) styles, designs, models", "note": "เสื้อสามแบบ = three styles of shirt." },
@@ -2897,7 +2879,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Royal, Religious & Formal",
-      "learn": "classifiers:respect",
       "cards": [
         { "thai": "พระองค์", "translit": "phrá-ong", "english": "(classifier) kings, senior royals and the Buddha", "note": "พระมหากษัตริย์สองพระองค์ = two kings." },
         { "thai": "ช้าง", "translit": "cháang", "english": "(classifier) royal elephants (white elephants)", "note": "ช้างเผือกสามช้าง = three white elephants." },
@@ -2919,7 +2900,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Farming, Crafts & Old Measures",
-      "learn": "classifiers:container",
       "cards": [
         { "thai": "ไร่", "translit": "râi", "english": "(classifier) rai (land: 1,600 m²)", "note": "ที่ดินห้าไร่ = five rai of land." },
         { "thai": "งาน", "translit": "ngaan", "english": "(classifier) events, jobs; ngan (land: 400 m²)", "note": "ที่ดินสองงาน = two ngan of land." },
@@ -2947,7 +2927,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Shops, Groups & Plans",
-      "learn": "classifiers:self",
       "cards": [
         { "thai": "ร้าน", "translit": "ráan", "english": "(classifier) shops, stalls", "note": "ข้าวแกงสองร้าน = two curry-on-rice stalls." },
         { "thai": "ฝ่าย", "translit": "fàai", "english": "(classifier) departments, sides", "note": "ฝ่ายขายสองฝ่าย = two sales departments." },
@@ -2978,7 +2957,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Nests, Logs, Holes & Jabs",
-      "learn": "classifiers:kinds",
       "cards": [
         { "thai": "รัง", "translit": "rang", "english": "(classifier) nests, hives", "note": "รังนกสองรัง = two birds' nests." },
         { "thai": "กิ่ง", "translit": "gìng", "english": "(classifier) branches, tusks", "note": "กิ่งไม้สามกิ่ง = three branches." },
@@ -3008,7 +2986,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Systems, Values & Lines",
-      "learn": "classifiers:self",
       "cards": [
         { "thai": "ขั้น", "translit": "khân", "english": "(classifier) steps, grades (rank, salary)", "note": "ยศสองขั้น = two ranks." },
         { "thai": "ข้อหา", "translit": "khɔ̂ɔ-hǎa", "english": "(classifier) charges (offences)", "note": "ความผิดสามข้อหา = three offences." },
@@ -3037,7 +3014,6 @@
       "category": "Grammar",
       "group": "Classifiers",
       "name": "Classifiers: Punches, Wheels & Shelves",
-      "learn": "classifiers:self",
       "cards": [
         { "thai": "คืน", "translit": "khʉʉn", "english": "(classifier) nights", "note": "สวดอภิธรรมเจ็ดคืน = seven nights of funeral chanting." },
         { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "(classifier) stacked discounts", "note": "ส่วนลดสองต่อ = two stacked discounts. ลดสองต่อ: two discounts on top of each other." },
@@ -3099,7 +3075,6 @@
       "category": "Grammar",
       "name": "Polite Particles (Deep Dive)",
       "description": "These tiny end-of-sentence words change tone, politeness, and gender. Skipping them sounds blunt; using them right = native-feeling speech.",
-      "learn": "grammar-polite:polite",
       "cards": [
         { "thai": "ครับ", "translit": "khráp", "english": "polite particle (male)", "note": "The polite ending for men, statement or question. Also the everyday yes: ครับ alone agrees or shows you're listening, and ครับ? answers when someone calls you." },
         { "thai": "ค่ะ", "translit": "khâ", "english": "polite particle (female, statement)", "note": "Falling tone, for statements; คะ (high) asks. Also the everyday yes: ค่ะ alone agrees or shows you're listening." },
@@ -88716,7 +88691,6 @@
       "group": "Beliefs & Traditions",
       "name": "Monks: Talking To and About",
       "description": "Monks have their own words for eat, sleep, fall ill and die.",
-      "learn": "words:register",
       "cards": [
         { "thai": "หลวงพ่อ", "translit": "lǔang-phɔ̂ɔ", "english": "Luang Por (a senior monk; lit. royal father)", "note": "For an abbot or a respected older monk, and before a famous monk's name." },
         { "thai": "หลวงพี่", "translit": "lǔang-phîi", "english": "a younger monk (lit. royal elder brother)", "note": "For a monk not much older than you." },
@@ -88982,7 +88956,6 @@
       "group": "Language & Literature",
       "name": "Register Ladders: Eat, Sleep, Ill, Die",
       "description": "One idea, many words: from rude to royal, by who is doing it and where you are.",
-      "learn": "words:register",
       "cards": [
         { "thai": "แดก", "translit": "dɛ̀ɛk", "english": "to eat (rude)", "note": "Like \"stuff your face\". Fine among close friends, rude otherwise." },
         { "thai": "กิน", "translit": "gin", "english": "to eat", "note": "Also to take medicine: กินยา. Polite: ทาน." },
@@ -89628,7 +89601,6 @@
       "category": "Culture & Values",
       "group": "Language & Literature",
       "name": "Poetry: How Verse Works",
-      "learn": "words:rhyme",
       "cards": [
         { "thai": "บท", "translit": "bòt", "english": "piece (of writing), lesson, verse", "note": "In verse, a stanza: a กลอนแปด บท has four วรรค." },
         { "thai": "วรรค", "translit": "wák", "english": "space (between words); line of verse", "note": "In a กลอนแปด, a line of about eight syllables. เว้นวรรค is to leave a space." },
@@ -89658,7 +89630,6 @@
       "group": "Language & Literature",
       "name": "Poetic Words: Nature",
       "description": "Verse and song use many words for the same thing (คำไวพจน์).",
-      "learn": "words:poetic",
       "cards": [
         { "thai": "จันทร์", "translit": "jan", "english": "the moon (literary)", "note": "The everyday word is พระจันทร์. Also Monday, วันจันทร์." },
         { "thai": "จันทรา", "translit": "jan-thraa", "english": "moon (poetic, from Sanskrit)", "note": "แสงจันทรา, moonlight." },
@@ -89692,7 +89663,6 @@
       "category": "Culture & Values",
       "group": "Language & Literature",
       "name": "Poetic Words: People & Things",
-      "learn": "words:poetic",
       "cards": [
         { "thai": "นารี", "translit": "naa-rii", "english": "woman (poetic)", "note": "The everyday word is ผู้หญิง." },
         { "thai": "สตรี", "translit": "sà-trii", "english": "woman (formal)", "note": "Formal and in verse: ห้องน้ำสตรี, ladies' toilets." },

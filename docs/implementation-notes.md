@@ -14141,3 +14141,16 @@ The user: "remove the numbers ones". Its seven "Practise: … cards" buttons wen
 money, Thai numerals), and the one row that held nothing else. So no Learn page opens a topic now: `openTopicCards`
 is gone. The other way is as it was: 30 listed topics have a "Learn: …" button to their lesson (`learn`). Headless
 (app_eval): all six sections opened, only Explore and Quiz buttons left, no errors.
+
+## Topics: no Learn button (2026-12-21)
+
+The user, shown the 30 topics that still had a "Learn: …" button under their name: "I think we can remove those links.
+topics become just a list of words, phrases and stories". So nothing links a topic and a Learn page now, either way.
+
+- `learn` is gone from decks.json (30 topics), with `learnPlace`, `openLearnPlace`, the `#wordlist-learn` row and its
+  CSS. audit_decks.py's `LEARN_PLACES` went too; a topic with a `learn` key is an error now, so one can't come back
+  unread.
+- Nothing saved changes: no card key, no store part, no backup section (backup_check passes).
+- tools/probes/topic_learn.py lost its first part, which tapped each topic's button; it still opens every section of
+  the Learn pages and checks Classifiers', Words' and Phrases' switches.
+- Headless (app_eval): Rhyme & Alliteration, Days of the Week and Staying Vague open as lists with no button, no errors.

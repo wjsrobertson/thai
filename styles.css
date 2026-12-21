@@ -3574,9 +3574,6 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   .reader-th { font-size: calc(24px * var(--fs, 1)); }
 }
 
-/* A topic's way to where it's taught (its `learn`): a lesson's Practise button, the other way round. */
-.wordlist-learn { margin: -4px 0 16px; }
-.wordlist-learn[hidden] { display: none; }
 
 .read-aloud {
   white-space: nowrap;

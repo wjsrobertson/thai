@@ -45,30 +45,6 @@ USAGE_TAGS = {'Slang', 'Rude', 'Offensive', 'Southern', 'Isan', 'Northern'}  # a
 SECTION_LINKS = {'alphabet:consonants', 'alphabet:vowels', 'alphabet:symbols', 'alphabet:learn', 'tones:learn', 'tones:listen',
                  'tones:read', 'words:learn'}  # app.js
 OVER_MAX_OK = {'script-consonants-all'}
-# Where a listed topic's subject is taught (its `learn`; app.js learnPlace, 2026-12-20): a place, or
-# place:a section of that place's lesson. Grammar's are grammar-<chapter>, its sections grammar.js's.
-LEARN_PLACES = {
-    'tones': {'tones', 'method', 'class', 'marks', 'ends', 'chart', 'chant', 'lead', 'odd'},
-    'tones-read': set(),
-    'alphabet': {'written', 'classes', 'vowels', 'final', 'rr', 'sounds', 'pairs', 'words'},
-    'time': {'hours', 'minutes', 'parts', 'long'},
-    'date': {'days', 'dates'},
-    'words': {'origins', 'compounds', 'same', 'rhyme', 'poetic', 'register', 'spelling'},
-    'phrases': {'later', 'reason', 'twice', 'yes', 'vague'},
-    'classifiers': {'count', 'everyday', 'container', 'self', 'kinds', 'respect'},
-}
-
-
-def learn_place_ok(to):
-    place, _, sec = to.partition(':')
-    if place.startswith('grammar-'):
-        src = (Path(__file__).resolve().parent.parent / 'grammar.js').read_text()
-        chapters = re.split(r"\n    id: '", src)[1:]
-        for ch in chapters:
-            if ch.split("'")[0] == place[8:]:
-                return not sec or f"{{ id: '{sec}'," in ch.split('sections: [', 1)[-1]
-        return False
-    return place in LEARN_PLACES and (not sec or sec in LEARN_PLACES[place])
 
 
 def words(e, keep_parens=True):
@@ -103,8 +79,10 @@ def audit(decks):
         # Where a topic's taught: it's that section's data, in no list of topics (2026-12-16, app.js SECTION_LINKS).
         if 'section' in dk and dk['section'] not in SECTION_LINKS:
             errors['topic "section" not a place in SECTION_LINKS'].append(f"{dk['name']}: {dk['section']}")
-        if 'learn' in dk and (dk.get('section') or dk.get('passage') or not learn_place_ok(dk['learn'])):
-            errors['topic "learn" not a place in LEARN_PLACES (or on a topic that isn\'t listed)'].append(f"{dk['name']}: {dk['learn']}")
+        # A topic's button to where it's taught, gone 2026-12-21 (the user: topics are "just a list of words, phrases
+        # and stories"): the key isn't read any more.
+        if 'learn' in dk:
+            errors['topic "learn": no longer used (2026-12-21)'].append(dk['name'])
         # Left out of Vocabulary's Phrases from your words (2026-11-28): a drill's fill-ins (6 am, two
         # hours, this book). `suggest: false` on a phrase topic or card; `true` on a card brings one back.
         if 'suggest' in dk and (dk['suggest'] is not False or not dk.get('phrases')):

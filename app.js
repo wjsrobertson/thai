@@ -406,7 +406,6 @@ const els = {
   installActions: document.getElementById('install-actions'),
   installBtn: document.getElementById('install-btn'),
   offlineHelp: document.getElementById('offline-help'),
-  wordlistLearn: document.getElementById('wordlist-learn'),
   readingSection: document.getElementById('reading-section'),
   readingLibrary: document.getElementById('reading-library'),
   readingList: document.getElementById('reading-list'),
@@ -1083,37 +1082,6 @@ const SECTION_LINKS = {
   'tones:read': ['Tones: Read', 'A word’s tone from its spelling'],
   'words:learn': ['Words: Learn', 'Where Thai words come from'],
 };
-// A listed topic's way to where its subject is taught (decks.json `learn`; 2026-12-20, the user, of the topics'
-// intros: "get rid of all the special intros and just have the topics as word/phrase lists … add links to other
-// app sections / learn pages"). A place, or place:the lesson's section to open there. What an intro said is on that
-// page now; the topic's page has a button to it under its name (renderWordlist). tools/audit_decks.py knows the places.
-function learnPlace(to = '') {
-  const [place, sec = ''] = to.split(':');
-  const lesson = (key, label, go, page = place) => ({ label: `Learn: ${label}`, go: () => {
-    if (sec && pageNow() === page) lessonsOpen.set(key, sec); // the same tab (a Words topic to Words' Learn): nothing arrives
-    else if (sec) lessonBack = { page, to: null, open: new Map([[key, sec]]), left: null }; // arriveLessons opens it
-    go();
-  } });
-  if (place === 'tones') return lesson('tones', 'Tones', () => goTonePage('learn'));
-  if (place === 'tones-read') return { label: 'Practise: Tones, Read', go: () => goTonePage('read') };
-  if (place === 'alphabet') return lesson('alphabet', 'Alphabet', () => goAlphaPage('learn'));
-  if (place === 'time' || place === 'date') return lesson(place, place === 'date' ? 'Date' : 'Time', () => { setPreferences({ timePage: 'learn', timeKind: place }); goTo('time'); }, 'time');
-  if (place === 'words' || place === 'phrases') return lesson(place, place === 'words' ? 'Words' : 'Phrases', () => goStudyLearn(place));
-  if (place === 'classifiers') return lesson('classifiers', 'Classifiers', () => goClfPage('learn'));
-  if (place.startsWith('grammar-')) {
-    const ch = GRAMMAR_CHAPTERS.find((c) => c.id === place.slice(8));
-    return ch ? lesson(`grammar-${ch.id}`, `Grammar, ${ch.name}`, () => openGrammar(ch.id, 'learn'), 'grammar') : null;
-  }
-  return null;
-}
-async function openLearnPlace(to) {
-  const at = learnPlace(to);
-  if (!at) return;
-  if (to.startsWith('classifiers') && !clfData) await loadClf(); // its lesson is drawn from them
-  at.go();
-  // The section it opened, to the top (under the bar: scroll-margin), as a tap on its heading leaves it.
-  [...document.querySelectorAll('.lesson-head[aria-expanded="true"]')].find((h) => h.offsetParent)?.scrollIntoView({ block: 'start' });
-}
 function openSectionLink(to) {
   const [section, at] = to.split(':');
   if (section === 'tones') return goTonePage(at || 'learn');
@@ -8340,10 +8308,8 @@ function renderWordlist() {
   els.wordlistDeckName.replaceChildren(title, ...desc);
   // No intro or tiles under the name since 2026-12-20 (the user: "get rid of all the special intros and just have
   // the topics as word/phrase lists"): a topic's `about` and `board` drew here till then. What they said is on the
-  // Learn pages, and the topic has a button to its place there.
-  const learn = deck.kind === 'topic' ? learnPlace(deck.decks[0].learn) : null;
-  els.wordlistLearn.hidden = !learn;
-  els.wordlistLearn.replaceChildren(...(learn ? [lessonPractise(learn.label, () => openLearnPlace(deck.decks[0].learn))] : []));
+  // Learn pages. A topic had a button to its place there (decks.json `learn`) till 2026-12-21: the user, "topics
+  // become just a list of words, phrases and stories".
   const kind = scopeKind(deck); // a choice of phrases adds to your phrase list (2026-11-22)
   const words = targetWords(kind);
   const target = targetList(kind);
@@ -17076,7 +17042,7 @@ function renderClf() {
 // ---------- Classifiers' Learn (2026-12-20) ----------
 // The user, of the topics' intros: "add Classifiers → Learn and move that across". Twelve Grammar → Classifiers
 // topics each opened with a paragraph of rules of thumb; they're one lesson here (buildLesson, as Tones'), and the
-// topics are plain lists with a button to it (decks.json `learn`: learnPlace). The text is this page's own. Every
+// topics are plain lists (with a button to it till 2026-12-21). The text is this page's own. Every
 // example is a counted phrase of data/classifiers.json, said from its words' clips as the List's are, and every Thai
 // word in the text a classifier's card. A section ends on where it's practised: a set's List or Quiz.
 function renderClfLearn() {

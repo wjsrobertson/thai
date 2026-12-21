@@ -81,9 +81,8 @@ A topic holds at most 25 cards, and every word in a story needs a topic card. In
 phrases, a drill's fill-ins (6 am, two hours, this book) get `"suggest": false`, so Vocabulary
 doesn't offer them as phrases to learn. A slang, rude or regional word is marked in the Dictionary from its
 topic; `"tag"` on a topic or card overrides it (`false`: an ordinary word there; or one of `USAGE_TAGS`). Commit only the new
-mp3s that `data/audio/manifest.json` refers to. A listed topic can name where its subject is taught
-(`"learn"`: `tones:ends`, `grammar-who:pairs`, `classifiers:self`; `audit_decks.py` knows the places): its page gets
-a button there. A topic with `"section"` is that section's data, in no list and not opened as a topic (all of Thai Script, 2026-12-21). What explains a subject goes on that Learn page, not in a topic's `about` (the user's call, 2026-12-20). Thai that a
+mp3s that `data/audio/manifest.json` refers to. A topic is a plain list of words or phrases, with its stories: no intro, and no links to or
+from the Learn pages (the user's calls, 2026-12-20 and 2026-12-21). A topic with `"section"` is that section's data, in no list and not opened as a topic (all of Thai Script, 2026-12-21). What explains a subject goes on that Learn page, not in a topic's `about` (the user's call, 2026-12-20). Thai that a
 Learn page's text names and no card, note or story has goes in `data/learn-phrases.json`, so it's recorded. The voice's known misreadings are respelt in
 `spoken_text()` (tools/gen_audio.py); a new one goes there.
 
