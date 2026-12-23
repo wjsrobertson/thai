@@ -10553,7 +10553,7 @@ untouched. It fixes what made the app cramped on iPhone:
 - **Wordlist:** each table row becomes a grid card (text stacked on the left, 🔊 on the right).
   "Add all to Review" and "Read all" share their row in two equal halves, under the full-width
   topic button.
-  The header row stays as a compact bar of column names.
+  The header row stayed as a compact bar of column names till 2026-12-23 ("No column headings on a phone").
 - **Modals:** the deck picker and Settings become full-screen sheets; the deck rows
   drop the progress bar.
 - **iOS details:**
@@ -14238,3 +14238,11 @@ Messaging (`.ty-pick-head`). A kind with no list, or none a search finds, has no
 (and the Typing tab's note) moved in to line up with the rows' text; on a phone they started 7 left of it, past the
 search box's edge. Checked headless with lists of the same name in both kinds: 390×664, 390×844 (Light,
 Largest) and 1280×800; searches; picking the phrase list 'Test' types its phrases, and only its row is marked.
+
+## No column headings on a phone (2026-12-23)
+
+The user, with the Dictionary's search results on the iPhone: "on mobile please do not show the
+Thai/Transliteration/English headings". A row's text is stacked there, so they headed no columns. mobile.css hides
+`.wordtable thead`, which is every table with them: the Dictionary (Thai and English), Words' and Phrases' List, and
+Classifiers' List (Thai, Transliteration, Counts), made to look as Words'. A wider screen, where the columns are
+real, keeps them. Checked headless at 390×664 and 390×844 (Largest), and 1280×800, where they still show.
