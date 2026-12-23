@@ -78,6 +78,7 @@ const els = {
   tlModes: document.getElementById('tl-modes'),
   tlScore: document.getElementById('tl-score'),
   tlPlay: document.getElementById('tl-play'),
+  tlMid: document.getElementById('tl-mid'), // Listen's word between two mid tones (toneMidPress)
   tlWave: document.getElementById('tl-wave'),
   tlTh: document.getElementById('tl-th'),
   tlTr: document.getElementById('tl-tr'),
@@ -6724,6 +6725,38 @@ function toneSpeakerPress() {
     stopAudio();
   } else toneSayQuestion();
 }
+// Listen's word between two mid tones (2026-12-23, the user: "It plays a mid word before and after the word being
+// checked, so the listener can hear it relative to mid tone… perhaps we always use the same word before and after"),
+// joined as one clip (joinedPhraseUrl). The word is ลาง, chosen by measuring the 603 one-syllable mid words' clips:
+// said alone most of them fall some 6 semitones (มา 7, อา 7), no yardstick for a mid; ลาง keeps within 1.2, near the
+// voice's middle, and is long enough to hold. It's a rare word ("omen"), so it makes no phrase with what's asked, as
+// แดง "red" or ลอง "to try" would. แดง is for ลาง itself. Not on Same?, whose two words are compared with each other.
+const TONE_MID_WORDS = ['ลาง', 'แดง'];
+const TONE_MID_GAP = 0.15; // about 0.2 s with the voices' own edges: apart, but the first still in the ear
+function toneMidPhrase(say) {
+  const mid = TONE_MID_WORDS.find((w) => w !== say && toneHearable({ thai: w }));
+  if (!mid) return null;
+  const text = `${mid} ${say} ${mid}`;
+  phraseParts.set(text, [mid, say, mid]);
+  phraseGaps.set(text, TONE_MID_GAP);
+  return text;
+}
+function toneMidPress() {
+  if (els.tlMid.hidden) return;
+  if (els.tlMid.classList.contains('playing')) {
+    tonePlayRun += 1;
+    stopAudio();
+  } else toneSay(els.tlMid.dataset.say);
+}
+// Its icon: the word, as bars of its waveform, between two level lines.
+function toneMidIcon() {
+  const svg = lineIcon('speaker-icon', '0 0 24 24', 'M1.5 12H6M18 12h4.5');
+  const word = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  word.setAttribute('d', 'M9 9v6M12 5.5v13M15 9v6');
+  word.setAttribute('class', 'mid-word');
+  svg.append(word);
+  return svg;
+}
 // Same?: two words of a Tone Pairs set, the same one twice half the time; a different one is more often
 // of a tone you mix up with the first's. Half dealt, not tossed (2026-12-16, the user: "I got 5 different in
 // a row - need to have about an equal chance of different vs same"; a coin's run of five came about one
@@ -6920,6 +6953,10 @@ function renderToneQuiz() {
   const wordCard = mode !== 'word' || page === 'listen'; // the card holds a word; Read's Which word, a tone
   // The speaker: Listen's always; Read's once the word's been answered (its sound would give it away).
   els.tlPlay.style.visibility = q && wordCard && (page === 'listen' || answered) ? '' : 'hidden';
+  const between = q && page === 'listen' && !q.pair ? toneMidPhrase(q.say) : null;
+  els.tlMid.hidden = !between;
+  els.tlMid.dataset.say = between || '';
+  els.tlMid.classList.toggle('playing', !!between && sayingNow(between));
   if (!q) { // nothing to ask: the Tone Pairs topics hidden, or no recordings yet (offline, the first time)
     els.tlScore.textContent = '';
     els.tlTh.replaceChildren();
@@ -7124,7 +7161,8 @@ function answerTone(i) {
   }
 }
 
-// The quizzes' keys: 1–5 an answer, P the word again, → (or Enter or Space off a button) the next.
+// The quizzes' keys: 1–5 an answer, P the word again, M it between two mid tones (Listen), → (or Enter or Space off a
+// button) the next.
 function handleToneKey(e) {
   const quiz = state.toneQuiz;
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT' || !['read', 'listen'].includes(tonePage()) || !quiz?.q) return;
@@ -7132,6 +7170,7 @@ function handleToneKey(e) {
   const answered = quiz.picked !== null;
   if (/^[1-5]$/.test(key)) answerTone(+key - 1);
   else if (key === 'p' && (quiz.page === 'listen' || answered)) (quiz.page === 'listen' ? toneSayQuestion() : speak(quiz.q.say));
+  else if (key === 'm') toneMidPress();
   else if (answered && (key === 'arrowright' || ((key === 'enter' || key === ' ') && e.target.tagName !== 'BUTTON' && e.target.getAttribute('role') !== 'button'))) {
     e.preventDefault();
     nextToneQuestion();
@@ -11547,6 +11586,10 @@ function tickPlayback() {
     if (playing && !over && w.dataset.url === playingUrl) {
       const { start = 0, end = sampleAudio.duration || 1 } = w.wave || {};
       lit = Math.round(clamp((t - start) / Math.max(0.05, end - start), 0, 1) * WAVE_BARS);
+    } else if (playing && !over && w.dataset.url) {
+      // Its word within a joined clip (Listen's, between two mid tones): lit while that word is said, not the others.
+      const part = joinedAt.get(playingUrl)?.find((p) => p.url === w.dataset.url);
+      if (part && t >= part.from && t <= part.to) lit = Math.round(((t - part.from) / Math.max(0.05, part.to - part.from)) * WAVE_BARS);
     }
     [...w.children].forEach((bar, i) => bar.classList.toggle('on', i < lit));
   }
@@ -15074,6 +15117,7 @@ const PHRASE_GAP = 0.06; // with the voices' own edges, about 0.13 s between wor
 const phraseGaps = new Map(); // a phrase with a gap of its own (Grammar's sentences: grammar.js WORD_GAP)
 const partVoices = new Map(); // a part's clip's URL -> Promise of its voice (Float32Array), or null
 const joinedPhrases = new Map(); // a phrase -> Promise of its joined clip's blob URL, or null
+const joinedAt = new Map(); // a joined clip's URL -> its parts, [{ url, from, to }] in seconds (tickPlayback)
 function partVoice(url) {
   if (!partVoices.has(url)) {
     partVoices.set(url, (async () => {
@@ -15110,14 +15154,17 @@ function joinedPhraseUrl(text, parts) {
       const gap = Math.round((phraseGaps.get(text) ?? PHRASE_GAP) * PHRASE_RATE);
       const pcm = new Float32Array(voices.reduce((n, v) => n + v.length, 0) + gap * (voices.length - 1));
       let at = 0;
-      voices.forEach((v) => { pcm.set(v, at); at += v.length + gap; });
-      return URL.createObjectURL(wavBlob(pcm, PHRASE_RATE));
+      const where = [];
+      voices.forEach((v, i) => { pcm.set(v, at); where.push({ url: urls[i], from: at / PHRASE_RATE, to: (at + v.length) / PHRASE_RATE }); at += v.length + gap; });
+      const joined = URL.createObjectURL(wavBlob(pcm, PHRASE_RATE));
+      joinedAt.set(joined, where);
+      return joined;
     })().catch(() => null).then((url) => {
       if (!url) joinedPhrases.delete(text);
       while (joinedPhrases.size > 40) { // the oldest goes
         const [old, made] = joinedPhrases.entries().next().value;
         joinedPhrases.delete(old);
-        made.then((u) => u && URL.revokeObjectURL(u));
+        made.then((u) => { if (u) { URL.revokeObjectURL(u); joinedAt.delete(u); } });
       }
       return url;
     }));
@@ -21905,6 +21952,8 @@ function bindEvents() {
   setupSpeaking();
   els.tlPlay.append(speakerIcon());
   els.tlPlay.addEventListener('click', toneSpeakerPress);
+  els.tlMid.append(toneMidIcon());
+  els.tlMid.addEventListener('click', toneMidPress);
   // A press in the card or on an answer, once answered, holds the move to the next word (answerTone).
   const holdToneNext = () => { if (state.toneQuiz?.picked != null) clearTimeout(toneStepTimer); };
   [els.tlPlay.closest('.tl-q'), els.tlAnswers].forEach((el) => el.addEventListener('pointerdown', holdToneNext));

@@ -14281,3 +14281,23 @@ names, and the Alphabet, Classifiers, Grammar, topics and typing stages change t
   (1–99 at first): "Hear a number and type it."
 
 The same links opened again after: only those changed. No store change.
+
+## Tones, Listen: the word between two mid tones (2026-12-23)
+
+The user, on Which tone: "Can we add an icon with a new play type. It plays a mid word before and after the word being
+checked, so the listener can hear it relative to mid tone. The words should not have any context related to the word
+being tested - perhaps we always use the same word before and after".
+
+- **The button** (`#tl-mid`, `toneMidPress`) is the speaker's twin in the card's top left corner, its icon a waveform
+  between two level lines. A second press stops it; M on a keyboard. On Which tone and Which word, before and after an
+  answer; not on Same?, whose two words are compared with each other, nor on Read.
+- **The mid word is always ลาง** (`TONE_MID_WORDS`), chosen by measuring the app's 603 one-syllable mid words with
+  speak.js's tracker. Said alone, a typical one falls 6 semitones by its end (มา and อา 7), so it's no yardstick; ลาง
+  keeps within 1.2, less than a semitone from the voice's middle, 320 ms long. It's rare ("some; omen"), so it makes
+  no phrase with the word asked: แดง "red" and ลอง "to try", also level, would. แดง stands in when ลาง is the word.
+- **One clip** of the three words' own recordings (`joinedPhraseUrl`), 0.15 s between them. Nothing new is recorded.
+- **The waveform** lights only while the word asked is said: `joinedAt` keeps where each part of a joined clip is, and
+  `tickPlayback` goes by it.
+- Checked headless: the joined clip's pitch for a word of each tone (ลาง the same 140 → 131 Hz each side; หมา from 113,
+  มาก to 164); press, stop, M, the speaker over it; every kind before and after an answer at 390×844, 390×664 (Light,
+  Largest) and 1280×800, nothing overlapping or scrolling. Not yet heard on the iPhone.
