@@ -1013,14 +1013,14 @@
         </div>
         <p class="setting-list-head">Vocabulary</p>
         <div class="setting-list">
-          <div class="setting-group" data-search="vocabulary phrases from your words order sort sorted topic shortest known short">
+          <div class="setting-group" data-search="vocabulary phrases compound words from your words order sort sorted topic shortest known short">
             <label class="setting-row">
-              <span class="setting-label">Phrases from your words</span>
+              <span class="setting-label">Phrases and compound words</span>
               <select id="setting-vocab-phrase-order">
                 <option value="topic">By topic</option>
                 <option value="shortest">Shortest first</option>
               </select>
-              <span class="setting-help">The phrases made of words you know, or one word short.</span>
+              <span class="setting-help">The ones made of words you know, or nearly.</span>
             </label>
           </div>
         </div>
@@ -1532,24 +1532,27 @@
         <!-- What the page is for (2026-12-19, the user's call: "the vocab seciton needs a one or two sentence
              description on the page - it is not as intuative as other sections"). A help paragraph at the
              foot went on 2026-11-22; this one is under the heading, where it's read first. -->
-        <p class="vocab-phrase-help" id="vocab-intro">Go through lists and say which words you know. The app counts them, and finds phrases and stories made of words you know.</p>
+        <p class="vocab-phrase-help" id="vocab-intro">Go through lists and say which words you know. The app counts them, and finds phrases, stories and compound words made of words you know.</p>
         <!-- Phrases from your words (renderPhrasePanel; 2026-11-22): how many use only words you know,
              and how many are one word short, opening their list. -->
         <button type="button" class="vocab-phrase-link" id="vocab-phrase-panel" hidden></button>
         <!-- Stories from your words (renderStoryPanel; 2026-11-29): how many are ready (0 or 1 new word)
              and almost (2 or 3), opening their list. -->
         <button type="button" class="vocab-phrase-link" id="vocab-story-panel" hidden></button>
+        <!-- Compound words from your words (renderCompoundPanel; 2026-12-23): เสือดาว "leopard" once you know
+             เสือ "tiger" and ดาว "star"; its list is the phrases' below. -->
+        <button type="button" class="vocab-phrase-link" id="vocab-compound-panel"></button>
         <!-- A card a list (vocabSourceRow), each opening its dialog (showVocabPop). The help paragraph
              under them went on 2026-11-22 (the run's "Do you know this word?" says it). -->
         <div class="vocab-sources" id="vocab-sources"></div>
       </div>
-      <!-- A list of Phrases from your words (renderVocabPhrases), in place of the page. -->
+      <!-- A list of Phrases, or Compound words, from your words (renderVocabPhrases), in place of the page. -->
       <div class="vocab-phrases" id="vocab-phrases" hidden>
         <div class="vocab-top">
           <button type="button" class="modal-back vocab-done" id="vocab-phrases-done" aria-label="Done" title="Done"><svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
-          <span class="vocab-run-name">Phrases from your words</span> <!-- as the page's card (2026-11-28); it ran out ("…known vocab…") at 390 -->
+          <span class="vocab-run-name" id="vocab-phrases-name">Phrases from your words</span> <!-- as the page's card (2026-11-28); it ran out ("…known vocab…") at 390 -->
         </div>
-        <div class="segmented vocab-phrase-kinds" role="radiogroup" aria-label="Which phrases">
+        <div class="segmented vocab-phrase-kinds" role="radiogroup" aria-label="Which ones">
           <button type="button" role="radio" class="seg-btn" data-phrase-kind="known" aria-checked="true"></button>
           <button type="button" role="radio" class="seg-btn" data-phrase-kind="short" aria-checked="false"></button>
           <button type="button" role="radio" class="seg-btn" data-phrase-kind="short2" aria-checked="false"></button>

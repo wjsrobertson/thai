@@ -14301,3 +14301,49 @@ being tested - perhaps we always use the same word before and after".
 - Checked headless: the joined clip's pitch for a word of each tone (ลาง the same 140 → 131 Hz each side; หมา from 113,
   มาก to 164); press, stop, M, the speaker over it; every kind before and after an answer at 390×844, 390×664 (Light,
   Largest) and 1280×800, nothing overlapping or scrolling. Not yet heard on the iPhone.
+
+## Vocabulary: Compound words from your words (2026-12-23)
+
+The user: "In the Vocab section we have 'Phrases from your words' and 'Stories from your words'. I would like to add a
+third section: 'Compound words from your words'. for example - if the user knows the word for tiger (sua) and star
+(dao), then they can be suggested the word 'suadao' - leopard… we don't currently have the concept of compound words or
+save compound word splits anywhere. Can you please think about this and implement in a clean way".
+
+**The splits** are `data/compounds.json`: a compound's card key -> its parts' card keys, in order. 3,451 of them.
+
+- **By card, not spelling**, since known is by meaning: กำลังใจ's กำลัง is "power", not the "-ing" one.
+- **In a file of their own, not on the cards.** A word's card is copied into every story that has it, and a card's
+  `words` means something else already: it makes a card a phrase to `isPhrase`, and splits it in a row.
+- **The parts it was put together from**, not the smallest: ห้องน้ำสาธารณะ is ห้องน้ำ + สาธารณะ. ห้องน้ำ has its own
+  entry, so learning one compound opens the next.
+- **Each decided by hand.** `tools/compounds.py` proposed the 4,195 word cards that other word cards spell end to end;
+  744 were turned down (`tools/specs/not-compounds.txt`, so they aren't asked again): chances of spelling (กำลัง), a
+  part with no card in the right sense (สระผม: สระ is "vowel" or "pond"), and what's a phrase, not a word (อาบน้ำหมา).
+  Checked against the 697 that list their `words`: the 45 whose meanings differed were gone through.
+- **After adding cards:** `python3 -u tools/compounds.py` says how many are undecided; `todo` and `decide` go through
+  them. `audit_decks.py --errors` fails on a compound or part whose card has gone; `--write` follows renamed keys.
+
+**The list** is the phrases' page (`renderVocabPhrases`), which now serves both: `FROM_WORDS` has what differs, and
+`state.vocabPhraseOf` ('phrases' or 'words') says which is showing. So the tree by topic, 50 at a time, Select into
+list, Add all, Show N already sorted, and every way out are the same code.
+
+- **Two tabs:** All parts known, and One part short (two short of a word of two parts would be every word).
+- **Under each:** what it's made of, "เสือ tiger + ดาว star". The Thai opens the compound and each part opens its own
+  word; a part not known yet is lit. The same line is on Select into's card.
+- **One marked known isn't suggested**, unlike a phrase: there's nothing left to learn.
+- **A classifier that counts the thing itself is that thing's meaning** (`partKnown`): กล่อง's "(classifier) boxes,
+  cartons" and "box". Most used asks by the classifier's card for some 40 of these, so a Yes there left ข้าวกล่อง a
+  part short. Only between a classifier and another card, only if they share a sense, and never over a No to the
+  part's own card. Of the pairs among the parts, 110 match and 66 don't (หลัง "back" and houses); each was read.
+- **Sorted answers** are the word lists' own (`store.wordChoices`): No to a word in a list's Select into leaves it out
+  here too, and the other way round. No change to the store or the backup format.
+- **Settings → Vocabulary's order** (by topic, or shortest first) goes for both.
+- **Select into's card** has a line more than a phrase's: at Largest on 390×664 it gives up its spacing before its text
+  shrinks (`ps-tight`), so its English is 22 px there, not 16.
+
+With the 1,500 most used known: 1,252 ready and 1,297 almost, worked out in under 10 ms.
+
+Checked with `tools/probes/vocab_compounds.py` at 390×664, 390×763, 390×844, 430×844 and 1280×800, Normal and Largest,
+dark, light and e-ink: เสือ and ดาว known give เสือดาว; the word and a part each opened and closed by ✕, Escape and the
+backdrop; one part short; known by meaning; Select into, Undo and Add all; ‹ and Escape; the phrases' list after it.
+Not yet tried on the iPhone.

@@ -342,7 +342,9 @@ const els = {
   setListOrder: document.getElementById('setting-list-order'),
   setVocabPhraseOrder: document.getElementById('setting-vocab-phrase-order'),
   vocabPhrasePanel: document.getElementById('vocab-phrase-panel'),
+  vocabCompoundPanel: document.getElementById('vocab-compound-panel'), // Compound words from your words (2026-12-23), whose list is the phrases'
   vocabPhrases: document.getElementById('vocab-phrases'),
+  vocabPhrasesName: document.getElementById('vocab-phrases-name'),
   vocabPhrasesDone: document.getElementById('vocab-phrases-done'),
   vocabPhraseKinds: [...document.querySelectorAll('[data-phrase-kind]')],
   vocabPhraseHelp: document.getElementById('vocab-phrase-help'),
@@ -496,7 +498,7 @@ const DEFAULT_SETTINGS = {
   testOrder: 'random',            // Test-mode card order: 'random' | 'deck' (the deck's own order)
   wordlistFirst: 'thai',          // the Topics page's first column: 'thai' | 'english' (Settings → List)
   listOrder: 'newest',            // your lists' words: 'newest' | 'oldest' added first (Settings → List; resolveListScope)
-  vocabPhraseOrder: 'topic',      // Vocabulary's Phrases from your words: 'topic' | 'shortest' (Settings → Vocabulary)
+  vocabPhraseOrder: 'topic',      // Vocabulary's Phrases and Compound words from your words: 'topic' | 'shortest' (Settings → Vocabulary)
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
   // devFeatures went 2026-12-03, came back 2026-12-15 for Speaking's mock-up, and went again 2026-12-18
   // (the user: "no longer required"; Speak is for everyone). A store's value is left there, unread, so a
@@ -574,8 +576,9 @@ const state = {
   vocabRun: null,           // Vocabulary's run while one is open: { id, src, history, thai, card } (startVocabRun)
   vocabPhrases: null,       // Phrases from your words while its list shows: 'known' | 'short' | 'short2' (renderVocabPhrases)
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
-  vocabPhraseOpen: new Set(), // by topic: the categories ('c:' + name) and topics ('t:' + id) open
-  vocabPhraseShowDone: false, // the phrases gone through one by one shown too (store.phraseChoices)
+  vocabPhraseOf: 'phrases', // what that list is of: 'phrases', or 'words' for Compound words from your words (FROM_WORDS)
+  vocabPhraseOpen: { phrases: new Set(), words: new Set() }, // by topic: the categories ('c:' + name) and topics ('t:' + id) open
+  vocabPhraseShowDone: { phrases: false, words: false }, // the ones gone through one by one shown too (store.phraseChoices, wordChoices)
   clfReading: { active: false, token: 0, thai: null }, // its List's Read all (readAllClf)
   clfQuiz: null,            // its Quiz (nextClfQuestion)
   grammarSay: { way: 'plain', mood: 'yes', who: 0, act: 0 }, // Grammar → Explore's sentence
@@ -8588,7 +8591,8 @@ function englishMarked(card, said = null) {
 }
 
 // `said`: the usage tag the page's topic gives all its words, so its rows don't each repeat it (englishMarked).
-function wordRow(c, cols, words, { said = null } = {}) {
+// `whole`: the Thai opens the card's own dialog though the card lists its words (a compound's row has them under it).
+function wordRow(c, cols, words, { said = null, whole = false } = {}) {
   const tr = document.createElement('tr');
   tr.dataset.key = c.key;
   if (state.reading.active && state.reading.currentKey === c.key) {
@@ -8604,7 +8608,7 @@ function wordRow(c, cols, words, { said = null } = {}) {
     // user's request; phraseWords); the row's buttons still add, spell and play the whole of it.
     // A phrase's Thai opens the phrase dialog instead, as its transliteration and English do
     // (2026-11-22, the user's call); its words are a tap away in there. Word gaps still show.
-    const parts = key === 'thai' && phraseWords(c);
+    const parts = key === 'thai' && !whole && phraseWords(c);
     const phrase = key === 'thai' && isPhraseCard(c);
     if (parts && phrase) {
       td.textContent = '';
@@ -19721,6 +19725,7 @@ function renderVocab() {
   }
   renderVocabHome();
   if (!vocabFreq) loadVocabFreq().then(() => { if (state.view === 'vocab' && !state.vocabRun) renderVocabHome(); });
+  if (!compoundParts) loadCompounds().then(() => { if (compoundParts && state.view === 'vocab') renderCompoundPanel(); });
 }
 
 // The page (tidied 2026-11-22, the user's call: "it is unwieldy"; each list was a card with its bars,
@@ -19738,6 +19743,7 @@ function renderVocabHome() {
   els.vocabSources.replaceChildren(...[vocabSourceRow(VOCAB_MOST_USED, look), ...vocabTree(look)].filter(Boolean));
   renderPhrasePanel(known);
   renderStoryPanel(known);
+  renderCompoundPanel();
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(vocabPopId)}"] .vocab-row-main`), { refresh: true });
 }
 
@@ -19810,7 +19816,40 @@ function vocabTree(look) {
 // Tone Chants, a template with a gap, an idiom not yet given one) can't be told, so isn't listed. A
 // word you haven't answered counts as one you don't know. The lists open in place of the page, a
 // table of List's rows (bookmark, spell, play), by topic or shortest first (Settings → Vocabulary).
+// Its page is Compound words' too (2026-12-23, vocabCompoundSets): FROM_WORDS has what differs, by what's in the
+// list, as its Add all and Select into go by (targetWords, SORT_CHOICES).
 const VOCAB_PHRASE_PAGE = 50;
+const FROM_WORDS = {
+  phrases: {
+    name: 'Phrases from your words',
+    sets: () => vocabPhraseSets(),
+    // Two words short's (2026-11-29) is a third half: the full wording kept, wrapping on a phone.
+    kinds: { known: 'All words known', short: 'One word short', short2: 'Two words short' },
+    help: {
+      known: 'Phrases made only of words you know. Tap one for its words, tones and stories.',
+      short: "Phrases you're one word from: the word you don't know yet is highlighted. Tap it, and if you know it, say so there.",
+      short2: "Phrases you're two words from: the words you don't know yet are highlighted. Tap one, and if you know it, say so there.",
+    },
+    empty: {
+      known: 'None yet: say which words you know, and the phrases made of them come here.',
+      short: 'None one word short.',
+      short2: 'None two words short.',
+    },
+  },
+  words: {
+    name: 'Compound words from your words',
+    sets: () => vocabCompoundSets(),
+    kinds: { known: 'All parts known', short: 'One part short' },
+    help: {
+      known: "Words you haven't marked as known, made only of ones you have. Tap a word, or a part of it, to see it.",
+      short: "Words you're one part from: the part you don't know yet is highlighted. Tap it, and if you know it, say so there.",
+    },
+    empty: {
+      known: 'None yet: say which words you know, and the compound words made of them come here.',
+      short: 'None one part short.',
+    },
+  },
+};
 let phraseCandidates = null; // [{ card, deck, words, thai: its words' Thai, each once }], built once
 // Not suggested (2026-11-28, the user's call: "1 o'clock, 2 o'clock… not really useful in the same way
 // as 'happy new year' or an idiom"): a drill's fill-ins, a pattern with one slot filled (6 am, the
@@ -19854,7 +19893,7 @@ function renderPhrasePanel(known) {
   const sets = vocabPhraseSets(known);
   els.vocabPhrasePanel.hidden = !sets.known.length && !sets.short.length; // gone through or not: the page can show them
   if (els.vocabPhrasePanel.hidden) return;
-  const n = (k) => vocabPhraseList(k, sets).length; // not gone through one by one
+  const n = (k) => vocabPhraseList(k, { of: 'phrases', sets }).length; // not gone through one by one
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   const text = el('span', 'vocab-phrase-text');
   // "Phrases from your words", "16 ready · 107 one word short" (the user's pick, 2026-11-28: two lines
@@ -19869,10 +19908,86 @@ function renderPhrasePanel(known) {
   const none = !n('known') && !n('short') && !n('short2');
   els.vocabPhrasePanel.disabled = none;
   els.vocabPhrasePanel.replaceChildren(text, ...(none ? [] : [el('span', 'vocab-phrase-chevron', '›')]));
-  els.vocabPhrasePanel.onclick = () => openVocabPhrases('known'); // always All words known, even empty (the user's call, 2026-11-26)
+  els.vocabPhrasePanel.onclick = () => openVocabPhrases('phrases', 'known'); // always All words known, even empty (the user's call, 2026-11-26)
 }
 
-const PHRASE_KIND_NAMES = { known: 'All words known', short: 'One word short', short2: 'Two words short' };
+// ---------- Compound words from your words (2026-12-23) ----------
+// The user's request: "if the user knows the word for tiger (sua) and star (dao), then they can be suggested
+// the word 'suadao' - leopard". What's made of what is data/compounds.json's, a compound's card key -> its
+// parts', each split checked by hand (tools/compounds.py says why there and not on the cards). A part counts
+// when it's known in the meaning it has there (Known by meaning, 2026-12-21): "power" for กำลังใจ, not the
+// "-ing" กำลัง. One you know already, or whose parts you're two short of, isn't suggested. A part that's a
+// compound itself is one part (ห้องน้ำสาธารณะ is ห้องน้ำ + สาธารณะ), so learning one opens the next.
+let compoundParts = null; // data/compounds.json
+let compoundLoad = null;
+let compoundCandidates = null; // as phraseCandidates: [{ card, deck, words: its parts' cards }]
+
+function loadCompounds() {
+  compoundLoad ||= fetch('data/compounds.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`compounds.json: ${res.status}`))))
+    .then((data) => { compoundParts = data; })
+    .catch(() => { compoundLoad = null; }); // tried again on the next visit
+  return compoundLoad;
+}
+
+// Is a part known, in its meaning? A classifier that counts the thing itself has the thing's meaning: กล่อง's
+// "(classifier) boxes, cartons" and its "box". Most used asks by the classifier's card for some 40 of those, and
+// that Yes left กล่องข้าว "lunchbox" a part short; so either card's does, unless the part's own was a No.
+const isClfCard = (c) => c.english.startsWith('(classifier)');
+const countedThings = (c) => glossParts(c.english.replace(/\([^)]*\)/g, ''))
+  .map((m) => m.replace(/^(an?|to) /, '').replace(/ies$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/([^s])s$/, '$1'));
+function partKnown(c, look) {
+  const own = look.card(c);
+  if (own !== undefined || !look.split(c.thai)) return own === 1;
+  const things = countedThings(c);
+  return vocabIndex().get(c.thai).cards.some(({ card }) => isClfCard(card) !== isClfCard(c) && look.card(card) === 1 && countedThings(card).some((m) => things.includes(m)));
+}
+
+function vocabCompoundSets() {
+  if (!compoundCandidates && compoundParts) {
+    compoundCandidates = [];
+    const seen = new Set();
+    for (const d of state.decks) { // under its first topic of words, as a phrase is under its first of phrases
+      if (d.passage || d.phrases || VOCAB_ASIDE.has(d.category) || d.category === 'Slang & Swearing') continue;
+      for (const card of d.cards) {
+        const key = cardKey(card);
+        const words = !seen.has(key) && compoundParts[key]?.map((k) => state.cardIndex.get(k)?.card);
+        seen.add(key);
+        if (words && words.every(Boolean)) compoundCandidates.push({ card, deck: d, words });
+      }
+    }
+  }
+  const look = knownLook();
+  const all = [];
+  const short = [];
+  for (const p of compoundCandidates || []) {
+    if (look.card(p.card) === 1) continue;
+    const missing = [...new Set(p.words.filter((w) => !partKnown(w, look)).map((w) => w.thai))];
+    if (!missing.length) all.push(p);
+    else if (missing.length === 1) short.push({ ...p, missing });
+  }
+  return { known: all, short };
+}
+
+// Its row, under Stories': always there, as theirs. Its count is blank till the file's in, so nothing under it moves.
+function renderCompoundPanel() {
+  const sets = vocabCompoundSets();
+  const n = (k) => vocabPhraseList(k, { of: 'words', sets }).length;
+  const empty = !sets.known.length && !sets.short.length;
+  const none = !n('known') && !n('short');
+  const text = popEl('span', 'vocab-phrase-text');
+  text.append(popEl('span', 'vocab-phrase-title', FROM_WORDS.words.name),
+    popEl('span', 'vocab-phrase-sub', !compoundParts ? '\u00a0' : empty ? 'None yet: mark more words you know' : `${fmtCount(n('known'))} ready · ${fmtCount(n('short'))} almost`));
+  els.vocabCompoundPanel.disabled = none;
+  els.vocabCompoundPanel.replaceChildren(text, ...(none ? [] : [popEl('span', 'vocab-phrase-chevron', '›')]));
+  els.vocabCompoundPanel.onclick = () => openVocabPhrases('words', 'known');
+}
+
+// What it's made of, under it in its row and on Select into's card: "เสือ tiger + ดาว star", each part opening
+// its word (`tap(card, text, class)` makes it), one not known yet lit.
+const madeOf = (p, tap) => p.words.flatMap((w, i) => [...(i ? [' + '] : []), tap(w, w.thai, p.missing?.includes(w.thai) ? 'ps-word vp-missing' : 'ps-word'), ` ${w.english}`]);
+
+// ---------- the list of either ----------
 
 // Vocabulary to mark words (Home's buttons): its page, or the run left part-way, not a list of phrases or stories
 // it was left on (2026-12-23).
@@ -19881,7 +19996,8 @@ function openVocabMarking() {
   state.vocabStories = null;
   goTo('vocab');
 }
-function openVocabPhrases(kind) {
+function openVocabPhrases(of, kind) {
+  state.vocabPhraseOf = of;
   state.vocabPhrases = kind;
   state.vocabPhraseShown = VOCAB_PHRASE_PAGE;
   renderVocab();
@@ -19898,8 +20014,8 @@ function leaveVocabPhrases() {
 // the phrases as List's rows, in a tree of topics (vocabPhraseTree) or shortest first; a one-word-short phrase's Thai has
 // its missing word lit, a tap on it opening that word (its "I know this word" then moves the phrase
 // over). A page at a time.
-// Gone through one by one (2026-11-26; openPhraseSort): store.phraseChoices, card key -> 1 added, 0 not.
-const phraseChoices = () => loadStore().phraseChoices || {};
+// Gone through one by one (2026-11-26; openPhraseSort): store.phraseChoices, card key -> 1 added, 0 not (sortChoices;
+// a compound's in wordChoices).
 
 // A list as the page shows it: by default without the phrases gone through one by one (`done` keeps
 // them); shortest first, or by topic in the tree's order (vocabPhraseTree: a category's topics
@@ -19907,12 +20023,12 @@ const phraseChoices = () => loadStore().phraseChoices || {};
 // Dealt with: sorted (Added or Not added), or already in your phrase list, which there's nothing to
 // add or sort (2026-11-30, the user's call: "it shouldn't be in the count if I can't add it or sort
 // it"; a phrase already bookmarked was counted, with Add all shown but no Select into).
-function phraseDone(choices = phraseChoices(), target = targetWords('phrases')) {
+function phraseDone(of = state.vocabPhraseOf, choices = sortChoices(of), target = targetWords(of)) {
   return (p) => cardKey(p.card) in choices || target.has(cardKey(p.card));
 }
 
-function vocabPhraseList(kind, sets = vocabPhraseSets(), { done = false } = {}) {
-  const isDone = phraseDone();
+function vocabPhraseList(kind, { of = state.vocabPhraseOf, sets = FROM_WORDS[of].sets(), done = false } = {}) {
+  const isDone = phraseDone(of);
   const list = sets[kind].filter((p) => done || !isDone(p));
   if (getSettings().vocabPhraseOrder === 'shortest') return list.sort((a, b) => a.words.length - b.words.length || a.card.thai.length - b.card.thai.length);
   const catAt = new Map();
@@ -19922,23 +20038,26 @@ function vocabPhraseList(kind, sets = vocabPhraseSets(), { done = false } = {}) 
 
 function renderVocabPhrases() {
   const kind = state.vocabPhrases;
-  const sets = vocabPhraseSets();
+  const of = state.vocabPhraseOf;
+  const from = FROM_WORDS[of];
+  const sets = from.sets();
+  const open = state.vocabPhraseOpen[of];
+  const showDone = state.vocabPhraseShowDone[of];
+  els.vocabPhrasesName.textContent = from.name;
   els.vocabPhraseKinds.forEach((b) => {
     const k = b.dataset.phraseKind;
+    b.hidden = !from.kinds[k];
+    if (b.hidden) return;
     b.setAttribute('aria-checked', String(k === kind));
-    // Three halves (2026-11-29): the full wording kept, wrapping on a phone (the user's call: "if the text
-    // wraps on the buttons, fine").
+    // (The user's call, 2026-11-29: "if the text wraps on the buttons, fine".)
     // The count on a line of its own (2026-12-04, the user: "make the 'All words known' text bigger"):
     // "All words known · 281" broke over three lines anywhere at Largest.
-    b.replaceChildren(popEl('span', 'seg-kind-name', PHRASE_KIND_NAMES[k]), popEl('span', 'seg-kind-count', fmtCount(vocabPhraseList(k, sets).length)));
+    b.replaceChildren(popEl('span', 'seg-kind-name', from.kinds[k]), popEl('span', 'seg-kind-count', fmtCount(vocabPhraseList(k, { sets }).length)));
   });
-  els.vocabPhraseHelp.textContent = kind === 'known'
-    ? 'Phrases made only of words you know. Tap one for its words, tones and stories.'
-    : kind === 'short' ? "Phrases you're one word from: the word you don't know yet is highlighted. Tap it, and if you know it, say so there."
-    : "Phrases you're two words from: the words you don't know yet are highlighted. Tap one, and if you know it, say so there.";
-  const list = vocabPhraseList(kind, sets, { done: state.vocabPhraseShowDone });
+  els.vocabPhraseHelp.textContent = from.help[kind];
+  const list = vocabPhraseList(kind, { sets, done: showDone });
   const byTopic = getSettings().vocabPhraseOrder !== 'shortest';
-  const choices = phraseChoices();
+  const choices = sortChoices(of);
   // Add all (2026-11-26, the user's calls: "needs a confirmation dialog"; "after they have all been
   // added they should no longer appear… They should count as sorted… no need for a green button that
   // says 'All in My phrases'"): asks first (as List's Add all), then adds those not in
@@ -19946,50 +20065,57 @@ function renderVocabPhrases() {
   // which then says "None left: you've sorted all 16." Those already in the list (a bookmark) are
   // counted too. Till then it added them and stayed, turning into a green "All in My phrases".
   const cards = mergeProgressIntoCards(list.map((p) => p.card));
-  const isDone = phraseDone(choices);
+  const isDone = phraseDone(of, choices);
   const unsorted = list.filter((p) => !isDone(p)); // not those shown as sorted or in your list
   els.vocabPhraseAdd.hidden = !unsorted.length;
   els.vocabPhraseAdd.replaceChildren(reviewIcon(), 'Add all to list'); // the list's name in the tooltip (2026-11-27, as the words')
-  els.vocabPhraseAdd.title = `Add them all to ${targetName('phrases')}`;
+  els.vocabPhraseAdd.title = `Add them all to ${targetName(of)}`;
   els.vocabPhraseAdd.onclick = () => addAllVocabPhrases(unsorted.map((p) => cardKey(p.card)));
   // One by one: those not in your list, nor gone through (openPhraseSort).
   const toSort = phraseSortQueue(list).length;
   els.vocabPhraseSort.hidden = !toSort;
   // "Sort into My phrases · 64", with the bookmark, as Add all's (the user's calls, 2026-11-26; it was "One by one").
   els.vocabPhraseSort.replaceChildren(reviewIcon(), 'Select into list'); // "Sort into My phrases" till 2026-11-27 (the user's call)
-  els.vocabPhraseSort.title = `Go through the ${plural(toSort, 'phrase')} not in ${targetName('phrases')} one at a time, adding the ones you want`;
+  els.vocabPhraseSort.title = `Go through the ${ofCount(of, toSort)} not in ${targetName(of)} one at a time, adding the ones you want`;
   // The ones gone through: hidden, unless shown (they're then marked Added or Not added).
   const done = sets[kind].filter(isDone).length; // sorted, or in your list already
   els.vocabPhraseDoneToggle.hidden = !done;
-  els.vocabPhraseDoneToggle.textContent = `${state.vocabPhraseShowDone ? 'Hide' : 'Show'} ${fmtCount(done)} already sorted`; // the user's pick, 2026-11-26 (was "Show the 3 gone through")
+  els.vocabPhraseDoneToggle.textContent = `${showDone ? 'Hide' : 'Show'} ${fmtCount(done)} already sorted`; // the user's pick, 2026-11-26 (was "Show the 3 gone through")
   const cols = wordlistColumns();
-  const words = targetWords('phrases');
+  const words = targetWords(of);
   const rows = [];
+  // A word in a row that opens its own dialog, not the row's: a phrase's one not known yet, a compound's parts.
+  const tapWord = (w, text, cls) => {
+    const span = Object.assign(document.createElement('span'), { className: cls, textContent: text, tabIndex: 0 });
+    span.lang = 'th';
+    span.setAttribute('role', 'button');
+    span.title = `${w.thai}: ${w.english}`;
+    const open = (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // not the phrase's
+      showWordPop(span, w);
+    };
+    span.addEventListener('click', open);
+    span.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    return span;
+  };
   const phraseRow = (p, i) => {
-    const tr = wordRow(cards[i], cols, words);
+    const tr = wordRow(cards[i], cols, words, { whole: of === 'words' });
+    if (of === 'words') { // its parts, over the tag of one gone through
+      const td = popEl('td', 'vp-made');
+      td.append(...madeOf(p, tapWord));
+      tr.lastChild.before(td);
+    }
     const choice = choices[cardKey(p.card)];
     if (isDone(p)) { // shown with the ones gone through; one in your list without being sorted: In list
       tr.classList.add('vp-chosen');
       tr.cells[tr.cells.length - 2]?.append(Object.assign(document.createElement('span'), { className: 'vp-chosen-tag', textContent: choice === undefined ? 'In list' : choice ? 'Added' : 'Not added' }));
     }
-    if (p.missing?.length) {
+    if (of !== 'words' && p.missing?.length) {
       // Its Thai word by word, the ones not known yet lit; each opens its own dialog.
       const td = tr.querySelector('td.col-thai');
       td.textContent = '';
-      appendPhraseParts(td, p.card.thai, p.words, (w, text) => {
-        if (!p.missing.includes(w.thai)) return text;
-        const span = Object.assign(document.createElement('span'), { className: 'vp-missing', textContent: text, tabIndex: 0 });
-        span.setAttribute('role', 'button');
-        span.title = `${w.thai}: ${w.english}`;
-        const open = (e) => {
-          e.preventDefault();
-          e.stopPropagation(); // not the phrase's
-          showWordPop(span, w);
-        };
-        span.addEventListener('click', open);
-        span.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
-        return span;
-      });
+      appendPhraseParts(td, p.card.thai, p.words, (w, text) => (p.missing.includes(w.thai) ? tapWord(w, text, 'vp-missing') : text));
     }
     return tr;
   };
@@ -20002,12 +20128,12 @@ function renderVocabPhrases() {
   // Expand all / Collapse all (2026-11-28, the user's call): every category and topic in the tree
   // open, or none; Collapse all once they all are. Only by topic, with something to open.
   const treeKeys = byTopic ? vocabPhraseTreeKeys(list) : [];
-  const allOpen = treeKeys.length > 0 && treeKeys.every((k) => state.vocabPhraseOpen.has(k));
+  const allOpen = treeKeys.length > 0 && treeKeys.every((k) => open.has(k));
   els.vocabPhraseExpand.hidden = !treeKeys.length;
   els.vocabPhraseExpand.replaceChildren(lineIcon('review-icon vocab-icon', '0 0 24 24', allOpen ? 'M7 11l5-5 5 5M7 18l5-5 5 5' : 'M7 6l5 5 5-5M7 13l5 5 5-5'), allOpen ? 'Collapse all' : 'Expand all');
   els.vocabPhraseExpand.setAttribute('aria-label', `${allOpen ? 'Collapse' : 'Expand'} all topics`);
   els.vocabPhraseExpand.onclick = () => {
-    for (const k of treeKeys) state.vocabPhraseOpen[allOpen ? 'delete' : 'add'](k);
+    for (const k of treeKeys) open[allOpen ? 'delete' : 'add'](k);
     state.vocabPhraseShown = VOCAB_PHRASE_PAGE; // the first 50 again
     renderVocabPhrases();
   };
@@ -20016,7 +20142,7 @@ function renderVocabPhrases() {
   if (!list.length && !done) {
     const tr = document.createElement('tr');
     tr.innerHTML = '<td class="empty" colspan="4"></td>';
-    tr.firstChild.textContent = kind === 'known' ? 'None yet: say which words you know, and the phrases made of them come here.' : `None ${kind === 'short' ? 'one word' : 'two words'} short.`;
+    tr.firstChild.textContent = from.empty[kind];
     rows.push(tr);
   }
   els.vocabPhraseRows.replaceChildren(...rows);
@@ -20045,7 +20171,7 @@ function vocabPhraseTree(list, row, limit = Infinity) {
     if (!decks.has(p.deck)) decks.set(p.deck, []);
     decks.get(p.deck).push([p, i]);
   });
-  const open = state.vocabPhraseOpen;
+  const open = state.vocabPhraseOpen[state.vocabPhraseOf];
   const head = (key, name, n, level) => {
     const tr = document.createElement('tr');
     tr.className = `vp-head vp-${level}`;
@@ -20108,17 +20234,19 @@ function vocabPhraseTreeKeys(list) {
 }
 
 async function addAllVocabPhrases(keys) {
+  const of = state.vocabPhraseOf;
+  const [one, many] = [kindNoun(of, 1), kindNoun(of)];
   const n = keys.length;
-  const outOf = () => { const target = targetWords('phrases'); return keys.filter((k) => !target.has(k)); };
+  const outOf = () => { const target = targetWords(of); return keys.filter((k) => !target.has(k)); };
   const ok = await confirmDialog({
-    change: { kind: 'phrases', text: () => { // again after Change: another list
-      const name = targetName('phrases');
+    change: { kind: of, text: () => { // again after Change: another list
+      const name = targetName(of);
       const out = outOf();
       return {
         title: `Add all to '${name}'?`,
-        message: !out.length ? `They're all in '${name}' already. Count the ${plural(n, 'phrase')} as sorted, so they leave this list?`
-          : out.length === n ? `Add ${n === 1 ? 'this phrase' : `these ${fmtCount(n)} phrases`} to '${name}'? They then count as sorted, so they leave this list.`
-          : `Add the ${plural(out.length, 'phrase')} not in '${name}' yet? All ${fmtCount(n)} then count as sorted, so they leave this list.`,
+        message: !out.length ? `They're all in '${name}' already. Count the ${plural(n, one)} as sorted, so they leave this list?`
+          : out.length === n ? `Add ${n === 1 ? `this ${one}` : `these ${fmtCount(n)} ${many}`} to '${name}'? They then count as sorted, so they leave this list.`
+          : `Add the ${plural(out.length, one)} not in '${name}' yet? All ${fmtCount(n)} then count as sorted, so they leave this list.`,
         confirmLabel: out.length ? `Add ${fmtCount(out.length)}` : 'Count as sorted',
       };
     } },
@@ -20126,14 +20254,14 @@ async function addAllVocabPhrases(keys) {
   if (!ok) return;
   const out = outOf(); // into the list chosen
   const store = loadStore();
-  const choices = (store.phraseChoices ||= {});
+  const choices = (store[SORT_CHOICES[of]] ||= {});
   for (const k of keys) choices[k] = 1;
   saveStore(store);
   if (out.length) {
-    setInTarget(out, true, 'phrases');
-    toastAdded(out, plural(out.length, 'phrase'));
+    setInTarget(out, true, of);
+    toastAdded(out, plural(out.length, one));
   } else {
-    toast(`✓ ${plural(n, 'phrase')} counted as sorted`, { tone: 'good' });
+    toast(`✓ ${plural(n, one)} counted as sorted`, { tone: 'good' });
   }
   if (state.view === 'vocab') renderVocab(); // the list, its counts, Vocabulary's row
 }
@@ -20468,7 +20596,8 @@ const PS_SWIPE = 80; // px across that decides a swipe
 let phraseSort = null; // { of, queue, i, added, history: [{ p, prev, wasIn, listId }] }
 // Sort into for words too (2026-11-26, the user's request: a "'sort into xxxx' option as well" beside
 // Add the 4 you didn't know to My words): `of` 'words' goes into your word list, remembered in
-// store.wordChoices (only so Sort into doesn't ask again: it hides nothing else); 'phrases' as above.
+// store.wordChoices (so Sort into doesn't ask again, and Compound words from your words, whose answers these
+// are too (2026-12-23), leaves it out); 'phrases' as above.
 const SORT_CHOICES = { phrases: 'phraseChoices', words: 'wordChoices', stories: 'storyChoices' }; // stories: Stories from your words (2026-11-29)
 const sortChoices = (of) => loadStore()[SORT_CHOICES[of]] || {};
 
@@ -20478,7 +20607,7 @@ function phraseSortQueue(list) {
 }
 
 function openPhraseSort() {
-  openSort('phrases', phraseSortQueue(vocabPhraseList(state.vocabPhrases)));
+  openSort(state.vocabPhraseOf, phraseSortQueue(vocabPhraseList(state.vocabPhrases)));
 }
 
 // The words of a Vocabulary list you said No to, not in your word list nor sorted yet: { card, deck }
@@ -20670,8 +20799,11 @@ function fitSortCard() {
   const card = els.psCard;
   const lines = [...card.children].filter((e) => e.tagName === 'P'); // not ▶'s button
   lines.forEach((line) => { line.style.fontSize = ''; });
+  card.classList.remove('ps-tight');
   if (!card.offsetParent || card.classList.contains('ps-end')) return;
   const over = () => card.scrollHeight > card.clientHeight + 1;
+  // A compound's has one line more than a phrase's, its parts: its spacing goes first (Largest at 390 x 664, 2026-12-23).
+  if (card.querySelector(':scope > .ps-made')) card.classList.toggle('ps-tight', over());
   const thai = card.querySelector(':scope > .ps-thai');
   if (thai) {
     const base = parseFloat(getComputedStyle(thai).fontSize);
@@ -20771,13 +20903,19 @@ function renderPhraseSortCard({ say = true } = {}) {
   }
   const thai = el('p', 'ps-thai');
   thai.lang = 'th';
-  const words = p.words || (isPhraseCard(p.card) ? phraseWords(p.card) : null);
+  // A compound (Compound words from your words) opens whole, its parts being on a line of their own.
+  const compound = p.words && !isPhraseCard(p.card);
+  const words = compound ? null : p.words || (isPhraseCard(p.card) ? phraseWords(p.card) : null);
   if (words?.length && phraseSpans(p.card.thai, words)) {
     appendPhraseParts(thai, p.card.thai, words, (w, text) => tapWord(w, text, p.missing?.includes(w.thai) ? 'ps-word vp-missing' : 'ps-word'));
   } else thai.append(tapWord(p.card, p.card.thai));
   const play = playButton(cardSay(p.card), `Play ${p.card.thai} (P)`);
   const parts = [el('p', 'ps-topic', p.deck?.name || ''), thai, el('p', 'ps-tr', p.card.translit), el('p', 'ps-en', p.card.english)];
-  if (p.missing?.length) { // "New word: …", or two (Two words short)
+  if (compound) {
+    const line = el('p', 'ps-missing ps-made');
+    line.append(...madeOf(p, tapWord));
+    parts.push(line);
+  } else if (p.missing?.length) { // "New word: …", or two (Two words short)
     const line = el('p', 'ps-missing', p.missing.length === 1 ? 'New word: ' : 'New words: ');
     p.missing.forEach((t, i) => {
       const w = p.words.find((x) => x.thai === t);
@@ -21752,7 +21890,7 @@ function bindVocab() {
   }));
   els.vocabPhraseSort.addEventListener('click', openPhraseSort);
   els.vocabPhraseDoneToggle.addEventListener('click', () => {
-    state.vocabPhraseShowDone = !state.vocabPhraseShowDone;
+    state.vocabPhraseShowDone[state.vocabPhraseOf] = !state.vocabPhraseShowDone[state.vocabPhraseOf];
     renderVocabPhrases();
   });
   bindPhraseSortSwipe();
