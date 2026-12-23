@@ -2027,6 +2027,11 @@ function renderDeckButton() {
     els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.alphabet));
     return;
   }
+  if (onSoloStory()) { // Home's suggestion, not from the list or topic chosen here (2026-12-23)
+    els.deckButtonLabel.textContent = 'Suggested story';
+    els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.reading));
+    return;
+  }
   const scope = state.view === 'flashcards' || state.view === 'reading' ? flashScope() : currentScope();
   els.deckButtonLabel.textContent = scope?.label || 'Choose a topic';
   const icon = !scope ? 'topics' : scope.kind === 'topic' ? (scope.phrases ? 'phrases' : 'topics') : scope.kind === 'list' ? 'mylist' : scope.kind === 'stories' ? 'reading' : 'group';
@@ -2120,7 +2125,7 @@ function pickerModel(q) {
 // The picker picks the topic or list that List, Cards and Reading share.
 function pickerSelectedId() {
   if (state.pickerFor === 'typing') return getPreferences().typingChoice?.startsWith('scope:') ? getPreferences().typingChoice.slice(6) : null; // Typing's choice
-  return state.pickerFor === 'vocab' ? null : state.currentDeckId; // Vocabulary's: nothing is "current"
+  return state.pickerFor === 'vocab' || onSoloStory() ? null : state.currentDeckId; // Vocabulary's, and a suggested story's: nothing is "current"
 }
 
 function pickScope(id) {
@@ -2148,6 +2153,12 @@ function pickScope(id) {
   if (state.pickerFor !== 'add' && id.startsWith('stories:')) setStoryTarget(id.slice(8)); // where a story's bookmark saves
   if (id === state.currentDeckId) { // the same choice again: carry on
     closeDeckPicker();
+    if (onSoloStory()) { // from a suggested story, back to the choice's own stories (2026-12-23)
+      state.storyPractice = null;
+      renderReading();
+      window.scrollTo(0, 0);
+      return;
+    }
     freshListCards();
     renderWordlist();
     return;
@@ -11683,6 +11694,7 @@ function renderReading() {
     els.readingBarRight.replaceChildren();
     renderStoryPractice();
   }
+  renderDeckButton(); // after the run is made: a story on its own has its own name there (onSoloStory)
 }
 
 // The list: the stories that use the words of the topic (Stories' choice: a topic, a group or a
@@ -12325,9 +12337,10 @@ function practiceRun(kind) {
   const rec = practiceRecord(kind);
   const other = run && run.scopeId === (scope?.id || null) ? run.ids[run.idx] : null;
   // One opened on its own that isn't among the page's stories (practiseStory) stays on its own.
-  if (other && !ids.includes(other) && practiceLines(kind, storyById(other)).length) ids.splice(0, ids.length, other);
+  const solo = !!other && !ids.includes(other) && practiceLines(kind, storyById(other)).length > 0;
+  if (solo) ids.splice(0, ids.length, other);
   const start = (ids.includes(other) ? other : null) ?? ids.find((id) => rec[id]?.r?.includes(0)) ?? ids.find((id) => !rec[id]) ?? ids[0];
-  state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: Math.max(0, ids.indexOf(start)) };
+  state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: Math.max(0, ids.indexOf(start)), solo };
   beginStory(state.storyPractice);
   return state.storyPractice;
 }
@@ -12346,12 +12359,20 @@ function practiseStory(kind, d) {
   const scope = state.kindScopes.stories ? resolveScope(state.kindScopes.stories) : null;
   const listed = listedStories(scope).map((x) => x.id).filter((id) => practiceLines(kind, storyById(id)).length);
   const ids = listed.includes(d.id) ? listed : [d.id];
-  state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: ids.indexOf(d.id) };
+  state.storyPractice = { kind, scopeId: scope?.id || null, ids, idx: ids.indexOf(d.id), solo: !listed.includes(d.id) };
   beginStory(state.storyPractice);
   if (state.view === 'reading' && state.kind === 'stories') renderReading();
   else goTo('stories');
   window.scrollTo(0, 0);
 }
+
+// Listen or Build on a story opened on its own (`solo`) that isn't one of the stories of the page's list or
+// topic. The topic button says "Suggested story" then, not the list's name (2026-12-23, the user, on a story from
+// Home under "My stories": it "should probably display something other than 'My Stories' as we are not in My
+// Stories"), and the picker marks no choice as current, so picking that list goes to its stories. Read shows the
+// list, so its name is right there.
+const onSoloStory = () => state.view === 'reading' && storyPage() !== 'read'
+  && !!state.storyPractice?.solo && state.storyPractice.scopeId === (currentScope()?.id || null);
 
 // A line's question, made once (so a redraw doesn't change it).
 function beginLine(run) {
@@ -12599,7 +12620,7 @@ function practiceStory(step) {
     const scope = currentScope();
     const ids = listedStories(scope).map((d) => d.id).filter((id) => practiceLines(run.kind, storyById(id)).length);
     const at = ids.indexOf(run.ids[0]);
-    if (ids.length > 1) Object.assign(run, { ids, idx: at });
+    if (ids.length > 1) Object.assign(run, { ids, idx: at, solo: false });
   }
   run.idx = (run.idx + step + run.ids.length) % run.ids.length;
   beginStory(run);

@@ -14246,3 +14246,18 @@ Thai/Transliteration/English headings". A row's text is stacked there, so they h
 `.wordtable thead`, which is every table with them: the Dictionary (Thai and English), Words' and Phrases' List, and
 Classifiers' List (Thai, Transliteration, Counts), made to look as Words'. A wider screen, where the columns are
 real, keeps them. Checked headless at 390×664 and 390×844 (Largest), and 1280×800, where they still show.
+
+## Stories: a suggested story isn't "My stories" (2026-12-23)
+
+The user, on Listen from Home's Try next, the story under the topic button "My stories": "The page should probably
+display something other than 'My Stories' as we are not in My Stories". `practiseStory` opens a story that isn't one
+of the page's stories on its own, but the button still named the page's list or topic.
+
+- The run says it's on its own (`solo`), and while it is (`onSoloStory`) the button on Listen and Build says
+  **Suggested story**, with Stories' icon. A suggested story that is in the chosen list keeps the list's name, with its
+  place in it ("Story 1 of 4"). Read shows the list, so the list's name stays there.
+- **The picker:** nothing is marked as current then, and picking the list named before goes to its stories. That was
+  "the same choice again" and did nothing, so the only way off the story was another list or topic.
+- Checked headless from Home's own suggestion, at 390×664, 390×844 (Light, Largest) and 1280×800: a story outside My
+  stories, in it, and with no list ever chosen; Listen → Build → Read → Listen; the picker closed, and My stories
+  picked. No store change.
