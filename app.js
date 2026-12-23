@@ -2239,19 +2239,26 @@ const pickerKind = () => (state.pickerOf === 'phrases' ? 'phrases' : 'words');
 
 // My Words or My Phrases: your lists of the kind, a row each (its count, not its progress), then New
 // list. Add words leaves out the list being added to. A search finds a list by its name or by a word
-// in it (wordMatches).
+// in it (wordMatches). Typing's My Lists has both kinds ('all'), word lists then phrase lists, each
+// under a heading as its Typing tab's are (2026-12-23, the user's request: "so that we know which is
+// which", as names can be alike or the same); a kind with no list to show has no heading.
 function renderListsPane(kind) {
   const q = state.pickerFilter.trim();
   const lists = (kind === 'all' ? getLists() : listsOfKind(kind)).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo)
     && (!q || l.name.toLowerCase().includes(q.toLowerCase()) || resolveScope(listScopeId(l.id)).cards.some((c) => wordMatches(c, q))));
-  const rows = lists.map((l) => {
+  const listRow = (l) => {
     const id = listScopeId(l.id);
     const scope = resolveScope(id);
     // No "11 words" under the name (2026-11-27, the user's call, with the row's Rename and Delete icons).
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
     return listRowTools(row, l.name, () => renameList(l.id), () => deleteList(l.id));
-  });
+  };
+  const under = (title, of) => {
+    const own = lists.filter((l) => listKind(l) === of);
+    return own.length ? [pEl('h3', 'ty-pick-head', title), ...own.map(listRow)] : [];
+  };
+  const rows = kind === 'all' ? [...under('Words', 'words'), ...under('Phrases', 'phrases')] : lists.map(listRow);
   if (!lists.length) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';

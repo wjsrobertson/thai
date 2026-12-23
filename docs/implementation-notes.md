@@ -14227,3 +14227,14 @@ in Everyday Thai & Slang" (cul-idioms-said-everyday): พูดอ้อมค�
 now common in Thai (ยอดภูเขาน้ำแข็ง, โอกาสทอง …) stayed as sayings. Both Phrases topics left IDIOM_TOPICS
 (tools/topic_kinds.py). No card's Thai or English changed, so no keys moved. Checked headless: both topics
 load, the slang cards carry their tag.
+
+## Typing's My Lists: Words, then Phrases (2026-12-23)
+
+The user, of the typing picker's My Lists tab: "this list in typing holds both my words and phrases. Can there
+be some kind of split or indicator so that we know which is which", as list names can be alike or the same.
+It's the one picker with both kinds in it. `renderListsPane('all')` now puts word lists, then phrase lists,
+each in the order made, under **Words** and **Phrases**, the headings its Typing tab has for The path and
+Messaging (`.ty-pick-head`). A kind with no list, or none a search finds, has no heading. Both tabs' headings
+(and the Typing tab's note) moved in to line up with the rows' text; on a phone they started 7 left of it, past the
+search box's edge. Checked headless with lists of the same name in both kinds: 390×664, 390×844 (Light,
+Largest) and 1280×800; searches; picking the phrase list 'Test' types its phrases, and only its row is marked.

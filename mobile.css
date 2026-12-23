@@ -566,6 +566,7 @@ html.modal-open body { overflow: clip; }
 /* Deck picker: drop the progress bar, keep the count. */
 .deck-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px; }
 .deck-row-bar { display: none; }
+.ty-pick-head, .ty-pick-note { margin-inline: 11px; } /* on the rows' text */
 .cat-decks { padding-left: 0; }
 .sub-decks { margin-left: 10px; }
 
