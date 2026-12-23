@@ -563,6 +563,7 @@ const state = {
   trail: [],                // Recognition and Type: the cards before, to swipe back to (streamBack)
   ahead: [],                // and those come back past, to retrace going on
   modeSnap: { practice: null, test: null, type: null }, // Browse's, Recognition's and Type's places while in another mode (snapMode)
+  brought: null,            // Recognition and Type: { queue, pos, own }: the card brought from another mode (bringCard)
   answerSeq: 0,             // Recognition and Type: bumped to cancel a pending move to the next card
   learnAnswers: new Map(),  // cardKey -> { pickedText, isCorrect, seedSeen }, or Type's { typed, right, note, at }, for this session
   cardIndex: new Map(),     // cardKey -> { card, deckIds } across all decks (see buildCardIndex)
@@ -1655,10 +1656,18 @@ function resetRecognition() {
   state.carry = [];
   state.trail = [];
   state.ahead = [];
+  state.brought = null;
   state.answerSeq += 1;
 }
 
 function requeueRecognition(c, isCorrect) {
+  // A card brought from another mode, now answered, has had its turn: its own later in the pass goes, or a
+  // comeback it was waiting for. (Not with cards gone back past, whose places in the queue would shift.)
+  if (onBrought() && !state.ahead.length) {
+    const idx = state.queue[state.pos];
+    for (let i = state.queue.length - 1; i > state.pos; i--) if (state.queue[i] === idx) state.queue.splice(i, 1);
+    state.carry = state.carry.filter((x) => x.idx !== idx);
+  }
   const step = isCorrect ? (state.relearn.get(c.key) === 1 ? 2 : 0) : 1;
   if (!step) {
     state.relearn.delete(c.key);
@@ -1697,7 +1706,8 @@ function streamBack() {
   return true;
 }
 
-function advance() {
+// `draw: false` moves on without showing the card, for restoreMode, which may put another in front of it.
+function advance({ draw = true } = {}) {
   state.trail.push(streamPlace());
   if (state.trail.length > TRAIL_MAX) state.trail.shift();
   if (state.ahead.length) {
@@ -1718,7 +1728,7 @@ function advance() {
     state.queue = queue;
     state.pos = 0;
   }
-  renderCard();
+  if (draw) renderCard();
 }
 
 // Browse's ‹ ›, going round: past the last card is the first again, and back from the first the
@@ -1962,11 +1972,12 @@ function leaveReviewSession() {
 }
 
 // Recall's stream starts when you choose the mode, a direction or a topic, or come to Flashcards in
-// Recall with none running. It's kept while you're in another mode or on another page.
-function enterReview() {
+// Recall with none running. It's kept while you're in another mode or on another page. `brought` is the card
+// (its key) that was on screen in the mode you came from, shown first (bringEntry).
+function enterReview(brought = null) {
   if (state.orderMode !== 'review') return;
   // Back in Recall: carry on with its stream, the same card from its front.
-  if (state.review && state.view === 'flashcards') presentEntry();
+  if (state.review && state.view === 'flashcards' && !bringEntry(brought)) presentEntry();
   if (!state.review && state.view === 'flashcards' && state.cardIndex.size) {
     const pool = reviewPool();
     if (pool.length) {
@@ -1977,11 +1988,12 @@ function enterReview() {
         sinceNew: 0,          // cards since the last new word
         lastKey: null,
         current: null,
+        kept: null,           // the stream's own card, while one brought from another mode is shown first
         revealed: false,
         answered: false,
       };
       preloadDeckAudio({ cards: pool.map((e) => state.cardIndex.get(e.key).card) });
-      nextEntry();
+      if (!bringEntry(brought)) nextEntry();
     }
   }
   renderToday();
@@ -7349,7 +7361,7 @@ function showLetterPop(anchor, c) {
 // in; one starts afresh on its first visit, in its saved mode and direction (the Alphabet's own,
 // prefs.alphaOrderMode, alphaDirection; the three sections share prefs.orderMode, direction), on the
 // section's choice (state.currentDeckId: setView swaps it in first).
-const ENGINE_STATE = ['cards', 'listCards', 'flashScopeId', 'queue', 'pos', 'showingBack', 'orderMode', 'direction', 'relearn', 'carry', 'trail', 'ahead', 'modeSnap', 'learnAnswers', 'review', 'reviewOnlySig'];
+const ENGINE_STATE = ['cards', 'listCards', 'flashScopeId', 'queue', 'pos', 'showingBack', 'orderMode', 'direction', 'relearn', 'carry', 'trail', 'ahead', 'modeSnap', 'brought', 'learnAnswers', 'review', 'reviewOnlySig'];
 const sectionEngines = {};
 function useSection(section) {
   if (state.section === section) return;
@@ -7366,7 +7378,7 @@ function useSection(section) {
       orderMode: ORDER_MODES.includes(mode) && sectionHasMode(section, mode) ? mode : 'practice',
       direction: ['th-en', 'en-th', 'listen'].includes(dir) && sectionHasDirection(section, dir) ? dir : 'th-en',
       cards: [], queue: [], pos: 0, showingBack: false, flashScopeId: null, relearn: new Map(), carry: [], trail: [], ahead: [],
-      modeSnap: { practice: null, test: null, type: null }, learnAnswers: new Map(), review: null, reviewOnlySig: '',
+      modeSnap: { practice: null, test: null, type: null }, brought: null, learnAnswers: new Map(), review: null, reviewOnlySig: '',
     });
   }
   els.stage.dataset.order = state.orderMode;
@@ -8229,7 +8241,7 @@ function filterSettings(q) {
   els.settingsEmpty.hidden = anyVisible;
 }
 
-function rebuildCurrentQueue() {
+function rebuildCurrentQueue({ draw = true } = {}) {
   if (!state.flashScopeId) return;
   if (reviewOnlySignature() !== state.reviewOnlySig) loadCards(); // the list shown changed meanwhile
   // A rebuilt queue is a new round, and a fresh Recognition stream (answers are saved as given).
@@ -8237,13 +8249,15 @@ function rebuildCurrentQueue() {
   state.learnAnswers = new Map();
   state.queue = buildFlashcardQueue();
   state.pos = 0;
-  renderCard();
+  if (draw) renderCard();
 }
 
 function setOrderMode(mode) {
   if (!ORDER_MODES.includes(mode) || mode === state.orderMode || !sectionHasMode(state.section, mode)) return;
   const leaving = state.orderMode;
-  if (leaving !== 'review') state.modeSnap[leaving] = snapMode();
+  const shown = (leaving === 'review' ? state.review?.current : currentCard())?.key ?? null; // it comes too (bringCard)
+  if (leaving === 'review') putBackEntry();
+  else state.modeSnap[leaving] = snapMode();
   state.orderMode = mode;
   els.stage.dataset.order = mode;
   els.orderButtons.forEach((b) => {
@@ -8253,10 +8267,10 @@ function setOrderMode(mode) {
   setPreferences({ [SECTION_PREFS[state.section]?.[0] || 'orderMode']: mode });
   if (leaving === 'review') stopAudio(); // Recall's stream itself stays in state.review
   if (mode === 'review') {
-    enterReview();
+    enterReview(shown);
   } else {
     if (leaving === 'review') loadCards(); // Recall's grades, for the cards' progress
-    restoreMode(mode);
+    restoreMode(mode, shown);
   }
   fitCardText(); // the card's height: each mode has its own buttons under it
   if (mode === 'type') els.typeBox.focus({ preventScroll: true }); // in the tap, so a phone's keyboard opens
@@ -8264,29 +8278,76 @@ function setOrderMode(mode) {
 
 // Each mode keeps its own place (the user's call, 2026-10-08, after trying one shared word): Browse
 // its position, Recognition its stream (words waiting to come back included), Recall its stream
-// (state.review). Changing direction or topic, or leaving Flashcards, starts them all afresh
-// (discardModes).
+// (state.review). Changing direction or topic starts them all afresh (discardModes).
+// Since 2026-12-23 (the user's call: "keep their separate sources, but if you click over, it should share
+// between the 4 options. For all deck types") the card on screen comes with you, shown first in the mode you
+// go to. In Recognition, Type and Recall it's a visitor: their own stream carries on after it, from where it
+// was, and is as it was if you leave again without answering it. Browse goes to the card in its list.
 function snapMode() {
   const c = currentCard();
+  const answered = !!(c && state.learnAnswers.has(c.key)); // Recognition or Type left mid-pause
   return {
-    queue: state.queue, pos: state.pos, relearn: state.relearn, carry: state.carry, sig: state.reviewOnlySig,
-    answered: !!(c && state.learnAnswers.has(c.key)), // Recognition or Type left mid-pause
+    queue: state.queue, pos: state.pos, relearn: state.relearn, carry: state.carry, sig: state.reviewOnlySig, answered,
+    ...(!answered && onBrought() ? state.brought.own : null),
   };
 }
 
-function restoreMode(mode) {
+function restoreMode(mode, shown = null) {
+  if (!state.flashScopeId) return;
   const snap = state.modeSnap[mode];
   state.modeSnap[mode] = null;
   // Never been here, or words have gone into or out of Flashcards since: start afresh.
   if (!snap || snap.sig !== reviewOnlySignature()) {
-    rebuildCurrentQueue();
+    rebuildCurrentQueue({ draw: false });
+  } else {
+    state.learnAnswers = new Map();
+    Object.assign(state, { queue: snap.queue, pos: snap.pos, relearn: snap.relearn, carry: snap.carry, reviewOnlySig: snap.sig, trail: [], ahead: [], brought: null });
+    // An answered Recognition card was saved when answered: carry on to the next one.
+    if ((mode === 'test' || mode === 'type') && snap.answered) advance({ draw: false });
+  }
+  bringCard(shown);
+  renderCard();
+}
+
+// The card brought from another mode is the one showing.
+const onBrought = () => !!state.brought && state.brought.queue === state.queue && state.brought.pos === state.pos;
+
+// The card (its key) that was on screen in the mode left, put first in this one. Nothing to do if this mode is
+// on it already, or it's gone from the list meanwhile. The queue is copied, so `own`, the stream without it, is
+// there to go back to (snapMode); its own turn later in the pass goes only once it's answered (requeueRecognition).
+function bringCard(key) {
+  if (key == null || currentCard()?.key === key) return;
+  const idx = state.cards.findIndex((c) => c.key === key);
+  if (idx < 0) return;
+  if (!answeringMode()) {
+    state.pos = Math.max(0, state.queue.indexOf(idx));
+    state.randomAt = null;
     return;
   }
-  state.learnAnswers = new Map();
-  Object.assign(state, { queue: snap.queue, pos: snap.pos, relearn: snap.relearn, carry: snap.carry, reviewOnlySig: snap.sig, trail: [], ahead: [] });
-  // An answered Recognition card was saved when answered: carry on to the next one.
-  if ((mode === 'test' || mode === 'type') && snap.answered) advance();
-  else renderCard();
+  const own = { queue: state.queue, pos: state.pos };
+  state.queue = [...state.queue.slice(0, state.pos), idx, ...state.queue.slice(state.pos)];
+  state.brought = { queue: state.queue, pos: state.pos, own };
+}
+
+// The same for Recall, whose stream has no queue: its own card waits in `kept` and comes next (nextEntry).
+// True if it showed the card.
+function bringEntry(key) {
+  const r = state.review;
+  if (key == null || r.current?.key === key) return false;
+  const e = reviewPool().find((x) => x.key === key);
+  if (!e) return false;
+  r.kept = r.current;
+  showEntry(e);
+  return true;
+}
+
+// Leaving Recall on a card brought there and not graded: its own card is the current one again.
+function putBackEntry() {
+  const r = state.review;
+  if (!r?.kept) return;
+  r.current = r.kept;
+  r.kept = null;
+  r.lastKey = itemKeyOf(r.current.key, r.current.dir);
 }
 
 function discardModes() {
@@ -11408,12 +11469,20 @@ function renderToday() {
 // Flashcards' empty message shows.
 function nextEntry() {
   const r = state.review;
-  const e = r && pickReviewEntry(r);
+  // After a card brought from another mode, the stream's own (bringEntry), if it's still in the list.
+  const kept = r?.kept && reviewPool().find((x) => x.key === r.kept.key);
+  if (r) r.kept = null;
+  const e = kept || (r && pickReviewEntry(r));
   if (!e) {
     leaveReviewSession();
     renderToday();
     return;
   }
+  showEntry(e);
+}
+
+function showEntry(e) {
+  const r = state.review;
   const key = itemKeyOf(e.key, e.dir);
   r.count += 1;
   r.shownAt.set(key, r.count);

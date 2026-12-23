@@ -857,12 +857,31 @@ Script: scratchpad `decks/merge15.py`.
   `reviewOnlySig` check). Changing direction or topic starts every mode afresh (`discardModes`).
   Leaving Flashcards keeps all three (see "Flashcards reopens as you left it").
 - **Tried first:** the same day, switching mode kept the word on screen, but the user didn't like
-  it.
+  it. Since 2026-12-23 the card does come with you, as a visitor to each mode's own stream (next).
 - **Checked in Chromium:**
   - Browse at 3/8 stayed there across every switch.
   - Recognition came back mid-stream, with a missed word returning 3 cards later.
   - Recall came back on its own card.
   - A direction change reset all three, and leaving the page kept only Browse.
+
+**The card on screen comes with you from mode to mode** (2026-12-23, the user's call: "keep their
+separate sources, but if you click over, it should share between the 4 options. For all deck types").
+- **Where:** the four mode buttons, in every section with Cards (Words, Phrases, the Alphabet,
+  Classifiers, Tones, Grammar) and on your own lists. A new direction or topic still starts afresh.
+- **Recognition, Type and Recall:** it's shown first, from its front and unanswered, then the mode's
+  own stream carries on from where it was (`bringCard`, `state.brought`; Recall's own card waits in
+  `state.review.kept`: `bringEntry`, `nextEntry`).
+  - **Not answered:** leave again and the stream is as it was (`snapMode`, `putBackEntry`), so going
+    back and forth doesn't pile cards up in it.
+  - **Answered:** it's graded as any card, and its own turn later in that pass goes, or the comeback
+    it was waiting for (`requeueRecognition`).
+- **Browse** goes to the card in its list, with its number, and ‹ › go on from there: its old
+  position isn't kept.
+- **A cost, said before building it:** the card has often just been seen, so its grade in the new mode
+  can be kinder than it should be.
+- **Checked headless** (`tools/probes/mode_card.py`, 549 checks, no errors): every way across in each
+  section, Thai → English and Listen (and English → Thai in Words), each stream kept or carried on,
+  a change of mode in an answer's pause, leaving the page and coming back, and lists of one and two.
 
 **The modes are Browse | Recognition | Recall (2026-10-08).** Learn became Browse (the user's
 placeholder; a better name is being discussed) and Test became Recognition.
