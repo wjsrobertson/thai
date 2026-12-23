@@ -14261,3 +14261,23 @@ of the page's stories on its own, but the button still named the page's list or 
 - Checked headless from Home's own suggestion, at 390×664, 390×844 (Light, Largest) and 1280×800: a story outside My
   stories, in it, and with no list ever chosen; Listen → Build → Read → Listen; the picker closed, and My stories
   picked. No store change.
+
+## Home's links: each page says what it shows (2026-12-23)
+
+After "Suggested story", the user: "review other deep links from the home page and ensure they behave similarly (where
+appropriate)". Every Try next suggestion and every panel link was opened from a fresh load, headless, as a learner whose
+last choice in every section was a list of their own. Most were right already: Try next's sets of words have their own
+names, and the Alphabet, Classifiers, Grammar, topics and typing stages change the choice the button names. Four weren't:
+
+- **Practise your weakest keys** was a round of keys from everywhere under the last thing typed ("My words"). It's Keys'
+  own practice now (`fromKeys`, as a key tapped on the Keys page): no topic button, and it ends with Back to Keys. The
+  choice for Type is kept.
+- **A set's picker** (Slipping words, Fading phrases…) opened on Topics, your own list out of sight. It opens on the tab,
+  or the category, of the choice the set took the place of (`prefs.tryFrom`), nothing marked as current.
+- **Stories you can read next** showed a Vocabulary run left part-way, or the phrases' list, if that's where Vocabulary
+  was. `openVocabStories` puts both aside (the run's place is kept, `vocabPasses`). **Mark more in Vocabulary** (and Mark
+  words you know) could show the phrases' or stories' list: `openVocabMarking`, Vocabulary's page or the run.
+- **Catch numbers by ear** promised "a price or a big number", but the Quiz opens on the numbers last chosen there
+  (1–99 at first): "Hear a number and type it."
+
+The same links opened again after: only those changed. No store change.

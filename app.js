@@ -2901,7 +2901,10 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   // The section's kind; Add words', the list's; Vocabulary's, words. The tab of the current choice
   // (one of your lists: My Words; a topic: Topics); Add words' and Vocabulary's, Topics.
   state.pickerOf = addTo ? (stories ? 'stories' : listKind(listById(addTo))) : vocab || typing ? 'words' : state.kind; // Typing's: words and phrases both (pickerModel)
-  const nowScope = state.pickerFor === 'study' ? resolveScope(state.currentDeckId) : null;
+  // On a set of Try next's, the tab of the choice it took the place of (prefs.tryFrom), to go back to: a set is in
+  // neither, so it opened on Topics, your own list out of sight (2026-12-23, as a suggested story's).
+  const nowId = state.currentDeckId?.startsWith('try:') ? getPreferences().tryFrom?.[state.kind] : state.currentDeckId;
+  const nowScope = state.pickerFor === 'study' ? resolveScope(nowId) : null;
   state.pickerPane = nowScope?.kind === 'list' || nowScope?.kind === 'stories' ? 'mine' : 'topics';
   if (typing) { // Typing's (2026-12-10): Typing | Topics | My Lists, on the tab of the choice
     const id = getPreferences().typingChoice || '';
@@ -2910,7 +2913,7 @@ function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = fa
   els.deckPickerTitle.textContent = addTo ? `Add ${stories ? 'stories' : kindNoun(state.pickerOf)} to '${addToName()}'` : vocab ? 'Go through a topic or list' : typing ? 'Choose what to type' : 'Choose a topic or list';
   renderPickerHead();
   // Every open starts from the current choice: its category and group open, the rest closed.
-  const current = resolveScope(pickerSelectedId());
+  const current = nowScope || resolveScope(pickerSelectedId());
   state.expandedCategories.clear();
   state.expandedGroups.clear();
   if (current?.decks[0] && current.kind !== 'stories') {
@@ -18544,11 +18547,10 @@ function trySuggestions(known) {
     const typedToday = (today.ty || 0) >= 10 ? 25 : 0;
     const weak = Object.entries(ty?.keys || {}).filter(([, k]) => k.n >= 5 && keyStrength(k) < 3).sort((a, b) => a[1].r - b[1].r).slice(0, 4).map(([ch]) => ch);
     const prev = TYPING_STAGES[TYPING_STAGES.indexOf(stage) - 1];
-    const type = (st, focus = null) => () => {
+    const type = (st) => () => {
       setPreferences({ typingPage: 'type' });
       goTo('typing');
-      if (focus) startTyping(st, focus);
-      else chooseTyping(st);
+      chooseTyping(st);
       window.scrollTo(0, 0);
     };
     if (!allDone) add('typing', 'typing', 56 - typedToday, {
@@ -18558,7 +18560,14 @@ function trySuggestions(known) {
     });
     else if (weak.length) add('typing', 'typing', 50 - typedToday, {
       title: `Practise ${weak.length === 1 ? 'your weakest key' : `your ${weak.length} weakest keys`}`, why: `${weak.map(onCircle).join(' ')} slip most often.`,
-      label: 'Type', go: type(TYPING_ALL, new Set(weak)),
+      // Keys' own practice, as a key's from the Keys page: no topic button, back to Keys at its end. The button named
+      // the choice last typed ("My words") over keys from everywhere till 2026-12-23.
+      label: 'Type', go: () => {
+        setPreferences({ typingPage: 'keys' });
+        goTo('typing');
+        startTyping(TYPING_ALL, new Set(weak), { fromKeys: true });
+        window.scrollTo(0, 0);
+      },
     });
   }
 
@@ -18588,7 +18597,7 @@ function trySuggestions(known) {
     // Any number, before the time it tells: the lesson, then catching prices by ear (2026-12-16).
     const counted = Object.values(Backup.combinedDaily(store)).some((d) => d.qn) || !!store.tryDone?.numbers;
     add(counted ? 'numbers-quiz' : 'numbers', 'numbers', 47 - ((today.qn || 0) >= 10 ? 25 : 0), {
-      title: counted ? 'Catch numbers by ear' : 'Build any number', why: counted ? 'Hear a price or a big number and type it.' : 'You know one to ten. A few more words take you to the millions.',
+      title: counted ? 'Catch numbers by ear' : 'Build any number', why: counted ? 'Hear a number and type it.' : 'You know one to ten. A few more words take you to the millions.',
       label: counted ? 'Start the quiz' : 'Numbers lesson', go: () => { setPreferences({ numberPage: counted ? 'quiz' : 'learn', ...(counted ? { numberQuizDir: 'listen' } : {}) }); goTo('numbers'); },
     });
     const asked = Object.values(Backup.combinedDaily(store)).reduce((a, d) => a + (d.qt || 0), 0);
@@ -18865,7 +18874,7 @@ function progressHeadline(known) {
     for (let i = 0; i < Math.min(25, f.words.length); i++) first += f.counts[i];
     const b = pEl('button', 'pg-btn pg-fill', 'Mark words you know');
     b.type = 'button';
-    b.addEventListener('click', () => goTo('vocab'));
+    b.addEventListener('click', openVocabMarking);
     text.append(pEl('h2', 'pg-title', 'How much everyday Thai do you know?'),
       pEl('p', 'pg-lead', `Just 25 words make up ${Math.round(first / f.total * 100)} of every 100 said in Thai films and TV. Mark the ones you know, and your share shows here.`), b);
     p.append(text, progressHundred(0, first / f.total));
@@ -18885,7 +18894,7 @@ function progressHeadline(known) {
     pgFact(`+${gained}%`, 'of Thai this week'));
   const go = pEl('button', 'pg-btn pg-fill', 'Mark more in Vocabulary');
   go.type = 'button';
-  go.addEventListener('click', () => goTo('vocab'));
+  go.addEventListener('click', openVocabMarking);
   // The next 25 of the most used you don't know yet: what they'd add.
   let add = 0;
   let taken = 0;
@@ -19818,6 +19827,13 @@ function renderPhrasePanel(known) {
 
 const PHRASE_KIND_NAMES = { known: 'All words known', short: 'One word short', short2: 'Two words short' };
 
+// Vocabulary to mark words (Home's buttons): its page, or the run left part-way, not a list of phrases or stories
+// it was left on (2026-12-23).
+function openVocabMarking() {
+  state.vocabPhrases = null;
+  state.vocabStories = null;
+  goTo('vocab');
+}
 function openVocabPhrases(kind) {
   state.vocabPhrases = kind;
   state.vocabPhraseShown = VOCAB_PHRASE_PAGE;
@@ -20177,7 +20193,11 @@ function renderStoryPanel(known) {
   els.vocabStoryPanel.onclick = () => openVocabStories('ready');
 }
 
+// Over a run left part-way or the phrases' list, both of which showed instead when it was opened from Home (till
+// 2026-12-23). The run's place is kept (vocabPasses), to continue from Vocabulary's page.
 function openVocabStories(kind) {
+  state.vocabRun = null;
+  state.vocabPhrases = null;
   state.vocabStories = kind;
   state.vocabStoryShown = VOCAB_STORY_PAGE;
   renderVocab();
