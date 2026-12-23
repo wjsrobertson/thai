@@ -76,6 +76,9 @@ Edit stories with `tools/stories.py`. After changing cards or stories, run in or
 3. `node tools/spelling.mjs --write`
 4. `python3 -u tools/gen_audio.py` (edge-tts; recordings are named by a hash of what's said)
 5. `python3 -u tools/word_timings.py`, if story lines changed
+6. `python3 -u tools/compounds.py`, if word cards were added or renamed: which words are made of which
+   (`data/compounds.json`, for Vocabulary's Compound words from your words). `todo` lists the undecided and `decide`
+   records them, each split judged by hand; `--write` follows renamed keys. Step 1 fails on a split whose card has gone.
 
 A topic holds at most 25 cards, and every word in a story needs a topic card. In a topic of
 phrases, a drill's fill-ins (6 am, two hours, this book) get `"suggest": false`, so Vocabulary
