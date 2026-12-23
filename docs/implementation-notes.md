@@ -14378,5 +14378,8 @@ keys too.
 - From a run's end there's no dialog under it, so it closes to the run, as before.
 - Checked with `tools/probes/vocab_select_from_list.py` at 390×664, 390×844 (Light, Largest) and 1280×800: each way
   out, a word opened over it, the last word, the focus. Not yet tried on the iPhone.
-- **Not changed:** a tap on the tab bar with Select into open changes the page under it but leaves it open, wherever it
-  was opened from.
+- **A tap on the tab bar or the pinned row closes it** (the user's call, the same day), wherever it was opened from, as
+  it does the word dialog: it changed the page underneath and left Select into over it. So for Add words, Move items and
+  the rest of One by one. What was answered is kept; the list's dialog doesn't come back, nor does a word opened over
+  it. Checked with real touches (`tools/probes/wizard_tab_tap.py`, 390×664 and 390×844 Light, Largest): from a
+  Vocabulary list, the phrases' list, a topic's words and stories, to Words, Vocab and More, the pinned row and ‹.

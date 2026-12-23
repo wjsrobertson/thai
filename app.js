@@ -22161,6 +22161,13 @@ function bindEvents() {
     bar.addEventListener('pointerdown', () => { if (wordPop) hideWordPop(); }, { capture: true });
     // Check new words' dialog likewise (2026-11-30): the tab bar or the stories' ‹ Done under it.
     bar.addEventListener('pointerdown', () => { if (state.vocabRun?.dialog) leaveVocabRun(); }, { capture: true });
+    // One by one too, wherever it was opened (2026-12-24, the user's call): it stayed open over the next page. What was
+    // answered is kept, as by ✕; a Vocabulary list's dialog doesn't come back, as the tap is for somewhere else.
+    bar.addEventListener('pointerdown', () => {
+      if (!phraseSort) return;
+      phraseSort.vocabList = null;
+      closePhraseSort();
+    }, { capture: true });
   }
 
   bindWritePad();

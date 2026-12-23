@@ -42,12 +42,6 @@ exec(head.split("    def fit(")[0].replace('9421', str(PORT_OWN)).replace('learn
     ok('all gone through: the list, its Select into gone', at_list() and not select(), top())
     key('Escape'); ok('Escape: the page', top() is None and ev("!wordPop && state.view === 'vocab'"), top())
     ok('focus on its row', js(ws, "document.activeElement?.className") == 'vocab-row-main', js(ws, "document.activeElement?.className")); ok('the page scrolls', js(ws, "!document.documentElement.classList.contains('modal-open')"))
-    if W < 700: # the tab bar shows under the wizard
-        ev("(() => { const st = loadStore(); st.wordChoices = {}; saveStore(st); renderVocab(); })()"); tap('.vocab-row-main'); select(); time.sleep(.35)
-        js(ws, "(() => { const b = document.querySelector('.tabs [data-view=home], .tabs button'); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); })()"); time.sleep(.5)
-        print('     a tab tapped with the wizard open: view', ev("state.view"), 'on top', top(), 'wizard', ev("!!phraseSort"))
-        if ev("!!phraseSort"): key('Escape')
-        ok('nothing over the other page', top() is None and ev("!wordPop && !phraseSort"), top()); ev("goTo('vocab')"); time.sleep(.3)
     # A run's end has the same buttons, with no dialog under them.
     ev("(() => { const st = loadStore(); st.wordChoices = {}; st.lists = []; const d = state.decks.find((x) => !x.phrases && !x.passage && x.cards.length > 5 && x.category !== 'Thai Script'); d.cards.forEach((c, i) => { st.known[c.thai] = i % 2; st.knownAt[c.thai] = 1000; }); saveStore(st); reconcileKnownNow(); startVocabRun(d.id); })()"); time.sleep(.6)
     if select():
