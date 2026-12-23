@@ -19813,8 +19813,9 @@ function renderVocabHome() {
   renderPhrasePanel(known);
   renderStoryPanel(known);
   renderCompoundPanel();
-  if (vocabPopId && wordPop) showVocabPop(vocabPopId, els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(vocabPopId)}"] .vocab-row-main`), { refresh: true });
+  if (vocabPopId && wordPop) showVocabPop(vocabPopId, vocabRowButton(vocabPopId), { refresh: true });
 }
+const vocabRowButton = (id) => els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(id)}"] .vocab-row-main`);
 
 // The rest of the page in a tree (2026-11-30, the user's call: "the vocabulary page gets unwieldy when
 // you have lots of topics added… keep the 'Top xxx words' row but make the rest some kind of expanding
@@ -20816,7 +20817,11 @@ function openSort(of, queue, { listId = null, move = null, remove = null, intoTa
     hideToast();
     els.toast.hidden = true;
   }
-  phraseSort = { of, queue, listId, move, remove, intoTarget, i: 0, added: 0, history: [], lastFocus: document.activeElement };
+  // From a Vocabulary list's dialog (showVocabPop), which is over this one and takes its keys: that goes while this is
+  // open, and is back when it closes (2026-12-24, the user's report: Select into list "opens behind" it).
+  const vocabList = vocabPopId;
+  if (vocabList) hideWordPop();
+  phraseSort = { of, queue, listId, move, remove, intoTarget, vocabList, i: 0, added: 0, history: [], lastFocus: document.activeElement };
   els.psChange.hidden = !!listId || !!remove; // into that list, and no other; Remove items has none
   // The two buttons: [No] [Add]; Move items' [Keep] [Move] (2026-11-27, the user's call; it said No);
   // Remove items' [Remove] [Keep], Remove the red one on the left.
@@ -20836,7 +20841,7 @@ function openSort(of, queue, { listId = null, move = null, remove = null, intoTa
 
 function closePhraseSort() {
   if (!phraseSort) return;
-  const { lastFocus, of } = phraseSort;
+  const { lastFocus, of, vocabList } = phraseSort;
   const intoList = phraseSort.listId || phraseSort.move?.from || phraseSort.remove?.from || phraseSort.intoTarget;
   phraseSort = null;
   els.phraseSort.hidden = true;
@@ -20851,6 +20856,12 @@ function closePhraseSort() {
   if (of === 'letters') { // the Alphabet's page, or its Cards on an empty list
     if (state.view === 'alphabet') renderAlphabet();
     else if (state.section === 'alphabet') reloadFlashcards();
+  }
+  if (vocabList && state.view === 'vocab') { // the list's dialog again, over its row (just drawn afresh)
+    const row = vocabRowButton(vocabList);
+    row?.focus({ preventScroll: true }); // where closing the dialog puts the focus
+    showVocabPop(vocabList, row);
+    return;
   }
   if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
 }

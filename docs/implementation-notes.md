@@ -14366,3 +14366,17 @@ Checked with `tools/probes/vocab_compounds.py` at 390×664, 390×763, 390×844, 
 dark, light and e-ink: เสือ and ดาว known give เสือดาว; the word and a part each opened and closed by ✕, Escape and the
 backdrop; one part short; known by meaning; Select into, Undo and Add all; ‹ and Escape; the phrases' list after it.
 Not yet tried on the iPhone.
+
+## Vocabulary: Select into list opened behind the list's dialog (2026-12-24)
+
+The user: "it opens behind the 'top 500 words' page and I can't see it until I close". So since the lists became dialogs
+(2026-11-28): both are `.modal`s at one layer and the word dialog, later in index.html, is the one on top. It took the
+keys too.
+
+- **`openSort` closes the list's dialog and `closePhraseSort` opens it again**, its counts fresh, by ✕, Escape, the
+  backdrop or Done. Not a higher layer for Select into: a word opened from its card has to go over it.
+- From a run's end there's no dialog under it, so it closes to the run, as before.
+- Checked with `tools/probes/vocab_select_from_list.py` at 390×664, 390×844 (Light, Largest) and 1280×800: each way
+  out, a word opened over it, the last word, the focus. Not yet tried on the iPhone.
+- **Not changed:** a tap on the tab bar with Select into open changes the page under it but leaves it open, wherever it
+  was opened from.
