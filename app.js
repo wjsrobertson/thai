@@ -2264,9 +2264,10 @@ function pickPickerTab(pane) {
 // The kind of topics the picker lists: Stories' are the word topics.
 const pickerKind = () => (state.pickerOf === 'phrases' ? 'phrases' : 'words');
 
-// My Words or My Phrases: your lists of the kind, a row each (its count, not its progress), then New
-// list. Add words leaves out the list being added to. A search finds a list by its name or by a word
-// in it (wordMatches). Typing's My Lists has both kinds ('all'), word lists then phrase lists, each
+// My Words or My Phrases: New list, then your lists of the kind, a row each (its count, not its progress).
+// New list was under them till 2026-12-24, off the screen with many lists (the user's call; the other panes' too).
+// Add words leaves out the list being added to. A search finds a list by its name or by a word in it
+// (wordMatches). Typing's My Lists has both kinds ('all'), word lists then phrase lists, each
 // under a heading as its Typing tab's are (2026-12-23, the user's request: "so that we know which is
 // which", as names can be alike or the same); a kind with no list to show has no heading.
 function renderListsPane(kind) {
@@ -2307,7 +2308,7 @@ function renderListsPane(kind) {
       // On its List page, to add words to it, from Cards, Read or Home too (the user's call, 2026-10-22).
       if (state.view !== 'wordlist') setView('wordlist');
     });
-    rows.push(add);
+    rows.unshift(add);
   }
   els.deckPickerTree.replaceChildren(...rows);
 }
@@ -2344,8 +2345,8 @@ function listRowTools(row, name, rename, del) {
   return wrap;
 }
 
-// My Stories (2026-11-22): a row for each of your story lists (how many stories and words), then New
-// list. A search finds one by its name or a story's title in it.
+// My Stories (2026-11-22): New list, then a row for each of your story lists (how many stories and words).
+// A search finds one by its name or a story's title in it.
 function renderStoryListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const lists = getStoryLists().filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo) && (!q || l.name.toLowerCase().includes(q) || savedStories(l).some((d) => d.name.toLowerCase().includes(q))));
@@ -2374,7 +2375,7 @@ function renderStoryListsPane() {
       pickScope(storiesScopeId(createStoryList(name).id));
       if (state.view !== 'reading') setView('reading'); // where its stories are saved
     });
-    rows.push(add);
+    rows.unshift(add);
   }
   els.deckPickerTree.replaceChildren(...rows);
 }
@@ -3395,7 +3396,7 @@ function renderAlphaListsPane() {
       pickAlphaSet(`list:${createAlphaList(name).id}`);
       if (state.view !== 'alphabet' || alphaPageNow() !== 'letters') goAlphaPage('letters'); // to add letters to it
     });
-    rows.push(add);
+    rows.unshift(add);
   }
   els.deckPickerTree.replaceChildren(...rows);
 }
@@ -17597,7 +17598,7 @@ async function deleteClfList(id) {
 }
 
 // The picker's My Classifiers (renderDeckPicker, pane 'mine'): your lists, a row each with Rename and
-// Delete; ＋ New list. Adding to a list (state.addTo) leaves it out, without tools.
+// Delete; ＋ New list over them. Adding to a list (state.addTo) leaves it out, without tools.
 function renderClfListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const adding = !!state.addTo;
@@ -17634,7 +17635,7 @@ function renderClfListsPane() {
         renderClf();
       }
     });
-    rows.push(add);
+    rows.unshift(add);
   }
   els.deckPickerTree.replaceChildren(...rows);
 }

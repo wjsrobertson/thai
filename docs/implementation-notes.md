@@ -1804,7 +1804,7 @@ the user said yes to all of them.
 - **My lists has a search** (the user's request, the same day), the same box and hairline as Topics'
   ("Search your lists and their words…"): a list shows if its name has the text, or one of its
   words matches it as the List page's search does (`wordMatches`: Thai, English, transliteration).
-  ＋ New list stays under them; none found says so. Changing tab clears the search (a topic's and a
+  ＋ New list stays under them (over them since 2026-12-24); none found says so. Changing tab clears the search (a topic's and a
   list's are different searches); Enter picks the first. Checked in headless Chromium at 390 × 664
   (`listsearch_probe.py`): "food", "rice" and ข้าว finding Food words, no match, the tabs, Enter.
 - **"Wordlist", not "list"** (the user's calls, the same day): the picker's title is "Choose a topic
@@ -14417,3 +14417,15 @@ menus like the others".
 - Checked with `tools/probes/picker_between_bars.py` at 390×664, 390×844 (Light, Largest), 430×844 (E-ink) and 1280×800:
   the ten ways it opens, ✕, Escape, the bars, a scrolled page, a search and a pick, New list over it. check_layout.py has a
   check for it (not run). Not yet tried on the iPhone.
+
+## The picker: New list over your lists (2026-12-24)
+
+The user's screenshot of My Words, a dozen lists long: the button "falls off the screen when there is a long list. Can you put
+it under the 'Search your words' box". So ＋ New list is the first thing in the list, not the last, in all five: My Words, My
+Phrases, My Stories, My Letters and My Classifiers.
+
+- **Not pinned** (the user's call): it scrolls with the list. The picker opens with the list you're on in the middle, so from
+  one far down it's a scroll up.
+- Enter in the search still picks the first list (`.deck-row`), not the button. Add words and its kin have none, as before.
+- Checked with `tools/probes/picker_new_list.py` at 390×664, 390×844 (Light, Largest) and 1280×800: none, twenty, a search,
+  one made from it. Not yet tried on the iPhone.
