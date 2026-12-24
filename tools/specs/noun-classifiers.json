@@ -13,11 +13,23 @@
   "clf": null,
   "why": "a single named rule"
  },
+ "กฎเกณฑ์::rules": {
+  "clf": "ข้อ",
+  "english": "rules",
+  "phrase": "กฎเกณฑ์สามข้อ",
+  "phrase_en": "three rules"
+ },
  "กบ::frog": {
   "clf": "ตัว",
   "english": "frogs",
   "phrase": "กบแปดตัว",
   "phrase_en": "eight frogs"
+ },
+ "กบฏ::rebel; rebellion": {
+  "clf": "คน",
+  "english": "rebels",
+  "phrase": "กบฏสามคน",
+  "phrase_en": "three rebels"
  },
  "กมล::heart (poetic, lit. \"lotus\")": {
   "clf": null,
@@ -468,6 +480,12 @@
   "english": "target audiences",
   "phrase": "กลุ่มเป้าหมายสิบกลุ่ม",
   "phrase_en": "ten target audiences"
+ },
+ "กลไก::mechanism": {
+  "clf": "อย่าง",
+  "english": "mechanisms",
+  "phrase": "กลไกสองอย่าง",
+  "phrase_en": "two mechanisms"
  },
  "กล่อง::box": {
   "clf": "ใบ",
@@ -1128,6 +1146,12 @@
   "english": "processions",
   "phrase": "สี่ขบวน",
   "phrase_en": "four processions"
+ },
+ "ขบวนการ::movement (political); ring, gang": {
+  "clf": "self",
+  "english": "movements",
+  "phrase": "สามขบวนการ",
+  "phrase_en": "three movements"
  },
  "ขบวนแห่::parade / procession": {
   "clf": "ขบวน",
@@ -2179,6 +2203,12 @@
   "clf": null,
   "why": "unsure: logic term"
  },
+ "คอมมิวนิสต์::communist": {
+  "clf": "คน",
+  "english": "communists",
+  "phrase": "คอมมิวนิสต์สองคน",
+  "phrase_en": "two communists"
+ },
  "คอมเมนต์::comment": {
   "clf": "self",
   "english": "comments",
@@ -2240,6 +2270,12 @@
   "english": "covers",
   "phrase": "คัฟเวอร์สี่เพลง",
   "phrase_en": "four covers"
+ },
+ "คัมภีร์::scripture, sacred book": {
+  "clf": "เล่ม",
+  "english": "scriptures",
+  "phrase": "คัมภีร์สองเล่ม",
+  "phrase_en": "two scriptures"
  },
  "คางคก::toad": {
   "clf": "ตัว",
@@ -5313,6 +5349,12 @@
   "phrase": "ทรอมโบนหกตัว",
   "phrase_en": "six trombones"
  },
+ "ทรัพยากร::resource": {
+  "clf": "อย่าง",
+  "english": "resources",
+  "phrase": "ทรัพยากรสามอย่าง",
+  "phrase_en": "three resources"
+ },
  "ทรัมเป็ต::trumpet": {
   "clf": "ตัว",
   "english": "trumpets",
@@ -6097,6 +6139,12 @@
   "phrase": "นวมสองคู่",
   "phrase_en": "two pairs of boxing gloves"
  },
+ "นวัตกรรม::innovation": {
+  "clf": "อย่าง",
+  "english": "innovations",
+  "phrase": "นวัตกรรมสามอย่าง",
+  "phrase_en": "three innovations"
+ },
  "นอ::rhino horn": {
   "clf": "self",
   "english": "rhino horns",
@@ -6523,6 +6571,12 @@
   "phrase": "สามนิทรรศการ",
   "phrase_en": "three exhibitions"
  },
+ "นิยาม::definition; to define": {
+  "clf": "อัน",
+  "english": "definitions",
+  "phrase": "นิยามสองอัน",
+  "phrase_en": "two definitions"
+ },
  "นิยาย::novel": {
   "clf": "เรื่อง",
   "english": "novels",
@@ -6944,6 +6998,10 @@
   "english": "scales",
   "phrase": "บันไดเสียงห้าแบบ",
   "phrase_en": "five scales"
+ },
+ "บัลลังก์::throne": {
+  "clf": null,
+  "why": "counted as องค์ or ที่ in royal language"
  },
  "บัว::lotus": {
   "clf": "ดอก",
@@ -7566,6 +7624,12 @@
   "english": "factors",
   "phrase": "ปัจจัยสองอย่าง",
   "phrase_en": "two factors"
+ },
+ "ปัญญาชน::intellectual": {
+  "clf": "คน",
+  "english": "intellectuals",
+  "phrase": "ปัญญาชนสี่คน",
+  "phrase_en": "four intellectuals"
  },
  "ปัญหา::problem": {
   "clf": "เรื่อง",
@@ -8663,6 +8727,12 @@
   "phrase": "พรรคร่วมรัฐบาลห้าพรรค",
   "phrase_en": "five coalition parties"
  },
+ "พรรษา::the rains retreat; (a monk's) years in robes": {
+  "clf": "self",
+  "english": "rains retreats",
+  "phrase": "สิบพรรษา",
+  "phrase_en": "ten years in robes"
+ },
  "พระจันทร์::the moon": {
   "clf": "ดวง",
   "english": "moons",
@@ -9507,6 +9577,12 @@
   "phrase": "มดแดงเก้าตัว",
   "phrase_en": "nine red ants"
  },
+ "มติ::resolution, decision (of a meeting)": {
+  "clf": "ข้อ",
+  "english": "resolutions",
+  "phrase": "มติสองข้อ",
+  "phrase_en": "two resolutions"
+ },
  "มนต์::magic spell; chant": {
   "clf": "บท",
   "english": "spells",
@@ -9544,6 +9620,12 @@
   "english": "oceans",
   "phrase": "สามมหาสมุทร",
   "phrase_en": "three oceans"
+ },
+ "มหาอำนาจ::great power, superpower": {
+  "clf": "ประเทศ",
+  "english": "great powers",
+  "phrase": "มหาอำนาจห้าประเทศ",
+  "phrase_en": "five great powers"
  },
  "มอเตอร์เวย์::motorway": {
   "clf": "สาย",
@@ -10047,6 +10129,12 @@
   "clf": null,
   "why": "adjective sense"
  },
+ "ยุทธศาสตร์::strategy": {
+  "clf": "ข้อ",
+  "english": "strategies",
+  "phrase": "ยุทธศาสตร์สามข้อ",
+  "phrase_en": "three strategies"
+ },
  "ยุทธหัตถี::elephant duel": {
   "clf": "ครั้ง",
   "english": "elephant duels",
@@ -10501,6 +10589,12 @@
   "phrase": "ระบบไหลเวียนโลหิตสองระบบ",
   "phrase_en": "two circulatory systems"
  },
+ "ระบอบ::regime, system (of rule)": {
+  "clf": "self",
+  "english": "regimes",
+  "phrase": "สองระบอบ",
+  "phrase_en": "two regimes"
+ },
  "ระยะ::period, phase; distance": {
   "clf": "self",
   "english": "phases",
@@ -10546,6 +10640,12 @@
  "รังสี::rays, radiation": {
   "clf": null,
   "why": "radiation is measured, not counted"
+ },
+ "รัชกาล::reign": {
+  "clf": "self",
+  "english": "reigns",
+  "phrase": "สองรัชกาล",
+  "phrase_en": "two reigns"
  },
  "รัฐ::state, government": {
   "clf": "self",
@@ -10660,6 +10760,12 @@
   "english": "prizes",
   "phrase": "สิบรางวัล",
   "phrase_en": "ten prizes"
+ },
+ "ราชวงศ์::dynasty; royal family": {
+  "clf": "self",
+  "english": "dynasties",
+  "phrase": "ห้าราชวงศ์",
+  "phrase_en": "five dynasties"
  },
  "ราชา::king": {
   "clf": "พระองค์",
@@ -11098,6 +11204,12 @@
   "english": "characteristics",
   "phrase": "ลักษณะสามอย่าง",
   "phrase_en": "three characteristics"
+ },
+ "ลัทธิ::creed, doctrine; cult": {
+  "clf": "self",
+  "english": "creeds",
+  "phrase": "สองลัทธิ",
+  "phrase_en": "two creeds"
  },
  "ลา::donkey": {
   "clf": "ตัว",
@@ -11917,6 +12029,12 @@
   "phrase": "วิดพื้นสิบครั้ง",
   "phrase_en": "ten push-ups"
  },
+ "วิถีทาง::a way, means (of doing something)": {
+  "clf": "ทาง",
+  "english": "ways",
+  "phrase": "วิถีทางสองทาง",
+  "phrase_en": "two ways"
+ },
  "วิทยานิพนธ์::thesis": {
   "clf": "เล่ม",
   "english": "theses",
@@ -11978,6 +12096,12 @@
   "english": "anaesthetists",
   "phrase": "วิสัญญีแพทย์หกคน",
   "phrase_en": "six anaesthetists"
+ },
+ "วิสัยทัศน์::vision (for the future)": {
+  "clf": "ข้อ",
+  "english": "visions",
+  "phrase": "วิสัยทัศน์สองข้อ",
+  "phrase_en": "two visions"
  },
  "วิหาร::assembly hall (of a temple)": {
   "clf": "หลัง",
@@ -12212,6 +12336,10 @@
   "english": "world wars",
   "phrase": "สงครามโลกสองครั้ง",
   "phrase_en": "two world wars"
+ },
+ "สงฆ์::monk, the monkhood": {
+  "clf": null,
+  "why": "counted with พระ, by รูป"
  },
  "สตรี::woman (formal)": {
   "clf": "คน",
@@ -13148,6 +13276,12 @@
   "english": "ladies",
   "phrase": "สุภาพสตรีห้าคน",
   "phrase_en": "five ladies"
+ },
+ "สุรา::liquor, spirits (formal)": {
+  "clf": "ขวด",
+  "english": "bottles of spirits",
+  "phrase": "สุราสองขวด",
+  "phrase_en": "two bottles of spirits"
  },
  "สุริยา::sun (poetic, from Sanskrit)": {
   "clf": null,
@@ -14243,6 +14377,12 @@
   "phrase": "หาดสิบแห่ง",
   "phrase_en": "ten beaches"
  },
+ "หายนะ::disaster, catastrophe": {
+  "clf": "ครั้ง",
+  "english": "disasters",
+  "phrase": "หายนะสองครั้ง",
+  "phrase_en": "two disasters"
+ },
  "หิ่งห้อย::firefly": {
   "clf": "ตัว",
   "english": "fireflies",
@@ -14551,6 +14691,12 @@
   "clf": null,
   "why": "unsure: maths term, counter unsettled"
  },
+ "อนุภาค::particle": {
+  "clf": "ตัว",
+  "english": "particles",
+  "phrase": "อนุภาคสองตัว",
+  "phrase_en": "two particles"
+ },
  "อนุสาวรีย์::monument": {
   "clf": "แห่ง",
   "english": "monuments",
@@ -14819,6 +14965,12 @@
   "phrase": "แปดอาณาจักร",
   "phrase_en": "eight kingdoms"
  },
+ "อาณานิคม::colony": {
+  "clf": "แห่ง",
+  "english": "colonies",
+  "phrase": "อาณานิคมสิบแห่ง",
+  "phrase_en": "ten colonies"
+ },
  "อาทิตย์::week / sun / Sunday": {
   "clf": "self",
   "english": "weeks",
@@ -14830,6 +14982,12 @@
   "english": "aftershocks",
   "phrase": "อาฟเตอร์ช็อกหกครั้ง",
   "phrase_en": "six aftershocks"
+ },
+ "อารยธรรม::civilisation": {
+  "clf": "แห่ง",
+  "english": "civilisations",
+  "phrase": "อารยธรรมสองแห่ง",
+  "phrase_en": "two civilisations"
  },
  "อาวุธ::weapon": {
   "clf": "ชิ้น",
@@ -14968,6 +15126,12 @@
   "english": "meteorites",
   "phrase": "อุกกาบาตสี่ลูก",
   "phrase_en": "four meteorites"
+ },
+ "อุดมการณ์::ideology, ideals": {
+  "clf": "อย่าง",
+  "english": "ideals",
+  "phrase": "อุดมการณ์สองอย่าง",
+  "phrase_en": "two ideals"
  },
  "อุทยาน::park (national, historical)": {
   "clf": "แห่ง",
@@ -15825,6 +15989,12 @@
   "phrase": "เชื้อเจ็ดชนิด",
   "phrase_en": "seven germs"
  },
+ "เชื้อชาติ::ethnicity, race": {
+  "clf": "self",
+  "english": "ethnic groups",
+  "phrase": "สามเชื้อชาติ",
+  "phrase_en": "three ethnic groups"
+ },
  "เชื้อโรค::germ / pathogen": {
   "clf": "ชนิด",
   "english": "germs",
@@ -16446,6 +16616,12 @@
   "english": "tribes",
   "phrase": "สิบเผ่า",
   "phrase_en": "ten tribes"
+ },
+ "เผ่าพันธุ์::people, tribe; species": {
+  "clf": "self",
+  "english": "peoples",
+  "phrase": "สามเผ่าพันธุ์",
+  "phrase_en": "three peoples"
  },
  "เฝือก::plaster cast / splint": {
   "clf": "อัน",

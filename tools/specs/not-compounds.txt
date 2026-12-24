@@ -93,6 +93,7 @@
 คันนา::paddy bank
 คันสตาร์ท::kick-start lever
 คันเร่ง::accelerator / throttle
+คัมภีร์ใบลาน::palm-leaf scriptures
 คาโป้::capo
 คำนึง::to take into account (formal)
 คีย์การ์ด::key card
@@ -249,6 +250,7 @@
 ทุกตัว::every one of them (animals, things)
 ทุกตัว::for all (∀)
 ทุกสิ่งทุกอย่าง::everything
+ทุนนิยม::capitalism
 ท่องเที่ยว::to travel; tourism
 ท่อไอเสีย::exhaust pipe
 ท้อแท้::discouraged
@@ -295,6 +297,7 @@
 ปริพันธ์ไม่จำกัดเขต::indefinite integral
 ปลาไหล::eel
 ปวดตุบๆ::throbbing pain
+ปัญญาชน::intellectual
 ปั๊มน้ำ::water pump
 ปานกลาง::moderate, medium
 ปิดประชุม::to close the meeting
@@ -392,6 +395,7 @@
 ยิ้มไม่ออก::can't raise a smile
 ยี่สิบหารห้าเท่ากับสี่::20 ÷ 5 = 4
 ยี่สิบห้า::25 — twenty-five
+ยุติ::to end, put a stop to
 ยุติธรรม::fair, just; justice
 ยูทูบเบอร์::YouTuber
 รดน้ำต้นไม้::to water the plants
@@ -458,6 +462,7 @@
 ศูนย์อพยพ::evacuation centre
 สตรีมเกม::to stream games
 สตาร์ทไม่ติด::won't start
+สภาวะ::condition, state
 สมุนไพร::herbs / herbal
 สยามเมืองยิ้ม::Siam, the land of smiles
 สระผม::to wash one's hair
@@ -500,6 +505,7 @@
 สีลม::Silom
 สี่คูณร้อย::"4×100" kratom cocktail
 สี่สิบ::40 — forty
+สืบทอด::to pass down, carry on
 สืบสวน::to investigate
 สื่อสาร::to communicate
 สุขภาพ::health
@@ -536,6 +542,7 @@
 หลังคา::roof
 หวัดดี::hi
 หัดเดิน::to learn to walk
+หายนะ::disaster, catastrophe
 หายใจไม่ออก::can't breathe
 ห่วงโซ่::chain
 ห่วงใย::to care about, be concerned for

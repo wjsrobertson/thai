@@ -1,22 +1,22 @@
 # Gaps from Nilsen's 4,000-word list: for review
 
-What's still waiting. **284 of the 806 words first proposed here went in on 2026-12-17**, with 69 stories: the ones people say in everyday talk (the user's call, "we don't need formal words yet"). Those below are mostly formal, official, legal, royal, literary or rare. **To drop a word, delete its row** (or mark it ✗); to rescue one from "Left out", move it or say so.
+What's still waiting. **284 of the 806 words first proposed here went in on 2026-12-17**, with 69 stories: the ones people say in everyday talk (the user's call, "we don't need formal words yet"). **Another 109 had a card by 2026-12-24**, nearly all from thai-spoken-core (docs/implementation-notes.md). Those below are mostly formal, official, legal, royal, literary or rare. **To drop a word, delete its row** (or mark it ✗); to rescue one from "Left out", move it or say so.
 
 ## In short
 
 - **The list:** Jørgen Nilsen's Top 4,000 ([thaifrequency.com](https://thaifrequency.com/)), linked from Wiktionary's Thai frequency lists. It leans to news, law and formal writing, not speech.
 - **Licence:** its site states none, so it's used only to find gaps. The transliterations, English and notes below are our own, and the only thing taken from the list is which words it has and their ranks. No copy of it is kept in the repo.
-- **The gap:** 962 of its 4,000 entries had no card (by exact match, at version 1.0.742). 806 were proposed and 284 of them added, so **522 are still proposed** below, in 83 topics, 10 of them new. 155 are left out, with the reason for each; one more of those, คนขาย, has gone in since.
-- **Stories:** 98 still planned. Where most of a story's words have gone in, its plan is dropped, and the 62 words it leaves are listed after the plans.
-- **Recordings:** about **13 MB for the words** and about **16 MB for the stories**, at the rate first estimated.
+- **The gap:** 962 of its 4,000 entries had no card (by exact match, at version 1.0.742). 806 were proposed and 393 have a card now, so **413 are still proposed** below, in 78 topics, 10 of them new. 155 are left out, with the reason for each; one more of those, คนขาย, has gone in since.
+- **Stories:** 98 still planned, some around words that have gone in since (2026-12-24): check a plan's words before writing it. Where most of a story's words have gone in, its plan is dropped, and the 62 words it leaves are listed after the plans.
+- **Recordings:** about **10 MB for the words** and about **16 MB for the stories**, at the rate first estimated.
 
 | Top words on the list | Have a card now | If all these are added |
 |---|---|---|
 | 500 | 99.6% (498) | 99.6% (498) |
-| 1,000 | 99.2% (992) | 99.4% (994) |
-| 2,000 | 95.3% (1,907) | 98.6% (1,972) |
-| 3,000 | 89.5% (2,685) | 97.4% (2,923) |
-| 4,000 | 83.3% (3,331) | 96.3% (3,853) |
+| 1,000 | 99.4% (994) | 99.4% (994) |
+| 2,000 | 96.5% (1,931) | 98.6% (1,972) |
+| 3,000 | 91.7% (2,751) | 97.4% (2,923) |
+| 4,000 | 86.0% (3,440) | 96.3% (3,853) |
 
 This counts exact matches, so a word the app has in another form (วันเสาร์ for เสาร์) counts as missing.
 
@@ -24,28 +24,27 @@ This counts exact matches, so a word the app has in another form (วันเ�
 
 | New topic | Where | Words |
 |---|---|---|
-| Core Linking: Written Thai: When & Since | Core Words | 19 |
-| Core Linking: Written Thai: Contrast & Emphasis | Core Words | 22 |
-| Core Verbs: Judge, Guess & Point Out | Core Words | 17 |
-| Core Verbs: End, Fade & Change Form | Core Words | 18 |
-| Buddhism: Teachings & Scriptures | Culture & Values | 17 |
-| Royal Language: The Court & Titles | Culture & Values | 25 |
-| The Economy: Trade & Resources | News & Politics | 19 |
-| Politics: Systems & Ideas | News & Politics | 24 |
+| Core Linking: Written Thai: When & Since | Core Words | 14 |
+| Core Linking: Written Thai: Contrast & Emphasis | Core Words | 21 |
+| Core Verbs: Judge, Guess & Point Out | Core Words | 13 |
+| Core Verbs: End, Fade & Change Form | Core Words | 13 |
+| Buddhism: Teachings & Scriptures | Culture & Values | 13 |
+| Royal Language: The Court & Titles | Culture & Values | 20 |
+| The Economy: Trade & Resources | News & Politics | 15 |
+| Politics: Systems & Ideas | News & Politics | 13 |
 | Government: Posts & Departments | News & Politics | 21 |
-| Law: Acts, Rules & Clauses | Crime & Law | 23 |
+| Law: Acts, Rules & Clauses | Crime & Law | 18 |
 
-## Proposed words (522)
+## Proposed words (413)
 
 Most common first in each topic. **Rank** is the word's place on the list: 1 is the most common.
 
 ### Basics
 
-#### Body: More Parts, Blinks & Breaths (4 more, making 24)
+#### Body: More Parts, Blinks & Breaths (3 more, making 26)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ปาน | paan | birthmark; as if | 2,569 | The second is literary: ปานนั้น = to that extent. |
 | ลำตัว | lam-tua | trunk, torso | 3,381 |  |
 | ลำคอ | lam-khɔɔ | throat, neck | 3,871 |  |
 | นัยน์ตา | nai-taa | eyes | 3,880 | Literary. |
@@ -56,12 +55,11 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | ฝ้าย | fâai | cotton (the plant, the fibre) | 3,466 |  |
 
-#### Jewels, Machines & Fuel (2 more, making 16)
+#### Jewels, Machines & Fuel (1 more, making 16)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | มณี | má-nii | gem | 1,827 | Literary. |
-| ก๊าซ | gáat | gas | 2,220 | The written word. In speech, แก๊ส. |
 
 ### Grammar
 
@@ -71,44 +69,37 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | บี้ | bîi | to squash, crush | 3,929 |  |
 
-#### Word Building: Formal Endings (2 more, making 19)
+#### Word Building: Formal Endings (1 more, making 18)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| กึ่ง | gʉ̀ng | half, semi- | 1,927 | กึ่งสำเร็จรูป = semi-prepared (instant noodles). |
 | ปลอด | plɔ̀ɔt | free from, -free | 2,971 | ปลอดภาษี = duty-free. |
 
 ### Core Words
 
-#### Core Linking: Written Thai: When & Since (new topic, 19 words)
+#### Core Linking: Written Thai: When & Since (new topic, 14 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| กาลเวลา | gaan-wee-laa | time, the passage of time | 1,414 | Literary: ผ่านกาลเวลา = to stand the test of time. |
 | นับตั้งแต่ | náp-tâng-tɛ̀ɛ | ever since, counting from | 1,516 | Formal, also นับแต่: นับตั้งแต่วันที่ 1 = from the 1st onwards. |
 | กระทั่ง | grà-thâng | until; even | 1,646 | Written. In speech, จน or จนกระทั่ง: รอกระทั่งเช้า = to wait until morning. |
 | ขณะเดียวกัน | khà-nà-diao-gan | at the same time, meanwhile | 1,783 | Written, often ในขณะเดียวกัน, to start a sentence. |
 | ขณะนั้น | khà-nà-nán | at that moment, at that time | 1,806 | Written, also ในขณะนั้น. In speech, ตอนนั้น. |
-| ทศวรรษ | thót-sà-wát | decade | 2,034 | Formal. In speech, สิบปี. |
-| ศตวรรษ | sà-tà-wát | century | 2,068 | ศตวรรษที่ 21 = the 21st century. |
 | ฉับพลัน | chàp-phlan | sudden, all at once | 2,476 | น้ำท่วมฉับพลัน = a flash flood. |
 | วันเวลา | wan-wee-laa | days, time (as it goes by) | 2,538 | วันเวลาผ่านไป = The days went by. |
 | ต่อจากนั้น | tɔ̀ɔ-jàak-nán | after that, then | 2,578 | Written. In speech, หลังจากนั้น or แล้วก็. |
 | เป็นต้นมา | pen-tôn-maa | from then until now, ever since | 2,643 | Formal: ตั้งแต่ปี 2540 เป็นต้นมา = ever since 1997. |
-| เป็นต้นไป | pen-tôn-pai | from then on, onwards | 3,101 | On notices: ตั้งแต่พรุ่งนี้เป็นต้นไป = from tomorrow onwards. |
 | แต่เดิม | tɛ̀ɛ-dəəm | originally, formerly | 3,144 | แต่เดิมที่นี่เป็นวัด = This used to be a temple. |
 | ตอนต้น | tɔɔn-tôn | the beginning, the early part | 3,219 | ตอนต้นเรื่อง = the start of the story; มัธยมตอนต้น = lower secondary school. |
 | ฤดูกาล | rʉ́-duu-gaan | season | 3,267 | Formal. Also a sports season: ฤดูกาลหน้า = next season. |
 | พลัน | phlan | suddenly, at once | 3,642 | Literary. In speech, ทันใดนั้น or อยู่ดีๆ. |
 | เริ่มแรก | rə̂əm-rɛ̂ɛk | at first, at the outset | 3,729 |  |
 | ครา | khraa | time, occasion (literary) | 3,747 | A song and poem word for ครั้ง or คราว. |
-| ค่ำคืน | khâm-khʉʉn | night, evening | 3,817 | Literary. In speech, กลางคืน or คืน. |
 
-#### Core Linking: Written Thai: Contrast & Emphasis (new topic, 22 words)
+#### Core Linking: Written Thai: Contrast & Emphasis (new topic, 21 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| เสมือน | sà-mʉ̌an | like, as if; virtual | 1,561 | Formal: ความจริงเสมือน = virtual reality. |
 | เท่าใด | thâo-dai | how much, however much | 1,689 | Formal for เท่าไหร่. |
 | กล่าวคือ | glàao-khʉʉ | that is to say | 1,717 | Formal, before spelling out what you've just said. |
 | กระนั้น | grà-nán | even so, nevertheless | 1,727 | Written, often แม้กระนั้น or ถึงกระนั้น. |
@@ -131,12 +122,6 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | เป็นอันมาก | pen-an-mâak | a great many, a great deal | 3,536 | Written and a little old-fashioned. |
 | กระมัง | grà-mang | perhaps, I suppose | 3,745 | Old-fashioned, at the end. In speech it's become มั้ง. |
 
-#### Core Linking: Spoken Reactions (1 more, making 24)
-
-| Thai | Said | English | Rank | Note |
-|---|---|---|---|---|
-| หนักหนา | nàk-nǎa | serious, severe | 3,179 | ไม่ได้หนักหนาอะไร = It's nothing serious. |
-
 #### Core Linking: Kinds, Parts & Details (5 more; that topic has 21, so some need another)
 
 | Thai | Said | English | Rank | Note |
@@ -147,25 +132,18 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | ขั้นพื้นฐาน | khân-phʉ́ʉn-thǎan | basic, elementary level | 3,020 | การศึกษาขั้นพื้นฐาน = basic education. |
 | แขนง | khà-nɛ̌ɛng | branch, field (of study or art) | 3,221 | หลายแขนง = many fields. Also a side shoot on a plant. |
 
-#### Core Society: Customs, Class & Community (18 more; that topic has 8, so some need another)
+#### Core Society: Customs, Class & Community (11 more; that topic has 8, so some need another)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | จริยธรรม | jà-rí-yá-tham | ethics, morals | 1,930 |  |
-| วิถี | wí-thǐi | way, path | 1,967 | วิถีไทย = the Thai way. |
 | ประเทศชาติ | prà-thêet-châat | the nation | 2,206 | In speeches: เพื่อประเทศชาติ = for the nation. |
 | สถาปัตยกรรม | sà-thǎa-pàt-tà-yá-gam | architecture | 2,302 |  |
-| สืบทอด | sʉ̀ʉp-thɔ̂ɔt | to carry on, pass down (a tradition) | 2,637 |  |
 | ภูมิปัญญา | phuum-pan-yaa | wisdom, know-how (handed down) | 2,851 | ภูมิปัญญาชาวบ้าน = folk wisdom. |
 | แบบแผน | bɛ̀ɛp-phɛ̌ɛn | set pattern, convention | 2,927 | ภาษาแบบแผน = formal, standard language. |
-| คติ | khá-tì | moral, guiding idea | 2,968 | คติประจำใจ = a personal motto. |
 | พิธีกรรม | phí-thii-gam | ritual, rite | 2,981 |  |
-| วิถีทาง | wí-thǐi-thaang | way, means | 3,074 | Formal: ทุกวิถีทาง = by every means. |
-| เชื้อชาติ | chʉ́a-châat | race, ethnicity | 3,154 | On forms beside สัญชาติ, nationality. |
-| อารยธรรม | aa-rá-yá-tham | civilisation | 3,168 |  |
 | จิตรกรรม | jìt-trà-gam | painting (the art) | 3,248 | จิตรกรรมฝาผนัง = a mural. |
 | ศิลา | sì-laa | stone | 3,323 | Formal: ศิลาจารึก = a stone inscription. |
-| มนุษยชาติ | má-nút-sà-yá-châat | mankind, humanity | 3,513 |  |
 | ชนชาติ | chon-châat | people, ethnic group | 3,578 |  |
 | ถิ่นฐาน | thìn-thǎan | home, settlement | 3,805 | ย้ายถิ่นฐาน = to migrate. |
 | พิธีการ | phí-thii-gaan | ceremony, formalities | 3,950 | ไม่ต้องมีพิธีการ = no need for formalities. |
@@ -178,13 +156,10 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | ภาคี | phaa-khii | party, member (to a treaty or network) | 3,618 | Formal: ประเทศภาคี = member countries. |
 | ประชาคม | prà-chaa-khom | community (formal) | 3,710 | ประชาคมอาเซียน = the ASEAN Community. |
 
-#### Core Society: Law, Conflict & Power (4 more, making 25)
+#### Core Society: Law, Conflict & Power (1 more, making 22)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ปราบปราม | pràap-praam | to suppress, crack down on | 2,290 | ปราบปรามยาเสพติด = to crack down on drugs. |
-| ครอบงำ | khrɔ̂ɔp-ngam | to dominate, have a hold over | 3,163 |  |
-| ยับยั้ง | yáp-yáng | to hold back, restrain, stop | 3,298 |  |
 | แทรกแซง | sɛ̂ɛk-sɛɛng | to interfere, intervene | 3,388 | แทร is said แซ: ซ, not ท ร. |
 
 #### Core Society: Helping & Working Together (4 more, making 25)
@@ -202,24 +177,21 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | หัวเมือง | hǔa-mʉang | provincial town (in the old kingdom) | 3,671 |  |
 
-#### Core Society: Places, Directions & the World (4 more, making 25)
+#### Core Society: Places, Directions & the World (2 more, making 24)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ภูมิภาค | phuu-mí-phâak | region | 1,543 | Also the provinces, as against Bangkok. |
-| ศูนย์กลาง | sǔun-glaang | centre, hub | 1,966 |  |
 | แคว้น | khwɛ́ɛn | state, region (of old or abroad) | 2,823 | แคว้นทัสคานี = Tuscany. |
 | อาณาเขต | aa-naa-khèet | territory, boundary | 3,431 |  |
 
-#### Core Society: Study, Research & Training (3 more, making 14)
+#### Core Society: Study, Research & Training (2 more, making 13)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | เล่าเรียน | lâo-rian | to study | 1,664 | Formal: ค่าเล่าเรียน = tuition fees. |
-| ถกเถียง | thòk-thǐang | to debate, argue | 3,378 |  |
 | ฝึกหัด | fʉ̀k-hàt | to practise, train | 3,833 | แบบฝึกหัด = an exercise (in a book). |
 
-#### Core Verbs: Cover, Grip & Shake (8 more; that topic has 20, so some need another)
+#### Core Verbs: Cover, Grip & Shake (7 more; that topic has 20, so some need another)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
@@ -228,45 +200,29 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | ฉวย | chǔai | to snatch, seize | 3,201 | ฉวยโอกาส = to take advantage of an opening. |
 | เคลือบ | khlʉ̂ap | to coat, glaze | 3,495 |  |
 | เฉือน | chʉ̌an | to slice; beat narrowly | 3,530 |  |
-| สกัด | sà-gàt | to extract; block, intercept | 3,544 |  |
 | สลัก | sà-làk | to carve, engrave; a bolt | 3,552 |  |
 | ชุน | chun | to darn, mend | 3,646 |  |
 
-#### Core Verbs: Support, Adapt & Tell Apart (15 more; that topic has 13, so some need another)
+#### Core Verbs: Support, Adapt & Tell Apart (8 more; that topic has 13, so some need another)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ฟื้นฟู | fʉ́ʉn-fuu | to restore, revive | 1,775 |  |
-| เอื้อ | ʉ̂a | to favour, be conducive to | 1,791 |  |
 | สงวน | sà-ngǔan | to reserve, preserve | 1,857 | สงวนลิขสิทธิ์ = all rights reserved. |
-| อำนวย | am-nuai | to allow, favour | 1,861 | ถ้าเวลาอำนวย = if time allows. |
-| จัดหา | jàt-hǎa | to provide, procure | 2,129 |  |
-| จำลอง | jam-lɔɔng | to simulate, replicate; mock | 2,275 |  |
-| อุทิศ | ù-thít | to dedicate, devote | 2,416 |  |
 | เพาะ | phɔ́ | to grow (from seed), breed, culture | 2,464 | เพาะกาย = bodybuilding. |
 | ระดม | rá-dom | to mobilise, gather | 2,566 | ระดมทุน = to raise funds. |
 | พิทักษ์ | phí-thák | to protect, guard | 2,573 | Formal. |
 | เสริมสร้าง | sə̌əm-sâang | to strengthen, build up | 2,784 |  |
 | จัดวาง | jàt-waang | to arrange, lay out | 2,843 |  |
-| ปลูกฝัง | plùuk-fǎng | to instil | 3,037 |  |
 | เก็บรักษา | gèp-rák-sǎa | to store, keep safe | 3,661 |  |
 | สรรหา | sǎn-hǎa | to seek out, recruit | 3,896 |  |
 
-#### Core Verbs: Going & Getting Past (1 more, making 25)
+#### Core Verbs: Collapse, Spread & Slow Down (10 more; that topic has 16, so some need another)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| เยือน | yʉan | to visit | 2,067 | Formal: เยือนไทย = to visit Thailand; ทีมเยือน = the away team. |
-
-#### Core Verbs: Collapse, Spread & Slow Down (12 more; that topic has 16, so some need another)
-
-| Thai | Said | English | Rank | Note |
-|---|---|---|---|---|
-| แผ่ | phɛ̀ɛ | to spread out | 1,816 |  |
 | ดิ่ง | dìng | to plunge; straight down | 2,119 |  |
 | ผัน | phǎn | to turn, divert; change form | 2,277 |  |
 | หวน | hǔan | to return, turn back | 2,396 | Literary: หวนคิดถึง = to think back on. |
-| เคลื่อนย้าย | khlʉ̂an-yáai | to move, shift (things) | 2,915 |  |
 | หันหน้า | hǎn-nâa | to turn one's face; turn to | 3,110 |  |
 | ชะงัก | chá-ngák | to stop short | 3,419 |  |
 | โน้ม | nóom | to bend, lean | 3,460 |  |
@@ -297,37 +253,31 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | คำมั่น | kham-mân | promise, pledge | 3,993 | ให้คำมั่นสัญญา = to give one's word. |
 | ชักจูง | chák-juung | to persuade, sway | 4,000 |  |
 
-#### Core Verbs: Judge, Guess & Point Out (new topic, 17 words)
+#### Core Verbs: Judge, Guess & Point Out (new topic, 13 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ประมวล | prà-muan | to compile, process | 2,347 |  |
 | พินิจ | phí-nít | to examine closely | 2,382 | Literary: พินิจพิจารณา. |
-| อิง | ing | to lean on; be based on | 2,471 |  |
 | ข้อสงสัย | khɔ̂ɔ-sǒng-sǎi | doubt, query | 2,510 |  |
 | ประจักษ์ | prà-jàk | to be evident, see for oneself | 2,602 | Formal. |
-| นิยาม | ní-yaam | to define; definition | 2,640 |  |
 | สันนิษฐาน | sǎn-nít-thǎan | to presume | 2,668 |  |
 | โยง | yoong | to link, connect | 2,715 |  |
 | คำกล่าว | kham-glàao | saying, statement | 2,920 |  |
 | จำแนก | jam-nɛ̂ɛk | to classify | 2,972 |  |
-| เทียบเท่า | thîap-thâo | equivalent to | 3,277 |  |
 | นึกคิด | nʉ́k-khít | to think | 3,374 | ความรู้สึกนึกคิด = thoughts and feelings. |
 | พ้อง | phɔ́ɔng | to coincide, sound the same | 3,603 | คำพ้องเสียง = a homophone. |
-| คาดการณ์ | khâat-gaan | to forecast, predict | 3,669 |  |
 | บ่งชี้ | bòng-chíi | to point to, indicate | 3,687 | Formal. |
 | สัมพันธภาพ | sǎm-phan-thá-phâap | relationship | 3,823 | Formal. |
 | กลั่นกรอง | glàn-grɔɔng | to screen, vet | 3,854 |  |
 
-#### Core Verbs: End, Fade & Change Form (new topic, 18 words)
+#### Core Verbs: End, Fade & Change Form (new topic, 13 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | สูญ | sǔun | lost, gone; to vanish | 2,080 |  |
-| ยุติ | yút-tì | to end, stop | 2,097 | Formal. |
 | ทวี | thá-wii | to increase, multiply | 2,127 | Formal: ทวีความรุนแรง = to grow more violent. |
 | กลับกลาย | glàp-glaai | to turn out instead, become | 2,379 |  |
-| ขจัด | khà-jàt | to get rid of, eliminate | 2,490 |  |
 | ปะปน | pà-pon | to be mixed in with | 2,537 |  |
 | หมดสิ้น | mòt-sîn | used up, all gone | 2,568 |  |
 | แปร | prɛɛ | to change, vary | 2,579 | Formal. |
@@ -335,62 +285,52 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | สูญหาย | sǔun-hǎai | to go missing, be lost | 2,894 |  |
 | แปรเปลี่ยน | prɛɛ-plìan | to change, alter | 2,931 | Literary. |
 | เลือน | lʉan | to fade, blur | 3,011 |  |
-| เสร็จสิ้น | sèt-sîn | to be completed | 3,032 | Formal. |
-| ผ่านพ้น | phàan-phón | to get through, be over | 3,117 |  |
 | ผนวก | phà-nùak | to annex, add on | 3,493 |  |
 | เกี่ยวเนื่อง | gìao-nʉ̂ang | connected, related | 3,765 |  |
 | สืบเนื่อง | sʉ̀ʉp-nʉ̂ang | to follow on from | 3,774 | Formal. |
-| เกี่ยวพัน | gìao-phan | to be bound up with | 3,869 |  |
 
-#### Core Verbs: Conflict & Control (6 more, making 25)
+#### Core Verbs: Conflict & Control (5 more, making 25)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| รุก | rúk | to advance, attack (in a game) | 2,856 |  |
 | โค่น | khôon | to topple; fell (a tree) | 3,118 |  |
 | ต้าน | tâan | to resist, stand against | 3,711 |  |
 | โต้แย้ง | tôo-yɛ́ɛng | to dispute, argue against | 3,865 |  |
 | รุกราน | rúk-raan | to invade | 3,866 |  |
 | ต้านทาน | tâan-thaan | to withstand, resist | 3,913 |  |
 
-#### Core Verbs: Getting Things Done (4 more, making 22)
+#### Core Verbs: Getting Things Done (3 more, making 21)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ทำการ | tham-gaan | to be open for business; carry out | 662 | เวลาทำการ = opening hours. |
 | ดำรงชีวิต | dam-rong-chii-wít | to live, make a living | 2,785 | Formal. |
 | กระทำการ | grà-tham-gaan | to act, carry out | 2,872 | Formal, in law. |
 | ใช้สอย | chái-sɔ̌ɔi | to use, make use of | 3,231 | พื้นที่ใช้สอย = usable floor space. |
 
-#### Core Words: Joy, Hurt & Worry (5 more, making 23)
+#### Core Words: Joy, Hurt & Worry (3 more, making 21)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ภาคภูมิใจ | phâak-phuum-jai | proud | 1,835 | Stronger and more formal than ภูมิใจ. |
-| วิตก | wí-tòk | to worry | 2,522 | Formal: วิตกกังวล = anxious. |
 | สำราญ | sǎm-raan | merry, at leisure | 2,560 | เรือสำราญ = a cruise ship. |
-| หวาดกลัว | wàat-glua | to be afraid, fearful | 2,708 |  |
 | หวั่น | wàn | to be apprehensive | 3,944 |  |
 
-#### Core Words: Skill, Drive & Attitude (7 more, making 25)
+#### Core Words: Skill, Drive & Attitude (5 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | มั่น | mân | firm, tight | 2,550 | จับให้มั่น = to hold on tight. |
-| ยึดมั่น | yʉ́t-mân | to hold firmly to | 2,888 |  |
 | เพียร | phian | to persevere | 2,893 | Formal, also พากเพียร. |
-| ยึดถือ | yʉ́t-thʉ̌ʉ | to hold to (a belief, a rule) | 2,998 |  |
 | สมรรถภาพ | sà-màt-thà-phâap | fitness, capacity | 3,350 | Formal: สมรรถภาพทางกาย = physical fitness. |
 | บุคลิกภาพ | bùk-khá-lík-gà-phâap | personality, bearing | 3,413 |  |
 | คุณลักษณะ | khun-ná-lák-sà-nà | quality, attribute | 3,872 | Formal. |
 
-#### Core Words: Grand, Fine & Lively (13 more, making 25)
+#### Core Words: Grand, Fine & Lively (12 more, making 24)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ประเสริฐ | prà-sə̀ət | excellent, noble | 2,069 | Formal, and in films: ประเสริฐมาก = Splendid. |
 | เปี่ยม | pìam | full (of a feeling), brimming | 2,373 | เปี่ยมด้วยความหวัง = full of hope. |
-| อุดม | ù-dom | rich (in), abundant | 2,391 | Formal: อุดมด้วยวิตามิน = rich in vitamins. |
 | บกพร่อง | bòk-phrɔ̂ng | faulty, lacking | 2,535 |  |
 | ดีงาม | dii-ngaam | good, fine, virtuous | 2,612 | Online slang too, for anything lovely. |
 | ชอบธรรม | chɔ̂ɔp-tham | legitimate, rightful | 2,954 |  |
@@ -402,12 +342,11 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | สนั่น | sà-nàn | resounding, deafening | 3,837 |  |
 | เสื่อมโทรม | sʉ̀am-soom | run-down, deteriorated | 3,964 | โทรม is said โซม. |
 
-#### Core Words: Clear, Different & Complex (8 more; that topic has 18, so some need another)
+#### Core Words: Clear, Different & Complex (7 more; that topic has 18, so some need another)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | สอดคล้อง | sɔ̀ɔt-khlɔ́ɔng | consistent, in line with | 1,438 |  |
-| แน่ชัด | nɛ̂ɛ-chát | certain, definite | 2,650 | ยังไม่ทราบแน่ชัด = not yet known for sure. |
 | รูปธรรม | rûup-pà-tham | concrete, tangible | 2,743 |  |
 | คล้ายคลึง | khláai-khlʉng | similar, alike | 3,092 |  |
 | เด่นชัด | dèn-chát | obvious, distinct | 3,324 |  |
@@ -415,12 +354,10 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | สลับซับซ้อน | sà-làp-sáp-sɔ́ɔn | intricate, complicated | 3,926 |  |
 | ชัดแจ้ง | chát-jɛ̂ɛng | clear, explicit | 3,949 | Formal. |
 
-#### Core Words: Causes, Crises, Pros & Cons (13 more, making 25)
+#### Core Words: Causes, Crises, Pros & Cons (11 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| สภาวะ | sà-phaa-wá | condition, state | 1,798 |  |
-| แก่น | gɛ̀n | core, essence; heartwood | 1,817 |  |
 | วาจา | waa-jaa | words, speech | 1,838 | Formal: สัญญาด้วยวาจา = a verbal promise. |
 | ทัศนะ | thát-sà-ná | view, opinion | 2,758 | Formal. |
 | เสถียรภาพ | sà-thǐan-rá-phâap | stability | 2,983 |  |
@@ -441,42 +378,36 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | นวล | nuan | soft, creamy white; glowing | 2,898 | แสงจันทร์นวล = soft moonlight. |
 | แผ่ว | phɛ̀o | faint, soft (of a sound) | 3,881 |  |
 
-#### Core Words: Extent, Space & Gaps (13 more, making 25)
+#### Core Words: Extent, Space & Gaps (10 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ที่ตั้ง | thîi-tâng | location, site | 997 |  |
 | เนื้อที่ | nʉ́a-thîi | area, space | 1,768 |  |
 | ราบ | râap | flat, level | 2,122 | ที่ราบ = a plain. |
-| ลาด | lâat | sloping | 2,288 | ทางลาด = a ramp. |
 | แพร่หลาย | phrɛ̂ɛ-lǎai | widespread | 2,570 |  |
 | ท้องที่ | thɔ́ɔng-thîi | local area, district | 2,659 | ตำรวจท้องที่ = the local police. |
 | หลาก | làak | various, many kinds of | 3,069 | หลากสี = many-coloured. |
 | ฟาก | fâak | side (of a road or river) | 3,210 |  |
-| คงที่ | khong-thîi | constant, steady | 3,489 |  |
 | เบื้องหน้า | bʉ̂ang-nâa | in front, ahead; on the surface | 3,504 | Literary. |
 | ข้างเคียง | khâang-khiang | adjacent, neighbouring | 3,760 | ผลข้างเคียง = a side effect. |
 | เรียงราย | riang-raai | lined up, in rows | 3,779 |  |
 | พื้นผิว | phʉ́ʉn-phǐu | surface | 3,815 |  |
 
-#### Core Words: Things & Objects (5 more, making 25)
+#### Core Words: Things & Objects (3 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| กลไก | gon-gai | mechanism | 1,679 |  |
 | เครื่องใช้ | khrʉ̂ang-chái | utensils, appliances | 2,412 | เครื่องใช้ไฟฟ้า = electrical appliances. |
 | แท่น | thɛ̂n | platform, stand | 2,772 |  |
-| ร่อง | rɔ̂ng | groove, furrow | 3,159 |  |
 | ภาชนะ | phaa-chá-ná | container, dish | 3,404 | Formal. |
 
 ### People & Relationships
 
-#### Core Words: Friends, Experts & Helpers (8 more, making 20)
+#### Core Words: Friends, Experts & Helpers (7 more, making 19)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | สถานภาพ | sà-thǎa-ná-phâap | status | 2,564 | On forms: สถานภาพสมรส = marital status. |
-| บริวาร | bɔɔ-rí-waan | followers, retinue | 2,679 |  |
 | ภริยา | phá-rí-yaa | wife | 3,222 | Formal: officials' wives, the law. |
 | แวดวง | wɛ̂ɛt-wong | circle, scene | 3,262 | แวดวงบันเทิง = showbiz circles. |
 | นายแพทย์ | naai-phɛ̂ɛt | (male) doctor | 3,450 | A title, shortened to นพ. |
@@ -492,19 +423,15 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | สูงอายุ | sǔung-aa-yú | elderly | 2,498 | ผู้สูงอายุ = older people. |
 
-#### Buddhism: Teachings & Scriptures (new topic, 17 words)
+#### Buddhism: Teachings & Scriptures (new topic, 13 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| พุทธศาสนา | phút-thá-sàat-sà-nǎa | Buddhism | 1,771 | Formal, also พระพุทธศาสนา. In speech, ศาสนาพุทธ. |
 | ภพ | phóp | realm, plane of existence | 2,860 | ภพหน้า = the next life. |
 | เซน | sen | Zen | 2,967 |  |
-| คัมภีร์ | kham-phii | scripture | 3,060 | คัมภีร์ไบเบิล = the Bible. |
 | บำเพ็ญ | bam-phen | to practise (virtue), devote oneself to | 3,164 | บำเพ็ญประโยชน์ = to do community service. |
 | นิกาย | ní-gaai | sect, school (of a religion) | 3,359 |  |
 | หลุดพ้น | lùt-phón | to be freed (from suffering) | 3,377 |  |
-| สงฆ์ | sǒng | the Sangha, the order of monks | 3,405 | พระสงฆ์ = a monk. |
-| กาม | gaam | sensual desire, sex | 3,485 | Formal: กามเทพ = Cupid. |
 | สรรพสิ่ง | sàp-phá-sìng | all things | 3,615 | Literary. |
 | ญาณ | yaan | insight (from meditation) | 3,659 |  |
 | เบียดเบียน | bìat-bian | to harm, take advantage of | 3,714 |  |
@@ -534,17 +461,13 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | ฉัตร | chàt | tiered royal umbrella | 3,652 |  |
 
-#### Royal Language: The Court & Titles (new topic, 25 words)
+#### Royal Language: The Court & Titles (new topic, 20 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| รัชกาล | rát-chá-gaan | reign | 1,428 | รัชกาลที่ 5 = King Rama V, or his reign. |
 | ธิดา | thí-daa | daughter (formal or royal) | 1,433 | ธิดา in contests too: ธิดาดอย = a hill-tribe beauty queen. |
 | เจ้าฟ้า | jâo-fáa | prince or princess (the highest rank) | 1,640 |  |
-| ขุน | khǔn | Khun, a low rank of old nobility | 1,756 | Also in films: ขุนศึก = a warlord. A separate verb ขุน means to fatten (animals). |
-| บารมี | baa-rá-mii | prestige, moral standing | 2,281 | From Buddhist merit: a person people look up to and obey. |
 | ราชอาณาจักร | râat-chá-aa-naa-jàk | kingdom (formal) | 2,303 | ราชอาณาจักรไทย = the Kingdom of Thailand. |
-| ราชวงศ์ | râat-chá-wong | dynasty, royal family | 2,358 | ราชวงศ์จักรี = the Chakri dynasty. |
 | คุณหญิง | khun-yǐng | Khunying, a lady with a royal decoration | 2,478 | A title, like Lady. |
 | รับสั่ง | ráp-sàng | to say (of royalty) | 2,710 |  |
 | มหาราช | má-hǎa-râat | the Great (of a king) | 3,142 | พระนเรศวรมหาราช = King Naresuan the Great. |
@@ -552,7 +475,6 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | โปรดเกล้า | pròot-glâao | to be graciously pleased to (of the king) | 3,205 | In full โปรดเกล้าโปรดกระหม่อม: royal appointments. |
 | พระองค์เจ้า | phrá-ong-jâo | prince or princess (the second rank) | 3,363 | Below เจ้าฟ้า. |
 | จงรักภักดี | jong-rák-phák-dii | loyal, devoted | 3,433 | Also ภักดี. |
-| สถาปนา | sà-thǎa-pà-naa | to establish, invest with a title | 3,455 | Formal: วันสถาปนา = founding day. |
 | ราชสำนัก | râat-chá-sǎm-nák | the royal court | 3,503 |  |
 | หม่อม | mɔ̀m | title for a prince's commoner wife | 3,531 | Also short for the lesser royal titles ม.จ., ม.ร.ว., ม.ล. |
 | ชายา | chaa-yaa | consort, a prince's wife | 3,558 |  |
@@ -593,12 +515,6 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | แตง | tɛɛng | melon, gourd, cucumber | 3,174 | แตงโม = watermelon; แตงกวา = cucumber. |
 
-#### Drinks (1 more, making 24)
-
-| Thai | Said | English | Rank | Note |
-|---|---|---|---|---|
-| สุรา | sù-raa | spirits, alcohol | 2,509 | Formal. In speech, เหล้า. |
-
 ### Home
 
 #### House & Home: Rooms & Structure (1 more, making 24)
@@ -622,12 +538,11 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 
 ### Shopping & Errands
 
-#### Investing: Stocks & Trading (4 more, making 22)
+#### Investing: Stocks & Trading (3 more, making 21)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ผลตอบแทน | phǒn-tɔ̀ɔp-thɛɛn | return, yield | 3,439 |  |
-| อสังหาริมทรัพย์ | à-sǎng-hǎa-rim-má-sáp | real estate | 3,441 | In speech, often cut to อสังหา. |
 | สินเชื่อ | sǐn-chʉ̂a | credit, loan (from a bank) | 3,464 |  |
 | หลักทรัพย์ | làk-sáp | securities; assets put up as security | 3,970 | ตลาดหลักทรัพย์ = the stock exchange. |
 
@@ -639,21 +554,19 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 
 ### Getting Around
 
-#### Travel & Transport: Tickets & Taxi Talk (2 more, making 25)
+#### Travel & Transport: Tickets & Taxi Talk (1 more, making 24)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| โดยสาร | dooi-sǎan | to travel (by), ride | 2,673 | รถโดยสาร = a passenger bus. Formal. |
 | พาหนะ | phaa-hà-ná | vehicle, transport | 3,318 | Formal. |
 
-#### Town: Capital, Shophouses & Malls (4 more, making 25)
+#### Town: Capital, Shophouses & Malls (3 more, making 24)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | มหานคร | má-hǎa-ná-khɔɔn | metropolis | 1,740 | กรุงเทพมหานคร = Bangkok's official name. |
 | บ้านเรือน | bâan-rʉan | houses, homes | 1,885 |  |
 | ที่อยู่อาศัย | thîi-yùu-aa-sǎi | housing, dwelling | 3,576 | Formal. |
-| นิคม | ní-khom | estate, settlement | 3,921 | นิคมอุตสาหกรรม = an industrial estate. |
 
 #### Boats: Parts & Life at Sea (1 more, making 22)
 
@@ -676,18 +589,16 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | มหาชน | má-hǎa-chon | public; the masses | 2,953 | บริษัทมหาชน = a public company. |
 
-#### Business: Plans, Goals & Teamwork (16 more, making 25)
+#### Business: Plans, Goals & Teamwork (14 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| จัดตั้ง | jàt-tâng | to set up, establish | 1,228 | จัดตั้งบริษัท = to set up a company. |
 | จัดทำ | jàt-tham | to prepare, produce | 1,540 | Formal: จัดทำรายงาน = to prepare a report. |
 | บุคลากร | bùk-khá-laa-gɔɔn | personnel, staff | 1,818 | Formal. |
 | ดำเนินงาน | dam-nəən-ngaan | to operate, carry out work | 1,862 | Formal. |
 | ปฏิบัติงาน | pà-tì-bàt-ngaan | to work, perform one's duties | 2,095 | Formal. In speech, ทำงาน. |
 | หารือ | hǎa-rʉʉ | to discuss, consult | 2,455 | Formal. In speech, คุยกัน or ปรึกษา. |
 | ประเมินผล | prà-məən-phǒn | to evaluate (results) | 2,703 |  |
-| ยุทธศาสตร์ | yút-thá-sàat | strategy (of a state or army) | 2,732 |  |
 | บริหารงาน | bɔɔ-rí-hǎan-ngaan | to run things, manage | 2,977 |  |
 | ริเริ่ม | rí-rə̂əm | to initiate | 3,143 | ความคิดริเริ่ม = initiative. |
 | เลขานุการ | lee-khǎa-nú-gaan | secretary | 3,300 | Formal. In speech, เลขา. |
@@ -706,19 +617,17 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | เงินได้ | ngən-dâai | income (for tax) | 3,928 | Formal: ภาษีเงินได้ = income tax. In speech, รายได้. |
 | สินทรัพย์ | sǐn-sáp | assets | 3,973 |  |
 
-#### Business: Contracts & Company Admin (3 more, making 24)
+#### Business: Contracts & Company Admin (2 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ว่าจ้าง | wâa-jâang | to hire, commission | 3,509 | Formal. In speech, จ้าง. |
-| ส่งมอบ | sòng-mɔ̂ɔp | to hand over, deliver | 3,658 | Formal. |
 | จ้างงาน | jâang-ngaan | to employ | 3,746 | การจ้างงาน = employment. |
 
-#### Technology: Devices & Wifi (2 more, making 20)
+#### Technology: Devices & Wifi (1 more, making 19)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| อิเล็กทรอนิกส์ | ì-lék-thrɔɔ-ník | electronic, electronics | 3,358 |  |
 | สารสนเทศ | sǎa-rá-sǒn-thêet | information (in computing) | 3,886 | Formal: เทคโนโลยีสารสนเทศ = IT. |
 
 #### School: Levels, Classroom & Supplies (4 more; that topic has 23, so some need another)
@@ -754,12 +663,6 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | โค | khoo | ox, cattle | 1,199 | Formal, as on labels. In speech, วัว. |
 | สิงห์ | sǐng | lion (in art and names) | 2,276 | The animal is สิงโต; the beer is named after it. |
 
-#### Plants: Parts & Growing (1 more, making 24)
-
-| Thai | Said | English | Rank | Note |
-|---|---|---|---|---|
-| โคน | khoon | base, foot (of a tree) | 3,158 |  |
-
 #### Land, Water & Fields (9 more; that topic has 17, so some need another)
 
 | Thai | Said | English | Rank | Note |
@@ -791,30 +694,25 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 
 ### News & Politics
 
-#### News: Press & Publicity (11 more, making 19)
+#### News: Press & Publicity (8 more, making 18)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ผู้แต่ง | phûu-tɛ̀ng | author | 2,032 |  |
 | สื่อมวลชน | sʉ̀ʉ-muan-chon | the mass media, the press | 2,134 |  |
-| ตีพิมพ์ | tii-phim | to publish, print | 2,475 |  |
 | ความเคลื่อนไหว | khwaam-khlʉ̂an-wǎi | movement; latest developments | 2,589 |  |
 | คอลัมน์ | khɔɔ-lam | column (in a paper) | 2,838 |  |
-| วิพากษ์วิจารณ์ | wí-phâak-wí-jaan | to criticise | 2,852 | Also วิพากษ์, a critique in academic writing. |
 | บรรณาธิการ | ban-naa-thí-gaan | editor | 3,063 | In speech, บ.ก. |
-| อ้างอิง | âang-ing | to cite, refer to | 3,097 | แหล่งอ้างอิง = a source, reference. |
 | ผู้สื่อข่าว | phûu-sʉ̀ʉ-khàao | reporter, correspondent | 3,237 | Formal for นักข่าว. |
 | แถลง | thà-lɛ̌ɛng | to announce, make a statement | 3,271 | Formal. |
 | ภาพพจน์ | phâap-phót | public image | 3,992 | Used like ภาพลักษณ์; strictly, a figure of speech. |
 
-#### The Economy: Trade & Resources (new topic, 19 words)
+#### The Economy: Trade & Resources (new topic, 15 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| บริโภค | bɔɔ-rí-phôok | to consume, eat | 1,254 | Formal. |
 | ผู้บริโภค | phûu-bɔɔ-rí-phôok | consumer | 1,537 |  |
 | พาณิชย์ | phaa-nít | commerce | 1,663 | Formal: กระทรวงพาณิชย์ = the Ministry of Commerce. |
-| ทรัพยากร | sáp-phá-yaa-gɔɔn | resources | 1,666 | ทรัพยากรบุคคล = human resources. |
 | ผู้ผลิต | phûu-phà-lìt | producer, manufacturer | 1,979 |  |
 | สหกรณ์ | sà-hà-gɔɔn | cooperative | 2,141 |  |
 | รุ่งเรือง | rûng-rʉang | to prosper, flourish | 2,433 |  |
@@ -825,13 +723,11 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | ผู้ซื้อ | phûu-sʉ́ʉ | buyer | 3,627 | Formal. |
 | สัมปทาน | sǎm-pà-thaan | concession (a licence from the state) | 3,831 |  |
 | ผู้ส่งออก | phûu-sòng-ɔ̀ɔk | exporter | 3,841 |  |
-| ผูกขาด | phùuk-khàat | to monopolise | 3,875 |  |
 | ผู้ขาย | phûu-khǎai | seller, vendor | 3,900 | Formal. In a market, คนขาย. |
-| ขับเคลื่อน | khàp-khlʉ̂an | to drive (forward) | 3,946 | ขับเคลื่อนเศรษฐกิจ = to drive the economy. |
 | ปิโตรเลียม | pì-too-lîam | petroleum | 3,989 |  |
 | ขาดดุล | khàat-dun | deficit | 3,991 | ขาดดุลการค้า = a trade deficit. |
 
-#### Government: Laws, Officials & Local Rule (7 more, making 25)
+#### Government: Laws, Officials & Local Rule (6 more, making 24)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
@@ -840,36 +736,24 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | สังกัด | sǎng-gàt | to belong to, be attached to (an agency) | 2,248 |  |
 | ที่ทำการ | thîi-tham-gaan | office, premises | 2,594 | ที่ทำการไปรษณีย์ = a post office. |
 | นิติบัญญัติ | ní-tì-ban-yàt | legislative | 2,951 | Formal: ฝ่ายนิติบัญญัติ = the legislature. |
-| สั่งการ | sàng-gaan | to give orders, direct | 3,250 |  |
 | รักษาการ | rák-sǎa-gaan | acting, caretaker | 3,916 | นายกรักษาการ = the caretaker PM. |
 
-#### Politics: Systems & Ideas (new topic, 24 words)
+#### Politics: Systems & Ideas (new topic, 13 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ระบอบ | rá-bɔ̀ɔp | system of rule, regime | 1,846 | ระบอบประชาธิปไตย = democracy as a system. |
-| คอมมิวนิสต์ | khɔm-miu-nít | communist | 2,198 |  |
-| ขบวนการ | khà-buan-gaan | movement; ring (of criminals) | 2,266 | ขบวนการนักศึกษา = the student movement. |
-| ลัทธิ | lát-thí | doctrine, -ism; cult | 2,423 | ลัทธิชาตินิยม = nationalism. |
-| ทุนนิยม | thun-ní-yom | capitalism | 2,484 |  |
-| อุดมการณ์ | ù-dom-má-gaan | ideology, ideals | 2,693 |  |
 | มวลชน | muan-chon | the masses | 2,881 |  |
 | สมานฉันท์ | sà-mǎa-ná-chǎn | reconciliation, harmony | 2,958 |  |
 | นายทุน | naai-thun | capitalist, financier | 3,026 | Also a loan shark or a backer. |
 | สังคมนิยม | sǎng-khom-ní-yom | socialism | 3,182 |  |
 | สหประชาชาติ | sà-hà-prà-chaa-châat | the United Nations | 3,327 | In speech, often ยูเอ็น. |
 | สิทธิมนุษยชน | sìt-thí-má-nút-sà-yá-chon | human rights | 3,372 |  |
-| อาณานิคม | aa-naa-ní-khom | colony | 3,559 |  |
 | เอกราช | èek-gà-râat | independence (of a country) | 3,636 |  |
 | เสมอภาค | sà-mə̌ə-phâak | equal, equality | 3,641 | Formal. In speech, เท่าเทียม. |
 | สาธารณรัฐ | sǎa-thaa-rá-ná-rát | republic | 3,680 |  |
 | กรรมกร | gam-má-gɔɔn | labourer | 3,741 | A little blunt now; แรงงาน or คนงาน is kinder. |
-| กดขี่ | gòt-khìi | to oppress | 3,744 |  |
-| มหาอำนาจ | má-hǎa-am-nâat | superpower | 3,777 |  |
 | สหภาพ | sà-hà-phâap | union | 3,810 | สหภาพแรงงาน = a trade union; สหภาพยุโรป = the EU. |
-| ปัญญาชน | pan-yaa-chon | intellectual, educated person | 3,827 |  |
 | ชาตินิยม | châat-ní-yom | nationalism, nationalist | 3,829 |  |
-| แกนนำ | gɛɛn-nam | leader (of a movement) | 3,899 | แกนนำผู้ประท้วง = a protest leader. |
 | กรรมาชีพ | gam-maa-chîip | proletariat, working class | 3,938 |  |
 
 #### Government: Posts & Departments (new topic, 21 words)
@@ -905,12 +789,10 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | ผู้แทน | phûu-thɛɛn | representative; MP | 1,544 | An older word for MP: ผู้แทนราษฎร. |
 | ประชามติ | prà-chaa-má-tì | referendum | 3,977 |  |
 
-#### Protest & Reform (3 more, making 25)
+#### Protest & Reform (1 more, making 23)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| แบ่งแยก | bɛ̀ng-yɛ̂ɛk | to divide, separate | 3,176 | แบ่งแยกดินแดน = separatism. |
-| กบฏ | gà-bòt | rebel; rebellion | 3,391 |  |
 | ข้อเรียกร้อง | khɔ̂ɔ-rîak-rɔ́ɔng | demand | 3,654 |  |
 
 #### Traditional Thai Weapons (1 more, making 21)
@@ -931,31 +813,25 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 |---|---|---|---|---|
 | จอมพล | jɔɔm-phon | field marshal | 2,692 |  |
 
-#### War & Battle (2 more, making 18)
+#### War & Battle (1 more, making 17)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | สันติ | sǎn-tì | peace, peacefulness | 2,158 | สันติวิธี = peaceful means. |
-| พ่ายแพ้ | phâai-phɛ́ɛ | to be defeated | 2,582 | Written. In speech, แพ้. |
 
 ### Crime & Law
 
-#### Law: Acts, Rules & Clauses (new topic, 23 words)
+#### Law: Acts, Rules & Clauses (new topic, 18 words)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | พระราชบัญญัติ | phrá-râat-chá-ban-yàt | act (of parliament) | 1,265 | Shortened to พ.ร.บ. |
-| มติ | má-tì | resolution, decision (of a meeting) | 1,506 | มติคณะรัฐมนตรี = a cabinet resolution. |
 | หลักเกณฑ์ | làk-geen | criteria, rules | 1,566 |  |
 | นิติกรรม | ní-tì-gam | legal act (a contract, a will) | 1,642 |  |
-| บัญญัติ | ban-yàt | to lay down (in law); commandment | 1,706 | Formal: ศัพท์บัญญัติ = an officially coined term. |
 | บทบัญญัติ | bòt-ban-yàt | provision (of a law) | 2,016 |  |
 | เห็นชอบ | hěn-chɔ̂ɔp | to approve, agree with | 2,139 | Formal. |
 | ข้อบังคับ | khɔ̂ɔ-bang-kháp | regulation, bylaw | 2,611 |  |
-| ละเมิด | lá-mə̂ət | to violate, infringe | 2,682 | ละเมิดลิขสิทธิ์ = to breach copyright. |
-| กฎเกณฑ์ | gòt-geen | rules, regulations | 2,846 |  |
 | กฎหมายแพ่ง | gòt-mǎai-phɛ̂ng | civil law | 3,007 | The other kind is กฎหมายอาญา, criminal law. |
-| ฝ่าฝืน | fàa-fʉ̌ʉn | to break, defy (a rule) | 3,440 | On signs: ผู้ฝ่าฝืนปรับ 500 บาท = offenders fined 500 baht. |
 | เพิกถอน | phə̂ək-thɔ̌ɔn | to revoke | 3,444 | เพิกถอนใบอนุญาต = to revoke a licence. |
 | ประมวลกฎหมาย | prà-muan-gòt-mǎai | legal code | 3,482 | ประมวลกฎหมายอาญา = the Criminal Code. |
 | กฎกระทรวง | gòt-grà-suang | ministerial regulation | 3,524 |  |
@@ -968,23 +844,20 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 | พฤติการณ์ | phrʉ́t-tì-gaan | circumstances (of a case); conduct | 3,935 | Police and court language. |
 | ภูมิลำเนา | phuum-lam-nao | domicile, home town | 3,986 | On forms. |
 
-#### Law: Damage, Disputes & Fairness (18 more; that topic has 8, so some need another)
+#### Law: Damage, Disputes & Fairness (15 more; that topic has 8, so some need another)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
 | ให้การ | hâi-gaan | to give evidence, testify | 1,001 |  |
 | ว่าความ | wâa-khwaam | to plead a case (in court) | 1,419 |  |
-| ร้องขอ | rɔ́ɔng-khɔ̌ɔ | to request, ask for | 2,607 |  |
 | ผู้ตาย | phûu-taai | the deceased | 2,655 |  |
 | ซักถาม | sák-thǎam | to question, ask for details | 2,683 |  |
 | สุจริต | sùt-jà-rìt | honest, in good faith | 2,810 | อาชีพสุจริต = an honest living. The opposite is ทุจริต. |
 | ดำเนินคดี | dam-nəən-khá-dii | to prosecute, take legal action | 2,943 |  |
 | คำขอ | kham-khɔ̌ɔ | request, application | 3,156 | ยื่นคำขอ = to submit an application. |
 | อายุความ | aa-yú-khwaam | statute of limitations | 3,304 | หมดอายุความ = out of time to prosecute. |
-| รับผิด | ráp-phìt | to admit fault; be liable | 3,370 |  |
 | หลักประกัน | làk-prà-gan | security, guarantee | 3,393 | หลักประกันสุขภาพ = health cover. |
 | ตุลาการ | tù-laa-gaan | judge; the judiciary | 3,525 | Formal. A judge in court is ผู้พิพากษา. |
-| ฟ้องร้อง | fɔ́ɔng-rɔ́ɔng | to sue | 3,570 |  |
 | ร้องทุกข์ | rɔ́ɔng-thúk | to lodge a complaint | 3,696 | Formal. |
 | ข้อพิพาท | khɔ̂ɔ-phí-phâat | dispute | 3,718 | Formal. |
 | กรรมสิทธิ์ | gam-má-sìt | ownership | 3,748 | Legal. |
@@ -993,20 +866,13 @@ Most common first in each topic. **Rank** is the word's place on the list: 1 is 
 
 ### Science
 
-#### Science: Variables & Research (4 more, making 21)
+#### Science: Variables & Research (3 more, making 20)
 
 | Thai | Said | English | Rank | Note |
 |---|---|---|---|---|
-| ปรากฏการณ์ | praa-gòt-gaan | phenomenon | 2,033 |  |
 | ชีวภาพ | chii-wá-phâap | biological | 3,019 | ความหลากหลายทางชีวภาพ = biodiversity. |
 | กายภาพ | gaai-yá-phâap | physical (not chemical or mental) | 3,686 | กายภาพบำบัด = physiotherapy. |
 | ปฏิสัมพันธ์ | pà-tì-sǎm-phan | interaction | 3,988 |  |
-
-#### Astronomy: Sun, Moon & Planets (1 more, making 22)
-
-| Thai | Said | English | Rank | Note |
-|---|---|---|---|---|
-| ดวงดาว | duang-daao | star, stars (in the sky) | 3,049 |  |
 
 ## Stories (98)
 

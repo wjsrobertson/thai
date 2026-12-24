@@ -14631,3 +14631,7 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
 - **Batch 4,** 157 cards, 34 stories: Core Verbs: Bouncing, Jerking & Wiping; Solving, Guessing & Finishing; Core Words: Excited, Worn Out &
   Hopeless; Messy, Plenty & Old-Fashioned; Views, Tales & Odds and Ends; Countries: Further Afield, Regions & Rivers; and a dozen into
   topics that suited them (จุ๊บ, แฉ, ดูตัว, เจียว). พ่อมด, ลพบุรี and โปสการ์ด aren't on the list: stories needed them. Source: `…-spoken-core-4.json`.
+- **Batch 5,** 83 cards, 18 stories, the formal ones: Core Society: Regimes, Rebels & Ideals; Dynasties, Faith & Civilisation; Resources, Vision &
+  Progress; and a few in Press & Publicity, Literature, Media & Technology and Core Linking. Source: `…-spoken-core-5.json`.
+- **Together:** 616 cards and 121 stories; every new word is in at least one. Six aren't on the list, but a story needed them (โรงอาหาร, พ่อมด…).
+  The 109 of `docs/nilsen-gaps.md`'s words that have a card now are out of it.

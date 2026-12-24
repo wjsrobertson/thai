@@ -1,0 +1,737 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-how-rome-fell",
+   "group": "Medium",
+   "name": "How Rome Fell",
+   "description": "A question for the class, and then the lights go out.",
+   "lines": [
+    [
+     "อาจารย์: โรม|เคย|เป็น|มหาอำนาจ แล้ว|ล่มสลาย|เพราะ|อะไร|ครับ",
+     "Lecturer: \"Rome was once a great power. So why did it fall?\""
+    ],
+    [
+     "โอ๊ต: มี|กบฏ|ครับ",
+     "Oat: \"There were rebellions.\""
+    ],
+    [
+     "มิ้นท์: ทุกคน|แย่ง|อำนาจ|กัน|ค่ะ",
+     "Mint: \"Everybody was fighting over power.\""
+    ],
+    [
+     "อาร์ม: ภาษี|แพง|ครับ",
+     "Arm: \"Taxes were high.\""
+    ],
+    [
+     "อาจารย์: ถูก|ทุก|ข้อ อารยธรรม|ไม่|ได้|พัง|ใน|วัน|เดียว",
+     "Lecturer: \"All correct. A civilisation doesn't fall in a day.\""
+    ],
+    [
+     "อยู่ดี_ๆ ไฟ|ใน|ห้อง|ก็|ดับ",
+     "All of a sudden, the lights in the room go out."
+    ],
+    [
+     "โอ๊ต: อารยธรรม|ของ|เรา|ล่มสลาย|แล้ว|ครับ",
+     "Oat: \"Our civilisation has collapsed, sir.\""
+    ],
+    [
+     "อาจารย์: ไม่|ใช่|ครับ แค่|ลืม|จ่าย|ค่าไฟ",
+     "Lecturer: \"No. Somebody just forgot to pay the electricity bill.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-war-on-the-kitchen-table",
+   "group": "Easy",
+   "name": "War on the Kitchen Table",
+   "description": "Dad has a plan. Mum is keeping quiet.",
+   "lines": [
+    [
+     "คืนนี้ ทั้ง|บ้าน|เล่น|เกม|สงคราม|กัน",
+     "Tonight, the whole family is playing a war game."
+    ],
+    [
+     "พ่อ|สั่งการ|เสียงดัง ทหาร|สีน้ำเงิน บุก",
+     "Dad gives his orders loudly: \"Blue soldiers, attack!\""
+    ],
+    [
+     "ลูกชาย: ผม|มี|อาณานิคม|สิบ|แห่ง|แล้ว|ครับ",
+     "Son: \"I've got ten colonies already.\""
+    ],
+    [
+     "แม่|นั่ง|เงียบ_ๆ ไม่|สู้รบ|กับ|ใคร",
+     "Mum sits quietly, and fights nobody."
+    ],
+    [
+     "พ่อ: แม่|ไม่|มี|ยุทธศาสตร์|เลย|เหรอ",
+     "Dad: \"Don't you have any strategy?\""
+    ],
+    [
+     "แม่: มี|สิ แม่|แค่|รอ",
+     "Mum: \"Of course I do. I'm just waiting.\""
+    ],
+    [
+     "สอง|ชั่วโมง|ต่อมา พ่อ|กับ|ลูกชาย|ก็|พ่ายแพ้",
+     "Two hours later, Dad and his son are defeated."
+    ],
+    [
+     "พ่อ: แม่|ล้มล้าง|เรา|ตอน|ไหน|เนี่ย",
+     "Dad: \"When did you overthrow us?\""
+    ],
+    [
+     "แม่: ตอน|พ่อ|ไป|เข้าห้องน้ำ",
+     "Mum: \"While you were in the bathroom.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-the-fish-come-back",
+   "group": "Medium",
+   "name": "The Fish Come Back",
+   "description": "A village, a factory and a river.",
+   "lines": [
+    [
+     "โรงงาน|แห่ง|หนึ่ง|ละเมิด|กฎหมาย ปล่อย|น้ำเสีย|ลง|แม่น้ำ",
+     "A factory breaks the law, and lets its waste water into the river."
+    ],
+    [
+     "ชาวบ้าน: แม่น้ำ|เป็น|ทรัพยากร|ของ|ทุกคน|นะ",
+     "Villager: \"The river is a resource that belongs to everybody.\""
+    ],
+    [
+     "ชาวบ้าน|มี|มติ|ว่า|จะ|ฟ้องร้อง",
+     "The villagers resolve to go to court."
+    ],
+    [
+     "ศาล|สั่ง|ให้|โรงงาน|ยุติ|การผลิต แล้ว|ฟื้นฟู|แม่น้ำ",
+     "The court orders the factory to stop production, and to restore the river."
+    ],
+    [
+     "สาม|ปี|ต่อมา ปลา|ก็|กลับ|มา",
+     "Three years later, the fish are back."
+    ],
+    [
+     "เจ้าของ: ผม|ขอโทษ|จริง_ๆ|ครับ ตอนนี้|น้ำ|ใส|แล้ว",
+     "Owner: \"I really am sorry. The water's clear now.\""
+    ],
+    [
+     "ชาวบ้าน: งั้น|มา|กิน|ปลา|ด้วยกัน|สิ",
+     "Villager: \"Then come and eat some fish with us.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-a-company-with-a-vision",
+   "group": "Medium",
+   "name": "A Company with a Vision",
+   "description": "To drive the world forward. With what, exactly?",
+   "lines": [
+    [
+     "เจมส์|กับ|เฟิร์น|จัดตั้ง|บริษัท|อิเล็กทรอนิกส์",
+     "James and Fern set up an electronics company."
+    ],
+    [
+     "เจมส์: วิสัยทัศน์|ของ|เรา|คือ ขับเคลื่อน|โลก|ด้วย|นวัตกรรม",
+     "James: \"Our vision is to drive the world forward with innovation.\""
+    ],
+    [
+     "เฟิร์น: แปล|ว่า|อะไร|คะ",
+     "Fern: \"What does that mean?\""
+    ],
+    [
+     "เจมส์: ไม่|แน่ใจ|ครับ แต่|ฟัง|ดู|ดี",
+     "James: \"I'm not sure. But it sounds good.\""
+    ],
+    [
+     "เฟิร์น: แล้ว|เรา|จะ|ขาย|อะไร",
+     "Fern: \"So what are we going to sell?\""
+    ],
+    [
+     "เจมส์: เครื่อง|เปิด|กระป๋อง|ครับ กลไก|ใหม่|เลย|นะ",
+     "James: \"A tin opener. With a completely new mechanism.\""
+    ],
+    [
+     "เฟิร์น|ลอง|ใช้|ดู กระป๋อง|เปิด|ใน|หนึ่ง|วินาที",
+     "Fern tries it. The tin opens in one second."
+    ],
+    [
+     "เฟิร์น: โอเค วิสัยทัศน์|ดี|มาก|ค่ะ",
+     "Fern: \"OK. It's a very good vision.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-the-mango-monopoly",
+   "group": "Medium",
+   "name": "The Mango Monopoly",
+   "description": "A lesson in economics, at the fruit stall.",
+   "lines": [
+    [
+     "ป้า|เป็น|คน|เดียว|ที่|ขาย|มะม่วง|ใน|ซอย|นี้",
+     "Auntie is the only person who sells mangoes in this lane."
+    ],
+    [
+     "หลาน: ป้า|ผูกขาด|ตลาด|อยู่|นะ|คะ",
+     "Niece: \"You're monopolising the market, Auntie.\""
+    ],
+    [
+     "ป้า: มัน|ผิด|เหรอ|ลูก",
+     "Auntie: \"Is that wrong, dear?\""
+    ],
+    [
+     "หลาน: ครู|สอน|ว่า ใน|ทุนนิยม ถ้า|อุปทาน|น้อย ราคา|ก็|ขึ้น|ค่ะ",
+     "Niece: \"The teacher says that in capitalism, if supply is low, the price goes up.\""
+    ],
+    [
+     "ป้า: แล้ว|ถ้า|มี|คน|บริโภค|ฟรี|ทุก|วัน|ล่ะ",
+     "Auntie: \"And what if somebody consumes for free every day?\""
+    ],
+    [
+     "หลาน|มอง|มะม่วง|ใน|มือ แล้ว|ก็|หยุด|เคี้ยว",
+     "The niece looks at the mango in her hand, and stops chewing."
+    ],
+    [
+     "หลาน: เรื่อง|นั้น|ครู|ยัง|ไม่|ได้|สอน|ค่ะ",
+     "Niece: \"We haven't been taught that yet.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-fifteen-minutes-from-the-sea",
+   "group": "Medium",
+   "name": "Fifteen Minutes from the Sea",
+   "description": "The view is lovely, once you get there.",
+   "lines": [
+    [
+     "อาร์ม|ขาย|อสังหาริมทรัพย์|มา|สิบ|ปี|แล้ว",
+     "Arm has been selling real estate for ten years."
+    ],
+    [
+     "แต่|สภาวะ|เศรษฐกิจ|แบบนี้ ขาย|ยาก|มาก",
+     "But with the economy in this state, it's very hard to sell."
+    ],
+    [
+     "อาร์ม: บ้าน|หลัง|นี้|อากาศ|ดี|ครับ เอื้อ|ต่อ|สุขภาพ|มาก",
+     "Arm: \"The air's good at this house. It's very good for your health.\""
+    ],
+    [
+     "ลูกค้า: ไหน|บอก|ว่า|ใกล้|ทะเล",
+     "Customer: \"I thought you said it was near the sea.\""
+    ],
+    [
+     "อาร์ม: สิบห้า|นาที|ครับ ถ้า|อากาศ|อำนวย",
+     "Arm: \"Fifteen minutes. If the weather allows.\""
+    ],
+    [
+     "ลูกค้า: ทำไม|ต้อง|ดู|อากาศ|ด้วย",
+     "Customer: \"Why does the weather matter?\""
+    ],
+    [
+     "อาร์ม: ต้อง|ไป|เครื่องบิน|ครับ",
+     "Arm: \"You have to go by plane.\""
+    ],
+    [
+     "ลูกค้า|หัวเราะ",
+     "The customer laughs."
+    ],
+    [
+     "ลูกค้า: คุณ|ตรง|ดี|นะ งั้น|พา|ไป|ดู|หลัง|อื่น|หน่อย",
+     "Customer: \"You're honest, at least. Then show me another one.\""
+    ]
+   ],
+   "picks": {
+    "หลัง": "(classifier) houses, mosquito nets",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-the-fate-of-the-popcorn",
+   "group": "Medium",
+   "name": "The Fate of the Popcorn",
+   "description": "The world is ending, and someone in row five won't be quiet.",
+   "lines": [
+    [
+     "ใน|หนัง ภูเขาไฟ|ปะทุ|ทั่ว|โลก",
+     "In the film, volcanoes are erupting all over the world."
+    ],
+    [
+     "ควัน|แพร่กระจาย|ไป|ทุก|ประเทศ อนุภาค|เล็ก_ๆ|เต็ม|ฟ้า",
+     "The smoke spreads to every country, and tiny particles fill the sky."
+    ],
+    [
+     "พระเอก: นี่|คือ|หายนะ|ของ|มนุษยชาติ",
+     "Hero: \"This is a catastrophe for humankind.\""
+    ],
+    [
+     "พระเอก: ชะตากรรม|ของ|โลก|อยู่|ใน|มือ|เรา",
+     "Hero: \"The fate of the world is in our hands.\""
+    ],
+    [
+     "ก้อง: ทำไม|เขา|ไม่|ใส่|หน้ากาก|ล่ะ",
+     "Kong: \"Why isn't he wearing a mask?\""
+    ],
+    [
+     "พลอย: ดู|เงียบ_ๆ|ได้|ไหม",
+     "Ploy: \"Can't you watch quietly?\""
+    ],
+    [
+     "ก้อง: ขอโทษ ชะตากรรม|ของ|ป๊อปคอร์น|ก็|อยู่|ใน|มือ|ฉัน|นะ",
+     "Kong: \"Sorry. The fate of the popcorn's in my hands, you know.\""
+    ],
+    [
+     "พลอย|แย่ง|ป๊อปคอร์น|ไป|กิน|คนเดียว",
+     "Ploy takes the popcorn away, and eats it all herself."
+    ]
+   ]
+  },
+  {
+   "id": "rs-one-rains-retreat",
+   "group": "Medium",
+   "name": "One Rains Retreat",
+   "description": "Three months at the temple, and a broom.",
+   "lines": [
+    [
+     "ก้อง|อายุ|สามสิบ บวช|อยู่|หนึ่ง|พรรษา",
+     "Kong, who is thirty, is a monk for one rains retreat."
+    ],
+    [
+     "พระ|สงฆ์|ใน|วัด|ตื่น|ตีสี่|ทุก|วัน",
+     "The monks in the temple get up at four every morning."
+    ],
+    [
+     "ก้อง: ต้อง|อ่าน|คัมภีร์|ทั้งหมด|เลย|ไหม|ครับ",
+     "Kong: \"Do I have to read all the scriptures?\""
+    ],
+    [
+     "หลวงพ่อ: กวาด|ใบไม้|ก่อน",
+     "Abbot: \"Sweep the leaves first.\""
+    ],
+    [
+     "หลวงพ่อ: พุทธศาสนา|สอน|ว่า ถ้า|ยึดมั่น|กับ|อะไร ใจ|ก็|เป็น|ทุกข์ กาม|ก็|เหมือน|กัน",
+     "Abbot: \"Buddhism teaches that if we cling to something, the heart suffers. Desire is no different.\""
+    ],
+    [
+     "หลวงพ่อ: กฎ|ที่|พระพุทธเจ้า|บัญญัติ|ไว้ ช่วย|ให้|ใจ|สงบ",
+     "Abbot: \"The rules the Buddha laid down help the heart to be calm.\""
+    ],
+    [
+     "ครบ|สาม|เดือน ก้อง|ก็|กลับ|บ้าน",
+     "After three months, Kong goes home."
+    ],
+    [
+     "แฟน: เธอ|เปลี่ยน|ไป|ไหม",
+     "Girlfriend: \"Have you changed?\""
+    ],
+    [
+     "ก้อง|ยิ้ม แล้ว|หยิบ|ไม้กวาด",
+     "Kong smiles, and picks up a broom."
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-pattern-on-the-cloth",
+   "group": "Medium",
+   "name": "The Pattern on the Cloth",
+   "description": "Sixty years at the loom.",
+   "lines": [
+    [
+     "ยาย|ทอ|ผ้า|ลาย|นี้|มา|หกสิบ|ปี|แล้ว",
+     "Grandma has been weaving this pattern for sixty years."
+    ],
+    [
+     "ยาย: ลาย|นี้|สืบทอด|มา|จาก|แม่|ของ|ยาย",
+     "Grandma: \"It was passed down from my mother.\""
+    ],
+    [
+     "นักท่องเที่ยว: ที่นี่|มี|หลาย|เชื้อชาติ|ใช่|ไหม|คะ",
+     "Tourist: \"There are many ethnic groups here, aren't there?\""
+    ],
+    [
+     "ยาย: ใช่|จ้ะ แต่|ทุก|เผ่าพันธุ์|ก็|ทอ|ผ้า|เหมือน|กัน",
+     "Grandma: \"Yes, dear. But every people weaves.\""
+    ],
+    [
+     "ยาย: ยาย|ปลูกฝัง|หลาน|มา|ตั้งแต่|เด็ก ว่า|ผ้า|มี|จิตวิญญาณ",
+     "Grandma: \"I've taught my granddaughter since she was little that cloth has a soul.\""
+    ],
+    [
+     "หลาน: หนู|ทอ|ไม่|เก่ง|ค่ะ แต่|หนู|ขาย|ใน|เน็ต|เก่ง",
+     "Granddaughter: \"I'm not good at weaving. But I'm good at selling it online.\""
+    ],
+    [
+     "ยาย: นั่น|ก็|วิถี|ของ|คน|รุ่น|ใหม่|เขา",
+     "Grandma: \"Well, that's the way of the new generation.\""
+    ],
+    [
+     "ปี|นี้ ลาย|เก่า|นำพา|ยาย|ไป|ไกล|ถึง|อเมริกา",
+     "This year, the old pattern has carried Grandma all the way to America."
+    ]
+   ]
+  },
+  {
+   "id": "rs-the-first-train",
+   "group": "Medium",
+   "name": "The First Train",
+   "description": "A guide who knows every date, almost.",
+   "lines": [
+    [
+     "ไกด์: รถไฟ|สาย|นี้|เปิด|ใน|รัชกาล|ที่|ห้า|ครับ",
+     "Guide: \"This railway opened in the reign of King Rama V.\""
+    ],
+    [
+     "เจมส์: แล้ว|อยุธยา|ล่ะ|ครับ สถาปนา|เมื่อไหร่",
+     "James: \"And Ayutthaya? When was it founded?\""
+    ],
+    [
+     "ไกด์: เกือบ|เจ็ด|ร้อย|ปี|ก่อน|ครับ มี|ห้า|ราชวงศ์",
+     "Guide: \"Almost seven hundred years ago. It had five dynasties.\""
+    ],
+    [
+     "เจมส์|จด|ทุก|อย่าง|ลง|สมุด",
+     "James writes everything down in his notebook."
+    ],
+    [
+     "เจมส์: แล้ว|รถไฟ|ขบวน|แรก|ออก|ตรงเวลา|ไหม|ครับ",
+     "James: \"And did the first train leave on time?\""
+    ],
+    [
+     "ไกด์: เรื่อง|นั้น หนังสือ|ไม่|ได้|บอก|ครับ",
+     "Guide: \"The books don't say.\""
+    ]
+   ],
+   "picks": {
+    "สาย": "(classifier) roads, rivers, lines",
+    "ที่": "-th (ordinal: the second, the third…)",
+    "ขบวน": "(classifier) trains, processions"
+   }
+  },
+  {
+   "id": "rs-the-road-goes-round",
+   "group": "Medium",
+   "name": "The Road Goes Round",
+   "description": "A new road, and a tree two hundred years old.",
+   "lines": [
+    [
+     "บริษัท|จะ|ตัด|ต้นไม้|ใหญ่ เพื่อ|สร้าง|ถนน",
+     "A company is going to cut down a big tree to build a road."
+    ],
+    [
+     "เรื่อง|นี้|แบ่งแยก|คน|ใน|หมู่บ้าน|เป็น|สอง|ฝ่าย",
+     "It divides the people of the village into two sides."
+    ],
+    [
+     "ผู้ใหญ่บ้าน|เป็น|คน|มี|บารมี พูด|อะไร ทุกคน|ก็|ฟัง",
+     "The village head is a man of great moral authority. When he speaks, everyone listens."
+    ],
+    [
+     "ผู้ใหญ่บ้าน: ต้นไม้|ต้น|นี้|อายุ|สอง|ร้อย|ปี เรา|ต้อง|ยับยั้ง|เขา|ไว้|ก่อน",
+     "Village head: \"This tree is two hundred years old. We must hold them back for now.\""
+    ],
+    [
+     "ครู|ยืนหยัด|อยู่|หน้า|ต้นไม้|ทั้ง|วัน",
+     "The teacher stands firm in front of the tree all day."
+    ],
+    [
+     "สุดท้าย บริษัท|ก็|สร้าง|ถนน|อ้อม|ต้นไม้",
+     "In the end, the company builds the road round the tree."
+    ],
+    [
+     "ตอนนี้ คนขับรถ|ชอบ|มา|นอน|พัก|ใต้|ต้นไม้|นั้น",
+     "Now drivers like to come and rest under it."
+    ]
+   ],
+   "picks": {
+    "หน้า": "in front of",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-novel-about-love",
+   "group": "Medium",
+   "name": "The Novel About Love",
+   "description": "Everyone in town has a theory about it.",
+   "lines": [
+    [
+     "นิยาย|ของ|นุ่น|ได้|ตีพิมพ์|แล้ว",
+     "Noon's novel has been published."
+    ],
+    [
+     "นักข่าว: เรื่อง|นี้|อิง|จาก|ชีวิต|จริง|ไหม|คะ",
+     "Reporter: \"Is it based on real life?\""
+    ],
+    [
+     "นุ่น: กึ่ง|จริง กึ่ง|ฝัน|ค่ะ",
+     "Noon: \"It's half true and half dream.\""
+    ],
+    [
+     "ปัญญาชน|วิพากษ์วิจารณ์|กัน|ทั้ง|เมือง",
+     "Intellectuals all over town are criticising it."
+    ],
+    [
+     "ปัญญาชน: นี่|คือ|นิยาม|ใหม่|ของ|ความรัก|ครับ",
+     "Intellectual: \"This is a new definition of love.\""
+    ],
+    [
+     "ปัญญาชน: ความรัก|ที่|เกี่ยวพัน|กับ|ความตาย",
+     "Intellectual: \"Love bound up with death.\""
+    ],
+    [
+     "แม่: แม่|อ่าน|แล้ว มัน|คือ|เรื่อง|หมา|ของ|เรา|นี่",
+     "Mum: \"I've read it. It's about our dog!\""
+    ],
+    [
+     "นุ่น: แม่|เป็น|คน|เดียว|ที่|เข้าใจ|ค่ะ",
+     "Noon: \"You're the only one who understands it, Mum.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-a-table-in-egypt",
+   "group": "Easy",
+   "name": "A Table in Egypt",
+   "description": "Grandma travels the world without leaving the living room.",
+   "lines": [
+    [
+     "ย่า|ใส่|แว่น แล้ว|เห็น|โลก|เสมือน|จริง",
+     "Grandma puts on the goggles, and sees a virtual world."
+    ],
+    [
+     "หลาน: วันนี้|ย่า|จะ|ไป|เยือน|ประเทศ|อะไร|คะ",
+     "Granddaughter: \"Which country are you visiting today, Grandma?\""
+    ],
+    [
+     "ย่า: อียิปต์|จ้ะ",
+     "Grandma: \"Egypt, dear.\""
+    ],
+    [
+     "ย่า|เดิน|ไป|ชน|โต๊ะ",
+     "Grandma walks into the table."
+    ],
+    [
+     "ย่า: ที่|อียิปต์|ก็|มี|โต๊ะ|ด้วย",
+     "Grandma: \"They have tables in Egypt too.\""
+    ],
+    [
+     "หลาน: ย่า ถอด|แว่น|ก่อน|ค่ะ",
+     "Granddaughter: \"Grandma, take the goggles off first.\""
+    ],
+    [
+     "ย่า: เดี๋ยว อูฐ|กำลัง|ยิ้ม|ให้|ย่า|อยู่",
+     "Grandma: \"In a minute. A camel's smiling at me.\""
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-only-gift-i-can-take",
+   "group": "Medium",
+   "name": "The Only Gift I Can Take",
+   "description": "A gang, a lump of cash, and a plate of cakes.",
+   "lines": [
+    [
+     "ตำรวจ|กำลัง|ปราบปราม|ขบวนการ|ขาย|สุรา|ปลอม",
+     "The police are cracking down on a gang that sells fake liquor."
+    ],
+    [
+     "คนร้าย: พี่|เอา|เงินก้อน|นี้|ไป|เถอะ เรื่อง|จะ|ได้|จบ",
+     "Crook: \"Take this money, officer, and let's call it a day.\""
+    ],
+    [
+     "ตำรวจ: ผม|ไม่|พัวพัน|กับ|เงิน|แบบนี้|ครับ",
+     "Policeman: \"I don't get mixed up with money like that.\""
+    ],
+    [
+     "เขา|ใส่|กุญแจมือ|คนร้าย|ทันที",
+     "He puts the handcuffs on the crook at once."
+    ],
+    [
+     "วัน|ต่อมา ชาวบ้าน|เอา|ขนม|มา|ให้|ที่|สถานี",
+     "The next day, the neighbours bring cakes to the station."
+    ],
+    [
+     "ตำรวจ: อันนี้|รับ|ได้|ครับ แต่|ต้อง|แบ่ง|กัน|กิน|ทั้ง|สถานี",
+     "Policeman: \"This I can accept. But the whole station has to share.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-two-old-friends-play-chess",
+   "group": "Medium",
+   "name": "Two Old Friends Play Chess",
+   "description": "Once they were on opposite sides.",
+   "lines": [
+    [
+     "ห้าสิบ|ปี|ก่อน ลุง|เป็น|ทหาร ส่วน|เพื่อน|เป็น|คอมมิวนิสต์|อยู่|ใน|ป่า",
+     "Fifty years ago, Uncle was a soldier, and his friend was a communist in the jungle."
+    ],
+    [
+     "ทั้งสอง|คน|มี|อุดมการณ์|คนละ|แบบ",
+     "Each of the two had his own ideals."
+    ],
+    [
+     "ตอนนี้|เขา|เล่น|หมากรุก|ด้วยกัน|ทุก|เย็น",
+     "Now they play chess together every evening."
+    ],
+    [
+     "หลาน: ระบอบ|ไหน|ดี|กว่า|กัน|คะ",
+     "Niece: \"Which system is better?\""
+    ],
+    [
+     "ลุง: ระบอบ|ที่|ไม่|กดขี่|ใคร|ลูก",
+     "Uncle: \"The one that oppresses nobody, dear.\""
+    ],
+    [
+     "เพื่อน: แล้ว|ก็|มี|เวลา|ให้|เล่น|หมากรุก",
+     "Friend: \"And leaves you time for chess.\""
+    ],
+    [
+     "ลุง: อ้าว กิน|ม้า|ฉัน|ไป|ตอน|ไหน|เนี่ย",
+     "Uncle: \"Hey! When did you take my knight?\""
+    ]
+   ],
+   "picks": {
+    "คน": "(classifier) people",
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-its-not-a-cult",
+   "group": "Easy",
+   "name": "It's Not a Cult",
+   "description": "Mum turns the internet off after nine.",
+   "lines": [
+    [
+     "แม่: มือถือ|ครอบงำ|ลูก|ไป|หมด|แล้ว",
+     "Mum: \"That phone has completely taken you over.\""
+    ],
+    [
+     "ลูกชาย: ไม่|ใช่|ลัทธิ|นะ|แม่ แค่|เกม",
+     "Son: \"It's not a cult, Mum. It's only a game.\""
+    ],
+    [
+     "แม่|หา|วิถีทาง|ขจัด|ปัญหา|นี้",
+     "Mum looks for a way to get rid of the problem."
+    ],
+    [
+     "เธอ|ปิดกั้น|เน็ต|หลัง|สาม|ทุ่ม",
+     "She blocks the internet after nine o'clock."
+    ],
+    [
+     "คืน|แรก ลูกชาย|นั่ง|เฉย_ๆ",
+     "The first night, her son just sits there."
+    ],
+    [
+     "คืน|ที่|สอง เขา|เล่น|ไพ่|กับ|ยาย",
+     "The second night, he plays cards with Grandma."
+    ],
+    [
+     "คืน|ที่|สาม แม่|อยาก|ดู|ซีรีส์ แต่|ไม่|มี|เน็ต",
+     "The third night, Mum wants to watch her series, but there's no internet."
+    ],
+    [
+     "ลูกชาย: แม่ มา|เล่น|ไพ่|กัน|สิ|ครับ",
+     "Son: \"Mum, come and play cards.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "-th (ordinal: the second, the third…)"
+   }
+  },
+  {
+   "id": "rs-the-champion-comes-home",
+   "group": "Medium",
+   "name": "The Champion Comes Home",
+   "description": "He's lost for the first time in five years.",
+   "lines": [
+    [
+     "แชมป์|มวย|อยู่|บน|บัลลังก์|มา|ห้า|ปี",
+     "The boxing champion has been on his throne for five years."
+    ],
+    [
+     "คืนนี้ เขา|พ่ายแพ้|เป็น|ครั้งแรก",
+     "Tonight, he's defeated for the first time."
+    ],
+    [
+     "นักข่าว: รู้สึก|ยังไง|บ้าง|ครับ",
+     "Reporter: \"How do you feel?\""
+    ],
+    [
+     "แชมป์: เสีย|บัลลังก์ แต่|ได้|กลับ|บ้าน|แล้ว|ครับ",
+     "Champion: \"I've lost my throne. But now I can go home.\""
+    ],
+    [
+     "ที่|บ้าน ลูกสาว|วิ่ง|มา|กอด|เขา",
+     "At home, his daughter runs to hug him."
+    ],
+    [
+     "ลูกสาว: พ่อ|ยืนหยัด|ได้|ตั้ง|สิบสอง|ยก เก่ง|ที่สุด|เลย|ค่ะ",
+     "Daughter: \"You stood firm for all twelve rounds, Dad. You're the best.\""
+    ],
+    [
+     "แชมป์|ร้องไห้ แล้ว|ก็|ยิ้ม",
+     "The champion cries, and then he smiles."
+    ]
+   ],
+   "picks": {
+    "ยก": "round"
+   }
+  },
+  {
+   "id": "rs-grandmas-three-rules",
+   "group": "Easy",
+   "name": "Grandma's Three Rules",
+   "description": "A guest breaks every one of them.",
+   "lines": [
+    [
+     "ย่า|ยึดถือ|กฎเกณฑ์|สาม|ข้อ|เวลา|กินข้าว",
+     "Grandma goes by three rules at mealtimes."
+    ],
+    [
+     "ข้อ|หนึ่ง ล้าง|มือ|ก่อน ข้อ|สอง อย่า|พูด|ตอน|เคี้ยว ข้อ|สาม อย่า|เหลือ|ข้าว",
+     "One: wash your hands first. Two: don't talk while you're chewing. Three: don't leave any rice."
+    ],
+    [
+     "เจมส์|มา|กินข้าว|ที่|บ้าน|เป็น|ครั้งแรก",
+     "James comes to the house for a meal for the first time."
+    ],
+    [
+     "เขา|ฝ่าฝืน|ทุก|ข้อ",
+     "He breaks every one."
+    ],
+    [
+     "เจมส์: ขอโทษ|ครับ|ย่า ผม|ไม่|รู้",
+     "James: \"I'm sorry, Grandma. I didn't know.\""
+    ],
+    [
+     "ย่า: ไม่เป็นไร|ลูก กฎ|นี้|มี|ไว้|ให้|หลาน",
+     "Grandma: \"Never mind, dear. Those rules are for my granddaughter.\""
+    ],
+    [
+     "หลาน: ไม่|เป็นธรรม|เลย|ค่ะ|ย่า",
+     "Granddaughter: \"That's not fair, Grandma!\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)"
+   }
+  }
+ ]
+}
