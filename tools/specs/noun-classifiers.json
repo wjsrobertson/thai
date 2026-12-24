@@ -2611,6 +2611,12 @@
   "clf": null,
   "why": "a reading, not counted"
  },
+ "ค่าย::camp": {
+  "clf": "self",
+  "english": "camps",
+  "phrase": "สองค่าย",
+  "phrase_en": "two camps"
+ },
  "ค่ายทหาร::military camp / barracks": {
   "clf": "แห่ง",
   "english": "military camps",
@@ -6145,6 +6151,12 @@
   "phrase": "นั่งร้านสองชุด",
   "phrase_en": "two sets of scaffolding"
  },
+ "นา::rice field": {
+  "clf": "ผืน",
+  "english": "rice fields",
+  "phrase": "นาสองผืน",
+  "phrase_en": "two rice fields"
+ },
  "นาก::otter": {
   "clf": "ตัว",
   "english": "otters",
@@ -8092,6 +8104,12 @@
   "english": "tenants",
   "phrase": "ผู้เช่าสามคน",
   "phrase_en": "three tenants"
+ },
+ "ผู้เฒ่า::old man / elder": {
+  "clf": "คน",
+  "english": "elders",
+  "phrase": "ผู้เฒ่าสามคน",
+  "phrase_en": "three elders"
  },
  "ผู้เสีย::payer (in taxpayer); loser": {
   "clf": null,
@@ -16541,6 +16559,12 @@
   "phrase": "เลขเด็ดสี่ชุด",
   "phrase_en": "four hot lottery tips"
  },
+ "เลน::lane (on a road)": {
+  "clf": "self",
+  "english": "lanes",
+  "phrase": "สี่เลน",
+  "phrase_en": "four lanes"
+ },
  "เลนส์::lens": {
   "clf": "ตัว",
   "english": "lenses",
@@ -16784,6 +16808,12 @@
   "english": "tigers",
   "phrase": "เสือโคร่งสามตัว",
   "phrase_en": "three tigers"
+ },
+ "เสื่อ::mat (to sit on)": {
+  "clf": "ผืน",
+  "english": "mats",
+  "phrase": "เสื่อสองผืน",
+  "phrase_en": "two mats"
  },
  "เสื้อกันหนาว::sweater / jacket": {
   "clf": "ตัว",

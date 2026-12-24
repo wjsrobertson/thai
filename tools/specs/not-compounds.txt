@@ -83,6 +83,7 @@
 คัดจมูก::blocked nose
 คันกั้นน้ำ::flood bank, levee
 คันชัก::bow (of a violin)
+คันนา::paddy bank
 คันสตาร์ท::kick-start lever
 คันเร่ง::accelerator / throttle
 คำนึง::to take into account (formal)
@@ -124,6 +125,7 @@
 ชั่วโมง::(classifier) hours
 ชั่วโมง::hour
 ชาติ::nation; life (birth)
+ชายเลน::mudflat, tidal shore
 ชิงช้า::a swing
 ชี้เท้า::to point your feet at something
 ช่างพูด::talkative
@@ -142,6 +144,7 @@
 ดังนั้น::therefore / so (formal)
 ดังนี้::as follows
 ดาบสองมือ::two-sword fighting (lit. two-handed swords)
+ดำนา::to transplant rice seedlings
 ดำน้ำ::to dive / snorkel
 ดำเนิน::to proceed, carry on (formal)
 ดิฉัน::I / me (female, formal)
@@ -248,8 +251,12 @@
 นั่นแหละ::that's it / exactly
 นั่นไง::there you go! / see!
 นางหงส์::nang hong (funeral music style)
+นาที::minute
 นานมาแล้ว::long ago
+นานา::various, all kinds of
 นานแล้ว::a long time ago; for ages
+นายก::PM; president (of an association)
+นี่นา::after all / you know (mild protest)
 นี่เอง::so that's it!; right here
 นี่แหละ::this is it, exactly this
 น้อยกว่า::less than / fewer than
@@ -270,6 +277,7 @@
 ประทับใจ::impressed, moved; to make a lasting impression
 ประหยัดไฟ::to save electricity
 ปริพันธ์ไม่จำกัดเขต::indefinite integral
+ปลาไหล::eel
 ปวดตุบๆ::throbbing pain
 ปั๊มน้ำ::water pump
 ปานกลาง::moderate, medium
@@ -349,6 +357,7 @@
 มิใช่::is not (formal); isn't it?
 มิได้::did not, not at all (formal)
 มีนัยสำคัญทางสถิติ::statistically significant
+มีนาคม::March
 มีลูก::to have children
 มุมฉาก::right angle
 ยกกำลังสอง::squared
@@ -380,6 +389,7 @@
 รังแก::to bully
 รับประทานยาจนหมด::finish the course
 รับเข้าทำงาน::to hire
+ราคา::price
 ราคาน้ำมัน::oil prices
 ราชา::king
 ราตรี::night (formal)
@@ -496,16 +506,19 @@
 หมาหาย::lost dog
 หมูกรอบ::crispy pork belly
 หมูยอ::pork roll (Vietnamese-style sausage)
+หยาบคาย::rude
 หรือยัง::… yet? (question tag)
 หรือเปล่า::…or not? (question tag)
 หรือไง::or what?
 หรือไม่::or not
 หลอกให้โอนเงิน::to trick someone into transferring money
+หลังคา::roof
 หวัดดี::hi
 หัดเดิน::to learn to walk
 หายใจไม่ออก::can't breathe
 ห่วงโซ่::chain
 ห่วงใย::to care about, be concerned for
+ห่างกันสักพัก::to take a break
 ห้องมีกลิ่น::the room smells
 ห้องวิวทะเล::sea-view room
 ห้าร้อย::500 — five hundred
@@ -556,6 +569,7 @@
 เข็มขัด::belt
 เข้มงวด::strict
 เครื่องราง::talisman / charm
+เคลื่อนไหว::to move (about); to campaign
 เคล็ดลับ::secret (of doing something well), tip
 เงินเดือนที่คาดหวัง::expected salary
 เจาะจง::to specify; on purpose
@@ -662,6 +676,7 @@
 แปรงสีฟัน::toothbrush
 แปลว่า::it means / translates as
 แปลเอกสาร::to translate a document
+แผ่นดินไหว::earthquake
 แพลง::sprained
 แมลงวัน::fly
 แม่นาก::Mae Nak (ghost wife of Phra Khanong)

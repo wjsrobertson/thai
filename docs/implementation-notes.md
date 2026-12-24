@@ -14587,3 +14587,22 @@ the user agreed a topic of their own, as Wild Animals had room for two.
   ออกมายืนกลางถนน. Worth a look wherever มา comes before กลาง.
 - Rebuilding frequency.json and classifiers.json also picked up 20 words and three card links from earlier topics that hadn't been.
 - To change a story already added, use `stories.py add` with its list; `story_batch.py apply` refuses an id that's there.
+
+## Sixteen everyday words that were only in Thai Script (2026-12-24)
+
+The user asked how many words the app has, then how much everyday Thai they cover. ซ้าย (left), ห่าง (far), ไล่ (chase), ไหว (able to
+cope), ไหล (flow), ไหม้ (burn), นา (rice field), ค่าย (camp), เลน (lane), คา (stuck), เกา (scratch), คาย (spit out), ส่าย (shake), ถก (debate),
+ผู้เฒ่า (elder) and เสื่อ (mat) had cards only in Tone Pairs, Sound Pairs and the letters' name words, whose topics are in no list and which
+the Dictionary leaves out. They were in Most used and, but for ถก, in stories.
+
+- **Now each is in an ordinary topic too** (Directions, Core Verbs, House & Home…), under the key it had, so progress follows with
+  nothing in card-history.json. Each has a note on its use, not the drill's "Compare …". The Dictionary: 10,378 entries (10,362 before).
+- Tagged in nouns.json; the five nouns have classifiers (นา ผืน, เสื่อ ผืน, ผู้เฒ่า คน; ค่าย and เลน count themselves). 22 compounds of them
+  went in (ทำนา, เลี้ยวซ้าย, ไล่ออก…), 15 were decided against: แผ่นดินไหว and เคลื่อนไหว have ไหว "to move", not "to cope", and หลังคา's คา is
+  thatching grass.
+- **ถก is in no story yet.**
+- **Coverage, measured the same day** (every topic's words, at 1.0.837): 92.4% of the subtitles' running words, 90.3% of the Thai National
+  Corpus's. Most of what's missing from the subtitles is names, pieces of names and misspellings.
+- To find more like these: a Thai Script card whose key is in no ordinary topic, and whose Thai is ranked in
+  research/freq/subs_cardwords.tsv.
+- Checked: audit, backup check, stories.py check, recordings (18 new), test.py notes, and the Dictionary itself in a headless browser.
