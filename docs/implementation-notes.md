@@ -14543,3 +14543,27 @@ useful words". Of the 2,000 most used words, 413 were in one story or none (พ�
 - The rest are mostly film subtitles' words (demon, Your Highness, to interrogate), which suit few everyday scenes.
 - Source: `tools/specs/stories-2026-12-24-useful-words.json`. Thai checked line by line against docs/thai-writing.md.
 - Pipeline: audit 0 errors, backup check, stories.py check, spelling (no change), 125 recordings, word timings; test.py all passed.
+
+## Stories made kinder: no swearing around children, Thailand in a better light (2026-12-24)
+
+The user: "I am happy with swearing and lewdness, but there is a story where children use sexual swear words and get berated by
+their mother … it is not appropriate for this app. Again swearing is fine, and lewdness is fine, but not in a context with
+children", and of Tea Money, "This does not reflect well on Thailand and I'd prefer a positive story here". All 1,685 stories
+were swept (every line by keyword, about 275 read in full, the rest by title and description) and the user picked from a list.
+
+- **37 stories rewritten in place** (same ids, so what's been read still counts):
+  - **No children near sexual words, swearing or drugs:** Teenage Boys is now Old Enough to Know Better, about men in their
+    thirties; Game Night Rage's Toey is thirty-five; The Bullies is at an office; also Locker-Room Talk, Words You Never Say, Old
+    Words on TV, Dinner Table Secrets, The Drunk Uncle, The Old Man on the Bus, The Street Gang, The Dealer's Son.
+  - **A better light:** Tea Money's officer won't take it; the godfather, the gang's leader and the corrupt politician are caught;
+    Taken is now Missing, and he's found safe; talent beats connections; the crowd at the crash helps; Debt in the Village is now
+    The Village Savings Group. Sweeping last lines ("Thai politics never ends") are gone.
+  - **Article 112** is only a term a law student learns (Defamation), and Eight O'Clock's line is a friend's advice.
+  - The Assault Case's victim is an adult, and he's convicted.
+- **Rule for new stories:** the same. Slurs that someone answers, adults' lewdness, and coups and protests told as news are fine
+  (the user's call). Left as they are, also the user's call: What the Soi Says, The Coward, The Viral Clip, Auntie's Temper.
+- **No word lost** (the user's request): every one of the 9,822 words the stories used is still in one, mostly the same one, and no
+  topic fell below five stories because of it.
+- Ten Guests, Twenty Kids had พิซซ่า in its Article 112 sense; it's the food now. Paeng's name was "flour" in Dinner Table
+  Secrets. Four of Grammar's examples were lines that went; they have others.
+- Source: `tools/specs/stories-2026-12-24-kinder.json`.

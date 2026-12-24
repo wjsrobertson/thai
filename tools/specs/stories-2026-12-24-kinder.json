@@ -1,0 +1,2987 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-teenage-boys",
+   "group": "Medium",
+   "name": "Old Enough to Know Better",
+   "description": "Three men in their thirties boast over beer, until a wife walks in.",
+   "lines": [
+    [
+     "ผู้ชาย|วัย|สามสิบ|กว่า|สาม|คน|นั่ง|กิน|เบียร์|กัน แล้ว|ก็|คุย|เรื่อง|โป๊",
+     "Three men in their thirties sit drinking beer and talking dirty."
+    ],
+    [
+     "คน|หนึ่ง|ขิง|ว่า|เพิ่ง|มี|แฟน|ใหม่",
+     "One shows off that he's just got a new girlfriend."
+    ],
+    [
+     "เพื่อน|ว่า มโน|ทั้ง|นั้น มึง|ชักว่าว|อยู่|คน|เดียว|ล่ะ|สิ",
+     "His friend says, \"You're making it up. More like you're wanking on your own.\""
+    ],
+    [
+     "อีก|คน|โม้|ว่า|เมื่อคืน|พา|แฟน|ไป|เอากัน|ที่|โรงแรม",
+     "Another brags that he took his girlfriend to a hotel for sex last night."
+    ],
+    [
+     "แล้ว|ก็|แซว|กัน|เรื่อง|กระดอ|กับ|หอย",
+     "Then they tease each other about dicks and pussy."
+    ],
+    [
+     "เมีย|เจ้าของ|บ้าน|เดิน|มา|ได้ยิน|พอดี งานเข้า",
+     "The host's wife walks in and overhears. Now they're in trouble."
+    ]
+   ],
+   "picks": {
+    "วัยรุ่น": "teenager / young people",
+    "ผู้ชาย": "man",
+    "คุย": "to chat / talk",
+    "เรื่อง": "story / matter / about",
+    "โป๊": "nude / porn-ish",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "ขิง": "to show off (lit. ginger)",
+    "ว่า": "that (reporting) / to say",
+    "มี": "to have / there is",
+    "แฟน": "boyfriend / girlfriend / partner",
+    "แล้ว": "already / and then",
+    "เพื่อน": "friend",
+    "มโน": "to imagine things / fantasise",
+    "ทั้ง": "both / all / entire",
+    "นั้น": "that (after a noun)",
+    "มึง": "you (rude)",
+    "ชักว่าว": "to wank (lit. fly a kite)",
+    "อยู่": "to be at / stay / live",
+    "เดียว": "single / alone / one",
+    "ล่ะ": "\"so?\" / \"and what about?\"",
+    "สิ": "emphatic / \"do it\"",
+    "อีก": "again / more / another",
+    "โม้": "to brag",
+    "พา": "to take (someone) / lead",
+    "สาว": "young woman / girl; young (of a woman)",
+    "ไป": "to go",
+    "เอากัน": "to fuck (lit. take each other)",
+    "ที่": "at",
+    "โรงแรม": "hotel",
+    "ก็": "then / also / well…",
+    "แซว": "to tease",
+    "กัน": "together / each other",
+    "กระดอ": "dick (crude)",
+    "กับ": "with / and",
+    "หอย": "pussy (lit. shellfish)",
+    "แม่": "mother / mum",
+    "มา": "to come",
+    "ได้ยิน": "to hear",
+    "งานเข้า": "in trouble now (lit. work arrives)"
+   }
+  },
+  {
+   "id": "rs-locker-room",
+   "group": "Medium",
+   "name": "Locker-Room Talk",
+   "description": "The over-forties football team brags.",
+   "lines": [
+    [
+     "หลัง|เตะ|บอล พวก|ผู้ชาย|วัย|สี่สิบ|กว่า|คุย|กัน|ใน|ห้อง|ล็อกเกอร์",
+     "After football, the over-forties team are talking in the locker room."
+    ],
+    [
+     "คน|หนึ่ง|บอก|ว่า นม|เมีย|ใหญ่",
+     "One says his wife's got big tits."
+    ],
+    [
+     "อีก|คน|โม้|ว่า ควย|ตัวเอง|ใหญ่",
+     "Another brags that his dick is big."
+    ],
+    [
+     "ทุกคน|หัวเราะ|ว่า จู๋|มากกว่า",
+     "Everyone laughs: \"More like a willy!\""
+    ],
+    [
+     "ไข่|ก็|เล็ก",
+     "\"And tiny balls.\""
+    ],
+    [
+     "เขา|โดน|ถีบ|ตูด|ออก|ไป",
+     "He gets kicked out, a foot up his arse."
+    ]
+   ],
+   "picks": {
+    "เพื่อน": "friend",
+    "ผู้ชาย": "man",
+    "คุย": "to chat / talk",
+    "กัน": "together / each other",
+    "ใน": "in / inside",
+    "ห้อง": "room",
+    "ล็อกเกอร์": "locker",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "บอก": "to tell / say",
+    "ว่า": "that (reporting) / to say",
+    "นม": "tits (lit. milk)",
+    "แฟน": "boyfriend / girlfriend / partner",
+    "ใหญ่": "big",
+    "อีก": "again / more / another",
+    "โม้": "to brag",
+    "ควย": "dick / cock",
+    "ตัวเอง": "oneself / you (cute, between couples)",
+    "ทุกคน": "everyone",
+    "หัวเราะ": "to laugh",
+    "จู๋": "willy (childish)",
+    "มากกว่า": "more than",
+    "ไข่": "balls (lit. eggs)",
+    "ก็": "then / also / well…",
+    "เล็ก": "small",
+    "เขา": "he / she / they",
+    "โดน": "to get (hit) — bad-news passive",
+    "ถีบ": "push kick / teep",
+    "ตูด": "arse / butt",
+    "ออก": "to go out / exit / leave",
+    "ไป": "to go"
+   }
+  },
+  {
+   "id": "rs-game-night-rage",
+   "group": "Easy",
+   "name": "Game Night Rage",
+   "description": "A grown man loses online, and his wife hears what he shouts.",
+   "lines": [
+    [
+     "เต้ย|อายุ|สามสิบ|ห้า เล่น|เกม|ออนไลน์|ทุก|คืน",
+     "Toey is thirty-five and plays online games every night."
+    ],
+    [
+     "คืน|นี้|แพ้|ไป|ห้า|ตา|ติด",
+     "Tonight he loses five games in a row."
+    ],
+    [
+     "คน|ใน|เกม|พิมพ์|มา|ว่า ไอ้ขี้แพ้",
+     "Someone in the game types, \"Loser!\""
+    ],
+    [
+     "เต้ย|โมโห|จน|ตะโกน|ใส่|จอ|ว่า ไอ้เหี้ย",
+     "Toey gets so angry he yells at the screen, \"You fucker!\""
+    ],
+    [
+     "เมีย|ได้ยิน|จาก|ใน|ครัว",
+     "His wife hears it from the kitchen."
+    ],
+    [
+     "เมีย: โต|แต่|ตัว|จริง_ๆ ไอ้เด็กเวร ไป|เรียน|คำ|นี้|มา|จาก|ไหน",
+     "Wife: \"All grown up, and still a damn kid. Where did you learn that word?\""
+    ],
+    [
+     "เต้ย: ก็|จาก|เธอ|ไง ตอน|เธอ|ดู|บอล",
+     "Toey: \"From you. When you watch football.\""
+    ],
+    [
+     "เมีย|เงียบ|ไป แล้ว|รีบ|กลับ|เข้า|ครัว",
+     "His wife goes quiet, and hurries back into the kitchen."
+    ]
+   ],
+   "picks": {
+    "เต้ย": "Toei (nickname)",
+    "อายุ": "age",
+    "สิบ": "10 — ten",
+    "ขวบ": "years old (young children)",
+    "เล่น": "to play",
+    "เกม": "game",
+    "ออนไลน์": "online",
+    "ทุก": "every",
+    "คืน": "night / to give back",
+    "นี้": "this (after a noun)",
+    "แพ้": "to lose / be defeated",
+    "ไป": "to go",
+    "ห้า": "5 — five",
+    "ตา": "eye / grandpa (mother's side) / turn",
+    "ติด": "to stick / be stuck / hooked",
+    "คน": "person / people",
+    "ใน": "in / inside",
+    "พิมพ์": "to type; to print",
+    "มา": "to come",
+    "ว่า": "that (reporting) / to say",
+    "ไอ้ขี้แพ้": "you loser",
+    "ไอ้": "(rude prefix for a man) you…",
+    "ขี้": "prone to (prefix for habits: lazy, stingy…)",
+    "โมโห": "furious / very angry",
+    "จน": "until / poor",
+    "ตะโกน": "to shout",
+    "ใส่": "to put in / wear / put on",
+    "จอ": "screen",
+    "ไอ้เหี้ย": "you fucker / you bastard",
+    "เหี้ย": "fuck! / shit! (lit. monitor lizard)",
+    "แม่": "mother / mum",
+    "ได้ยิน": "to hear",
+    "จาก": "from",
+    "ครัว": "kitchen",
+    "ไอ้เด็กเวร": "damn kid, you little brat",
+    "เด็ก": "child / kid",
+    "เวร": "damn! (lit. bad karma)",
+    "เรียน": "to study / learn",
+    "คำ": "word",
+    "ไหน": "where / which",
+    "พ่อ": "father / dad",
+    "ครับ": "polite particle (male)",
+    "ตอน": "when / during / part",
+    "ดู": "to look / to watch",
+    "บอล": "football (ball)",
+    "ที่": "at",
+    "นั่ง": "to sit",
+    "อยู่": "to be at / stay / live",
+    "บน": "on / on top of / above",
+    "โซฟา": "sofa",
+    "รีบ": "to hurry",
+    "ลุก": "to get up / rise",
+    "อาบน้ำ": "to shower / bathe",
+    "แต่": "nothing but, only"
+   }
+  },
+  {
+   "id": "rs-bullies",
+   "group": "Medium",
+   "name": "The Office Bullies",
+   "description": "A boss steps in.",
+   "lines": [
+    [
+     "ที่|ออฟฟิศ|มี|พนักงาน|สอง|คน|นิสัย|เกเร ชอบ|แกล้ง|เพื่อนร่วมงาน",
+     "Two troublemakers at the office like to pick on their colleagues."
+    ],
+    [
+     "เรียก|รุ่นน้อง|ผู้ชาย|ว่า ตุ๊ด",
+     "They call a junior colleague \"tút\"."
+    ],
+    [
+     "เรียก|เลขา|ว่า แรด",
+     "They call the secretary \"a slut\"."
+    ],
+    [
+     "หัวหน้า|ได้ยิน",
+     "The boss hears."
+    ],
+    [
+     "หัวหน้า|บอก|ว่า คำ|พวก|นี้|ทำร้าย|ความรู้สึก|คน|อื่น|นะ",
+     "The boss says, \"Words like these hurt people's feelings.\""
+    ],
+    [
+     "ทั้ง|สอง|คน|ต้อง|ขอโทษ|ต่อหน้า|ทุกคน",
+     "Both of them have to apologise in front of everyone."
+    ]
+   ],
+   "picks": {
+    "เด็ก": "child / kid",
+    "เกเร": "naughty / delinquent",
+    "แกล้ง": "to tease / bully / pretend",
+    "เพื่อน": "friend",
+    "ใน": "in / inside",
+    "ห้อง": "room",
+    "เรียก": "to call (a name / summon)",
+    "เขา": "he / she / they",
+    "ว่า": "that (reporting) / to say",
+    "ตุ๊ด": "fag (effeminate gay man)",
+    "ผู้หญิง": "woman",
+    "แรด": "slutty flirt (lit. rhino)",
+    "ครู": "teacher / coach",
+    "ได้ยิน": "to hear",
+    "บอก": "to tell / say",
+    "คำ": "word",
+    "พวก": "group / (plural marker)",
+    "นี้": "this (after a noun)",
+    "ทำร้าย": "to hurt / harm",
+    "ความรู้สึก": "feeling",
+    "คน": "person / people",
+    "อื่น": "other / else",
+    "นะ": "softener / \"you know?\"",
+    "ต้อง": "must / have to",
+    "ขอโทษ": "sorry / excuse me"
+   }
+  },
+  {
+   "id": "rs-words-never-say",
+   "group": "Medium",
+   "name": "Words You Never Say",
+   "description": "A Thai friend's warning.",
+   "lines": [
+    [
+     "เพื่อน|คน|ไทย|สอน|คำ|หยาบ|ให้",
+     "A Thai friend teaches me the rude words."
+    ],
+    [
+     "หี|และ กระดอ|หยาบคาย|มาก ส่วน จิ๋ม|เบา|กว่า แต่|ก็|ไม่|สุภาพ",
+     "\"Hǐi\" and \"grà-dɔɔ\" are very rude; \"jǐm\" is milder, but still not polite."
+    ],
+    [
+     "เย็ดแม่|และ อมควย|ห้าม|พูด|เด็ดขาด",
+     "Never, ever say \"motherfucker\" or \"suck my dick\"."
+    ],
+    [
+     "กะหรี่|และ อีตัว|เป็น|คำ|ดูถูก|ผู้หญิง",
+     "Words for \"whore\" like these are insults to women."
+    ],
+    [
+     "ไอ้ตุ๊ด|และ สายเหลือง|เป็น|คำ|ดูถูก|เกย์",
+     "Those words are insults to gay men."
+    ],
+    [
+     "ยุ่น เกาหี|และ หม่อง|เป็น|คำ|ดูถูก|คน|ต่างชาติ รู้|ไว้ แต่|อย่า|ใช้",
+     "And these are insults to foreigners. Know them, but never use them."
+    ]
+   ],
+   "picks": {
+    "เพื่อน": "friend",
+    "คน": "person / people",
+    "ไทย": "Thai",
+    "สอน": "to teach",
+    "คำ": "word",
+    "หยาบ": "rude / coarse",
+    "ให้": "for (someone)",
+    "หี": "cunt / pussy",
+    "และ": "and",
+    "กระดอ": "dick (crude)",
+    "หยาบคาย": "rude",
+    "มาก": "very / a lot",
+    "เด็ก": "child / kid",
+    "พูด": "to speak / say",
+    "ว่า": "that (reporting) / to say",
+    "จิ๋ม": "pussy (childish)",
+    "เย็ดแม่": "motherfucker",
+    "อมควย": "suck my dick",
+    "ห้าม": "to forbid / no (doing)",
+    "เด็ดขาด": "absolutely / at all costs",
+    "กะหรี่": "whore",
+    "อีตัว": "whore (contemptuous label)",
+    "เป็น": "to be (identity / role)",
+    "ดูถูก": "to insult / look down on",
+    "ผู้หญิง": "woman",
+    "ไอ้ตุ๊ด": "you fag",
+    "สายเหลือง": "gay man (crude, lit. yellow line)",
+    "เกย์": "gay",
+    "ยุ่น": "Jap (Japanese)",
+    "เกาหี": "Korean (derogatory)",
+    "หม่อง": "Burmese man (derogatory)",
+    "ต่างชาติ": "foreign",
+    "ต่าง": "different / various",
+    "ชาติ": "nation; life (birth)",
+    "รู้": "to know (information)",
+    "ไว้": "(keep / for later)",
+    "แต่": "but",
+    "อย่า": "don't",
+    "ใช้": "to use",
+    "เบา": "light (weight)"
+   }
+  },
+  {
+   "id": "rs-old-words-on-tv",
+   "group": "Medium",
+   "name": "Old Words on TV",
+   "description": "An old soap, a mother-in-law, and two words to know but never use.",
+   "lines": [
+    [
+     "แม่ยาย|ชอบ|ดู|ละคร|เก่า|ทาง|ยูทูบ",
+     "My mother-in-law loves watching old soaps on YouTube."
+    ],
+    [
+     "ใน|เรื่อง แม่สามี|ด่า|ลูกสะใภ้|ว่า นัง|แพศยา",
+     "In the story, the mother-in-law calls her daughter-in-law a harlot."
+    ],
+    [
+     "ผม|ถาม|ว่า แพศยา|แปล|ว่า|อะไร|ครับ|แม่",
+     "I ask, \"What does phêet-sà-yaa mean, Mum?\""
+    ],
+    [
+     "แม่ยาย|อธิบาย|ว่า|เป็น|คำ|ด่า|ผู้หญิง|แบบ|โบราณ แรง|มาก",
+     "She explains it's an old-fashioned insult for women, and a very strong one."
+    ],
+    [
+     "อีก|ฉาก|มี|คน|ตะโกน|ว่า อี|หยำฉ่า",
+     "In another scene someone screams, \"You hooker!\""
+    ],
+    [
+     "แม่ยาย|บอก|ว่า หยำฉ่า|ก็|เป็น|คำ|เก่า เมื่อ|ก่อน|หมายถึง|ผู้หญิง|ขายตัว",
+     "She says yǎm-chàa is an old word too: it meant a prostitute."
+    ],
+    [
+     "แม่ยาย: รู้|ไว้|ได้ แต่|ห้าม|เอา|ไป|พูด|นะ|ลูก",
+     "\"It's fine to know them, but don't you dare say them, dear.\""
+    ]
+   ],
+   "picks": {
+    "ย่า": "grandmother (paternal)",
+    "ชอบ": "to like",
+    "ดู": "to look / to watch",
+    "ละคร": "TV drama / play",
+    "เก่า": "old (things)",
+    "ทาง": "way / path / direction",
+    "ยูทูบ": "YouTube",
+    "ใน": "in / inside",
+    "เรื่อง": "story / matter / about",
+    "แม่สามี": "mother-in-law (husband's mother)",
+    "ด่า": "to scold harshly, swear at",
+    "ลูกสะใภ้": "daughter-in-law",
+    "ว่า": "that (reporting) / to say",
+    "นัง": "(contemptuous prefix for a woman)",
+    "แพศยา": "harlot (literary)",
+    "หลาน": "nephew / niece / grandchild",
+    "ถาม": "to ask",
+    "แปล": "to translate",
+    "อะไร": "what",
+    "คะ": "polite particle (female, question)",
+    "อธิบาย": "to explain",
+    "เป็น": "to be (identity / role)",
+    "คำ": "word",
+    "ผู้หญิง": "woman",
+    "แบบ": "kind / style / like…",
+    "โบราณ": "ancient",
+    "แรง": "strong / force",
+    "มาก": "very / a lot",
+    "อีก": "again / more / another",
+    "ฉาก": "scene",
+    "มี": "to have / there is",
+    "คน": "person / people",
+    "ตะโกน": "to shout",
+    "อี": "(rude prefix for a woman)",
+    "หยำฉ่า": "hooker / brothel",
+    "บอก": "to tell / say",
+    "ก็": "then / also / well…",
+    "เมื่อก่อน": "in the past / formerly",
+    "เมื่อ": "when / at the time (past or future)",
+    "ก่อน": "before / first",
+    "หมายถึง": "to mean / refer to",
+    "ขายตัว": "to sell sex (lit. sell oneself)",
+    "รู้": "to know (information)",
+    "ไว้": "(keep / for later)",
+    "ได้": "can / get / did",
+    "แต่": "but",
+    "ห้าม": "to forbid / no (doing)",
+    "เอา": "to take / want (a thing)",
+    "ไป": "to go",
+    "พูด": "to speak / say",
+    "นะ": "softener / \"you know?\"",
+    "ลูก": "child / kid (one's own)"
+   }
+  },
+  {
+   "id": "rs-dinner-table-secrets",
+   "group": "Medium",
+   "name": "Dinner Table Secrets",
+   "description": "Two grown-up siblings, a secret each, and a mother who isn't surprised.",
+   "lines": [
+    [
+     "ตอน|กิน|ข้าว|เย็น นก|เล่า|ให้|แม่|ฟัง|ว่า ตั้ม|มี|แฟน|แล้ว",
+     "Over dinner, Nok tells Mum that Tum has a girlfriend."
+    ],
+    [
+     "ตั้ม: พี่|นี่|ปากไม่มีหูรูด|จริง_ๆ",
+     "Tum: \"You've got no filter at all.\""
+    ],
+    [
+     "แม่: ก็|ดี|สิ อายุ|สามสิบ|แล้ว แฟน|ชื่อ|อะไร|ล่ะ|ลูก",
+     "Mum: \"Good. You're thirty. What's her name, love?\""
+    ],
+    [
+     "นก: ชื่อ|แป้ง|ค่ะ ทำงาน|ที่|เดียว|กับ|หนู",
+     "Nok: \"Paeng. She works at the same place as me.\""
+    ],
+    [
+     "ตั้ม: อย่าเสือก|ได้|ไหม",
+     "Tum: \"Can you mind your own damn business?\""
+    ],
+    [
+     "นก: แป้ง|เป็น|เพื่อน|กู ก็|ต้อง|เป็น|เรื่อง|ของ|กู|สิ",
+     "Nok: \"Paeng's my friend, so it is my business.\""
+    ],
+    [
+     "ตั้ม: ไม่ใช่กงการอะไรของมึง",
+     "Tum: \"It's none of your damn business.\""
+    ],
+    [
+     "ตั้ม: แม่ เมื่อวาน|พี่|นก|ก็|แอบ|ไป|ดู|หนัง|กับ|ผู้ชาย|นะ",
+     "Tum: \"Mum, yesterday Nok sneaked off to the cinema with a man, by the way.\""
+    ],
+    [
+     "นก: ไอ้|ตั้ม มึง|นี่|สันดานเสีย|จริง_ๆ",
+     "Nok: \"Tum, you're rotten to the core.\""
+    ],
+    [
+     "แม่: สอง|คน|นี้ พูด|กัน|ดี_ๆ|หน่อย",
+     "Mum: \"You two, talk nicely.\""
+    ],
+    [
+     "แม่|ยิ้ม|แล้ว|บอก|ว่า|รู้|แล้ว|ทั้ง|สอง|เรื่อง",
+     "Mum smiles and says she already knew about both."
+    ]
+   ],
+   "picks": {
+    "ตอน": "when / during / part",
+    "กิน": "to eat",
+    "ข้าว": "rice",
+    "เย็น": "evening (4–6 pm) / cool",
+    "นก": "Nok (nickname; lit. bird)",
+    "เล่า": "to tell (a story)",
+    "ให้": "to give / let / for",
+    "แม่": "mother / mum",
+    "ฟัง": "to listen",
+    "ว่า": "that (reporting) / to say",
+    "ตั้ม": "Tum (nickname)",
+    "มี": "to have / there is",
+    "แฟน": "boyfriend / girlfriend / partner",
+    "แล้ว": "already / and then",
+    "พี่": "older sibling; you, I (to or from someone older)",
+    "นี่": "this (here) / hey, look",
+    "ปากไม่มีหูรูด": "a blabbermouth, no filter",
+    "ปาก": "mouth",
+    "ไม่": "not / no",
+    "หูรูด": "drawstring; sphincter",
+    "จริง ๆ": "really / truly",
+    "ชื่อ": "name / to be called",
+    "อะไร": "what",
+    "ลูก": "child / kid (one's own)",
+    "แป้ง": "Paeng (nickname; lit. powder)",
+    "ค่ะ": "polite particle (female, statement)",
+    "อยู่": "to be at / stay / live",
+    "ห้อง": "room",
+    "เดียว": "single / alone / one",
+    "กับ": "with / and",
+    "หนู": "I / me (girl or young woman, to elders)",
+    "อย่าเสือก": "mind your own damn business",
+    "อย่า": "don't",
+    "เสือก": "to butt in (rude)",
+    "ได้": "can / get / did",
+    "ไหม": "yes/no question particle",
+    "เป็น": "to be (identity / role)",
+    "เพื่อน": "friend",
+    "กู": "I / me (rude)",
+    "ก็": "then / also / well…",
+    "ต้อง": "must / have to",
+    "เรื่อง": "story / matter / about",
+    "ของ": "of / belonging to",
+    "สิ": "emphatic / \"do it\"",
+    "ไม่ใช่กงการอะไรของมึง": "none of your damn business",
+    "ใช่": "yes / that's right",
+    "กงการ": "business, concern",
+    "มึง": "you (rude)",
+    "เมื่อวาน": "yesterday",
+    "แอบ": "to sneak / secretly",
+    "ไป": "to go",
+    "ดู": "to look / to watch",
+    "หนัง": "movie / film",
+    "ผู้ชาย": "man",
+    "นะ": "softener / \"you know?\"",
+    "ไอ้": "(rude prefix for a man) you…",
+    "สันดานเสีย": "rotten to the core",
+    "สันดาน": "(bad) nature, innate character",
+    "เสีย": "broken / spoiled / to lose",
+    "สอง": "2 — two",
+    "คน": "person / people",
+    "นี้": "this (after a noun)",
+    "พูด": "to speak / say",
+    "กัน": "together / each other",
+    "ดี ๆ": "properly / nicely",
+    "หน่อย": "a little / please (softener for requests)",
+    "ยิ้ม": "to smile",
+    "บอก": "to tell / say",
+    "รู้": "to know (information)",
+    "ทั้ง": "both / all / entire",
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-drunk-uncle",
+   "group": "Medium",
+   "name": "The Drunk Uncle",
+   "description": "Broken glasses and dirty stories.",
+   "lines": [
+    [
+     "ลุง|เมา|ตะโกน|ว่า ชิบหาย",
+     "Drunk Uncle shouts, \"Shit!\""
+    ],
+    [
+     "เวร ทำ|แก้ว|แตก",
+     "Damn, he broke a glass."
+    ],
+    [
+     "ลุง|ด่า|เพื่อน|ว่า บัวใต้น้ำ",
+     "He calls his friend thick."
+    ],
+    [
+     "ลุง|เล่า|เรื่อง|โป๊|ทั้ง|คืน",
+     "He tells dirty stories all night."
+    ],
+    [
+     "ป้า|ด่า|ว่า|ลุง|ร่าน แล้ว|บ่น|ว่า บัดซบ|จริง_ๆ",
+     "Auntie calls him a sex maniac, then mutters, \"Goddamn, honestly.\""
+    ],
+    [
+     "ลุง|เป็น|ไพร่|ไม่|มี|มารยาท",
+     "He's a peasant with no manners."
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (older than your parent)",
+    "เมา": "drunk",
+    "ตะโกน": "to shout",
+    "ว่า": "that (reporting) / to say",
+    "ชิบหาย": "shit! (as spoken)",
+    "เวร": "damn! (lit. bad karma)",
+    "ทำ": "to do / to make",
+    "แก้ว": "glass (the material)",
+    "แตก": "to break / smash",
+    "ด่า": "to scold harshly, swear at",
+    "หลาน": "nephew / niece / grandchild",
+    "บัวใต้น้ำ": "dim / thick (lit. lotus under water)",
+    "เล่า": "to tell (a story)",
+    "เรื่อง": "story / matter / about",
+    "โป๊": "nude / porn-ish",
+    "ทั้ง": "both / all / entire",
+    "คืน": "night / to give back",
+    "ป้า": "aunt (older than your parent)",
+    "ร่าน": "sex-crazed / slutty",
+    "แล้ว": "already / and then",
+    "บ่น": "to complain, nag",
+    "บัดซบ": "damned / goddamn",
+    "จริง ๆ": "really / truly",
+    "เป็น": "to be (identity / role)",
+    "ไพร่": "peasant / commoner",
+    "ไม่": "not / no",
+    "มี": "to have / there is",
+    "มารยาท": "manners"
+   }
+  },
+  {
+   "id": "rs-bus-old-man",
+   "group": "Medium",
+   "name": "The Old Man on the Bus",
+   "description": "A dirty old man, a loud university student, and an auntie who stands up.",
+   "lines": [
+    [
+     "บน|รถเมล์ ตา|แก่|คน|หนึ่ง|แอบ|จับ|ก้น|นักศึกษา|สาว",
+     "On the bus, an old man sneaks a grope of a university student's bottom."
+    ],
+    [
+     "เธอ|หัน|ไป|พูดเสียงดัง|ว่า เฒ่าหัวงู ถอย|ไป",
+     "She turns and says loudly, \"Dirty old man! Back off!\""
+    ],
+    [
+     "ป้า|ที่|นั่ง|ข้าง_ๆ ลุก|ขึ้น|มา|ช่วย|ด่า|ว่า ไอ้แก่ แก่|ขนาดนี้|แล้ว|ยังไม่|อาย|อีก",
+     "The auntie sitting nearby stands up to back her: \"You old fart, at your age, and no shame?\""
+    ],
+    [
+     "ตา|แก่|หัน|ไป|ด่า|กลับ|ว่า อีแก่ ยุ่ง|อะไร|ด้วย",
+     "The old man snaps back, \"Mind your own business, old hag.\""
+    ],
+    [
+     "คน|ทั้ง|รถ|หัน|มา|มอง ตา|แก่|เลย|รีบ|ลง|ป้าย|หน้า",
+     "The whole bus turns to look, so the old man hurries off at the next stop."
+    ],
+    [
+     "นักศึกษา|ขอบคุณ|ป้า ป้า|บอก|ว่า ผู้หญิง|ต้อง|ช่วย|กัน|จ้ะ",
+     "The student thanks the auntie, who says, \"We women have to look out for each other, dear.\""
+    ]
+   ],
+   "picks": {
+    "บน": "on / on top of / above",
+    "รถเมล์": "bus (city)",
+    "ตา": "grandpa (any old man)",
+    "แก่": "old (people)",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "แอบ": "to sneak / secretly",
+    "จับ": "to catch / hold / arrest",
+    "ก้น": "bottom / buttocks",
+    "นักศึกษา": "university student",
+    "สาว": "young woman / girl; young (of a woman)",
+    "เธอ": "you (intimate) / she",
+    "หัน": "to turn (to face)",
+    "ไป": "to go",
+    "พูดเสียงดัง": "to talk loudly",
+    "พูด": "to speak / say",
+    "เสียง": "sound / voice",
+    "ดัง": "loud / to ring (a phone)",
+    "ว่า": "that (reporting) / to say",
+    "เฒ่าหัวงู": "dirty old man (lit. snake-headed old man)",
+    "ถอย": "to back up, retreat",
+    "ป้า": "auntie (any older woman)",
+    "ที่": "that / which / at / place",
+    "นั่ง": "to sit",
+    "ข้าง ๆ": "next to / beside",
+    "ลุก": "to get up / rise",
+    "ขึ้น": "to go up / get on",
+    "มา": "to come",
+    "ช่วย": "to help / please (do)",
+    "ด่า": "to scold harshly, swear at",
+    "ไอ้แก่": "old fart (to a man)",
+    "แล้ว": "already / and then",
+    "ยังไม่": "not yet",
+    "ยัง": "still / yet / not yet",
+    "ไม่": "not / no",
+    "อาย": "shy / embarrassed",
+    "อีก": "again / more / another",
+    "กลับ": "to return / go back",
+    "อีแก่": "old hag",
+    "ยุ่ง": "busy / to meddle",
+    "อะไร": "what",
+    "ด้วย": "too / also / with / please",
+    "ทั้ง": "both / all / entire",
+    "รถ": "car / vehicle",
+    "มอง": "to look at / gaze",
+    "เลย": "so / therefore (casual)",
+    "รีบ": "to hurry",
+    "ลง": "to go down / get off",
+    "ป้าย": "sign / label",
+    "หน้า": "face / front / next",
+    "ขอบคุณ": "thank you",
+    "บอก": "to tell / say",
+    "ผู้หญิง": "woman",
+    "ต้อง": "must / have to",
+    "กัน": "together / each other",
+    "จ้ะ": "casual yes / soft polite (to someone younger or close)",
+    "ขนาดนี้": "this much, to this extent"
+   }
+  },
+  {
+   "id": "rs-street-gang",
+   "group": "Medium",
+   "name": "The Street Gang",
+   "description": "Big bosses, brawls and one-on-ones.",
+   "lines": [
+    [
+     "ใน|ซอย|มี|ก๊วน|นักเลง อายุ|สามสิบ|กว่า|กัน|ทั้งนั้น",
+     "There's a crew of thugs in the lane, all in their thirties."
+    ],
+    [
+     "พี่ใหญ่|สั่ง|ยกพวก|ไป|ตีกัน|กับ|อีก|ก๊วน",
+     "The big boss orders them to go and fight another crew."
+    ],
+    [
+     "ลูกน้อง|คน|หนึ่ง|เดินยา",
+     "One of the henchmen runs drugs."
+    ],
+    [
+     "อีก|คน|เป็น|ขี้ยา|สูบ|ปุ๊น|ทุก|วัน",
+     "Another is a junkie who smokes joints every day."
+    ],
+    [
+     "ก่อน|ตีกัน|มี|คน|ท้า|ใส่เดี่ยว",
+     "Before the brawl, someone challenges a one-on-one."
+    ],
+    [
+     "แต่|อีก|ฝ่าย|วางมวย|ก่อน",
+     "But the other side throws the first punch."
+    ]
+   ],
+   "picks": {
+    "ใน": "in / inside",
+    "ซอย": "side street / lane",
+    "มี": "to have / there is",
+    "ก๊วน": "crew / gang",
+    "เด็กแว้น": "teenage street racer (lit. vroom kid)",
+    "พี่ใหญ่": "the big boss (lit. big brother)",
+    "สั่ง": "to order",
+    "ยกพวก": "to bring a gang (for a fight)",
+    "ไป": "to go",
+    "ตีกัน": "to fight / brawl",
+    "กับ": "with / and",
+    "อีก": "again / more / another",
+    "เด็ก": "child / kid",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "เป็น": "to be (identity / role)",
+    "เด็กเดินยา": "drug runner (kid)",
+    "เดินยา": "to run drugs",
+    "ขี้ยา": "junkie",
+    "สูบ": "to smoke",
+    "ปุ๊น": "joint (weed)",
+    "ทุก": "every",
+    "วัน": "day",
+    "ก่อน": "before / first",
+    "ท้า": "to challenge / dare",
+    "ใส่เดี่ยว": "to go one-on-one",
+    "แต่": "but",
+    "ฝ่าย": "side / party / department",
+    "วางมวย": "to start a brawl",
+    "ลูกน้อง": "henchman / underling"
+   }
+  },
+  {
+   "id": "rs-dealers-son",
+   "group": "Medium",
+   "name": "The Dealer's Son",
+   "description": "From ecstasy to a second chance.",
+   "lines": [
+    [
+     "ลูกชาย|อายุ|ยี่สิบห้า เสพ|ยาอี|ทุก|คืน",
+     "His son is twenty-five, and takes ecstasy every night."
+    ],
+    [
+     "เมื่อ|ก่อน|เป็น|แค่|เด็กแว้น ตอน|นี้|เข้า|ก๊วน|นักเลง",
+     "He used to be just a teenage street racer; now he's in with a crew of thugs."
+    ],
+    [
+     "พี่ใหญ่|ใน|ก๊วน|เป็น|ลูกน้อง|เจ้าพ่อ แล้ว|ดึง|เขา|ไป|เป็น|เด็กเดินยา",
+     "The crew's big boss works for a godfather, and pulls him in as a drug runner."
+    ],
+    [
+     "พ่อ|ติดหนี้|เงินกู้นอกระบบ ดอกเบี้ยโหด|มาก",
+     "His father owes money to loan sharks, at brutal interest."
+    ],
+    [
+     "ลูกชาย|โดน|จับ ส่วน|พ่อ|ติดคุก|อยู่|ก่อน|แล้ว",
+     "The son gets arrested. His father is already in jail."
+    ],
+    [
+     "เขา|ตัดสินใจ|เลิก|ยา|ให้|ได้",
+     "He makes up his mind to get off drugs."
+    ],
+    [
+     "สอง|ปี|ต่อ|มา เขา|เลิก|ยา|ได้|แล้ว|ก็|ได้|งาน|ที่|อู่|ซ่อม|รถ",
+     "Two years later he's clean, and has a job at a garage."
+    ],
+    [
+     "ทุก|วันเสาร์|เขา|ไป|สอน|เด็ก_ๆ|ใน|สถานพินิจ|ซ่อม|รถ",
+     "Every Saturday he goes to a juvenile detention centre to teach the kids there to fix cars."
+    ]
+   ],
+   "picks": {
+    "ลูกชาย": "son",
+    "เสพ": "to use (drugs)",
+    "ยาอี": "ecstasy",
+    "ทุก": "every",
+    "คืน": "night / to give back",
+    "เข้า": "to enter / go in",
+    "ก๊วน": "crew / gang",
+    "เด็กแว้น": "teenage street racer (lit. vroom kid)",
+    "พี่ใหญ่": "the big boss (lit. big brother)",
+    "ใน": "in / inside",
+    "เป็น": "to be (identity / role)",
+    "ลูกน้อง": "henchman / underling",
+    "เจ้าพ่อ": "godfather (crime boss)",
+    "แล้ว": "already / and then",
+    "ดึง": "to pull, stretch",
+    "เขา": "he / she / they",
+    "ไป": "to go",
+    "เด็กเดินยา": "drug runner (kid)",
+    "เด็ก": "child / kid",
+    "เดินยา": "to run drugs",
+    "พ่อ": "father / dad",
+    "ติดหนี้": "to owe money, be in debt",
+    "เงินกู้นอกระบบ": "illegal loan / loan sharking (lit. outside the system)",
+    "เงินกู้": "loan",
+    "นอกระบบ": "outside the system, informal",
+    "ดอกเบี้ยโหด": "brutal interest (loan-shark rates)",
+    "ดอกเบี้ย": "interest (on money)",
+    "โหด": "brutal, cruel",
+    "มาก": "very / a lot",
+    "โดน": "to get (hit) — bad-news passive",
+    "จับ": "to catch / hold / arrest",
+    "ส่ง": "to send",
+    "สถานพินิจ": "juvenile detention centre",
+    "ส่วน": "part / as for",
+    "ติดคุก": "to be in jail",
+    "อยู่": "to be at / stay / live",
+    "ก่อน": "before / first"
+   }
+  },
+  {
+   "id": "rs-tea-money",
+   "group": "Easy",
+   "name": "Tea Money",
+   "description": "A speeding driver, and an officer who won't take it.",
+   "lines": [
+    [
+     "ขับ|รถ|เร็ว|เลย|โดน|ตำรวจ|เรียก|จอด",
+     "I'm driving fast, so a policeman pulls me over."
+    ],
+    [
+     "ฉัน|ถาม|ว่า ต้อง|จ่าย|ค่าน้ำร้อนน้ำชา|ไหม|คะ",
+     "I ask, \"Do I have to pay 'tea money'?\""
+    ],
+    [
+     "ตำรวจ|ยิ้ม|แล้ว|บอก|ว่า ไม่|ต้อง|ครับ นั่น|คือ|สินบน",
+     "The officer smiles and says, \"No need. That's a bribe.\""
+    ],
+    [
+     "ตำรวจ: โรงพัก|เรา|ไม่|มี|คอร์รัปชัน|ครับ",
+     "Officer: \"There's no corruption at our station.\""
+    ],
+    [
+     "ตำรวจ: วัน|นี้|แค่|เตือน ขับ|รถ|ดี_ๆ|นะ|ครับ",
+     "Officer: \"Just a warning today. Drive safely, OK?\""
+    ],
+    [
+     "ฉัน|ไหว้|ขอบคุณ แล้ว|ขับ|ช้า_ๆ|กลับ|บ้าน",
+     "I wai to thank him, and drive home slowly."
+    ]
+   ],
+   "picks": {
+    "ขับ": "to drive",
+    "รถ": "car / vehicle",
+    "เร็ว": "fast / quick",
+    "เลย": "so / therefore (casual)",
+    "โดน": "to get (hit) — bad-news passive",
+    "ตำรวจ": "police / police officer",
+    "เรียก": "to call (a name / summon)",
+    "จอด": "to stop / park",
+    "ขอ": "to ask for / may I",
+    "ค่าน้ำร้อนน้ำชา": "tea money (small bribe)",
+    "ค่า": "cost / fee / value",
+    "น้ำร้อน": "hot water",
+    "น้ำชา": "tea",
+    "นี่": "this (here) / hey, look",
+    "คือ": "is / namely / I mean",
+    "สินบน": "bribe",
+    "ถ้า": "if",
+    "ไม่": "not / no",
+    "จ่าย": "to pay",
+    "ก็": "then / also / well…",
+    "ต้อง": "must / have to",
+    "ไป": "to go",
+    "โรงพัก": "police station (everyday)",
+    "คน": "person / people",
+    "ไทย": "Thai",
+    "เบื่อ": "bored / sick of",
+    "คอร์รัปชัน": "corruption"
+   }
+  },
+  {
+   "id": "rs-speeding-ticket",
+   "group": "Easy",
+   "name": "The Speeding Ticket",
+   "description": "A fine, a tow truck and a very slow drive home.",
+   "lines": [
+    [
+     "ฉัน|ขับรถเร็วเกินกำหนด",
+     "I'm speeding."
+    ],
+    [
+     "ตำรวจจราจร|เรียก|ให้|จอด|แล้ว|ออก|ใบสั่ง",
+     "A traffic officer pulls me over and writes me a ticket."
+    ],
+    [
+     "รถ|อีก|คัน|จอด|ไม่|ถูกกฎหมาย เลย|โดน|ยกรถ",
+     "Another car is parked illegally, so it gets towed."
+    ],
+    [
+     "ฉัน|ไป|จ่ายค่าปรับ|ที่|โรงพัก ห้า|นาที|ก็|เสร็จ",
+     "I go and pay the fine at the station. It's done in five minutes."
+    ],
+    [
+     "ป้าย|ที่|โรงพัก|เขียน|ว่า ที่|นี่|ไม่|รับ|ค่าน้ำร้อนน้ำชา|และ|เงินใต้โต๊ะ",
+     "A sign there says: \"No tea money, and nothing under the table.\""
+    ],
+    [
+     "ขา|กลับ ฉัน|ขับ|ช้า|จน|เต่า|ยัง|แซง|ได้",
+     "On the way back I drive so slowly a tortoise could overtake me."
+    ]
+   ],
+   "picks": {
+    "ฉัน": "I / me (female, informal)",
+    "ขับรถเร็วเกินกำหนด": "speeding",
+    "ขับ": "to drive",
+    "รถ": "car / vehicle",
+    "เร็ว": "fast / quick",
+    "เกิน": "over / exceeding / too much",
+    "กำหนด": "to set / fix (a time, a rule)",
+    "ตำรวจจราจร": "traffic police",
+    "ตำรวจ": "police / police officer",
+    "จราจร": "traffic",
+    "เรียก": "to call (a name / summon)",
+    "ให้": "to give / let / for",
+    "จอด": "to stop / park",
+    "แล้ว": "already / and then",
+    "ออก": "to go out / exit / leave",
+    "ใบสั่ง": "traffic ticket",
+    "อีก": "again / more / another",
+    "คัน": "(classifier) cars, vehicles, umbrellas, spoons",
+    "โดน": "to get (hit) — bad-news passive",
+    "ยกรถ": "to tow a car",
+    "ยก": "to lift / raise / carry",
+    "ไป": "to go",
+    "จ่ายค่าปรับ": "to pay the fine",
+    "จ่าย": "to pay",
+    "ค่าปรับ": "fine (penalty)",
+    "ที่": "at",
+    "โรงพัก": "police station (everyday)",
+    "บาง": "some",
+    "คน": "person / people",
+    "ค่าน้ำร้อนน้ำชา": "tea money (small bribe)",
+    "ค่า": "cost / fee / value",
+    "น้ำร้อน": "hot water",
+    "น้ำชา": "tea",
+    "หรือ": "or / (question tag)",
+    "เงินใต้โต๊ะ": "under-the-table money",
+    "ผิดกฎหมาย": "illegal",
+    "ผิด": "wrong",
+    "กฎหมาย": "law",
+    "ถึง": "to / until / reaching",
+    "จะ": "will / going to",
+    "ถูกกฎหมาย": "legal",
+    "ถูก": "cheap / correct",
+    "แบบนั้น": "like that, that kind",
+    "เลย": "so / therefore (casual)"
+   }
+  },
+  {
+   "id": "rs-nabbed-again",
+   "group": "Medium",
+   "name": "Nabbed Again",
+   "description": "The masked robber, round two.",
+   "lines": [
+    [
+     "เมื่อคืนนี้|มี|คน|ตะโกน|ว่า เขาหนีไปทางนั้น",
+     "Last night someone shouted, \"He ran off that way!\""
+    ],
+    [
+     "ตำรวจ|ซิว|ไอ้โม่ง|พร้อม|รวบ|อีก|สอง|คน",
+     "The police nabbed the masked robber and rounded up two more."
+    ],
+    [
+     "พวก|มัน|ฆ่าแกง|เจ้าของ|ร้าน",
+     "They bumped off a shop owner."
+    ],
+    [
+     "ไอ้โม่ง|ติด|การพนัน|และ|หวยใต้ดิน",
+     "The robber is hooked on gambling and the underground lottery."
+    ],
+    [
+     "หลัง|ถูก|จับกุม|และ|ควบคุมตัว มัน|ก็|รับสารภาพ",
+     "After he's arrested and detained, he confesses."
+    ],
+    [
+     "มัน|เสนอ|เงิน|ให้ แต่|ตำรวจ|ที่|นี่|ไม่|รับสินบน",
+     "He offers them money, but the police here don't take bribes."
+    ],
+    [
+     "ไอ้โม่ง|ต้อง|กลับ|เข้าคุก|ไป|อยู่|กับ|นักโทษ|คน|อื่น|อีก|รอบ",
+     "The masked robber has to go back to jail with the other prisoners."
+    ]
+   ],
+   "picks": {
+    "เมื่อคืนนี้": "last night",
+    "มี": "to have / there is",
+    "คน": "person / people",
+    "ตะโกน": "to shout",
+    "ว่า": "that (reporting) / to say",
+    "เขาหนีไปทางนั้น": "he ran off that way",
+    "เขา": "he / she / they",
+    "หนี": "to flee / run away",
+    "ไป": "to go",
+    "ทาง": "way / path / direction",
+    "นั้น": "that (after a noun)",
+    "ตำรวจ": "police / police officer",
+    "ซิว": "to nab / arrest",
+    "ไอ้โม่ง": "masked robber (lit. hood guy)",
+    "พร้อม": "ready / together with",
+    "รวบ": "to round up / bust",
+    "อีก": "again / more / another",
+    "สอง": "2 — two",
+    "พวก": "group / (plural marker)",
+    "มัน": "it / (rude) he, she",
+    "ฆ่าแกง": "to bump off",
+    "เจ้าของ": "owner",
+    "ร้าน": "shop / store",
+    "ติด": "to stick / be stuck / hooked",
+    "การพนัน": "gambling",
+    "และ": "and",
+    "หวยใต้ดิน": "underground lottery",
+    "หวย": "lottery",
+    "ใต้ดิน": "underground",
+    "หลัง": "after",
+    "ถูก": "correct / cheap / (passive) get …ed",
+    "จับกุม": "to arrest (formal)",
+    "ควบคุมตัว": "to detain",
+    "ก็": "then / also / well…",
+    "รับสารภาพ": "to confess",
+    "รับ": "to receive / pick up / accept",
+    "สารภาพ": "confession; to own up",
+    "แต่": "but",
+    "บาง": "some",
+    "รับสินบน": "to take a bribe",
+    "สินบน": "bribe",
+    "ทุจริต": "corruption / dishonesty (formal)",
+    "ต้อง": "must / have to",
+    "กลับ": "to return / go back",
+    "เข้าคุก": "to go to jail",
+    "อยู่": "to be at / stay / live",
+    "กับ": "with / and",
+    "นักโทษ": "prisoner / convict",
+    "อื่น": "other / else",
+    "รอบ": "round / around"
+   }
+  },
+  {
+   "id": "rs-construction-scandal",
+   "group": "Medium",
+   "name": "The Construction Scandal",
+   "description": "Collusion, bribes, and an auditor who isn't afraid.",
+   "lines": [
+    [
+     "หลาย|บริษัท|ฮั้ว|ประมูล|กัน",
+     "Several companies rig the bidding together."
+    ],
+    [
+     "นักการเมือง|คน|หนึ่ง|รับสินบน|เป็น|เงินใต้โต๊ะ|หลาย|ล้าน",
+     "One politician takes bribes: millions under the table."
+    ],
+    [
+     "ลูกชาย|เขา|เป็น|เด็กเส้น|เลย|ได้|งาน|ราชการ",
+     "His son is well connected, so he lands a civil-service job."
+    ],
+    [
+     "เขา|มี|ตั๋วช้าง เลย|คิด|ว่า|ยังไง|ก็|ล้มคดี|ได้",
+     "He has a powerful patron, so he thinks he can get any case dropped."
+    ],
+    [
+     "แต่|ผู้สอบบัญชี|คน|หนึ่ง|ไม่|กลัว แล้ว|เอา|หลักฐาน|ไป|ให้|ตำรวจ เรื่อง|เลย|ถึง|ศาล",
+     "But one auditor isn't afraid, and takes the evidence to the police. The case goes to court."
+    ],
+    [
+     "ระบบอุปถัมภ์|กับ|พวกพ้อง|ช่วย|เขา|ไม่|ได้ สุดท้าย|เขา|ก็|ติดคุก|เพราะ|ทุจริต",
+     "The patronage system and his cronies can't save him. In the end he goes to jail for corruption."
+    ],
+    [
+     "ชาวบ้าน|บอก|ว่า หมด|ยุค|โกงกิน|แล้ว",
+     "People say the days of graft are over."
+    ]
+   ],
+   "picks": {
+    "หลาย": "many / several",
+    "บริษัท": "company",
+    "ฮั้ว": "collusion / bid-rigging",
+    "ประมูล": "to bid / auction / tender",
+    "กัน": "together / each other",
+    "นักการเมือง": "politician",
+    "รับสินบน": "to take a bribe",
+    "รับ": "to receive / pick up / accept",
+    "สินบน": "bribe",
+    "เป็น": "to be (identity / role)",
+    "เงินใต้โต๊ะ": "under-the-table money",
+    "ล้าน": "1,000,000 — million",
+    "ลูกชาย": "son",
+    "เขา": "he / she / they",
+    "เด็กเส้น": "someone hired through connections",
+    "เลย": "so / therefore (casual)",
+    "ได้": "can / get / did",
+    "งาน": "work / job / event",
+    "ราชการ": "government service / civil service",
+    "มี": "to have / there is",
+    "ตั๋วช้าง": "a powerful patron's note (lit. elephant ticket)",
+    "ล้มคดี": "to get a case dropped (lit. topple the case)",
+    "ล้ม": "to topple / take down (a rival)",
+    "คดี": "(legal) case",
+    "นี่": "this (here) / hey, look",
+    "คือ": "is / namely / I mean",
+    "ระบบอุปถัมภ์": "patronage system",
+    "ระบบ": "system",
+    "อุปถัมภ์": "patronage; to sponsor",
+    "และ": "and",
+    "พวกพ้อง": "cronies",
+    "ทุจริต": "corruption / dishonesty (formal)",
+    "แบบ": "kind / style / like…",
+    "นี้": "this (after a noun)",
+    "เรียก": "to call (a name / summon)",
+    "ว่า": "that (reporting) / to say",
+    "โกงกิน": "graft (lit. cheat and eat)"
+   }
+  },
+  {
+   "id": "rs-the-forger",
+   "group": "Medium",
+   "name": "The Forger",
+   "description": "Fake papers, bounced cheques, and an official who says no.",
+   "lines": [
+    [
+     "ชาย|คน|หนึ่ง|ปลอมแปลง|เอกสาร|และ|หลอก|คน|เยอะ",
+     "A man forges documents and deceives lots of people."
+    ],
+    [
+     "ใช้|แบงก์ปลอม|และ|ขาย|ของปลอม",
+     "He uses fake banknotes and sells counterfeits."
+    ],
+    [
+     "จ่าย|เช็คเด้ง แล้ว|ยัง|ปั่นหุ้น|อีก",
+     "He writes bounced cheques, and manipulates shares too."
+    ],
+    [
+     "เขา|ชอบ|บอก|คน|อื่น|ว่า|มี|เส้นสาย|ใน|ราชการ",
+     "He likes to tell people he has connections in the civil service."
+    ],
+    [
+     "วัน|หนึ่ง|เขา|พยายาม|ติดสินบน|เจ้าหน้าที่ บอก|ว่า|จะ|จ่าย|ส่วย|ให้|ทุก|เดือน",
+     "One day he tries to bribe an official, promising a kickback every month."
+    ],
+    [
+     "เจ้าหน้าที่|ไม่|รับ แล้ว|โทร|แจ้ง|ตำรวจ|ทันที",
+     "The official refuses, and calls the police at once."
+    ],
+    [
+     "เจ้าหน้าที่: เส้นสาย|ผม|ก็|มี|ครับ อยู่|โรงพัก|ทั้งนั้น",
+     "Official: \"I've got connections too. They're all at the police station.\""
+    ]
+   ],
+   "picks": {
+    "ชาย": "male",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "ปลอมแปลง": "to forge",
+    "เอกสาร": "document",
+    "และ": "and",
+    "หลอก": "to deceive / trick",
+    "เยอะ": "a lot / lots (casual)",
+    "ใช้": "to use",
+    "แบงก์ปลอม": "counterfeit banknote",
+    "ขาย": "to sell",
+    "ของปลอม": "counterfeit goods",
+    "จ่าย": "to pay",
+    "เช็คเด้ง": "bounced cheque",
+    "แล้ว": "already / and then",
+    "ยัง": "still / yet / not yet",
+    "ปั่นหุ้น": "stock manipulation (pump and dump)",
+    "อีก": "again / more / another",
+    "เขา": "he / she / they",
+    "มี": "to have / there is",
+    "เส้นสาย": "connections / string-pulling",
+    "ใน": "in / inside",
+    "ราชการ": "government service / civil service",
+    "ติดสินบน": "to bribe",
+    "ติด": "to stick / be stuck / hooked",
+    "สินบน": "bribe",
+    "เจ้าหน้าที่": "officer / staff member",
+    "ส่วย": "kickbacks / protection money (lit. tribute)",
+    "ทุก": "every",
+    "เดือน": "month"
+   }
+  },
+  {
+   "id": "rs-the-godfather",
+   "group": "Medium",
+   "name": "The Godfather",
+   "description": "Protection money, illegal guns, and a street that has had enough.",
+   "lines": [
+    [
+     "จังหวัด|นี้|มี|เจ้าพ่อ",
+     "This province has a godfather."
+    ],
+    [
+     "เขา|เป็น|ผู้มีอิทธิพล|ที่|ทุกคน|กลัว",
+     "He's a local strongman everyone is afraid of."
+    ],
+    [
+     "ลูกน้อง|เก็บ|ค่าคุ้มครอง|จาก|ทุก|ร้าน",
+     "His henchmen collect protection money from every shop."
+    ],
+    [
+     "ร้าน|ไหน|ไม่|จ่าย|ก็|ไฟไหม้",
+     "Any shop that doesn't pay goes up in flames."
+    ],
+    [
+     "เขา|ค้าอาวุธ|และ|มี|อาวุธเถื่อน|เต็ม|บ้าน",
+     "He deals arms and his house is full of illegal weapons."
+    ],
+    [
+     "แต่|วัน|หนึ่ง เจ้าของ|ร้าน|ทุกคน|ไป|แจ้งความ|พร้อมกัน",
+     "But one day all the shopkeepers go to the police together."
+    ],
+    [
+     "เช้า|วัน|ต่อ|มา ตำรวจ|บุก|บ้าน|เขา แล้ว|จับ|ได้|ทั้ง|เจ้าพ่อ|ทั้ง|ลูกน้อง",
+     "The next morning the police raid his house, and arrest the godfather and his henchmen."
+    ],
+    [
+     "ตอน|นี้|ไม่|มี|ใคร|ต้อง|จ่าย|ค่าคุ้มครอง|อีก|แล้ว",
+     "Now nobody has to pay protection money any more."
+    ]
+   ],
+   "picks": {
+    "จังหวัด": "province",
+    "นี้": "this (after a noun)",
+    "มี": "to have / there is",
+    "เจ้าพ่อ": "godfather (crime boss)",
+    "เขา": "he / she / they",
+    "เป็น": "to be (identity / role)",
+    "ผู้มีอิทธิพล": "local strongman (lit. person with influence)",
+    "ที่": "that / which / at / place",
+    "ทุกคน": "everyone",
+    "กลัว": "to be afraid / scared",
+    "ลูกน้อง": "henchman / underling",
+    "เก็บ": "to keep / collect / tidy",
+    "ค่าคุ้มครอง": "protection money",
+    "จาก": "from",
+    "ทุก": "every",
+    "ร้าน": "shop / store",
+    "ไหน": "where / which",
+    "ไม่": "not / no",
+    "จ่าย": "to pay",
+    "ก็": "then / also / well…",
+    "ไฟไหม้": "fire",
+    "ค้าอาวุธ": "arms dealing",
+    "และ": "and",
+    "อาวุธเถื่อน": "illegal weapons",
+    "เต็ม": "full",
+    "บ้าน": "house / home",
+    "แต่": "but",
+    "ตำรวจ": "police / police officer",
+    "กล้า": "to dare / brave",
+    "จับ": "to catch / hold / arrest"
+   }
+  },
+  {
+   "id": "rs-market-gang-fight",
+   "group": "Harder",
+   "name": "The Market Knife Fight",
+   "description": "A knife at the market, an arrest, and a neighbourhood that can breathe again.",
+   "lines": [
+    [
+     "เมื่อคืน|นี้ แก๊ง|วัยรุ่น|สอง|กลุ่ม|ตี|กัน|ใน|ตลาด",
+     "Last night two teenage gangs fought in a market."
+    ],
+    [
+     "มี|คน|ใช้|มีด|กรีด|แขน|วัยรุ่น|คน|หนึ่ง",
+     "Someone slashed a teenager's arm with a knife."
+    ],
+    [
+     "ตำรวจ|บอก|ว่า|แก๊ง|นี้|เคย|เล่นงาน|คน|ใน|ย่าน|นี้|มา|หลาย|ครั้ง",
+     "Police say this gang has gone after people in the area many times before."
+    ],
+    [
+     "ชาวบ้าน|บอก|ว่า ตราบใด|ที่|ยัง|จับ|หัวหน้า|แก๊ง|ไม่|ได้ ความรุนแรง|ก็|จะ|ไม่|หยุด",
+     "Locals say that as long as the gang's leader isn't caught, the violence won't stop."
+    ],
+    [
+     "แม่ค้า|ใน|ตลาด|ต้อง|อยู่รอด|ด้วย|ความกลัว|ทุก|วัน",
+     "The market traders have been getting by in fear every day."
+    ],
+    [
+     "แต่|เช้า|นี้|ตำรวจ|จับ|หัวหน้า|แก๊ง|ได้|แล้ว แม้กระทั่ง|ลูกน้อง|ก็|โดน|จับ|หมด|ทุกคน",
+     "But this morning the police caught the gang's leader, and even his followers have all been arrested."
+    ],
+    [
+     "นี่|คือ|จุดจบ|ของ|แก๊ง|นี้ คืน|นี้|ตลาด|กลับ|มา|คึกคัก|เหมือนเดิม",
+     "This is the end of the gang, and tonight the market is as lively as ever."
+    ]
+   ],
+   "picks": {
+    "เมื่อคืน": "last night",
+    "นี้": "this (after a noun)",
+    "แก๊ง": "gang",
+    "วัยรุ่น": "teenager / young people",
+    "สอง": "2 — two",
+    "กลุ่ม": "group",
+    "ตี": "to strike, beat",
+    "กัน": "together / each other",
+    "ใน": "in / inside",
+    "ตลาด": "market",
+    "มี": "to have / there is",
+    "คน": "person / people",
+    "ใช้": "to use",
+    "มีด": "knife",
+    "กรีด": "to slash, slit (with a blade)",
+    "แขน": "arm",
+    "หนึ่ง": "1 — one",
+    "ตำรวจ": "police / police officer",
+    "บอก": "to tell / say",
+    "ว่า": "that (reporting) / to say",
+    "เคย": "have ever / used to (do)",
+    "เล่นงาน": "to go after, attack (someone)",
+    "ย่าน": "scared",
+    "มา": "to come",
+    "หลาย": "many / several",
+    "ครั้ง": "(classifier) times / occurrences",
+    "ชาวบ้าน": "villagers / ordinary people",
+    "ตราบใด": "as long as",
+    "ที่": "at",
+    "ยัง": "still / yet / not yet",
+    "จับ": "to catch / hold / arrest",
+    "หัวหน้า": "head / chief / boss",
+    "ไม่": "not / no",
+    "ได้": "can / get / did",
+    "ความรุนแรง": "violence",
+    "ก็": "then / also / well…",
+    "จะ": "will / going to",
+    "หยุด": "to stop",
+    "แม่ค้า": "vendor (woman)",
+    "ต้อง": "must / have to",
+    "อยู่รอด": "to stay alive, get by",
+    "ด้วย": "with (by means of)",
+    "ความกลัว": "fear",
+    "ทุก": "every",
+    "วัน": "day",
+    "แม้กระทั่ง": "even (as far as)",
+    "กล้า": "to dare / brave",
+    "เข้า": "to enter / go in",
+    "ไป": "to go",
+    "ตอน": "when / during / part",
+    "กลางคืน": "night",
+    "หวัง": "to hope",
+    "นี่": "this (here) / hey, look",
+    "เป็น": "to be (identity / role)",
+    "จุดจบ": "the end; downfall",
+    "ของ": "of / belonging to",
+    "ลูกน้อง": "henchman / underling"
+   }
+  },
+  {
+   "id": "rs-taken",
+   "group": "Harder",
+   "name": "Missing",
+   "description": "A lawyer vanishes, the rumours fly, and the truth is kinder.",
+   "lines": [
+    [
+     "ทนายความ|คน|หนึ่ง|หาย|ตัว|ไป|ตั้งแต่|วันเสาร์|ที่แล้ว",
+     "A lawyer has been missing since last Saturday."
+    ],
+    [
+     "ครอบครัว|ยัง|ไม่|รู้|ว่า|เขา|เป็นตาย|ร้าย|ดี|อย่างไร",
+     "His family still do not know whether he is alive or dead."
+    ],
+    [
+     "ใน|เน็ต|มี|ข่าวลือ|ว่า|เขา|ถูก|อุ้ม บาง|คน|ก็|ว่า|เขา|ฆ่าตัวตาย",
+     "Online, there are rumours that he was \"disappeared\". Some say he killed himself."
+    ],
+    [
+     "แต่|ข่าว|นี้|เท็จจริง|อย่างไร|ยัง|ไม่|มี|ใคร|ยืนยัน|ได้",
+     "But whether it is true or false, no one can yet confirm."
+    ],
+    [
+     "แม่|ของ|เขา|บอก|นักข่าว|ว่า ขอ|แค่|ได้|รู้|ความจริง",
+     "His mother tells reporters, \"I just want to know the truth.\""
+    ],
+    [
+     "เช้า|นี้|เจ้าหน้าที่|พบ|เขา|ใน|ป่า ปลอดภัย|ดี แค่|ข้อเท้าแพลง",
+     "This morning officials found him in the forest, safe and well, with just a sprained ankle."
+    ],
+    [
+     "ที่จริง|เขา|ไป|เดิน|ป่า|คนเดียว|แล้ว|หลงทาง",
+     "In fact he'd gone hiking alone and got lost."
+    ],
+    [
+     "แม่|กอด|เขา|แน่น แล้ว|บอก|ว่า คราวหน้า|พา|แม่|ไป|ด้วย|นะ",
+     "His mother hugs him tight and says, \"Next time, take me with you.\""
+    ]
+   ],
+   "picks": {
+    "ทนายความ": "lawyer",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "หาย": "to disappear / get better / be lost",
+    "ตัว": "body / self / (classifier for animals)",
+    "ไป": "to go",
+    "ตั้งแต่": "since / from (a time)",
+    "เดือน": "month",
+    "ที่แล้ว": "last, previous (week, year…)",
+    "ครอบครัว": "family",
+    "ยัง": "still / yet / not yet",
+    "ไม่": "not / no",
+    "รู้": "to know (information)",
+    "ว่า": "that (reporting) / to say",
+    "เขา": "he / she / they",
+    "เป็นตาย": "life and death",
+    "ร้าย": "bad / evil",
+    "ดี": "good",
+    "อย่างไร": "how (formal)",
+    "เพื่อน": "friend",
+    "สนิท": "close (friends)",
+    "เชื่อ": "to believe",
+    "ถูก": "correct / cheap / (passive) get …ed",
+    "อุ้ม": "to \"disappear\" someone (lit. carry off)",
+    "มี": "to have / there is",
+    "ข่าว": "news",
+    "ออก": "to go out / exit / leave",
+    "มา": "to come",
+    "ฆ่าตัวตาย": "suicide / to kill oneself",
+    "แต่": "but",
+    "นี้": "this (after a noun)",
+    "เท็จจริง": "true or false",
+    "ใคร": "who",
+    "ยืนยัน": "to confirm, verify",
+    "ได้": "can / get / did",
+    "แม่": "mother / mum",
+    "ของ": "of / belonging to",
+    "บอก": "to tell / say",
+    "นักข่าว": "journalist",
+    "ขอ": "to ask for / may I",
+    "แค่": "only / just",
+    "ความจริง": "truth / actually",
+    "หลาย": "many / several",
+    "ถาม": "to ask",
+    "บ้านเมือง": "the country / the nation",
+    "ปลอดภัย": "safe",
+    "สำหรับ": "for",
+    "ที่": "that / which / at / place",
+    "เห็น": "to see / think (opinion)",
+    "ต่าง": "different / various",
+    "หรือไม่": "or not",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-connections",
+   "group": "Medium",
+   "name": "Connections",
+   "description": "Nobody says a word, until someone says it kindly.",
+   "lines": [
+    [
+     "หลาน|เจ้าของ|บริษัท|เพิ่ง|เข้า|มา|ทำงาน|ได้|สาม|เดือน",
+     "The company owner's nephew joined only three months ago."
+    ],
+    [
+     "แต่|ได้|ขึ้น|เป็น|ผู้จัดการ|แล้ว ทุก|คน|รู้|ว่า|เขา|มี|เส้น",
+     "But he's already been made a manager. Everyone knows he has connections."
+    ],
+    [
+     "เวลา|ประชุม|เขา|พูด|ตัวเลข|ผิด|หลาย|จุด",
+     "In meetings he gets the figures wrong in several places."
+    ],
+    [
+     "แต่|ไม่|มี|ใคร|กล้า|แย้ง เพราะ|กลัว|เขา|เสีย|หน้า",
+     "But nobody dares to correct him, for fear he'll lose face."
+    ],
+    [
+     "หลัง|ประชุม พี่|ที่|ทำงาน|มา|สิบ|ปี|เดิน|ไป|บอก|เขา|เบา_ๆ|ว่า|ตัวเลข|ผิด|ตรง|ไหน",
+     "After the meeting, a colleague who has worked there ten years quietly tells him which figures were wrong."
+    ],
+    [
+     "ผู้จัดการ: ขอบคุณ|ครับ|พี่ ผม|ยัง|ต้อง|เรียนรู้|อีก|เยอะ",
+     "The manager: \"Thank you. I've still got a lot to learn.\""
+    ],
+    [
+     "เดือน|ต่อ|มา เขา|ไป|บอก|เจ้าของ|บริษัท|ว่า คน|ที่|ควร|เป็น|ผู้จัดการ|คือ|พี่|คน|นี้",
+     "The next month he tells the owner that she's the one who should be manager."
+    ],
+    [
+     "ตอน|นี้|พี่|ได้|เลื่อนตำแหน่ง|แล้ว ส่วน|เขา|นั่ง|โต๊ะ|ข้าง_ๆ ตั้งใจ|เรียนรู้|งาน",
+     "Now she has her promotion, and he sits at the next desk, working hard at learning the job."
+    ]
+   ],
+   "picks": {
+    "หลาน": "nephew / niece / grandchild",
+    "เจ้าของ": "owner",
+    "บริษัท": "company",
+    "เพิ่ง": "just (recently)",
+    "เข้า": "to enter / go in",
+    "มา": "to come",
+    "ทำงาน": "to work",
+    "ได้": "can / get / did",
+    "สาม": "3 — three",
+    "เดือน": "month",
+    "แต่": "but",
+    "ขึ้น": "to go up / get on",
+    "เป็น": "to be (identity / role)",
+    "ผู้จัดการ": "manager",
+    "แล้ว": "already / and then",
+    "ทุก": "every",
+    "คน": "person / people",
+    "รู้": "to know (information)",
+    "ว่า": "that (reporting) / to say",
+    "เขา": "he / she / they",
+    "มี": "to have / there is",
+    "เส้น": "connections",
+    "เวลา": "time / when",
+    "ประชุม": "to have a meeting; meeting",
+    "พูด": "to speak / say",
+    "ตัวเลข": "number / numeral / figure",
+    "ผิด": "wrong",
+    "หลาย": "many / several",
+    "จุด": "point / spot / to light",
+    "ไม่": "not / no",
+    "ใคร": "who",
+    "กล้า": "to dare / brave",
+    "แย้ง": "to object, disagree",
+    "เพราะ": "because",
+    "กลัว": "to be afraid / scared",
+    "เสีย": "broken / spoiled / to lose",
+    "หน้า": "face (social standing)",
+    "หลัง": "behind / after",
+    "น้อง": "younger sibling; you (to someone younger)",
+    "ใหม่": "new / again",
+    "ถาม": "to ask",
+    "พี่": "older sibling; you, I (to or from someone older)",
+    "ที่": "at",
+    "สิบ": "10 — ten",
+    "ปี": "year",
+    "ยัง": "still / yet / not yet",
+    "เลื่อน": "to postpone / move",
+    "ตำแหน่ง": "position / title",
+    "โกรธ": "angry",
+    "เหรอ": "really? / is that so?",
+    "คะ": "polite particle (female, question)",
+    "ไม่เป็นไร": "never mind / it's fine",
+    "ไร": "what (spoken short form)",
+    "หรอก": "particle softening denials",
+    "ทำ": "to do / to make",
+    "งาน": "work / job / event",
+    "ของ": "of / belonging to",
+    "เรา": "we / us / I (casual)",
+    "ให้": "to give / let / for",
+    "ดี": "good",
+    "ที่สุด": "the most … (superlative)",
+    "ก็": "then / also / well…",
+    "พอ": "enough / as soon as"
+   }
+  },
+  {
+   "id": "rs-who-you-know",
+   "group": "Medium",
+   "name": "Who You Know",
+   "description": "One job, a top score, and the nephew of someone important.",
+   "lines": [
+    [
+     "ฉัน|กับ|เพื่อน|สมัครงาน|ราชการ|ตำแหน่ง|เดียวกัน",
+     "My friend and I apply for the same civil service job."
+    ],
+    [
+     "หลาน|ของ|ผู้ใหญ่|คน|หนึ่ง|ก็|สมัคร|ด้วย ทุกคน|รู้|ว่า|เขา|มี|เส้น",
+     "The nephew of someone senior applies too. Everyone knows he has connections."
+    ],
+    [
+     "เพื่อน|บ่น|ว่า ระบบอุปถัมภ์|แบบ|นี้ คน|เก่ง|ก็|แพ้|คน|มี|เส้น",
+     "My friend grumbles, \"With a patronage system like this, talent loses to connections.\""
+    ],
+    [
+     "แต่|วัน|ประกาศ|ผล คน|ที่|ได้|งาน|คือ|คน|ที่|ได้|คะแนน|สูง|ที่สุด ก็|คือ|เพื่อน|ฉัน|เอง",
+     "But on results day, the job goes to the one with the top score: my friend."
+    ],
+    [
+     "ส่วน|หลาน|ผู้ใหญ่|คน|นั้น|สอบตก ปีหน้า|ต้อง|มา|สอบ|ใหม่",
+     "As for that nephew, he failed, and has to sit it again next year."
+    ],
+    [
+     "เพื่อน|ยิ้ม|แล้ว|บอก|ว่า งาน|นี้|เส้น|ไม่|ช่วย ต้อง|อ่านหนังสือ",
+     "My friend smiles: \"Connections didn't help this time. You had to study.\""
+    ]
+   ],
+   "picks": {
+    "ฉัน": "I / me (female, informal)",
+    "กับ": "with / and",
+    "เพื่อน": "friend",
+    "สมัครงาน": "to apply for a job",
+    "ราชการ": "government service / civil service",
+    "ตำแหน่ง": "position / title",
+    "เดียวกัน": "the same (one)",
+    "สอบ": "exam; to take an exam",
+    "ได้": "can / get / did",
+    "คะแนน": "score / points / marks",
+    "สูง": "tall / high",
+    "ที่สุด": "the most … (superlative)",
+    "แต่": "but",
+    "คน": "person / people",
+    "ที่": "that / which / at / place",
+    "งาน": "work / job / event",
+    "คือ": "is / namely / I mean",
+    "หลาน": "nephew / niece / grandchild",
+    "ของ": "of / belonging to",
+    "ผู้ใหญ่": "elders, senior people",
+    "หนึ่ง": "1 — one",
+    "ทุกคน": "everyone",
+    "รู้": "to know (information)",
+    "ว่า": "that (reporting) / to say",
+    "เขา": "he / she / they",
+    "มี": "to have / there is",
+    "เส้น": "connections",
+    "บ่น": "to complain, nag",
+    "ระบบอุปถัมภ์": "patronage system",
+    "ระบบ": "system",
+    "อุปถัมภ์": "patronage; to sponsor",
+    "แบบ": "kind / style / like…",
+    "นี้": "this (after a noun)",
+    "เก่ง": "good at / clever",
+    "ก็": "then / also / well…",
+    "แพ้": "to lose / be defeated",
+    "ปี": "year",
+    "ต่อมา": "later / afterwards",
+    "ต่อ": "to continue / connect / per",
+    "มา": "to come",
+    "บริษัท": "company",
+    "เอกชน": "private (not state)",
+    "เงินเดือน": "salary",
+    "มาก": "very / a lot",
+    "กว่า": "more … than (comparative)",
+    "เดิม": "usual / same as before",
+    "สองเท่า": "double / twice as much",
+    "ส่วน": "part / as for",
+    "นั้น": "that (after a noun)",
+    "ยัง": "still / yet / not yet",
+    "นั่ง": "to sit",
+    "ถ่ายเอกสาร": "to photocopy",
+    "ถ่าย": "to copy; to take (a photo); to expel",
+    "เอกสาร": "document",
+    "อยู่": "to be at / stay / live",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-crash-crowd",
+   "group": "Medium",
+   "name": "The Crowd at the Crossroads",
+   "description": "A slur, a driver from Yaowarat, and a crowd that helps.",
+   "lines": [
+    [
+     "รถ|ชน|กัน|ที่|สี่แยก ไม่|ถึง|ห้า|นาที|ไทยมุง|ก็|มา|กัน|เต็ม",
+     "Two cars crash at the crossroads; within five minutes the rubberneckers have packed in."
+    ],
+    [
+     "แต่|วัน|นี้|ไทยมุง|ไม่|ได้|มา|ดู|เฉย_ๆ",
+     "But today they haven't just come to look."
+    ],
+    [
+     "คน|หนึ่ง|โทร|เรียกรถพยาบาล อีก|คน|เอา|น้ำ|เย็น|มา|ให้|คนขับ",
+     "One calls an ambulance; another brings the drivers cold water."
+    ],
+    [
+     "ชาย|คน|หนึ่ง|ตะโกน|ว่า ไอ้ตาตี่ ทัวร์|จีน|ขับรถ|ไม่|เป็น",
+     "A man yells, \"Slit-eyes! Chinese tour groups can't drive!\""
+    ],
+    [
+     "คนขับ|ลง|จาก|รถ|แล้ว|พูด|ว่า ผม|คนไทย|ครับ บ้าน|อยู่|เยาวราช",
+     "The driver gets out of the car: \"I'm Thai. I live in Yaowarat.\""
+    ],
+    [
+     "ไทยมุง|หัวเราะ|กัน|ทั้ง|สี่แยก",
+     "The whole crowd at the junction laughs."
+    ],
+    [
+     "ชาย|คน|นั้น|หน้า|แดง เดิน|ออก|มา|จาก|ฝูง|คน ขอโทษ แล้ว|ช่วย|เข็น|รถ",
+     "The man goes red, steps out of the crowd, apologises, and helps push the car."
+    ]
+   ],
+   "picks": {
+    "รถ": "car / vehicle",
+    "ชน": "to crash / collide",
+    "กัน": "together / each other",
+    "ที่": "at",
+    "สี่แยก": "intersection / crossroads",
+    "ไม่": "not / no",
+    "ถึง": "to arrive / reach / until",
+    "ห้า": "5 — five",
+    "นาที": "minute",
+    "ไทยมุง": "Thai rubberneckers",
+    "ก็": "then / also / well…",
+    "มา": "to come",
+    "เต็ม": "full",
+    "ทุกคน": "everyone",
+    "ยก": "to lift / raise / carry",
+    "มือถือ": "mobile phone",
+    "ขึ้น": "to go up / get on",
+    "ถ่าย": "to copy; to take (a photo); to expel",
+    "คลิป": "video clip",
+    "ไม่มี": "don't have",
+    "มี": "to have / there is",
+    "ใคร": "who",
+    "โทร": "to call (phone)",
+    "เรียกตำรวจ": "call the police!",
+    "เรียก": "to call (a name / summon)",
+    "ตำรวจ": "police / police officer",
+    "ชาย": "male",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "ตะโกน": "to shout",
+    "ว่า": "that (reporting) / to say",
+    "ไอ้ตาตี่": "slit-eyes (to an East Asian man)",
+    "ทัวร์": "tour",
+    "จีน": "China",
+    "ขับรถ": "to drive (a car)",
+    "เป็น": "to be (identity / role)",
+    "คนขับ": "driver",
+    "ลง": "to go down / get off",
+    "จาก": "from",
+    "แล้ว": "already / and then",
+    "พูด": "to speak / say",
+    "ผม": "I / me (male)",
+    "คนไทย": "Thai person",
+    "ครับ": "polite particle (male)",
+    "บ้าน": "house / home",
+    "อยู่": "to be at / stay / live",
+    "เยาวราช": "Chinatown (Yaowarat)",
+    "หัวเราะ": "to laugh",
+    "ทั้ง": "both / all / entire",
+    "นั้น": "that (after a noun)",
+    "แอบ": "to sneak / secretly",
+    "เดิน": "to walk",
+    "หาย": "to disappear / get better / be lost",
+    "ไป": "to go",
+    "ใน": "in / inside",
+    "ฝูง": "herd, flock, school",
+    "เย็น": "cool / cold (refreshing)"
+   }
+  },
+  {
+   "id": "rs-district-office-queue",
+   "group": "Medium",
+   "name": "District Office Queue",
+   "description": "Uncle Tum needs a new ID card, the system is down, and one clerk stays late.",
+   "lines": [
+    [
+     "ลุง|ตั้ม|ไป|ทำ|บัตร|ประชาชน|ใหม่|ที่|อำเภอ",
+     "Uncle Tum goes to the district office for a new ID card."
+    ],
+    [
+     "ไป|ถึง|บ่าย|สาม|โมง|ครึ่ง คน|ยัง|รอ|อีก|เยอะ",
+     "He gets there at half past three, and there are still lots of people waiting."
+    ],
+    [
+     "ลุง|บ่น|กับ|คน|ข้าง_ๆ|ว่า ทำงาน|กัน|แบบ|เช้าชามเย็นชาม",
+     "Uncle grumbles to the man next to him, \"Clock-watchers, the lot of them.\""
+    ],
+    [
+     "พอ|ถึง|ตา|ลุง เจ้าหน้าที่|บอก|ว่า|ระบบ|เสีย",
+     "When his turn comes, the clerk says the system is down."
+    ],
+    [
+     "ลุง: ซวยซ้ำซวยซ้อน|จริง_ๆ อุตส่าห์|ลา|งาน|มา",
+     "Uncle: \"When it rains, it pours. And I took the day off for this.\""
+    ],
+    [
+     "เจ้าหน้าที่: ลุง|นั่ง|รอ|ก่อน|นะ|คะ เดี๋ยว|หนู|อยู่|ทำ|ให้|จน|เสร็จ",
+     "Clerk: \"Have a seat, Uncle. I'll stay until it's done.\""
+    ],
+    [
+     "สี่|โมง|ครึ่ง คน|อื่น|กลับ|บ้าน|กัน|หมด|แล้ว แต่|เธอ|ยัง|นั่ง|อยู่",
+     "At half past four everyone else has gone home, but she's still at her desk."
+    ],
+    [
+     "ห้า|โมง|เย็น ระบบ|ใช้|ได้|แล้ว ลุง|ก็|ได้|บัตร|ใหม่",
+     "At five the system is working again, and Uncle gets his new card."
+    ],
+    [
+     "เช้า|วัน|ต่อ|มา ลุง|เอา|ขนม|มา|ฝาก|ทุกคน|ที่|อำเภอ",
+     "The next morning Uncle brings sweets for everyone at the district office."
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (older than your parent)",
+    "ตั้ม": "Tum (nickname)",
+    "ไป": "to go",
+    "ทำ": "to do / to make",
+    "บัตร": "card / pass / ticket",
+    "ประชาชน": "the people / citizens",
+    "ใหม่": "new / again",
+    "ที่": "at",
+    "อำเภอ": "district / district office",
+    "ถึง": "to arrive / reach / until",
+    "บ่าย": "afternoon (1–4 pm)",
+    "สาม": "3 — three",
+    "โมง": "o'clock (daytime hours)",
+    "ครึ่ง": "half",
+    "คน": "person / people",
+    "ยัง": "still / yet / not yet",
+    "รอ": "to wait",
+    "อีก": "again / more / another",
+    "เยอะ": "a lot / lots (casual)",
+    "เจ้าหน้าที่": "officer / staff member",
+    "นั่ง": "to sit",
+    "เล่น": "to play",
+    "มือถือ": "mobile phone",
+    "แล้ว": "already / and then",
+    "ก็": "then / also / well…",
+    "ดู": "to look / to watch",
+    "นาฬิกา": "clock / watch / o'clock",
+    "ตลอด": "always / throughout / all the time",
+    "บ่น": "to complain, nag",
+    "กับ": "with / and",
+    "ข้าง ๆ": "next to / beside",
+    "ว่า": "that (reporting) / to say",
+    "ทำงาน": "to work",
+    "กัน": "together / each other",
+    "แบบ": "kind / style / like…",
+    "เช้าชามเย็นชาม": "clock-watching, half-hearted work",
+    "เช้า": "morning",
+    "ชาม": "bowl",
+    "เย็น": "evening (4–6 pm) / cool",
+    "สี่": "4 — four",
+    "ตรง": "straight / exactly / at",
+    "เก็บ": "to keep / collect / tidy",
+    "ของ": "of / belonging to",
+    "บอก": "to tell / say",
+    "ให้": "to give / let / for",
+    "มา": "to come",
+    "พรุ่งนี้": "tomorrow",
+    "ต้อง": "must / have to",
+    "ลา": "to take leave",
+    "งาน": "work / job / event",
+    "วัน": "day",
+    "ต่อมา": "later / afterwards",
+    "ต่อ": "to continue / connect / per",
+    "ตั้งแต่": "since / from (a time)",
+    "เจ็ด": "7 — seven",
+    "แต่": "but",
+    "พอ": "enough / as soon as",
+    "ตา": "eye / grandpa (mother's side) / turn",
+    "ระบบ": "system",
+    "เสีย": "broken / spoiled / to lose",
+    "ซวยซ้ำซวยซ้อน": "one bit of bad luck after another",
+    "ซวย": "shit luck / screwed",
+    "ซ้ำ": "again / to repeat",
+    "ซ้อน": "to stack, overlap; to ride pillion",
+    "จริง ๆ": "really / truly"
+   }
+  },
+  {
+   "id": "rs-district-office",
+   "group": "Easy",
+   "name": "A Day at the District Office",
+   "description": "Fill in, sign, wait, come back tomorrow, done.",
+   "lines": [
+    [
+     "ไป|สำนักงานเขต|ยื่นเรื่อง",
+     "I go to the district office to submit an application."
+    ],
+    [
+     "กรอกแบบฟอร์ม|แล้ว|ลงชื่อ",
+     "I fill in the form and sign."
+    ],
+    [
+     "เจ้าหน้าที่|บอก|ให้|รอเรียกชื่อ",
+     "The official tells me to wait for my name."
+    ],
+    [
+     "รอ|แค่|สิบ|นาที",
+     "I only wait ten minutes."
+    ],
+    [
+     "ถาม|ว่า ใช้เวลากี่วัน",
+     "I ask, \"How many days will it take?\""
+    ],
+    [
+     "เจ้าหน้าที่|ยิ้ม|แล้ว|ตอบ|ว่า กลับมาใหม่พรุ่งนี้ เสร็จ|แน่นอน|ค่ะ",
+     "The official smiles: \"Come back tomorrow. It'll be ready for sure.\""
+    ],
+    [
+     "วัน|ต่อ|มา เอกสาร|เสร็จ|แล้ว|จริง_ๆ",
+     "The next day, the paperwork really is ready."
+    ]
+   ],
+   "picks": {
+    "ไป": "to go",
+    "สำนักงานเขต": "district office (Bangkok)",
+    "สำนักงาน": "office",
+    "เขต": "district, zone",
+    "ยื่นเรื่อง": "to submit an application",
+    "กรอกแบบฟอร์ม": "to fill in a form",
+    "กรอก": "to fill in (a form)",
+    "แบบฟอร์ม": "form",
+    "แล้ว": "already / and then",
+    "ลงชื่อ": "to sign",
+    "เจ้าหน้าที่": "officer / staff member",
+    "บอก": "to tell / say",
+    "ให้": "to give / let / for",
+    "รอเรียกชื่อ": "wait for your name to be called",
+    "รอ": "to wait",
+    "เรียก": "to call (a name / summon)",
+    "ชื่อ": "name / to be called",
+    "สาม": "3 — three",
+    "ชั่วโมง": "hour",
+    "ถาม": "to ask",
+    "ว่า": "that (reporting) / to say",
+    "ใช้เวลากี่วัน": "how many days does it take?",
+    "ใช้": "to use",
+    "เวลา": "time / when",
+    "กี่": "how many (with counter)",
+    "วัน": "day",
+    "ตอบ": "to answer",
+    "กลับมาใหม่พรุ่งนี้": "come back tomorrow",
+    "กลับ": "to return / go back",
+    "มา": "to come",
+    "ใหม่": "new / again",
+    "พรุ่งนี้": "tomorrow"
+   }
+  },
+  {
+   "id": "rs-wrong-man",
+   "group": "Medium",
+   "name": "The Wrong Suspect",
+   "description": "I didn't do it, and in the end they say sorry.",
+   "lines": [
+    [
+     "ตำรวจ|จับ|ฉัน|ผิด|คน",
+     "The police arrest the wrong person: me."
+    ],
+    [
+     "บอก|ตำรวจ|ว่า ฉันไม่ได้ทำ|นะ|คะ มีกล้องวงจรปิดไหม|คะ",
+     "I tell the police, \"I didn't do it. Are there CCTV cameras?\""
+    ],
+    [
+     "พยาน|คน|แรก|บอก|ว่า จำหน้าไม่ได้",
+     "The first witness says she can't recognise my face."
+    ],
+    [
+     "ตำรวจ|ให้|เซ็น|เอกสาร|ภาษา|ไทย",
+     "The police want me to sign a document in Thai."
+    ],
+    [
+     "แล้ว|บอก|ว่า ฉันจะไม่เซ็นถ้าไม่เข้าใจ|ค่ะ ฉันต้องการติดต่อสถานทูต|ค่ะ",
+     "Then I say, \"I won't sign what I don't understand. I want to contact my embassy.\""
+    ],
+    [
+     "สุดท้าย|ก็|มี|คน|จำ|ได้|ว่า|ไม่|ใช่|ฉัน",
+     "In the end, someone recognises that it wasn't me."
+    ],
+    [
+     "ตำรวจ|รีบ|ขอโทษ แล้ว|ขับ|รถ|ไป|ส่ง|ฉัน|ที่|โรงแรม",
+     "The police apologise at once, and drive me back to my hotel."
+    ]
+   ],
+   "picks": {
+    "ตำรวจ": "police / police officer",
+    "จับ": "to catch / hold / arrest",
+    "ฉัน": "I / me (female, informal)",
+    "ผิด": "wrong",
+    "คน": "person / people",
+    "บอก": "to tell / say",
+    "ว่า": "that (reporting) / to say",
+    "ฉันไม่ได้ทำ": "I didn't do it",
+    "ไม่": "not / no",
+    "ได้": "can / get / did",
+    "ทำ": "to do / to make",
+    "นะ": "softener / \"you know?\"",
+    "คะ": "polite particle (female, question)",
+    "มีกล้องวงจรปิดไหม": "are there CCTV cameras?",
+    "มี": "to have / there is",
+    "กล้อง": "camera",
+    "วงจรปิด": "closed-circuit (CCTV)",
+    "ไหม": "yes/no question particle",
+    "พยาน": "witness",
+    "แรก": "first",
+    "จำหน้าไม่ได้": "I didn't see the face",
+    "จำ": "to remember",
+    "หน้า": "face / front",
+    "ให้": "to give / let / for",
+    "เซ็น": "to sign",
+    "เอกสาร": "document",
+    "ภาษา": "language",
+    "ไทย": "Thai",
+    "แล้ว": "already / and then",
+    "ฉันจะไม่เซ็นถ้าไม่เข้าใจ": "I won't sign what I don't understand",
+    "จะ": "will / going to",
+    "ถ้า": "if",
+    "เข้าใจ": "to understand",
+    "ค่ะ": "polite particle (female, statement)",
+    "ฉันต้องการติดต่อสถานทูต": "I want to contact my embassy",
+    "ต้องการ": "to need / want (formal)",
+    "ติดต่อ": "to contact",
+    "สถานทูต": "embassy",
+    "สุดท้าย": "last / final",
+    "ก็": "then / also / well…",
+    "ใช่": "yes / that's right"
+   }
+  },
+  {
+   "id": "rs-confess-or-deny",
+   "group": "Easy",
+   "name": "Confess or Deny?",
+   "description": "An interpreter, a denial and an apology.",
+   "lines": [
+    [
+     "ผู้ต้องหา|ไม่|เข้าใจ|ข้อกล่าวหา",
+     "The accused doesn't understand the accusation."
+    ],
+    [
+     "เขา|ขอ|ล่าม",
+     "He asks for an interpreter."
+    ],
+    [
+     "ตำรวจ|อยาก|ให้|รับสารภาพ",
+     "The police want him to confess,"
+    ],
+    [
+     "แต่|เขา|ปฏิเสธ",
+     "but he denies it."
+    ],
+    [
+     "สุดท้าย|ก็|รู้|ว่า|ตำรวจ|จับ|ผิด|คน",
+     "In the end it turns out the police arrested the wrong man."
+    ],
+    [
+     "ตำรวจ|ขอโทษ|เขา แล้ว|ก็|ขอบคุณ|ล่าม",
+     "The police apologise to him, and thank the interpreter."
+    ]
+   ],
+   "picks": {
+    "ผู้ต้องหา": "the accused (charged)",
+    "ไม่": "not / no",
+    "เข้าใจ": "to understand",
+    "ข้อกล่าวหา": "accusation / charge",
+    "เขา": "he / she / they",
+    "ขอ": "to ask for / may I",
+    "ล่าม": "interpreter",
+    "ตำรวจ": "police / police officer",
+    "อยาก": "to want (to do)",
+    "ให้": "to give / let / for",
+    "รับสารภาพ": "to confess",
+    "รับ": "to receive / pick up / accept",
+    "สารภาพ": "confession; to own up",
+    "แต่": "but",
+    "ปฏิเสธ": "to deny",
+    "สุดท้าย": "last / final",
+    "ก็": "then / also / well…",
+    "รู้": "to know (information)",
+    "ว่า": "that (reporting) / to say",
+    "จับ": "to catch / hold / arrest",
+    "ผิด": "wrong",
+    "คน": "person / people"
+   }
+  },
+  {
+   "id": "rs-the-raid",
+   "group": "Medium",
+   "name": "The Raid",
+   "description": "Police raid a karaoke bar, and the women get out safely.",
+   "lines": [
+    [
+     "ตำรวจ|บุก|ร้าน|คาราโอเกะ",
+     "Police raid a karaoke bar."
+    ],
+    [
+     "พบ|ว่า|มี|การ|ค้าประเวณี",
+     "They find prostitution going on."
+    ],
+    [
+     "แมงดา|โดน|จับ",
+     "The pimp is arrested."
+    ],
+    [
+     "ผู้หญิง|หลาย|คน|เป็น|เหยื่อ|ค้ามนุษย์",
+     "Several women are victims of trafficking."
+    ],
+    [
+     "บาง|คน|ลักลอบเข้าเมือง",
+     "Some entered the country illegally."
+    ],
+    [
+     "โรงงาน|ข้าง_ๆ|ก็|ใช้|แรงงานเถื่อน|และ|ขาย|เหล้าเถื่อน ตำรวจ|เลย|สั่ง|ปิด|ด้วย",
+     "The factory next door uses illegal labour and sells bootleg liquor, so the police shut it down too."
+    ],
+    [
+     "ตอน|นี้|ผู้หญิง|ทุก|คน|ปลอดภัย|แล้ว มี|ที่พัก|และ|มี|คน|ช่วย|หา|งาน|ใหม่|ให้",
+     "Now all the women are safe, with a place to stay and people helping them find new work."
+    ]
+   ],
+   "picks": {
+    "ตำรวจ": "police / police officer",
+    "บุก": "to invade / storm",
+    "ร้าน": "shop / store",
+    "คาราโอเกะ": "karaoke",
+    "พบ": "to meet / find (formal)",
+    "ว่า": "that (reporting) / to say",
+    "มี": "to have / there is",
+    "การ": "(noun-maker: the act of…)",
+    "ค้าประเวณี": "prostitution (legal term)",
+    "แมงดา": "pimp (lit. giant water bug)",
+    "โดน": "to get (hit) — bad-news passive",
+    "จับ": "to catch / hold / arrest",
+    "ผู้หญิง": "woman",
+    "หลาย": "many / several",
+    "คน": "person / people",
+    "เป็น": "to be (identity / role)",
+    "เหยื่อ": "victim / prey / bait",
+    "ค้ามนุษย์": "human trafficking",
+    "บาง": "some",
+    "ลักลอบเข้าเมือง": "illegal entry (immigration)",
+    "ลักลอบ": "to do in secret, illegally",
+    "เข้าเมือง": "immigration; to enter the country",
+    "โรงงาน": "factory",
+    "ข้าง ๆ": "next to / beside",
+    "ใช้": "to use",
+    "แรงงานเถื่อน": "illegal labour",
+    "แรงงาน": "workers / labour",
+    "เถื่อน": "illegal, illicit; wild",
+    "และ": "and",
+    "ขาย": "to sell",
+    "เหล้าเถื่อน": "bootleg liquor",
+    "เลย": "so / therefore (casual)",
+    "ด้วย": "too / also / with / please",
+    "ให้": "for (someone)"
+   }
+  },
+  {
+   "id": "rs-casino-raid",
+   "group": "Medium",
+   "name": "The Casino Raid",
+   "description": "A godfather, a cheat, and the captives go home.",
+   "lines": [
+    [
+     "ตำรวจ|บุก|บ่อน เจ้ามือ|หนี|ไป|ได้",
+     "Police raid a gambling den; the bookie gets away."
+    ],
+    [
+     "เจ้ามือ|โกง|และ|หลอก|ลูกค้า",
+     "The bookie cheated and deceived customers."
+    ],
+    [
+     "ห้อง|ข้าง|หลัง|มี|โสเภณี บาง|คน|ต้อง|ขายตัว|เพราะ|ติดหนี้",
+     "In the back room there are prostitutes; some have to sell sex because they're in debt."
+    ],
+    [
+     "ใน|บ่อน|ยัง|เจอ|ยาเสพติด|อย่าง|ยาเค|ด้วย",
+     "Drugs such as ketamine are found in the den too."
+    ],
+    [
+     "เจ้าของ|บ่อน|เป็น|เจ้าพ่อ ลูกน้อง|พก|อาวุธเถื่อน",
+     "The den's owner is a godfather; his henchmen carry illegal weapons."
+    ],
+    [
+     "ตำรวจ|ช่วย|คน|ที่|โดน|ลักพาตัว|ไป|เรียกค่าไถ่|ออก|มา|ได้|อย่าง|ปลอดภัย",
+     "The police free someone who had been kidnapped for ransom, unhurt."
+    ],
+    [
+     "ผู้หญิง|ทุก|คน|ได้|กลับ|บ้าน และ|ไม่|ติดหนี้|ใคร|อีก|แล้ว",
+     "The women all go home, and don't owe anyone anything any more."
+    ]
+   ],
+   "picks": {
+    "ตำรวจ": "police / police officer",
+    "บุก": "to invade / storm",
+    "บ่อน": "gambling den",
+    "เจ้ามือ": "bookie / banker (lit. host)",
+    "หนี": "to flee / run away",
+    "ไป": "to go",
+    "ได้": "can / get / did",
+    "โกง": "to cheat / swindle",
+    "และ": "and",
+    "หลอก": "to deceive / trick",
+    "ลูกค้า": "customer / client",
+    "ห้อง": "room",
+    "ข้าง": "side / beside / next to",
+    "หลัง": "behind / after",
+    "มี": "to have / there is",
+    "โสเภณี": "prostitute (formal)",
+    "บาง": "some",
+    "คน": "person / people",
+    "ต้อง": "must / have to",
+    "ขายตัว": "to sell sex (lit. sell oneself)",
+    "เพราะ": "because",
+    "ติดหนี้": "to owe money, be in debt",
+    "ใน": "in / inside",
+    "ยัง": "still / yet / not yet",
+    "เจอ": "to meet / find / run into",
+    "ยาเสพติด": "narcotics / illegal drugs",
+    "อย่าง": "kind / like / as",
+    "ยาเค": "ketamine",
+    "ด้วย": "with (by means of)",
+    "เจ้าของ": "owner",
+    "เป็น": "to be (identity / role)",
+    "เจ้าพ่อ": "godfather (crime boss)",
+    "ลูกน้อง": "henchman / underling",
+    "พก": "to carry (on you)",
+    "อาวุธเถื่อน": "illegal weapons",
+    "โดน": "to get (hit) — bad-news passive",
+    "ลักพาตัว": "to kidnap",
+    "เรียกค่าไถ่": "to demand a ransom",
+    "เรียก": "to call (a name / summon)",
+    "ค่าไถ่": "ransom",
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-debt-in-the-village",
+   "group": "Medium",
+   "name": "The Village Savings Group",
+   "description": "Household debt, a hundred baht a month, and young people coming home.",
+   "lines": [
+    [
+     "ข่าว|พูด|เรื่อง|หนี้ครัวเรือน|กับ|ความเหลื่อมล้ำ|เกือบ|ทุก|วัน",
+     "The news talks about household debt and inequality almost every day."
+    ],
+    [
+     "เมื่อ|ก่อน|ใน|หมู่บ้าน|ยาย หลาย|ครอบครัว|ก็|ต้อง|ยืม|เงิน|มา|ทำนา",
+     "In Grandma's village, too, many families used to have to borrow money to farm rice."
+    ],
+    [
+     "ห้า|ปี|ก่อน ชาวบ้าน|เลย|ตั้ง|กลุ่ม|ออม|เงิน|กันเอง",
+     "So five years ago the villagers set up a savings group of their own."
+    ],
+    [
+     "ทุก|บ้าน|ฝาก|เดือน|ละ|ร้อย|บาท ใคร|จำเป็น|ก็|ยืม|ได้ ดอกเบี้ย|ถูก|มาก",
+     "Every house puts in a hundred baht a month. Anyone in need can borrow, at very low interest."
+    ],
+    [
+     "ตอน|นี้|ครอบครัว|ส่วนใหญ่|จ่าย|หนี้|หมด|แล้ว",
+     "Now most of the families have paid off their debts."
+    ],
+    [
+     "หนุ่ม|สาว|หลาย|คน|ก็|กลับ|จาก|กรุงเทพ|มา|เปิด|ร้าน|ที่|บ้าน",
+     "Many of the young people have come back from Bangkok to open shops at home."
+    ],
+    [
+     "ยาย|บอก|ว่า ร้อย|บาท|ดู|น้อย แต่|ถ้า|ช่วย|กัน|ก็|ไม่|น้อย|เลย",
+     "Grandma says, \"A hundred baht looks small. But when everyone helps, it isn't small at all.\""
+    ]
+   ],
+   "picks": {
+    "หนี้ครัวเรือน": "household debt",
+    "หนี้": "debt",
+    "ครัวเรือน": "household",
+    "ของ": "of / belonging to",
+    "ไทย": "Thai",
+    "สูง": "tall / high",
+    "กว่า": "more … than (comparative)",
+    "ประเทศ": "country",
+    "เพื่อนบ้าน": "neighbour",
+    "เกือบ": "almost / nearly",
+    "ทุก": "every",
+    "ใน": "in / inside",
+    "หมู่บ้าน": "village; housing estate",
+    "ยาย": "grandmother (maternal)",
+    "หลาย": "many / several",
+    "ครอบครัว": "family",
+    "ต้อง": "must / have to",
+    "ยืม": "to borrow",
+    "เงิน": "money / silver",
+    "มา": "to come",
+    "ทำ": "to do / to make",
+    "นา": "rice field",
+    "ข้าว": "rice",
+    "ราคา": "price",
+    "ตก": "to fall / drop / fail",
+    "แต่": "but",
+    "ต้นทุน": "cost (of producing something)",
+    "แพง": "expensive",
+    "ขึ้น": "to go up / get on",
+    "เลย": "so / therefore (casual)",
+    "เพิ่มขึ้น": "to increase / go up",
+    "ปี": "year",
+    "หนุ่ม": "young man",
+    "สาว": "young woman / girl; young (of a woman)",
+    "เข้า": "to enter / go in",
+    "ไป": "to go",
+    "ทำงาน": "to work",
+    "ที่": "at",
+    "กรุงเทพ": "Bangkok",
+    "แล้ว": "already / and then",
+    "ส่ง": "to send",
+    "กลับ": "to return / go back",
+    "ช่วย": "to help / please (do)",
+    "จ่าย": "to pay",
+    "คน": "person / people",
+    "รวย": "rich",
+    "เมือง": "city / town",
+    "ก็": "then / also / well…",
+    "ส่วน": "part / as for",
+    "จน": "until / poor",
+    "ยัง": "still / yet / not yet",
+    "อยู่": "to be at / stay / live",
+    "เหมือน": "like / as / similar",
+    "เดิม": "usual / same as before",
+    "ข่าว": "news",
+    "บอก": "to tell / say",
+    "ว่า": "that (reporting) / to say",
+    "ความเหลื่อมล้ำ": "inequality",
+    "ความ": "(noun-maker for states)",
+    "เหลื่อมล้ำ": "unequal, uneven",
+    "เป็น": "to be (identity / role)",
+    "ปัญหา": "problem",
+    "ใหญ่": "big"
+   }
+  },
+  {
+   "id": "rs-new-cabinet",
+   "group": "Easy",
+   "name": "The New Cabinet",
+   "description": "Ministers and ministries.",
+   "lines": [
+    [
+     "นายกรัฐมนตรี|คน|ใหม่|ตั้ง|คณะรัฐมนตรี",
+     "The new prime minister forms a cabinet."
+    ],
+    [
+     "รัฐมนตรี|แต่ละ|คน|ดูแล|กระทรวง",
+     "Each minister runs a ministry."
+    ],
+    [
+     "นักการเมือง|หลาย|คน|อยาก|เป็น|รัฐมนตรี",
+     "Many politicians want to be ministers."
+    ],
+    [
+     "ตอน|เย็น ทุก|บ้าน|เปิดทีวี|ดู|ข่าว|การเมือง",
+     "In the evening, every home turns on the TV to watch the political news."
+    ]
+   ],
+   "picks": {
+    "นายกรัฐมนตรี": "prime minister",
+    "คน": "person / people",
+    "ใหม่": "new / again",
+    "ตั้ง": "to set up / place / a whole lot of",
+    "คณะรัฐมนตรี": "cabinet",
+    "คณะ": "faculty",
+    "รัฐมนตรี": "minister",
+    "แต่ละ": "each",
+    "ดูแล": "to look after",
+    "กระทรวง": "ministry",
+    "นักการเมือง": "politician",
+    "หลาย": "many / several",
+    "อยาก": "to want (to do)",
+    "เป็น": "to be (identity / role)",
+    "การเมือง": "politics",
+    "ไทย": "Thai",
+    "ไม่": "not / no",
+    "เคย": "have ever / used to (do)",
+    "เงียบ": "quiet / silent"
+   }
+  },
+  {
+   "id": "rs-red-and-yellow",
+   "group": "Medium",
+   "name": "Red and Yellow",
+   "description": "Years of protest, and one dinner table.",
+   "lines": [
+    [
+     "เมื่อก่อน|มี|เสื้อแดง|และ|เสื้อเหลือง",
+     "There used to be Red Shirts and Yellow Shirts."
+    ],
+    [
+     "ประท้วง|กัน|หลาย|ปี",
+     "They protested for years."
+    ],
+    [
+     "ศาลรัฐธรรมนูญ|สั่ง|ยุบพรรค|หลาย|พรรค",
+     "The Constitutional Court dissolved several parties."
+    ],
+    [
+     "ฝ่ายค้าน|เปิด|อภิปรายไม่ไว้วางใจ",
+     "The opposition opens a no-confidence debate."
+    ],
+    [
+     "วัน|นี้ เพื่อนบ้าน|ที่|เคย|ใส่|เสื้อ|คน|ละ|สี นั่ง|กิน|ข้าว|โต๊ะ|เดียว|กัน",
+     "Today, neighbours who used to wear different colours sit and eat at the same table."
+    ]
+   ],
+   "picks": {
+    "เมื่อก่อน": "in the past / formerly",
+    "เมื่อ": "when / at the time (past or future)",
+    "ก่อน": "before / first",
+    "มี": "to have / there is",
+    "เสื้อแดง": "the Red Shirts",
+    "และ": "and",
+    "เสื้อเหลือง": "the Yellow Shirts",
+    "ประท้วง": "to protest",
+    "กัน": "together / each other",
+    "หลาย": "many / several",
+    "ปี": "year",
+    "ศาลรัฐธรรมนูญ": "Constitutional Court",
+    "ศาล": "court",
+    "รัฐธรรมนูญ": "constitution",
+    "สั่ง": "to order",
+    "ยุบพรรค": "to dissolve a party",
+    "พรรค": "political party",
+    "ฝ่ายค้าน": "the opposition",
+    "เปิด": "to open / turn on",
+    "อภิปรายไม่ไว้วางใจ": "no-confidence debate",
+    "อภิปราย": "to debate, discuss",
+    "ไม่": "not / no",
+    "ไว้วางใจ": "to trust",
+    "การเมือง": "politics",
+    "ไทย": "Thai",
+    "เคย": "have ever / used to (do)",
+    "จบ": "to end / finish / graduate",
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-a-new-law",
+   "group": "Medium",
+   "name": "A New Law",
+   "description": "A bill, a budget and the court.",
+   "lines": [
+    [
+     "รัฐบาล|เสนอ|ร่างกฎหมาย|ใหม่",
+     "The government proposes a new bill."
+    ],
+    [
+     "ศาลรัฐธรรมนูญ|ตรวจสอบ|ว่า|ถูกต้อง|ตาม|รัฐธรรมนูญ|หรือไม่",
+     "The Constitutional Court checks whether it is constitutional."
+    ],
+    [
+     "นโยบาย|นี้|ใช้|งบประมาณ|มาก",
+     "The policy needs a big budget."
+    ],
+    [
+     "ข้าราชการ|ต้อง|ทำงาน|หนัก|ขึ้น",
+     "Civil servants will have to work harder."
+    ],
+    [
+     "แต่|ถ้า|กฎหมาย|นี้|ผ่าน ทุกคน|จะ|ได้|ประโยชน์",
+     "But if this law passes, everyone will benefit."
+    ]
+   ],
+   "picks": {
+    "รัฐบาล": "government",
+    "เสนอ": "to propose / offer",
+    "ร่างกฎหมาย": "bill (draft law)",
+    "ใหม่": "new / again",
+    "ศาลรัฐธรรมนูญ": "Constitutional Court",
+    "ศาล": "court",
+    "รัฐธรรมนูญ": "constitution",
+    "ตรวจสอบ": "to check / investigate",
+    "ว่า": "that (reporting) / to say",
+    "ถูกต้อง": "correct",
+    "ตาม": "to follow / according to",
+    "หรือไม่": "or not",
+    "นโยบาย": "policy",
+    "นี้": "this (after a noun)",
+    "ใช้": "to use",
+    "งบประมาณ": "budget",
+    "มาก": "very / a lot",
+    "ข้าราชการ": "civil servant",
+    "ต้อง": "must / have to",
+    "ทำงาน": "to work",
+    "หนัก": "heavy",
+    "ขึ้น": "to go up / get on",
+    "งาน": "work / job / event",
+    "ราชการ": "government service / civil service",
+    "ช้า": "slow",
+    "เสมอ": "always / equal (a draw)"
+   }
+  },
+  {
+   "id": "rs-comedy-slap",
+   "group": "Medium",
+   "name": "The Comedy Show",
+   "description": "A small comedian, a slap that misses, and the last laugh.",
+   "lines": [
+    [
+     "ใน|ทีวี มี|นักแสดง|ตลก|คน|หนึ่ง|ตัว|เล็ก|มาก",
+     "On TV there's a comic actor who is very small."
+    ],
+    [
+     "นักแสดง|อีก|คน|เรียก|เขา|ว่า ไอ้แคระ แล้ว|จะ|ตบ|หัว|เขา",
+     "Another actor calls him \"midget\" and goes to slap him on the head."
+    ],
+    [
+     "แต่|เขา|หลบ|ทัน คน|ตบ|เลย|ล้ม|เอง",
+     "But he ducks just in time, and it's the other one who falls over."
+    ],
+    [
+     "เขา|พูด|ว่า ตัว|เล็ก|ก็|ดี|แบบ|นี้|แหละ|ครับ",
+     "He says, \"That's the good thing about being small.\""
+    ],
+    [
+     "คน|ดู|หัวเราะ|กัน|ทั้ง|ห้อง",
+     "The whole studio audience laughs."
+    ],
+    [
+     "ลูก|หัน|มา|บอก|ว่า หนู|ชอบ|เขา|ที่สุด|เลย|ค่ะ|แม่",
+     "My daughter turns and says, \"I like him best, Mum.\""
+    ]
+   ],
+   "picks": {
+    "ใน": "in / inside",
+    "ทีวี": "TV",
+    "มี": "to have / there is",
+    "นักแสดง": "actor",
+    "ตลก": "funny",
+    "คน": "person / people",
+    "หนึ่ง": "1 — one",
+    "ตัว": "body / self / (classifier for animals)",
+    "เล็ก": "small",
+    "มาก": "very / a lot",
+    "อื่น": "other / else",
+    "เรียก": "to call (a name / summon)",
+    "เขา": "he / she / they",
+    "ว่า": "that (reporting) / to say",
+    "ไอ้แคระ": "midget / dwarf",
+    "แล้ว": "already / and then",
+    "ตบ": "to slap",
+    "หัว": "head",
+    "ดู": "to look / to watch",
+    "หัวเราะ": "to laugh",
+    "กัน": "together / each other",
+    "ทั้ง": "both / all / entire",
+    "ห้อง": "room",
+    "ลูก": "child / kid (one's own)",
+    "หัน": "to turn (to face)",
+    "มา": "to come",
+    "ถาม": "to ask",
+    "ทำไม": "why",
+    "ต้อง": "must / have to",
+    "โดน": "to get (hit) — bad-news passive",
+    "ตี": "to strike, beat",
+    "ด้วย": "too / also / with / please",
+    "คะ": "polite particle (female, question)",
+    "แม่": "mother / mum",
+    "ฉัน": "I / me (female, informal)",
+    "ตอบ": "to answer",
+    "ไม่": "not / no",
+    "ถูก": "cheap / correct",
+    "เลย": "so / therefore (casual)",
+    "เปลี่ยน": "to change",
+    "ช่อง": "channel"
+   }
+  },
+  {
+   "id": "rs-knock-offs-and-lies",
+   "group": "Medium",
+   "name": "Knock-offs and Lies",
+   "description": "Cons, kangaroo courts and a very big pizza.",
+   "lines": [
+    [
+     "ร้าน|นี้|ขาย|ของ|ก๊อป",
+     "This shop sells knock-offs."
+    ],
+    [
+     "คนขาย|แหกตา|ว่า|เป็น|ของแท้",
+     "The seller swears blind they're genuine."
+    ],
+    [
+     "ชาวบ้าน|โกรธ|เลย|ตั้ง|ศาลเตี้ย|กัน|เอง",
+     "The villagers get angry and hold their own kangaroo court."
+    ],
+    [
+     "มี|คน|เจาะยาง|รถ|ตำรวจ",
+     "Someone takes out the police car's tyres."
+    ],
+    [
+     "ข่าว|บอก|ว่า|มี|มือที่สาม",
+     "The news says a third hand is behind it."
+    ],
+    [
+     "สุดท้าย|คนขาย|คืนเงิน|ให้|ทุกคน แล้ว|เลี้ยง|พิซซ่า|เป็น|การ|ขอโทษ",
+     "In the end the seller gives everyone their money back, and buys them all pizza to say sorry."
+    ]
+   ],
+   "picks": {
+    "ร้าน": "shop / store",
+    "นี้": "this (after a noun)",
+    "ขาย": "to sell",
+    "คนขาย": "seller, shop assistant",
+    "ของ": "of / belonging to",
+    "ก๊อป": "knock-off / counterfeit (from \"copy\")",
+    "คน": "person / people",
+    "แหกตา": "to con (lit. pry open the eyes)",
+    "ว่า": "that (reporting) / to say",
+    "เป็น": "to be (identity / role)",
+    "ของแท้": "the genuine article",
+    "แท้": "really / genuine",
+    "ชาวบ้าน": "villagers / ordinary people",
+    "โกรธ": "angry",
+    "เลย": "so / therefore (casual)",
+    "ตั้ง": "to set up / place / a whole lot of",
+    "ศาลเตี้ย": "kangaroo court (lit. short court)",
+    "กัน": "together / each other",
+    "เอง": "self / just / only",
+    "มี": "to have / there is",
+    "เจาะยาง": "to puncture a tyre / (slang) a dead-leg kick",
+    "รถ": "car / vehicle",
+    "ตำรวจ": "police / police officer",
+    "ข่าว": "news",
+    "บอก": "to tell / say",
+    "มือที่สาม": "a third hand (hidden instigator)",
+    "นักศึกษา": "university student",
+    "หนึ่ง": "1 — one",
+    "โดน": "to get (hit) — bad-news passive",
+    "คดี": "(legal) case",
+    "พิซซ่า": "pizza"
+   }
+  },
+  {
+   "id": "rs-defamation",
+   "group": "Medium",
+   "name": "Defamation",
+   "description": "A journalist, bail, a settlement, and a daughter studying law.",
+   "lines": [
+    [
+     "นักการเมือง|ฟ้อง|นักข่าว|หมิ่นประมาท",
+     "A politician sues a journalist for defamation."
+    ],
+    [
+     "นักข่าว|บอก|ว่า|ตัวเอง|บริสุทธิ์",
+     "The journalist says he is innocent."
+    ],
+    [
+     "นักข่าว|ได้|ประกันตัว",
+     "The journalist is granted bail."
+    ],
+    [
+     "ทั้ง|สอง|ฝ่าย|ไกล่เกลี่ย|แล้ว|ยอมความ",
+     "Both sides mediate and settle."
+    ],
+    [
+     "ศาล|เลย|ยกฟ้อง",
+     "So the court dismisses the case."
+    ],
+    [
+     "คืน|นั้น ลูกสาว|นักข่าว|อ่านหนังสือ|สอบ|วิชา|กฎหมาย",
+     "That night the journalist's daughter is revising for her law exam."
+    ],
+    [
+     "เธอ|ท่อง|ว่า หมิ่นประมาท|คือ|มาตรา 326 ส่วน มาตรา_112|คือ|หมิ่นพระบรมเดชานุภาพ",
+     "She recites: \"Defamation is Section 326; Section 112 is lèse-majesté.\""
+    ],
+    [
+     "เพื่อน|เธอ|บอก|ว่า ใน|เน็ต|เรียก|มาตรา_112|ว่า พิซซ่า",
+     "Her friend says that online, Section 112 is called \"pizza\"."
+    ],
+    [
+     "พ่อ: เรื่อง|หมิ่นประมาท พ่อ|จำ|ได้|แม่น|แล้ว|ลูก",
+     "Her father: \"Defamation, love? I know that one by heart now.\""
+    ]
+   ],
+   "picks": {
+    "นักการเมือง": "politician",
+    "ฟ้อง": "to sue / prosecute",
+    "นักข่าว": "journalist",
+    "หมิ่นประมาท": "defamation",
+    "บอก": "to tell / say",
+    "ว่า": "that (reporting) / to say",
+    "ตัวเอง": "oneself / you (cute, between couples)",
+    "บริสุทธิ์": "innocent",
+    "และ": "and",
+    "ได้": "can / get / did",
+    "ประกันตัว": "bail / to post bail",
+    "ทั้ง": "both / all / entire",
+    "สอง": "2 — two",
+    "ฝ่าย": "side / party / department",
+    "ไกล่เกลี่ย": "to mediate / settle",
+    "แล้ว": "already / and then",
+    "ยอมความ": "to settle and drop charges",
+    "ศาล": "court",
+    "เลย": "completely / immediately / really",
+    "ยกฟ้อง": "to dismiss the case / acquit",
+    "คืน": "night / to give back",
+    "นั้น": "that (after a noun)",
+    "ลูกสาว": "daughter",
+    "อ่านหนังสือ": "to study, revise",
+    "อ่าน": "to read",
+    "หนังสือ": "book",
+    "สอบ": "exam; to take an exam",
+    "วิชา": "subject",
+    "กฎหมาย": "law",
+    "เธอ": "you (intimate) / she",
+    "ท่อง": "to memorise, recite",
+    "คือ": "is / namely / I mean",
+    "มาตรา": "(classifier) sections of a law",
+    "ส่วน": "part / as for",
+    "มาตรา 112": "Article 112 (lèse-majesté)",
+    "หมิ่นพระบรมเดชานุภาพ": "lèse-majesté (legal term)",
+    "หมิ่น": "to insult, defame",
+    "พระบรมเดชานุภาพ": "royal majesty",
+    "เพื่อน": "friend",
+    "ใน": "in / inside",
+    "เน็ต": "net / internet (short)",
+    "เรียก": "to call (a name / summon)",
+    "พิซซ่า": "Article 112 (code word, lit. pizza)",
+    "พ่อ": "father / dad",
+    "เรื่อง": "story / matter / about",
+    "จำ": "to remember",
+    "แม่น": "right / correct",
+    "ลูก": "child / kid (one's own)"
+   }
+  },
+  {
+   "id": "rs-eight-oclock",
+   "group": "Medium",
+   "name": "Eight O'Clock",
+   "description": "Flag, anthem, and what people hold in respect.",
+   "lines": [
+    [
+     "แปด|โมง|เช้า ทุกคน|ยืนเคารพธงชาติ",
+     "At eight in the morning, everyone stands for the national anthem."
+    ],
+    [
+     "ใน|โรงหนัง|จะ|เปิด|เพลงสรรเสริญพระบารมี|ก่อน|หนัง|เริ่ม",
+     "In cinemas they play the royal anthem before the film starts."
+    ],
+    [
+     "หลาย|บ้าน|ติด|พระบรมฉายาลักษณ์",
+     "Many homes have a royal portrait on the wall."
+    ],
+    [
+     "ชาติ_ศาสนา_พระมหากษัตริย์|คือ|ความเป็นไทย",
+     "Nation, religion and monarchy are \"Thainess\"."
+    ],
+    [
+     "เพื่อน|คน|ไทย|แนะนำ|ฉัน|ว่า ห้ามวิจารณ์สถาบัน เพราะ|คน|ไทย|เคารพ|มาก",
+     "A Thai friend advises me not to criticise the monarchy, because Thais hold it in deep respect."
+    ],
+    [
+     "วันแม่ ลูก|กราบ|เท้า|แม่",
+     "On Mother's Day, children bow down at their mothers' feet."
+    ]
+   ],
+   "picks": {
+    "แปด": "8 — eight",
+    "โมง": "o'clock (daytime hours)",
+    "เช้า": "morning",
+    "ทุกคน": "everyone",
+    "ยืนเคารพธงชาติ": "to stand for the national anthem",
+    "ยืน": "to stand",
+    "เคารพ": "to respect",
+    "ธงชาติ": "national flag",
+    "ใน": "in / inside",
+    "โรงหนัง": "cinema",
+    "จะ": "will / going to",
+    "เปิด": "to open / turn on",
+    "เพลงสรรเสริญพระบารมี": "royal anthem",
+    "เพลง": "song / music",
+    "สรรเสริญพระบารมี": "praising the King (the royal anthem)",
+    "ก่อน": "before / first",
+    "หนัง": "movie / film",
+    "เริ่ม": "to start / begin",
+    "หลาย": "many / several",
+    "บ้าน": "house / home",
+    "ติด": "to stick / be stuck / hooked",
+    "พระบรมฉายาลักษณ์": "royal portrait",
+    "ชาติ ศาสนา พระมหากษัตริย์": "nation, religion, king",
+    "คือ": "is / namely / I mean",
+    "ความเป็นไทย": "Thainess",
+    "ห้ามวิจารณ์สถาบัน": "don't criticise the monarchy",
+    "ห้าม": "to forbid / no (doing)",
+    "วิจารณ์": "to criticise, review",
+    "สถาบัน": "institution; the monarchy",
+    "วันแม่": "Mother's Day",
+    "ลูก": "child / kid (one's own)",
+    "กราบ": "to prostrate",
+    "เท้า": "foot",
+    "แม่": "mother / mum"
+   }
+  },
+  {
+   "id": "rs-kids-birthday-party",
+   "group": "Easy",
+   "name": "Ten Guests, Twenty Kids",
+   "description": "Mum planned for ten. Twenty turned up.",
+   "lines": [
+    [
+     "แม่|คิด|ว่า|เพื่อน|ลูก|จะ|มา|งาน|วันเกิด|อย่างมาก|ก็|สิบ|คน",
+     "Mum thinks ten of her son's friends will come to his party, at most."
+    ],
+    [
+     "แต่|มา|จริง|ยี่สิบ|คน มากกว่า|ที่|คิด|ไว้|ตั้ง|สองเท่า",
+     "But twenty turn up: twice as many as she expected."
+    ],
+    [
+     "ขนม|ไม่พอ แม่|เลย|ต้อง|สั่ง|พิซซ่า|เพิ่ม",
+     "There aren't enough snacks, so Mum has to order pizza."
+    ],
+    [
+     "ร้าน|บอก|ว่า ไม่เกิน|ครึ่ง|ชั่วโมง|ถึง|ค่ะ",
+     "The shop says, \"It'll be with you in half an hour at most.\""
+    ],
+    [
+     "เด็ก|ส่วนใหญ่|ชอบ|พิซซ่า มี|แค่|ส่วนน้อย|ที่|กิน|ผัก",
+     "Most of the kids love pizza; only a few eat any vegetables."
+    ],
+    [
+     "งาน|เลิก|แล้ว ขยะ|เยอะ|จน|ถังขยะ|เต็ม",
+     "After the party there's so much rubbish the bin is full."
+    ]
+   ],
+   "picks": {
+    "แม่": "mother / mum",
+    "คิด": "to think",
+    "ว่า": "that (reporting) / to say",
+    "เพื่อน": "friend",
+    "ลูก": "child / kid (one's own)",
+    "จะ": "will / going to",
+    "มา": "to come",
+    "งาน": "work / job / event",
+    "วันเกิด": "birthday",
+    "อย่างมาก": "at most",
+    "ก็": "then / also / well…",
+    "สิบ": "10 — ten",
+    "คน": "person / people",
+    "แต่": "but",
+    "จริง": "true / real",
+    "ยี่สิบ": "20 — twenty",
+    "มากกว่า": "more than",
+    "ที่": "that / which / at / place",
+    "ไว้": "(keep / for later)",
+    "ตั้ง": "to set up / place / a whole lot of",
+    "สองเท่า": "double / twice as much",
+    "ขนม": "snack / sweet",
+    "ไม่พอ": "not enough",
+    "ไม่": "not / no",
+    "พอ": "enough / as soon as",
+    "เลย": "so / therefore (casual)",
+    "ต้อง": "must / have to",
+    "สั่ง": "to order",
+    "พิซซ่า": "pizza",
+    "เพิ่ม": "to add / increase",
+    "ร้าน": "shop / store",
+    "บอก": "to tell / say",
+    "ไม่เกิน": "not more than / no more than",
+    "เกิน": "over / exceeding / too much",
+    "ครึ่ง": "half",
+    "ชั่วโมง": "hour",
+    "ถึง": "to arrive / reach / until",
+    "ค่ะ": "polite particle (female, statement)",
+    "เด็ก": "child / kid",
+    "ส่วนใหญ่": "most / the majority",
+    "ชอบ": "to like",
+    "มี": "to have / there is",
+    "แค่": "only / just",
+    "ส่วนน้อย": "a minority / a small part",
+    "กิน": "to eat",
+    "ผัก": "vegetables",
+    "เลิก": "to stop / quit / break up",
+    "แล้ว": "already / and then",
+    "ขยะ": "rubbish / garbage / trash",
+    "เยอะ": "a lot / lots (casual)",
+    "จน": "until / poor",
+    "ถังขยะ": "bin",
+    "เต็ม": "full"
+   }
+  },
+  {
+   "id": "rs-assault-case",
+   "group": "Medium",
+   "name": "The Assault Case",
+   "description": "Charged, denied, convicted.",
+   "lines": [
+    [
+     "ข่าว|รายงาน|คดี|ล่วงละเมิดทางเพศ เหยื่อ|เป็น|ผู้หญิง|อายุ|สามสิบ|ปี",
+     "The news reports a sexual assault case. The victim is a woman of thirty."
+    ],
+    [
+     "ตำรวจ|จับกุม|ผู้ต้องสงสัย",
+     "Police arrest a suspect."
+    ],
+    [
+     "ข้อกล่าวหา|คือ|ข่มขืน",
+     "The charge is rape."
+    ],
+    [
+     "เขา|ปฏิเสธ|ทุก|ข้อกล่าวหา แต่|หลักฐาน|ชัดเจน",
+     "He denies all the charges, but the evidence is clear."
+    ],
+    [
+     "ศาล|ไม่|ให้|ประกันตัว เขา|ต้อง|รอ|ฟัง|คำพิพากษา",
+     "The court refuses bail; he must await the verdict."
+    ],
+    [
+     "สุดท้าย|ศาล|ตัดสิน|จำคุก|เขา|สิบห้า|ปี",
+     "In the end the court sentences him to fifteen years in prison."
+    ],
+    [
+     "เหยื่อ|บอก|นักข่าว|ว่า ขอบคุณ|ทุก|คน|ที่|เชื่อ|ฉัน|ค่ะ",
+     "The victim tells reporters, \"Thank you to everyone who believed me.\""
+    ]
+   ],
+   "picks": {
+    "ข่าว": "news",
+    "รายงาน": "report",
+    "คดี": "(legal) case",
+    "ล่วงละเมิดทางเพศ": "sexual assault / abuse",
+    "ล่วงละเมิด": "to violate, abuse",
+    "ทางเพศ": "sexual",
+    "ตำรวจ": "police / police officer",
+    "จับกุม": "to arrest (formal)",
+    "ผู้ต้องสงสัย": "suspect",
+    "ข้อกล่าวหา": "accusation / charge",
+    "คือ": "is / namely / I mean",
+    "ข่มขืน": "rape / to rape",
+    "เขา": "he / she / they",
+    "ปฏิเสธ": "to deny",
+    "ทุก": "every",
+    "ศาล": "court",
+    "ไม่": "not / no",
+    "ให้": "to give / let / for",
+    "ประกันตัว": "bail / to post bail",
+    "ต้อง": "must / have to",
+    "รอ": "to wait",
+    "ฟัง": "to listen",
+    "คำพิพากษา": "verdict / judgment",
+    "เหยื่อ": "victim / prey / bait",
+    "อยู่": "to be at / stay / live",
+    "กับ": "with / and",
+    "ครอบครัว": "family",
+    "ที่": "that / which / at / place"
+   }
+  }
+ ]
+}
