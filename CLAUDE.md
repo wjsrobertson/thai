@@ -66,6 +66,23 @@ make". The design is docs/backup.md.
   into `extra`, so it's kept, but not merged well). A change to a section bumps its `v` and adds an
   upgrader step; then freeze a new golden file with `--write-current`.
 
+## What goes in a story
+
+The user's calls (2026-12-24), after some stories were found unsuitable. They hold for new stories and for edits:
+
+- **Swearing and lewdness are fine, but never in a context with children:** no child says it, hears it, is called it or
+  is scolded for it. No children with sex or drugs either. Make the characters clearly adults (an age, a wife, a
+  job), in the Thai and in the English.
+- **Show Thailand and Thai people in a good light.** A story about corruption, crime or bad service ends well: the officer
+  refuses the bribe, the crook is caught, someone helps. No sweeping negative lines ("Thais are sick of corruption",
+  "Government work is always slow"). Coups and protests are fine as plain news.
+- **The monarchy and Article 112:** only as a word being learnt or as advice to be respectful, never a story of someone charged.
+- **Slurs** are fine when someone in the story answers them.
+- **A real scene, not a string of target words** (2026-12-04), with Thai checked against docs/thai-writing.md.
+- **Changing a story keeps its words:** same id, and any word it drops goes elsewhere in that story or into another, so no
+  word is left in none and no topic falls below five stories (`python3 -u tools/stories.py coverage`).
+- If an existing story seems unsuitable, list it with a suggestion; the user decides whether it changes.
+
 ## Data (data/decks.json)
 
 Edit stories with `tools/stories.py`. After changing cards or stories, run in order:
