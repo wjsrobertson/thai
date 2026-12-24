@@ -4252,8 +4252,13 @@ html.dialog-kb .modal.confirm-modal {
 .pg-hundred i.mine, .pg-key i.mine { background: var(--accent); }
 .pg-hundred i.more, .pg-key i.more { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 @media (min-width: 720px) { .pg-hundred { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 280px; } }
-.pg-hundred-key { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.pg-hundred-key { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .pg-key { display: flex; align-items: center; gap: 8px; }
+.pg-key-text { flex: 1 1 auto; min-width: 0; }
+/* The headline's two lines that open their words (openNextWords, 2026-12-24): the whole line, with Open at its right. */
+.pg-next { width: 100%; min-height: 44px; padding: 4px 0; background: none; border: 0; border-radius: 0; color: inherit; font-size: calc(15px * var(--fs, 1)); text-align: left; }
+.pg-next > span:not(.pg-open) { text-wrap: balance; } /* not "65%." or "words" alone on the second line */
+@media (min-width: 720px) { .pg-key.pg-next { width: auto; align-self: flex-start; } .pg-key.pg-next .pg-open { margin-left: 8px; } } /* Open by its words, not across the column */
 .pg-key i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--panel-2); }
 .pg-key b { color: var(--ink); }
 /* The habit: the streak, the calendar (a column a week, Monday at the top), this week, the time's parts. */
@@ -4393,7 +4398,7 @@ html.dialog-kb .modal.confirm-modal {
 .pg-head-sub.pg-sub-gap { margin-bottom: 4px; }
 .pg-sub-gap + .pg-week { margin-top: 8px; }
 .pg-to-come { margin: 4px 0 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-align: center; }
-.pg-milestone { color: var(--ink); }
+.pg-milestone { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--ink); }
 /* A panel that folds on a phone (pgFold): here, a wide screen, its own heading and all of it. */
 .pg-fold-only { display: none; }
 .pg-fold-body { display: flex; flex-direction: column; }

@@ -18371,14 +18371,15 @@ const strengthOf = (it) => (!it ? 0 : (it.s || 0) >= PROGRESS_SOLID ? 3 : (it.s 
 
 // Opens Flashcards on a set of words (try:<name>), afresh; or of phrases, on Phrases' (kind 'phrases',
 // 2026-12-02: fading phrases). The topic or list it takes the place of is kept (prefs.tryFrom), for
-// "Carry on with" it (2026-12-13: a set started here used to hide that suggestion).
-function openTrySet(name, label, keys, kind = 'words') {
+// "Carry on with" it (2026-12-13: a set started here used to hide that suggestion). `view` 'wordlist': on its List
+// instead (2026-12-24, the headline's next words), with a topic's Select into list, Add all to list and Read all.
+function openTrySet(name, label, keys, kind = 'words', view = 'flashcards') {
   const from = state.kindScopes[kind];
   if (from && !from.startsWith('try:')) setPreferences({ tryFrom: { ...getPreferences().tryFrom, [kind]: from } });
   const store = loadStore();
   (store.trySets ||= {})[name] = { label, keys: [...keys], kind };
   saveStore(store);
-  setView('flashcards', { section: kind });
+  setView(view, { section: kind });
   state.flashScopeId = null; // the same set again, with new words: started afresh
   selectDeck(`try:${name}`);
   window.scrollTo(0, 0);
@@ -18576,9 +18577,9 @@ function trySuggestions(known) {
   // The next most used words to mark; with none known yet, what marking them is for.
   const f = vocabFreq;
   if (f?.counts) {
-    let gain = 0;
-    let n = 0;
-    for (let i = 0; i < f.words.length && n < 25; i++) if (!known.has(f.words[i]) && store.known?.[f.words[i]] !== 0) { gain += f.counts[i]; n += 1; }
+    const toMark = nextMostUsed({ has: (w) => known.has(w) || store.known?.[w] === 0 }, (m) => m === 25); // not answered yet
+    const gain = countOf(toMark);
+    const n = toMark.length;
     if (n >= 5) add('mark', 'vocab', 60 - ((today.v || 0) >= 25 ? 30 : 0), {
       title: known.size ? `Mark ${n} more common words` : 'Mark the words you know already',
       why: known.size ? `Together they make up about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.` // "Those you know add about…" till the user asked (2026-12-01)
@@ -18972,6 +18973,29 @@ function pgFold(p, id, { name, line, n, what }) {
 // How many of the cards at each strength: [not yet, learning, young, solid].
 const strengthCounts = (cards, of) => cards.reduce((n, c) => { n[of(c)] += 1; return n; }, [0, 0, 0, 0]);
 
+// The most used words you don't know yet, the most used first: { w, count }, until `enough(n, count)` says so. Those the
+// headline counts as next, and opens as a list, so the two are the same words. As Vocabulary's Most used asks them:
+// without the words only Slang & Swearing has (it counted ออกไป and พวกมัน till 2026-12-24, which Vocabulary never
+// asks), nor phrases, which don't count as words known.
+function nextMostUsed(known, enough) {
+  const index = vocabIndex();
+  const out = [];
+  let count = 0;
+  for (let i = 0; i < vocabFreq.words.length && !enough(out.length, count); i++) {
+    const w = vocabFreq.words[i];
+    const e = !known.has(w) && index.get(w);
+    if (!e || e.phrase || e.cards.every(vocabSlangOnly) || isPhraseCard(vocabWordCard(w).card)) continue;
+    count += vocabFreq.counts[i];
+    out.push({ w, count: vocabFreq.counts[i] });
+  }
+  return out;
+}
+const countOf = (next) => next.reduce((n, x) => n + x.count, 0);
+// Them on Words' List, as a set of their own, not a list of yours (2026-12-24, the user's request: "view both of these
+// as a temporary list to do with what I like, as per a usual word list"). The words as they were when opened: they stay
+// when you learn one, and Home's Open makes the set again.
+const openNextWords = (name, label, next) => pgGo(() => openTrySet(name, label, next.map((x) => cardKey(vocabWordCard(x.w).card)), 'words', 'wordlist'));
+
 // How much everyday Thai your words make up: each word's share of the words in the subtitles
 // (frequency.json's counts), summed over those you know.
 function progressHeadline(known) {
@@ -18990,14 +19014,14 @@ function progressHeadline(known) {
   f.words.forEach((w, i) => { if (known.has(w)) mine += f.counts[i]; });
   const cover = mine / f.total;
   if (!n) { // none yet: what it's for, not a big 0% (2026-12-13)
-    let first = 0;
-    for (let i = 0; i < Math.min(25, f.words.length); i++) first += f.counts[i];
+    const next = nextMostUsed(known, (m) => m === 25);
+    const first = countOf(next);
     const b = pEl('button', 'pg-btn pg-fill', 'Mark words you know');
     b.type = 'button';
     b.addEventListener('click', openVocabMarking);
     text.append(pEl('h2', 'pg-title', 'How much everyday Thai do you know?'),
       pEl('p', 'pg-lead', `Just 25 words make up ${Math.round(first / f.total * 100)} of every 100 said in Thai films and TV. Mark the ones you know, and your share shows here.`), b);
-    p.append(text, progressHundred(0, first / f.total));
+    p.append(text, progressHundred(0, next));
     return p;
   }
   const big = pEl('div', 'pg-big', `${Math.round(cover * 100)}%`);
@@ -19016,52 +19040,64 @@ function progressHeadline(known) {
   go.type = 'button';
   go.addEventListener('click', openVocabMarking);
   // The next 25 of the most used you don't know yet: what they'd add.
-  let add = 0;
-  let taken = 0;
-  for (let i = 0; i < f.words.length && taken < 25; i++) if (!known.has(f.words[i])) { add += f.counts[i]; taken += 1; }
   const next = progressMilestone(known, mine);
-  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(next ? [pEl('p', 'pg-note pg-milestone', next)] : []), go);
-  p.append(text, progressHundred(cover, add / f.total));
+  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(next ? [next] : []), go);
+  p.append(text, progressHundred(cover, nextMostUsed(known, (m) => m === 25)));
   return p;
 }
 
 // What's next (2026-12-13): how many more of the most used words take you to the next 5%, or the next 1%
 // where that's over 100 words away. Where it is, with no date on it: no pressure (the user's call on Try next).
+// A tap opens the words (openNextWords).
 function progressMilestone(known, mine) {
   const f = vocabFreq;
   const now = Math.round(mine / f.total * 100);
-  const wordsTo = (pct) => {
-    let sum = mine;
-    let n = 0;
-    for (let i = 0; i < f.words.length && sum / f.total * 100 < pct; i++) if (!known.has(f.words[i])) { sum += f.counts[i]; n += 1; }
-    return sum / f.total * 100 >= pct ? n : Infinity;
-  };
   for (const pct of [Math.floor(now / 5) * 5 + 5, now + 1]) {
-    const n = wordsTo(pct);
-    if (n <= 100 || (pct === now + 1 && n < Infinity)) return `The next ${n === 1 ? 'common word takes' : `${fmtCount(n)} common words take`} you to ${pct}%.`;
+    const there = (sum) => (mine + sum) / f.total * 100 >= pct;
+    const next = nextMostUsed(known, (n, sum) => there(sum));
+    const n = next.length;
+    if (!n || !there(countOf(next)) || (n > 100 && pct !== now + 1)) continue;
+    const b = pEl('button', 'pg-next pg-milestone');
+    b.type = 'button';
+    b.append(pEl('span', '', `The next ${n === 1 ? 'common word takes' : `${fmtCount(n)} common words take`} you to ${pct}%.`), pgOpen());
+    b.addEventListener('click', () => openNextWords('next-step', `Next ${plural(n, 'word')} to ${pct}%`, next));
+    return b;
   }
-  return '';
+  return null;
 }
 
 // Every 100 words said in Thai films and TV as 100 squares (2026-12-02, in place of the most used words'
 // curve, the user: "the chart itself is confusing... it needs to show it differently"): yours filled,
 // what the next 25 most used you don't know would add lighter, the rest empty. 20 a row on a phone,
-// 10 beside the words on a wider screen (styles.css).
-function progressHundred(cover, add) {
+// 10 beside the words on a wider screen (styles.css). `next`: those 25 (nextMostUsed), which a tap on their line opens.
+function progressHundred(cover, next) {
+  const add = countOf(next) / vocabFreq.total;
+  const nextName = `next ${next.length === 1 ? '' : `${next.length} `}most used word${next.length === 1 ? '' : 's'}`;
   const mine = Math.min(100, Math.round(cover * 100));
   const more = Math.min(100 - mine, Math.round((cover + add) * 100) - mine);
   const box = pEl('div', 'pg-hundred-box');
   const grid = pEl('div', 'pg-hundred');
   grid.setAttribute('role', 'img');
-  grid.setAttribute('aria-label', `Of every 100 words said: ${mine} you know; the next 25 most used words would add ${more}; ${100 - mine - more} are other words.`);
+  grid.setAttribute('aria-label', `Of every 100 words said: ${mine} you know; the ${nextName} would add ${more}; ${100 - mine - more} are other words.`);
   for (let i = 0; i < 100; i++) grid.append(pEl('i', i < mine ? 'mine' : i < mine + more ? 'more' : ''));
   const key = pEl('div', 'pg-hundred-key');
-  const item = (cls, n, what) => {
-    const k = pEl('span', 'pg-key');
-    k.append(pEl('i', cls), pEl('b', '', fmtCount(n)), ` ${what}`);
+  const item = (cls, n, what, tag = 'span') => {
+    const k = pEl(tag, 'pg-key');
+    const words = pEl('span', 'pg-key-text');
+    words.append(pEl('b', '', fmtCount(n)), ` ${what}`);
+    k.append(pEl('i', cls), words);
     return k;
   };
-  key.append(item('mine', mine, 'you know'), item('more', more, 'more with the next 25 most used words'), item('', 100 - mine - more, 'other words'));
+  const rows = [item('mine', mine, 'you know'), item('', 100 - mine - more, 'other words')];
+  if (next.length) { // none left to learn: no line for them
+    const b = item('more', more, `more with the ${nextName}`, 'button');
+    b.type = 'button';
+    b.classList.add('pg-next');
+    b.append(pgOpen());
+    b.addEventListener('click', () => openNextWords('next-most-used', `Next ${plural(next.length, 'most used word')}`, next));
+    rows.splice(1, 0, b);
+  }
+  key.append(...rows);
   box.append(pEl('p', 'pg-hundred-head', 'Of every 100 words said'), grid, key);
   return box;
 }

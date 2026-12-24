@@ -14383,3 +14383,21 @@ keys too.
   the rest of One by one. What was answered is kept; the list's dialog doesn't come back, nor does a word opened over
   it. Checked with real touches (`tools/probes/wizard_tab_tap.py`, 390×664 and 390×844 Light, Largest): from a
   Vocabulary list, the phrases' list, a topic's words and stories, to Words, Vocab and More, the pinned row and ‹.
+
+## Home: the next words open as a list (2026-12-24)
+
+The user, of the headline's "The next 6 common words take you to 60%" and "8 more with the next 25 most used words": "I
+would like to be able to view both of these as a temporary list to do with what I like, as per a usual word list with the
+'select..' and 'add ... ' buttons". Each line is a button now, with Home's outlined Open at its right.
+
+- **The list** is one of Try next's sets (`try:next-step`, `try:next-most-used`), opened on Words' List instead of Cards
+  (`openTrySet`'s `view`). So it has a topic's buttons (Select into list, Add all to list, Read all), Learn and Cards go
+  by it, it isn't among your lists, and the picker opens on the choice it took the place of. No store change.
+- **A set is as it was when opened:** a word marked known stays in it. Open on Home makes it again.
+- **`nextMostUsed` is the one place they're chosen**, for the figures and the lists, so the two can't differ. It's what
+  Vocabulary's Most used asks: a word only Slang & Swearing has isn't counted (ออกไป, 157th, and พวกมัน, 240th, were,
+  though Vocabulary never asks them), nor a phrase. Try next's "Mark 25 more common words" goes by it too.
+- **Text:** the squares' key is 15 px, from 14, as one of its lines is tapped (style guide §2). None left to learn: no line.
+- Checked with `tools/probes/home_next_words.py` at 390×664, 390×844 (E-ink, Largest), 430×844 (Light) and 1280×800
+  (Light): the words, their order and shares against frequency.json; both buttons on the List; a reload; Cards; none,
+  all but one and all known. Not yet tried on the iPhone.
