@@ -1,0 +1,102 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-who-did-this-on-the-carpet",
+   "group": "Easy",
+   "name": "Whose Is This?",
+   "description": "Something on the carpet, and two suspects.",
+   "lines": [
+    [
+     "แพร: อึ|ใคร|อยู่|บน|พรม|เนี่ย",
+     "Prae: \"Whose poo is this on the carpet?\""
+    ],
+    [
+     "ก้อง: ไม่|ใช่|ของ|ผม|แน่_ๆ",
+     "Kong: \"It's definitely not mine.\""
+    ],
+    [
+     "แพร: หึ ตลก|มาก|นะ",
+     "Prae: \"Hmph. Very funny.\""
+    ],
+    [
+     "ก้อง: ฮ่า_ๆ ขอโทษ|ครับ เดี๋ยว|ผม|เก็บ|เอง",
+     "Kong: \"Haha! Sorry. I'll clean it up.\""
+    ],
+    [
+     "หมา|นั่ง|ทำ|หน้า|เศร้า|อยู่|ข้าง|โซฟา",
+     "The dog sits by the sofa, looking sad."
+    ],
+    [
+     "ก้อง|พูด|แทน|หมา",
+     "Kong speaks for the dog."
+    ],
+    [
+     "ก้อง: ฮือ_ๆ แม่|อย่า|โกรธ|หนู|เลย|นะ",
+     "Kong: \"Boo-hoo! Don't be cross with me, Mum.\""
+    ],
+    [
+     "แพร|หัวเราะ แล้ว|ก็|ลูบ|หัว|มัน",
+     "Prae laughs, and strokes its head."
+    ],
+    [
+     "แพร: โอเค ไม่|โกรธ|แล้ว แต่|พรุ่งนี้|พา|มัน|ไป|อึ|ข้างนอก|นะ",
+     "Prae: \"OK, I'm not cross any more. But tomorrow, take it outside to poo.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-who-ate-my-cake",
+   "group": "Easy",
+   "name": "Who Ate My Cake?",
+   "description": "A chat between two friends who share a flat.",
+   "lines": [
+    [
+     "มิ้นท์: เค้ก|ใน|ตู้เย็น|หาย|ไป|ไหน",
+     "Mint: \"Where's the cake in the fridge gone?\""
+    ],
+    [
+     "แป้ง: อิอิ ไม่|รู้|สิ",
+     "Paeng: \"Hee-hee. No idea.\""
+    ],
+    [
+     "มิ้นท์: แก|กิน|ใช่ไหม",
+     "Mint: \"You ate it, didn't you?\""
+    ],
+    [
+     "แป้ง: แค่|คำ|เดียว|เอง",
+     "Paeng: \"Only one bite.\""
+    ],
+    [
+     "มิ้นท์: หึ คำ|เดียว|หมด|กล่อง|เลย|เหรอ",
+     "Mint: \"Hmph. One bite, and the whole box is gone?\""
+    ],
+    [
+     "มิ้นท์: ฮือ_ๆ ฉัน|อุตส่าห์|เก็บ|ไว้|กิน|คืนนี้",
+     "Mint: \"Boo-hoo! I was saving it specially for tonight.\""
+    ],
+    [
+     "แป้ง: เปิด|ประตู|สิ",
+     "Paeng: \"Open your door.\""
+    ],
+    [
+     "แป้ง|ยืน|อยู่|หน้า|ห้อง ถือ|เค้ก|กล่อง|ใหม่|มา|ด้วย",
+     "Paeng is standing outside the room, holding a new box of cake."
+    ],
+    [
+     "มิ้นท์: ฮ่า_ๆ งั้น|หาย|โกรธ|แล้ว มา|กิน|ด้วยกัน",
+     "Mint: \"Haha! Then I'm not cross any more. Come and eat it with me.\""
+    ]
+   ],
+   "picks": {
+    "คำ": "(classifier) mouthfuls, bites",
+    "ด้วย": "too / also / with / please",
+    "หน้า": "in front of",
+    "อยู่": "ongoing (after verb)"
+   }
+  }
+ ]
+}

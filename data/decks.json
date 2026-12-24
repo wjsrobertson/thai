@@ -472,7 +472,8 @@
         { "thai": "เจ็บ", "translit": "jèp", "english": "to hurt / be in pain", "note": "e.g. เจ็บหัว = my head hurts." },
         { "thai": "ปวด", "translit": "pùat", "english": "to ache", "note": "e.g. ปวดท้อง = stomach ache." },
         { "thai": "เนื้อ", "translit": "nʉ́a", "english": "flesh, body" },
-        { "thai": "ขับถ่าย", "translit": "khàp-thàai", "english": "to go to the toilet (polite, medical)" }
+        { "thai": "ขับถ่าย", "translit": "khàp-thàai", "english": "to go to the toilet (polite, medical)" },
+        { "thai": "อึ", "translit": "ʉ̀", "english": "poo; to poo", "note": "The everyday word, said most to children. ขี้ is ruder." }
       ]
     },
     {
@@ -13835,6 +13836,24 @@
       "cards": ["ย่า::grandmother (paternal)", "ยึดถือ::to hold to, go by (a belief, a rule)", "กฎเกณฑ์::rules", "สาม::3 — three", "ข้อ::(classifier) questions, items, points", "เวลา::time / when", "กินข้าว::to eat, have a meal", "หนึ่ง::1 — one", "ล้าง::to wash", "มือ::hand", "ก่อน::before / first", "สอง::2 — two", "อย่า::don't", "พูด::to speak / say", "ตอน::when / during / part", "เคี้ยว::to chew", "เหลือ::left over / remain", "ข้าว::rice", "เจมส์::James (nickname, from English)", "มา::to come", "ที่::at", "บ้าน::house / home", "เป็น::to be (identity / role)", "ครั้งแรก::the first time", "เขา::he / she / they", "ฝ่าฝืน::to break, disobey (a rule)", "ทุก::every", "ขอโทษ::sorry / excuse me", "ครับ::polite particle (male)", "ผม::I / me (male)", "ไม่::not / no", "รู้::to know (information)", "ไม่เป็นไร::never mind / it's fine", "ไร::what (spoken short form)", "ลูก::child / kid (one's own)", "กฎ::rule / law", "นี้::this (after a noun)", "มี::to have / there is", "ไว้::(keep / for later)", "ให้::to give / let / for", "หลาน::nephew / niece / grandchild", "เป็นธรรม::fair, just", "เลย::at all / totally / so (then)", "ค่ะ::polite particle (female, statement)"]
     },
     {
+      "id": "rs-who-did-this-on-the-carpet",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Whose Is This?",
+      "description": "Something on the carpet, and two suspects.",
+      "passage": [{"th": "แพร: อึ|ใคร|อยู่|บน|พรม|เนี่ย", "en": "Prae: \"Whose poo is this on the carpet?\""}, {"th": "ก้อง: ไม่|ใช่|ของ|ผม|แน่_ๆ", "en": "Kong: \"It's definitely not mine.\""}, {"th": "แพร: หึ ตลก|มาก|นะ", "en": "Prae: \"Hmph. Very funny.\""}, {"th": "ก้อง: ฮ่า_ๆ ขอโทษ|ครับ เดี๋ยว|ผม|เก็บ|เอง", "en": "Kong: \"Haha! Sorry. I'll clean it up.\""}, {"th": "หมา|นั่ง|ทำ|หน้า|เศร้า|อยู่|ข้าง|โซฟา", "en": "The dog sits by the sofa, looking sad."}, {"th": "ก้อง|พูด|แทน|หมา", "en": "Kong speaks for the dog."}, {"th": "ก้อง: ฮือ_ๆ แม่|อย่า|โกรธ|หนู|เลย|นะ", "en": "Kong: \"Boo-hoo! Don't be cross with me, Mum.\""}, {"th": "แพร|หัวเราะ แล้ว|ก็|ลูบ|หัว|มัน", "en": "Prae laughs, and strokes its head."}, {"th": "แพร: โอเค ไม่|โกรธ|แล้ว แต่|พรุ่งนี้|พา|มัน|ไป|อึ|ข้างนอก|นะ", "en": "Prae: \"OK, I'm not cross any more. But tomorrow, take it outside to poo.\""}],
+      "cards": ["แพร::Prae (nickname; lit. fine silk)", "อึ::poo; to poo", "ใคร::who", "อยู่::to be at / stay / live", "บน::on / on top of / above", "พรม::rug / carpet", "เนี่ย::this here (emphatic)", "ก้อง::Kong (nickname; lit. to echo)", "ไม่::not / no", "ใช่::yes / that's right", "ของ::of / belonging to", "ผม::I / me (male)", "แน่ ๆ::for sure, definitely", "หึ::hmph (a scoff)", "ตลก::funny", "มาก::very / a lot", "นะ::softener / \"you know?\"", "ฮ่า ๆ::haha", "ขอโทษ::sorry / excuse me", "ครับ::polite particle (male)", "เดี๋ยว::in a moment / wait", "เก็บ::to keep / collect / tidy", "เอง::self / just / only", "หมา::dog (casual)", "นั่ง::to sit", "ทำ::to do / to make", "หน้า::face / front", "เศร้า::sad", "ข้าง::side / beside / next to", "โซฟา::sofa", "พูด::to speak / say", "แทน::instead of", "ฮือ ๆ::boo-hoo (sobbing)", "แม่::mother / mum", "อย่า::don't", "โกรธ::angry", "หนู::I / me (girl or young woman, to elders)", "เลย::at all / totally / so (then)", "หัวเราะ::to laugh", "แล้ว::already / and then", "ก็::then / also / well…", "ลูบ::to stroke", "หัว::head", "มัน::it / (rude) he, she", "โอเค::OK", "แต่::but", "พรุ่งนี้::tomorrow", "พา::to take (someone) / lead", "ไป::to go", "ข้างนอก::outside"]
+    },
+    {
+      "id": "rs-who-ate-my-cake",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Who Ate My Cake?",
+      "description": "A chat between two friends who share a flat.",
+      "passage": [{"th": "มิ้นท์: เค้ก|ใน|ตู้เย็น|หาย|ไป|ไหน", "en": "Mint: \"Where's the cake in the fridge gone?\""}, {"th": "แป้ง: อิอิ ไม่|รู้|สิ", "en": "Paeng: \"Hee-hee. No idea.\""}, {"th": "มิ้นท์: แก|กิน|ใช่|ไหม", "en": "Mint: \"You ate it, didn't you?\""}, {"th": "แป้ง: แค่|คำ|เดียว|เอง", "en": "Paeng: \"Only one bite.\""}, {"th": "มิ้นท์: หึ คำ|เดียว|หมด|กล่อง|เลย|เหรอ", "en": "Mint: \"Hmph. One bite, and the whole box is gone?\""}, {"th": "มิ้นท์: ฮือ_ๆ ฉัน|อุตส่าห์|เก็บ|ไว้|กิน|คืนนี้", "en": "Mint: \"Boo-hoo! I was saving it specially for tonight.\""}, {"th": "แป้ง: เปิด|ประตู|สิ", "en": "Paeng: \"Open your door.\""}, {"th": "แป้ง|ยืน|อยู่|หน้า|ห้อง ถือ|เค้ก|กล่อง|ใหม่|มา|ด้วย", "en": "Paeng is standing outside the room, holding a new box of cake."}, {"th": "มิ้นท์: ฮ่า_ๆ งั้น|หาย|โกรธ|แล้ว มา|กิน|ด้วยกัน", "en": "Mint: \"Haha! Then I'm not cross any more. Come and eat it with me.\""}],
+      "cards": ["มิ้นท์::Mint (nickname, from English)", "เค้ก::cake", "ใน::in / inside", "ตู้เย็น::refrigerator", "หาย::to disappear / get better / be lost", "ไป::to go", "ไหน::where / which", "แป้ง::Paeng (nickname; lit. powder)", "อิอิ::hee-hee", "ไม่::not / no", "รู้::to know (information)", "สิ::emphatic / \"do it\"", "แก::you (very casual / rude)", "กิน::to eat", "ใช่ไหม::…right? / isn't it?", "ใช่::yes / that's right", "ไหม::yes/no question particle", "แค่::only / just", "คำ::(classifier) mouthfuls, bites", "เดียว::single / alone / one", "เอง::self / just / only", "หึ::hmph (a scoff)", "หมด::all gone / used up", "กล่อง::box", "เลย::completely / immediately / really", "เหรอ::really? / is that so?", "ฮือ ๆ::boo-hoo (sobbing)", "ฉัน::I / me (female, informal)", "อุตส่าห์::to go to the trouble of", "เก็บ::to keep / collect / tidy", "ไว้::(keep / for later)", "คืนนี้::tonight", "เปิด::to open / turn on", "ประตู::door", "ยืน::to stand", "อยู่::ongoing (after verb)", "หน้า::in front of", "ห้อง::room", "ถือ::to hold / carry", "ใหม่::new / again", "มา::to come", "ด้วย::too / also / with / please", "ฮ่า ๆ::haha", "งั้น::like that / then / in that case", "โกรธ::angry", "แล้ว::already / and then", "ด้วยกัน::together"]
+    },
+    {
       "id": "read-market",
       "category": "Reading",
       "group": "Medium",
@@ -21515,7 +21534,8 @@
         { "thai": "กรี๊ด", "translit": "gríit", "english": "eeek! (scream)" },
         { "thai": "ฮั่นแน่", "translit": "hân-nɛ̂ɛ", "english": "aha! caught you!" },
         { "thai": "อู้", "translit": "ûu", "english": "ooh! (surprise, pain)" },
-        { "thai": "อ้า", "translit": "âa", "english": "ah! (surprise, realising)" }
+        { "thai": "อ้า", "translit": "âa", "english": "ah! (surprise, realising)" },
+        { "thai": "ฮ่า ๆ", "translit": "hâa-hâa", "english": "haha", "note": "Laughing aloud. In chat it's more often 555." }
       ]
     },
     {
@@ -21546,7 +21566,8 @@
         { "thai": "เอ", "translit": "ee", "english": "hmm, now…", "note": "Wondering aloud." },
         { "thai": "เอ้อ", "translit": "ə̂ə", "english": "oh, by the way", "note": "Something has just come to mind." },
         { "thai": "โหย", "translit": "hǒoi", "english": "aw, come on; good grief" },
-        { "thai": "อื้อหือ", "translit": "ʉ̂ʉ-hʉ̌ʉ", "english": "wow, whoa" }
+        { "thai": "อื้อหือ", "translit": "ʉ̂ʉ-hʉ̌ʉ", "english": "wow, whoa" },
+        { "thai": "ฮือ ๆ", "translit": "hʉʉ-hʉʉ", "english": "boo-hoo (sobbing)", "note": "Often a joke, in chat above all." }
       ]
     },
     {
@@ -22180,7 +22201,8 @@
         { "thai": "ที่แท้", "translit": "thîi-tɛ́ɛ", "english": "in fact, it turns out", "note": "ที่แท้ก็เธอนี่เอง = So it was you all along." },
         { "thai": "นักหนา", "translit": "nák-nǎa", "english": "so very, terribly", "note": "Often a grumble: บอกนักหนาแล้วว่าอย่าไป = I've told you time and again not to go." },
         { "thai": "ถึงขนาด", "translit": "thʉ̌ng-khà-nàat", "english": "to the point of, so much that", "note": "โกรธถึงขนาดไม่พูดด้วย = so angry as not to be on speaking terms." },
-        { "thai": "เลยทีเดียว", "translit": "ləəi-thii-diao", "english": "indeed, really (adds weight)", "note": "อร่อยมากเลยทีเดียว = It really is delicious." }
+        { "thai": "เลยทีเดียว", "translit": "ləəi-thii-diao", "english": "indeed, really (adds weight)", "note": "อร่อยมากเลยทีเดียว = It really is delicious." },
+        { "thai": "หึ", "translit": "hʉ̀", "english": "hmph (a scoff)" }
       ]
     },
     {
@@ -24046,7 +24068,8 @@
         { "thai": "ตะมุตะมิ", "translit": "tà-mú-tà-mí", "english": "cute and squishy" },
         { "thai": "ตั้ลล๊าก", "translit": "tân-láak", "english": "so cute (baby talk)", "note": "Cutesy น่ารัก." },
         { "thai": "ซิส", "translit": "sít", "english": "sis" },
-        { "thai": "ชี", "translit": "chii", "english": "she (from English)" }
+        { "thai": "ชี", "translit": "chii", "english": "she (from English)" },
+        { "thai": "อิอิ", "translit": "ì-ì", "english": "hee-hee", "note": "A cute or cheeky giggle." }
       ]
     },
     {

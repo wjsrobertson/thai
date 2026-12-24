@@ -15115,6 +15115,12 @@
   "phrase": "อีแต๋นสามคัน",
   "phrase_en": "three farm trucks"
  },
+ "อึ::poo; to poo": {
+  "clf": "กอง",
+  "english": "piles of poo",
+  "phrase": "อึสองกอง",
+  "phrase_en": "two piles of poo"
+ },
  "อึ่งอ่าง::bullfrog": {
   "clf": "ตัว",
   "english": "bullfrogs",

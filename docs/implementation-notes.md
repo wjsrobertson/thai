@@ -14644,3 +14644,6 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
   - The subtitle list itself (277 MB) isn't kept: subs.py says where it's from.
 - Headless (390 × 664): the 25 new topics' lists and all 121 stories opened, every line there, nothing wider than the screen and no script errors. The recordings
   haven't been listened to.
+- **Five of the noises after all** (the user's request, the same day): ฮ่า ๆ, ฮือ ๆ, หึ, อิอิ and อึ, which no card had. The other twenty stay out: other spellings of an
+  interjection that's in (อุ้ย: อุ๊ย; เห้ย: เฮ้ย), or rarer ones (ฮึ, วู้). อึ wasn't only a noise: it's the everyday word for "poo", noun and verb (the Royal Institute's
+  dictionary). Two stories, Whose Is This? and Who Ate My Cake? Source: `tools/specs/stories-2026-12-24-sounds.json`.
