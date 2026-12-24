@@ -1,0 +1,1140 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-the-cat-at-number-twelve",
+   "group": "Easy",
+   "name": "The Cat at Number Twelve",
+   "description": "Two days gone, and not very far away.",
+   "lines": [
+    [
+     "แนน|ตามหา|แมว|มา|สอง|วัน|แล้ว",
+     "Nan has been searching for her cat for two days."
+    ],
+    [
+     "แนน: ลุง|คะ เห็น|แมว|ตัวเล็ก สี|ดำ|บ้าง|ไหม|คะ",
+     "Nan: \"Uncle, have you seen a little black cat?\""
+    ],
+    [
+     "ลุง: บ้าน|หนู|เลขที่|เท่าไหร่|ล่ะ",
+     "Uncle: \"What number is your house?\""
+    ],
+    [
+     "แนน: สิบสอง|ค่ะ",
+     "Nan: \"Twelve.\""
+    ],
+    [
+     "ลุง: อ้าว บ้าน|เรา|อยู่|ติดกัน|นี่ ลอง|ไป|ดู|หลังบ้าน|ลุง|สิ",
+     "Uncle: \"Why, we're next door! Go and have a look behind my house.\""
+    ],
+    [
+     "แมว|นอน|อยู่|ที่|โคน|ต้น|มะม่วง ข้าง_ๆ|เตา",
+     "The cat is lying at the foot of the mango tree, next to the stove."
+    ],
+    [
+     "ลุง: มัน|คงจะ|ได้กลิ่น|ปลา|ย่าง|ของ|ลุง",
+     "Uncle: \"It must have smelt my grilled fish.\""
+    ],
+    [
+     "แมว|มองดู|แนน แล้ว|ก็|มองดู|ปลา",
+     "The cat looks at Nan, then looks at the fish."
+    ],
+    [
+     "ลุง: กินข้าว|ด้วยกัน|ก่อน|ไหม",
+     "Uncle: \"Why don't you both stay and eat first?\""
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (any older man)",
+    "ต้น": "trunk, base (of a tree)"
+   }
+  },
+  {
+   "id": "rs-two-arms",
+   "group": "Easy",
+   "name": "Two Arms",
+   "description": "A first day, and one name to remember.",
+   "lines": [
+    [
+     "หัวหน้า: ช่วย|แนะนำตัว|หน่อย|ครับ ไม่|ต้อง|เป็นทางการ|นะ",
+     "Boss: \"Please introduce yourself. No need to be formal.\""
+    ],
+    [
+     "พลอย: ชื่อ|พลอย|ค่ะ ดีใจ|ที่|ได้|ร่วมงาน|กับ|ทุกคน",
+     "Ploy: \"I'm Ploy. I'm glad to be working with you all.\""
+    ],
+    [
+     "อาร์ม: ผม|อาร์ม|ครับ ส่วน|คน|นี้|ก็|ชื่อ|อาร์ม คนละ|คน|กัน",
+     "Arm: \"I'm Arm. And he's called Arm too. Not the same person.\""
+    ],
+    [
+     "พลอย|หัวเราะ",
+     "Ploy laughs."
+    ],
+    [
+     "ตอน|เที่ยง ทุกคน|ชวน|พลอย|ไป|กินข้าว",
+     "At noon, everyone invites Ploy along for lunch."
+    ],
+    [
+     "พลอย: ขอบคุณ|นะ|คะ|อาร์ม",
+     "Ploy: \"Thank you, Arm.\""
+    ],
+    [
+     "ทั้งสอง|คน|หัน|มา|พร้อม|กัน",
+     "Both of them turn round at once."
+    ],
+    [
+     "พลอย: อย่างน้อย|ชื่อ|นี้|ก็|จำได้|แน่_ๆ",
+     "Ploy: \"At least that's one name I'm sure to remember.\""
+    ]
+   ],
+   "picks": {
+    "คน": "(classifier) people",
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-free-grilled-pork",
+   "group": "Medium",
+   "name": "Free Grilled Pork",
+   "description": "A star opens up on television.",
+   "lines": [
+    [
+     "พิธีกร: วันนี้ ดารา|ที่|มีชื่อเสียง|มาก จะ|มา|เปิดใจ|กับ|ทุกท่าน|ครับ",
+     "Host: \"Today, a very famous star is going to open up to you all.\""
+    ],
+    [
+     "ดารา|เดิน|ออก|มา คนดู|ปรบมือ",
+     "The star walks out, and the audience claps."
+    ],
+    [
+     "พิธีกร: ตัวจริง|สวย|กว่า|ใน|ทีวี|อีก|นะ|ครับ",
+     "Host: \"You're even prettier in person than on TV.\""
+    ],
+    [
+     "ดารา: ขอบคุณ|ค่ะ เป็นเกียรติ|มาก|ที่|ได้|มา",
+     "Star: \"Thank you. It's a great honour to be here.\""
+    ],
+    [
+     "พิธีกร: เป็น|คนดัง|แล้ว ชีวิต|เปลี่ยน|ไป|ยังไง|บ้าง|ครับ",
+     "Host: \"How has life changed since you became a celebrity?\""
+    ],
+    [
+     "ดารา: ไป|ซื้อ|หมูปิ้ง|ทีไร คนขาย|ก็|ขอ|ถ่ายรูป|ทุกที|ค่ะ",
+     "Star: \"Every time I go to buy grilled pork, the seller asks for a photo.\""
+    ],
+    [
+     "พิธีกร: ลำบากใจ|ไหม|ครับ",
+     "Host: \"Does that make you feel awkward?\""
+    ],
+    [
+     "ดารา: ไม่|เลย|ค่ะ เขา|เอา|รูป|ไป|ติด|หน้า|ร้าน ตอนนี้|กิน|ฟรี|แล้ว",
+     "Star: \"Not at all. He put the photo up at the front, and now I eat for free.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "หน้า": "in front of",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-the-rent-can-wait",
+   "group": "Easy",
+   "name": "The Rent Can Wait",
+   "description": "He's lost his job, and there's a knock at the door.",
+   "lines": [
+    [
+     "เดือน|นี้ ก้อง|ไม่|มี|เงิน|จ่าย|ค่าเช่า",
+     "This month, Kong has no money for the rent."
+    ],
+    [
+     "ก้อง: เจ้าของบ้าน|คงจะ|มา|ทวง|วันนี้|แน่_ๆ",
+     "Kong: \"The landlady's sure to come asking for it today.\""
+    ],
+    [
+     "แฟน: ไม่|ใช่|เรื่อง|หนักหนา|หรอก เรา|ต้อง|หาทาง|ให้ได้",
+     "Girlfriend: \"It's not that serious. We'll find a way, whatever it takes.\""
+    ],
+    [
+     "มี|คน|เคาะ|ประตู",
+     "There's a knock at the door."
+    ],
+    [
+     "เจ้าของบ้าน: ป้า|มาหา|เรื่อง|ค่าเช่า|น่ะ",
+     "Landlady: \"I've come to see you about the rent.\""
+    ],
+    [
+     "ก้อง: ผม|เพิ่ง|ตกงาน|ครับ|ป้า",
+     "Kong: \"I've just lost my job, Auntie.\""
+    ],
+    [
+     "เจ้าของบ้าน: ป้า|รู้|แล้ว เลย|เอา|แกง|มา|ให้ ค่าเช่า|เอาไว้|ก่อน|ก็|ได้",
+     "Landlady: \"I know. That's why I've brought you some curry. The rent can wait.\""
+    ],
+    [
+     "ก้อง|พูด|ไม่|ออก",
+     "Kong can't find the words."
+    ],
+    [
+     "เจ้าของบ้าน: กินข้าว|ก่อน|นะ แล้ว|ค่อย|หา|งาน|ใหม่",
+     "Landlady: \"Eat first. Then you can look for a new job.\""
+    ]
+   ],
+   "picks": {
+    "ป้า": "auntie (any older woman)",
+    "เลย": "so / therefore (casual)"
+   }
+  },
+  {
+   "id": "rs-the-road-over-the-mountain",
+   "group": "Medium",
+   "name": "The Road over the Mountain",
+   "description": "Only two people on the bus are awake.",
+   "lines": [
+    [
+     "รถ|ออกเดินทาง|ตอน|สอง|ทุ่ม",
+     "The bus sets off at eight in the evening."
+    ],
+    [
+     "ที่นั่ง|สะดวกสบาย|มาก ไม่|นาน|ทุกคน|ก็|นอนหลับ",
+     "The seats are very comfortable, and before long everyone is asleep."
+    ],
+    [
+     "เหลือ|แค่|ผม|กับ|คนขับรถ|ที่|ยัง|ตื่น|อยู่",
+     "Only the driver and I are still awake."
+    ],
+    [
+     "ถนน|บน|ภูเขา|แคบ|มาก ข้างซ้าย|เป็น|เหว",
+     "The mountain road is very narrow, with a ravine on the left."
+    ],
+    [
+     "ผม: พี่|ขับ|ทาง|นี้|บ่อย|ไหม|ครับ",
+     "Me: \"Do you drive this road often?\""
+    ],
+    [
+     "คนขับรถ: ทุก|คืน|ครับ ยี่สิบ|ปี|แล้ว",
+     "Driver: \"Every night. Twenty years now.\""
+    ],
+    [
+     "ผม: ไม่|กลัว|เหรอ|ครับ",
+     "Me: \"Aren't you afraid?\""
+    ],
+    [
+     "คนขับรถ: กลัว|สิ|ครับ เลย|ขับ|ช้า|แบบนี้",
+     "Driver: \"Of course I'm afraid. That's why I drive this slowly.\""
+    ],
+    [
+     "ตอน|เช้า เรา|ก็|มาถึง|เชียงใหม่|ด้วยดี",
+     "In the morning, we arrive safely in Chiang Mai."
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "เลย": "so / therefore (casual)",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-friends-again",
+   "group": "Easy",
+   "name": "Friends Again",
+   "description": "Two old friends who haven't spoken for months.",
+   "lines": [
+    [
+     "แพร|กับ|นุ่น|ไม่|ได้|คุย|กัน|มา|สอง|เดือน|แล้ว",
+     "Prae and Noon haven't spoken for two months."
+    ],
+    [
+     "แพร: เขา|หาว่า|ฉัน|เอา|ความลับ|ไป|บอก|คน|อื่น ใส่ร้าย|กัน|ชัด_ๆ",
+     "Prae: \"She claims I gave away her secret. That's plain slander.\""
+    ],
+    [
+     "แฟน: เรื่อง|นี้|ยืดเยื้อ|เกินไป|แล้ว ไปหา|เขา|เถอะ อย่า|ถึงกับ|ตัดขาด|กัน|เลย",
+     "Boyfriend: \"This has dragged on too long. Go and see her. Don't cut each other off for good.\""
+    ],
+    [
+     "พอ|แพร|เปิด|ประตู นุ่น|ก็|ยืน|อยู่|ตรงหน้า",
+     "When Prae opens the door, Noon is standing right in front of her."
+    ],
+    [
+     "นุ่น: ฉัน|ผิด|เอง คืน|นั้น|ฉัน|เมา แล้ว|เล่า|เอง|ทั้งหมด",
+     "Noon: \"It was my fault. I was drunk that night, and I told everyone myself.\""
+    ],
+    [
+     "แพร: ยอม|รับผิด|ง่าย_ๆ|แบบนี้|เลย|เหรอ",
+     "Prae: \"You're admitting it, just like that?\""
+    ],
+    [
+     "นุ่น|ยื่น|นิ้ว|ออก|มา",
+     "Noon holds out a finger."
+    ],
+    [
+     "นุ่น: ดีกัน|นะ",
+     "Noon: \"Friends again?\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-are-you-free-on-saturday",
+   "group": "Easy",
+   "name": "Are You Free on Saturday?",
+   "description": "Three months of trying, and then a message.",
+   "lines": [
+    [
+     "เต้ย: ฉัน|ตื้อ|เขา|มา|สาม|เดือน|แล้ว|นะ",
+     "Toei: \"I've been trying to win her over for three months.\""
+    ],
+    [
+     "โอ๊ต: รัก|ข้างเดียว|แบบนี้ ไม่|เหนื่อย|เหรอ",
+     "Oat: \"Love that only goes one way. Isn't that tiring?\""
+    ],
+    [
+     "เต้ย: คิดดู|สิ เรา|ชอบ|กิน|เผ็ด|เหมือน|กัน เข้ากัน|มาก|เลย",
+     "Toei: \"Just think: we both like spicy food. We're so well matched.\""
+    ],
+    [
+     "โอ๊ต: ใคร_ๆ|ก็|ชอบ|กิน|เผ็ด นี่|มัน|เมือง|ไทย",
+     "Oat: \"Everybody likes spicy food. This is Thailand.\""
+    ],
+    [
+     "เต้ย: เดี๋ยว เขา|ส่ง|ข้อความ|มา ถาม|ว่า|วันเสาร์|ว่าง|ไหม",
+     "Toei: \"Wait, she's messaged. She's asking if I'm free on Saturday.\""
+    ],
+    [
+     "โอ๊ต: เฮ้ย ตื้อ|แล้ว|ได้ผล|จริง_ๆ|ด้วย",
+     "Oat: \"Whoa! It really did work.\""
+    ],
+    [
+     "เต้ย|อ่าน|ต่อ แล้ว|ก็|เงียบ|ไป",
+     "Toei reads on, then goes quiet."
+    ],
+    [
+     "เต้ย: เขา|ให้|ไป|ช่วย|ขน|ของ|ย้าย|บ้าน",
+     "Toei: \"She wants me to help her move house.\""
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please",
+    "ขน": "to carry, haul (in loads)"
+   }
+  },
+  {
+   "id": "rs-the-temple-school",
+   "group": "Medium",
+   "name": "The Temple School",
+   "description": "Fifty years together, and now she's alone.",
+   "lines": [
+    [
+     "ปู่|จากไป|เมื่อ|เดือน|ที่แล้ว",
+     "Grandpa passed away last month."
+    ],
+    [
+     "ย่า|อยู่|เคียงข้าง|ปู่|มา|ห้าสิบ|ปี",
+     "Grandma had been at his side for fifty years."
+    ],
+    [
+     "ทุกสิ่ง|รอบตัว|ทำ|ให้|ย่า|คิดถึง|ปู่",
+     "Everything around her makes her miss him."
+    ],
+    [
+     "หลาน|ซบ|ไหล่|ย่า|เพื่อ|ปลอบใจ",
+     "Her granddaughter lays her head on Grandma's shoulder to comfort her."
+    ],
+    [
+     "หลาน: ปู่|ชอบ|ทำดี|กับ|คน|อื่น เรา|ไป|ทำบุญ|ให้|ปู่|กัน|ไหม|คะ",
+     "Granddaughter: \"Grandpa liked doing good for people. Shall we go and make merit for him?\""
+    ],
+    [
+     "ย่า: ไป|สิ ปู่|เขา|อุทิศ|ทั้ง|ชีวิต|ให้|โรงเรียน|วัด",
+     "Grandma: \"Yes, let's. He gave his whole life to the temple school.\""
+    ],
+    [
+     "ที่|โรงเรียน ลูกศิษย์|เก่า|ของ|ปู่|มา|กัน|เต็ม|ลาน",
+     "At the school, the yard is full of his old pupils."
+    ],
+    [
+     "ลูกศิษย์: สิ่ง|ที่|ครู|สอน ยัง|คงอยู่|กับ|พวกเรา|ครับ",
+     "Pupil: \"What he taught us is still with us.\""
+    ],
+    [
+     "ย่า|ยิ้ม|เป็น|ครั้งแรก|ใน|หลาย|อาทิตย์",
+     "Grandma smiles for the first time in weeks."
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-the-real-owner",
+   "group": "Easy",
+   "name": "The Real Owner",
+   "description": "There's a noise from upstairs.",
+   "lines": [
+    [
+     "ดึก|แล้ว มี|เสียง|มา|จาก|ชั้น|บน",
+     "It's late at night, and there's a noise from upstairs."
+    ],
+    [
+     "แป้ง: มี|อะไร|เกิดขึ้น|หรือเปล่า",
+     "Paeng: \"Has something happened?\""
+    ],
+    [
+     "ตั้ม: รอ|ตรงนี้|นะ เดี๋ยว|ฉัน|ขึ้นไป|ดู|เอง",
+     "Tum: \"Wait here. I'll go up and look.\""
+    ],
+    [
+     "ตั้ม|เปิด|ประตู ด้านใน|มืด|มาก",
+     "Tum opens the door. It's very dark inside."
+    ],
+    [
+     "บางสิ่งบางอย่าง|ขยับ|อยู่|หลัง|ตู้",
+     "Something or other is moving behind the cupboard."
+    ],
+    [
+     "ตั้ม|เกือบจะ|ร้อง|ออก|มา",
+     "Tum almost cries out."
+    ],
+    [
+     "ตุ๊กแก|ตัว|ใหญ่|กำลัง|มองดู|เขา|อยู่",
+     "A big gecko is looking at him."
+    ],
+    [
+     "แป้ง: ใคร|อยู่|บน|นั้น",
+     "Paeng: \"Who's up there?\""
+    ],
+    [
+     "ตั้ม: เจ้าของบ้าน|ตัวจริง",
+     "Tum: \"The real owner of the house.\""
+    ]
+   ],
+   "picks": {
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-canteen-strike",
+   "group": "Medium",
+   "name": "The Canteen Strike",
+   "description": "Lunch has gone up again.",
+   "lines": [
+    [
+     "ข้าว|ใน|โรงอาหาร|ของ|บริษัท ขึ้น|ราคา|อีก|แล้ว",
+     "The food in the company canteen has gone up again."
+    ],
+    [
+     "อาร์ม: ไม่|เป็นธรรม|เลย เรา|ต้อง|ทำ|อะไร|สัก|อย่าง|ร่วมกัน",
+     "Arm: \"It isn't fair. We have to do something together.\""
+    ],
+    [
+     "มิ้นท์: แล้ว|ใคร|จะ|เป็น|แกนนำ",
+     "Mint: \"So who's going to lead it?\""
+    ],
+    [
+     "ทุกคน|หัน|ไป|มอง|อาร์ม",
+     "Everyone turns to look at Arm."
+    ],
+    [
+     "วัน|ต่อมา พนักงาน|ร้อย|คน|เข้าร่วม ทุกคน|เอา|ข้าว|มา|จาก|บ้าน",
+     "The next day a hundred employees join in, all bringing food from home."
+    ],
+    [
+     "โรงอาหาร|ว่าง|ทั้ง|วัน",
+     "The canteen is empty all day."
+    ],
+    [
+     "เจ้านาย: โอเค ผม|จะ|ลด|ราคา|ให้|ครับ",
+     "Boss: \"OK. I'll bring the prices down.\""
+    ],
+    [
+     "เจ้านาย: แต่|ขอ|ถาม|หน่อย แกง|ของ|อาร์ม ใคร|ทำ|ครับ",
+     "Boss: \"But may I ask, who made that curry of yours, Arm?\""
+    ],
+    [
+     "อาร์ม: แม่|ผม|ครับ",
+     "Arm: \"My mum.\""
+    ],
+    [
+     "เจ้านาย: ท่าน|สนใจ|มา|ทำงาน|ที่|โรงอาหาร|ไหม|ครับ",
+     "Boss: \"Would she be interested in a job in the canteen?\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-only-ten-a-day",
+   "group": "Medium",
+   "name": "Only Ten a Day",
+   "description": "A house in a good spot, at a low price.",
+   "lines": [
+    [
+     "นายหน้า: บ้าน|หลัง|นี้|ตั้งอยู่|ใกล้|ศูนย์กลาง|เมือง|ค่ะ ที่ตั้ง|ดี|มาก",
+     "Agent: \"This house is close to the centre of town. It's a very good location.\""
+    ],
+    [
+     "ลูกค้า: ด้านหลัง|เป็น|อะไร|ครับ",
+     "Customer: \"What's at the back?\""
+    ],
+    [
+     "นายหน้า: ด้านหลัง|ติดกับ|วัด|ค่ะ สงบสุข|มาก",
+     "Agent: \"The back is right next to a temple. Very peaceful.\""
+    ],
+    [
+     "ลูกค้า: แล้ว|ด้านหน้า|ล่ะ|ครับ",
+     "Customer: \"And the front?\""
+    ],
+    [
+     "นายหน้า: ด้านหน้า|มี|ต้นไม้|ล้อมรอบ เหมือน|อยู่|ใน|ป่า|เลย|ค่ะ",
+     "Agent: \"There are trees all round the front. It's just like living in a forest.\""
+    ],
+    [
+     "ลูกค้า: ราคา|ออกจะ|ถูก|ไป|หน่อย|นะ|ครับ",
+     "Customer: \"The price is a bit on the low side.\""
+    ],
+    [
+     "นายหน้า|ยัง|ไม่|ทัน|ตอบ รถไฟ|ก็|วิ่ง|ผ่าน บ้าน|สั่น|ทั้ง|หลัง",
+     "Before the agent can answer, a train goes past and the whole house shakes."
+    ],
+    [
+     "นายหน้า: แค่|วัน|ละ|สิบ|เที่ยว|เอง|ค่ะ",
+     "Agent: \"It's only ten a day.\""
+    ]
+   ],
+   "picks": {
+    "หลัง": "(classifier) houses, mosquito nets",
+    "เที่ยว": "(classifier) trips, runs"
+   }
+  },
+  {
+   "id": "rs-dance-class",
+   "group": "Easy",
+   "name": "Dance Class",
+   "description": "She's not as young as the others.",
+   "lines": [
+    [
+     "ครู: ที่นี่|สอน|เต้น|แบบ|วัยรุ่น|นะ|คะ|ป้า",
+     "Teacher: \"We teach the way young people dance here, Auntie.\""
+    ],
+    [
+     "มาลี: ค่ะ ป้า|อยาก|ลอง",
+     "Malee: \"Yes. I'd like to try it.\""
+    ],
+    [
+     "ตอนแรก มาลี|ทำตาม|ไม่|ทัน",
+     "At first Malee can't keep up."
+    ],
+    [
+     "ผู้ชาย|คน|หนึ่ง|หัวเราะ",
+     "A man laughs."
+    ],
+    [
+     "มาลี: อย่า|ดีแต่|หัวเราะ|สิ มา|เต้น|แข่ง|กัน|ไหม",
+     "Malee: \"Don't just laugh. Want to have a contest?\""
+    ],
+    [
+     "พอ|เปิด|เพลง|เก่า มาลี|ก็|เต้น|เหมือน|มืออาชีพ",
+     "When an old song comes on, Malee dances like a professional."
+    ],
+    [
+     "ผู้ชาย: นี่|มัน|ของจริง|เลย|นี่",
+     "Man: \"She's the real thing!\""
+    ],
+    [
+     "ครู: น่าแปลกใจ|มาก|ค่ะ ป้า|เคย|เต้น|ที่ไหน|มา|คะ",
+     "Teacher: \"What a surprise! Where did you dance before?\""
+    ],
+    [
+     "มาลี: ป้า|เคย|เป็น|ครู|สอน|เต้น|จ้ะ",
+     "Malee: \"I used to be a dance teacher, dear.\""
+    ]
+   ],
+   "picks": {
+    "ป้า": "auntie (any older woman)"
+   }
+  },
+  {
+   "id": "rs-ask-the-frogs",
+   "group": "Medium",
+   "name": "Ask the Frogs",
+   "description": "When will the bridge be finished?",
+   "lines": [
+    [
+     "เจ้านาย: งาน|สะพาน|เป็นไปตาม|แผน|ไหม|ครับ",
+     "Boss: \"Is the work on the bridge going to plan?\""
+    ],
+    [
+     "เฟิร์น: ถ้า|ฝน|ไม่|ตก ก็|จะ|แล้วเสร็จ|เดือน|หน้า|ค่ะ",
+     "Fern: \"If it doesn't rain, it'll be finished next month.\""
+    ],
+    [
+     "เจ้านาย: แล้ว|ถ้า|ฝน|ตก|ล่ะ",
+     "Boss: \"And if it rains?\""
+    ],
+    [
+     "เฟิร์น: ก็|จำเป็นต้อง|หยุด|ค่ะ เรา|ให้ความสำคัญ|กับ|ความปลอดภัย",
+     "Fern: \"Then we'll have to stop. Safety matters to us.\""
+    ],
+    [
+     "เจ้านาย: สรุป|ว่า|วัน|ที่|แน่ชัด|คือ|วัน|ไหน",
+     "Boss: \"So what's the definite date?\""
+    ],
+    [
+     "เฟิร์น: ดิฉัน|มองว่า ถาม|กบ|ดี|กว่า|ค่ะ",
+     "Fern: \"I think you'd be better off asking the frogs.\""
+    ],
+    [
+     "เจ้านาย: กบ|เหรอ",
+     "Boss: \"The frogs?\""
+    ],
+    [
+     "เฟิร์น: กบ|มักจะ|ร้อง|ก่อน|ฝน|ตก|ค่ะ เมื่อคืน|เงียบ|มาก",
+     "Fern: \"Frogs tend to croak before it rains. Last night they were very quiet.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "หน้า": "face / front / next",
+    "ร้อง": "to call, cry (any animal)"
+   }
+  },
+  {
+   "id": "rs-the-red-bicycle",
+   "group": "Medium",
+   "name": "The Red Bicycle",
+   "description": "Somebody has been riding it all over town.",
+   "lines": [
+    [
+     "ป้าย: ใครก็ตาม|ที่|พบเห็น|จักรยาน|สีแดง ช่วย|บอก|ด้วย|ค่ะ",
+     "Sign: \"Anyone who has seen a red bicycle, please let me know.\""
+    ],
+    [
+     "ปุ๋ย: ได้ข่าว|อะไร|บ้าง|ไหม|คะ|ป้า",
+     "Pui: \"Have you heard anything, Auntie?\""
+    ],
+    [
+     "แม่ค้า: ได้ข่าว|ว่า|มัน|ไป|ทุกที่|เลย|จ้ะ เมื่อวาน|อยู่|ที่|ตลาด วันนี้|อยู่|ที่|วัด",
+     "Seller: \"I hear it's been everywhere. Yesterday it was at the market, and today it's at the temple.\""
+    ],
+    [
+     "ปุ๋ย: น่าเชื่อถือ|แค่ไหน|คะ",
+     "Pui: \"How reliable is that?\""
+    ],
+    [
+     "แม่ค้า: คนรู้จัก|ของ|ป้า|เห็น|มา|เอง",
+     "Seller: \"Someone I know saw it herself.\""
+    ],
+    [
+     "ปุ๋ย|รีบ|ไป|ที่|วัด จักรยาน|จอด|อยู่|จริง_ๆ",
+     "Pui hurries to the temple. The bicycle really is there."
+    ],
+    [
+     "ใน|ตะกร้า|มี|จดหมาย เขียน|ว่า|ขอ|ยืม|ไป|ส่ง|ข้าว|ให้|คน|ป่วย|ครับ",
+     "In the basket is a note: \"Borrowed to take meals to people who are ill.\""
+    ],
+    [
+     "ปุ๋ย|ได้|จักรยาน|กลับคืน|มา แต่|วัน|ต่อมา เธอ|ก็|เอา|ไป|ให้|วัด|ยืม|อีก",
+     "Pui gets her bicycle back, but the next day she lends it to the temple again."
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "ด้วย": "too / also / with / please",
+    "ป้า": "auntie (any older woman)"
+   }
+  },
+  {
+   "id": "rs-the-noodles-had-just-come",
+   "group": "Medium",
+   "name": "The Noodles Had Just Come",
+   "description": "A bag goes missing at the market.",
+   "lines": [
+    [
+     "คืนนี้ เกิดเหตุ|ขโมย|กระเป๋า|ที่|ตลาดนัด",
+     "Tonight a bag was stolen at the market."
+    ],
+    [
+     "ตำรวจ: ช่วย|เล่า|ให้|เห็นภาพ|หน่อย|ครับ",
+     "Policeman: \"Tell me about it, so I can picture it.\""
+    ],
+    [
+     "แพร: ฉัน|มัวแต่|เลือก|รองเท้า พอ|หัน|มา กระเป๋า|ก็|หาย|แล้ว|ค่ะ",
+     "Prae: \"I was too busy choosing shoes. When I turned round, my bag was gone.\""
+    ],
+    [
+     "แม่ค้า: คนใน|ตลาด|รู้จัก|เขา|ดี|ค่ะ ขโมย|มา|สาม|ครั้ง|แล้ว เขา|เลย|ได้ใจ",
+     "Seller: \"Everyone in the market knows him. He's done it three times now, so he's got cocky.\""
+    ],
+    [
+     "ไม่|นาน ตำรวจ|ก็|จับตัว|เขา|ได้|ที่|ร้าน|ก๋วยเตี๋ยว",
+     "Before long, the police catch him at a noodle stall."
+    ],
+    [
+     "แพร|ได้|กระเป๋า|คืน",
+     "Prae gets her bag back."
+    ],
+    [
+     "ตำรวจ: ทำไม|ไม่|หนี|ล่ะ",
+     "Policeman: \"Why didn't you run?\""
+    ],
+    [
+     "ขโมย: ก๋วยเตี๋ยว|เพิ่ง|มา|พอดี|ครับ",
+     "Thief: \"My noodles had just come.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "so / therefore (casual)"
+   }
+  },
+  {
+   "id": "rs-one-condition",
+   "group": "Easy",
+   "name": "One Condition",
+   "description": "James goes to see her father.",
+   "lines": [
+    [
+     "เจมส์|มาหา|พ่อ|ของ|มิ้นท์|ที่|บ้าน",
+     "James comes to see Mint's father at home."
+    ],
+    [
+     "เจมส์: ผม|อาจ|ไม่|คู่ควร|กับ|มิ้นท์ แต่|ผม|รัก|เขา|ครับ",
+     "James: \"I may not be worthy of Mint. But I love her.\""
+    ],
+    [
+     "พ่อ: มิ้นท์|เป็น|ลูก|คนโต ลูก|เป็น|สิ่ง|มีค่า|ที่สุด|ของ|พ่อ",
+     "Father: \"Mint's my eldest. My children are the most precious thing I have.\""
+    ],
+    [
+     "เจมส์|เตรียมใจ|ไว้|แล้ว",
+     "James has braced himself."
+    ],
+    [
+     "พ่อ: พ่อ|ขอ|ข้อ|เดียว",
+     "Father: \"I ask just one thing.\""
+    ],
+    [
+     "พ่อ: ทุก|วันเสาร์ ต้อง|มา|ดู|บอล|กับ|พ่อ|ให้ได้",
+     "Father: \"Every Saturday, you must come and watch football with me, no matter what.\""
+    ],
+    [
+     "เจมส์: เหมือน|ความฝัน|เป็นจริง|เลย|ครับ",
+     "James: \"It's like a dream come true!\""
+    ],
+    [
+     "มิ้นท์: แล้ว|หนู|ล่ะ|คะ",
+     "Mint: \"And what about me?\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-planting-bananas",
+   "group": "Easy",
+   "name": "Planting Bananas",
+   "description": "Grandpa explains, and somebody has to dig.",
+   "lines": [
+    [
+     "ปู่|สอน|ผม|ปลูก|กล้วย",
+     "Grandpa is teaching me to plant bananas."
+    ],
+    [
+     "ปู่: ขุด|ร่อง|ให้|น้ำ|ไหล|ก่อน",
+     "Grandpa: \"First dig a furrow for the water to run.\""
+    ],
+    [
+     "ปู่: แล้ว|เอา|หญ้า|แห้ง|ไว้|ที่|โคน|ต้น",
+     "Grandpa: \"Then put dry grass at the base of each plant.\""
+    ],
+    [
+     "ผม|ขุด|อยู่|ทั้ง|เช้า ร้อน|มาก",
+     "I dig all morning. It's very hot."
+    ],
+    [
+     "ย่า|เอา|น้ำ|เย็น_ๆ|มา|ให้ ผม|ค่อย|ชื่น|ขึ้น|มา|หน่อย",
+     "Grandma brings me some cold water, and I feel a bit fresher."
+    ],
+    [
+     "ผม: อีก|นาน|ไหม|ครับ กว่า|จะ|ได้|กิน|กล้วย",
+     "Me: \"How long before we get to eat the bananas?\""
+    ],
+    [
+     "ปู่: ปี|หน้า",
+     "Grandpa: \"Next year.\""
+    ],
+    [
+     "ผม: แล้ว|ปี|นี้|ล่ะ|ครับ",
+     "Me: \"What about this year?\""
+    ],
+    [
+     "ปู่: กิน|ของ|บ้าน|ข้าง_ๆ|ไป|ก่อน",
+     "Grandpa: \"We eat next door's for now.\""
+    ]
+   ],
+   "picks": {
+    "หน้า": "face / front / next",
+    "ต้น": "trunk, base (of a tree)"
+   }
+  },
+  {
+   "id": "rs-a-listener-calls-in",
+   "group": "Medium",
+   "name": "A Listener Calls In",
+   "description": "A late-night show, and a mother-in-law.",
+   "lines": [
+    [
+     "พิธีกร: คนฟัง|โทร|เข้า|มา|แล้ว|ค่ะ สวัสดี|ค่ะ",
+     "Host: \"We have a listener on the line. Hello!\""
+    ],
+    [
+     "คนฟัง: แม่สามี|ชอบ|ก้าวก่าย|เรื่อง|ใน|บ้าน|ค่ะ ฉัน|ควรจะ|ทำ|ยังไง|ดี|คะ",
+     "Listener: \"My mother-in-law keeps meddling in our home. What should I do?\""
+    ],
+    [
+     "พิธีกร: ท่าน|มาหา|บ่อย|ไหม|คะ",
+     "Host: \"Does she come to see you often?\""
+    ],
+    [
+     "คนฟัง: สี่|อาทิตย์|ติดกัน|แล้ว|ค่ะ ท่าน|ย้าย|ของ|ใน|ครัว|หมด|เลย",
+     "Listener: \"Four weeks in a row now. She's moved everything in the kitchen.\""
+    ],
+    [
+     "พิธีกร: แก่น|ของ|เรื่อง|อาจ|ไม่|ใช่|ครัว|นะ|คะ ท่าน|อาจ|จะ|แค่|เหงา",
+     "Host: \"The heart of this may not be the kitchen. She may just be lonely.\""
+    ],
+    [
+     "คนฟัง|เงียบ|ไป แล้ว|มี|อีก|เสียง|ดัง|ขึ้น|มา",
+     "The listener goes quiet, and then there's another voice."
+    ],
+    [
+     "แม่สามี: แม่|ไม่|ได้|เหงา ครัว|มัน|รก",
+     "Mother-in-law: \"I'm not lonely. The kitchen's a mess.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-tom-yam-ice-cream",
+   "group": "Easy",
+   "name": "Tom Yam Ice Cream",
+   "description": "Nobody else serves it.",
+   "lines": [
+    [
+     "ร้าน|นี้|เป็นที่รู้จัก เพราะ|มี|เมนู|แปลกใหม่",
+     "This restaurant is well known for its unusual menu."
+    ],
+    [
+     "คืนนี้ ร้าน|เต็มไปด้วย|นักท่องเที่ยว",
+     "Tonight it's full of tourists."
+    ],
+    [
+     "พนักงาน: โซน|ด้านล่าง|เต็ม|แล้ว|ค่ะ เชิญ|ชั้น|บน|นะ|คะ",
+     "Waitress: \"The downstairs area is full. Please come upstairs.\""
+    ],
+    [
+     "อาร์ม: ขอ|ไอติม|ต้มยำ|ครับ",
+     "Arm: \"I'll have the tom yam ice cream, please.\""
+    ],
+    [
+     "มิ้นท์: มัน|จะ|เข้ากัน|เหรอ",
+     "Mint: \"Do those go together?\""
+    ],
+    [
+     "อาร์ม|ชิม|ดู หน้า|เขา|ดูจะ|งง",
+     "Arm tries some. He seems a bit puzzled."
+    ],
+    [
+     "มิ้นท์: เป็น|ยังไง|บ้าง",
+     "Mint: \"What's it like?\""
+    ],
+    [
+     "อาร์ม: อร่อย ถ้า|เผ็ด|กว่า|นี้|สักนิด จะ|เข้ากับ|ข้าว|มาก",
+     "Arm: \"It's good. If it were just a bit hotter, it'd go really well with rice.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-where-the-fence-was",
+   "group": "Medium",
+   "name": "Where the Fence Was",
+   "description": "Two houses, one broken fence.",
+   "lines": [
+    [
+     "บ้าน|ทั้งสอง|หลัง|อยู่|ติดกัน|มา|ยี่สิบ|ปี|แล้ว",
+     "The two houses have stood next to each other for twenty years."
+    ],
+    [
+     "แต่|วันหนึ่ง รั้ว|พัง แล้ว|ก็|นำไปสู่|เรื่อง|ทะเลาะ|กัน",
+     "But one day the fence broke, and that led to a quarrel."
+    ],
+    [
+     "ลุง: รั้ว|นี้|ของ|ป้า ป้า|ต้อง|ซ่อม",
+     "Uncle: \"It's your fence. You have to mend it.\""
+    ],
+    [
+     "ป้า: ไม่|ใช่ ของ|ลุง|ต่างหาก",
+     "Auntie: \"No, it's yours!\""
+    ],
+    [
+     "ผู้ใหญ่บ้าน: ยอมให้|กัน|บ้าง|เถอะ|ครับ จะ|เป็น|ผลดี|กับ|ทั้งสอง|บ้าน",
+     "Village head: \"Give way to each other a little. It'll be good for both houses.\""
+    ],
+    [
+     "ป้า: งั้น|ไม่|ต้อง|มี|รั้ว|เลย|ดี|ไหม",
+     "Auntie: \"Then how about having no fence at all?\""
+    ],
+    [
+     "ลุง|คิด|อยู่|นาน แล้ว|ก็|พยักหน้า",
+     "Uncle thinks about it for a long time, then nods."
+    ],
+    [
+     "ตอนนี้ ตรง|นั้น|มี|โต๊ะ|ตัว|ใหญ่ เอาไว้|กินข้าว|ด้วยกัน",
+     "Now there's a big table there, where they eat together."
+    ]
+   ],
+   "picks": {
+    "หลัง": "(classifier) houses, mosquito nets",
+    "ป้า": "auntie (any older woman)",
+    "ลุง": "uncle (any older man)",
+    "ตัว": "(classifier) animals, clothing, furniture",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-the-oldest-graduate",
+   "group": "Easy",
+   "name": "The Oldest Graduate",
+   "description": "She started university at forty-six.",
+   "lines": [
+    [
+     "ปุ๋ย|เรียนจบ|มหาวิทยาลัย|ตอน|อายุ|ห้าสิบ",
+     "Pui graduated from university at fifty."
+    ],
+    [
+     "แต่ละวัน|หลัง|เลิกงาน เธอ|นั่ง|รถเมล์|ไป|เรียน",
+     "Each day after work, she took the bus to her classes."
+    ],
+    [
+     "ลูกชาย|คอย|ให้กำลังใจ|เธอ|เสมอ",
+     "Her son always cheered her on."
+    ],
+    [
+     "แล้ว|วัน|รับปริญญา|ก็|มาถึง",
+     "Then graduation day arrived."
+    ],
+    [
+     "อาจารย์: วันนี้|เรา|ขอ|ให้เกียรติ|คน|ที่|ไม่|เคย|ขาด|เรียน|เลย",
+     "Lecturer: \"Today we'd like to honour someone who has never missed a class.\""
+    ],
+    [
+     "ปุ๋ย|มองหา|คน|คน|นั้น",
+     "Pui looks around for that person."
+    ],
+    [
+     "อาจารย์: คุณ|ปุ๋ย|ครับ",
+     "Lecturer: \"It's you, Pui.\""
+    ],
+    [
+     "ลูกชาย|ลุก|ขึ้น|ปรบมือ|ดัง|กว่า|ใคร",
+     "Her son stands up and claps louder than anyone."
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "นั่ง": "to ride / sit (in a vehicle as passenger)",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-the-cat-gets-a-car",
+   "group": "Easy",
+   "name": "The Cat Gets a Car",
+   "description": "A clever machine comes to live with them.",
+   "lines": [
+    [
+     "ตั้ม|ซื้อ|หุ่นยนต์|มา|กวาด|บ้าน",
+     "Tum has bought a robot to sweep the house."
+    ],
+    [
+     "ตั้ม: มัน|เป็นประโยชน์|มาก|นะ ทำงาน|เทียบเท่า|คน|สอง|คน",
+     "Tum: \"It's so useful. It does the work of two people.\""
+    ],
+    [
+     "แป้ง: เหนือกว่า|เธอ|แน่นอน",
+     "Paeng: \"It's certainly better than you.\""
+    ],
+    [
+     "ตั้ม: ฉัน|ไม่|ได้เรื่อง|เลย|เหรอ",
+     "Tum: \"Am I really that useless?\""
+    ],
+    [
+     "แมว|นั่ง|มอง|หุ่นยนต์|ที่|อยู่|ตรงหน้า",
+     "The cat sits and watches the robot in front of it."
+    ],
+    [
+     "วัน|ต่อมา มัน|ก็|ขึ้น|ไป|นั่ง|บน|หุ่นยนต์",
+     "The next day, it climbs up and sits on the robot."
+    ],
+    [
+     "เห็นได้ชัด|ว่า|มัน|ชอบ|มาก",
+     "It obviously loves it."
+    ],
+    [
+     "ตั้ม: ถือเป็น|รถ|ของ|มัน|แล้ว|แหละ",
+     "Tum: \"I suppose that counts as its car now.\""
+    ],
+    [
+     "แป้ง: แมว|ไม่|มา|อ้อน|ฉัน|อีก|เลย หุ่นยนต์|รู้ใจ|มัน|กว่า|ฉัน",
+     "Paeng: \"The cat never comes to me for a cuddle any more. The robot knows what it likes better than I do.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-zero-baht-a-month",
+   "group": "Medium",
+   "name": "Zero Baht a Month",
+   "description": "A reporter meets a man alone on an island.",
+   "lines": [
+    [
+     "ลุง|อยู่|คนเดียว|บน|เกาะ ชีวิต|เรียบง่าย|มาก",
+     "Uncle lives alone on an island. His life is very simple."
+    ],
+    [
+     "นักข่าว: ลุง|ไม่|เหงา|เหรอ|คะ",
+     "Reporter: \"Don't you get lonely?\""
+    ],
+    [
+     "ลุง: ตอนแรก|ก็|เหงา แต่|ตอนนี้|คุ้นชิน|แล้ว",
+     "Uncle: \"At first I did. But I'm used to it now.\""
+    ],
+    [
+     "นักข่าว: ไม่|ต้อง|พึ่งพิง|ผู้อื่น|เลย|เหรอ|คะ",
+     "Reporter: \"So you don't depend on other people at all?\""
+    ],
+    [
+     "ลุง: ทะเล|ให้|ปลา ฟ้า|ให้|ฝน ลุง|มี|พอ|แล้ว",
+     "Uncle: \"The sea gives me fish, the sky gives me rain. I have enough.\""
+    ],
+    [
+     "นักข่าว: แล้ว|รายได้|คงที่|ไหม|คะ",
+     "Reporter: \"And is your income steady?\""
+    ],
+    [
+     "ลุง: คงที่|มาก ศูนย์|บาท|ทุก|เดือน",
+     "Uncle: \"Very steady. Zero baht, every month.\""
+    ],
+    [
+     "นักข่าว|หัวเราะ แล้ว|ปิด|กล้อง",
+     "The reporter laughs and switches off her camera."
+    ],
+    [
+     "นักข่าว: ลุง|คะ ที่นี่|ยัง|มี|ที่|ว่าง|อีก|ไหม",
+     "Reporter: \"Uncle, is there any more room here?\""
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (any older man)",
+    "ที่": "that / which / at / place",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-love-in-a-lift",
+   "group": "Easy",
+   "name": "Love in a Lift",
+   "description": "Stuck between floors with a stranger.",
+   "lines": [
+    [
+     "ลิฟต์|ค้าง ใน|ลิฟต์|มี|แค่|เรา|สอง|คน",
+     "The lift is stuck, and there are only the two of us in it."
+    ],
+    [
+     "เขา: ไม่|ต้อง|กลัว|นะ|ครับ เดี๋ยว|ช่าง|ก็|มาถึง",
+     "Him: \"Don't be afraid. The repairman will be here soon.\""
+    ],
+    [
+     "ฉัน: ฉัน|ไม่|ได้|กลัว|ค่ะ",
+     "Me: \"I'm not afraid.\""
+    ],
+    [
+     "เขา: ผม|ปลอบใจ|ตัวเอง|ครับ",
+     "Him: \"I was comforting myself.\""
+    ],
+    [
+     "เรา|คุย|กัน|เรื่อง|งาน เรื่อง|หมา แล้ว|ก็|เรื่อง|แมว",
+     "We talk about work, about dogs, and then about cats."
+    ],
+    [
+     "หนึ่ง|ชั่วโมง|ต่อมา ประตู|ก็|เปิด",
+     "An hour later, the doors open."
+    ],
+    [
+     "ช่าง: เสร็จ|แล้ว|ครับ เชิญ|ออก|มา|ได้",
+     "Repairman: \"All done. You can come out.\""
+    ],
+    [
+     "เขา: ขอ|อีก|ห้า|นาที|ได้|ไหม|ครับ",
+     "Him: \"Could we have five more minutes?\""
+    ],
+    [
+     "เห็นได้ชัด|ว่า|เรา|เข้ากัน|ดี",
+     "It's obvious that we get along."
+    ]
+   ],
+   "picks": {
+    "ค้าง": "frozen / hung"
+   }
+  },
+  {
+   "id": "rs-the-one-and-only",
+   "group": "Medium",
+   "name": "The One and Only",
+   "description": "A cook who won't sell his secret.",
+   "lines": [
+    [
+     "น้ำจิ้ม|ของ|ลุง|เป็นที่รู้จัก|ไป|ทั่ว|เมือง",
+     "Uncle's dipping sauce is well known all over town."
+    ],
+    [
+     "นักธุรกิจ: ผม|ขอ|ซื้อ|สูตร|ครับ มัน|เป็น|หนึ่งเดียว|ใน|โลก",
+     "Businessman: \"I'd like to buy the recipe. It's the only one of its kind in the world.\""
+    ],
+    [
+     "ลุง: ขอ|คิดดู|ก่อน|นะ",
+     "Uncle: \"Let me think it over.\""
+    ],
+    [
+     "คืน|นั้น ลุง|ถาม|ป้า|ว่า|ควรจะ|ขาย|ไหม",
+     "That night, Uncle asks Auntie whether he should sell."
+    ],
+    [
+     "ป้า: เงิน|ก็|ดี แต่|สูตร|นี้|มีค่า|กว่า|เงิน มัน|เติมเต็ม|ชีวิต|เรา|มา|ตลอด",
+     "Auntie: \"Money's nice. But this recipe is worth more than money. It's made our life complete.\""
+    ],
+    [
+     "วัน|ต่อมา นักธุรกิจ|มาหา|อีก",
+     "The next day the businessman comes to see him again."
+    ],
+    [
+     "ลุง: สูตร|ไม่|ขาย|ครับ แต่|กิน|ที่นี่|ได้|ทุก|วัน",
+     "Uncle: \"The recipe's not for sale. But you can eat here every day.\""
+    ],
+    [
+     "นักธุรกิจ: งั้น|ขอ|จอง|โต๊ะ|นี้|ตลอด|ชีวิต",
+     "Businessman: \"Then I'd like to book this table for life.\""
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (any older man)",
+    "ป้า": "auntie (any older woman)"
+   }
+  }
+ ]
+}

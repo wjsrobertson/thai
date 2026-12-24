@@ -1603,6 +1603,12 @@
   "phrase": "คนขับหกคน",
   "phrase_en": "six drivers"
  },
+ "คนขับรถ::driver": {
+  "clf": "คน",
+  "english": "drivers",
+  "phrase": "คนขับรถสองคน",
+  "phrase_en": "two drivers"
+ },
  "คนขับแท็กซี่::taxi driver": {
   "clf": "คน",
   "english": "taxi drivers",
@@ -1627,11 +1633,23 @@
   "phrase": "คนจีนเจ็ดคน",
   "phrase_en": "seven Chinese people"
  },
+ "คนดัง::celebrity": {
+  "clf": "คน",
+  "english": "celebrities",
+  "phrase": "คนดังสามคน",
+  "phrase_en": "three celebrities"
+ },
  "คนดี::a good person": {
   "clf": "คน",
   "english": "good people",
   "phrase": "คนดีสิบคน",
   "phrase_en": "ten good people"
+ },
+ "คนดู::audience, viewer": {
+  "clf": "คน",
+  "english": "viewers",
+  "phrase": "คนดูห้าคน",
+  "phrase_en": "five viewers"
  },
  "คนตาบอด::blind person": {
   "clf": "คน",
@@ -1681,6 +1699,12 @@
   "phrase": "คนพิการสองคน",
   "phrase_en": "two disabled people"
  },
+ "คนฟัง::listener": {
+  "clf": "คน",
+  "english": "listeners",
+  "phrase": "คนฟังสิบคน",
+  "phrase_en": "ten listeners"
+ },
  "คนมีสี::people in uniform (cops, soldiers)": {
   "clf": null,
   "why": "collective slang; not counted"
@@ -1690,6 +1714,12 @@
   "english": "loved ones",
   "phrase": "คนรักสามคน",
   "phrase_en": "three loved ones"
+ },
+ "คนรู้จัก::acquaintance": {
+  "clf": "คน",
+  "english": "acquaintances",
+  "phrase": "คนรู้จักสองคน",
+  "phrase_en": "two acquaintances"
  },
  "คนร้าย::culprit / perpetrator": {
   "clf": "คน",
@@ -1750,6 +1780,12 @@
   "english": "southerners",
   "phrase": "คนใต้เก้าคน",
   "phrase_en": "nine southerners"
+ },
+ "คนใน::insider; the people in (a place)": {
+  "clf": "คน",
+  "english": "insiders",
+  "phrase": "คนในสองคน",
+  "phrase_en": "two insiders"
  },
  "คนไข้::patient": {
   "clf": "คน",
@@ -5581,6 +5617,12 @@
   "phrase": "ที่ตักผงสิบอัน",
   "phrase_en": "ten dustpans"
  },
+ "ที่ตั้ง::location, site": {
+  "clf": "แห่ง",
+  "english": "locations",
+  "phrase": "ที่ตั้งสองแห่ง",
+  "phrase_en": "two locations"
+ },
  "ที่ทำงาน::workplace / office": {
   "clf": "แห่ง",
   "english": "workplaces",
@@ -7759,6 +7801,12 @@
   "phrase": "ผลงานเก้าชิ้น",
   "phrase_en": "nine works"
  },
+ "ผลดี::benefit, good effect": {
+  "clf": "ข้อ",
+  "english": "benefits",
+  "phrase": "ผลดีสามข้อ",
+  "phrase_en": "three benefits"
+ },
  "ผลต่าง::difference (subtraction result)": {
   "clf": null,
   "why": "unsure: a maths result, counted as จำนวน if at all"
@@ -9553,6 +9601,12 @@
   "phrase": "มือปืนสามคน",
   "phrase_en": "three gunmen"
  },
+ "มืออาชีพ::professional": {
+  "clf": "คน",
+  "english": "professionals",
+  "phrase": "มืออาชีพสามคน",
+  "phrase_en": "three professionals"
+ },
  "มือใหม่::beginner": {
   "clf": "คน",
   "english": "beginners",
@@ -10586,6 +10640,12 @@
   "english": "forms, formats",
   "phrase": "สิบรูปแบบ",
   "phrase_en": "ten forms, formats"
+ },
+ "ร่อง::groove, furrow": {
+  "clf": "self",
+  "english": "furrows",
+  "phrase": "สามร่อง",
+  "phrase_en": "three furrows"
  },
  "ร่องรอย::trace, sign": {
   "clf": null,
@@ -11862,6 +11922,12 @@
  "ศึก::battle / warfare": {
   "clf": null,
   "why": "literary; not counted"
+ },
+ "ศูนย์กลาง::centre, hub": {
+  "clf": "แห่ง",
+  "english": "centres",
+  "phrase": "ศูนย์กลางสองแห่ง",
+  "phrase_en": "two centres"
  },
  "ศูนย์การค้า::shopping centre": {
   "clf": "แห่ง",
@@ -15365,6 +15431,12 @@
   "phrase": "เจ้าของธุรกิจสามคน",
   "phrase_en": "three business owners"
  },
+ "เจ้าของบ้าน::landlord; the owner of the house": {
+  "clf": "คน",
+  "english": "landlords",
+  "phrase": "เจ้าของบ้านสองคน",
+  "phrase_en": "two landlords"
+ },
  "เจ้าของภาษา::native speaker": {
   "clf": "คน",
   "english": "native speakers",
@@ -17073,6 +17145,10 @@
   "clf": null,
   "why": "plural marker sense"
  },
+ "เหว::ravine, abyss": {
+  "clf": null,
+  "why": "not usually counted"
+ },
  "เหา::head lice": {
   "clf": "ตัว",
   "english": "lice",
@@ -17178,6 +17254,12 @@
   "english": "axes",
   "phrase": "เจ็ดแกน",
   "phrase_en": "seven axes"
+ },
+ "แกนนำ::leader (of a movement)": {
+  "clf": "คน",
+  "english": "leaders",
+  "phrase": "แกนนำสี่คน",
+  "phrase_en": "four leaders"
  },
  "แกนเอกซ์::x-axis": {
   "clf": null,
@@ -18171,6 +18253,12 @@
   "phrase": "โช้คสองตัว",
   "phrase_en": "two shock absorbers"
  },
+ "โซน::zone, area": {
+  "clf": "self",
+  "english": "zones",
+  "phrase": "สามโซน",
+  "phrase_en": "three zones"
+ },
  "โซปราโน::soprano": {
   "clf": "คน",
   "english": "sopranos",
@@ -18424,6 +18512,12 @@
   "english": "cinemas",
   "phrase": "โรงหนังสองแห่ง",
   "phrase_en": "two cinemas"
+ },
+ "โรงอาหาร::canteen": {
+  "clf": "แห่ง",
+  "english": "canteens",
+  "phrase": "โรงอาหารสองแห่ง",
+  "phrase_en": "two canteens"
  },
  "โรงเรียนอนุบาล::kindergarten": {
   "clf": "แห่ง",

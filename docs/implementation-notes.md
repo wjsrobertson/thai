@@ -14621,3 +14621,6 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
   and ไผ่ took the cards for a salad and bamboo.
 - **Batch 1,** 127 cards, 21 stories: Core Linking: So That, Whenever & Instead; Stressing, Agreeing & Summing Up; Time, Then & Now; Word
   Building: More Doubled Words, More ความ Nouns, More การ Nouns. Source: `tools/specs/stories-2026-12-24-spoken-core-1.json`.
+- **Batch 2,** 147 cards, 25 stories: Core Verbs: Happening, Finding & Joining In; Comforting, Clinging & Making Up; Core Linking: Should, Tend To &
+  Seem To; Core Words: Everyone, Someone & Others; Front, Inside & Around; Useful, Fair & Well Known; and โรงอาหาร, which a story needed.
+  คงที่ and คงอยู่ aren't given as คง + …: คง's card is "probably", and theirs is the old "remain". Source: `…-spoken-core-2.json`.

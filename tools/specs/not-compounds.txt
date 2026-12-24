@@ -71,6 +71,8 @@
 ข้าวซอย::khao soi (northern curry noodles)
 ข้าวสาร::Khao San Road
 ข้าวสาร::uncooked rice
+คงที่::constant, steady
+คงอยู่::to remain, last
 คนดี::a good person
 คนที่ใช่::the right one, Mr or Miss Right
 คนเดิม::the same person as before
@@ -332,6 +334,7 @@
 พาหมาไปเดินเล่น::to walk the dog
 พาไปเจอพ่อแม่::to take someone to meet your parents
 พึ่งพา::to rely on
+พึ่งพิง::to depend on, lean on
 พื้นเปียก::wet floor
 พูดเสียงดัง::to talk loudly
 ฟองน้ำ::sponge
@@ -437,6 +440,7 @@
 ว่าที่::future, -to-be; acting (in a post)
 ว่าแต่::by the way
 ว่าไง::what's up? / hey
+ศูนย์กลาง::centre, hub
 ศูนย์การค้า::shopping centre
 ศูนย์อพยพ::evacuation centre
 สตรีมเกม::to stream games
@@ -534,6 +538,7 @@
 อยู่เกินกำหนด::to overstay
 อยู่แล้ว::of course, already
 อย่างไรก็ตาม::however / nonetheless (formal)
+ออกจะ::rather, a bit (too)
 อะไร::what
 อะไรก็ตาม::whatever, anything
 อะไรเงี้ย::and stuff, that kind of thing
