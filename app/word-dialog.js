@@ -12,7 +12,7 @@ import { closeSettingsCat } from './settings.js';
 import { els, state } from './state.js';
 import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
-import { lineIcon, noteText, PHONE_LAYOUT, popEl, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
+import { cardNote, lineIcon, noteText, PHONE_LAYOUT, popEl, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
 import { knowButton } from './vocab.js';
 import { englishMarked } from './wordlist.js';
 
@@ -416,7 +416,7 @@ function showPhrasePop(anchor, card) {
   know.append(knowButton(card, 'phrase'));
   actions.append(know);
   const parts = [wordBox, actions];
-  if (card.note) parts.push(noteText(popEl('p', 'letter-note'), card.note));
+  if (cardNote(card)) parts.push(noteText(popEl('p', 'letter-note'), cardNote(card)));
   if (spans.length) parts.push(phraseWordList(words));
   const tones = toneSection(card, big, { stripOnly: true });
   if (tones) parts.push(tones.el);

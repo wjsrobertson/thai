@@ -238,14 +238,19 @@ export function mergeProgressIntoCards(deckCards) {
   });
 }
 
-// cardKey -> { card, deckIds }: Today's review works across all decks.
+// cardKey -> { card, deckIds, note, lessonNotes }: Today's review works across all decks. `note` is an ordinary topic's,
+// `lessonNotes` those of Thai Script's practice decks ("Falling tone. Compare เข่า (low) knee"): cardNote keeps them apart.
 export function buildCardIndex() {
   state.cardIndex = new Map();
   for (const d of state.decks) {
     for (const c of d.cards) {
       const key = cardKey(c);
       if (!state.cardIndex.has(key)) state.cardIndex.set(key, { card: c, deckIds: [] });
-      state.cardIndex.get(key).deckIds.push(d.id);
+      const e = state.cardIndex.get(key);
+      e.deckIds.push(d.id);
+      if (!c.note || d.passage) continue; // a story's cards are its topics'
+      if (d.category === 'Thai Script') (e.lessonNotes ||= new Set()).add(c.note);
+      else e.note ||= c.note;
     }
   }
   for (const scope of Object.values(alphaSets)) for (const c of scope.cards) state.cardIndex.set(cardKey(c), { card: c, deckIds: [scope.id] });

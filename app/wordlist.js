@@ -10,7 +10,7 @@ import { mutedNotice } from './settings.js';
 import { els, state } from './state.js';
 import { getSettings } from './store.js';
 import { appendPhraseParts, phraseWords } from './tone-view.js';
-import { lineIcon, noteText, PAGE_ICONS, readAllIcon, reviewIcon, SCROLL_BEHAVIOR, speakerIcon, spellIcon, textWithArrows, wait } from './ui.js';
+import { cardNote, lineIcon, noteText, PAGE_ICONS, readAllIcon, reviewIcon, SCROLL_BEHAVIOR, speakerIcon, spellIcon, textWithArrows, wait } from './ui.js';
 import { DIALECT_CATEGORIES, isPhraseCard, showWordPop } from './word-dialog.js';
 
 // ---------- wordlist ----------
@@ -349,10 +349,10 @@ export function wordRow(c, cols, words, { said = null, whole = false } = {}) {
       td.addEventListener('click', () => showWordPop(td, c));
     }
     // English column gets the note appended below.
-    if (key === 'english' && c.note) {
+    if (key === 'english' && cardNote(c)) {
       const span = document.createElement('span');
       span.className = 'col-note';
-      td.appendChild(noteText(span, c.note));
+      td.appendChild(noteText(span, cardNote(c)));
     }
     tr.appendChild(td);
   }

@@ -149,6 +149,29 @@ def cards(open_app):
 
 
 @test
+def notes(open_app):
+    """A practice deck's note (Tone Pairs' "Falling tone. Compare …") isn't on the word anywhere else: the ordinary topic's is, if any."""
+    with open_app() as a:
+        # Words of your own list, their cards a practice deck's: half have an ordinary topic's note too.
+        want = a.ev("""(() => { const all = [...state.cardIndex].filter(([, e]) => e.lessonNotes?.has(e.card.note) && e.card.note.includes('Compare') && !e.card.words);
+          const both = all.filter(([, e]) => e.note && !e.lessonNotes.has(e.note)).slice(0, 5), bare = all.filter(([, e]) => !e.note).slice(0, 5);
+          const l = createList('Mine'); setInTarget([...both, ...bare].map(([k]) => k), true);
+          setView('flashcards', { section: 'words' }); selectDeck(listScopeId(l.id)); setOrderMode('practice');
+          return Object.fromEntries([...both, ...bare].map(([k, e]) => [k, e.note || ''])); })()""")
+        a.ok('words of both kinds', len(want) == 10 and len([n for n in want.values() if n]) == 5, want)
+        said = {}
+        for _ in want:
+            said[a.ev('currentCard().key')] = a.js("document.querySelector('#card-note').textContent")
+            a.tap('#next-btn')
+        a.ok('Cards: the ordinary note or none', said == want, said)
+        a.ev("setView('wordlist', { section: 'words' })")
+        rows = a.js("[...document.querySelectorAll('#wordtable-body .col-note')].map((e) => e.textContent)")
+        a.ok('the List: the same', sorted(rows) == sorted(n for n in want.values() if n), rows)
+        a.clean('notes')
+        return a
+
+
+@test
 def spacing(open_app):
     """FSRS: gaps grow with each success, shrink after a miss, and never come out broken."""
     with open_app() as a:

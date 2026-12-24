@@ -14517,3 +14517,17 @@ large features have been added and pushed". So `python3 -u tools/test.py` is run
   be true; no fixed sleeps, which are slow, or too short on a busy computer.
 - Not in it: the speech checks (tools/speak*_check.mjs), which measure how well tones are heard, from recordings kept
   outside the repo. The probe quiz_rr.py expected a link to the topic, gone since 2026-12-21; it passes now.
+
+## A practice deck's note stays off the word elsewhere (2026-12-24)
+
+The user's screenshot of เข้า in a list, "Falling tone. Compare เข่า (low) knee, เขา (rising) hill": "Is there a reason for the
+compare note? Tone differences and soundalikes are covered in the app?" There wasn't.
+
+- **The cause:** a word opened from a list takes the first topic's card with it, and Thai Script's decks (Tone Pairs, Sound
+  Pairs, the spelling rules) come early in decks.json. Those topics are Tones' and the Alphabet's data now, but their notes
+  still came along: 70 compare notes on ordinary words, 24 of them over a more useful one (ไม่: "Goes before the verb or
+  adjective").
+- **Now `cardNote` leaves a Thai Script deck's note out** except in Tones and the Alphabet, and gives an ordinary topic's, or
+  none. Cards, the List and a phrase's dialog all ask it. The card index keeps the two kinds apart (`note`, `lessonNotes`).
+- The spelling rules' notes go the same way ("English -ft: ต์ is silent", "The name word of ก"): 63 more ordinary words.
+- No card, key or saved answer changed. Checked by `tools/test.py notes`. Not yet tried on the iPhone.

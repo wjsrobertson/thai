@@ -237,6 +237,13 @@ export function cardNote(c) {
     const k = clfData.classifiers.find((x) => x.card === cardKey(c));
     if (k) return k.nouns.slice(0, 3).map((n) => `${n.phrase} ${n.phraseEnglish}`).join(' · ');
   }
+  // A Thai Script deck's note is for its lesson, in Tones or the Alphabet. Elsewhere, a list say, whose card is the
+  // first topic's with the word, it's the note of an ordinary topic, or none (2026-12-24, the user's call, of เข้า: "Is
+  // there a reason for the compare note?"). It hid 24 useful ones: ไม่'s "Goes before the verb or adjective".
+  if (c.note && !['tones', 'alphabet'].includes(state.section)) {
+    const e = state.cardIndex.get(cardKey(c));
+    if (e?.lessonNotes?.has(c.note)) return e.note || '';
+  }
   return c.note || '';
 }
 
