@@ -1,0 +1,106 @@
+{
+ "new_cards": [
+  {"topic": "animals-wild-cats", "thai": "เสือโคร่ง", "translit": "sʉ̌a-khrôong", "english": "tiger (full name)", "note": "In conversation it's just เสือ. The full name sets it apart from other big cats, as most of their names start with เสือ too."},
+  {"topic": "animals-wild-cats", "thai": "เสือดำ", "translit": "sʉ̌a-dam", "english": "black panther (black leopard)", "note": "Lit. \"black tiger\". It's a leopard with black fur; the spots still show in strong light."},
+  {"topic": "animals-wild-cats", "thai": "เสือลายเมฆ", "translit": "sʉ̌a-laai-mêek", "english": "clouded leopard", "note": "Lit. \"cloud-patterned tiger\". Lives in Thailand's forests, often up in the trees."},
+  {"topic": "animals-wild-cats", "thai": "เสือปลา", "translit": "sʉ̌a-plaa", "english": "fishing cat", "note": "Lit. \"fish tiger\". A wild cat that swims for its fish. Khao Sam Roi Yot has many of Thailand's."},
+  {"topic": "animals-wild-cats", "thai": "แมวดาว", "translit": "mɛɛo-daao", "english": "leopard cat", "note": "Lit. \"star cat\". A spotted wild cat about the size of a house cat."},
+  {"topic": "animals-wild-cats", "thai": "เสือชีตาห์", "translit": "sʉ̌a-chii-tâa", "english": "cheetah", "note": "Also just ชีตาห์. The last syllable is said with a falling tone, though no tone mark is written."},
+  {"topic": "animals-wild-cats", "thai": "เสือจากัวร์", "translit": "sʉ̌a-jaa-gua", "english": "jaguar", "note": "จากัวร์ alone is usually the car."},
+  {"topic": "animals-wild-cats", "thai": "เสือพูม่า", "translit": "sʉ̌a-phuu-mâa", "english": "puma, cougar", "note": "Also spelt เสือพูมา. Another name is สิงโตภูเขา (mountain lion)."},
+  {"topic": "animals-wild-cats", "thai": "เสือดาวหิมะ", "translit": "sʉ̌a-daao-hì-má", "english": "snow leopard", "note": "เสือดาว (leopard) + หิมะ (snow)."}
+ ],
+ "stories": [
+  {
+   "id": "rs-the-best-traffic-jam",
+   "group": "Easy",
+   "name": "The Best Traffic Jam",
+   "description": "Nobody can get past, and nobody minds.",
+   "lines": [
+    ["เช้า|นี้|ไกด์|ขับรถ|พา|เรา|เข้า|ป่า", "This morning our guide drives us into the forest."],
+    ["มี|สัตว์|ตัว|ใหญ่|สีดำ|เดิน|ออก|มา|ยืน|กลาง|ถนน", "A big black animal walks out and stands in the middle of the road."],
+    ["ฉัน: โอ้โห เสือดำ ลง|ไป|ถ่ายรูป|ได้|ไหม|คะ", "Me: \"Wow, a black panther! Can I get out and take a photo?\""],
+    ["ไกด์: ไม่|ได้|ครับ ห้าม|ลง|จาก|รถ|นะ|ครับ", "Guide: \"No, sorry. Nobody gets out of the car.\""],
+    ["พอ|แดด|ส่อง ฉัน|ก็|เห็น|ลาย|บน|ตัว|มัน", "When the sun shines on it, I can see a pattern on its body."],
+    ["ฉัน: ลาย|เหมือน|เสือดาว|เลย|ค่ะ", "Me: \"It has spots just like a leopard!\""],
+    ["ไกด์: ก็|เสือดาว|นั่นแหละ|ครับ แค่|ขน|เป็น|สีดำ", "Guide: \"It is a leopard. Its fur just happens to be black.\""],
+    ["เสือดำ|นอนเล่น|กลาง|ถนน|อยู่|เป็น|ชั่วโมง", "The panther lounges in the middle of the road for a good hour."],
+    ["รถติด แต่|ไม่|มี|ใคร|บ่น|เลย|สัก|คน", "It's a traffic jam, but not one person complains."]
+   ],
+   "picks": {"ขน": "fur, animal hair", "เลย": "at all / totally / so (then)", "อยู่": "ongoing (after verb)"}
+  },
+  {
+   "id": "rs-whos-eating-the-fish",
+   "group": "Easy",
+   "name": "Who's Eating the Fish?",
+   "description": "Uncle blames the cat next door, until he puts up a camera.",
+   "lines": [
+    ["ปลา|ใน|บ่อ|ของ|ลุง|หาย|ทุก|คืน", "Every night, fish go missing from Uncle's pond."],
+    ["ลุง|โทษ|แมว|ของ|ป้า|ข้างบ้าน", "Uncle blames the cat that belongs to Auntie next door."],
+    ["ป้า: ไม่|ใช่|หรอก แมว|ฉัน|กลัว|น้ำ|จะ|ตาย", "Auntie: \"It can't be. My cat's scared to death of water!\""],
+    ["ลุง|เลย|ตั้ง|กล้อง|ไว้|ข้าง|บ่อ", "So Uncle sets up a camera by the pond."],
+    ["ใน|รูป มี|แมว|ตัว|ใหญ่|กำลัง|ว่ายน้ำ|จับ|ปลา", "In the photo, a big cat is swimming after the fish."],
+    ["ลุง|เอา|รูป|ไป|ให้|เจ้าหน้าที่|อุทยาน|ดู", "Uncle takes the photo to show a park officer."],
+    ["ลุง: นี่|แมวดาว|ใช่|ไหม|ครับ", "Uncle: \"Is this a leopard cat?\""],
+    ["เจ้าหน้าที่: ไม่|ใช่|ครับ แมวดาว|ตัว|เล็ก|กว่า|นี้ นี่|เสือปลา|ครับ หา|ดู|ยาก|มาก", "Officer: \"No, leopard cats are smaller than this. It's a fishing cat. They're very hard to spot.\""],
+    ["ลุง|เอา|ปลา|ไป|ขอโทษ|แมว|ของ|ป้า", "Uncle takes Auntie's cat a fish, to say sorry."],
+    ["แล้ว|ลุง|ก็|ทำ|รั้ว|รอบ|บ่อ แต่|ลืม|ปิด|ประตู|ทุก|คืน", "Then he builds a fence round the pond. But every night he \"forgets\" to close the gate."]
+   ],
+   "picks": {"เลย": "so / therefore (casual)", "ลุง": "uncle (any older man)", "ป้า": "auntie (any older woman)"}
+  },
+  {
+   "id": "rs-a-name-for-the-team",
+   "group": "Medium",
+   "name": "A Name for the Team",
+   "description": "The office football team wants to sound fast.",
+   "lines": [
+    ["แผนก|เรา|จะ|แข่ง|ฟุตบอล|วันเสาร์|นี้ แต่|ทีม|ยัง|ไม่|มี|ชื่อ", "Our department has a football match this Saturday. But the team doesn't have a name yet."],
+    ["ตั้ม: เสือชีตาห์|ดี|ไหม วิ่ง|เร็ว|ที่สุด|ใน|โลก", "Tum: \"How about the Cheetahs? Fastest runners in the world.\""],
+    ["แนน: แต่|มัน|วิ่ง|แป๊บเดียว|ก็|เหนื่อย|แล้ว|นะ", "Nan: \"But they're worn out after a moment.\""],
+    ["ตั้ม: งั้น|เสือพูม่า|ล่ะ", "Tum: \"The Pumas, then?\""],
+    ["แนน: นั่น|มัน|ยี่ห้อ|รองเท้า", "Nan: \"That's a brand of shoe.\""],
+    ["ตั้ม: เสือจากัวร์|ก็|ได้", "Tum: \"All right, the Jaguars.\""],
+    ["แนน: นั่น|ก็|ยี่ห้อ|รถ เรา|ไม่|มี|เงิน|ซื้อ|หรอก", "Nan: \"And that's a make of car. None of us can afford one.\""],
+    ["หัวหน้า: สิงโต|สิ วัน|ๆ นอน|ตั้ง|ยี่สิบ|ชั่วโมง", "Boss: \"The Lions! They sleep twenty hours a day.\""],
+    ["ทุกคน|เงียบ|ไป แล้ว|ก็|พูด|พร้อมกัน|ว่า นั่นแหละ ทีม|เรา", "Everyone goes quiet. Then we all say together, \"That's us.\""],
+    ["วันเสาร์ ทีม|สิงโต|แพ้|ห้า|ต่อ|ศูนย์ แต่|ไม่|มี|ใคร|เหนื่อย|เลย", "On Saturday the Lions lose five–nil. But nobody's tired."]
+   ],
+   "picks": {"แพ้": "to lose / be defeated", "เลย": "at all / totally / so (then)"}
+  },
+  {
+   "id": "rs-the-cat-behind-the-house",
+   "group": "Medium",
+   "name": "The Cat Behind the House",
+   "description": "Three weeks in the snow for one photo. Then Mum rings.",
+   "lines": [
+    ["ก้อง|เป็น|ช่างภาพ เขา|บิน|ไป|ไกล|มาก เพื่อ|ถ่ายรูป|เสือดาวหิมะ", "Kong is a photographer. He has flown a very long way to photograph snow leopards."],
+    ["เขา|นั่ง|รอ|ใน|หิมะ|มา|สาม|อาทิตย์|แล้ว แต่|ยัง|ไม่|เห็น|เสือ|สัก|ตัว", "He's been sitting in the snow for three weeks, and hasn't seen a single one."],
+    ["คืน|สุดท้าย แม่|โทร|มา|จาก|เมืองไทย บ้าน|แม่|อยู่|ติด|กับ|ป่า", "On his last night, Mum rings from Thailand. Her house is right by the forest."],
+    ["แม่: ลูก เมื่อคืน|มี|แมว|ตัว|ใหญ่|มา|นอน|บน|ต้นไม้|หลัง|บ้าน แม่|ส่ง|รูป|ให้|ดู|นะ", "Mum: \"Love, a big cat came and slept in the tree behind the house last night. I'll send you a photo.\""],
+    ["ก้อง|เปิด|รูป|ดู แล้ว|ก็|ลืม|หนาว|ไป|เลย", "Kong opens the photo, and forgets all about the cold."],
+    ["ก้อง: แม่|ครับ นี่|ไม่|ใช่|แมว|นะ|ครับ นี่|เสือลายเมฆ ผม|เอง|ยัง|ไม่|เคย|เห็น|เลย", "Kong: \"Mum, that's not a cat. It's a clouded leopard! Even I've never seen one.\""],
+    ["แม่: เหรอ มัน|มา|ทุก|คืน|แหละ|ลูก", "Mum: \"Is it? It comes every night, dear.\""],
+    ["ก้อง|จอง|ตั๋ว|กลับ|บ้าน|คืน|นั้น|เลย", "Kong books a flight home that very night."]
+   ],
+   "picks": {"หลัง": "behind / after"}
+  },
+  {
+   "id": "rs-number-three",
+   "group": "Medium",
+   "name": "Number Three",
+   "description": "The researcher doesn't know this tiger. The old hunter does.",
+   "lines": [
+    ["เมื่อก่อน|ลุง|เคย|ล่า|สัตว์ ตอนนี้|ลุง|ทำงาน|ใน|อุทยานแห่งชาติ", "Uncle used to be a hunter. Now he works in the national park."],
+    ["วันนี้|นักวิจัย|เอา|รูป|เสือโคร่ง|มา|ให้|ลุง|ดู", "Today a researcher brings him a photo of a tiger."],
+    ["นักวิจัย: ลาย|ของ|เสือ|แต่ละ|ตัว|ไม่|เหมือน|กัน แต่|หนู|ไม่|เคย|เห็น|ตัว|นี้|เลย|ค่ะ", "Researcher: \"Every tiger's stripes are different. But I've never seen this one before.\""],
+    ["ลุง|จ้อง|รูป|อยู่|นาน บน|หน้า|มัน|มี|ลาย|เหมือน|เลข|สาม", "Uncle stares at the photo for a long time. On its face is a marking like a number three."],
+    ["ลุง: ลุง|รู้จัก|ตัว|นี้ แปด|ปี|ก่อน ลุง|เกือบ|ยิง|แม่|ของ|มัน", "Uncle: \"I know this one. Eight years ago, I nearly shot her mother.\""],
+    ["นักวิจัย: แล้ว|ทำไม|ไม่|ยิง|คะ", "Researcher: \"Why didn't you?\""],
+    ["ลุง: ตอน|นั้น|มัน|ยัง|ตัว|เล็ก|นิดเดียว นอน|หลับ|อยู่|ข้าง_ๆ แม่", "Uncle: \"She was only tiny then. She was asleep beside her mother.\""],
+    ["ลุง|เลิก|ล่า|สัตว์|ตั้งแต่|วัน|นั้น", "He gave up hunting that very day."],
+    ["นักวิจัย|เปิด|รูป|ต่อไป เสือ|ตัว|เดิม|นอน|อยู่|กับ|ลูก|สอง|ตัว", "The researcher opens the next photo. The same tiger is lying there with two cubs of her own."]
+   ],
+   "picks": {"ลุง": "uncle (any older man)", "ลูก": "young (of an animal)", "เลย": "at all / totally / so (then)", "อยู่": "ongoing (after verb)"}
+  }
+ ]
+}

@@ -81,6 +81,9 @@ def spoken_text(text, lang):
         # The voice reads เณร without its n: its เณร and its เอน are the same sound, loudness and
         # spectrum (the user heard "naw ain" for นอ เณร), in สามเณร too. เนน sounds as เณร should.
         text = text.replace('เณร', 'เนน')
+        # The voice reads ชีตาห์ (cheetah) with a level last syllable, its ชีตา point for point in pitch; it's said
+        # with a falling one, chii-tâa, which the spelling doesn't show (2026-12-24, measured, not heard by the user).
+        text = text.replace('ชีตาห์', 'ชีต้า')
         # The voice drops ะ after ัว (ผัวะ is its ผัว): its อัวะ, the vowel's card, was its อัว frame for
         # frame (2026-10-15, found measuring the vowels for the user, who can't check them by ear).
         # อั่ว, with the low tone อัวะ has, comes out short and cut off (150 ms against 190) and lower.

@@ -16731,11 +16731,59 @@
   "phrase": "เสือสิบตัว",
   "phrase_en": "ten tigers"
  },
+ "เสือจากัวร์::jaguar": {
+  "clf": "ตัว",
+  "english": "jaguars",
+  "phrase": "เสือจากัวร์สามตัว",
+  "phrase_en": "three jaguars"
+ },
+ "เสือชีตาห์::cheetah": {
+  "clf": "ตัว",
+  "english": "cheetahs",
+  "phrase": "เสือชีตาห์เจ็ดตัว",
+  "phrase_en": "seven cheetahs"
+ },
  "เสือดาว::leopard": {
   "clf": "ตัว",
   "english": "leopards",
   "phrase": "เสือดาวเก้าตัว",
   "phrase_en": "nine leopards"
+ },
+ "เสือดาวหิมะ::snow leopard": {
+  "clf": "ตัว",
+  "english": "snow leopards",
+  "phrase": "เสือดาวหิมะสี่ตัว",
+  "phrase_en": "four snow leopards"
+ },
+ "เสือดำ::black panther (black leopard)": {
+  "clf": "ตัว",
+  "english": "black panthers",
+  "phrase": "เสือดำสองตัว",
+  "phrase_en": "two black panthers"
+ },
+ "เสือปลา::fishing cat": {
+  "clf": "ตัว",
+  "english": "fishing cats",
+  "phrase": "เสือปลาห้าตัว",
+  "phrase_en": "five fishing cats"
+ },
+ "เสือพูม่า::puma, cougar": {
+  "clf": "ตัว",
+  "english": "pumas",
+  "phrase": "เสือพูม่าสองตัว",
+  "phrase_en": "two pumas"
+ },
+ "เสือลายเมฆ::clouded leopard": {
+  "clf": "ตัว",
+  "english": "clouded leopards",
+  "phrase": "เสือลายเมฆสี่ตัว",
+  "phrase_en": "four clouded leopards"
+ },
+ "เสือโคร่ง::tiger (full name)": {
+  "clf": "ตัว",
+  "english": "tigers",
+  "phrase": "เสือโคร่งสามตัว",
+  "phrase_en": "three tigers"
  },
  "เสื้อกันหนาว::sweater / jacket": {
   "clf": "ตัว",
@@ -17646,6 +17694,12 @@
   "english": "stray cats",
   "phrase": "แมวจรห้าตัว",
   "phrase_en": "five stray cats"
+ },
+ "แมวดาว::leopard cat": {
+  "clf": "ตัว",
+  "english": "leopard cats",
+  "phrase": "แมวดาวหกตัว",
+  "phrase_en": "six leopard cats"
  },
  "แมวน้ำ::seal": {
   "clf": "ตัว",

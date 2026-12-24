@@ -14567,3 +14567,23 @@ were swept (every line by keyword, about 275 read in full, the rest by title and
 - Ten Guests, Twenty Kids had พิซซ่า in its Article 112 sense; it's the food now. Paeng's name was "flour" in Dinner Table
   Secrets. Four of Grammar's examples were lines that went; they have others.
 - Source: `tools/specs/stories-2026-12-24-kinder.json`.
+
+## Wild Cats: a topic for the big cats, with five stories (2026-12-24)
+
+The user: "there is no word for panther in the app - are any other big cats missing?" Only tiger, lion and leopard had cards. Asked,
+the user agreed a topic of their own, as Wild Animals had room for two.
+
+- **Nature & Animals → Kinds of Animal → Wild Cats** (`animals-wild-cats`, 12 cards), after Wild Animals. เสือ, เสือดาว and สิงโต moved
+  there from Wild Animals (20 now), their keys as they were, so progress follows with nothing in card-history.json.
+- **Nine new cards:** เสือโคร่ง (tiger, its full name), เสือดำ (black panther), เสือลายเมฆ (clouded leopard), เสือปลา (fishing cat), แมวดาว
+  (leopard cat), เสือชีตาห์, เสือจากัวร์, เสือพูม่า, เสือดาวหิมะ (snow leopard). Left out as rare: เสือไฟ, แมวป่า, ลิงซ์. พูม่า is spelt as it's
+  said; the note gives พูมา, Thai Wikipedia's spelling. Tagged as nouns, all counted with ตัว; five are compounds.
+- **Five stories,** all 12 words between them: The Best Traffic Jam (a panther asleep on a park road), Who's Eating the Fish?, A
+  Name for the Team, The Cat Behind the House, Number Three. Checked against sources: a black panther is a leopard whose spots show in strong
+  light; fishing cats live among villages at Khao Sam Roi Yot. Source: `tools/specs/stories-2026-12-24-wild-cats.json`.
+- **ชีตาห์ is said chii-tâa,** falling, though no mark shows it (Wiktionary), so ตาห์ is in tone_exceptions.txt. The voice read it level, its ชีตา
+  point for point in pitch; `spoken_text()` gives it ชีต้า. จากัวร์ and พูม่า it says right. Measured, not heard by the user.
+- **A line that wrapped wrongly:** เดินออกมากลางถนน broke as มาก|ลางถนน at the edge of a phone (the browser's guess at Thai words), so it's
+  ออกมายืนกลางถนน. Worth a look wherever มา comes before กลาง.
+- Rebuilding frequency.json and classifiers.json also picked up 20 words and three card links from earlier topics that hadn't been.
+- To change a story already added, use `stories.py add` with its list; `story_batch.py apply` refuses an id that's there.
