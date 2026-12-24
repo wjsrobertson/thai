@@ -721,6 +721,12 @@
   "clf": null,
   "why": "general word for work; a job is counted as งาน"
  },
+ "การตัดสินใจ::decision": {
+  "clf": "ครั้ง",
+  "english": "decisions",
+  "phrase": "การตัดสินใจสองครั้ง",
+  "phrase_en": "two decisions"
+ },
  "การทดลอง::experiment": {
   "clf": "ครั้ง",
   "english": "experiments",
@@ -800,6 +806,12 @@
  "การแปลงเชิงเส้น::linear transformation": {
   "clf": null,
   "why": "unsure: ตัว or แบบ"
+ },
+ "การแสดง::show, performance; acting": {
+  "clf": "ชุด",
+  "english": "shows",
+  "phrase": "การแสดงสองชุด",
+  "phrase_en": "two shows"
  },
  "การ์ตูน::comic, cartoon": {
   "clf": "เล่ม",
@@ -1961,6 +1973,10 @@
   "phrase": "ความคิดสองอย่าง",
   "phrase_en": "two ideas"
  },
+ "ความคิดเห็น::opinion; comment": {
+  "clf": null,
+  "why": "unsure: ข้อ or อัน; online, รายการ"
+ },
  "ความต้องการ::need, demand; what someone wants": {
   "clf": "อย่าง",
   "english": "needs",
@@ -1976,6 +1992,12 @@
   "english": "offences",
   "phrase": "ความผิดสามข้อหา",
   "phrase_en": "three offences"
+ },
+ "ความผิดพลาด::mistake, error": {
+  "clf": "ครั้ง",
+  "english": "mistakes",
+  "phrase": "ความผิดพลาดสองครั้ง",
+  "phrase_en": "two mistakes"
  },
  "ความฝัน::dream (a hope)": {
   "clf": "อย่าง",
@@ -1999,6 +2021,10 @@
   "phrase": "ความลับเจ็ดเรื่อง",
   "phrase_en": "seven secrets"
  },
+ "ความสัมพันธ์::relationship": {
+  "clf": null,
+  "why": "not usually counted"
+ },
  "ความหมาย::meaning": {
   "clf": "self",
   "english": "meanings",
@@ -2016,6 +2042,12 @@
   "english": "opinions",
   "phrase": "ความเห็นเก้าข้อ",
   "phrase_en": "nine opinions"
+ },
+ "ความแตกต่าง::difference": {
+  "clf": "ข้อ",
+  "english": "differences",
+  "phrase": "ความแตกต่างสามข้อ",
+  "phrase_en": "three differences"
  },
  "ความแปรปรวน::variance": {
   "clf": null,
@@ -2660,6 +2692,10 @@
  "ค่าไฟ::electricity bill": {
   "clf": null,
   "why": "an amount to pay; not counted"
+ },
+ "ค่ำคืน::night, evening (written)": {
+  "clf": null,
+  "why": "counted as คืน"
  },
  "ค้อน::hammer": {
   "clf": "อัน",
@@ -5204,6 +5240,12 @@
  "ทศนิยมสองตำแหน่ง::two decimal places": {
   "clf": null,
   "why": "already a counted phrase"
+ },
+ "ทศวรรษ::decade": {
+  "clf": "self",
+  "english": "decades",
+  "phrase": "สองทศวรรษ",
+  "phrase_en": "two decades"
  },
  "ทหารบก::army, soldier": {
   "clf": "นาย",
@@ -9745,6 +9787,10 @@
   "phrase": "ห้ายุค",
   "phrase_en": "five eras"
  },
+ "ยุคสมัย::era, the times": {
+  "clf": null,
+  "why": "counted as ยุค"
+ },
  "ยุง::mosquito": {
   "clf": "ตัว",
   "english": "mosquitoes",
@@ -11716,6 +11762,12 @@
   "english": "kites",
   "phrase": "ว่าวสามตัว",
   "phrase_en": "three kites"
+ },
+ "ศตวรรษ::century": {
+  "clf": "self",
+  "english": "centuries",
+  "phrase": "สี่ศตวรรษ",
+  "phrase_en": "four centuries"
  },
  "ศพ::corpse / dead body": {
   "clf": "self",

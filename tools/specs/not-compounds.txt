@@ -30,6 +30,7 @@
 ก็ตาม::-ever / no matter
 ก็ต่อเมื่อ::if and only if
 ก็แล้วกัน::…, then (settling on something)
+ก็แล้วแต่::it's up to (someone)
 ก็ได้::that's fine too / whatever
 ก่อให้เกิด::to cause, give rise to (formal)
 ขนมจีน::rice vermicelli with curry
@@ -78,6 +79,7 @@
 ควบแน่น::to condense
 ความทรงจำ::memory, memories
 ความน่าจะเป็นแบบมีเงื่อนไข::conditional probability
+ความภาคภูมิใจ::pride (in something)
 คะน้า::Chinese kale
 คะแนน::score / points / marks
 คัดจมูก::blocked nose

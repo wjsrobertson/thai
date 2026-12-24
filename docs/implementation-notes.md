@@ -14606,3 +14606,18 @@ the Dictionary leaves out. They were in Most used and, but for ถก, in storie
 - To find more like these: a Thai Script card whose key is in no ordinary topic, and whose Thai is ranked in
   research/freq/subs_cardwords.tsv.
 - Checked: audit, backup check, stories.py check, recordings (18 new), test.py notes, and the Dictionary itself in a headless browser.
+
+## Spoken Thai's missing words: thai-spoken-core (2026-12-24)
+
+The user, shown the app's words against a better list of spoken Thai: "Can't you just add the full 699 and some stories?"
+
+- **The list:** [thai-spoken-core](https://github.com/paulefou/thai-spoken-core) (Dec 2026; CC BY-SA 4.0), the 4,042 commonest words of speech, from Chulalongkorn's
+  ThaiTrees (hand-captioned YouTube), OpenSubtitles and 12 channels' automatic captions, a word needing two of the three; names, fragments and
+  glued-together phrases sorted out. 699 had no card outside Thai Script. Used only to choose words: no copy is kept here, and the
+  transliterations, English and notes are ours.
+- **Left out, about 110:** noises (ฮึ, อุย, โอ๊), spellings of a word that's in (กฏ, เกมส์, สมมุติ, ดิจิตอล), fragments (เนา, ราช, พ), and names of
+  people, parties, universities and towns. A misspelling with no right spelling in the app goes in spelt right (ช็อก, สเปก).
+- **Batches,** each with its topics and stories, each pushed as it passes. A story's people have names with a nickname card (ก้อง, แป้ง): ก้อย
+  and ไผ่ took the cards for a salad and bamboo.
+- **Batch 1,** 127 cards, 21 stories: Core Linking: So That, Whenever & Instead; Stressing, Agreeing & Summing Up; Time, Then & Now; Word
+  Building: More Doubled Words, More ความ Nouns, More การ Nouns. Source: `tools/specs/stories-2026-12-24-spoken-core-1.json`.
