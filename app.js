@@ -2887,6 +2887,7 @@ const addToName = () => ((state.addToStories ? storyListById(state.addTo) : list
 function openDeckPicker({ addTo = null, vocab = false, stories = false, clf = false, typing = false, letters = false } = {}) {
   state.pickerOpen = true;
   state.lastFocus = document.activeElement;
+  placeUnderRow(els.deckPicker);
   els.deckPicker.hidden = false;
   setModalOpen(true);
   els.deckButton.setAttribute('aria-expanded', 'true');
@@ -13514,9 +13515,13 @@ const wordModalShows = (card) => !els.wordModal.hidden && els.wordModalBody.quer
 
 // On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
 // leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.
-function showWordModal() {
+// One by one, Check new words and the picker too (the picker since 2026-12-24, the user's call: it covered both).
+function placeUnderRow(modal) {
   const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
-  els.wordModal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
+  modal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
+}
+function showWordModal() {
+  placeUnderRow(els.wordModal);
   els.wordModal.hidden = false;
   setModalOpen(true);
 }
@@ -20634,8 +20639,7 @@ function checkStoryWords(words) {
 // Escape close it back to the list (closeVocabCheck), its counts and new words brought up to date;
 // a word opened from its card closes back to it; Select into from its end opens over it.
 function openVocabCheck() {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
-  els.vocabCheck.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
+  placeUnderRow(els.vocabCheck);
   els.vocabCheckBody.append(els.vocabRun);
   els.vocabCheck.hidden = false;
   setModalOpen(true);
@@ -20867,8 +20871,7 @@ function openSort(of, queue, { listId = null, move = null, remove = null, intoTa
   els.psYes.textContent = yes;
   els.psYes.title = `${yes} (→)`;
   renderPhraseSortTitle();
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
-  els.phraseSort.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
+  placeUnderRow(els.phraseSort);
   els.phraseSort.hidden = false;
   setModalOpen(true);
   renderPhraseSort();
@@ -22204,6 +22207,8 @@ function bindEvents() {
       phraseSort.vocabList = null;
       closePhraseSort();
     }, { capture: true });
+    // The picker too, now the bars show round it (2026-12-24): nothing chosen, as by ✕.
+    bar.addEventListener('pointerdown', () => { if (state.pickerOpen) closeDeckPicker(); }, { capture: true });
   }
 
   bindWritePad();

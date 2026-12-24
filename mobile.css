@@ -552,9 +552,10 @@ html.settings-open .tab-more { color: var(--accent); }
 /* The word dialog: a sheet from the top of the screen, as Review's on Everything is, with no gap above
    it (the user's call, 2026-10-12; it was a card 6vh down). */
 .modal.word-modal { padding: 0; }
-/* …from under the pinned top row (its foot, --modal-top, set by showWordModal) to the tab bar, so
-   neither is covered (the user's call, 2026-10-14); a tap on either closes it. */
-.modal.word-modal { top: var(--modal-top, 0px); bottom: calc(var(--tabbar-h) + var(--foot)); }
+/* …from under the pinned top row (its foot, --modal-top, set by placeUnderRow) to the tab bar, so
+   neither is covered (the user's call, 2026-10-14); a tap on either closes it. The picker too (the
+   user's call, 2026-12-24): it covered the whole screen. */
+:is(.modal.word-modal, #deck-picker) { top: var(--modal-top, 0px); bottom: calc(var(--tabbar-h) + var(--foot)); }
 /* The page is still locked behind it by html's overflow: hidden, but body's `hidden` made body a
    scroll box, and the pinned row then stuck to it, not the screen: scrolled away, it was gone from
    above the dialog. `clip` makes no scroll box. */
@@ -562,6 +563,7 @@ html.modal-open body { overflow: clip; }
 /* A page, not a sheet over one (the user's calls, 2026-10-14: no accent edge, no grey line, the page's
    own background): all the room between the bars, as Settings has. */
 .modal-panel.word-panel { height: 100%; max-height: none; border: 0; border-radius: 0; background: var(--bg); }
+#deck-picker .modal-panel { background: var(--bg); }
 
 /* Deck picker: drop the progress bar, keep the count. */
 .deck-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px; }

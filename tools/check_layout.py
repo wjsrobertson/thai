@@ -174,6 +174,11 @@ def checks(ws, size):
       m and near(m['t'], bar['b'], 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
     snap('topics-dialog')
     tap(ws, '#word-modal-close')
+    tap(ws, '#deck-button', wait=0.6)
+    m, bar, tabs = R(ws, '#deck-picker'), R(ws, '.section-bar'), R(ws, '.tabs')
+    C('Topics: the picker between the top row and the tab bar, covering neither',
+      m and near(m['t'], bar['b'], 1.5) and near(m['b'], tabs['t'], 1.5), f"picker {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
+    tap(ws, '#deck-picker .modal-close')
 
     open_page(ws, 'alphabet', alphaPage='letters', alphaSet='consonants')
     pk, asw = R(ws, '#deck-button'), R(ws, '.alpha-switch')

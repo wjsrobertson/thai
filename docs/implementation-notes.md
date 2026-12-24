@@ -1644,7 +1644,7 @@ user asked:
   Cards | Write is (10-14); Settings' search as tall as the Dictionary's and as far in (10-14; at its
   top too till 12-16); the row pinned as Topics, a Dictionary letter
   and Settings scroll, its line only once scrolled (10-14); the word dialog between the top row and
-  the tab bar (10-14).
+  the tab bar (10-14), and the picker (12-24).
 - **Alphabet → Letters:** the hint / letter row pinned (10-15); one height for the hint and a
   letter's line, the grid not moving (10-15); one height on Consonants, Vowels and Tones (10-15); the
   hint 16 px in from each end (10-15); every vowel tile one width (10-15).
@@ -8657,7 +8657,8 @@ desktop measured identical before and after (1280px: every control's box the sam
   tapped search box keeps the focus hideWordPop would give back). `html.modal-open body` is
   `overflow: clip` on a phone, not `hidden`: `hidden` made body a scroll box, the pinned row stuck
   to it, and on a scrolled page it was gone from above the dialog. html's `hidden` still locks the
-  page. The deck picker and Settings still cover the page as before.
+  page. The deck picker and Settings still cover the page as before. *(Not the picker since 2026-12-24: see "The picker
+  between the bars".)*
   Then a page, not a sheet (the user's calls: not a fan of the yellow curved edge, then no grey
   line either, the page's background): it fills the room between the bars in `--bg`, with no
   border, as Settings does. Desktop's dialog keeps its accent border.
@@ -14401,3 +14402,18 @@ would like to be able to view both of these as a temporary list to do with what 
 - Checked with `tools/probes/home_next_words.py` at 390×664, 390×844 (E-ink, Largest), 430×844 (Light) and 1280×800
   (Light): the words, their order and shares against frequency.json; both buttons on the List; a reload; Cards; none,
   all but one and all known. Not yet tried on the iPhone.
+
+## The picker between the bars (2026-12-24)
+
+The user asked which dialogs open full screen and which between the two menus; of the first there was only the picker
+(topics and lists, letters, classifiers, Typing's, Vocabulary's, and Add words and its kin): "put the picker between the
+menus like the others".
+
+- **On a phone it runs from the pinned row to the tab bar,** in the page's colour, as the word dialog. Vocabulary's page has
+  no row, so there it starts at the top of the screen, as the word dialog does. On a wider screen it's the centred dialog it was.
+- **A tap on either bar closes it** with nothing chosen, as ✕, then does what it does.
+- `placeUnderRow` sets the top for all four (the word dialog, One by one, Check new words, the picker); each had its own copy.
+- With its search's keyboard up it reaches the foot, as `html.kb` takes the tab bar's height away.
+- Checked with `tools/probes/picker_between_bars.py` at 390×664, 390×844 (Light, Largest), 430×844 (E-ink) and 1280×800:
+  the ten ways it opens, ✕, Escape, the bars, a scrolled page, a search and a pick, New list over it. check_layout.py has a
+  check for it (not run). Not yet tried on the iPhone.
