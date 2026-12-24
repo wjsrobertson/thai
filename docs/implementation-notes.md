@@ -14429,3 +14429,15 @@ Phrases, My Stories, My Letters and My Classifiers.
 - Enter in the search still picks the first list (`.deck-row`), not the button. Add words and its kin have none, as before.
 - Checked with `tools/probes/picker_new_list.py` at 390×664, 390×844 (Light, Largest) and 1280×800: none, twenty, a search,
   one made from it. Not yet tried on the iPhone.
+
+## The List: Select into goes when it's all in your list (2026-12-24)
+
+The user's screenshot of "Next 6 words to 60%", all six in the list: "the buttons are jumbled". Select into list was squeezed
+to three lines, its icon off the screen's edge, and Read all ran off the other side.
+
+- **The cause:** with every word in your list Select into is `hidden`, but on a phone the rule that lays it out as Stories'
+  (`display: inline-flex` by its id, 2026-12-04) beat `[hidden]`'s. The row, laid out for two, had three. Any topic or phrase
+  topic all in your list did it, not only Try next's sets.
+- **Now that rule leaves out a hidden button,** so it's All in list and Read all, on one row.
+- Checked with `tools/probes/list_buttons.py` at 390×664, 390×844 (Light, Largest), 430×844 (E-ink) and 1280×800: a topic, a
+  phrase topic and a set, with none, one, all, then all but one in the list. Not yet tried on the iPhone.

@@ -383,8 +383,10 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
    section"), not squeezed or cut on one. */
 :is(.wordlist-select, .wordlist-add-all, .list-actions .ghost) { white-space: normal; text-align: center; line-height: 1.2; }
 /* Words' and Phrases' two laid out as Stories': the icon at the left, the words centred beside it, and
-   the pair one height when one wraps. (Add all's All in list keeps its own grid.) */
-.wordlist-bar-right > :is(#wordlist-select, #wordlist-add-all:not(.all-in)) { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; white-space: normal; }
+   the pair one height when one wraps. (Add all's All in list keeps its own grid.) Not one that's hidden: this
+   display beat [hidden]'s, so with every word in your list Select into showed still, squeezed (2026-12-24, the
+   user's screenshot). */
+.wordlist-bar-right > :is(#wordlist-select, #wordlist-add-all:not(.all-in)):not([hidden]) { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; white-space: normal; }
 /* Vocabulary's own (Phrases from your words: Select into, Add all, Done; its switch) with Text size too. */
 :is(.vocab-phrase-add, .vocab-phrase-sort, .vocab-phrase-done) { font-size: calc(16px * var(--fs, 1)); }
 /* Its switch as big as the buttons under it, the count on its own line (2026-12-04, the user's call). */
