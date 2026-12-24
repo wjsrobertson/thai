@@ -1,0 +1,607 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-four-pieces-left",
+   "group": "Easy",
+   "name": "Four Pieces Left",
+   "description": "Dad doesn't need the instructions.",
+   "lines": [
+    [
+     "พ่อ|ซื้อ|ชั้นหนังสือ|มา|ประกอบ|เอง",
+     "Dad has bought a bookcase to put together himself."
+    ],
+    [
+     "แม่: อ่าน|คำแนะนำ|ก่อน|ไหม",
+     "Mum: \"Do you want to read the instructions first?\""
+    ],
+    [
+     "พ่อ: ไม่|ต้อง|หรอก ง่าย|จะ|ตาย",
+     "Dad: \"No need. It's dead easy.\""
+    ],
+    [
+     "พ่อ|พยายาม|อยู่|สาม|ชั่วโมง ในที่สุด|ก็|เสร็จ",
+     "Dad tries for three hours. At last it's done."
+    ],
+    [
+     "แต่|บน|พื้น|ยัง|มี|ชิ้นส่วน|เหลือ|อยู่|สี่|ชิ้น",
+     "But there are still four pieces left on the floor."
+    ],
+    [
+     "ลูก: พ่อ|คะ แล้ว|สี่|ชิ้น|นี้|ล่ะ",
+     "Daughter: \"Dad, what about these four?\""
+    ],
+    [
+     "พ่อ: อ้อ เขา|แถม|มา",
+     "Dad: \"Oh, those are extras.\""
+    ],
+    [
+     "พอ|แม่|วาง|หนังสือ|เล่ม|แรก ชั้นหนังสือ|ก็|เอียง",
+     "When Mum puts the first book on it, the bookcase leans."
+    ],
+    [
+     "พ่อ: เห็น|ไหม อย่างน้อย|มัน|ก็|ไม่|ล้ม",
+     "Dad: \"See? At least it didn't fall over.\""
+    ]
+   ],
+   "picks": {
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-hello-stranger",
+   "group": "Easy",
+   "name": "An Hour with a Stranger",
+   "description": "She's delighted to see you. But who is she?",
+   "lines": [
+    [
+     "มี|ผู้หญิง|คน|หนึ่ง|เดิน|เข้า|มา|ทักทาย|ฉัน|ใน|ห้าง",
+     "A woman comes up to say hello to me in the shopping centre."
+    ],
+    [
+     "ผู้หญิง: บังเอิญ|จัง|เลย สบายดี|ไหม",
+     "Woman: \"What a coincidence! How are you?\""
+    ],
+    [
+     "ฉัน|ยิ้ม|ให้ แต่|นึก|ไม่|ออก|ว่า|เขา|เป็น|ใคร",
+     "I smile at her, but I can't think who she is."
+    ],
+    [
+     "ฉัน|พยายาม|เดา เพื่อน|สมัย|เรียน|หรือเปล่า|นะ",
+     "I try to guess. A friend from school, maybe?"
+    ],
+    [
+     "เรา|นั่ง|กิน|กาแฟ|แล้ว|ก็|คุย|กัน|เป็น|ชั่วโมง",
+     "We sit over coffee and talk for an hour."
+    ],
+    [
+     "ผู้หญิง: ต้อง|ไป|แล้ว ไว้|เจอ|กัน|ใหม่|นะ|แนน",
+     "Woman: \"I've got to go. See you again, Nan.\""
+    ],
+    [
+     "ฉัน|ไม่|ได้|ชื่อ|แนน",
+     "My name isn't Nan."
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-the-sea-is-behind-us",
+   "group": "Easy",
+   "name": "The Sea Is Behind Us",
+   "description": "He knows the way. He says.",
+   "lines": [
+    [
+     "สามี|กับ|ภรรยา|ขับ|รถ|ไป|เที่ยว|ทะเล",
+     "A husband and wife are driving to the seaside."
+    ],
+    [
+     "ภรรยา: เปิด|แผนที่|ดู|หน่อย|ไหม|คะ",
+     "Wife: \"Shall we have a look at the map?\""
+    ],
+    [
+     "สามี: ไม่|ต้อง|หรอก ผม|จำ|เส้นทาง|ได้",
+     "Husband: \"No need. I remember the route.\""
+    ],
+    [
+     "สอง|ชั่วโมง|ผ่าน|ไป ข้างหน้า|มี|แต่|ภูเขา",
+     "Two hours go by. There's nothing ahead but mountains."
+    ],
+    [
+     "ภรรยา: ทะเล|อยู่|ทางไหน|คะ",
+     "Wife: \"Which way is the sea?\""
+    ],
+    [
+     "สามี: อยู่|ข้างหลัง|ครับ",
+     "Husband: \"Behind us.\""
+    ],
+    [
+     "ภรรยา: งั้น|เรา|ต้อง|ย้อนกลับ|ไหม|คะ",
+     "Wife: \"So do we have to turn back?\""
+    ],
+    [
+     "สามี: ไป|เที่ยว|ภูเขา|ก็ดี|เหมือนกัน|นะ",
+     "Husband: \"The mountains would be nice too, you know.\""
+    ]
+   ],
+   "picks": {
+    "แต่": "nothing but, only"
+   }
+  },
+  {
+   "id": "rs-a-good-reason",
+   "group": "Easy",
+   "name": "A Good Reason",
+   "description": "Late again, and it's the cat's fault.",
+   "lines": [
+    [
+     "ครู: มา|สาย|อีก|แล้ว มี|เหตุผล|อะไร|ไหม|คะ",
+     "Teacher: \"Late again. Have you got a reason?\""
+    ],
+    [
+     "เต้ย: แมว|นอน|บน|ขา|ผม|ครับ ผม|เลย|ลุก|ไม่|ได้",
+     "Toei: \"The cat was asleep on my legs, so I couldn't get up.\""
+    ],
+    [
+     "ครู: นั่น|ไม่|ใช่|เหตุผล|ค่ะ อย่า|แก้ตัว",
+     "Teacher: \"That's not a reason. Don't make excuses.\""
+    ],
+    [
+     "เต้ย: ครู|เลี้ยง|แมว|หรือเปล่า|ครับ",
+     "Toei: \"Do you have a cat, miss?\""
+    ],
+    [
+     "ครู|เงียบ|ไป|สักพัก",
+     "The teacher is quiet for a while."
+    ],
+    [
+     "ครู: สอง|ตัว|ค่ะ",
+     "Teacher: \"Two.\""
+    ],
+    [
+     "ครู: ไป|นั่ง|ที่|ได้|แล้ว คราวหน้า|อย่า|สาย|อีก|นะ|คะ",
+     "Teacher: \"Go and sit down. Next time, don't be late.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "so / therefore (casual)",
+    "เลี้ยง": "to keep, raise (an animal)",
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-seven-coloured-pens",
+   "group": "Easy",
+   "name": "A Perfect Plan",
+   "description": "Seven colours, three days, no revision.",
+   "lines": [
+    [
+     "อาทิตย์|หน้า|มี|สอบ แพร|เลย|ทำ|ตาราง|อ่าน|หนังสือ",
+     "There are exams next week, so Prae makes a study timetable."
+    ],
+    [
+     "แพร|ใช้|ปากกา|เจ็ด|สี ตาราง|สวย|มาก",
+     "She uses pens in seven colours. It's a beautiful timetable."
+    ],
+    [
+     "แม่: ทำ|อะไร|อยู่|ลูก",
+     "Mum: \"What are you doing, dear?\""
+    ],
+    [
+     "แพร: ทำ|ตาราง|ค่ะ|แม่ ทำ|มา|สาม|วัน|แล้ว",
+     "Prae: \"Making a timetable, Mum. I've been at it for three days.\""
+    ],
+    [
+     "แม่: แล้ว|อ่าน|ไป|ถึง|ไหน|แล้ว",
+     "Mum: \"And how far have you got with the studying?\""
+    ],
+    [
+     "แพร: ยัง|ไม่|ได้|เริ่ม|เลย|ค่ะ แต่|แผน|สมบูรณ์แบบ|มาก",
+     "Prae: \"I haven't started yet. But the plan is perfect.\""
+    ]
+   ],
+   "picks": {
+    "เลย": "at all / totally / so (then)",
+    "หน้า": "face / front / next",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-back-before-dinner",
+   "group": "Easy",
+   "name": "Back Before Dinner",
+   "description": "A fridge box can go a long way.",
+   "lines": [
+    [
+     "ก้อง|เอา|กล่อง|ตู้เย็น|มา|ทำ|เป็น|ยาน|อวกาศ",
+     "Kong makes a spaceship out of a fridge box."
+    ],
+    [
+     "แม่: จะ|ไป|ไหน|คะ|กัปตัน",
+     "Mum: \"Where are you going, Captain?\""
+    ],
+    [
+     "ก้อง: ไป|สุด|ขอบ|จักรวาล|ครับ",
+     "Kong: \"To the edge of the universe.\""
+    ],
+    [
+     "แม่: ว้าว ไกล|จัง อันตราย|ไหม",
+     "Mum: \"Wow, that's far. Is it dangerous?\""
+    ],
+    [
+     "ก้อง: อาจจะ|เจอ|มังกร|ครับ แต่|ผม|มี|พลัง|พิเศษ",
+     "Kong: \"I might meet a dragon. But I've got special powers.\""
+    ],
+    [
+     "แม่: แล้ว|จะ|กลับ|กี่|โมง",
+     "Mum: \"And what time will you be back?\""
+    ],
+    [
+     "ก้อง: ก่อน|ข้าว|เย็น|ครับ วันนี้|มี|ไก่ทอด",
+     "Kong: \"Before dinner. It's fried chicken today.\""
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-a-meeting-about-meetings",
+   "group": "Easy",
+   "name": "A Meeting About Meetings",
+   "description": "The boss wants fewer of them.",
+   "lines": [
+    [
+     "หัวหน้า: วันนี้|เรา|มา|ประชุม|กัน เพื่อที่จะ|ลด|การประชุม",
+     "Boss: \"We're meeting today in order to cut down on meetings.\""
+    ],
+    [
+     "ทุกคน|มอง|หน้า|กัน",
+     "Everyone looks at each other."
+    ],
+    [
+     "หัวหน้า: ใคร|มี|ไอเดีย|บ้าง",
+     "Boss: \"Who's got an idea?\""
+    ],
+    [
+     "ตั้ม: ประชุม|ให้|น้อยลง|ไหม|ครับ",
+     "Tum: \"How about meeting less?\""
+    ],
+    [
+     "หัวหน้า: ยอดเยี่ยม แต่|เรา|ต้อง|วิเคราะห์|ก่อน",
+     "Boss: \"Excellent. But we'll have to analyse it first.\""
+    ],
+    [
+     "สาม|ชั่วโมง|ผ่าน|ไป",
+     "Three hours go by."
+    ],
+    [
+     "หัวหน้า: เอาละ วันนี้|พอ|แค่นี้ พรุ่งนี้|ประชุม|ต่อ",
+     "Boss: \"Right, that's all for today. We'll carry on tomorrow.\""
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-one-green-leaf",
+   "group": "Medium",
+   "name": "One Green Leaf",
+   "description": "Mum's in hospital, and her plant is dying.",
+   "lines": [
+    [
+     "แม่|อยู่|โรงพยาบาล|มา|สอง|อาทิตย์|แล้ว",
+     "Mum has been in hospital for two weeks."
+    ],
+    [
+     "ที่|บ้าน ต้นไม้|ของ|แม่|ก็|กำลัง|จะ|ตาย",
+     "At home, her plant is dying."
+    ],
+    [
+     "ฉัน|รดน้ำ|ทุก|เช้า แล้ว|ก็|พูดคุย|กับ|มัน",
+     "I water it every morning, and talk to it."
+    ],
+    [
+     "ฉัน: อย่า|เพิ่ง|ยอมแพ้|นะ แม่|ก็|กำลัง|ต่อสู้|อยู่|เหมือนกัน",
+     "Me: \"Don't give up yet. Mum's fighting too.\""
+    ],
+    [
+     "เช้า|วัน|หนึ่ง ฉัน|สังเกต|เห็น|ใบไม้|สีเขียว|ใบ|เล็ก_ๆ",
+     "One morning I notice a small green leaf."
+    ],
+    [
+     "วัน|เดียวกัน หมอ|โทร|มา|บอก|ว่า|แม่|ฟื้น|แล้ว",
+     "The same day, the doctor rings to say Mum has come round."
+    ],
+    [
+     "ฉัน|ถ่ายรูป|ใบไม้|ใบ|นั้น|ไป|ให้|แม่|ดู",
+     "I take a photo of that leaf to show her."
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-the-last-runner",
+   "group": "Medium",
+   "name": "The Last Runner",
+   "description": "Everyone else has finished. He's sixty.",
+   "lines": [
+    [
+     "วันนี้|มี|การแข่งขัน|วิ่ง|สิบ|กิโล",
+     "There's a ten-kilometre race today."
+    ],
+    [
+     "ลุง|อายุ|หกสิบ วิ่ง|อยู่|เป็น|คน|สุดท้าย",
+     "Uncle is sixty, and running last."
+    ],
+    [
+     "คน|อื่น|วิ่ง|เสร็จ|กัน|หมด|แล้ว เจ้าหน้าที่|เริ่ม|เก็บ|ป้าย",
+     "Everyone else has finished. The staff are starting to take down the signs."
+    ],
+    [
+     "เจ้าหน้าที่: ลุง|ครับ ขึ้น|รถ|ไหม|ครับ เหนื่อย|มาก|แล้ว|นะ",
+     "Official: \"Sir, would you like a lift? You're worn out.\""
+    ],
+    [
+     "ลุง: ไม่เป็นไร|ครับ ผม|ไม่|ยอมแพ้|หรอก เหลือ|อีก|นิดเดียว",
+     "Uncle: \"No, thank you. I'm not giving up. It's only a little further.\""
+    ],
+    [
+     "แล้ว|คน|ที่|วิ่ง|เสร็จ|แล้ว|ก็|วิ่ง|กลับ|มา|หา|ลุง",
+     "Then the people who've already finished come running back to him."
+    ],
+    [
+     "ทุกคน|วิ่ง|ไป|ด้วยกัน|จนกระทั่ง|ครบ|สิบ|กิโล",
+     "They all run together until the ten kilometres are done."
+    ],
+    [
+     "ลุง: ผม|ไม่|ได้|ที่หนึ่ง แต่|ได้|เพื่อน|ใหม่|เยอะแยะ|เลย",
+     "Uncle: \"I didn't come first. But I've got loads of new friends.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "อยู่": "ongoing (after verb)",
+    "ลุง": "uncle (any older man)",
+    "ไม่เป็นไร": "no thanks (declining an offer)"
+   }
+  },
+  {
+   "id": "rs-a-torch-in-her-bag",
+   "group": "Medium",
+   "name": "A Torch in Her Bag",
+   "description": "The interviewer asks what she's good at. Then the lights go out.",
+   "lines": [
+    [
+     "วันนี้|แนน|ไป|สัมภาษณ์|งาน",
+     "Nan has a job interview today."
+    ],
+    [
+     "ผู้จัดการ: คุณ|มี|ความสามารถ|พิเศษ|อะไร|บ้าง|ครับ",
+     "Manager: \"Do you have any special abilities?\""
+    ],
+    [
+     "แนน: ดิฉัน|เตรียมพร้อม|เสมอ|ค่ะ",
+     "Nan: \"I'm always prepared.\""
+    ],
+    [
+     "พูด|ยัง|ไม่ทัน|จบ ไฟ|ก็|ดับ",
+     "Before she can finish, the lights go out."
+    ],
+    [
+     "แนน|หยิบ|ไฟฉาย|ออก|มา|จาก|กระเป๋า",
+     "Nan takes a torch out of her bag."
+    ],
+    [
+     "ผู้จัดการ: คุณ|พก|ไฟฉาย|มา|สัมภาษณ์|เหรอ|ครับ",
+     "Manager: \"You brought a torch to an interview?\""
+    ],
+    [
+     "แนน: ค่ะ ดิฉัน|อ่าน|รีวิว|บริษัท|มา|แล้ว",
+     "Nan: \"Yes. I've read the company's reviews.\""
+    ],
+    [
+     "ผู้จัดการ: คุณ|เหมาะ|กับ|งาน|นี้|มาก เริ่ม|พรุ่งนี้|ได้|ไหม|ครับ",
+     "Manager: \"You're just right for this job. Can you start tomorrow?\""
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-under-one-umbrella",
+   "group": "Medium",
+   "name": "Under One Umbrella",
+   "description": "Whose shoulder gets wet?",
+   "lines": [
+    [
+     "ตอนที่|ฉัน|เป็น|เด็ก ยาย|มา|รับ|ฉัน|ที่|โรงเรียน|ทุก|วัน",
+     "When I was a child, Grandma picked me up from school every day."
+    ],
+    [
+     "บางครั้ง|ฝน|ตก เรา|ก็|เดิน|กลับ|บ้าน|ใต้|ร่ม|คัน|เดียวกัน",
+     "Sometimes it rained, and we walked home under one umbrella."
+    ],
+    [
+     "ยาย|เอียง|ร่ม|มา|ทาง|ฉัน ไหล่|ยาย|เลย|เปียก",
+     "Grandma tilted the umbrella my way, so her shoulder got wet."
+    ],
+    [
+     "ยาย: ไม่เป็นไร ยาย|ไม่|ใช่|น้ำตาล ไม่|ละลาย|หรอก",
+     "Grandma: \"It's all right. I'm not sugar. I won't melt.\""
+    ],
+    [
+     "ตอนนี้|ยาย|อายุ|แปดสิบ เดิน|ไม่ค่อย|ไหว|แล้ว",
+     "Grandma's eighty now, and can hardly walk any more."
+    ],
+    [
+     "เมื่อวาน|ฝน|ตก|หนัก ฉัน|ไป|รับ|ยาย|ที่|โรงพยาบาล",
+     "Yesterday it poured. I went to pick Grandma up from the hospital."
+    ],
+    [
+     "ฉัน|เอียง|ร่ม|ไป|ทาง|ยาย",
+     "I tilted the umbrella her way."
+    ],
+    [
+     "ไหล่|ฉัน|เปียก แต่|หัวใจ|อบอุ่น|มาก",
+     "My shoulder got wet, but my heart was warm."
+    ]
+   ],
+   "picks": {
+    "เลย": "so / therefore (casual)"
+   }
+  },
+  {
+   "id": "rs-the-cats-chauffeur",
+   "group": "Easy",
+   "name": "The Cat's New Driver",
+   "description": "A robot moves in, and the cat has doubts.",
+   "lines": [
+    [
+     "แม่|ซื้อ|หุ่นยนต์ดูดฝุ่น|มา|ใหม่",
+     "Mum has bought a new robot vacuum."
+    ],
+    [
+     "วัน|แรก แมว|นั่ง|เฝ้า|มัน|ทั้ง|วัน",
+     "On the first day, the cat sits and watches it all day."
+    ],
+    [
+     "วัน|ที่สอง แมว|ตบ|หุ่นยนต์ แต่|หุ่นยนต์|ไม่|สน",
+     "On the second day, the cat slaps it. The robot doesn't care."
+    ],
+    [
+     "วัน|ที่สาม แมว|ขึ้น|ไป|บน|หุ่นยนต์ แล้ว|ก็|นั่ง|ไป|ทั่ว|บ้าน",
+     "On the third day, the cat climbs on top of it and rides all round the house."
+    ],
+    [
+     "แม่: ดูเหมือน|ว่า|จะ|เป็น|เพื่อน|กัน|แล้ว|นะ",
+     "Mum: \"It looks as if they're friends now.\""
+    ],
+    [
+     "พ่อ: ไม่|ใช่|เพื่อน|หรอก คนขับ|รถ|ต่างหาก",
+     "Dad: \"Not friends. That's its driver.\""
+    ]
+   ],
+   "picks": {}
+  },
+  {
+   "id": "rs-very-urgent",
+   "group": "Medium",
+   "name": "Very Urgent",
+   "description": "An email from the boss at nine at night.",
+   "lines": [
+    [
+     "หัวหน้า|ส่ง|อีเมล|มา|ตอน|สามทุ่ม หัวข้อ|เขียน|ว่า|ด่วน|มาก",
+     "The boss sends an email at nine at night. The subject line says \"Very urgent\"."
+    ],
+    [
+     "ใน|อีเมล|บอก|ว่า รายงาน|มี|ที่|ผิด ช่วย|แก้ไข|ด้วย",
+     "It says there's a mistake in the report, and asks me to correct it."
+    ],
+    [
+     "ฉัน|เช็ค|ทุก|หน้า|จน|ถึง|เที่ยงคืน แต่|หา|ไม่|เจอ|เลย",
+     "I check every page until midnight, but I can't find it anywhere."
+    ],
+    [
+     "ในที่สุด|ฉัน|ก็|โทร|ไป|ถาม",
+     "In the end I ring to ask."
+    ],
+    [
+     "ฉัน: ขอโทษ|นะ|คะ ผิด|ตรง|ไหน|เหรอ|คะ",
+     "Me: \"I'm sorry, where's the mistake?\""
+    ],
+    [
+     "หัวหน้า: หน้า|แรก|เลย|ครับ คุณ|สะกด|ชื่อ|ผม|ผิด",
+     "Boss: \"Right on the first page. You've spelt my name wrong.\""
+    ]
+   ],
+   "picks": {
+    "ด้วย": "too / also / with / please",
+    "ที่": "that / which / at / place",
+    "หน้า": "page (of a book)",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-the-price-tag",
+   "group": "Easy",
+   "name": "The Price Tag",
+   "description": "He changed his shirt five times for this.",
+   "lines": [
+    [
+     "คืน|นี้|โอ๊ต|มี|เดท|ครั้ง|แรก|กับ|แพร",
+     "Tonight Oat has his first date with Prae."
+    ],
+    [
+     "โอ๊ต|เปลี่ยน|เสื้อ|ห้า|ครั้ง เขา|อยาก|ให้|แพร|ประทับใจ",
+     "He changes his shirt five times. He wants to impress her."
+    ],
+    [
+     "น้อง: ตัว|นี้|แหละ|พี่ ดูดี|แล้ว",
+     "Little sister: \"That one. It looks good.\""
+    ],
+    [
+     "พอ|แพร|เห็น|โอ๊ต เธอ|ก็|หัวเราะ",
+     "When Prae sees Oat, she laughs."
+    ],
+    [
+     "แพร: โอ๊ต ป้าย|ราคา|ยัง|ติด|เสื้อ|อยู่|เลย",
+     "Prae: \"Oat, the price tag's still on your shirt.\""
+    ],
+    [
+     "โอ๊ต|อาย|มาก",
+     "Oat is mortified."
+    ],
+    [
+     "แพร: ไม่|ต้อง|อาย|หรอก ดู|นี่|สิ",
+     "Prae: \"Don't be embarrassed. Look at this.\""
+    ],
+    [
+     "ใต้|รองเท้า|ของ|แพร|ก็|มี|ป้าย|ราคา|เหมือนกัน",
+     "There's a price tag under Prae's shoe too."
+    ]
+   ],
+   "picks": {
+    "ตัว": "(classifier) animals, clothing, furniture",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-old-car-goes",
+   "group": "Medium",
+   "name": "Twenty Years of Dents",
+   "description": "Dad sells the car.",
+   "lines": [
+    [
+     "วันนี้|พ่อ|จะ|ขาย|รถ|คัน|เก่า",
+     "Dad is selling the old car today."
+    ],
+    [
+     "รถ|คัน|นี้|อายุ|ยี่สิบ|ปี มี|ความทรงจำ|มากมาย",
+     "The car is twenty years old, and full of memories."
+    ],
+    [
+     "ฉัน|หัด|ขับ|รถ|กับ|คัน|นี้ แล้ว|ก็|ชน|ประตู|บ้าน",
+     "I learned to drive in it, and hit our gate."
+    ],
+    [
+     "น้อง|เกิด|ใน|รถ|คัน|นี้ เพราะ|ไป|โรงพยาบาล|ไม่ทัน",
+     "My little brother was born in it, because we didn't get to the hospital in time."
+    ],
+    [
+     "พ่อ|ส่ง|กุญแจ|ให้|คน|ซื้อ แล้ว|ยืน|มอง|รถ|ขับ|ออก|ไป",
+     "Dad hands the buyer the keys, and stands watching it drive away."
+    ],
+    [
+     "แม่: เสียดาย|ไหม",
+     "Mum: \"Do you wish you'd kept it?\""
+    ],
+    [
+     "พ่อ: ไม่|หรอก รถ|ไป|แล้ว แต่|ความทรงจำ|ยัง|อยู่",
+     "Dad: \"No. The car's gone, but the memories are still here.\""
+    ],
+    [
+     "พ่อ|พูด|ไป เช็ด|น้ำตา|ไป",
+     "He wipes his eyes as he says it."
+    ]
+   ],
+   "picks": {}
+  }
+ ]
+}

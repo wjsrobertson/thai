@@ -14531,3 +14531,15 @@ compare note? Tone differences and soundalikes are covered in the app?" There wa
   none. Cards, the List and a phrase's dialog all ask it. The card index keeps the two kinds apart (`note`, `lessonNotes`).
 - The spelling rules' notes go the same way ("English -ft: ต์ is silent", "The name word of ก"): 63 more ordinary words.
 - No card, key or saved answer changed. Checked by `tools/test.py notes`. Not yet tried on the iPhone.
+
+## Fifteen stories on useful words (2026-12-24)
+
+The user, to stories passing over common words: "more stories - OK this sounds good. Please add some more stories to use more
+useful words". Of the 2,000 most used words, 413 were in one story or none (พยายาม, เหตุผล, แผน, อย่างน้อย, บางครั้ง).
+
+- **15 new stories,** nine Easy and six Medium, each a small scene with a turn at the end (Four Pieces Left, Under One Umbrella, A
+  Torch in Her Bag). 59 of the 413 are in more stories than before. No new cards. (40 to 60 stories were planned; 15 was
+  settled with the user.)
+- The rest are mostly film subtitles' words (demon, Your Highness, to interrogate), which suit few everyday scenes.
+- Source: `tools/specs/stories-2026-12-24-useful-words.json`. Thai checked line by line against docs/thai-writing.md.
+- Pipeline: audit 0 errors, backup check, stories.py check, spelling (no change), 125 recordings, word timings; test.py all passed.
