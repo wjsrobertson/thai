@@ -1,6 +1,6 @@
 {
-  "version": "1.0.835",
-  "date": "2026-12-24T05:54:27Z",
+  "version": "1.0.836",
+  "date": "2026-12-24T05:56:35Z",
   "files": {
     "": "a60a705f15adf498",
     "index.html": "a60a705f15adf498",
@@ -8,7 +8,7 @@
     "backup.js": "0979c6d175ef3025",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "875bf83099611d46",
+    "version.js": "ea0062645d2aeb3e",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",

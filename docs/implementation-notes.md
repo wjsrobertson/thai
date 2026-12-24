@@ -14560,7 +14560,7 @@ were swept (every line by keyword, about 275 read in full, the rest by title and
     The Village Savings Group. Sweeping last lines ("Thai politics never ends") are gone.
   - **Article 112** is only a term a law student learns (Defamation), and Eight O'Clock's line is a friend's advice.
   - The Assault Case's victim is an adult, and he's convicted.
-- **Rule for new stories:** the same. Slurs that someone answers, adults' lewdness, and coups and protests told as news are fine
+- **Rule for new stories:** the same. Slurs (answered or not), adults' lewdness, and coups and protests told as news are fine
   (the user's call). Left as they are, also the user's call: What the Soi Says, The Coward, The Viral Clip, Auntie's Temper.
 - **No word lost** (the user's request): every one of the 9,822 words the stories used is still in one, mostly the same one, and no
   topic fell below five stories because of it.

@@ -77,7 +77,7 @@ The user's calls (2026-12-24), after some stories were found unsuitable. They ho
   refuses the bribe, the crook is caught, someone helps. No sweeping negative lines ("Thais are sick of corruption",
   "Government work is always slow"). Coups and protests are fine as plain news.
 - **The monarchy and Article 112:** only as a word being learnt or as advice to be respectful, never a story of someone charged.
-- **Slurs** are fine when someone in the story answers them.
+- **Slurs** are fine at all times; nobody in the story has to answer them (the user's call).
 - **A real scene, not a string of target words** (2026-12-04), with Thai checked against docs/thai-writing.md.
 - **Changing a story keeps its words:** same id, and any word it drops goes elsewhere in that story or into another, so no
   word is left in none and no topic falls below five stories (`python3 -u tools/stories.py coverage`).
