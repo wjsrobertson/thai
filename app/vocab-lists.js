@@ -1,5 +1,5 @@
 // Vocabulary: phrases and compound words made of words you know.
-import { cardKey, mergeProgressIntoCards } from './data.js';
+import { cardKey, mergeProgressIntoCards, nameUnder } from './data.js';
 import { glossParts, knownLook, knownMap, VOCAB_ASIDE, vocabIndex } from './known.js';
 import { kindNoun, setInTarget, targetName, targetWords, toastAdded } from './lists.js';
 import { goTo } from './nav.js';
@@ -409,7 +409,7 @@ function vocabPhraseTree(list, row, limit = Infinity) {
     let catShown = 0;
     for (const [deck, ps] of decks) {
       const topicAt = out.length;
-      out.push(head(`t:${deck.id}`, deck.name, ps.length, 'topic'));
+      out.push(head(`t:${deck.id}`, nameUnder(deck, 'category'), ps.length, 'topic'));
       if (!open.has(`t:${deck.id}`)) continue;
       let topicShown = 0;
       for (const [p, i] of ps) {

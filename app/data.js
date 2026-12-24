@@ -120,6 +120,27 @@ export const TOPIC_GROUPS = [
 // from Learn sections. Can we inline in Learn where useful and succinct?", so what they had that the lessons lacked
 // is on the lessons, and no Learn page opens a section's topic.
 export const listedTopic = (d) => !!d && !d.passage && !d.section;
+
+// A topic's name under a heading that says its start already (2026-12-24, the user: on a phone every idioms topic read
+// "Idioms & Proverbs: Words i…"; "strip out the 'Idioms & Proverbs...' from the titles so we can see what is in them"):
+// Wisdom under Idioms & Proverbs, ลูก & นัก under Word Building. The start goes where it's the heading's own name, or all
+// the heading's topics have it (Southern: under Southern Thai). `name` stays whole for everywhere with no heading: names
+// must be unique, and Isan and Northern each have a Food. `by`: 'group', the picker's nearest heading (the category, for a
+// topic in no group), or 'category', for a tree without groups.
+const nameStart = (d) => (d.name.includes(': ') ? d.name.slice(0, d.name.indexOf(': ')) : '');
+const headingKey = (d, by) => (by === 'category' ? d.category : `${d.category}::${d.group || ''}`);
+let sharedStarts = null; // heading -> the start all its topics' names have, '' if they differ
+export function nameUnder(d, by = 'group') {
+  const start = d.passage ? '' : nameStart(d);
+  if (!start) return d.name;
+  if (!sharedStarts) {
+    const topics = new Map();
+    for (const t of allDecks.filter(listedTopic)) for (const key of [headingKey(t, 'group'), headingKey(t, 'category')]) topics.set(key, [...(topics.get(key) || []), t]);
+    sharedStarts = new Map([...topics].map(([key, ts]) => [key, ts.length > 1 && ts.every((t) => nameStart(t) === nameStart(ts[0])) ? nameStart(ts[0]) : '']));
+  }
+  const said = start === d.category || (by === 'group' && start === d.group) || start === sharedStarts.get(headingKey(d, by));
+  return said ? d.name.slice(start.length + 2) : d.name;
+}
 // The topic a card is named by, of the ids it's in: a listed one first, a story's only if there's no other.
 export const topicIdOf = (ids = []) => ids.find((id) => listedTopic(deckOfId(id))) || ids.find((id) => !deckOfId(id)?.passage) || ids[0];
 // The places that took over topics, for the links to them in the picker.

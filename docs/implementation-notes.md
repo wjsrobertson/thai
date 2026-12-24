@@ -14656,3 +14656,24 @@ The user: "do not clear the search box when moving between My Words and Topics, 
 - `pickPickerTab` no longer clears it. It's the one handler of every picker's tabs, so it holds for Words, Phrases, Stories, Add words, Vocabulary, Typing (three tabs),
   the Alphabet and Classifiers; each list filtered by the search box already. A picker still opens with an empty search.
 - Tested: `test.py picker-tabs`, each of those pickers there and back.
+
+## Idioms & Proverbs a category, and topic names without what their heading says (2026-12-24)
+
+The user, with a screenshot of the picker on an iPhone at a larger text size, every idioms topic reading "Idioms & Proverbs: Words i…": "make Idioms and Proverbs a
+category and make the topics subtopics of this - then strip out the "Idioms & Proverbs..." from the titles so we can see what is in them, even on larger text on Iphone.
+Then review for others with similar long, redundant names".
+
+- **Idioms & Proverbs**, a category after Culture & Values, has the 30 topics that were in its Language & Literature: the 11 of sayings and the 7 of their words straight
+  under it, then two groups, **Expressions** (the 10 Idioms & Expressions topics) and **English Idioms**. Its two topics aren't sayings (2026-12-22), hence the group;
+  they're "English Idioms: In Plain Thai" and "… In Everyday Thai & Slang" now, from "Phrases: English Idioms in …". Ids and cards are unchanged.
+- **`nameUnder`** (app/data.js) is a topic's name without the start its heading says: "Wisdom", "ลูก & นัก" (Word Building), "Law, Conflict & Power" (Core Society). The
+  start goes where it's the name of the heading (the group or the category), or where every topic under the heading has it (Southern: under Southern Thai, Core Verbs: under
+  Actions). It's worked out, not stored, so a new topic named the usual way gets it too. 200 topics: the idioms' 30 and, from the review, 170 in Core Words (71), Word
+  Building (23), the Southern, Isan and Northern topics (20), Classifiers, Business (12 each), Film Talk (7), Sentence Patterns, English in Thai (4 each) and 17 elsewhere, one or two to a heading.
+- **`name` stays whole**, as names must be unique (Isan and Northern each have a Food) and most places have no heading over them: the page's title, the word dialog's
+  Topics, search, Try next. Short: the picker's rows, the headings on the page of a group or category, and Vocabulary's trees (those by category alone, as they've no groups).
+- **The topic button** (`fitTopicName`) has the whole name where it fits, and the short one where it doesn't: "Isan: Food", but "Words in Animals & Caution".
+- **A saved choice** of all of Language & Literature's phrase topics, which were all idioms, moves to all of the new category's (`idioms-category` in SETTINGS_MIGRATIONS).
+- **Reviewed and left:** a start that tells topics apart under their heading (Slurs:, Hotels:, Football:). At 390 wide, 21 of 558 word topics' names are still cut at Normal
+  text, 88 at Larger and 143 at Largest.
+- Tested: `test.py topic-names` (new), at the largest text.

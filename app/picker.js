@@ -1,7 +1,7 @@
 // The topic picker: topics, your lists, and the search over both.
 import { alphaListById, alphaListNow, renderAlphaListsPane, renderAlphaPicker } from './alphabet.js';
 import { clfListById, clfSet, renderClfListsPane, renderClfPicker } from './classifiers.js';
-import { cardKey, openSectionLink, SECTION_LINKS } from './data.js';
+import { cardKey, nameUnder, openSectionLink, SECTION_LINKS } from './data.js';
 import { vocabSource } from './known.js';
 import {
   askListName, createList, deleteList, getLists, kindNoun, listById, listKind, listScopeId, listsOfKind, renameList, setTarget,
@@ -391,7 +391,9 @@ function pickerDeckRow(d, { progress = true } = {}) {
     </span>` + (progress ? `
     <span class="deck-row-bar"><span class="deck-row-bar-fill" style="width:${pct}%"></span></span>
     <span class="deck-row-count">${known}/${cards}</span>` : '');
-  row.querySelector('.deck-row-name').textContent = d.name;
+  const name = nameUnder(d); // without what the heading over it says
+  row.querySelector('.deck-row-name').textContent = name;
+  if (name !== d.name) row.title = d.name;
   textWithArrows(row.querySelector('.deck-row-desc'), d.description || '');
   row.addEventListener('click', () => pickScope(d.id));
   return row;

@@ -14,7 +14,7 @@ import { fitSortCard } from './one-by-one.js';
 import { renderDeckPicker } from './picker.js';
 import { renderToday, reviewPool, showEntry } from './recall.js';
 import { gradeItem, itemKeyOf } from './review.js';
-import { enterReview, fitToneTitle, flashScope, loadCards, resolveScope, scopeKind } from './scopes.js';
+import { enterReview, fitToneTitle, fitTopicName, flashScope, loadCards, resolveScope, scopeKind } from './scopes.js';
 import { fitSettingSelects } from './settings.js';
 import { DAY, els, HOUR, MINUTE, state } from './state.js';
 import { getPreferences, getSettings, setPreferences } from './store.js';
@@ -235,7 +235,7 @@ function fitText(el) {
 let fitTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitAnswerWords(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) { fitToneWord(els.aqTh); fitAnswerWords(els.aqAnswers); } if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } if (state.view === 'numbers') fitNumbers(); fitToneTitle(); }, 150);
+  fitTimer = setTimeout(() => { fitCardText(); sizeLetterTiles(); fitTimeSay(); fitTimeQuiz(); fitSortCard(); if (state.view === 'tones') { fitToneWord(); fitAnswerWords(); fitLessonWords(); } if (state.view === 'alphabet' && alphaPageNow() === 'learn') fitLessonWords(els.alphaLearn); if (onAlphaQuiz()) { fitToneWord(els.aqTh); fitAnswerWords(els.aqAnswers); } if (state.view === 'time') { fitLessonWords(els.timeLearn); fitDateQuiz(); } if (state.view === 'numbers') fitNumbers(); fitToneTitle(); fitTopicName(); }, 150);
 });
 // The embedded Thai font can arrive after the first fit (font-display: swap), and it's wider than
 // the fallback: fit again once it's in.

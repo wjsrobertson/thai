@@ -4,7 +4,7 @@ import { ALPHA_SETS, alphaListNow, alphaScope, alphaSetNow, onAlphabet, onTones 
 import { preloadDeckAudio, stopAudio } from './audio.js';
 import { bringEntry, buildFlashcardQueue, discardModes, renderCard, renderReviewOnly, resetRecognition } from './cards.js';
 import { clfFlashScope, clfSet, clfSetLabel } from './classifiers.js';
-import { cardKey, mergeProgressIntoCards, topicIdOf } from './data.js';
+import { cardKey, mergeProgressIntoCards, nameUnder, topicIdOf } from './data.js';
 import { grammarCardsScope, grammarChapter, onGrammar } from './grammar-page.js';
 import { kindNoun, listById, listKind } from './lists.js';
 import { nextEntry, presentEntry, renderToday, reviewPool } from './recall.js';
@@ -256,6 +256,16 @@ export function fitToneTitle() {
   if (onTones() && l.scrollWidth > l.clientWidth + 1) l.classList.add('icon-only');
 }
 
+// The topic button's name: whole where it fits, else without the start its heading in the picker says (nameUnder,
+// 2026-12-24: "Idioms & Proverbs: Words i…" named none of them), so Isan: Food keeps its Isan.
+export function fitTopicName() {
+  const l = els.deckButtonLabel;
+  const { full, short } = l.dataset;
+  if (!short) return;
+  l.textContent = full;
+  if (l.scrollWidth > l.clientWidth + 1) l.textContent = short;
+}
+
 // The topic button: what the page shows (Flashcards can be on Everything).
 export function renderDeckButton() {
   // Tones has nothing to choose: the button is the name, not to be tapped or tabbed to (styles.css).
@@ -263,6 +273,7 @@ export function renderDeckButton() {
   els.deckButton.tabIndex = nameOnly ? -1 : 0;
   els.deckButton.setAttribute('aria-disabled', String(nameOnly));
   els.deckButtonLabel.classList.remove('icon-only');
+  delete els.deckButtonLabel.dataset.short; // a topic's, set at the end
   if (onTones()) {
     els.deckButtonLabel.textContent = 'Tones';
     renderToneDeckButton(); // Cards' deck of facts, under the bar
@@ -297,6 +308,11 @@ export function renderDeckButton() {
   }
   const scope = state.view === 'flashcards' || state.view === 'reading' ? flashScope() : currentScope();
   els.deckButtonLabel.textContent = scope?.label || 'Choose a topic';
+  const short = scope?.kind === 'topic' ? nameUnder(scope.decks[0]) : '';
+  if (short && short !== scope.label) {
+    Object.assign(els.deckButtonLabel.dataset, { full: scope.label, short });
+    requestAnimationFrame(fitTopicName);
+  }
   const icon = !scope ? 'topics' : scope.kind === 'topic' ? (scope.phrases ? 'phrases' : 'topics') : scope.kind === 'list' ? 'mylist' : scope.kind === 'stories' ? 'reading' : 'group';
   els.deckButtonIcon.replaceChildren(lineIcon('page-icon', '0 0 24 24', PAGE_ICONS[icon]));
 }

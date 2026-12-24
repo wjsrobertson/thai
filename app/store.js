@@ -83,6 +83,12 @@ export const SETTINGS_MIGRATIONS = [
     if (store.prefs?.alphaSet === 'tones') store.prefs = { ...store.prefs, alphaSet: 'symbols' };
     return null;
   }],
+  // 2026-12-24: the idioms left Culture & Values → Language & Literature for a category of their own. They were all
+  // of that group's phrase topics, so a saved choice of all of those is all of the new category's.
+  ['idioms-category', (s, store) => {
+    if (store.prefs) store.prefs = JSON.parse(JSON.stringify(store.prefs).replaceAll('pgroup:Culture & Values::Language & Literature', 'pcat:Idioms & Proverbs'));
+    return null;
+  }],
 ];
 
 export function migrateSettings() {

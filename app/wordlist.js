@@ -2,7 +2,7 @@
 import { isSpellable } from '../spell.js';
 import { fitListTiles, sizeVowelTiles } from './alphabet.js';
 import { sayingNow, speakAndWait, speakerPress, speakSpelling, stopAudio } from './audio.js';
-import { allDecks, cardKey, cardSay, mergeProgressIntoCards } from './data.js';
+import { allDecks, cardKey, cardSay, mergeProgressIntoCards, nameUnder } from './data.js';
 import { kindNoun, listById, listKind, listScopeId, reviewButton, targetList, targetName, targetWords } from './lists.js';
 import { currentScope, scopeKind } from './scopes.js';
 import { looseThai, looseTranslit, soundTranslit, startDistance, translitKeys } from './search.js';
@@ -138,7 +138,7 @@ export function renderWordlist() {
         const th = document.createElement('tr');
         th.className = 'wl-topic';
         th.innerHTML = '<td colspan="4"></td>';
-        th.firstChild.textContent = topic.name;
+        th.firstChild.textContent = deck.kind === 'group' || deck.kind === 'category' ? nameUnder(topic, deck.kind) : topic.name; // the page's title is its heading
         frag.appendChild(th);
       }
       const tr = wordRow(c, cols, words, { said: !isList && (deck.kind === 'topic' || topicHeadings) ? topicUsage(deck.deckOf.get(c.key) || {}) : null });

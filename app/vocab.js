@@ -1,6 +1,6 @@
 // Vocabulary: its page, a list's dialog, and going through one.
 import { queuePageAudio, sampleUrl, sayingNow, speak, speakerPress, speakSpelling, spellingFor, stopAudio } from './audio.js';
-import { cardKey, cardSay } from './data.js';
+import { cardKey, cardSay, nameUnder } from './data.js';
 import {
   knownLook, knownMap, knownSenses, knownView, loadVocabFreq, markCards, VOCAB_BANDS, VOCAB_MOST_USED, VOCAB_PRELOAD, vocabFreq,
   vocabIndex, vocabProgress, vocabSource, vocabTotals, vocabWordCard,
@@ -274,7 +274,9 @@ const vocabPassLine = ({ pass, left }) => Object.assign(document.createElement('
 function vocabSourceRow(id, look) {
   const info = vocabRowInfo(id, look);
   if (!info) return null;
-  const { band, title } = info;
+  const { band } = info;
+  const topic = state.decks.find((d) => d.id === id);
+  const title = topic ? nameUnder(topic, 'category') : info.title; // under its category's heading, without what that says
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   const row = el('div', 'vocab-row');
   row.dataset.id = id;

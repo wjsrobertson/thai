@@ -504,6 +504,40 @@ def picker_tabs(open_app):
 
 
 @test
+def topic_names(open_app):
+    """A topic under a heading leaves out what the heading says (nameUnder, 2026-12-24, the user's call): at the largest text no
+    idioms topic is cut short, no heading has two topics alike, and the whole name is kept where there's no heading."""
+    store = {'settings': {'textSize': 2}, 'prefs': {'setupDone': True, 'scopes': {'phrases': 'pgroup:Culture & Values::Language & Literature'},
+             'vocabRecent': ['idiom-words-work-talk', 'isan-food', 'core-2-law-conflict'], 'vocabOpen': ['Idioms & Proverbs', 'Isan Thai', 'Core Words']}}
+    with open_app(store=store) as a:
+        a.ok('a saved choice of the old group is the new category', a.ev("resolveScope(state.kindScopes.phrases)?.id") == 'pcat:Idioms & Proverbs', a.ev('state.kindScopes'))
+        for kind in ('words', 'phrases'):
+            a.ev(f"(() => {{ if (state.pickerOpen) closeDeckPicker(); goTo('{kind}'); openDeckPicker(); }})()")
+            a.js("document.querySelectorAll('#deck-picker-tree .collapsed').forEach((e) => e.classList.remove('collapsed'))")
+            rows = a.js("""[...document.querySelectorAll('#deck-picker-tree .deck-row')].map((r) => { const n = r.querySelector('.deck-row-name');
+                const over = r.closest('.sub-group, .cat-group'); return { name: n.textContent, cut: n.scrollWidth > n.clientWidth, over: over.dataset.key || over.firstChild.innerText,
+                  cat: r.closest('.cat-group').querySelector('.cat-name').textContent }; })""")
+            idioms = [r for r in rows if r['cat'] == 'Idioms & Proverbs']
+            a.ok(f'{kind}: the idioms topics, none cut short', len(idioms) >= 7 and not [r for r in idioms if r['cut'] or 'Idioms & ' in r['name']], idioms)
+            seen = [(r['over'], r['name']) for r in rows]
+            a.ok(f'{kind}: no two alike under a heading', len(set(seen)) == len(seen), [x for x in seen if seen.count(x) > 1])
+        a.ev('closeDeckPicker()')
+        button = "document.querySelector('#deck-button-label')"
+        for id, want in (('isan-food', 'Isan: Food'), ('idiom-words-animals-caution', 'Words in Animals & Caution')):  # whole where it fits
+            a.ev(f"goTo('words'), selectDeck('{id}')")
+            a.until(f"{button}.textContent === {want!r}", f'the button to say {want}', raw=True)
+        said = lambda sel: a.js(f"document.querySelector({sel!r})?.textContent ?? ''")
+        a.ok('the page says it whole', said('#wordlist-deck-name .wordlist-title') == 'Idioms & Proverbs: Words in Animals & Caution', said('#wordlist-deck-name .wordlist-title'))
+        a.ev("selectDeck('cat:Idioms & Proverbs')")
+        a.ok('all of a category: its headings without its name', said('.wl-topic td') == 'Words in Wisdom & People', said('.wl-topic td'))
+        a.ev("goTo('vocab')")
+        names = a.js("[...document.querySelectorAll('.vocab-cat-rows .vocab-row-name')].map((e) => e.textContent)")
+        a.ok("Vocabulary's tree: without its category's name, the rest kept", sorted(names) == ['Core Society: Law, Conflict & Power', 'Food', 'Words in Work & Talk'], names)
+        a.clean('topic names')
+        return a
+
+
+@test
 def offline(open_app):
     """Installed, then with no server at all: the app opens. A module left out of sw.js's SHELL fails here."""
     from browser import serve
