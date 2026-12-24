@@ -377,6 +377,12 @@
   "phrase": "กริ่งแปดอัน",
   "phrase_en": "eight doorbells"
  },
+ "กรุ๊ป::group (a chat, a tour, a blood type)": {
+  "clf": "self",
+  "english": "groups",
+  "phrase": "สามกรุ๊ป",
+  "phrase_en": "three groups"
+ },
  "กล::trick (magic); mechanism": {
   "clf": null,
   "why": "unsure: rare sense; magic tricks are counted as ชุด"
@@ -1941,6 +1947,12 @@
   "clf": null,
   "why": "the cloud as a whole; providers are counted as เจ้า"
  },
+ "คลาส::class (a lesson)": {
+  "clf": "self",
+  "english": "classes",
+  "phrase": "สองคลาส",
+  "phrase_en": "two classes"
+ },
  "คลินิก::clinic": {
   "clf": "แห่ง",
   "english": "clinics",
@@ -2116,6 +2128,12 @@
   "english": "pens",
   "phrase": "หกคอก",
   "phrase_en": "six pens"
+ },
+ "คอนเซปต์::concept": {
+  "clf": "อัน",
+  "english": "concepts",
+  "phrase": "คอนเซปต์สามอัน",
+  "phrase_en": "three concepts"
  },
  "คอนเสิร์ต::concert": {
   "clf": "งาน",
@@ -3035,6 +3053,12 @@
   "phrase": "จันทร์เต็มดวงสองครั้ง",
   "phrase_en": "two full moons"
  },
+ "จารย์::teacher, lecturer": {
+  "clf": "คน",
+  "english": "teachers",
+  "phrase": "จารย์สองคน",
+  "phrase_en": "two teachers"
+ },
  "จารึก::inscription; to inscribe": {
   "clf": "หลัก",
   "english": "inscriptions",
@@ -3537,6 +3561,12 @@
   "clf": null,
   "why": "verb-like; counted as cases (คดี)"
  },
+ "ชิป::chip (in electronics)": {
+  "clf": "ตัว",
+  "english": "chips",
+  "phrase": "ชิปสองตัว",
+  "phrase_en": "two chips"
+ },
  "ชิ้นส่วน::part, piece (of something)": {
   "clf": "ชิ้น",
   "english": "parts",
@@ -3552,6 +3582,12 @@
  "ชีพจร::pulse": {
   "clf": null,
   "why": "measured in beats, not counted"
+ },
+ "ชีส::cheese": {
+  "clf": "แผ่น",
+  "english": "slices of cheese",
+  "phrase": "ชีสสองแผ่น",
+  "phrase_en": "two slices of cheese"
  },
  "ชื่อ::name / to be called": {
   "clf": "self",
@@ -3632,6 +3668,12 @@
  "ชูสามนิ้ว::three-finger salute": {
   "clf": null,
   "why": "a gesture"
+ },
+ "ช็อต::shot (in sport, film); to give an electric shock": {
+  "clf": "self",
+  "english": "shots",
+  "phrase": "สามช็อต",
+  "phrase_en": "three shots"
  },
  "ช่วง::period / range": {
   "clf": "self",
@@ -3761,6 +3803,12 @@
   "phrase": "ช้อนชี่สิบอัน",
   "phrase_en": "ten wok turners"
  },
+ "ช้อยส์::choice, option": {
+  "clf": "self",
+  "english": "choices",
+  "phrase": "สี่ช้อยส์",
+  "phrase_en": "four choices"
+ },
  "ช้างน้ำ::fatso (lit. hippo)": {
   "clf": "ตัว",
   "english": "fatsos",
@@ -3812,6 +3860,12 @@
  "ซอล::sol (G)": {
   "clf": null,
   "why": "note name"
+ },
+ "ซอส::sauce": {
+  "clf": "ขวด",
+  "english": "bottles of sauce",
+  "phrase": "ซอสสองขวด",
+  "phrase_en": "two bottles of sauce"
  },
  "ซอสามสาย::three-string fiddle": {
   "clf": "คัน",
@@ -5863,6 +5917,12 @@
   "phrase": "ธารน้ำแข็งสองแห่ง",
   "phrase_en": "two glaciers"
  },
+ "ธีม::theme": {
+  "clf": "self",
+  "english": "themes",
+  "phrase": "สามธีม",
+  "phrase_en": "three themes"
+ },
  "ธุรกิจ::business": {
   "clf": "อย่าง",
   "english": "businesses",
@@ -6665,6 +6725,12 @@
   "phrase": "บอนเจ็ดต้น",
   "phrase_en": "seven taro plants"
  },
+ "บอร์ด::board (of directors; for notices)": {
+  "clf": "อัน",
+  "english": "boards (for notices)",
+  "phrase": "บอร์ดสองอัน",
+  "phrase_en": "two boards"
+ },
  "บอล::football (ball)": {
   "clf": "ลูก",
   "english": "balls",
@@ -7412,6 +7478,12 @@
   "english": "lungs",
   "phrase": "ปอดสองข้าง",
   "phrase_en": "two lungs"
+ },
+ "ปอนด์::pound (money; weight)": {
+  "clf": "self",
+  "english": "pounds",
+  "phrase": "ห้าปอนด์",
+  "phrase_en": "five pounds"
  },
  "ปอเปี๊ยะ::spring rolls": {
   "clf": "ชิ้น",
@@ -8847,6 +8919,18 @@
   "phrase": "พายุไต้ฝุ่นหกลูก",
   "phrase_en": "six typhoons"
  },
+ "พาร์ต::part": {
+  "clf": "self",
+  "english": "parts",
+  "phrase": "สองพาร์ต",
+  "phrase_en": "two parts"
+ },
+ "พาร์ตเนอร์::(business) partner": {
+  "clf": "คน",
+  "english": "partners",
+  "phrase": "พาร์ตเนอร์สองคน",
+  "phrase_en": "two partners"
+ },
  "พาวเวอร์แบงก์::power bank": {
   "clf": "อัน",
   "english": "power banks",
@@ -9876,6 +9960,12 @@
  "ยูเนียน::union": {
   "clf": null,
   "why": "maths operation; not counted"
+ },
+ "ยูโร::euro": {
+  "clf": "self",
+  "english": "euros",
+  "phrase": "สิบยูโร",
+  "phrase_en": "ten euros"
  },
  "ย่อหน้า::paragraph": {
   "clf": "self",
@@ -11689,6 +11779,12 @@
   "phrase": "วาฬเจ็ดตัว",
   "phrase_en": "seven whales"
  },
+ "วิก::wig": {
+  "clf": "อัน",
+  "english": "wigs",
+  "phrase": "วิกสองอัน",
+  "phrase_en": "two wigs"
+ },
  "วิชา::subject": {
   "clf": "self",
   "english": "subjects",
@@ -12979,6 +13075,12 @@
   "phrase": "สเกลาร์สองตัว",
   "phrase_en": "two scalars"
  },
+ "สเต็ป::step": {
+  "clf": "self",
+  "english": "steps",
+  "phrase": "สามสเต็ป",
+  "phrase_en": "three steps"
+ },
  "สเปก::type (ideal partner)": {
   "clf": null,
   "why": "slang; not counted"
@@ -12998,6 +13100,12 @@
   "english": "styles",
   "phrase": "สามสไตล์",
   "phrase_en": "three styles"
+ },
+ "สไลด์::slide": {
+  "clf": "แผ่น",
+  "english": "slides",
+  "phrase": "สไลด์สิบแผ่น",
+  "phrase_en": "ten slides"
  },
  "ส่วน::part / as for": {
   "clf": "self",
@@ -15401,6 +15509,12 @@
   "phrase": "เงื่อนไขสามข้อ",
   "phrase_en": "three conditions"
  },
+ "เจล::gel": {
+  "clf": "หลอด",
+  "english": "tubes of gel",
+  "phrase": "เจลสองหลอด",
+  "phrase_en": "two tubes of gel"
+ },
  "เจองูเจอแขก ตีแขกก่อน::meet a snake and an Indian, hit the Indian first": {
   "clf": null,
   "why": "a saying, not a noun"
@@ -15622,6 +15736,18 @@
   "english": "servers",
   "phrase": "เซิร์ฟเวอร์หกเครื่อง",
   "phrase_en": "six servers"
+ },
+ "เซ็ต::a set; to set": {
+  "clf": "self",
+  "english": "sets",
+  "phrase": "สามเซ็ต",
+  "phrase_en": "three sets"
+ },
+ "เซ็นเซอร์::sensor; to censor": {
+  "clf": "ตัว",
+  "english": "sensors",
+  "phrase": "เซ็นเซอร์สี่ตัว",
+  "phrase_en": "four sensors"
  },
  "เฒ่าหัวงู::dirty old man (lit. snake-headed old man)": {
   "clf": "คน",
@@ -16183,6 +16309,12 @@
   "phrase": "เฝือกเก้าอัน",
   "phrase_en": "nine casts"
  },
+ "เพจ::page (on social media)": {
+  "clf": "self",
+  "english": "pages",
+  "phrase": "สองเพจ",
+  "phrase_en": "two pages"
+ },
  "เพชร::diamond": {
   "clf": "เม็ด",
   "english": "diamonds",
@@ -16327,6 +16459,12 @@
   "phrase": "เพื่อนเจ้าสาวสามคน",
   "phrase_en": "three bridesmaids"
  },
+ "เฟส::phase": {
+  "clf": "self",
+  "english": "phases",
+  "phrase": "สองเฟส",
+  "phrase_en": "two phases"
+ },
  "เฟอร์นิเจอร์::furniture": {
   "clf": "ชิ้น",
   "english": "pieces of furniture",
@@ -16394,6 +16532,12 @@
   "english": "crematoria",
   "phrase": "เมรุสองหลัง",
   "phrase_en": "two crematoria"
+ },
+ "เมล::email": {
+  "clf": "ฉบับ",
+  "english": "emails",
+  "phrase": "เมลสามฉบับ",
+  "phrase_en": "three emails"
  },
  "เมล็ด::seed": {
   "clf": "self",
@@ -16740,6 +16884,12 @@
   "english": "stages",
   "phrase": "ห้าเวที",
   "phrase_en": "five stages"
+ },
+ "เวอร์ชัน::version": {
+  "clf": "self",
+  "english": "versions",
+  "phrase": "ห้าเวอร์ชัน",
+  "phrase_en": "five versions"
  },
  "เว็บ::website, the web": {
   "clf": "self",
@@ -17363,6 +17513,12 @@
   "phrase": "แคปซูลห้าเม็ด",
   "phrase_en": "five capsules"
  },
+ "แคมป์::camp": {
+  "clf": "แห่ง",
+  "english": "camps",
+  "phrase": "แคมป์สองแห่ง",
+  "phrase_en": "two camps"
+ },
  "แคมเปญ::campaign": {
   "clf": "self",
   "english": "campaigns",
@@ -17424,6 +17580,12 @@
   "english": "saxophones",
   "phrase": "แซกโซโฟนเจ็ดตัว",
   "phrase_en": "seven saxophones"
+ },
+ "แซลมอน::salmon": {
+  "clf": "ชิ้น",
+  "english": "pieces of salmon",
+  "phrase": "แซลมอนสองชิ้น",
+  "phrase_en": "two pieces of salmon"
  },
  "แดน::land, realm (literary)": {
   "clf": null,
@@ -17702,6 +17864,12 @@
   "english": "disposable nappies",
   "phrase": "แพมเพิสสามชิ้น",
   "phrase_en": "three disposable nappies"
+ },
+ "แพลตฟอร์ม::platform": {
+  "clf": "self",
+  "english": "platforms",
+  "phrase": "สามแพลตฟอร์ม",
+  "phrase_en": "three platforms"
  },
  "แพศยา::harlot (literary)": {
   "clf": "คน",
@@ -18079,6 +18247,12 @@
   "phrase": "แอปหาคู่สามแอป",
   "phrase_en": "three dating apps"
  },
+ "แอปเปิ้ล::apple": {
+  "clf": "ลูก",
+  "english": "apples",
+  "phrase": "แอปเปิ้ลสามลูก",
+  "phrase_en": "three apples"
+ },
  "แอมป์::amp": {
   "clf": "ตัว",
   "english": "amps",
@@ -18112,6 +18286,12 @@
   "english": "handlebars",
   "phrase": "แฮนด์สองอัน",
   "phrase_en": "two handlebars"
+ },
+ "แฮม::ham": {
+  "clf": "แผ่น",
+  "english": "slices of ham",
+  "phrase": "แฮมสามแผ่น",
+  "phrase_en": "three slices of ham"
  },
  "โกดัง::warehouse": {
   "clf": "หลัง",
@@ -18281,6 +18461,12 @@
   "clf": null,
   "why": "a note name (solfège), not counted"
  },
+ "โดม::dome": {
+  "clf": "แห่ง",
+  "english": "domes",
+  "phrase": "โดมสองแห่ง",
+  "phrase_en": "two domes"
+ },
  "โดรน::drone": {
   "clf": "ตัว",
   "english": "drones",
@@ -18429,6 +18615,18 @@
   "clf": null,
   "why": "slang sense"
  },
+ "โมเดล::model (a figure, a design, an AI)": {
+  "clf": "ตัว",
+  "english": "models (figures)",
+  "phrase": "โมเดลสามตัว",
+  "phrase_en": "three models"
+ },
+ "โมเมนต์::a (special) moment": {
+  "clf": "self",
+  "english": "moments",
+  "phrase": "สองโมเมนต์",
+  "phrase_en": "two moments"
+ },
  "โมเลกุล::molecule": {
   "clf": "self",
   "english": "molecules",
@@ -18567,6 +18765,12 @@
   "phrase": "โลมาสี่ตัว",
   "phrase_en": "four dolphins"
  },
+ "โลโก้::logo": {
+  "clf": "อัน",
+  "english": "logos",
+  "phrase": "โลโก้สองอัน",
+  "phrase_en": "two logos"
+ },
  "โล่::shield": {
   "clf": "อัน",
   "english": "shields",
@@ -18588,6 +18792,12 @@
   "english": "prostitutes",
   "phrase": "โสเภณีเก้าคน",
   "phrase_en": "nine prostitutes"
+ },
+ "โหมด::mode": {
+  "clf": "self",
+  "english": "modes",
+  "phrase": "สามโหมด",
+  "phrase_en": "three modes"
  },
  "โหม่ง::hanging gong": {
   "clf": "ใบ",
@@ -18889,6 +19099,12 @@
   "clf": null,
   "why": "a named function, not counted"
  },
+ "ไซส์::size": {
+  "clf": "self",
+  "english": "sizes",
+  "phrase": "สามไซส์",
+  "phrase_en": "three sizes"
+ },
  "ไซโลโฟน::xylophone (Western)": {
   "clf": "ตัว",
   "english": "xylophones",
@@ -19036,6 +19252,10 @@
   "english": "red lights",
   "phrase": "ไฟแดงสามไฟ",
   "phrase_en": "three red lights"
+ },
+ "ไฟแนนซ์::finance (a loan company, for a car)": {
+  "clf": null,
+  "why": "a company is counted by บริษัท or เจ้า"
  },
  "ไฟไหม้::fire": {
   "clf": "ครั้ง",
@@ -19402,5 +19622,9 @@
   "english": "dummies",
   "phrase": "ไอ้ใบ้สองคน",
   "phrase_en": "two dummies"
+ },
+ "ไฮไลต์::highlight": {
+  "clf": null,
+  "why": "not usually counted"
  }
 }

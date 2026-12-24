@@ -82,6 +82,7 @@
 ความทรงจำ::memory, memories
 ความน่าจะเป็นแบบมีเงื่อนไข::conditional probability
 ความภาคภูมิใจ::pride (in something)
+คอมเมนต์::comment
 คะน้า::Chinese kale
 คะแนน::score / points / marks
 คัดจมูก::blocked nose
@@ -92,6 +93,7 @@
 คันเร่ง::accelerator / throttle
 คำนึง::to take into account (formal)
 คีย์การ์ด::key card
+คีย์บอร์ด::keyboard
 คุกเข่า::to kneel
 คุณพระช่วย::good heavens!
 คุณภาพ::quality
@@ -154,7 +156,9 @@
 ดิฉัน::I / me (female, formal)
 ดีจ้า::hi there (friendly)
 ดีที่สุด::the best
+ดีเอ็นเอ::DNA
 ดีแล้ว::good, that's for the best
+ดีไซน์::a design; to design
 ดูซิ::look!, just look at …
 ดูซีรีส์::to watch a series
 ดูบอล::to watch football
@@ -549,6 +553,7 @@
 อาการ::symptom / condition
 อาข่า::Akha (their own name)
 อาจจะ::maybe
+อาจารย์::professor / instructor
 อาชา::horse (poetic)
 อาบน้ำหมา::to bath the dog
 อาบน้ำให้ลูก::to bath the kids
@@ -560,6 +565,7 @@
 อีกแล้ว::again!
 อีกไม่นาน::before long
 อีสาน::Isan (the northeast)
+อีเมล::email
 อ่อนโยน::gentle, tender
 อ่ะดิ::exactly! / I know, right?
 อ่านแล้วไม่ตอบ::read but no reply (left on read)
@@ -589,6 +595,7 @@
 เช็ดโต๊ะ::to wipe the table
 เช่ามอเตอร์ไซค์::to rent a scooter
 เช่ารถ::to rent a car
+เซิร์ฟเวอร์::server
 เดินข้ามคน::to step over someone
 เด็ดขาด::absolutely / at all costs
 เต็มไปหมด::everywhere, all over the place
@@ -648,6 +655,7 @@
 เล่นเกม::to play games / video games
 เล่นเป็น::to know how to play
 เล่นแชร์::to be in a rotating savings circle
+เวอร์ชัน::version
 เศษสามส่วนสี่::three quarters (¾)
 เศษหนึ่งส่วนสอง::one half (½)
 เสรีภาพ::freedom, liberty
@@ -664,6 +672,7 @@
 เอาเข้า::to take in
 เอาเป็นว่า::let's just say
 เอาเลย::go ahead!, go for it
+เอไอ::AI
 แกะเพลง::to work out a song by ear
 แก้ชง::to ward off clash-year bad luck (temple ritual)
 แก้บน::to fulfil a vow to a spirit
@@ -703,6 +712,7 @@
 โปรตอน::proton
 โปรตีน::protein
 โรงสี::rice mill
+โหมด::mode
 โหลด::to download / load
 โอ้โห::wow!
 ใครก็ได้::anyone

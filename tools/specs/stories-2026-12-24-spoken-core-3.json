@@ -1,0 +1,1028 @@
+{
+ "new_cards": [],
+ "stories": [
+  {
+   "id": "rs-aunties-page",
+   "group": "Medium",
+   "name": "Auntie's Page",
+   "description": "A noodle stall goes online.",
+   "lines": [
+    [
+     "เต้ย: ป้า|ต้อง|มี|เพจ|นะ|ครับ จะ|ได้|โปรโมต|ร้าน",
+     "Toei: \"You need a page, Auntie, so you can promote the stall.\""
+    ],
+    [
+     "ป้า: ป้า|ทำ|คอนเทนต์|ไม่|เป็น|หรอก",
+     "Auntie: \"I don't know how to make content.\""
+    ],
+    [
+     "เต้ย: แค่|ถ่าย|ตอน|ป้า|ทำ|ก๋วยเตี๋ยว|ก็|พอ|ครับ",
+     "Toei: \"It's enough just to film you making noodles.\""
+    ],
+    [
+     "เต้ย|ทำ|โลโก้|ให้|ด้วย เป็น|รูป|ชาม|ยิ้ม",
+     "Toei makes her a logo too: a smiling bowl."
+    ],
+    [
+     "สาม|วัน|ต่อมา มี|คน|กด|ไลก์|สอง|แสน|คน",
+     "Three days later, two hundred thousand people have clicked \"like\"."
+    ],
+    [
+     "เต้ย: แมส|แล้ว|ป้า ดู|สิ คน|เมนต์|เต็ม|เลย",
+     "Toei: \"You've gone mainstream, Auntie! Look at all the comments.\""
+    ],
+    [
+     "ป้า: เขา|เมนต์|ว่า|อะไร|บ้าง",
+     "Auntie: \"What are they saying?\""
+    ],
+    [
+     "เต้ย: ทุกคน|ถาม|ว่า|ร้าน|อยู่|ที่ไหน",
+     "Toei: \"They're all asking where the stall is.\""
+    ],
+    [
+     "ป้า: อ้าว เรา|ไม่|ได้|บอก|เหรอ",
+     "Auntie: \"Oh! Didn't we say?\""
+    ]
+   ],
+   "picks": {
+    "ป้า": "auntie (any older woman)",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-five-versions",
+   "group": "Medium",
+   "name": "Five Versions",
+   "description": "The client is at the door, and the file is the wrong one.",
+   "lines": [
+    [
+     "มิ้นท์|กำลัง|จะ|เสนอ|งาน|ให้|ลูกค้า",
+     "Mint is about to present to a client."
+    ],
+    [
+     "มิ้นท์: สไลด์|นี้|มัน|เวอร์ชัน|เก่า|นี่ เวอร์ชัน|ใหม่|อยู่|ไหน",
+     "Mint: \"These slides are the old version! Where's the new one?\""
+    ],
+    [
+     "อาร์ม: ผม|เซฟ|ไว้|ห้า|เวอร์ชัน|ครับ ไม่|รู้|ว่า|อัน|ไหน|ใหม่|สุด",
+     "Arm: \"I saved five versions. I don't know which is the newest.\""
+    ],
+    [
+     "มิ้นท์: ไม่เป็นไร โฟกัส|คอนเซปต์|ก่อน ดีเทล|ค่อย|ว่า|กัน",
+     "Mint: \"Never mind. Focus on the concept first. We'll see about the details later.\""
+    ],
+    [
+     "ลูกค้า|เข้า|มา|นั่ง มิ้นท์|ยิ้ม แล้ว|เล่า|โดย|ไม่|เปิด|สไลด์|เลย",
+     "The client comes in and sits down. Mint smiles, and tells it without opening a single slide."
+    ],
+    [
+     "ลูกค้า: ดี|มาก|ครับ ปกติ|ผม|หลับ|ตั้งแต่|สไลด์|ที่|สาม",
+     "Client: \"Very good. Normally I'm asleep by the third slide.\""
+    ],
+    [
+     "หัวหน้า: ฟีดแบ็ก|ดี|แบบนี้ คราวหน้า|ไม่|ต้อง|ทำ|สไลด์|แล้ว",
+     "Boss: \"With feedback like that, no more slides next time.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "-th (ordinal: the second, the third…)",
+    "เลย": "at all / totally / so (then)"
+   }
+  },
+  {
+   "id": "rs-the-wrong-theme",
+   "group": "Easy",
+   "name": "The Wrong Theme",
+   "description": "A works party, a wig, and a message nobody read.",
+   "lines": [
+    [
+     "แป้ง: งานเลี้ยง|บริษัท|คืนนี้ ธีม|อะไร|นะ",
+     "Paeng: \"What's the theme of the office party tonight?\""
+    ],
+    [
+     "นก: ธีม|ดารา|หนัง|เก่า",
+     "Nok: \"Old film stars.\""
+    ],
+    [
+     "แป้ง|ใส่|วิก|สีทอง กับ|ชุด|สีแดง|ไซส์|เล็ก",
+     "Paeng puts on a golden wig and a red dress in a small size."
+    ],
+    [
+     "แป้ง: เซ็กซี่|เกินไป|ไหม",
+     "Paeng: \"Is it too sexy?\""
+    ],
+    [
+     "นก: ไม่|หรอก ดีไซน์|แบบนี้|กำลัง|เป็น|เทรนด์",
+     "Nok: \"No, that design's a trend at the moment.\""
+    ],
+    [
+     "พอ|ถึง|งาน ทุกคน|ใส่|ชุด|กีฬา",
+     "When they get there, everyone is in sports clothes."
+    ],
+    [
+     "เพื่อน: ธีม|เปลี่ยน|แล้ว ไม่|ได้|อ่าน|ใน|กรุ๊ป|เหรอ",
+     "Friend: \"The theme's changed. Didn't you read the group chat?\""
+    ],
+    [
+     "แป้ง: ไม่เป็นไร อย่างน้อย|ทุกคน|ก็|จำ|ฉัน|ได้",
+     "Paeng: \"Never mind. At least everyone will remember me.\""
+    ]
+   ],
+   "picks": {
+    "นก": "Nok (nickname; lit. bird)",
+    "ชุด": "outfit / dress / set"
+   }
+  },
+  {
+   "id": "rs-half-a-slice",
+   "group": "Easy",
+   "name": "Half a Slice",
+   "description": "How much cake is an hour at the gym?",
+   "lines": [
+    [
+     "ตั้ม|สมัคร|คลาส|ออกกำลังกาย เพราะ|อยาก|ฟิต",
+     "Tum has signed up for an exercise class, because he wants to get fit."
+    ],
+    [
+     "ครู: เพิ่ม|สปีด|อีก|นิด|ครับ",
+     "Teacher: \"A bit more speed!\""
+    ],
+    [
+     "ตั้ม: เบิร์น|ไป|เท่าไหร่|แล้ว|ครับ",
+     "Tum: \"How much have I burned off?\""
+    ],
+    [
+     "ครู: ประมาณ|เค้ก|ครึ่ง|ชิ้น|ครับ",
+     "Teacher: \"About half a slice of cake.\""
+    ],
+    [
+     "ตั้ม: แค่|ครึ่ง|ชิ้น|เอง|เหรอ",
+     "Tum: \"Only half a slice?\""
+    ],
+    [
+     "ครู: ทำ|อีก|สอง|เซ็ต ก็|ครบ|หนึ่ง|ชิ้น|พอดี",
+     "Teacher: \"Two more sets and that's a whole one.\""
+    ],
+    [
+     "ตั้ม|ทำ|จน|ครบ แล้ว|เดิน|ไป|ร้าน|เค้ก",
+     "Tum does them all, then walks to the cake shop."
+    ],
+    [
+     "ตั้ม: ฟิต|แล้ว ต้อง|ให้|รางวัล|ตัวเอง|หน่อย",
+     "Tum: \"Now I'm fit, I deserve a reward.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-it-smells-of-papaya-salad",
+   "group": "Medium",
+   "name": "It Smells of Papaya Salad",
+   "description": "A good car, at a good price, with one small thing.",
+   "lines": [
+    [
+     "คนขาย: คัน|นี้|เกียร์|ออโต้|ครับ เครื่อง|ยัง|ดี การันตี|หนึ่ง|ปี",
+     "Seller: \"This one's automatic. The engine's still good, guaranteed for a year.\""
+    ],
+    [
+     "เฟิร์น: ถ้า|ผ่อน|กับ|ไฟแนนซ์ เรต|ดอกเบี้ย|เท่าไหร่|คะ",
+     "Fern: \"If I pay through a finance company, what's the interest rate?\""
+    ],
+    [
+     "คนขาย: สาม|เปอร์เซ็นต์|ครับ เรต|นี้|ต่ำ|ที่สุด|แล้ว",
+     "Seller: \"Three per cent. You won't find a lower rate.\""
+    ],
+    [
+     "แม่: แล้ว|ทำไม|มี|กลิ่น|ปลาร้า|ล่ะ",
+     "Mum: \"Then why does it smell of fermented fish?\""
+    ],
+    [
+     "คนขาย: เจ้าของ|เก่า|ขาย|ส้มตำ|ครับ",
+     "Seller: \"The last owner sold papaya salad.\""
+    ],
+    [
+     "เฟิร์น: ลด|อีก|หนึ่ง|หมื่น แล้ว|ดีล|เลย|ค่ะ",
+     "Fern: \"Take off another ten thousand and it's a deal.\""
+    ],
+    [
+     "คนขาย: ดีล|ครับ",
+     "Seller: \"Deal.\""
+    ],
+    [
+     "แม่: ขับ|ไป|หิว|ไป|แน่|เลย|ลูก",
+     "Mum: \"You'll be hungry every time you drive it, dear.\""
+    ]
+   ],
+   "picks": {
+    "เครื่อง": "machine / device / engine"
+   }
+  },
+  {
+   "id": "rs-the-ring-in-the-ice-cream",
+   "group": "Easy",
+   "name": "The Ring in the Ice Cream",
+   "description": "He's planned everything but the table number.",
+   "lines": [
+    [
+     "ก้อง|จอง|ร้าน|ริม|แม่น้ำ|ไว้ ฟีล|ดี|มาก",
+     "Kong has booked a riverside restaurant. It has a lovely feel."
+    ],
+    [
+     "เขา|ให้|พนักงาน|ซ่อน|แหวน|ไว้|ใน|ไอติม",
+     "He's had the waiter hide a ring in the ice cream."
+    ],
+    [
+     "พลอย: ไอติม|อร่อย|มาก|เลย",
+     "Ploy: \"This ice cream's delicious.\""
+    ],
+    [
+     "ก้อง: หมด|แล้ว|เหรอ ไม่|เจอ|อะไร|เลย|เหรอ",
+     "Kong: \"You've finished it? You didn't find anything?\""
+    ],
+    [
+     "พนักงาน: ขอโทษ|ครับ ผม|ส่ง|ผิด|โต๊ะ",
+     "Waiter: \"I'm sorry, sir. I took it to the wrong table.\""
+    ],
+    [
+     "โต๊ะ|ข้าง_ๆ มี|ยาย|คน|หนึ่ง|ใส่|แหวน|อยู่",
+     "At the next table, an old lady is wearing the ring."
+    ],
+    [
+     "ยาย: ช็อก|เลย แต่|ยาย|ตกลง|จ้ะ",
+     "Old lady: \"What a shock! But my answer's yes, dear.\""
+    ],
+    [
+     "พลอย|หัวเราะ|จน|น้ำตา|ไหล",
+     "Ploy laughs until she cries."
+    ],
+    [
+     "พลอย: โมเมนต์|นี้|พีค|มาก ฉัน|ก็|ตกลง|เหมือน|กัน",
+     "Ploy: \"No moment could top this. My answer's yes too.\""
+    ]
+   ],
+   "picks": {
+    "คน": "(classifier) people",
+    "ยาย": "granny (any old woman)",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-a-hundred-per-cent-sure",
+   "group": "Easy",
+   "name": "A Hundred Per Cent Sure",
+   "description": "Two nights on a mountain, and a promise about the weather.",
+   "lines": [
+    [
+     "โอ๊ต: แพลน|คือ เรา|จะ|ไป|แคมป์|บน|ดอย|สอง|คืน",
+     "Oat: \"The plan is, we go and camp up the mountain for two nights.\""
+    ],
+    [
+     "นุ่น: ฝน|ไม่|ตก|ชัวร์|นะ",
+     "Noon: \"It definitely won't rain?\""
+    ],
+    [
+     "โอ๊ต: ชัวร์|ร้อย|เปอร์เซ็นต์",
+     "Oat: \"I'm a hundred per cent sure.\""
+    ],
+    [
+     "ตอน|ดึก ฝน|ตก|หนัก เต็นท์|เปียก|หมด",
+     "Late that night it pours, and the tent is soaked."
+    ],
+    [
+     "นุ่น: ไหน|บอก|ว่า|ชัวร์",
+     "Noon: \"I thought you said you were sure.\""
+    ],
+    [
+     "โอ๊ต: แพลน|สำรอง|ก็|มี|นะ นอน|ใน|รถ",
+     "Oat: \"There's a backup plan. We sleep in the car.\""
+    ],
+    [
+     "พอ|เช้า หมอก|ก็|เต็ม|ภูเขา|ไป|หมด",
+     "In the morning, the mountains are full of mist."
+    ],
+    [
+     "นุ่น: โอเค ให้|สิบ|คะแนน แต่|หัก|ค่า|เต็นท์|สอง|คะแนน",
+     "Noon: \"OK, ten points. Minus two for the tent.\""
+    ]
+   ],
+   "picks": {
+    "คืน": "(classifier) nights"
+   }
+  },
+  {
+   "id": "rs-a-dog-on-the-court",
+   "group": "Easy",
+   "name": "A Dog on the Court",
+   "description": "One minute left, one point behind.",
+   "lines": [
+    [
+     "อาร์ม|เล่น|บาส|กับ|เพื่อน|ทุก|เย็น",
+     "Arm plays basketball with his friends every evening."
+    ],
+    [
+     "เหลือ|หนึ่ง|นาที ทีม|ของ|อาร์ม|แพ้|อยู่|หนึ่ง|แต้ม",
+     "There's one minute left, and Arm's team is one point behind."
+    ],
+    [
+     "จู่_ๆ หมา|ก็|วิ่ง|เข้า|มา|ใน|สนาม",
+     "Suddenly, a dog runs onto the court."
+    ],
+    [
+     "ทุกคน|หยุด|มอง|หมา อาร์ม|เลย|ไม่|ยิง",
+     "Everybody stops to look at the dog, so Arm doesn't shoot."
+    ],
+    [
+     "เพื่อน: ช็อต|เมื่อกี้|ทำไม|ไม่|ยิง ชนะ|แล้ว|นะ",
+     "Friend: \"Why didn't you take that shot? We'd have won!\""
+    ],
+    [
+     "อาร์ม: เขา|มัวแต่|ดู|หมา|กัน แบบ|นั้น|มัน|ไม่|แฟร์",
+     "Arm: \"They were all busy looking at the dog. That wouldn't be fair.\""
+    ],
+    [
+     "อีก|ทีม|ปรบมือ แล้ว|ให้|อาร์ม|ยิง|ใหม่",
+     "The other team claps, and lets Arm shoot again."
+    ],
+    [
+     "ลูก|ไม่|ลง",
+     "The ball doesn't go in."
+    ],
+    [
+     "เพื่อน: แฟร์|มาก แต่|แพ้",
+     "Friend: \"Very fair. But we lost.\""
+    ]
+   ],
+   "picks": {
+    "แพ้": "to lose / be defeated",
+    "อยู่": "ongoing (after verb)",
+    "เลย": "so / therefore (casual)",
+    "ลูก": "(classifier) fruit, balls, mountains, keys"
+   }
+  },
+  {
+   "id": "rs-ham-cheese-salmon-apple",
+   "group": "Easy",
+   "name": "Ham, Cheese, Salmon, Apple",
+   "description": "A strange order at the bread shop.",
+   "lines": [
+    [
+     "นก|เปิด|ร้าน|ขนมปัง|หน้า|โรงพยาบาล",
+     "Nok runs a bread shop in front of the hospital."
+    ],
+    [
+     "ลูกค้า: ขอ|ขนมปัง|ใส่|แฮม|กับ|ชีส|ครับ",
+     "Customer: \"Bread with ham and cheese, please.\""
+    ],
+    [
+     "นก: ได้|ค่ะ เอา|อะไร|อีก|ไหม|คะ",
+     "Nok: \"Certainly. Anything else?\""
+    ],
+    [
+     "ลูกค้า: ใส่|แซลมอน|ด้วย แล้ว|ก็|แอปเปิ้ล|ครับ",
+     "Customer: \"Put some salmon in too. And apple.\""
+    ],
+    [
+     "นก: ใส่|ด้วยกัน|หมด|เลย|เหรอ|คะ",
+     "Nok: \"All of it together?\""
+    ],
+    [
+     "ลูกค้า: ครับ แล้ว|ก็|ซอส|พริก|เยอะ|เลย",
+     "Customer: \"Yes. And lots of chilli sauce.\""
+    ],
+    [
+     "นก: คุณ|จะ|กิน|ไหว|เหรอ|คะ",
+     "Nok: \"Will you be able to eat it?\""
+    ],
+    [
+     "ลูกค้า: ไม่|ใช่|ของ|ผม|ครับ ภรรยา|ผม|ท้อง|แปด|เดือน",
+     "Customer: \"It's not for me. My wife's eight months pregnant.\""
+    ],
+    [
+     "นก: อ๋อ งั้น|เอา|ชีส|เพิ่ม|ไป|ด้วย|ค่ะ ไม่|คิด|เงิน",
+     "Nok: \"Ah! Then have some extra cheese, on the house.\""
+    ]
+   ],
+   "picks": {
+    "นก": "Nok (nickname; lit. bird)",
+    "หน้า": "in front of",
+    "ท้อง": "pregnant / belly",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-christmas-in-chiang-mai",
+   "group": "Easy",
+   "name": "Christmas in Chiang Mai",
+   "description": "A jumper, a red hat, and three pounds.",
+   "lines": [
+    [
+     "คริสต์มาส|ปี|นี้ เจมส์|อยู่|ที่|เชียงใหม่",
+     "This Christmas, James is in Chiang Mai."
+    ],
+    [
+     "แพร: วันนี้|สามสิบ|องศา ใส่|เสื้อกันหนาว|ทำไม",
+     "Prae: \"It's thirty degrees today. Why are you wearing a jumper?\""
+    ],
+    [
+     "เจมส์: ถ้า|ไม่|ใส่ มัน|ไม่|ได้|ฟีล|คริสต์มาส|ครับ",
+     "James: \"If I don't, it doesn't feel like Christmas.\""
+    ],
+    [
+     "ที่|ตลาด เจมส์|เห็น|หมวก|สีแดง|ใบ|หนึ่ง",
+     "At the market, James sees a red hat."
+    ],
+    [
+     "เจมส์: เท่าไหร่|ครับ",
+     "James: \"How much is it?\""
+    ],
+    [
+     "แม่ค้า: สาม|ปอนด์|จ้ะ ยูโร|ก็|รับ|นะ",
+     "Seller: \"Three pounds, dear. I take euros too.\""
+    ],
+    [
+     "เจมส์: จ่าย|เป็น|เงิน|บาท|ไม่|ได้|เหรอ|ครับ",
+     "James: \"Can't I pay in baht?\""
+    ],
+    [
+     "แม่ค้า: ได้|จ้ะ ป้า|แค่|อยาก|ลอง|พูด|ดู",
+     "Seller: \"Of course. I only wanted to try saying it.\""
+    ]
+   ],
+   "picks": {
+    "ป้า": "auntie (any older woman)"
+   }
+  },
+  {
+   "id": "rs-twenty-years-younger",
+   "group": "Medium",
+   "name": "Twenty Years Younger",
+   "description": "A tube of something wonderful, at the chemist's.",
+   "lines": [
+    [
+     "พนักงาน: เจล|ตัว|นี้|มี|คอลลาเจน|ค่ะ ใช้|แล้ว|หน้า|เด็ก|ลง|ยี่สิบ|ปี",
+     "Assistant: \"This gel has collagen in it. It makes your face look twenty years younger.\""
+    ],
+    [
+     "มาลี: จริง|เหรอ|จ๊ะ",
+     "Malee: \"Is that so?\""
+    ],
+    [
+     "พนักงาน: ของ|พรีเมียม|ค่ะ หนู|การันตี|เลย",
+     "Assistant: \"It's premium. I guarantee it.\""
+    ],
+    [
+     "มาลี: หนู|ใช้|ด้วย|หรือเปล่า",
+     "Malee: \"Do you use it too?\""
+    ],
+    [
+     "พนักงาน: ใช้|ค่ะ ทุก|วัน|เลย",
+     "Assistant: \"I do. Every single day.\""
+    ],
+    [
+     "มาลี: แล้ว|หนู|อายุ|เท่าไหร่",
+     "Malee: \"And how old are you?\""
+    ],
+    [
+     "พนักงาน: ห้าสิบ|ค่ะ",
+     "Assistant: \"Fifty.\""
+    ],
+    [
+     "มาลี|มอง|หน้า|เธอ|อยู่|นาน",
+     "Malee looks at her face for a long time."
+    ],
+    [
+     "มาลี: งั้น|เอา|สอง|หลอด|จ้ะ",
+     "Malee: \"Then I'll take two tubes.\""
+    ]
+   ],
+   "picks": {
+    "อยู่": "ongoing (after verb)",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-zoom-out",
+   "group": "Easy",
+   "name": "Zoom Out",
+   "description": "Who is that woman with her boyfriend?",
+   "lines": [
+    [
+     "นุ่น|นอน|ดู|ฟีด|อยู่|บน|เตียง",
+     "Noon is lying in bed looking at her feed."
+    ],
+    [
+     "นุ่น: เดี๋ยว นี่|มัน|แฟน|ฉัน|นี่",
+     "Noon: \"Wait, that's my boyfriend!\""
+    ],
+    [
+     "นุ่น|ซูม|เข้าไป|ดู เขา|ยืน|อยู่|กับ|ผู้หญิง|คน|หนึ่ง",
+     "Noon zooms in. He's standing with a woman."
+    ],
+    [
+     "นุ่น|แคป|รูป แล้ว|ส่ง|ไป|ถาม|เขา|ทันที",
+     "She takes a screenshot and sends it straight to him, asking."
+    ],
+    [
+     "แฟน: ซูม|ออก|หน่อย|ครับ",
+     "Boyfriend: \"Zoom out a bit.\""
+    ],
+    [
+     "นุ่น|คลิก|ดู|รูป|ใหญ่ บน|โต๊ะ|มี|เค้ก|วันเกิด|ของ|เธอ",
+     "Noon clicks on the full picture. On the table is a cake for her birthday."
+    ],
+    [
+     "แฟน: พี่สาว|ผม|มา|ช่วย|เลือก|เค้ก",
+     "Boyfriend: \"My sister came to help me choose the cake.\""
+    ],
+    [
+     "นุ่น: ขอโทษ|นะ ฉัน|จะ|ทำ|เป็น|ไม่|เห็น",
+     "Noon: \"I'm sorry. I'll pretend I never saw it.\""
+    ]
+   ],
+   "picks": {
+    "คน": "(classifier) people",
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-lunch-vote",
+   "group": "Medium",
+   "name": "The Lunch Vote",
+   "description": "A clever new system for deciding what to eat.",
+   "lines": [
+    [
+     "บริษัท|มี|แพลตฟอร์ม|ใหม่ เอาไว้|โหวต|ทุก|เรื่อง",
+     "The company has a new platform, for voting on everything."
+    ],
+    [
+     "หัวหน้า: วันนี้ โหวต|กัน|ว่า|จะ|กิน|อะไร มี|สาม|ช้อยส์",
+     "Boss: \"Today let's vote on what to eat. There are three choices.\""
+    ],
+    [
+     "แนน: ถาม|กัน|เลย|ไม่|ได้|เหรอ|คะ ทุกคน|ก็|นั่ง|อยู่|ตรงนี้",
+     "Nan: \"Can't we just ask? We're all sitting here.\""
+    ],
+    [
+     "หัวหน้า: ไม่|ได้ ต้อง|ลอง|ระบบ",
+     "Boss: \"No, we have to try out the system.\""
+    ],
+    [
+     "ทุกคน|กด|โหวต|พร้อม|กัน แล้ว|ระบบ|ก็|ล่ม",
+     "Everybody votes at once, and the system crashes."
+    ],
+    [
+     "แนน: ออฟไลน์|แล้ว|ค่ะ|หัวหน้า",
+     "Nan: \"It's offline, boss.\""
+    ],
+    [
+     "หัวหน้า: งั้น ใคร|จะ|กิน|ส้มตำ ยก|มือ",
+     "Boss: \"Right then. Who wants papaya salad? Hands up.\""
+    ],
+    [
+     "สิบ|วินาที|ต่อมา ทุกคน|ก็|เดิน|ออก|ไป|กิน|ส้มตำ",
+     "Ten seconds later, everyone is on the way out to eat papaya salad."
+    ]
+   ],
+   "picks": {
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-the-one-in-the-centre",
+   "group": "Easy",
+   "name": "The One in the Centre",
+   "description": "One of them is a fan. The other says she isn't.",
+   "lines": [
+    [
+     "แพร|กับ|มิ้นท์|ไป|ดู|คอนเสิร์ต|ใน|โดม|ใหญ่",
+     "Prae and Mint go to a concert in a big dome."
+    ],
+    [
+     "มิ้นท์: วง|นี้|ฮอต|มาก บัตร|หมด|ใน|ห้า|นาที",
+     "Mint: \"This band's so hot. The tickets went in five minutes.\""
+    ],
+    [
+     "แพร: คน|ที่|เป็น|เซ็นเตอร์ ชื่อ|อะไร|นะ",
+     "Prae: \"The one in the centre, what's his name?\""
+    ],
+    [
+     "มิ้นท์: ไม่|รู้จัก|เขา|เลย|เหรอ แล้ว|มา|ทำไม",
+     "Mint: \"You don't know them at all? Then why did you come?\""
+    ],
+    [
+     "แพร: ฉัน|ชอบ|พาร์ต|เต้น",
+     "Prae: \"I like the dancing part.\""
+    ],
+    [
+     "ไฮไลต์|คือ|เพลง|สุดท้าย เวที|สเกล|ใหญ่|มาก",
+     "The highlight is the last song, on a stage of enormous scale."
+    ],
+    [
+     "นักร้อง|ชี้|มา|ที่|แพร แพร|กรี๊ด|ดัง|กว่า|ใคร",
+     "The singer points at Prae, and she screams louder than anyone."
+    ],
+    [
+     "มิ้นท์: ไหน|บอก|ว่า|ไม่|รู้จัก",
+     "Mint: \"I thought you didn't know him.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "เลย": "at all / totally / so (then)",
+    "กรี๊ด": "to scream (as a fan)"
+   }
+  },
+  {
+   "id": "rs-all-one-size",
+   "group": "Medium",
+   "name": "All One Size",
+   "description": "Two partners, five hundred shirts.",
+   "lines": [
+    [
+     "เจมส์|กับ|ก้อง|เป็น|พาร์ตเนอร์|กัน ขาย|เสื้อ",
+     "James and Kong are partners. They sell shirts."
+    ],
+    [
+     "ก้อง: สเต็ป|แรก เรา|ต้อง|ทำ|รีเสิร์ช|ก่อน",
+     "Kong: \"Step one: we need to do some research.\""
+    ],
+    [
+     "เจมส์: ทำ|แล้ว|ครับ ผม|ถาม|แม่ แม่|บอก|ว่า|สวย",
+     "James: \"Done. I asked my mum. She says they're lovely.\""
+    ],
+    [
+     "ก้อง: ใน|สต็อก|มี|กี่|ตัว",
+     "Kong: \"How many are in stock?\""
+    ],
+    [
+     "เจมส์: ห้า|ร้อย|ตัว|ครับ ไซส์|เดียวกัน|หมด",
+     "James: \"Five hundred. All the same size.\""
+    ],
+    [
+     "ก้อง: ไซส์|อะไร",
+     "Kong: \"What size?\""
+    ],
+    [
+     "เจมส์: ไซส์|แม่|ผม|ครับ",
+     "James: \"My mum's size.\""
+    ],
+    [
+     "ก้อง|เงียบ|ไป|นาน",
+     "Kong says nothing for a long time."
+    ],
+    [
+     "ก้อง: เฟส|สอง เรา|ต้อง|หา|แม่|อีก|ห้า|ร้อย|คน",
+     "Kong: \"Phase two: we find another five hundred mums.\""
+    ]
+   ],
+   "picks": {
+    "ตัว": "(classifier) animals, clothing, furniture",
+    "คน": "(classifier) people"
+   }
+  },
+  {
+   "id": "rs-the-model-volcano",
+   "group": "Easy",
+   "name": "The Model Volcano",
+   "description": "Whose homework is it?",
+   "lines": [
+    [
+     "โรงเรียน|อินเตอร์|ส่ง|เมล|มา",
+     "The international school has sent an email."
+    ],
+    [
+     "แม่: ลิสต์|ของ|ที่|ต้อง|ซื้อ|ยาว|มาก|เลย",
+     "Mum: \"The list of things to buy is really long.\""
+    ],
+    [
+     "พ่อ: มี|โมเดล|ภูเขาไฟ|ด้วย ต้อง|ทำ|เอง|เหรอ",
+     "Dad: \"There's a model volcano too. Do we have to make it ourselves?\""
+    ],
+    [
+     "ลูกสาว: ครู|บอก|ว่า พ่อแม่|ซัพพอร์ต|ได้ แต่|หนู|ต้อง|ทำ|เอง|ค่ะ",
+     "Daughter: \"The teacher says parents can support us, but I have to make it.\""
+    ],
+    [
+     "คืน|นั้น พ่อ|แอบ|ทำ|โมเดล|จนถึง|ตีสอง",
+     "That night, Dad secretly works on a model until two in the morning."
+    ],
+    [
+     "พอ|เช้า ลูกสาว|ก็|ทำ|ของ|ตัวเอง|เสร็จ|แล้ว",
+     "By morning, his daughter has finished her own."
+    ],
+    [
+     "พ่อ: แล้ว|อัน|ของ|พ่อ|ล่ะ",
+     "Dad: \"What about mine?\""
+    ],
+    [
+     "ลูกสาว: พ่อ|ก็|เอา|ไป|ส่ง|ครู|ของ|พ่อ|สิ|คะ",
+     "Daughter: \"You can hand it in to your own teacher.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-turn-the-radio-off",
+   "group": "Medium",
+   "name": "Turn the Radio Off",
+   "description": "A late programme, for grown-ups only.",
+   "lines": [
+    [
+     "พิธีกร: รายการ|นี้|สำหรับ|ผู้ใหญ่|นะ|คะ ถาม|หมอ|ได้|ทุก|เรื่อง",
+     "Host: \"This programme is for adults. You can ask the doctor anything.\""
+    ],
+    [
+     "คนฟัง: ผม|กับ|เมีย|อายุ|เจ็ดสิบ|แล้ว เรื่อง|เซ็กส์|ยัง|โอเค|ไหม|ครับ",
+     "Listener: \"My wife and I are seventy. Is sex still all right?\""
+    ],
+    [
+     "หมอ: ถ้า|หัวใจ|แข็งแรง ก็|ไม่|มี|ปัญหา|ครับ",
+     "Doctor: \"If your hearts are strong, there's no problem.\""
+    ],
+    [
+     "คนฟัง: ขอบคุณ|ครับ เมีย|ผม|ก็|นั่ง|ฟัง|อยู่|ข้าง_ๆ",
+     "Listener: \"Thank you. My wife's sitting next to me, listening.\""
+    ],
+    [
+     "หมอ: แล้ว|ภรรยา|ว่า|ยังไง|บ้าง|ครับ",
+     "Doctor: \"And what does she say?\""
+    ],
+    [
+     "คนฟัง: เขา|บอก|ว่า ปิด|วิทยุ|ได้|แล้ว",
+     "Listener: \"She says I can turn the radio off now.\""
+    ]
+   ],
+   "picks": {
+    "อยู่": "ongoing (after verb)"
+   }
+  },
+  {
+   "id": "rs-do-you-get-it",
+   "group": "Easy",
+   "name": "Do You Get It?",
+   "description": "Grandpa learns to talk like the young.",
+   "lines": [
+    [
+     "หลาน|สอน|ปู่|พูด|แบบ|วัยรุ่น",
+     "His granddaughter is teaching Grandpa to talk like a teenager."
+    ],
+    [
+     "หลาน: ถ้า|เข้าใจ ให้|พูด|ว่า|เก็ต|ค่ะ|ปู่",
+     "Granddaughter: \"If you understand, say 'get', Grandpa.\""
+    ],
+    [
+     "ปู่: เก็ต",
+     "Grandpa: \"Get.\""
+    ],
+    [
+     "หลาน: ถ้า|อะไร|มัน|เกินไป ให้|พูด|ว่า|เวอร์",
+     "Granddaughter: \"If something's too much, say 'over'.\""
+    ],
+    [
+     "ปู่: เก็ต",
+     "Grandpa: \"Get.\""
+    ],
+    [
+     "ย่า|เดิน|เข้า|มา|ใน|ชุด|ใหม่",
+     "Grandma walks in, wearing a new dress."
+    ],
+    [
+     "ย่า: สวย|ไหม",
+     "Grandma: \"Do I look nice?\""
+    ],
+    [
+     "ปู่: เวอร์",
+     "Grandpa: \"Over the top.\""
+    ],
+    [
+     "ย่า|หยุด|ยิ้ม|ทันที",
+     "Grandma stops smiling at once."
+    ],
+    [
+     "ปู่: สวย|เวอร์ ปู่|ยัง|พูด|ไม่|จบ",
+     "Grandpa: \"Over-the-top beautiful. I hadn't finished.\""
+    ]
+   ],
+   "picks": {
+    "ชุด": "outfit / dress / set"
+   }
+  },
+  {
+   "id": "rs-flat-as-a-plate",
+   "group": "Easy",
+   "name": "Flat as a Plate",
+   "description": "A first cake, made from a clip.",
+   "lines": [
+    [
+     "แป้ง|ทำ|เค้ก|ตาม|คลิป|เป็น|ครั้งแรก",
+     "Paeng is making her first cake, from a clip."
+    ],
+    [
+     "แป้ง: ใส่|น้ำมัน|ปาล์ม|ใช่|ไหม",
+     "Paeng: \"You put in palm oil, right?\""
+    ],
+    [
+     "ตั้ม: เนย ไม่|ใช่|น้ำมัน|ปาล์ม",
+     "Tum: \"Butter, not palm oil.\""
+    ],
+    [
+     "แป้ง: ใส่|ไป|แล้ว",
+     "Paeng: \"It's in already.\""
+    ],
+    [
+     "เค้ก|ออก|มา|แบน|เหมือน|จาน",
+     "The cake comes out as flat as a plate."
+    ],
+    [
+     "แป้ง: เฟล|มาก|เลย",
+     "Paeng: \"What a fail.\""
+    ],
+    [
+     "ตั้ม|เอา|ผลไม้|วาง|ข้างบน แล้ว|ถ่ายรูป",
+     "Tum puts some fruit on top, and takes a photo."
+    ],
+    [
+     "ตั้ม: ไม่|เฟล|แล้ว นี่|คือ|พิซซ่า|ผลไม้",
+     "Tum: \"It's not a fail now. It's a fruit pizza.\""
+    ]
+   ]
+  },
+  {
+   "id": "rs-diet-mode",
+   "group": "Medium",
+   "name": "Diet Mode",
+   "description": "A house that is cleverer than the people in it.",
+   "lines": [
+    [
+     "บ้าน|ใหม่|ของ|เฟิร์น|มี|เซ็นเซอร์|ทุก|ห้อง",
+     "Fern's new house has sensors in every room."
+    ],
+    [
+     "ใน|ครัว|มี|เซ็นเซอร์|ก๊าซ ใน|ตู้เย็น|ก็|มี|ชิป",
+     "There's a gas sensor in the kitchen, and even a chip in the fridge."
+    ],
+    [
+     "ตู้เย็น: วันนี้|คุณ|กิน|เค้ก|สาม|ชิ้น|แล้ว|ค่ะ",
+     "Fridge: \"You've eaten three slices of cake today.\""
+    ],
+    [
+     "เฟิร์น: ปิด|โหมด|นี้|ยังไง",
+     "Fern: \"How do I turn this mode off?\""
+    ],
+    [
+     "สามี: ไม่|รู้ มี|แต่|โหมด|ลดน้ำหนัก",
+     "Husband: \"I don't know. There's only a diet mode.\""
+    ],
+    [
+     "ตู้เย็น: ล็อก|ประตู|แล้ว|ค่ะ",
+     "Fridge: \"The door is now locked.\""
+    ],
+    [
+     "เฟิร์น: แล้ว|โหมด|หิว|มี|ไหม",
+     "Fern: \"Is there a hungry mode?\""
+    ],
+    [
+     "สามี|ดึง|ปลั๊ก|ออก",
+     "Her husband pulls out the plug."
+    ]
+   ],
+   "picks": {
+    "แต่": "nothing but, only"
+   }
+  },
+  {
+   "id": "rs-a-very-big-cat",
+   "group": "Medium",
+   "name": "A Very Big Cat",
+   "description": "The board wants something new.",
+   "lines": [
+    [
+     "พลอย|ทำงาน|ที่|บริษัท|มีเดีย",
+     "Ploy works at a media company."
+    ],
+    [
+     "หัวหน้า: บอร์ด|อยาก|ได้|ไอเดีย|ใหม่ สื่อ|อื่น|ทำ|อะไร|กัน|บ้าง เสิร์ช|ดู|หรือยัง",
+     "Boss: \"The board wants a new idea. What are the rest of the media doing? Have you searched?\""
+    ],
+    [
+     "พลอย: เสิร์ช|แล้ว|ค่ะ ทุก|บริษัท|ทำ|คลิป|แมว",
+     "Ploy: \"I have. Every company's making cat videos.\""
+    ],
+    [
+     "หัวหน้า: งั้น|เรา|ต้อง|อัป|ให้|เหนือกว่า เอา|แมว|ตัว|ใหญ่|กว่า",
+     "Boss: \"Then we have to go one better. Get a bigger cat.\""
+    ],
+    [
+     "พลอย: ใหญ่|แค่ไหน|คะ",
+     "Ploy: \"How big?\""
+    ],
+    [
+     "หัวหน้า: ซูเปอร์|ใหญ่",
+     "Boss: \"Super big.\""
+    ],
+    [
+     "วัน|ต่อมา พลอย|อัป|คลิป|เสือ|นอนหลับ|ที่|สวนสัตว์",
+     "The next day, Ploy uploads a clip of a tiger asleep at the zoo."
+    ],
+    [
+     "หัวหน้า: นี่แหละ แมว|ที่|บอร์ด|อยาก|ได้",
+     "Boss: \"That's it. That's the cat the board wanted.\""
+    ]
+   ],
+   "picks": {
+    "ที่": "that / which / at / place"
+   }
+  },
+  {
+   "id": "rs-where-are-my-glasses",
+   "group": "Easy",
+   "name": "Where Are My Glasses?",
+   "description": "He's looked everywhere but one place.",
+   "lines": [
+    [
+     "ลุง: เอ แว่น|อยู่|ไหน|หว่า",
+     "Uncle: \"Hmm. Now where are my glasses?\""
+    ],
+    [
+     "ป้า: บน|โต๊ะ|มี|ไหม",
+     "Auntie: \"Are they on the table?\""
+    ],
+    [
+     "ลุง: ไม่|มี",
+     "Uncle: \"No.\""
+    ],
+    [
+     "ป้า: ใน|รถ|ล่ะ",
+     "Auntie: \"What about in the car?\""
+    ],
+    [
+     "ลุง: อือ เดี๋ยว|ไป|ดู",
+     "Uncle: \"Mm. I'll go and look.\""
+    ],
+    [
+     "ครึ่ง|ชั่วโมง|ผ่าน|ไป ลุง|ก็|ยัง|หา|อยู่",
+     "Half an hour goes by, and Uncle is still looking."
+    ],
+    [
+     "ป้า: โหย อยู่|บน|หัว|ลุง|นะจ๊ะ",
+     "Auntie: \"Good grief. They're on your head, dear.\""
+    ],
+    [
+     "ลุง: เออ จริง|ด้วย",
+     "Uncle: \"Oh yeah. So they are.\""
+    ],
+    [
+     "ป้า: เอ้อ แล้ว|แว่น|ป้า|ล่ะ เห็น|ไหม",
+     "Auntie: \"Oh, by the way, what about mine? Have you seen them?\""
+    ]
+   ],
+   "picks": {
+    "ลุง": "uncle (any older man)",
+    "ป้า": "auntie (any older woman)",
+    "ด้วย": "too / also / with / please"
+   }
+  },
+  {
+   "id": "rs-a-job-for-a-scientist",
+   "group": "Easy",
+   "name": "A Job for a Scientist",
+   "description": "The lecturer needs somebody who has studied science.",
+   "lines": [
+    [
+     "อาจารย์: ใคร|เรียน|วิทย์|มา|บ้าง",
+     "Lecturer: \"Who here did science?\""
+    ],
+    [
+     "เต้ย: ผม|ครับ|จารย์",
+     "Toei: \"I did, sir.\""
+    ],
+    [
+     "อาจารย์: ดี งั้น|ช่วย|ยก|กล่อง|นี้|หน่อย",
+     "Lecturer: \"Good. Then help me lift this box.\""
+    ],
+    [
+     "เต้ย: ครับผม",
+     "Toei: \"Yes, sir!\""
+    ],
+    [
+     "เต้ย: อื้อหือ หนัก|มาก|เลย|จารย์",
+     "Toei: \"Whoa, that's really heavy, sir.\""
+    ],
+    [
+     "อาจารย์: เอา|ไป|ไว้|ชั้น|ห้า|นะ ลิฟต์|เสีย",
+     "Lecturer: \"Take it up to the fifth floor. The lift's broken.\""
+    ],
+    [
+     "เต้ย: แล้ว|มัน|เกี่ยว|กับ|วิทย์|ตรงไหน|ครับ",
+     "Toei: \"What's this got to do with science?\""
+    ],
+    [
+     "อาจารย์: แรงโน้มถ่วง|ไง",
+     "Lecturer: \"Gravity, of course.\""
+    ]
+   ]
+  }
+ ]
+}

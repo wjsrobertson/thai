@@ -14624,3 +14624,7 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
 - **Batch 2,** 147 cards, 25 stories: Core Verbs: Happening, Finding & Joining In; Comforting, Clinging & Making Up; Core Linking: Should, Tend To &
   Seem To; Core Words: Everyone, Someone & Others; Front, Inside & Around; Useful, Fair & Well Known; and โรงอาหาร, which a story needed.
   คงที่ and คงอยู่ aren't given as คง + …: คง's card is "probably", and theirs is the old "remain". Source: `…-spoken-core-2.json`.
+- **Batch 3,** 102 cards, 23 stories: a new group in Spoken Thai, English in Thai (Online & Media; Work & Deals; Hot, Fair & Fail; Sizes, Sauces &
+  Things), and เออ, อือ, โหย, หว่า, จารย์ and others in the interjections, particles and contractions. A loanword goes in under its dictionary
+  spelling (ไลก์, อัป, เวอร์ชัน), with the common one in its note. How they're said often isn't how they're spelt, so 23 syllables went into
+  `tools/tone_exceptions.txt`. Source: `…-spoken-core-3.json`.
