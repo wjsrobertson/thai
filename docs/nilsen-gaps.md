@@ -1417,4 +1417,4 @@ Any of these could be rescued: ห้วง (a span, a depth), มิด (comple
 - **เจ้าคุณ, หม่อม, พระองค์เจ้า**: the titles' exact ranks and who may hold them are finer than a short meaning shows.
 - **ภาพพจน์**: widely used for a public image, though careful writers keep it for a figure of speech.
 - **บัญญัติ, ปิโตรเลียม**: said with a tone the spelling doesn't give (ban-yàt, lîam), so each would need a line in tools/tone_exceptions.txt.
-- The meanings are by Claude, from its own knowledge, and were compared with the list's glosses for clashes. No dictionary was used and no native speaker has read them.
+- The meanings are by Claude, from its own knowledge, and were compared with the list's glosses for clashes. No dictionary was used.

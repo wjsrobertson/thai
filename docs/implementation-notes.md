@@ -6830,7 +6830,7 @@ of its top 5,000, the Textbook Corpus much the same, the subtitle list 64.1% of 
   spelling.mjs --write, gen_audio.py (953 new, 0 failed). Script: scratchpad `big/build_cards.py`.
 - **Checked** in headless Chromium at 390 × 664 (scratch `gaps_probe.py`): all 19 List pages, no
   sideways scroll, the picker's search ("forehead", "scissors", "capital city", "duu muean waa"); no
-  script errors. Thai by me, against docs/thai-writing.md; no native speaker has read it, and nobody
+  script errors. Thai by me, against docs/thai-writing.md; nobody
   has listened to the recordings.
 
 ## 85 stories for the 379 cards (2026-11-08)
@@ -6872,8 +6872,8 @@ under 5 are the same 7 older ones. No new cards: words a draft needed that had n
   lines, 0 failed). Source: scratchpad `big/s*.txt`.
 - **Checked** in headless Chromium at 390 × 664 (scratch `gaps_stories_probe.py`): for each of the 19
   topics, Reading lists 5 or more stories and one new story opens; no sideways scroll, no script
-  errors. All 672 lines are mine, read against docs/thai-writing.md; no native speaker has read them,
-  and nobody has listened to the recordings.
+  errors. All 672 lines are mine, read against docs/thai-writing.md;
+  nobody has listened to the recordings.
 
 ## Search by sound (2026-10-27)
 
@@ -10884,6 +10884,9 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
   Phrases | Stories, with one tap target a row and one style of arrow, was suggested: "sounds wrong and forced, leave it"). Don't suggest it again.
 - **No second voice** (the user, 2026-12-17: "we won't add a second voice - too much space"). data/audio was 498 MB
   then, and GitHub Pages' limit is 1 GB. Don't suggest it again.
+- **The Thai has been reviewed** (the user, 2026-12-24: "A thai speaker has seen the app and has reviewwed as much as I care to have
+  reviewed"). Don't raise native review as a gap or suggest more of it, and don't write "no native speaker has read it" in these
+  notes: the lines that said so were taken out that day. New Thai is still checked against docs/thai-writing.md.
 - **Story audio keeps growing.** Every story sentence is its own recording, on top of each card's,
   so each new story adds about six. data/audio was 273 MB on 2026-10-08 and 412 MB (about 32K
   files) on 2026-10-18. The user (2026-10-08): "we need to do something about the story samples.
@@ -13074,7 +13077,7 @@ cover; ไม่มีทาง was a card only as "no way!" (Film Talk), and no
 - **The story:** No Way He'll Win (`rs-no-way-hell-win`, Easy; tools/specs/stories-2026-12-17-no-way.json). A line after a speaker's name
   ("พ่อ: …") can't be a Grammar example (`grammarExample`, by design), so both the pattern's lines are the narrator's own.
 - Left out on purpose: ไม่มีทางไป, which also means "nowhere to go".
-- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Thai by me, against docs/thai-writing.md; the recordings haven't been listened to.
 - Headless (grammar_noway_probe.py, 390 × 664): the section, the card, the three Quiz kinds; nothing cut off, no script errors.
 
 ## Grammar → I, you and they: Who's talking? (2026-12-17)
@@ -13099,7 +13102,7 @@ them wasn't practised, and มัน about a person had no phrase. Their yes was
   50 px at 844, 162 at 664), as Grammar's other questions do.
 - Headless (grammar_talk_probe.py, its own server on 8790): every situation answered wrong then right at 390 × 664, 763, 844 and 1280 × 800,
   and the largest text at 664 (Dark and E-ink) and 844; the fallback, the section's quiz, Swearing hidden; no script errors. Not on an iPhone. The Thai and the
-  judgements are mine: no native speaker has read them, and the new recordings haven't been listened to.
+  judgements are mine; the new recordings haven't been listened to.
 
 ## Whose fault it is: six phrases and a story (2026-12-17)
 
@@ -13110,7 +13113,7 @@ The user asked how to say "don't blame me" and whether it was in the app. โท
   เขาผิดเอง. That topic, as they're what you say back to someone, beside ช่วยไม่ได้; Feelings & Compliments is kind words.
 - **The story:** Whose Fault Is It? (`rs-whose-fault`, Easy; tools/specs/stories-2026-12-17-blame.json): a couple locked out, with the first
   four. The two about เขา aren't in it: nobody else is there to blame.
-- Thai by me, against docs/thai-writing.md. A web search found no examples of the exact phrases either way; no native speaker has read them, and
+- Thai by me, against docs/thai-writing.md. A web search found no examples of the exact phrases either way;
   the recordings haven't been listened to.
 - Headless (blame_probe.py, 390 × 664): the topic's rows, a phrase's dialog, the story and a word in it; no script errors.
 
@@ -13134,7 +13137,7 @@ missing, add them too". คู่ชก had no card, so three stories wrote it �
 - Left out on purpose: จับ|ผิด in Confess or Deny? ("arrest the wrong …", not จับผิด, to find fault) and ได้แต่ (in The Hospital Bill it's
   ได้ + แต่, "can, but").
 - Grammar's own copy of the Young Boxer line (grammar.js) still writes คู่|ชก; its check passes.
-- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Thai by me, against docs/thai-writing.md; the recordings haven't been listened to.
 - Headless (khuuchok_probe.py, 390 × 664): four stories opened and the word tapped, its own meaning shown, no script errors.
 
 ## 28 more words: รับสาย, ระหว่างทาง, แชมป์โลก … (2026-12-17)
@@ -13150,7 +13153,7 @@ The ones "คู่ชก, and other words stories wrote in pieces" left out at 
   (tools/specs/stories-2026-12-17-sparring.json).
 - พยัก, ลัด and ขวัญ are in no story on their own now: theirs use พยักหน้า, ทางลัด and ขวัญเสีย.
 - Joined by a script on decks.json, not `stories.py export` and `add`, which break two-part idioms.
-- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Thai by me, against docs/thai-writing.md; the recordings haven't been listened to.
 - Headless (words28_probe.py, 390 × 664): three stories opened and the word tapped (นับสิบ, รับสาย, กลางทาง), its own meaning shown, no script errors.
 
 ## Recent slang: 21 words and two stories (2026-12-17)
@@ -13168,7 +13171,7 @@ The user: "look for recent Thai slang on the web", then "yes, add the slang word
   they use 15; ทำถึง, ตัวตึง, แบบตะโกน, เทสดี, ฮีลใจ and ไอ้ต้าว are in no story yet, rather than crammed in. No older story writes one of the 21 in pieces.
 - **Left out:** one-off memes (วอดส์, a mangled "what", viral in August 2026; รวยไม่ไหวแล้วโว้ย, an election line; แน่นะวิ, ลาบูต๊อง); Southern Whale's "100 words", marketing
   copy that's mostly plain English, with Thai no other list has (สวัสบื่อ, อิงเลิด, มินซู); and the rest of Naewna's list, which has no examples to check against.
-- Thai by me, against docs/thai-writing.md; no native speaker has read it. The recordings haven't been listened to; their lengths are plausible (อิหยังวะ 430 ms,
+- Thai by me, against docs/thai-writing.md. The recordings haven't been listened to; their lengths are plausible (อิหยังวะ 430 ms,
   สู่ขิต 385, คุณพรี่ 496).
 - Headless (slang_probe.py, 390 × 664, its own server): the topic's list, three words' dialogs, both stories and a word in each; no script errors.
 
@@ -13199,7 +13202,7 @@ The user: "are there any more open source wordlists, like subtitles that we can 
 - **The voice:** every casual form's clip has a plausible length (0.26–0.64 s of voice). By its pitch, อะไรเงี้ย ends lower than เงี้ย
   alone, and เป๊ะ dips where โต๊ะ doesn't; respelling อะไรเงี้ย changed nothing, so both are as the voice says them.
 - เวิร์ค and คอร์ส are in tools/tone_exceptions.txt: high, where the rules give falling (the voice says both level or rising).
-- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Thai by me, against docs/thai-writing.md; the recordings haven't been listened to.
 - Headless (realtalk_probe.py, its own server, 390 × 664): both topics' lists, a word's dialog in each, the five stories each opened and a new
   word tapped, three joined stories (Moving In, The Winter Coat, Long Distance) the same; no script errors, nothing wider than the screen.
 
@@ -13231,7 +13234,7 @@ Will we be revising our top 100, 500, 5000 lists, or do they stay the same?"
     they've no rank. ตัน and บาร์ are name syllables (วอชิงตัน, บาร์บาร่า); โบ (Bo) and ซับ (the subtitles' credits) are in `NOT_THE_WORD`.
   - Vocabulary keeps answers by the word, so what's been answered stays answered; a band's count can change, as its words do.
 - **Recordings:** 1,389 new mp3s, 19.8 MB, all in the manifest.
-- Thai by me, against docs/thai-writing.md; no native speaker has read it, and the recordings haven't been listened to.
+- Thai by me, against docs/thai-writing.md; the recordings haven't been listened to.
 - Headless (everyday_probe.py, 390 × 664, its own server): the 14 new topics' lists and a word's dialog in each; nine of the stories and a joined one (The Used Car), with a word in each; Vocabulary's Most used, with
   500 words already answered, all kept. No script errors, nothing wider than the screen.
 
