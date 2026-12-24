@@ -34,7 +34,9 @@ with `.nojekyll`). Every push to `master` deploys within a minute or two. The gi
 index.html            all markup
 styles.css            all styles
 mobile.css            phone overrides (see Phone layout)
-app.js                all JS (ES module); imports spell.js
+app.js                starts the app (ES module)
+app/                  the app's modules, one a page or part; each says at its top what it is (see app.js in modules)
+decks.js              puts topics' cards into the stories as decks.json loads
 spell.js              spelling a Thai word aloud: school method and letter names (see Spelling)
 tones.js              each syllable's tone and the rule that gives it (see Tones)
 typing.js             Cards' Type: the Thai keyboard's layout and the typed-answer checker (see Cards: Type)
@@ -49,6 +51,7 @@ tools/audit_decks.py  content audit of decks.json; exits 1 on errors (dev-time o
 tools/spelling.mjs    spelling coverage report; writes data/spelling-parts.json (dev-time only)
 tools/stories.py      Reading stories: check, sync, add, export, coverage (see Story tools)
 tools/decks_io.py     reads and writes decks.json in its own layout (for the Python tools)
+tools/modules_check.mjs the app's modules fit together: run it after moving code or adding a module
 tools/tones_check.mjs the audit's tone check; tools/tone_exceptions.txt lists the known exceptions
 tools/word_timings.py when each word of every story sentence is said (data/audio/timings.json)
 docs/                 these notes
@@ -14467,3 +14470,26 @@ is on some topic's card already (`stories.py check` fails on one that isn't), so
   or not at all, and an install does too now (next section).
 - Checked: every topic and every story card the same as the old file's, but for those notes; `dump(load())` gives the
   file back byte for byte; every golden backup loads; no recording needed.
+
+## app.js in modules (2026-12-24)
+
+The user, of app.js's 23,900 lines and there being no tests: "These both sound like fixing."
+
+- **52 files in place of one.** `app.js` only starts the app; the rest is in `app/`, a module a page or part, the largest
+  about 1,000 lines. Plain ES modules, so still no build step. The code only moved: each of its 1,603 top-level statements
+  is the same text as before, with its comments.
+- **"app.js" in older notes and comments** means the function's module now: search `app/` for the name.
+- **A module can't assign another's variable,** so the few that did now call a function of the owner's (`setHeldY`,
+  `foldTryNext`, `useDecks`, `startQuiet`).
+- **They import each other in circles,** which is fine for anything used after loading. `app/state.js` (the page's elements,
+  the defaults, the state) imports none of them, so its values are safe to use while loading. Any other isn't.
+- **A new module** goes in three places: `app/`, sw.js's SHELL, and index.html's `modulepreload` list, which has them all
+  fetched together. `node tools/modules_check.mjs` fails on any left out, a name neither declared nor imported, an import unused
+  or missing, an assignment to another's variable, or a value needed before its module has run.
+- **Installing waits for a whole version.** The version check already stored one whole or not at all, but a new sw.js stored
+  whatever the CDN gave it: with one old file among the new, the app could fail to start till its next look. It looks again
+  for up to about a minute and a half now (`fill`), the old version working meanwhile.
+- **Probes** still call the app's functions with `__eval`: tools/debug_serve.py finds each name in its module.
+- Checked: all 27 probes as before the split; the live version (1.0.828) updating to this one with its progress, with three files
+  lagging; opened offline; loaded in the same time (decks in 107–140 ms, 356–408 ms at a quarter of the speed). Not yet
+  tried on the iPhone.

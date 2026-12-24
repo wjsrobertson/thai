@@ -1733,6 +1733,73 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="audio-store.js"></script> <!-- self.ClipStore, saved audio clips (also used by sw.js) -->
+  <!-- app.js's modules, asked for together rather than each once the one that imports it has been read
+       (2026-12-24; tools/modules_check.mjs keeps the list whole). -->
+  <link rel="modulepreload" href="backup.js" />
+  <link rel="modulepreload" href="date.js" />
+  <link rel="modulepreload" href="decks.js" />
+  <link rel="modulepreload" href="grammar.js" />
+  <link rel="modulepreload" href="nostr.js" />
+  <link rel="modulepreload" href="numbers.js" />
+  <link rel="modulepreload" href="speak.js" />
+  <link rel="modulepreload" href="spell.js" />
+  <link rel="modulepreload" href="sync.js" />
+  <link rel="modulepreload" href="time.js" />
+  <link rel="modulepreload" href="tones.js" />
+  <link rel="modulepreload" href="typing.js" />
+  <link rel="modulepreload" href="version.js" />
+  <link rel="modulepreload" href="vendor/secp256k1.mjs" />
+  <link rel="modulepreload" href="app/alphabet-learn.js" />
+  <link rel="modulepreload" href="app/alphabet-quiz.js" />
+  <link rel="modulepreload" href="app/alphabet.js" />
+  <link rel="modulepreload" href="app/audio.js" />
+  <link rel="modulepreload" href="app/backup-page.js" />
+  <link rel="modulepreload" href="app/cards.js" />
+  <link rel="modulepreload" href="app/classifiers.js" />
+  <link rel="modulepreload" href="app/data.js" />
+  <link rel="modulepreload" href="app/date-page.js" />
+  <link rel="modulepreload" href="app/day-log.js" />
+  <link rel="modulepreload" href="app/dictionary.js" />
+  <link rel="modulepreload" href="app/events.js" />
+  <link rel="modulepreload" href="app/grammar-page.js" />
+  <link rel="modulepreload" href="app/known.js" />
+  <link rel="modulepreload" href="app/lessons.js" />
+  <link rel="modulepreload" href="app/letter-dialogs.js" />
+  <link rel="modulepreload" href="app/lists.js" />
+  <link rel="modulepreload" href="app/nav.js" />
+  <link rel="modulepreload" href="app/numbers-page.js" />
+  <link rel="modulepreload" href="app/offline.js" />
+  <link rel="modulepreload" href="app/one-by-one.js" />
+  <link rel="modulepreload" href="app/picker.js" />
+  <link rel="modulepreload" href="app/progress.js" />
+  <link rel="modulepreload" href="app/recall.js" />
+  <link rel="modulepreload" href="app/review.js" />
+  <link rel="modulepreload" href="app/scopes.js" />
+  <link rel="modulepreload" href="app/search.js" />
+  <link rel="modulepreload" href="app/settings.js" />
+  <link rel="modulepreload" href="app/setup.js" />
+  <link rel="modulepreload" href="app/speaking.js" />
+  <link rel="modulepreload" href="app/state.js" />
+  <link rel="modulepreload" href="app/store.js" />
+  <link rel="modulepreload" href="app/stories.js" />
+  <link rel="modulepreload" href="app/story-lists.js" />
+  <link rel="modulepreload" href="app/story-practice.js" />
+  <link rel="modulepreload" href="app/study-learn.js" />
+  <link rel="modulepreload" href="app/sync-page.js" />
+  <link rel="modulepreload" href="app/time-page.js" />
+  <link rel="modulepreload" href="app/tone-view.js" />
+  <link rel="modulepreload" href="app/tones-learn.js" />
+  <link rel="modulepreload" href="app/tones-page.js" />
+  <link rel="modulepreload" href="app/try-next.js" />
+  <link rel="modulepreload" href="app/type-mode.js" />
+  <link rel="modulepreload" href="app/typing-page.js" />
+  <link rel="modulepreload" href="app/ui.js" />
+  <link rel="modulepreload" href="app/vocab-lists.js" />
+  <link rel="modulepreload" href="app/vocab-stories.js" />
+  <link rel="modulepreload" href="app/vocab.js" />
+  <link rel="modulepreload" href="app/word-dialog.js" />
+  <link rel="modulepreload" href="app/wordlist.js" />
+  <link rel="modulepreload" href="app/write.js" />
   <script src="app.js" type="module"></script>
 </body>
 </html>

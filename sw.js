@@ -26,6 +26,17 @@ const NETWORK_TIMEOUT_MS = 4000;
 // Paths relative to the service worker's scope ('' is the app's root URL).
 const SHELL = [
   '', 'index.html', 'app.js', 'backup.js', 'sync.js', 'nostr.js', 'version.js', 'decks.js', 'spell.js', 'tones.js', 'typing.js', 'time.js', 'numbers.js', 'date.js', 'grammar.js', 'speak.js', 'styles.css', 'mobile.css', 'app.webmanifest',
+  // The app's modules (2026-12-24; tools/modules_check.mjs fails on one that's missing here).
+  'app/alphabet-learn.js', 'app/alphabet-quiz.js', 'app/alphabet.js', 'app/audio.js', 'app/backup-page.js',
+  'app/cards.js', 'app/classifiers.js', 'app/data.js', 'app/date-page.js', 'app/day-log.js', 'app/dictionary.js',
+  'app/events.js', 'app/grammar-page.js', 'app/known.js', 'app/lessons.js', 'app/letter-dialogs.js', 'app/lists.js',
+  'app/nav.js', 'app/numbers-page.js', 'app/offline.js', 'app/one-by-one.js', 'app/picker.js', 'app/progress.js',
+  'app/recall.js', 'app/review.js', 'app/scopes.js', 'app/search.js', 'app/settings.js', 'app/setup.js',
+  'app/speaking.js', 'app/state.js', 'app/store.js', 'app/stories.js', 'app/story-lists.js', 'app/story-practice.js',
+  'app/study-learn.js', 'app/sync-page.js', 'app/time-page.js', 'app/tone-view.js', 'app/tones-learn.js',
+  'app/tones-page.js', 'app/try-next.js', 'app/type-mode.js', 'app/typing-page.js', 'app/ui.js',
+  'app/vocab-lists.js', 'app/vocab-stories.js', 'app/vocab.js', 'app/word-dialog.js', 'app/wordlist.js',
+  'app/write.js',
   'data/decks.json', 'data/audio/manifest.json', 'data/audio/timings.json', 'audio-store.js',
   'data/frequency.json', // Vocabulary's Most used (tools/frequency.py)
   'data/compounds.json', // its Compound words from your words (tools/compounds.py, 2026-12-23)
@@ -83,24 +94,43 @@ self.addEventListener('install', (event) => {
 });
 
 // Fetches and stores the whole shell, each file with its hash, and version.json if every file matches
-// it (if one doesn't, the CDN mid-switch, the next look sees which). `each`: a file that can't be
-// fetched or stored is skipped rather than failing the lot.
+// it. While one doesn't, or isn't there yet, the CDN is mid-switch (ROUND, below): it looks again before
+// storing any (2026-12-24, with the app in 50 modules and decks.json's stories in a form the version before can't
+// read: a mix might not start), the old worker serving its own meanwhile. Still mixed after the last look, it's
+// stored as it is, without version.json, so the next launch's look sees which. `each`: a file that can't
+// be fetched or stored is skipped rather than failing the lot.
+const INSTALL_GAPS_MS = [4, 10, 20, 30, 30].map((s) => s * 1000);
 async function fill(cache, { each = false } = {}) {
-  const manifest = await fetchManifest().catch(() => null);
-  const matched = await Promise.all(SHELL.map(async (path) => {
+  let got;
+  let manifest;
+  let whole;
+  for (let i = 0; ; i++) {
+    manifest = await fetchManifest().catch(() => null);
+    got = await Promise.all(SHELL.map(async (path) => {
+      try {
+        const res = await fetch(shellUrl(path), { cache: 'reload' });
+        if (!res.ok) throw new Error(`${res.status} ${shellUrl(path)}`);
+        const body = await res.arrayBuffer();
+        return { path, res, body, hash: await sha(body) };
+      } catch (error) {
+        return { path, error };
+      }
+    }));
+    whole = !!manifest && got.every((g) => !g.error && manifest.m.files[g.path] === g.hash);
+    if (whole || !manifest || LOCAL || each || i >= INSTALL_GAPS_MS.length) break;
+    await new Promise((resolve) => setTimeout(resolve, INSTALL_GAPS_MS[i]));
+  }
+  const stored = await Promise.all(got.map(async (g) => {
     try {
-      const res = await fetch(shellUrl(path), { cache: 'reload' });
-      if (!res.ok) throw new Error(`${res.status} ${shellUrl(path)}`);
-      const body = await res.arrayBuffer();
-      const hash = await sha(body);
-      await cache.put(shellUrl(path), withSha(res, body, hash));
-      return manifest?.m.files[path] === hash;
+      if (g.error) throw g.error;
+      await cache.put(shellUrl(g.path), withSha(g.res, g.body, g.hash));
+      return true;
     } catch (e) {
       if (!each) throw e;
       return false;
     }
   }));
-  if (manifest && matched.every(Boolean)) await cache.put(shellUrl(MANIFEST), manifest.res);
+  if (whole && stored.every(Boolean)) await cache.put(shellUrl(MANIFEST), manifest.res);
 }
 
 async function noteInstall(error) {
