@@ -1,0 +1,490 @@
+"""What the app does, checked in a browser: tools/test.py runs these (2026-12-24). Each is a function given a way to open
+the app (`open_app(size=…, theme=…, store=…)`), and runs beside the others. They check what must work whatever the page looks
+like: pages open, answers are saved, dialogs close to where they were opened from. Where things sit is tools/check_layout.py's
+and the probes' (tools/probes). A bug worth keeping out gets a check here, in the function it belongs to."""
+import re
+
+TESTS = {}
+
+
+def test(f):
+    TESTS[f.__name__.replace('_', '-')] = f
+    return f
+
+
+# A learner part-way: some cards answered, words marked known, a list of each kind.
+USED = """(() => {
+  const words = state.decks.filter((d) => listedTopic(d) && !d.phrases).slice(0, 4).flatMap((d) => d.cards);
+  words.slice(0, 60).forEach((c, i) => gradeItem(cardKey(c), 'th-en', i % 5 ? 3 : 1, { mode: 'recall' }));
+  setInTarget(words.slice(0, 12).map(cardKey), true, 'words');
+  setInTarget(state.decks.find((d) => listedTopic(d) && d.phrases).cards.slice(0, 6).map(cardKey), true, 'phrases');
+  const st = loadStore(); st.known ||= {}; st.knownAt ||= {};
+  vocabFreq.words.slice(0, 300).forEach((w, i) => { st.known[w] = i % 6 ? 1 : 0; st.knownAt[w] = Date.now() - 1000; });
+  saveStore(st); reconcileKnownNow(); return words.length; })()"""
+
+# Every page, by how the app itself goes there.
+PAGES = {
+    'Home': "goTo('home')",
+    **{f'{k}: {v}': f"setView('{v}', {{ section: '{k}' }})" for k in ('words', 'phrases') for v in ('wordlist', 'flashcards')},
+    'Words: Learn': "goStudyLearn('words')", 'Phrases: Learn': "goStudyLearn('phrases')",
+    **{f'Stories: {p}': f"goStoryPage('{p}')" for p in ('read', 'listen', 'build')},
+    'Vocabulary': "goTo('vocab')", 'Dictionary': "goTo('dictionary')",
+    **{f'Alphabet: {p}': f"goAlphaPage('{p}')" for p in ('learn', 'letters', 'write', 'quiz')},
+    'Alphabet: cards': "setView('flashcards', { section: 'alphabet' })",
+    **{f'Tones: {p}': f"goTonePage('{p}')" for p in ('learn', 'cards', 'read', 'listen', 'speak')},
+    **{f'Typing: {p}': f"goTo('typing'); setTypingPage('{p}')" for p in ('keys', 'practice')},
+    **{f'{k}: {p}': f"setPreferences({{ timeKind: '{k}' }}); goTimePage('{p}')" for k in ('time', 'date') for p in ('learn', 'explore', 'quiz')},
+    **{f'Numbers: {p}': f"goNumberPage('{p}')" for p in ('learn', 'explore', 'quiz')},
+    **{f'Classifiers: {p}': f"goClfPage('{p}')" for p in ('learn', 'explore', 'flashcards', 'quiz')},
+    **{f'Grammar: {p}': f"goGrammarPage('{p}')" for p in ('learn', 'explore', 'cards', 'quiz')},
+}
+
+
+def every_page(a, who):
+    for name, go in PAGES.items():
+        a.ev(f'(async () => {{ {go}; }})()')
+        a.until("!!document.querySelector('.stage').innerText.trim()", f'{name} to draw', raw=True)
+        said = a.js("[...document.querySelectorAll('.stage > section, .stage > .section-bar')].filter((e) => e.getClientRects().length).map((e) => e.innerText).join(' ')")
+        a.ok(f'{name} ({who}): something on it', len(said.strip()) > 3, repr(said[:80]))
+        a.ok(f'{name} ({who}): no undefined or NaN', not re.search(r'\bundefined\b|\bNaN\b|\[object', said), said[:200])
+        a.clean(f'{name} ({who})')
+
+
+@test
+def pages_new_learner(open_app):
+    with open_app() as a:
+        every_page(a, 'new, phone')
+        return a
+
+
+@test
+def pages_used(open_app):
+    with open_app(theme='light') as a:
+        a.ev(USED)
+        every_page(a, 'used, phone')
+        return a
+
+
+@test
+def pages_desktop(open_app):
+    with open_app(size='1280x800', theme='charcoal') as a:
+        a.ev(USED)
+        every_page(a, 'used, desktop')
+        return a
+
+
+@test
+def setup(open_app):
+    """A first run: nowhere else till it's done, and then never again."""
+    with open_app(store={'prefs': {'setupDone': False}}) as a:
+        a.ok('the setup is up', a.shown('#setup-section') and not a.shown('#progress-section'))
+        a.ev("goTo('words')")
+        a.ok('nowhere else yet', a.ev('state.view') == 'home')
+        for _ in range(12):
+            if not a.ev('setupPending()'):
+                break
+            a.tap('#setup-next')
+        a.ok('its steps end', not a.ev('setupPending()'))
+        a.clean('setup')
+        a.reload()
+        a.ok('not again after a reload', not a.shown('#setup-section') and a.shown('#progress-section'))
+        return a
+
+
+@test
+def cards(open_app):
+    """Each mode in each direction: an answer is judged, saved under its direction, and the next card comes."""
+    with open_app() as a:
+        a.ev("setView('flashcards', { section: 'words' }); selectDeck('greetings')")
+        item = lambda key, d: a.ev(f"getItem(itemKeyOf({key!r}, {d!r}))")
+        for d in ('th-en', 'en-th', 'listen'):
+            a.ev(f"setDirection('{d}')")
+            # Browse: turns, and on; nothing saved.
+            a.ev("setOrderMode('practice')")
+            first = a.ev('currentCard().key')
+            a.ev('flipCard()')
+            a.ok(f'Browse {d}: it turns', a.ev('state.showingBack') and len(a.text('#card .back')) > 3)
+            a.tap('#next-btn')
+            a.ok(f'Browse {d}: next', a.ev('currentCard().key') != first)
+            a.ok(f'Browse {d}: nothing saved', item(first, d) is None)
+            # Recognition: a right answer, then a wrong one.
+            a.ev("setOrderMode('test')")
+            for right in (True, False):
+                c = a.ev('({ key: currentCard().key, answer: answerText(currentCard(), state.direction === "en-th" ? "th" : "en") })')
+                n = a.js("document.querySelectorAll('#learn-pills .learn-pill').length")
+                a.ok(f'Recognition {d}: choices', n >= 2, n)
+                a.js(f"[...document.querySelectorAll('#learn-pills .learn-pill')].find((b) => (b.textContent === {c['answer']!r}) === {str(right).lower()}).click()")
+                a.ok(f'Recognition {d}: {"right" if right else "wrong"} is marked', a.shown('.learn-pill.correct') and a.shown('.learn-pill.wrong') != right)
+                it = item(c['key'], d)
+                a.ok(f'Recognition {d}: {"right" if right else "wrong"} is saved', it and it['reps'] == 1 and bool(it.get('miss')) != right, it)
+                a.until(f"currentCard().key !== {c['key']!r}", 'the next card')
+            # Recall: Remembered puts it days off, Forgot minutes.
+            a.ev("setOrderMode('review')")
+            gaps = []
+            for sel in ('.grade-easy', '.grade-again'):
+                key = a.until('state.review?.current?.key', 'a card to recall')
+                a.ok(f'Recall {d}: no grades before it is turned', not a.shown('#review-grades'))
+                a.tap('.review-flip')
+                a.until("document.querySelector('#review-grades').getClientRects().length > 0", 'the grades', raw=True)
+                a.tap(sel)
+                it = item(key, d)
+                gaps.append(it['due'] - it['last'])
+                a.ok(f'Recall {d}: on to another', a.ev('state.review.current.key') != key)
+            a.ok(f'Recall {d}: Remembered waits days, Forgot minutes', gaps[0] >= 864e5 > 36e5 >= gaps[1], gaps)
+            # Type: in Thai → English the word is on the card, so typing it is copying, and saves nothing.
+            a.ev("setOrderMode('type')")
+            for right in (True, False):
+                key, thai = a.ev('[currentCard().key, currentCard().thai]')
+                was = item(key, d) or {}
+                a.js(f"document.querySelector('#type-box').value = {(thai if right else 'ฮ')!r}; document.querySelector('#type-box').form.requestSubmit()")
+                a.ok(f'Type {d}: {"right" if right else "wrong"} is marked', a.ev(f'state.learnAnswers.get({key!r})?.right') is right)
+                now = item(key, d) or {}
+                a.ok(f'Type {d}: {"not saved" if d == "th-en" else "saved as it was"}', [now.get(k, 0) - was.get(k, 0) for k in ('reps', 'miss')] == ([0, 0] if d == 'th-en' else [1, 0 if right else 1]), [was, now])
+                a.until(f"currentCard().key !== {key!r}", 'the next card')
+        a.clean('Cards')
+        n = a.ev('Object.keys(loadStore().items).length')
+        a.reload()
+        a.ok('every answer there after a reload', n > 5 and a.ev('Object.keys(loadStore().items).length') == n, n)
+        return a
+
+
+@test
+def spacing(open_app):
+    """FSRS: gaps grow with each success, shrink after a miss, and never come out broken."""
+    with open_app() as a:
+        gaps = a.ev("""(() => { const c = cardKey(state.decks.find(listedTopic).cards[0]); const real = Date.now; let now = real(); Date.now = () => now; const out = [];
+          try { for (const g of [3, 3, 3, 3, 1, 3]) { gradeItem(c, 'th-en', g, { mode: 'recall' }); const it = getItem(itemKeyOf(c, 'th-en')); out.push([(it.due - now) / DAY, it.s, it.d]); now = Math.max(it.due, now + DAY); } } finally { Date.now = real; } return out; })()""")
+        days = [g[0] for g in gaps]
+        a.ok('gaps grow while remembered', all(x < y for x, y in zip(days[:3], days[1:4])), days)
+        a.ok('a miss brings it back within the day', days[4] < 1, days)
+        a.ok('and the next gap is shorter than before it', days[5] < days[3], days)
+        a.ok('stability and difficulty in range', all(s > 0 and 1 <= d <= 10 for _, s, d in gaps), gaps)
+        return a
+
+
+WAYS = {
+    '✕': lambda a: a.tap('#word-modal-close'),
+    'Escape': lambda a: a.key('Escape'),
+    'the backdrop': lambda a: a.js("(() => { const m = document.querySelector('#word-modal .modal-backdrop'); for (const t of ['pointerdown', 'pointerup', 'click']) m.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true })); })()"),
+}
+
+
+@test
+def dialogs(open_app):
+    """Where a close returns to (CLAUDE.md): a word closes to what it was opened over, ‹ goes back one."""
+    with open_app() as a:
+        up = lambda: a.shown('#word-modal')
+        title = lambda: a.ev("[els.wordModalTr.textContent, els.wordModalEn.textContent].join(' | ')")
+        story = "state.decks.find((d) => d.passage && d.cards.some((c) => clfOfWord(c)))"
+        word = "state.cardIndex.get(state.decks.find((d) => listedTopic(d) && !d.phrases).cards[1] && cardKey(state.decks.find((d) => listedTopic(d) && !d.phrases).cards[1])).card"
+        homes = {  # a dialog in its own right: what's opened over it closes back to it
+            'a story': "showStoryPop(null, state.decks.find((d) => d.passage))",
+            'a phrase': "showPhrasePop(null, state.decks.find((d) => listedTopic(d) && d.phrases).cards.find((c) => c.words?.length > 1))",
+            'a letter': "showLetterPop(null, alphaSets.consonants.cards[3])",
+            'a classifier': "loadClf().then(() => showClfPop(null, clfData.classifiers[0]))",
+            'a Vocabulary list': "goTo('vocab'); showVocabPop(VOCAB_MOST_USED, null)",
+        }
+        a.ev("setView('wordlist', { section: 'words' }); selectDeck('greetings')")
+        for way, out in WAYS.items():
+            a.ev(f'showWordPop(null, {word})')
+            a.ok('a word opens', up())
+            out(a)
+            a.ok(f'a word: {way} closes it, to the page', not up() and a.ev('state.view') == 'wordlist' and not a.js("document.documentElement.classList.contains('modal-open')"))
+        for name, go in homes.items():
+            for way, out in WAYS.items():
+                a.ev(f'(async () => {{ {go.replace("goTo(", "await goTo(") if "goTo" in go else "await " + go}; }})()')
+                a.ok(f'{name} opens', up())
+                was = title()
+                a.ev(f'showWordPop(null, {word})')
+                a.ok(f'a word opens over {name}', title() != was)
+                out(a)
+                a.ok(f'a word over {name}: {way} goes back to it', up() and title() == was, [was, title()])
+                out(a)
+                a.ok(f'{name}: {way} closes it', not up())
+        # ‹ walks back along a chain of words.
+        chain = a.ev("state.decks.find((d) => listedTopic(d) && !d.phrases).cards.slice(0, 3).map(cardKey)")
+        titles = []
+        for k in chain:
+            a.ev(f'showWordPop(null, state.cardIndex.get({k!r}).card)')
+            titles.append(title())
+        for want in reversed(titles[:-1]):
+            a.tap('#word-modal-back')
+            a.ok('‹ shows the word before', title() == want, [title(), want])
+        a.ok('no ‹ on the first', not a.shown('#word-modal-back'))
+        a.key('Escape')
+        # Settings: a section's ‹, then out.
+        a.ev('openSettings()')
+        a.ev("openSettingsCat(els.settingsSection.querySelector('.settings-cat'))")
+        a.tap('#settings-back')
+        a.ok('Settings: ‹ to its list', a.shown('#settings-modal') and a.text('#settings-modal-title') == 'Settings')
+        a.key('Escape')
+        a.ok('Settings: Escape closes it', not a.shown('#settings-modal'))
+        a.clean('dialogs')
+        return a
+
+
+@test
+def lists(open_app):
+    """Your lists: made, added to, studied, renamed, deleted; the cards' progress outlives them."""
+    with open_app() as a:
+        a.ev("setView('wordlist', { section: 'words' }); selectDeck('greetings')")
+        a.tap('#wordtable-body .row-review')
+        a.ok('the first bookmark makes My words', a.ev('getLists().map((l) => [l.name, l.words.length])') == [['My words', 1]], a.ev('getLists()'))
+        a.tap('#wordlist-add-all')
+        a.tap('#confirm-ok')
+        n = a.ev('currentScope().cards.length')
+        a.until(f"targetWords('words').size === {n}", 'every word to be added')
+        lid = a.ev("(() => { const l = createList('Second'); setInTarget(currentScope().cards.slice(0, 3).map(cardKey), true); return l.id; })()")
+        a.ev(f"selectDeck(listScopeId('{lid}'))")
+        a.ok('a list shows its words, the newest first', a.js("document.querySelectorAll('#wordtable-body tr').length") == 3 and a.ev(f"[...listById('{lid}').words].reverse()") == a.ev('currentScope().cards.map(cardKey)'))
+        key = a.ev('cardKey(currentScope().cards[0])')
+        a.ev(f"gradeItem({key!r}, 'th-en', 3, {{ mode: 'recall' }})")
+        a.reload()
+        a.ok('both there after a reload', a.ev('getLists().map((l) => [l.name, l.words.length])') == [['My words', n], ['Second', 3]])
+        a.ev(f"void deleteList('{lid}')")
+        a.tap('#confirm-ok')
+        a.until('getLists().length === 1', 'the list to go')
+        a.ok("its words' progress stays", a.ev(f"getItem(itemKeyOf({key!r}, 'th-en'))") is not None)
+        a.ok('and another choice is shown', a.ev('!!currentScope()'))
+        # Stories have lists too.
+        a.ev("(() => { const l = createStoryList('To read'); toggleStorySaved(state.decks.find((d) => d.passage), true); return l.id; })()")
+        a.ok('a story saved', a.ev('getStoryLists().map((l) => l.stories.length)') == [1], a.ev('getStoryLists()'))
+        a.clean('lists')
+        return a
+
+
+@test
+def stories(open_app):
+    """Every story draws, each Thai word in it with a card and each line with its recording; Read, Listen and Build run."""
+    with open_app() as a:
+        bad = a.ev("""(() => { const out = []; let n = 0;
+          for (const d of state.decks) { if (!d.passage) continue; n += 1;
+            renderReader(d);
+            const own = new Set(d.cards.map((c) => c.thai));
+            if (els.readerLines.children.length !== d.passage.length) out.push(d.id + ': lines');
+            for (const l of d.passage) { if (!sampleUrl(sentenceText(l.th), 'th')) out.push(d.id + ': no recording of ' + l.th);
+              for (const t of lineTokens(l.th)) if (/[ก-๛]/.test(t.w) && !own.has(t.w)) out.push(d.id + ': no card for ' + t.w); }
+            for (const c of d.cards) if (!c.translit || !state.cardIndex.has(cardKey(c))) out.push(d.id + ': ' + c.thai);
+          } return [n, out.slice(0, 8)]; })()""")
+        a.ok('every story whole', bad[0] > 1600 and not bad[1], bad)
+        a.ev("goStoryPage('read')")
+        a.tap('.reading-item')
+        a.until("storyShown()", 'the story')
+        a.tap('#reader-lines .rw')
+        a.ok('a word in it opens', not a.ev('storyShown()'))
+        a.key('Escape')
+        a.ok('and closes back to the story', a.ev('storyShown()'))
+        a.tap('#reading-read')
+        a.until('state.storyReading.active', 'Read to start')
+        a.key('Escape')
+        a.ok('closing it ends Read', not a.ev('storyShown() || state.storyReading.active'))
+        for kind in ('listen', 'build'):
+            a.ev(f"practiseStory('{kind}', state.decks.find((d) => d.passage && practiceLines('{kind}', d).length > 2))")
+            run = 'state.storyPractice'
+            a.until(f'!!{run}?.q', f'{kind} to start')
+            if kind == 'listen':
+                a.ev(f"(() => {{ const r = {run}; const line = storyById(r.ids[r.idx]).passage[r.lines[r.pos]]; listenPick(r.q.meaning.indexOf(line.en)); }})()")
+            else:
+                a.ev(f"(() => {{ const r = {run}; const left = r.q.tiles.map((w, i) => [w, i]); for (const w of r.q.words) {{ const at = left.findIndex((x) => x[0] === w); buildTap('pool', left.splice(at, 1)[0][1]); }} buildCheck(); }})()")
+            a.ok(f'{kind}: right is right', a.ev(f'[{run}.done, {run}.ok]') == [True, True], a.ev(f'({{ q: {run}.q, placed: {run}.placed, ok: {run}.ok }})'))
+            a.until(f'{run}.pos === 1', f"{kind}'s next line")
+        a.clean('stories')
+        return a
+
+
+@test
+def vocabulary(open_app):
+    """Going through the most used words: Yes and No saved, Undo, and Home's share follows."""
+    with open_app() as a:
+        a.ev("goTo('vocab')")
+        a.ev('startVocabRun(VOCAB_MOST_USED)')
+        a.until('!!state.vocabRun?.thai', 'the first word')
+        words = []
+        for yes in (True, True, False):
+            words.append(a.ev('state.vocabRun.thai'))
+            a.tap('#vocab-yes' if yes else '#vocab-no')
+        a.ok('three different words', len(set(words)) == 3, words)
+        a.ok('Yes, Yes, No saved', a.ev(f'{words!r}.map((w) => loadStore().known[w])') == [1, 1, 0], a.ev('loadStore().known'))
+        a.tap('#vocab-undo')
+        a.ok('Undo takes the last back', a.ev(f'loadStore().known[{words[2]!r}] ?? null') is None and a.ev('state.vocabRun.thai') == words[2])
+        a.ev(USED)
+        a.ev("goTo('home')")
+        a.until("/^\\d+%/.test(document.querySelector('.pg-big')?.innerText ?? '')", "Home's share", raw=True)
+        say, want = a.text('.pg-big'), a.ev("(() => { const k = knownMap(); let n = 0; vocabFreq.words.forEach((w, i) => { if (k[w]) n += vocabFreq.counts[i]; }); return Math.round(n / vocabFreq.total * 100); })()")
+        a.ok("Home's share is the known words' own", say.startswith(f'{want}%'), [say, want])
+        for kind, go in {'phrases': "openVocabPhrases('phrases', 'known')", 'stories': "openVocabStories('ready')"}.items():
+            a.ev("goTo('vocab')")
+            a.ev(go)
+            a.clean(f'{kind} from your words')
+        return a
+
+
+@test
+def quizzes(open_app):
+    """Each quiz asks, takes an answer, says which was right, and asks another."""
+    with open_app() as a:
+        quiz = {'time': ("setPreferences({ timeKind: 'time' }); goTimePage('quiz')", '#time-answers', 'state.timeQuiz'),
+                'date': ("setPreferences({ timeKind: 'date' }); goTimePage('quiz')", '#date-answers', 'state.dateQuiz'),
+                'classifiers': ("await goClfPage('quiz')", '#clf-answers', 'state.clfQuiz')}
+        for d in a.ev('ALPHA_QUIZZES.map((q) => q.id ?? q[0])'):
+            quiz[f'alphabet {d}'] = (f"goAlphaPage('quiz'); setAlphaQuiz({d!r}); setAlphaQuizStepping(false)", '#aq-answers', 'state.alphaQuiz')
+        for page in ('read', 'listen'):
+            for m in a.ev(f"TONE_QUIZ_MODES.{page}.map((m) => m.id ?? m[0])"):
+                quiz[f'tones {page} {m}'] = (f"goTonePage('{page}'); setToneQuizMode('{page}', {m!r})", '#tl-answers', 'state.toneQuiz')
+        for name, (go, box, q) in quiz.items():
+            a.ev(f'(async () => {{ {go}; }})()')
+            a.until(f"document.querySelectorAll('{box} button').length > 1", f"{name}'s answers", raw=True)
+            seq = a.ev(f'{q}.seq')
+            for _ in range(8):  # Step by step's steps, to the last
+                a.tap(f'{box} button')
+                if a.ev(f'{q}.picked') is not None:
+                    break
+                a.until(f'{q}.stepPicked == null', 'the next step')
+            a.ok(f'{name}: answered', a.ev(f'{q}.picked') is not None)
+            a.ok(f'{name}: the right one is marked', a.shown(f'{box} .correct'), a.js(f"[...document.querySelectorAll('{box} button')].map((b) => b.className)"))
+            a.ev({'time': 'nextTimeQuestion()', 'date': 'nextDateQuestion()', 'classifiers': 'nextClfQuestion()'}.get(name, 'nextAlphaQuestion()' if name.startswith('alphabet') else 'nextToneQuestion()'))
+            a.until(f'{q}.seq !== {seq} && {q}.picked === null', f"{name}'s next question")
+            a.clean(name)
+        # Numbers: chosen, and typed.
+        for d in a.ev('NUMBER_DIRS.map((x) => x.id ?? x[0] ?? x)'):
+            a.ev(f"setPreferences({{ numberQuizDir: {d!r} }}); goNumberPage('quiz')")
+            a.until('!!state.numberQuiz?.q', 'a number')
+            a.ev("(() => { const z = state.numberQuiz; if (z.options) pickNumber(z.options.findIndex((o) => o.n === z.q.n)); else { z.typed = String(z.q.n); checkNumber(); } })()")
+            a.ok(f'numbers {d}: right is right', a.ev('state.numberQuiz.done && state.numberQuiz.ok !== false'), a.ev('state.numberQuiz'))
+        # Grammar: each kind.
+        for k in a.ev('GRAMMAR_QUIZ_KINDS.map((x) => x.id ?? x[0])'):
+            a.ev(f"goGrammarPage('quiz'); setGrammarQuizKind({k!r})")
+            a.until('!!state.grammarQuiz?.q', f'grammar {k}')
+            a.ev("(() => { const z = state.grammarQuiz; if (z.options) return answerGrammar(z.options.indexOf(z.q.options[0])); for (const w of z.q.orders[0]) tapGrammarTile('pool', z.tiles.find((i) => z.q.words[i] === w && !z.placed.includes(i))); checkGrammarOrder(); })()")
+            a.ok(f'grammar {k}: right is right', a.ev('state.grammarQuiz.ok') is True, a.ev('state.grammarQuiz'))
+        a.clean('numbers and grammar')
+        return a
+
+
+@test
+def typing(open_app):
+    """A round typed: letters counted, a slip kept, the round's end."""
+    with open_app() as a:
+        a.ev("goTo('typing'); setTypingPage('practice'); startTyping(TYPING_STAGES[1])")
+        n = a.until('state.typingRun?.words.length', 'a round')
+        put = lambda text: a.js(f"(() => {{ const b = document.querySelector('#ty-box'); b.value = {text!r}; b.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()")
+        w = a.ev('state.typingRun.words[0]')
+        put('ๆ' if w[0] != 'ๆ' else 'ก')
+        a.ok('a wrong key is a slip, not kept', a.ev('state.typingRun.misses') == 1 and a.js("document.querySelector('#ty-box').value") == '')
+        for i in range(n):
+            a.until(f'state.typingRun.done || (state.typingRun.i === {i} && !state.typingRun.w.finished)', f'word {i + 1}')
+            put(a.ev('state.typingRun.words[state.typingRun.i]'))
+        a.until('state.typingRun.done', 'the end of the round')
+        a.ok('the end shown', a.shown('#ty-done'))
+        a.clean('typing')
+        return a
+
+
+@test
+def saved_progress(open_app):
+    """A backup out of one device and into a new one: nothing lost, and twice is the same as once."""
+    with open_app() as a:
+        a.ev(USED)
+        out = a.ev("""(async () => { let text = null; const real = URL.createObjectURL; URL.createObjectURL = (f) => { text = f.text(); return real.call(URL, f); };
+          try { await exportBackup(); } finally { URL.createObjectURL = real; } return await text; })()""")
+        parts = "(() => { const s = loadStore(); return { items: s.items, known: s.known, lists: (s.lists || []).map((l) => [l.name, l.kind || '', l.words]) }; })()"
+        want = a.ev(parts)
+        a.ok('there is something to keep', len(want['items']) == 60 and len(want['known']) > 250 and len(want['lists']) == 2)
+        load = "loadBackup(new File([" + repr(out) + "], 'b.json')); 0"
+        with open_app(size='1280x800') as b:
+            for time_ in ('once', 'twice'):
+                b.ev('window.__left = 1; void ' + load)
+                b.until("!document.querySelector('#confirm-modal').hidden", 'the question', raw=True)
+                b.tap('#confirm-ok')
+                b.until('!window.__left', 'the reload', raw=True, wait=15)
+                b.ready()
+                got = b.ev(parts)
+                for part in want:
+                    a.ok(f'loaded {time_}: {part} as they were', got[part] == want[part], [len(got[part]), len(want[part])])
+            a.fails += b.fails
+        a.ok('a file that is not a backup is refused', a.ev("loadBackup(new File(['{\"a\":1}'], 'x.json')).then(() => els.confirmModal.hidden && els.toast.textContent)").startswith("That file isn't"))
+        a.clean('backup')
+        return a
+
+
+@test
+def settings(open_app):
+    """Every choice of every setting takes, stays after a reload, and breaks nothing; a hidden topic is nowhere."""
+    with open_app() as a:
+        a.ev('openSettings()')
+        n = a.ev("""(async () => { let n = 0;
+          for (const s of document.querySelectorAll('#settings-modal .setting-row select')) { const was = s.value;
+            for (const o of [...s.options].map((x) => x.value).filter((v) => v !== was).concat(was)) { s.value = o; s.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 5)); if (s.value !== o) __errs.push(s.id + ' did not take ' + o); n += 1; } }
+          return n; })()""")
+        a.ok('settings tried', n > 40, n)
+        a.clean('every setting')
+        a.js("(() => { const s = document.querySelector('#setting-theme'); s.value = 'night'; s.dispatchEvent(new Event('change', { bubbles: true })); })()")
+        a.ev("closeSettings(); setSettings({ hiddenTopics: ['swearing', 'slang'] })")
+        a.reload()
+        a.ok('the theme kept', a.js('document.documentElement.dataset.theme') == 'night')
+        a.ok('no slang topic, card or story', a.ev("!state.decks.some((d) => d.category === 'Slang & Swearing') && allDecks.some((d) => d.category === 'Slang & Swearing') && allDecks.filter((d) => d.passage).length > state.decks.filter((d) => d.passage).length"))
+        a.ev("goTo('dictionary')")
+        a.clean('with topics hidden')
+        return a
+
+
+@test
+def search(open_app):
+    """The picker's search finds a word by its Thai, its English and how it sounds."""
+    with open_app() as a:
+        a.ev("setView('wordlist', { section: 'words' }); openDeckPicker()")
+        for q, want in {'น้ำ': 'น้ำ', 'water': 'น้ำ', 'sawadee': 'สวัสดี', 'aroi': 'อร่อย'}.items():
+            a.js(f"(() => {{ const b = document.querySelector('#deck-picker-search'); b.value = {q!r}; b.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()")
+            a.ok(f'{q} finds {want}', want in a.until(f"(() => {{ const t = document.querySelector('#deck-picker-tree').innerText; return t.includes({want!r}) && t; }})()", want, raw=True))
+        a.ok('nothing for nonsense', a.ev("wordSearch('zzqxv').total") == 0)
+        a.clean('search')
+        return a
+
+
+@test
+def offline(open_app):
+    """Installed, then with no server at all: the app opens. A module left out of sw.js's SHELL fails here."""
+    from browser import serve
+    server, url = serve()
+    with open_app(url=url) as a:
+        a.until("(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!r?.active && !!navigator.serviceWorker.controller; })()", 'the service worker', raw=True, wait=40)
+        server.shutdown()
+        server.server_close()
+        a.ok('the server is gone', a.js("fetch('no-such-file-' + Date.now()).then(() => false, () => true)"))
+        a.reload()
+        every = {k: v for k, v in PAGES.items() if k in ('Home', 'words: flashcards', 'Stories: read', 'Alphabet: write', 'Classifiers: explore', 'Grammar: learn')}
+        for name, go in every.items():
+            a.ev(f'(async () => {{ {go}; }})()')
+            a.clean(f'offline, {name}')
+        return a
+
+
+@test
+def updates(open_app):
+    """A new version arrives whole or not at all, however unevenly the CDN gives out its files: from the version check, and
+    from a new sw.js installing. A mix of two versions' modules may not start (2026-12-24)."""
+    from browser import Site
+    site = Site()
+    with open_app(url=site.url, args=site.args) as a:
+        version = '[window.__nav || 0, window.__app || 0].join()'  # which version each of two modules is from
+        kept = "(async () => { const c = await caches.open((await caches.keys()).find((k) => k.startsWith('learnthai-shell-'))); return (await (await c.match('version.json'))?.json())?.version ?? null; })()"
+        change = lambda n: {'app/nav.js': site.file('app/nav.js') + b'\nwindow.__nav = %d;\n' % n, 'app.js': site.file('app.js') + b'\nwindow.__app = %d;\n' % n}
+        a.until('!!navigator.serviceWorker.controller', 'the service worker', raw=True, wait=40)
+        a.until(f"{kept}.then((v) => v === '1.0.1')", 'the first version, whole', raw=True)
+        # The version check, one module's old copy still given out.
+        site.publish('1.0.2', change(2), lag={'app/nav.js': 2})
+        ask = "new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = (e) => r(e.data.status); navigator.serviceWorker.controller.postMessage({ type: 'check-update' }, [c.port2]); })"
+        a.ok('a check while one file lags ends updated', a.js(ask) == 'updated')
+        a.ok('and it had to look again', site.asked.count('app/nav.js') >= 3, site.asked.count('app/nav.js'))
+        a.reload()
+        a.ok('both modules are the new version', a.js(version) == '2,2', a.js(version))
+        # A new sw.js, two of its files lagging as it installs.
+        sw = site.file('sw.js').replace(b"learnthai-shell-v", b"learnthai-shell-v9")
+        site.publish('1.0.3', {**change(3), 'sw.js': sw}, lag={'app/nav.js': 3, 'data/decks.json': 3})
+        a.js("navigator.serviceWorker.getRegistration().then((r) => { r.update(); return 1; })")
+        a.until("caches.keys().then((k) => k.filter((x) => x.startsWith('learnthai-shell-')).join().startsWith('learnthai-shell-v9'))", 'the new worker in charge', raw=True, wait=40)
+        a.reload()
+        a.ok('a new worker takes over with the new version whole', a.js(version) == '3,3', a.js(version))
+        a.ok('and knows it has it all', a.js(kept) == '1.0.3', a.js(kept))
+        a.clean('updates')
+        return a

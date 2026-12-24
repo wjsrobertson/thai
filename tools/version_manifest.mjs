@@ -11,6 +11,7 @@
 //                                                    HEAD); tools/hooks/pre-push runs it
 //   node tools/version_manifest.mjs --dir DIR        from the files in DIR (a test copy of the site),
 //                                                    written to DIR/version.json
+//   node tools/version_manifest.mjs --shell          sw.js's list as it stands, as JSON (tools/tests)
 //
 // The files are sw.js's SHELL, read by running sw.js's top level with the worker's globals stubbed,
 // so the list lives in one place. '' (the site's root) is index.html. A hash is the first 16 hex
@@ -96,7 +97,9 @@ if (mode === '--write') {
   console.log(`version.json matches ${rev}: ${want.version}, ${Object.keys(want.files).length} files.`);
 } else if (mode === '--dir' && arg) {
   writeFileSync(join(arg, 'version.json'), text(build((path) => readFileSync(join(arg, path)), now())));
+} else if (mode === '--shell') {
+  console.log(JSON.stringify(shellOf(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'))));
 } else {
-  console.error('usage: version_manifest.mjs --write | --check [REV] | --dir DIR');
+  console.error('usage: version_manifest.mjs --write | --check [REV] | --dir DIR | --shell');
   process.exit(2);
 }

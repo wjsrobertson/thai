@@ -37,7 +37,7 @@ exec(head.split("    def fit(")[0].replace('9421', '9553').replace('learnthai-gr
     ev("(goAlphaPage('learn'), 1)"); time.sleep(.6); js(ws, "document.querySelector('#alpha-learn-rr').click()"); time.sleep(.5)
     m = json.loads(js(ws, """(() => { const b = document.querySelector('#alpha-learn-rr').closest('.lesson-part') || document.querySelector('#alpha-learn-rr').parentElement; const vis = (x) => x.getClientRects().length;
       return JSON.stringify({ head: document.querySelector('#alpha-learn-rr').innerText.replace(/\\s+/g, ' '), chips: [...b.querySelectorAll('.lesson-word')].filter(vis).length, btns: [...b.querySelectorAll('.lesson-practise')].filter(vis).map((x) => x.innerText), over: document.documentElement.scrollWidth > innerWidth }); })()"""))
-    ok = m['chips'] == 11 and len(m['btns']) == 2 and not m['over']; bad += not ok; print('ok ' if ok else 'BAD', 'learn', m); shot(ws, O + f'/{tag}-learn.png')
+    ok = m['chips'] == 11 and len(m['btns']) == 1 and not m['over']; bad += not ok; print('ok ' if ok else 'BAD', 'learn', m); shot(ws, O + f'/{tag}-learn.png')
     js(ws, "window.__plays.length = 0; [...document.querySelectorAll('.lesson-word')].find((x) => x.getClientRects().length && x.innerText.includes('กรรไกร')).click()"); time.sleep(1.5)
     js(ws, "[...document.querySelectorAll('.lesson-practise')].find((x) => x.getClientRects().length && /Quiz: double/.test(x.innerText)).click()"); time.sleep(.8)
     d = json.loads(js(ws, S)); ok = d['deck'].startswith('Double ร') and d['marked'].startswith('รร') and int(js(ws, 'window.__plays.length')) >= 1; bad += not ok; print('ok ' if ok else 'BAD', 'learn to quiz', d['deck'], d['score'], '| chip plays', js(ws, 'window.__plays.length'))

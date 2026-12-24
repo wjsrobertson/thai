@@ -51,6 +51,8 @@ tools/audit_decks.py  content audit of decks.json; exits 1 on errors (dev-time o
 tools/spelling.mjs    spelling coverage report; writes data/spelling-parts.json (dev-time only)
 tools/stories.py      Reading stories: check, sync, add, export, coverage (see Story tools)
 tools/decks_io.py     reads and writes decks.json in its own layout (for the Python tools)
+tools/test.py         every check at once, about 25 s; now and then, not on every change (see The test suite)
+tools/tests/          its browser checks (app.py), and the browser they run in (browser.py)
 tools/modules_check.mjs the app's modules fit together: run it after moving code or adding a module
 tools/tones_check.mjs the audit's tone check; tools/tone_exceptions.txt lists the known exceptions
 tools/word_timings.py when each word of every story sentence is said (data/audio/timings.json)
@@ -14493,3 +14495,25 @@ The user, of app.js's 23,900 lines and there being no tests: "These both sound l
 - Checked: all 27 probes as before the split; the live version (1.0.828) updating to this one with its progress, with three files
   lagging; opened offline; loaded in the same time (decks in 107–140 ms, 356–408 ms at a quarter of the speed). Not yet
   tried on the iPhone.
+
+## The test suite (2026-12-24)
+
+The user: "we don't want a large test suite to run after every change - we can keep it for periodic checks - or checks after
+large features have been added and pushed". So `python3 -u tools/test.py` is run by hand; no hook runs it.
+
+- **25 checks in about 25 seconds,** as they run at once, eight at a time, each browser with a port and profile of its own.
+  `data` or `app` runs half, a check's name just that one (`tools/test.py cards dialogs`), `--list` names them.
+- **data** (no browser): the module check, audit_decks, stories.py check, the golden backups, grammar, numbers, the date
+  quiz, and a recording for every card and title.
+- **app** (tools/tests/app.py): every page as a new learner, a used one and on a computer (script errors, sideways scroll,
+  "undefined"); Cards' four modes in each direction, and what each answer saves; FSRS's gaps; dialogs' ways out (✕, Escape, the
+  backdrop, ‹) from each kind they can be opened over; lists; all the stories, Listen and Build; every quiz; Vocabulary; typing;
+  search; every setting's every choice; setup; a backup into a new device, twice; opened with no server; an update while the
+  CDN lags.
+- **What it's for:** whether things work, not where they sit. That stays with tools/check_layout.py (only when asked) and the probes.
+- **It fails when it should:** tried on copies broken on purpose (an answer not saved, a typed miss marked as a hit, Escape
+  closing everything, a module left out of SHELL, a setup that never ends, the old install code). Each was caught.
+- **A new check** is a function with `@test` in app.py. `a.ev` runs the app's own code, `a.until` waits for something to
+  be true; no fixed sleeps, which are slow, or too short on a busy computer.
+- Not in it: the speech checks (tools/speak*_check.mjs), which measure how well tones are heard, from recordings kept
+  outside the repo. The probe quiz_rr.py expected a link to the topic, gone since 2026-12-21; it passes now.
