@@ -14675,5 +14675,5 @@ Then review for others with similar long, redundant names".
 - **The topic button** (`fitTopicName`) has the whole name where it fits, and the short one where it doesn't: "Isan: Food", but "Words in Animals & Caution".
 - **A saved choice** of all of Language & Literature's phrase topics, which were all idioms, moves to all of the new category's (`idioms-category` in SETTINGS_MIGRATIONS).
 - **Reviewed and left:** a start that tells topics apart under their heading (Slurs:, Hotels:, Football:). At 390 wide, 21 of 558 word topics' names are still cut at Normal
-  text, 88 at Larger and 143 at Largest.
+  text, 88 at Larger and 143 at Largest. Not wrapped to two lines (the user's call).
 - Tested: `test.py topic-names` (new), at the largest text.
