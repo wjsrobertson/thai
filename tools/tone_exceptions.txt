@@ -178,3 +178,4 @@
 แคมป์ khɛ́m      # แคมป์ khɛ́m: rules mid, said high
 ไซส์ sái         # ไซส์ sái: rules mid, said high
 ซอส sɔ́ɔt        # ซอส sɔ́ɔt: rules falling, said high
+ญัติ yàt         # บัญญัติ ban-yàt: rules high, said low (RID: บัน-หฺยัด)

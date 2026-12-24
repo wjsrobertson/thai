@@ -49,8 +49,10 @@
 ขอไปที::perfunctory, just to get it over with
 ขัดข้อง::out of order, with a snag
 ขับช้าๆ::drive slowly
+ขับถ่าย::to go to the toilet (polite, medical)
 ขับรถเร็วเกินกำหนด::speeding
 ขึ้นเรือ::to board a boat
+ขุนช้างขุนแผน::Khun Chang Khun Phaen
 ขโมยของในร้าน::shoplifting
 ขโมยข้อมูล::data theft
 ขโมยรถ::car theft
@@ -91,6 +93,7 @@
 คันนา::paddy bank
 คันสตาร์ท::kick-start lever
 คันเร่ง::accelerator / throttle
+คาโป้::capo
 คำนึง::to take into account (formal)
 คีย์การ์ด::key card
 คีย์บอร์ด::keyboard
@@ -109,15 +112,18 @@
 จอแตก::cracked screen
 จังหวัด::province
 จับจ่าย::to shop (for daily needs)
+จับต้อง::to touch, handle
 จำกัด::to limit, restrict
 จำคุก::imprisonment
 จำนำ::to pawn
+จำลอง::model, replica; to simulate
 จำวัด::to sleep (of a monk)
 จำศีล::to hibernate
 จำเป็น::necessary
 จำเลย::defendant
 จึงเรียนมาเพื่อทราบ::for your information (closing)
 จึงเรียนมาเพื่อโปรดพิจารณา::for your consideration (closing)
+จุกหลอก::dummy / pacifier
 จ่ายค่าปรับ::to pay the fine
 จ่ายบิล::to pay a bill
 ฉะนั้น::therefore (formal)
@@ -215,6 +221,7 @@
 ถ้าอย่างนั้น::in that case
 ทนทาน::durable
 ทรงพระเจริญ::long live the King
+ทรงพลัง::powerful
 ทศนิยมสองตำแหน่ง::two decimal places
 ทองคำ::gold
 ทอดทิ้ง::to abandon
@@ -244,6 +251,7 @@
 ทุกสิ่งทุกอย่าง::everything
 ท่องเที่ยว::to travel; tourism
 ท่อไอเสีย::exhaust pipe
+ท้อแท้::discouraged
 ท้าทาย::to challenge; challenging
 นกเขา::dove
 นกเงือก::hornbill
@@ -341,6 +349,7 @@
 พึ่งพิง::to depend on, lean on
 พื้นเปียก::wet floor
 พูดเสียงดัง::to talk loudly
+พ่อมด::wizard
 ฟองน้ำ::sponge
 ฟังเพลง::to listen to music
 ฟังเพลิน::easy to get lost in
@@ -449,6 +458,7 @@
 ศูนย์อพยพ::evacuation centre
 สตรีมเกม::to stream games
 สตาร์ทไม่ติด::won't start
+สมุนไพร::herbs / herbal
 สยามเมืองยิ้ม::Siam, the land of smiles
 สระผม::to wash one's hair
 สวนศาสตร์::acoustics
@@ -511,6 +521,7 @@
 หน้าต่าง::window
 หน้าปัด::dashboard, dial
 หมอลำ::mor lam (Isan folk)
+หมากรุก::chess
 หมากัด::dog bite
 หมายความว่า::that means
 หมาหาย::lost dog
@@ -591,12 +602,14 @@
 เจ็บไข้ได้ป่วย::to fall ill
 เจ้าพระยา::Chao Phraya (the river)
 เจ้าภาพ::host (of an event)
+เช็คเด้ง::bounced cheque
 เช็ดกระจก::to clean the windows
 เช็ดโต๊ะ::to wipe the table
 เช่ามอเตอร์ไซค์::to rent a scooter
 เช่ารถ::to rent a car
 เซิร์ฟเวอร์::server
 เดินข้ามคน::to step over someone
+เดิมพัน::stake; to bet
 เด็ดขาด::absolutely / at all costs
 เต็มไปหมด::everywhere, all over the place
 เถอะน่า::come on!, just do it
@@ -698,6 +711,7 @@
 แม่นาก::Mae Nak (ghost wife of Phra Khanong)
 แม่มด::witch
 แยกถุง::separate bags (for soup and sauce)
+แยกแยะ::to tell apart, distinguish
 แล้วกัน::let's say …, … then (settling on it)
 แล้วก็::and then / and also
 แสดงว่า::so that means
@@ -707,6 +721,7 @@
 แอร์ไม่เย็น::the air-con isn't cooling
 โครงการ::(classifier) projects
 โจรสลัด::pirate
+โดยสาร::to travel (as a passenger)
 โดยไม่::without (doing)
 โทรไม่ติด::can't get through
 โปรตอน::proton
@@ -717,6 +732,7 @@
 โอ้โห::wow!
 ใครก็ได้::anyone
 ใจคอไม่ดี::uneasy, anxious
+ใจจดใจจ่อ::totally absorbed
 ใช่ปะ::right? / isn't it?
 ใช่มะ::right?
 ใช่ว่า::it's not as if …

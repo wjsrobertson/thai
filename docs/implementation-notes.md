@@ -14628,3 +14628,6 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
   Things), and เออ, อือ, โหย, หว่า, จารย์ and others in the interjections, particles and contractions. A loanword goes in under its dictionary
   spelling (ไลก์, อัป, เวอร์ชัน), with the common one in its note. How they're said often isn't how they're spelt, so 23 syllables went into
   `tools/tone_exceptions.txt`. Source: `…-spoken-core-3.json`.
+- **Batch 4,** 157 cards, 34 stories: Core Verbs: Bouncing, Jerking & Wiping; Solving, Guessing & Finishing; Core Words: Excited, Worn Out &
+  Hopeless; Messy, Plenty & Old-Fashioned; Views, Tales & Odds and Ends; Countries: Further Afield, Regions & Rivers; and a dozen into
+  topics that suited them (จุ๊บ, แฉ, ดูตัว, เจียว). พ่อมด, ลพบุรี and โปสการ์ด aren't on the list: stories needed them. Source: `…-spoken-core-4.json`.

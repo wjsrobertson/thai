@@ -137,6 +137,12 @@
   "phrase": "กระดานเทรดเจ็ดแห่ง",
   "phrase_en": "seven exchanges"
  },
+ "กระดิ่ง::(small) bell": {
+  "clf": "ใบ",
+  "english": "bells",
+  "phrase": "กระดิ่งสามใบ",
+  "phrase_en": "three bells"
+ },
  "กระดูก::bone": {
   "clf": "ชิ้น",
   "english": "bones",
@@ -224,6 +230,12 @@
   "english": "sabres",
   "phrase": "กระบี่สามเล่ม",
   "phrase_en": "three sabres"
+ },
+ "กระปุก::small jar; money box": {
+  "clf": "ใบ",
+  "english": "money boxes",
+  "phrase": "กระปุกสองใบ",
+  "phrase_en": "two money boxes"
  },
  "กระป๋อง::can / tin": {
   "clf": "self",
@@ -1584,6 +1596,12 @@
   "english": "civil cases",
   "phrase": "คดีแพ่งสี่คดี",
   "phrase_en": "four civil cases"
+ },
+ "คติ::motto, moral": {
+  "clf": "ข้อ",
+  "english": "mottoes",
+  "phrase": "คติสองข้อ",
+  "phrase_en": "two mottoes"
  },
  "คน::person / people": {
   "clf": "self",
@@ -3319,6 +3337,12 @@
   "phrase": "ฉาบสองคู่",
   "phrase_en": "two pairs of cymbals"
  },
+ "ฉายา::nickname, epithet; a monk's name in religion": {
+  "clf": "ชื่อ",
+  "english": "nicknames",
+  "phrase": "ฉายาสองชื่อ",
+  "phrase_en": "two nicknames"
+ },
  "ฉิ่ง::small cymbals": {
   "clf": "คู่",
   "english": "pairs of small cymbals",
@@ -4023,6 +4047,12 @@
   "phrase": "ดวงจันทร์สองดวง",
   "phrase_en": "two moons"
  },
+ "ดวงดาว::the stars": {
+  "clf": "ดวง",
+  "english": "stars",
+  "phrase": "ดวงดาวห้าดวง",
+  "phrase_en": "five stars"
+ },
  "ดวงตรา::seal, stamp (formal)": {
   "clf": "ดวง",
   "english": "stamps",
@@ -4696,6 +4726,12 @@
   "english": "numbers, digits",
   "phrase": "ตัวเลขหกตัว",
   "phrase_en": "six numbers, digits"
+ },
+ "ตัวเลือก::option, choice": {
+  "clf": "self",
+  "english": "options",
+  "phrase": "สามตัวเลือก",
+  "phrase_en": "three options"
  },
  "ตัวเศษ::numerator": {
   "clf": "ตัว",
@@ -6457,6 +6493,12 @@
   "phrase": "นาฬิกาแขวนหกเรือน",
   "phrase_en": "six wall clocks"
  },
+ "นิคม::estate (industrial), settlement": {
+  "clf": "แห่ง",
+  "english": "estates",
+  "phrase": "นิคมสองแห่ง",
+  "phrase_en": "two estates"
+ },
  "นิคมอุตสาหกรรม::industrial estate": {
   "clf": "แห่ง",
   "english": "industrial estates",
@@ -6562,6 +6604,12 @@
   "english": "knockouts",
   "phrase": "น็อกสิบครั้ง",
   "phrase_en": "ten knockouts"
+ },
+ "น่อง::calf (of the leg); drumstick": {
+  "clf": "ชิ้น",
+  "english": "drumsticks",
+  "phrase": "น่องสองชิ้น",
+  "phrase_en": "two drumsticks"
  },
  "น่องไก่::chicken drumstick": {
   "clf": "ชิ้น",
@@ -6708,6 +6756,12 @@
   "english": "services",
   "phrase": "บริการหกอย่าง",
   "phrase_en": "six services"
+ },
+ "บริวาร::followers, retinue": {
+  "clf": "คน",
+  "english": "followers",
+  "phrase": "บริวารสิบคน",
+  "phrase_en": "ten followers"
  },
  "บริษัท::company": {
   "clf": "แห่ง",
@@ -7269,6 +7323,12 @@
   "phrase": "สองประโยค",
   "phrase_en": "two sentences"
  },
+ "ปรากฏการณ์::phenomenon": {
+  "clf": "อย่าง",
+  "english": "phenomena",
+  "phrase": "ปรากฏการณ์สองอย่าง",
+  "phrase_en": "two phenomena"
+ },
  "ปราสาท::castle; (Khmer) stone temple": {
   "clf": "หลัง",
   "english": "castles",
@@ -7549,6 +7609,12 @@
   "phrase": "ปาฏิหาริย์เจ็ดครั้ง",
   "phrase_en": "seven miracles"
  },
+ "ปาน::birthmark": {
+  "clf": "จุด",
+  "english": "birthmarks",
+  "phrase": "ปานสองจุด",
+  "phrase_en": "two birthmarks"
+ },
  "ปาร์ตี้::party": {
   "clf": "งาน",
   "english": "parties",
@@ -7812,6 +7878,12 @@
   "english": "dads",
   "phrase": "ป๊าหกคน",
   "phrase_en": "six dads"
+ },
+ "ป๋า::dad; a generous older man, sugar daddy": {
+  "clf": "คน",
+  "english": "generous older men",
+  "phrase": "ป๋าสองคน",
+  "phrase_en": "two generous older men"
  },
  "ผนัง::wall (interior)": {
   "clf": "ด้าน",
@@ -9111,6 +9183,12 @@
   "phrase": "พ่อบ้านห้าคน",
   "phrase_en": "five butlers"
  },
+ "พ่อมด::wizard": {
+  "clf": "คน",
+  "english": "wizards",
+  "phrase": "พ่อมดสามคน",
+  "phrase_en": "three wizards"
+ },
  "พ่อสามี::father-in-law (husband's father)": {
   "clf": "คน",
   "english": "fathers-in-law",
@@ -9164,6 +9242,12 @@
   "english": "fossils",
   "phrase": "ฟอสซิลสิบชิ้น",
   "phrase_en": "ten fossils"
+ },
+ "ฟัก::winter melon; to hatch, sit on (eggs)": {
+  "clf": "ลูก",
+  "english": "winter melons",
+  "phrase": "ฟักสองลูก",
+  "phrase_en": "two winter melons"
  },
  "ฟังก์ชัน::function": {
   "clf": "self",
@@ -9375,6 +9459,12 @@
   "clf": null,
   "why": "poetic; not counted"
  },
+ "ภูมิภาค::region": {
+  "clf": "self",
+  "english": "regions",
+  "phrase": "หกภูมิภาค",
+  "phrase_en": "six regions"
+ },
  "ภูเขาไฟ::volcano": {
   "clf": "ลูก",
   "english": "volcanoes",
@@ -9392,6 +9482,12 @@
   "english": "ceremonial headbands",
   "phrase": "มงคลเจ็ดอัน",
   "phrase_en": "seven ceremonial headbands"
+ },
+ "มณฑล::province (of China)": {
+  "clf": "self",
+  "english": "provinces",
+  "phrase": "สามมณฑล",
+  "phrase_en": "three provinces"
  },
  "มด::ant": {
   "clf": "ตัว",
@@ -9719,6 +9815,12 @@
   "phrase": "มุมฉากสี่มุม",
   "phrase_en": "four right angles"
  },
+ "มุมมอง::point of view": {
+  "clf": "มุม",
+  "english": "points of view",
+  "phrase": "มุมมองสามมุม",
+  "phrase_en": "three points of view"
+ },
  "มุสลิม::Muslim": {
   "clf": "คน",
   "english": "Muslims",
@@ -9828,6 +9930,12 @@
   "english": "vehicles",
   "phrase": "ยานพาหนะสี่คัน",
   "phrase_en": "four vehicles"
+ },
+ "ยาพิษ::poison": {
+  "clf": "ขวด",
+  "english": "bottles of poison",
+  "phrase": "ยาพิษสองขวด",
+  "phrase_en": "two bottles of poison"
  },
  "ยาม::security guard": {
   "clf": "คน",
@@ -11625,6 +11733,12 @@
   "phrase": "วรรณยุกต์สี่รูป",
   "phrase_en": "four tone marks"
  },
+ "วลี::phrase": {
+  "clf": "self",
+  "english": "phrases",
+  "phrase": "สามวลี",
+  "phrase_en": "three phrases"
+ },
  "วอ::palanquin, sedan chair": {
   "clf": null,
   "why": "archaic"
@@ -11912,6 +12026,12 @@
   "english": "heroes",
   "phrase": "วีรบุรุษห้าคน",
   "phrase_en": "five heroes"
+ },
+ "วุ้น::jelly (agar)": {
+  "clf": "ชิ้น",
+  "english": "pieces of jelly",
+  "phrase": "วุ้นสามชิ้น",
+  "phrase_en": "three pieces of jelly"
  },
  "ว่าว::kite": {
   "clf": "ตัว",
@@ -12334,6 +12454,12 @@
  "สมุทร::ocean (literary)": {
   "clf": null,
   "why": "literary; not counted"
+ },
+ "สมุน::henchman": {
+  "clf": "คน",
+  "english": "henchmen",
+  "phrase": "สมุนสามคน",
+  "phrase_en": "three henchmen"
  },
  "สรรเสริญพระบารมี::praising the King (the royal anthem)": {
   "clf": null,
@@ -13682,6 +13808,12 @@
   "english": "bears",
   "phrase": "หมีสามตัว",
   "phrase_en": "three bears"
+ },
+ "หมุด::pin, stud": {
+  "clf": "ตัว",
+  "english": "pins",
+  "phrase": "หมุดห้าตัว",
+  "phrase_en": "five pins"
  },
  "หมูปิ้ง::grilled pork skewers": {
   "clf": "ไม้",
@@ -15053,6 +15185,12 @@
   "phrase": "เกรียนคีย์บอร์ดสิบคน",
   "phrase_en": "ten keyboard warriors"
  },
+ "เกร็ด::titbit, snippet": {
+  "clf": "เรื่อง",
+  "english": "titbits",
+  "phrase": "เกร็ดสองเรื่อง",
+  "phrase_en": "two titbits"
+ },
  "เกล็ด::scales": {
   "clf": "self",
   "english": "scales",
@@ -15482,6 +15620,12 @@
   "english": "loans",
   "phrase": "เงินกู้สิบก้อน",
   "phrase_en": "ten loans"
+ },
+ "เงินก้อน::lump sum": {
+  "clf": "ก้อน",
+  "english": "lump sums",
+  "phrase": "เงินก้อนสองก้อน",
+  "phrase_en": "two lump sums"
  },
  "เงินตรา::currency": {
   "clf": "สกุล",
@@ -16611,6 +16755,12 @@
   "phrase": "เม่นทะเลเก้าตัว",
   "phrase_en": "nine sea urchins"
  },
+ "เยน::yen": {
+  "clf": "self",
+  "english": "yen",
+  "phrase": "สิบเยน",
+  "phrase_en": "ten yen"
+ },
  "เยื่อหุ้มเซลล์::cell membrane": {
   "clf": null,
   "why": "unsure: a layer, not usually counted"
@@ -16766,6 +16916,12 @@
   "english": "short stories",
   "phrase": "เรื่องสั้นสี่เรื่อง",
   "phrase_en": "four short stories"
+ },
+ "เรื่องเล่า::tale, story (people tell)": {
+  "clf": "เรื่อง",
+  "english": "tales",
+  "phrase": "เรื่องเล่าสองเรื่อง",
+  "phrase_en": "two tales"
  },
  "เล::sea": {
   "clf": null,
@@ -17016,6 +17172,12 @@
  "เสียงโท::falling tone": {
   "clf": null,
   "why": "one of the five named tones, not counted"
+ },
+ "เสี่ย::rich businessman (often Thai-Chinese)": {
+  "clf": "คน",
+  "english": "rich men",
+  "phrase": "เสี่ยสองคน",
+  "phrase_en": "two rich men"
  },
  "เสี่ยว::friend for life (a sworn bond)": {
   "clf": "คน",
@@ -18491,6 +18653,12 @@
   "phrase": "โต๊ะเครื่องแป้งห้าตัว",
   "phrase_en": "five dressing tables"
  },
+ "โถ::jar, urn; aw, poor thing": {
+  "clf": "ใบ",
+  "english": "jars",
+  "phrase": "โถสองใบ",
+  "phrase_en": "two jars"
+ },
  "โททัด::TV": {
   "clf": "เครื่อง",
   "english": "TVs",
@@ -18600,6 +18768,12 @@
   "english": "promotions",
   "phrase": "เจ็ดโปรโมชั่น",
   "phrase_en": "seven promotions"
+ },
+ "โปสการ์ด::postcard": {
+  "clf": "ใบ",
+  "english": "postcards",
+  "phrase": "โปสการ์ดสามใบ",
+  "phrase_en": "three postcards"
  },
  "โพรง::burrow, hollow": {
   "clf": null,

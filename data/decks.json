@@ -471,7 +471,8 @@
         { "thai": "เลือด", "translit": "lʉ̂at", "english": "blood" },
         { "thai": "เจ็บ", "translit": "jèp", "english": "to hurt / be in pain", "note": "e.g. เจ็บหัว = my head hurts." },
         { "thai": "ปวด", "translit": "pùat", "english": "to ache", "note": "e.g. ปวดท้อง = stomach ache." },
-        { "thai": "เนื้อ", "translit": "nʉ́a", "english": "flesh, body" }
+        { "thai": "เนื้อ", "translit": "nʉ́a", "english": "flesh, body" },
+        { "thai": "ขับถ่าย", "translit": "khàp-thàai", "english": "to go to the toilet (polite, medical)" }
       ]
     },
     {
@@ -13663,6 +13664,141 @@
       "cards": ["อาจารย์::professor / instructor", "ใคร::who", "เรียน::to study / learn", "วิทย์::science (at school)", "มา::to come", "บ้าง::some / any (at all)", "เต้ย::Toei (nickname)", "ผม::I / me (male)", "ครับ::polite particle (male)", "จารย์::teacher, lecturer", "ดี::good", "งั้น::like that / then / in that case", "ช่วย::to help / please (do)", "ยก::to lift / raise / carry", "กล่อง::box", "นี้::this (after a noun)", "หน่อย::a little / please (softener for requests)", "ครับผม::yes, sir; certainly (a man, crisply)", "อื้อหือ::wow, whoa", "หนัก::heavy", "มาก::very / a lot", "เลย::completely / immediately / really", "เอา::to take / want (a thing)", "ไป::to go", "ไว้::(keep / for later)", "ชั้น::floor / storey", "ห้า::5 — five", "นะ::softener / \"you know?\"", "ลิฟต์::lift / elevator", "เสีย::broken / spoiled / to lose", "แล้ว::already / and then", "มัน::it / (rude) he, she", "เกี่ยว::to reap (rice); to hook; to have to do with", "กับ::with / and", "ตรงไหน::exactly where / which spot", "แรงโน้มถ่วง::gravity", "ไง::how / so? / you know / hey"]
     },
     {
+      "id": "rs-grandpas-motorbike",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Grandpa's Motorbike",
+      "description": "It's older than his grandson, and louder.",
+      "passage": [{"th": "เต้ย: มอเตอร์ไซค์|ปู่|เชย|มาก|เลย", "en": "Toei: \"Your motorbike's so old-fashioned, Grandpa.\""}, {"th": "ปู่: เชย แต่|แกร่ง|นะ", "en": "Grandpa: \"Old-fashioned, but tough.\""}, {"th": "ปู่|เบิ้ล|เครื่อง|สอง|ที เสียงดัง|ไป|ทั้ง|ซอย", "en": "Grandpa revs the engine twice. The whole lane can hear it."}, {"th": "เต้ย: ปู่|ยัง|ซิ่ง|ไหว|เหรอ|ครับ", "en": "Toei: \"Can you still race it, Grandpa?\""}, {"th": "ปู่: ขึ้น|มา|สิ ใส่|หมวกกันน็อก|ด้วย", "en": "Grandpa: \"Get on. And put your helmet on.\""}, {"th": "ปู่|ขับ|ช้า|มาก เต่า|ยัง|เร็ว|กว่า", "en": "Grandpa drives very slowly. A turtle would be faster."}, {"th": "เต้ย: แบบ|นี้|เรียก|ว่า|ซิ่ง|เหรอ|ครับ", "en": "Toei: \"Is this what you call racing?\""}, {"th": "ปู่: ซิ่ง|แล้ว ปกติ|ช้า|กว่า|นี้|อีก", "en": "Grandpa: \"This is racing. Normally I'm even slower.\""}],
+      "cards": ["เต้ย::Toei (nickname)", "มอเตอร์ไซค์::motorbike", "ปู่::grandfather (paternal)", "เชย::old-fashioned, uncool", "มาก::very / a lot", "เลย::completely / immediately / really", "แต่::but", "แกร่ง::tough, strong", "นะ::softener / \"you know?\"", "เบิ้ล::to double; to rev (an engine)", "เครื่อง::machine / device / engine", "สอง::2 — two", "ที::once (softener) / time", "เสียงดัง::loud, noisy", "ไป::to go", "ทั้ง::both / all / entire", "ซอย::side street / lane", "ยัง::still / yet / not yet", "ซิ่ง::to race, tear along (in a car, on a motorbike)", "ไหว::able to cope / manage", "เหรอ::really? / is that so?", "ครับ::polite particle (male)", "ขึ้น::to go up / get on", "มา::to come", "สิ::emphatic / \"do it\"", "ใส่::to put in / wear / put on", "หมวกกันน็อก::helmet", "ด้วย::too / also / with / please", "ขับ::to drive", "ช้า::slow", "เต่า::turtle, tortoise", "เร็ว::fast / quick", "กว่า::more … than (comparative)", "แบบนี้::like this, this kind", "แบบ::kind / style / like…", "นี้::this (after a noun)", "เรียก::to call (a name / summon)", "ว่า::that (reporting) / to say", "แล้ว::already / and then", "ปกติ::normal / usually", "อีก::again / more / another"]
+    },
+    {
+      "id": "rs-pure-orange",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Pure Orange",
+      "description": "Nothing added. Well, almost nothing.",
+      "passage": [{"th": "แม่ค้า: น้ำส้ม|คั้น|สด|จ้ะ เพียว|ร้อย|เปอร์เซ็นต์", "en": "Seller: \"Freshly squeezed orange juice! A hundred per cent pure.\""}, {"th": "เจมส์: ไม่|ใส่|น้ำตาล|ใช่|ไหม|ครับ", "en": "James: \"You don't put sugar in, do you?\""}, {"th": "แม่ค้า|ปาด|เหงื่อ แล้ว|ก็|ยิ้ม", "en": "The seller wipes the sweat away, and smiles."}, {"th": "แม่ค้า: ใส่|นิดเดียว|จ้ะ", "en": "Seller: \"Only a little, dear.\""}, {"th": "เจมส์: แล้ว|น้ำแข็ง|ล่ะ|ครับ", "en": "James: \"And ice?\""}, {"th": "แม่ค้า: โปะ|ข้างบน|นิดเดียว", "en": "Seller: \"Just a little, piled on top.\""}, {"th": "เจมส์|กิน|จน|เกลี้ยง", "en": "James drinks every drop."}, {"th": "เจมส์: ส้ม|เมือง|ไทย|หวาน|มาก|เลย|ครับ", "en": "James: \"Thai oranges are so sweet!\""}],
+      "cards": ["แม่ค้า::vendor (woman)", "น้ำส้ม::orange juice", "คั้น::to squeeze (for the juice)", "สด::fresh", "จ้ะ::casual yes / soft polite (to someone younger or close)", "เพียว::pure, neat (nothing added)", "ร้อย::100 — hundred", "เปอร์เซ็นต์::percent", "เจมส์::James (nickname, from English)", "ไม่::not / no", "ใส่::to put in / wear / put on", "น้ำตาล::sugar", "ใช่::yes / that's right", "ไหม::yes/no question particle", "ครับ::polite particle (male)", "ปาด::to wipe off; to cut in (in traffic)", "เหงื่อ::sweat", "แล้ว::already / and then", "ก็::then / also / well…", "ยิ้ม::to smile", "นิดเดียว::just a tiny bit", "น้ำแข็ง::ice", "ล่ะ::\"so?\" / \"and what about?\"", "โปะ::to pile on top; to pay extra (off a debt)", "ข้างบน::above / upstairs", "กิน::to eat", "จน::until / poor", "เกลี้ยง::all gone, not a scrap left", "ส้ม::orange", "เมือง::city / town", "ไทย::Thai", "หวาน::sweet", "มาก::very / a lot", "เลย::completely / immediately / really"]
+    },
+    {
+      "id": "rs-dont-watch-it-alone",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Don't Watch It Alone",
+      "description": "A horror film at midnight.",
+      "passage": [{"th": "มิ้นท์: หนัง|เรื่อง|นี้|สยอง|มาก อย่า|ดู|คน|เดียว|นะ", "en": "Mint: \"This film's horrifying. Don't watch it alone.\""}, {"th": "ก้อง: ฉัน|ไม่|กลัว|หรอก", "en": "Kong: \"I'm not scared.\""}, {"th": "เที่ยงคืน ก้อง|นั่ง|ดู|อยู่|คน|เดียว", "en": "At midnight, Kong sits watching it alone."}, {"th": "ผี|ค่อย_ๆ|หัน|หน้า|มา แล้ว|ภาพ|ก็|กระตุก", "en": "The ghost slowly turns its face, and the picture jerks."}, {"th": "ไฟ|ดับ ก้อง|หวาดกลัว|จน|ไม่|กล้า|ขยับ", "en": "The lights go out. Kong is too terrified to move."}, {"th": "อะไร|บาง|อย่าง|นิ่ม|มา|โดน|ขา|เขา", "en": "Something soft touches his leg."}, {"th": "ก้อง|เกือบ|สลบ", "en": "Kong nearly passes out."}, {"th": "แมว|กระโดด|ขึ้น|มา|นั่ง|บน|ตัก|เขา", "en": "The cat jumps up and sits on his lap."}, {"th": "ก้อง: ต่อไป เรา|ดู|การ์ตูน|กัน|นะ", "en": "Kong: \"From now on, let's watch cartoons.\""}],
+      "cards": ["มิ้นท์::Mint (nickname, from English)", "หนัง::movie / film", "เรื่อง::story / matter / about", "นี้::this (after a noun)", "สยอง::horrifying, gruesome", "มาก::very / a lot", "อย่า::don't", "ดู::to look / to watch", "คนเดียว::alone / by oneself", "คน::person / people", "เดียว::single / alone / one", "นะ::softener / \"you know?\"", "ก้อง::Kong (nickname; lit. to echo)", "ฉัน::I / me (female, informal)", "ไม่::not / no", "กลัว::to be afraid / scared", "หรอก::particle softening denials", "เที่ยงคืน::midnight", "นั่ง::to sit", "อยู่::ongoing (after verb)", "ผี::ghost", "ค่อย ๆ::gradually / bit by bit", "หัน::to turn (to face)", "หน้า::face / front", "มา::to come", "แล้ว::already / and then", "ภาพ::image / scene", "ก็::then / also / well…", "กระตุก::to jerk, twitch; to lag (of video)", "ไฟ::light / fire / electricity", "ดับ::to go out (a light) / die out", "หวาดกลัว::terrified, fearful", "จน::until / poor", "กล้า::to dare / brave", "ขยับ::to move / shift", "อะไร::what", "บางอย่าง::something, some things", "บาง::some", "อย่าง::kind / like / as", "นิ่ม::soft (to the touch)", "โดน::to get (hit) — bad-news passive", "ขา::leg", "เขา::he / she / they", "เกือบ::almost / nearly", "สลบ::to pass out, be knocked out", "แมว::cat", "กระโดด::to jump", "ขึ้น::to go up / get on", "บน::on / on top of / above", "ตัก::to scoop / ladle out", "ต่อไป::next / from now on", "เรา::we / us / I (casual)", "การ์ตูน::comic, cartoon", "กัน::together / each other"]
+    },
+    {
+      "id": "rs-the-money-box",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "The Money Box",
+      "description": "He never comes out for dinner. There's a reason.",
+      "passage": [{"th": "ก้อง|หยอด|เงิน|ใส่|กระปุก|ทุก|วัน", "en": "Kong drops money into his money box every day."}, {"th": "เพื่อน: งก|จัง ไป|กิน|หมูกระทะ|กัน|เถอะ", "en": "Friend: \"You're so stingy. Come out for a barbecue.\""}, {"th": "ก้อง: ไม่|ได้ ฉัน|เป็นหนี้|อยู่", "en": "Kong: \"I can't. I'm in debt.\""}, {"th": "สอง|ปี|ผ่าน|ไป ก้อง|ทุบ|กระปุก", "en": "Two years go by, and Kong smashes the money box."}, {"th": "เบ็ดเสร็จ|ได้|สี่|หมื่น|บาท", "en": "All in, there's forty thousand baht."}, {"th": "ก้อง: ได้|เงินก้อน|แล้ว จะ|เอา|ไป|โปะ|หนี้|ให้|หมด", "en": "Kong: \"A lump sum at last! I'm going to pay off all I owe.\""}, {"th": "เพื่อน: เป็นหนี้|ใคร|เหรอ", "en": "Friend: \"Who do you owe?\""}, {"th": "ก้อง: แม่ แม่|ไม่|เคย|ทวง|เลย|สัก|ครั้ง", "en": "Kong: \"My mum. She's never asked for it, not once.\""}],
+      "cards": ["ก้อง::Kong (nickname; lit. to echo)", "หยอด::to drop a flirty line", "เงิน::money / silver", "ใส่::to put in / wear / put on", "กระปุก::small jar; money box", "ทุก::every", "วัน::day", "เพื่อน::friend", "งก::stingy, tight-fisted", "จัง::so / really (casual)", "ไป::to go", "กิน::to eat", "หมูกระทะ::Thai barbecue hotpot (lit. pork pan)", "กัน::together / each other", "เถอะ::let's / go ahead and (suggestion)", "ไม่::not / no", "ได้::can / get / did", "ฉัน::I / me (female, informal)", "เป็นหนี้::to be in debt, owe", "อยู่::ongoing (after verb)", "สอง::2 — two", "ปี::year", "ผ่าน::to pass / through", "ทุบ::to smash, pound", "เบ็ดเสร็จ::all in, altogether", "สี่::4 — four", "หมื่น::10,000 — ten thousand", "บาท::baht (currency)", "เงินก้อน::lump sum", "แล้ว::already / and then", "จะ::will / going to", "เอา::to take / want (a thing)", "โปะ::to pile on top; to pay extra (off a debt)", "หนี้::debt", "ให้::to give / let / for", "หมด::all gone / used up", "ใคร::who", "เหรอ::really? / is that so?", "แม่::mother / mum", "เคย::have ever / used to (do)", "ทวง::to ask for (a debt, something owed)", "เลย::at all / totally / so (then)", "สัก::just (one) / about", "ครั้ง::(classifier) times / occurrences"]
+    },
+    {
+      "id": "rs-big-spender",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Big Spender",
+      "description": "Payday, and tonight dinner is on him.",
+      "passage": [{"th": "ตั้ม: วันนี้|เงินเดือน|ออก เดี๋ยว|ฉัน|เลี้ยง|เอง", "en": "Tum: \"It's payday. Dinner's on me.\""}, {"th": "แป้ง: โอ้โห วันนี้|เป็น|ป๋า|เลย|นะ", "en": "Paeng: \"Wow, quite the sugar daddy today.\""}, {"th": "พอ|กิน|เสร็จ|ปั๊บ พนักงาน|ก็|เอา|บิล|มา", "en": "The moment they finish eating, the waiter brings the bill."}, {"th": "พนักงาน: เบ็ดเสร็จ|สอง|พัน|บาท|ครับ", "en": "Waiter: \"Two thousand baht altogether.\""}, {"th": "ตั้ม|เปิด|กระเป๋า|เงิน แล้ว|ก็|เงียบ", "en": "Tum opens his wallet, and goes quiet."}, {"th": "ตั้ม: ลืม|บัตร|ไว้|ที่|บ้าน", "en": "Tum: \"I've left my card at home.\""}, {"th": "แป้ง|จ่าย|เงิน แล้ว|จุ๊บ|แก้ม|เขา", "en": "Paeng pays, then kisses him on the cheek."}, {"th": "แป้ง: ไป|กัน|เถอะ|ป๋า", "en": "Paeng: \"Come on then, big spender.\""}],
+      "cards": ["ตั้ม::Tum (nickname)", "วันนี้::today", "เงินเดือน::salary", "ออก::to go out / exit / leave", "เดี๋ยว::in a moment / wait", "ฉัน::I / me (female, informal)", "เลี้ยง::to treat (pay for others)", "เอง::self / just / only", "แป้ง::Paeng (nickname; lit. powder)", "โอ้โห::wow!", "เป็น::to be (identity / role)", "ป๋า::dad; a generous older man, sugar daddy", "เลย::completely / immediately / really", "นะ::softener / \"you know?\"", "พอ::enough / as soon as", "กิน::to eat", "เสร็จ::finished / done", "ปั๊บ::the moment (that), at once", "พนักงาน::employee / staff member", "ก็::then / also / well…", "เอา::to take / want (a thing)", "บิล::bill", "มา::to come", "เบ็ดเสร็จ::all in, altogether", "สอง::2 — two", "พัน::1,000 — thousand", "บาท::baht (currency)", "ครับ::polite particle (male)", "เปิด::to open / turn on", "กระเป๋าเงิน::wallet / purse", "กระเป๋า::bag", "เงิน::money / silver", "แล้ว::already / and then", "เงียบ::quiet / silent", "ลืม::to forget", "บัตร::card / pass / ticket", "ไว้::(keep / for later)", "ที่::at", "บ้าน::house / home", "จ่าย::to pay", "จุ๊บ::to give a kiss; mwah", "แก้ม::cheek", "เขา::he / she / they", "ไป::to go", "กัน::together / each other", "เถอะ::let's / go ahead and (suggestion)"]
+    },
+    {
+      "id": "rs-one-table-many-countries",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "One Table, Many Countries",
+      "description": "Everyone in the Thai class brings a dish.",
+      "passage": [{"th": "ห้องเรียน|ภาษา|ไทย|มี|นักเรียน|จาก|หลาย|ประเทศ", "en": "The Thai class has students from many countries."}, {"th": "มี|คน|จาก|แคนาดา ไต้หวัน บราซิล แล้ว|ก็|อียิปต์", "en": "There are people from Canada, Taiwan, Brazil and Egypt."}, {"th": "ครู: วันนี้|ใคร|เอา|อะไร|มา|กิน|บ้าง|คะ", "en": "Teacher: \"Who's brought what to eat today?\""}, {"th": "คน|จาก|เกาหลีใต้|เอา|ไก่|ทอด|มา ส่วน|คน|จาก|ยูเครน|เอา|ซุป|มา", "en": "The one from South Korea has brought fried chicken, and the one from Ukraine, soup."}, {"th": "ครู: แล้ว|เจมส์|ล่ะ|คะ", "en": "Teacher: \"And what about you, James?\""}, {"th": "เจมส์: คน|นิวซีแลนด์|อย่าง|ผม|ทำ|อาหาร|ไม่|เป็น|ครับ เอา|ส้มตำ|มา", "en": "James: \"I'm from New Zealand, and I can't cook. I've brought papaya salad.\""}, {"th": "ครู: ซื้อ|ที่ไหน|คะ", "en": "Teacher: \"Where did you buy it?\""}, {"th": "เจมส์: หน้า|โรงเรียน|ครับ", "en": "James: \"In front of the school.\""}, {"th": "ส้มตำ|หมด|ก่อน|อย่าง|อื่น", "en": "The papaya salad is the first thing to go."}],
+      "cards": ["ห้องเรียน::classroom", "ภาษา::language", "ไทย::Thai", "มี::to have / there is", "นักเรียน::student, pupil", "จาก::from", "หลาย::many / several", "ประเทศ::country", "คน::person / people", "แคนาดา::Canada", "ไต้หวัน::Taiwan", "บราซิล::Brazil", "แล้ว::already / and then", "ก็::then / also / well…", "อียิปต์::Egypt", "ครู::teacher / coach", "วันนี้::today", "ใคร::who", "เอา::to take / want (a thing)", "อะไร::what", "มา::to come", "กิน::to eat", "บ้าง::some / any (at all)", "คะ::polite particle (female, question)", "เกาหลีใต้::South Korea", "ไก่ทอด::fried chicken", "ไก่::chicken", "ทอด::to deep-fry", "ส่วน::part / as for", "ยูเครน::Ukraine", "ซุป::soup", "เจมส์::James (nickname, from English)", "ล่ะ::\"so?\" / \"and what about?\"", "นิวซีแลนด์::New Zealand", "อย่าง::kind / like / as", "ผม::I / me (male)", "ทำ::to do / to make", "อาหาร::food", "ไม่::not / no", "เป็น::to be (identity / role)", "ครับ::polite particle (male)", "ส้มตำ::papaya salad", "ซื้อ::to buy", "ที่ไหน::where", "หน้า::in front of", "โรงเรียน::school", "หมด::all gone / used up", "ก่อน::before / first", "อื่น::other / else"]
+    },
+    {
+      "id": "rs-what-did-you-eat",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "What Did You Eat?",
+      "description": "A patient holds his belly.",
+      "passage": [{"th": "หมอ: เป็น|อะไร|มา|ครับ", "en": "Doctor: \"What's the matter?\""}, {"th": "โอ๊ต: ท้อง|อืด|ครับ แล้ว|ก็|จุก|ตรงนี้", "en": "Oat: \"I'm bloated, and there's a tight pain just here.\""}, {"th": "หมอ|มอง|พุง|ที่|โป่ง|ออก|มา", "en": "The doctor looks at his bulging belly."}, {"th": "หมอ: ขับถ่าย|ปกติ|ไหม|ครับ", "en": "Doctor: \"Are you going to the toilet normally?\""}, {"th": "โอ๊ต: ปกติ|ครับ", "en": "Oat: \"Yes, normally.\""}, {"th": "หมอ: เมื่อวาน|กิน|อะไร|ไป|บ้าง", "en": "Doctor: \"What did you eat yesterday?\""}, {"th": "โอ๊ต: น่อง|ไก่|สิบ|ชิ้น|ครับ แล้ว|ก็|วุ้น", "en": "Oat: \"Ten chicken drumsticks, and some jelly.\""}, {"th": "หมอ: แค่|นั้น|เหรอ|ครับ", "en": "Doctor: \"Is that all?\""}, {"th": "โอ๊ต: ข้าว|อีก|สาม|จาน|ครับ", "en": "Oat: \"And three plates of rice.\""}, {"th": "หมอ: คุณ|ไม่|ได้|ป่วย|ครับ คุณ|แค่|อิ่ม", "en": "Doctor: \"You're not ill. You're just full.\""}],
+      "cards": ["หมอ::doctor", "เป็น::to be (identity / role)", "อะไร::what", "มา::to come", "ครับ::polite particle (male)", "โอ๊ต::Oat (nickname, from English)", "ท้อง::stomach / belly", "อืด::bloated; sluggish", "แล้ว::already / and then", "ก็::then / also / well…", "จุก::to have a tight pain (in the belly), be winded; to choke up", "ตรงนี้::right here", "มอง::to look at / gaze", "พุง::belly / tummy (casual)", "ที่::that / which / at / place", "โป่ง::to bulge, swell out", "ออก::to go out / exit / leave", "ขับถ่าย::to go to the toilet (polite, medical)", "ปกติ::normal / usually", "ไหม::yes/no question particle", "เมื่อวาน::yesterday", "กิน::to eat", "ไป::to go", "บ้าง::some / any (at all)", "น่อง::calf (of the leg); drumstick", "ไก่::chicken", "สิบ::10 — ten", "ชิ้น::(classifier) pieces / slices", "วุ้น::jelly (agar)", "แค่::only / just", "นั้น::that (after a noun)", "เหรอ::really? / is that so?", "ข้าว::rice", "อีก::again / more / another", "สาม::3 — three", "จาน::(classifier) plates / servings of food", "คุณ::you (polite)", "ไม่::not / no", "ได้::can / get / did", "ป่วย::sick / ill", "อิ่ม::full (after eating)"]
+    },
+    {
+      "id": "rs-the-same-birthmark",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "The Same Birthmark",
+      "description": "A baby, a mother and a grandmother.",
+      "passage": [{"th": "ลูก|ของ|แนน|อายุ|หก|เดือน|แล้ว", "en": "Nan's baby is six months old now."}, {"th": "หมอ: พัฒนาการ|ดี|มาก|ค่ะ แลบ|ลิ้น|เก่ง|ด้วย", "en": "Doctor: \"Development's very good. And what a talent for sticking out a tongue.\""}, {"th": "แนน: ที่|แขน|มี|ปาน|ค่ะ จะ|เป็น|อะไร|ไหม|คะ", "en": "Nan: \"There's a birthmark on one arm. Is it anything to worry about?\""}, {"th": "หมอ: ไม่|เป็น|อะไร|เลย|ค่ะ", "en": "Doctor: \"Not at all.\""}, {"th": "ยาย: แม่|ก็|มี ตรง|นี้|เหมือน|กัน", "en": "Grandma: \"I have one too. In the same place.\""}, {"th": "แนน: อ้าว หนู|ก็|มี|ค่ะ", "en": "Nan: \"Oh! So have I.\""}, {"th": "ยาย: งั้น|ก็|หลาน|ยาย|แน่_ๆ", "en": "Grandma: \"Then this is my grandchild, no doubt about it.\""}, {"th": "ลูก|มอง|ยาย แล้ว|ก็|แลบ|ลิ้น|อีก", "en": "The baby looks at Grandma, and out comes the tongue again."}],
+      "cards": ["ลูก::child / kid (one's own)", "ของ::of / belonging to", "แนน::Nan (nickname)", "อายุ::age", "หก::6 — six", "เดือน::month", "แล้ว::already / and then", "หมอ::doctor", "พัฒนาการ::development (of a child, an art)", "ดี::good", "มาก::very / a lot", "ค่ะ::polite particle (female, statement)", "แลบ::to stick out (the tongue); to flash (of lightning)", "ลิ้น::tongue", "เก่ง::good at / clever", "ด้วย::too / also / with / please", "ที่::at", "แขน::arm", "มี::to have / there is", "ปาน::birthmark", "จะ::will / going to", "เป็น::to be (identity / role)", "อะไร::what", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "ไม่::not / no", "เลย::at all / totally / so (then)", "ยาย::grandmother (maternal)", "แม่::mother / mum", "ก็::then / also / well…", "ตรง::straight / exactly / at", "นี้::this (after a noun)", "เหมือน::like / as / similar", "กัน::together / each other", "อ้าว::huh?! (that's unexpected)", "หนู::I / me (girl or young woman, to elders)", "งั้น::like that / then / in that case", "หลาน::nephew / niece / grandchild", "แน่ ๆ::for sure, definitely", "มอง::to look at / gaze", "อีก::again / more / another"]
+    },
+    {
+      "id": "rs-it-isnt-flying",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "It Isn't Flying",
+      "description": "Grandma's phone has stopped working.",
+      "passage": [{"th": "ย่า: โทรศัพท์|ย่า|เชื่อมต่อ|เน็ต|ไม่|ได้|ลูก", "en": "Grandma: \"My phone won't connect to the internet, dear.\""}, {"th": "หลาน: มี|อะไร|เด้ง|ขึ้น|มา|ไหม|คะ", "en": "Granddaughter: \"Does anything pop up?\""}, {"th": "ย่า: ไม่|มี มี|แต่|รูป|เครื่องบิน", "en": "Grandma: \"No. There's only a picture of an aeroplane.\""}, {"th": "หลาน: ย่า|กด|ตรง|รูป|เครื่องบิน|เลย|ค่ะ", "en": "Granddaughter: \"Tap the aeroplane, Grandma.\""}, {"th": "ย่า: กด|แล้ว ไม่|เห็น|บิน|เลย", "en": "Grandma: \"I have. It isn't flying.\""}, {"th": "หลาน: แล้ว|เน็ต|มา|หรือยัง|คะ", "en": "Granddaughter: \"And is the internet back?\""}, {"th": "ย่า: มา|แล้ว โอ้โห ข้อความ|เด้ง|มา|เพียบ|เลย", "en": "Grandma: \"It is. Goodness, there are loads of messages popping up.\""}, {"th": "ย่า: มึน|ไป|หมด|แล้ว ปิด|ก่อน|นะ", "en": "Grandma: \"My head's spinning. I'm turning it off.\""}],
+      "cards": ["ย่า::grandmother (paternal)", "โทรศัพท์::telephone / phone", "เชื่อมต่อ::to connect", "เน็ต::net / internet (short)", "ไม่::not / no", "ได้::can / get / did", "ลูก::child / kid (one's own)", "หลาน::nephew / niece / grandchild", "มี::to have / there is", "อะไร::what", "เด้ง::to bounce, spring up; to pop up (on a screen)", "ขึ้น::to go up / get on", "มา::to come", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "แต่::but", "รูป::photo / picture / shape", "เครื่องบิน::airplane", "กด::to press", "ตรง::straight / exactly / at", "เลย::completely / immediately / really", "ค่ะ::polite particle (female, statement)", "แล้ว::already / and then", "เห็น::to see / think (opinion)", "บิน::to fly", "หรือยัง::… yet? (question tag)", "โอ้โห::wow!", "ข้อความ::message / text", "เพียบ::loads, packed", "มึน::dazed, fuzzy-headed", "ไป::to go", "หมด::all gone / used up", "ปิด::to close / turn off", "ก่อน::before / first", "นะ::softener / \"you know?\""]
+    },
+    {
+      "id": "rs-one-more-level",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "One More Level",
+      "description": "Three days, one shirt.",
+      "passage": [{"th": "อาร์ม|หมกมุ่น|อยู่|กับ|เกม|มา|สาม|วัน|แล้ว", "en": "Arm has been obsessed with a game for three days."}, {"th": "เสื้อ|ก็|ยับ โต๊ะ|ก็|เลอะ", "en": "His shirt is creased, and the table's a mess."}, {"th": "แฟน: จาน|แยะ|ขนาดนี้ จะ|ล้าง|เมื่อไหร่", "en": "Girlfriend: \"All these plates! When are you going to wash them?\""}, {"th": "อาร์ม: ขอ|อีก|ด่าน|เดียว", "en": "Arm: \"Just one more level.\""}, {"th": "แฟน: ไหน ขอ|ลอง|หน่อย", "en": "Girlfriend: \"Here, let me try.\""}, {"th": "เธอ|กด|รัว|มาก ห้า|นาที|ก็|ผ่าน", "en": "She taps like mad, and five minutes later the level's done."}, {"th": "แฟน: ผ่าน|แล้ว ไป|ล้าง|จาน|ได้", "en": "Girlfriend: \"Done. Now you can go and wash up.\""}],
+      "cards": ["อาร์ม::Arm (nickname, from English)", "หมกมุ่น::to be obsessed (with)", "อยู่::ongoing (after verb)", "กับ::with / and", "เกม::game", "มา::to come", "สาม::3 — three", "วัน::day", "แล้ว::already / and then", "เสื้อ::shirt / top", "ก็::then / also / well…", "ยับ::creased, crumpled; wrecked", "โต๊ะ::table / desk", "เลอะ::smeared, messy", "แฟน::boyfriend / girlfriend / partner", "จาน::plate / dish", "แยะ::lots, plenty", "ขนาดนี้::this much, to this extent", "จะ::will / going to", "ล้าง::to wash", "เมื่อไหร่::when", "ขอ::to ask for / may I", "อีก::again / more / another", "ด่าน::level, stage", "เดียว::single / alone / one", "ไหน::where / which", "ลอง::to try (out)", "หน่อย::a little / please (softener for requests)", "เธอ::you (intimate) / she", "กด::to press", "รัว::rapid, one after another (drums, shots, typing)", "มาก::very / a lot", "ห้า::5 — five", "นาที::minute", "ผ่าน::to pass / through", "ไป::to go", "ได้::can / get / did"]
+    },
+    {
+      "id": "rs-the-dog-on-a-diet",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "The Dog on a Diet",
+      "description": "Somebody is still feeding it.",
+      "passage": [{"th": "ย่า|ขุน|หมา|จน|อ้วน", "en": "Grandma has fed the dog until it's fat."}, {"th": "หมอ: หมา|ตัว|นี้|ต้อง|ลด|น้ำหนัก|นะ|คะ", "en": "Vet: \"This dog has to lose weight.\""}, {"th": "ย่า: มัน|ไม่|อ้วน|หรอก ขน|มัน|หนา", "en": "Grandma: \"It isn't fat. It has thick fur.\""}, {"th": "หมอ: ห้าม|ให้|ขนม|อีก|นะ|คะ", "en": "Vet: \"No more treats, please.\""}, {"th": "ย่า: โถ น่าสงสาร|จัง", "en": "Grandma: \"Aw, poor thing.\""}, {"th": "เดือน|ต่อ|มา หมา|ก็|ยัง|หนัก|เท่า|เดิม", "en": "A month later, the dog weighs the same as ever."}, {"th": "ย่า: แปลก|จัง ย่า|ไม่|ได้|ให้|อะไร|เลย|นะ", "en": "Grandma: \"How strange. I haven't given it a thing.\""}, {"th": "หลาน|หัน|ไป|มอง|ปู่ ปู่|รีบ|เช็ด|มือ", "en": "Their granddaughter turns to look at Grandpa, who hurriedly wipes his hands."}],
+      "cards": ["ย่า::grandmother (paternal)", "ขุน::to fatten up; khun (an old title); king (in chess)", "หมา::dog (casual)", "จน::until / poor", "อ้วน::fat", "หมอ::doctor", "ตัว::(classifier) animals, clothing, furniture", "นี้::this (after a noun)", "ต้อง::must / have to", "ลดน้ำหนัก::to lose weight", "ลด::to reduce / give a discount", "น้ำหนัก::weight", "นะ::softener / \"you know?\"", "คะ::polite particle (female, question)", "มัน::it / (rude) he, she", "ไม่::not / no", "หรอก::particle softening denials", "ขน::fur, animal hair", "หนา::thick", "ห้าม::to forbid / no (doing)", "ให้::to give / let / for", "ขนม::snack / sweet", "อีก::again / more / another", "โถ::jar, urn; aw, poor thing", "น่าสงสาร::pitiful / poor thing", "จัง::so / really (casual)", "เดือน::month", "ต่อมา::later / afterwards", "ต่อ::to continue / connect / per", "มา::to come", "ก็::then / also / well…", "ยัง::still / yet / not yet", "หนัก::heavy", "เท่า::equal / times (as much)", "เดิม::usual / same as before", "แปลก::strange", "ได้::can / get / did", "อะไร::what", "เลย::at all / totally / so (then)", "หลาน::nephew / niece / grandchild", "หัน::to turn (to face)", "ไป::to go", "มอง::to look at / gaze", "ปู่::grandfather (paternal)", "รีบ::to hurry", "เช็ด::to wipe", "มือ::hand"]
+    },
+    {
+      "id": "rs-a-hundred-yen",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "A Hundred Yen",
+      "description": "The toy machine in Tokyo.",
+      "passage": [{"th": "แพร|ไป|เที่ยว|ญี่ปุ่น", "en": "Prae is on holiday in Japan."}, {"th": "เธอ|อยาก|ได้|ตุ๊กตา|ใน|ตู้ หยอด|ไป|สาม|พัน|เยน|แล้ว|ก็|ไม่|ได้", "en": "She wants a toy from a machine. She's put in three thousand yen, and still nothing."}, {"th": "แพร: วันนี้|ไม่|เฮง|เลย", "en": "Prae: \"I'm not in luck today.\""}, {"th": "ยาย|คน|หนึ่ง|เดิน|มา หยอด|แค่|ร้อย|เยน", "en": "An old lady walks up, and puts in just a hundred yen."}, {"th": "ตุ๊กตา|หล่น|ลง|มา|สอง|ตัว", "en": "Two toys drop down."}, {"th": "ยาย|ยิ้ม แล้ว|ให้|แพร|ตัว|หนึ่ง", "en": "The old lady smiles, and gives one to Prae."}, {"th": "แพร: เฮง|แล้ว", "en": "Prae: \"Now I'm in luck.\""}],
+      "cards": ["แพร::Prae (nickname; lit. fine silk)", "ไป::to go", "เที่ยว::to go out / travel for fun", "ญี่ปุ่น::Japan", "เธอ::you (intimate) / she", "อยาก::to want (to do)", "ได้::can / get / did", "ตุ๊กตา::doll; soft toy", "ใน::in / inside", "ตู้::cabinet / cupboard / wardrobe", "หยอด::to drop a flirty line", "สาม::3 — three", "พัน::1,000 — thousand", "เยน::yen", "แล้ว::already / and then", "ก็::then / also / well…", "ไม่::not / no", "วันนี้::today", "เฮง::lucky, in luck", "เลย::at all / totally / so (then)", "ยาย::granny (any old woman)", "คน::(classifier) people", "หนึ่ง::1 — one", "เดิน::to walk", "มา::to come", "แค่::only / just", "ร้อย::100 — hundred", "หล่น::to fall, drop", "ลง::to go down / get off", "สอง::2 — two", "ตัว::(classifier) animals, clothing, furniture", "ยิ้ม::to smile", "ให้::to give / let / for"]
+    },
+    {
+      "id": "rs-drums-in-the-lane",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Drums in the Lane",
+      "description": "Grandma is at the very front.",
+      "passage": [{"th": "กลอง|รัว|ดัง พื้น|สะเทือน|ไป|ทั้ง|ซอย", "en": "The drums roll, and the ground shakes all down the lane."}, {"th": "วันนี้|ก้อง|จะ|บวช ย่า|เต้น|อยู่|หน้า|สุด", "en": "Kong is going to be ordained today, and Grandma is dancing at the very front."}, {"th": "หลาน: ย่า ระวัง|หลัง|นะ|คะ", "en": "Granddaughter: \"Mind your back, Grandma!\""}, {"th": "ย่า: เพลง|มัน|ร้อนแรง|ขนาดนี้ หยุด|ไม่|ได้", "en": "Grandma: \"With music this hot, I can't stop.\""}, {"th": "ลุง|คล้อง|พวงมาลัย|ให้|ก้อง", "en": "Uncle hangs a garland round Kong's neck."}, {"th": "อยู่ดี_ๆ ฝน|ก็|ตก แต่|ไม่|มี|ใคร|กลับ", "en": "All of a sudden it rains, but nobody goes home."}, {"th": "หลาน: ย่า เปียก|หมด|แล้ว", "en": "Granddaughter: \"Grandma, you're soaked!\""}, {"th": "ย่า: ดี เย็น|สบาย", "en": "Grandma: \"Good. It's nice and cool.\""}],
+      "cards": ["กลอง::drum", "รัว::rapid, one after another (drums, shots, typing)", "ดัง::loud / to ring (a phone)", "พื้น::floor / ground", "สะเทือน::to shake, tremble", "ไป::to go", "ทั้ง::both / all / entire", "ซอย::side street / lane", "วันนี้::today", "ก้อง::Kong (nickname; lit. to echo)", "จะ::will / going to", "บวช::to be ordained (as a monk)", "ย่า::grandmother (paternal)", "เต้น::to dance", "อยู่::ongoing (after verb)", "หน้า::face / front", "สุด::most / end", "หลาน::nephew / niece / grandchild", "ระวัง::to be careful / watch out", "หลัง::back", "นะ::softener / \"you know?\"", "คะ::polite particle (female, question)", "เพลง::song / music", "มัน::it / (rude) he, she", "ร้อนแรง::red-hot, fiery", "ขนาดนี้::this much, to this extent", "หยุด::to stop", "ไม่::not / no", "ได้::can / get / did", "ลุง::uncle (older than your parent)", "คล้อง::to loop over, hang round (the neck)", "พวงมาลัย::flower garland", "ให้::to give / let / for", "อยู่ดี ๆ::out of the blue", "ฝน::rain", "ก็::then / also / well…", "ตก::to fall / drop / fail", "แต่::but", "มี::to have / there is", "ใคร::who", "กลับ::to return / go back", "เปียก::wet", "หมด::all gone / used up", "แล้ว::already / and then", "ดี::good", "เย็น::cool / cold (refreshing)", "สบาย::comfortable / well"]
+    },
+    {
+      "id": "rs-only-joking",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "Only Joking",
+      "description": "There's a spider on the table.",
+      "passage": [{"th": "พอ|ก้อง|นั่ง|ปั๊บ แมงมุม|ก็|ตก|ลง|มา|บน|โต๊ะ", "en": "The moment Kong sits down, a spider drops onto the table."}, {"th": "พลอย: เขี่ย|มัน|ออก|ไป|เร็ว", "en": "Ploy: \"Flick it off, quick!\""}, {"th": "ก้อง|เอา|ช้อน|เขี่ย|มัน|ลง|พื้น", "en": "Kong flicks it onto the floor with a spoon."}, {"th": "ก้อง: ระวัง มัน|อยู่|บน|หัว|เธอ|แล้ว", "en": "Kong: \"Look out, it's on your head now.\""}, {"th": "พลอย|กรี๊ด|ดัง|ลั่น|ร้าน", "en": "Ploy screams the place down."}, {"th": "ก้อง: พูดเล่น", "en": "Kong: \"Only joking.\""}, {"th": "พลอย: แล้ว|บน|ไหล่|เธอ|นั่น|อะไร", "en": "Ploy: \"Then what's that on your shoulder?\""}, {"th": "ก้อง|หัวเราะ แล้ว|ก็|หยุด|หัวเราะ", "en": "Kong laughs. Then he stops laughing."}],
+      "cards": ["พอ::enough / as soon as", "ก้อง::Kong (nickname; lit. to echo)", "นั่ง::to sit", "ปั๊บ::the moment (that), at once", "แมงมุม::spider", "ก็::then / also / well…", "ตก::to fall / drop / fail", "ลง::to go down / get off", "มา::to come", "บน::on / on top of / above", "โต๊ะ::table / desk", "พลอย::Ploy (nickname; lit. gemstone)", "เขี่ย::to flick, poke aside", "มัน::it / (rude) he, she", "ออก::to go out / exit / leave", "ไป::to go", "เร็ว::fast / quick", "เอา::to take / want (a thing)", "ช้อน::spoon", "พื้น::floor / ground", "ระวัง::to be careful / watch out", "อยู่::to be at / stay / live", "หัว::head", "เธอ::you (intimate) / she", "แล้ว::already / and then", "กรี๊ด::eeek! (scream)", "ดัง::loud / to ring (a phone)", "ลั่น::to ring out, crack; to go off (a gun)", "ร้าน::shop / store", "พูดเล่น::to joke, be kidding", "ไหล่::shoulder", "นั่น::that (over there)", "อะไร::what", "หัวเราะ::to laugh", "หยุด::to stop"]
+    },
+    {
+      "id": "rs-a-postcard-from-egypt",
+      "category": "Reading",
+      "group": "Easy",
+      "name": "A Postcard from Egypt",
+      "description": "Their daughter is seeing the world. Slowly.",
+      "passage": [{"th": "แม่: เฟิร์น|ส่ง|โปสการ์ด|มา|จาก|อียิปต์", "en": "Mum: \"Fern's sent a postcard from Egypt.\""}, {"th": "พ่อ: อาทิตย์|ที่แล้ว|ก็|มา|จาก|โรม", "en": "Dad: \"Last week there was one from Rome.\""}, {"th": "แม่: เขา|เขียน|ว่า จะ|ไป|แคนาดา|ต่อ", "en": "Mum: \"She says she's going on to Canada.\""}, {"th": "พ่อ: แล้ว|เมื่อไหร่|จะ|กลับ|บ้าน", "en": "Dad: \"And when's she coming home?\""}, {"th": "มี|คน|เคาะ|ประตู", "en": "There's a knock at the door."}, {"th": "เฟิร์น: สวัสดี|ค่ะ|พ่อ สวัสดี|ค่ะ|แม่", "en": "Fern: \"Hello, Dad. Hello, Mum.\""}, {"th": "แม่: อ้าว ไม่|ได้|อยู่|อียิปต์|เหรอ", "en": "Mum: \"Oh! Aren't you in Egypt?\""}, {"th": "เฟิร์น: หนู|กลับ|มา|หลาย|วัน|แล้ว|ค่ะ โปสการ์ด|มา|ช้า|กว่า|หนู", "en": "Fern: \"I've been back for days. The postcards are slower than I am.\""}],
+      "cards": ["แม่::mother / mum", "เฟิร์น::Fern (nickname, from English)", "ส่ง::to send", "โปสการ์ด::postcard", "มา::to come", "จาก::from", "อียิปต์::Egypt", "พ่อ::father / dad", "อาทิตย์::week / sun / Sunday", "ที่แล้ว::last, previous (week, year…)", "ก็::then / also / well…", "โรม::Rome", "เขา::he / she / they", "เขียน::to write", "ว่า::that (reporting) / to say", "จะ::will / going to", "ไป::to go", "แคนาดา::Canada", "ต่อ::to continue / connect / per", "แล้ว::already / and then", "เมื่อไหร่::when", "กลับ::to return / go back", "บ้าน::house / home", "มี::to have / there is", "คน::person / people", "เคาะ::to knock, tap", "ประตู::door", "สวัสดี::hello / goodbye", "ค่ะ::polite particle (female, statement)", "อ้าว::huh?! (that's unexpected)", "ไม่::not / no", "ได้::can / get / did", "อยู่::to be at / stay / live", "เหรอ::really? / is that so?", "หนู::I / me (girl or young woman, to elders)", "หลาย::many / several", "วัน::day", "ช้า::slow", "กว่า::more … than (comparative)"]
+    },
+    {
       "id": "read-market",
       "category": "Reading",
       "group": "Medium",
@@ -19675,6 +19811,177 @@
       "cards": ["พลอย::Ploy (nickname; lit. gemstone)", "ทำงาน::to work", "ที่::that / which / at / place", "บริษัท::company", "มีเดีย::media (a company, a kind)", "หัวหน้า::head / chief / boss", "บอร์ด::board (of directors; for notices)", "อยาก::to want (to do)", "ได้::can / get / did", "ไอเดีย::idea", "ใหม่::new / again", "สื่อ::media", "อื่น::other / else", "ทำ::to do / to make", "อะไร::what", "กัน::together / each other", "บ้าง::some / any (at all)", "เสิร์ช::to search (online)", "ดู::to look / to watch", "หรือยัง::… yet? (question tag)", "แล้ว::already / and then", "ค่ะ::polite particle (female, statement)", "ทุก::every", "คลิป::video clip", "แมว::cat", "งั้น::like that / then / in that case", "เรา::we / us / I (casual)", "ต้อง::must / have to", "อัป::to raise, step up; to upload", "ให้::to give / let / for", "เหนือกว่า::superior to, better than", "เอา::to take / want (a thing)", "ตัว::body / self / (classifier for animals)", "ใหญ่::big", "กว่า::more … than (comparative)", "แค่ไหน::how much / to what extent", "แค่::only / just", "ไหน::where / which", "คะ::polite particle (female, question)", "ซูเปอร์::super", "วัน::day", "ต่อมา::later / afterwards", "ต่อ::to continue / connect / per", "มา::to come", "เสือ::tiger", "นอนหลับ::to sleep, be asleep", "สวนสัตว์::zoo", "นี่แหละ::this is it, exactly this"]
     },
     {
+      "id": "rs-a-draw-with-the-table",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "A Draw",
+      "description": "Ten minutes left, and everyone is at Uncle's.",
+      "passage": [{"th": "คืนนี้ ทุกคน|มา|ลุ้น|บอล|ที่|ร้าน|ลุง", "en": "Tonight everybody has come to Uncle's place to cheer the football on."}, {"th": "ทีวี: ทีม|ไทย|รุก|หนัก|มาก|ครับ", "en": "TV: \"Thailand are attacking hard.\""}, {"th": "ทีวี: แต่|อีก|ทีม|ก็|สกัด|ได้ ดุเดือด|จริง_ๆ|ครับ", "en": "TV: \"But the other team block it. This is a fierce one.\""}, {"th": "เหลือ|สิบ|นาที ทีม|ไทย|ยัง|แพ้|อยู่|หนึ่ง|ประตู", "en": "Ten minutes left, and Thailand are still a goal down."}, {"th": "ลุง: ผม|หมดหวัง|แล้ว ไม่|ดู|แล้ว", "en": "Uncle: \"I've lost hope. I'm not watching.\""}, {"th": "ทีวี: เข้า|แล้ว|ครับ เข้า|แล้ว", "en": "TV: \"It's in! It's in!\""}, {"th": "ลุง|กระโดด|จน|โต๊ะ|พัง|ยับ", "en": "Uncle jumps so hard that the table is wrecked."}, {"th": "ป้า: บอล|เสมอ แต่|โต๊ะ|แพ้", "en": "Auntie: \"The football's a draw. The table lost.\""}],
+      "cards": ["คืนนี้::tonight", "ทุกคน::everyone", "มา::to come", "ลุ้น::to root for, wait in suspense", "บอล::football (ball)", "ที่::at", "ร้าน::shop / store", "ลุง::uncle (any older man)", "ทีวี::TV", "ทีม::team", "ไทย::Thai", "รุก::to attack, advance; to make the first move", "หนัก::heavy", "มาก::very / a lot", "ครับ::polite particle (male)", "แต่::but", "อีก::again / more / another", "ก็::then / also / well…", "สกัด::to block, intercept; to extract", "ได้::can / get / did", "ดุเดือด::fierce, heated", "จริง ๆ::really / truly", "เหลือ::left over / remain", "สิบ::10 — ten", "นาที::minute", "ยัง::still / yet / not yet", "แพ้::to lose / be defeated", "อยู่::ongoing (after verb)", "หนึ่ง::1 — one", "ประตู::goal", "ผม::I / me (male)", "หมดหวัง::to lose hope; hopeless", "แล้ว::already / and then", "ไม่::not / no", "ดู::to look / to watch", "เข้า::to enter / go in", "กระโดด::to jump", "จน::until / poor", "โต๊ะ::table / desk", "พัง::broken / not working", "ยับ::creased, crumpled; wrecked", "ป้า::auntie (any older woman)", "เสมอ::draw / tie"]
+    },
+    {
+      "id": "rs-fall-seven-times",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Fall Seven Times",
+      "description": "A noodle shop with no customers.",
+      "passage": [{"th": "แพร|เปิด|ร้าน|ก๋วยเตี๋ยว|มา|สาม|เดือน|แล้ว แต่|ไม่|มี|ลูกค้า|เลย", "en": "Prae's noodle shop has been open three months, without a single customer."}, {"th": "แพร: หนู|ทั้ง|ล้า|ทั้ง|ท้อ|เลย|ค่ะ|แม่", "en": "Prae: \"I'm worn out, Mum, and I've lost heart.\""}, {"th": "แม่: คติ|ของ|ยาย|คือ ล้ม|เจ็ด|ครั้ง ลุก|แปด|ครั้ง", "en": "Mum: \"Your grandma's motto was: fall seven times, get up eight.\""}, {"th": "แพร: แล้ว|ยาย|ประสบความสำเร็จ|ไหม|คะ", "en": "Prae: \"And did Grandma succeed?\""}, {"th": "แม่: ร้าน|ยาย|เจ๊ง|ไป|สาม|ครั้ง ครั้ง|ที่|สี่|ขาย|ดี|จน|หมดแรง", "en": "Mum: \"Her shop went bust three times. The fourth sold so well that she had no strength left.\""}, {"th": "แพร: ยาย|เป็น|แรงบันดาลใจ|จริง_ๆ", "en": "Prae: \"Grandma's a real inspiration.\""}, {"th": "เช้า|วัน|ต่อ|มา แพร|ลงมือทำ|น้ำซุป|ใหม่ ตาม|สูตร|ของ|ยาย", "en": "The next morning, Prae sets about making a new broth, to Grandma's recipe."}, {"th": "ไม่|ถึง|เดือน ลูกค้า|ก็|ต่อ|แถว|ยาว", "en": "Within a month, there's a long queue of customers."}],
+      "cards": ["แพร::Prae (nickname; lit. fine silk)", "เปิด::to open / turn on", "ร้าน::shop / store", "ก๋วยเตี๋ยว::noodle soup", "มา::to come", "สาม::3 — three", "เดือน::month", "แล้ว::already / and then", "แต่::but", "ไม่::not / no", "มี::to have / there is", "ลูกค้า::customer / client", "เลย::at all / totally / so (then)", "หนู::I / me (girl or young woman, to elders)", "ทั้ง::both / all / entire", "ล้า::worn out, weary", "ท้อ::to lose heart", "ค่ะ::polite particle (female, statement)", "แม่::mother / mum", "คติ::motto, moral", "ของ::of / belonging to", "ยาย::grandmother (maternal)", "คือ::is / namely / I mean", "ล้ม::to fall over", "เจ็ด::7 — seven", "ครั้ง::(classifier) times / occurrences", "ลุก::to get up / rise", "แปด::8 — eight", "ประสบความสำเร็จ::to succeed, be successful", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "เจ๊ง::to go bust (of a business)", "ไป::to go", "ที่::-th (ordinal: the second, the third…)", "สี่::4 — four", "ขาย::to sell", "ดี::good", "จน::until / poor", "หมดแรง::to have no strength left", "เป็น::to be (identity / role)", "แรงบันดาลใจ::inspiration", "จริง ๆ::really / truly", "เช้า::morning", "วัน::day", "ต่อมา::later / afterwards", "ต่อ::to continue / connect / per", "ลงมือทำ::to get down to doing", "น้ำซุป::soup / broth", "ใหม่::new / again", "ตาม::to follow / according to", "สูตร::recipe / formula", "ถึง::to arrive / reach / until", "ก็::then / also / well…", "แถว::row", "ยาว::long"]
+    },
+    {
+      "id": "rs-we-will-open-the-kitchen",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "We'll Open the Kitchen",
+      "description": "Somebody says there are rats in the curry.",
+      "passage": [{"th": "มี|คน|แฉ|ว่า|ร้าน|ของ|นก|มี|หนู|ใน|แกง", "en": "Somebody has \"exposed\" Nok's restaurant: rats in the curry."}, {"th": "นก: มั่ว|มาก คลิป|นี้|ตัดต่อ|ชัด_ๆ", "en": "Nok: \"They're making it up. This clip's obviously been edited.\""}, {"th": "เพื่อน: เธอ|ต้อง|โวย|เลย|นะ", "en": "Friend: \"You have to kick up a fuss!\""}, {"th": "นก: ไม่ ฉัน|ไม่|อยาก|ปิดปาก|ใคร ฉัน|จะ|เปิด|ครัว|ให้|ดู", "en": "Nok: \"No. I don't want to silence anyone. I'll open the kitchen and let them see.\""}, {"th": "วัน|ต่อ|มา นก|ถ่าย|คลิป|ใน|ครัว|ทั้ง|วัน คน|จับตา|ดู|เป็น|หมื่น", "en": "The next day Nok films in the kitchen all day, and tens of thousands watch closely."}, {"th": "ไม่|มี|หนู มี|แต่|แมว|นอนหลับ|อยู่", "en": "There are no rats. Only a cat, fast asleep."}, {"th": "อาทิตย์|ต่อ|มา ลูกค้า|เพียบ|กว่า|เดิม", "en": "The week after, the place is more packed than ever."}],
+      "cards": ["มี::to have / there is", "คน::person / people", "แฉ::to expose, spill the beans on", "ว่า::that (reporting) / to say", "ร้าน::shop / store", "ของ::of / belonging to", "นก::Nok (nickname; lit. bird)", "หนู::mouse, rat", "ใน::in / inside", "แกง::curry", "มั่ว::muddled, made up, at random", "มาก::very / a lot", "คลิป::video clip", "นี้::this (after a noun)", "ตัดต่อ::to edit (film, photos)", "ชัด ๆ::clearly / plainly", "เพื่อน::friend", "เธอ::you (intimate) / she", "ต้อง::must / have to", "โวย::to kick up a fuss", "เลย::completely / immediately / really", "นะ::softener / \"you know?\"", "ไม่::not / no", "ฉัน::I / me (female, informal)", "อยาก::to want (to do)", "ปิดปาก::to silence; to keep one's mouth shut", "ใคร::who", "จะ::will / going to", "เปิด::to open / turn on", "ครัว::kitchen", "ให้::to give / let / for", "ดู::to look / to watch", "วัน::day", "ต่อมา::later / afterwards", "ต่อ::to continue / connect / per", "มา::to come", "ถ่าย::to copy; to take (a photo); to expel", "ทั้ง::both / all / entire", "จับตา::to keep a close eye on", "เป็น::to be (identity / role)", "หมื่น::10,000 — ten thousand", "แต่::but", "แมว::cat", "นอนหลับ::to sleep, be asleep", "อยู่::ongoing (after verb)", "อาทิตย์::week / sun / Sunday", "ลูกค้า::customer / client", "เพียบ::loads, packed", "กว่า::more … than (comparative)", "เดิม::usual / same as before"]
+    },
+    {
+      "id": "rs-the-wizards-drink",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "The Wizard's Drink",
+      "description": "He wants to live for ever.",
+      "passage": [{"th": "นาน|มา|แล้ว มี|พ่อมด|ทรงพลัง|คน|หนึ่ง", "en": "Long ago, there was a powerful wizard."}, {"th": "พ่อมด: ข้า|อยาก|เป็น|อมตะ", "en": "Wizard: \"I want to be immortal.\""}, {"th": "สมุน: ดื่ม|น้ำ|ใน|โถ|นี้|สิ|ครับ|นาย", "en": "Henchman: \"Drink what's in this jar, master.\""}, {"th": "พ่อมด: ไม่|ใช่|ยาพิษ|นะ", "en": "Wizard: \"It isn't poison, is it?\""}, {"th": "สมุน: ไม่|ใช่|ครับ แม่|ผม|ทำ|เอง", "en": "Henchman: \"No, sir. My mum made it.\""}, {"th": "พ่อมด|ดื่ม|จน|หมด แล้ว|เสก|กระจก|ออก|มา", "en": "The wizard drinks it all, then conjures up a mirror."}, {"th": "พ่อมด: ข้า|ยัง|แก่|เหมือนเดิม|นี่", "en": "Wizard: \"But I'm as old as ever!\""}, {"th": "สมุน: มัน|คือ|น้ำ|มะพร้าว|ครับ ดี|กับ|สุขภาพ", "en": "Henchman: \"It's coconut water, sir. It's good for you.\""}, {"th": "บริวาร|หัวเราะ|กัน|ทั้ง|วัง แล้ว|พ่อมด|ก็|หัวเราะ|ด้วย", "en": "His followers laugh, all over the palace, and then the wizard laughs too."}],
+      "cards": ["นาน::for a long time", "มา::to come", "แล้ว::already / and then", "มี::to have / there is", "พ่อมด::wizard", "ทรงพลัง::powerful", "คน::(classifier) people", "หนึ่ง::1 — one", "ข้า::I (archaic / rough)", "อยาก::to want (to do)", "เป็น::to be (identity / role)", "อมตะ::immortal, timeless", "สมุน::henchman", "ดื่ม::to drink", "น้ำ::water", "ใน::in / inside", "โถ::jar, urn; aw, poor thing", "นี้::this (after a noun)", "สิ::emphatic / \"do it\"", "ครับ::polite particle (male)", "นาย::you (to a man, casual) / boss / Mr.", "ไม่::not / no", "ใช่::yes / that's right", "ยาพิษ::poison", "นะ::softener / \"you know?\"", "แม่::mother / mum", "ผม::I / me (male)", "ทำ::to do / to make", "เอง::self / just / only", "จน::until / poor", "หมด::all gone / used up", "เสก::to conjure up, cast (a spell)", "กระจก::mirror / glass", "ออก::to go out / exit / leave", "ยัง::still / yet / not yet", "แก่::old (people)", "เหมือนเดิม::the same as before, as usual", "นี่::this (here) / hey, look", "มัน::it / (rude) he, she", "คือ::is / namely / I mean", "มะพร้าว::coconut", "ดี::good", "กับ::with / and", "สุขภาพ::health", "บริวาร::followers, retinue", "หัวเราะ::to laugh", "กัน::together / each other", "ทั้ง::both / all / entire", "วัง::palace", "ก็::then / also / well…", "ด้วย::too / also / with / please"]
+    },
+    {
+      "id": "rs-our-mothers-made-us-come",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Our Mothers Made Us Come",
+      "description": "Lunch with the son of a man who sells gold.",
+      "passage": [{"th": "แม่|นัด|ให้|พลอย|ไป|ดูตัว|กับ|ลูกชาย|เสี่ย|ร้าน|ทอง", "en": "Mum has arranged for Ploy to meet the son of a rich gold-shop owner."}, {"th": "พลอย: หนู|อายุ|สามสิบ|แล้ว|นะ|แม่ หา|เอง|ได้", "en": "Ploy: \"I'm thirty, Mum. I can find someone myself.\""}, {"th": "แม่: แค่|ไป|กินข้าว เป็น|ตัวเอง|นะ ไม่|ต้อง|มี|จริต", "en": "Mum: \"It's only lunch. Be yourself. No airs.\""}, {"th": "ที่|ร้าน ผู้ชาย|คน|หนึ่ง|นั่ง|รอ|อยู่", "en": "At the restaurant, a man is sitting waiting."}, {"th": "ผู้ชาย: ผม|โดน|แม่|บังคับ|มา|ครับ", "en": "Man: \"My mother made me come.\""}, {"th": "พลอย: ฉัน|ก็|เหมือน|กัน|ค่ะ", "en": "Ploy: \"So did mine.\""}, {"th": "ทั้งสอง|คน|คุย|กัน|เรื่อง|แม่|อยู่|สาม|ชั่วโมง", "en": "The two of them talk about their mothers for three hours."}, {"th": "ผู้ชาย: อาทิตย์|หน้า|เจอ|กัน|อีก|ไหม|ครับ แต่|อย่า|บอก|แม่|นะ", "en": "Man: \"Shall we meet again next week? But don't tell our mothers.\""}],
+      "cards": ["แม่::mother / mum", "นัด::appointment / to set a time", "ให้::to give / let / for", "พลอย::Ploy (nickname; lit. gemstone)", "ไป::to go", "ดูตัว::to meet a match (arranged by family)", "กับ::with / and", "ลูกชาย::son", "เสี่ย::rich businessman (often Thai-Chinese)", "ร้าน::shop / store", "ทอง::gold", "หนู::I / me (girl or young woman, to elders)", "อายุ::age", "สามสิบ::30 — thirty", "แล้ว::already / and then", "นะ::softener / \"you know?\"", "หา::to look for", "เอง::self / just / only", "ได้::can / get / did", "แค่::only / just", "กินข้าว::to eat, have a meal", "เป็น::to be (identity / role)", "ตัวเอง::oneself / you (cute, between couples)", "ไม่::not / no", "ต้อง::must / have to", "มี::to have / there is", "จริต::airs, affected manner; temperament", "ที่::at", "ผู้ชาย::man", "คน::(classifier) people", "หนึ่ง::1 — one", "นั่ง::to sit", "รอ::to wait", "อยู่::ongoing (after verb)", "ผม::I / me (male)", "โดน::to get (hit) — bad-news passive", "บังคับ::to force; compulsory", "มา::to come", "ครับ::polite particle (male)", "ฉัน::I / me (female, informal)", "ก็::then / also / well…", "เหมือน::like / as / similar", "กัน::together / each other", "ค่ะ::polite particle (female, statement)", "ทั้งสอง::both", "คุย::to chat / talk", "เรื่อง::story / matter / about", "สาม::3 — three", "ชั่วโมง::hour", "อาทิตย์::week / sun / Sunday", "หน้า::face / front / next", "เจอ::to meet / find / run into", "อีก::again / more / another", "ไหม::yes/no question particle", "แต่::but", "อย่า::don't", "บอก::to tell / say"]
+    },
+    {
+      "id": "rs-who-invented-fried-rice",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Who Invented Fried Rice?",
+      "description": "A history lecturer with a question for everyone.",
+      "passage": [{"th": "ฉายา|ของ|อาจารย์|คือ|ตู้|หนังสือ|เดิน|ได้", "en": "The lecturer's nickname is \"the walking bookcase\"."}, {"th": "อาจารย์: วันนี้|มี|เกร็ด|ประวัติศาสตร์|มา|เล่า|ครับ", "en": "Lecturer: \"Today I have a titbit of history for you.\""}, {"th": "อาจารย์: วลี|ที่|ว่า ถนน|ทุก|สาย|ไป|โรม มา|จาก|ไหน", "en": "Lecturer: \"Where does the phrase 'All roads go to Rome' come from?\""}, {"th": "นักศึกษา: คน|โรมัน|ครับ เขา|สร้าง|ถนน|เยอะ|มาก", "en": "Student: \"The Romans. They built a lot of roads.\""}, {"th": "อาจารย์: แล้ว|คน|อาหรับ|ล่ะ", "en": "Lecturer: \"And the Arabs?\""}, {"th": "นักศึกษา: เอา|กาแฟ|ไป|ขาย|ทั่ว|โลก|ครับ", "en": "Student: \"They took coffee round the world and sold it.\""}, {"th": "อาจารย์: แล้ว|คน|เขมร|ล่ะ", "en": "Lecturer: \"And the Khmer?\""}, {"th": "นักศึกษา: สร้าง|ปราสาท|หิน|ครับ", "en": "Student: \"They built stone temples.\""}, {"th": "อาจารย์: แล้ว|ใคร|คิด|ข้าวผัด|ขึ้น|มา", "en": "Lecturer: \"And who thought up fried rice?\""}, {"th": "นักศึกษา: คน|หิว|ครับ", "en": "Student: \"Hungry people.\""}],
+      "cards": ["ฉายา::nickname, epithet; a monk's name in religion", "ของ::of / belonging to", "อาจารย์::professor / instructor", "คือ::is / namely / I mean", "ตู้::cabinet / cupboard / wardrobe", "หนังสือ::book", "เดิน::to walk", "ได้::can / get / did", "วันนี้::today", "มี::to have / there is", "เกร็ด::titbit, snippet", "ประวัติศาสตร์::history", "มา::to come", "เล่า::to tell (a story)", "ครับ::polite particle (male)", "วลี::phrase", "ที่::that / which / at / place", "ว่า::that (reporting) / to say", "ถนน::road / street", "ทุก::every", "สาย::(classifier) roads, rivers, lines", "ไป::to go", "โรม::Rome", "จาก::from", "ไหน::where / which", "นักศึกษา::university student", "คน::person / people", "โรมัน::Roman", "เขา::he / she / they", "สร้าง::to build / create", "เยอะ::a lot / lots (casual)", "มาก::very / a lot", "แล้ว::already / and then", "อาหรับ::Arab", "ล่ะ::\"so?\" / \"and what about?\"", "เอา::to take / want (a thing)", "กาแฟ::coffee", "ขาย::to sell", "ทั่ว::all over / throughout", "โลก::world / earth", "เขมร::Khmer; Cambodia (informal)", "ปราสาท::castle; (Khmer) stone temple", "หิน::rock / stone", "ใคร::who", "คิด::to think", "ข้าวผัด::fried rice", "ขึ้น::to go up / get on", "หิว::hungry"]
+    },
+    {
+      "id": "rs-the-map-with-pins",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "The Map with Pins",
+      "description": "Why are there so many in one place?",
+      "passage": [{"th": "ลุง|มี|แผนที่|เก่า ปัก|หมุด|ไว้|เต็ม|เลย", "en": "Uncle has an old map, stuck full of pins."}, {"th": "หลาน: โซเวียต|อยู่|ตรงไหน|คะ", "en": "Niece: \"Where's 'Soviet'?\""}, {"th": "ลุง: ตอนนี้|ไม่|มี|แล้ว|ลูก แผนที่|นี้|เก่า|มาก", "en": "Uncle: \"It's gone now, dear. This map's very old.\""}, {"th": "หลาน: แล้ว|หมุด|สี|แดง|ล่ะ|คะ", "en": "Niece: \"What's the red pin?\""}, {"th": "ลุง: มณฑล|หนึ่ง|ของ|จีน ก๋วยเตี๋ยว|อร่อย|มาก", "en": "Uncle: \"A province of China. The noodles are delicious.\""}, {"th": "หลาน: หมุด|สี|ฟ้า|ล่ะ|คะ", "en": "Niece: \"And the blue one?\""}, {"th": "ลุง: แม่น้ำ|โขง ลุง|เจอ|ป้า|ที่นั่น", "en": "Uncle: \"The Mekong. That's where I met your aunt.\""}, {"th": "หลาน: ภูมิภาค|นี้|มี|หมุด|เยอะ|จัง", "en": "Niece: \"There are so many pins in this region.\""}, {"th": "ลุง: พอ|เจอ|ป้า ลุง|ก็|ไม่|อยาก|ไป|ไหน|ไกล|แล้ว", "en": "Uncle: \"Once I'd met your aunt, I didn't want to go far any more.\""}],
+      "cards": ["ลุง::uncle (older than your parent)", "มี::to have / there is", "แผนที่::map", "เก่า::old (things)", "ปัก::to stick (into the ground); to embroider", "หมุด::pin, stud", "ไว้::(keep / for later)", "เต็ม::full", "เลย::completely / immediately / really", "หลาน::nephew / niece / grandchild", "โซเวียต::Soviet", "อยู่::to be at / stay / live", "ตรงไหน::exactly where / which spot", "คะ::polite particle (female, question)", "ตอนนี้::now", "ไม่::not / no", "แล้ว::already / and then", "ลูก::child / kid (one's own)", "นี้::this (after a noun)", "มาก::very / a lot", "สีแดง::red (the colour)", "สี::colour", "แดง::red", "ล่ะ::\"so?\" / \"and what about?\"", "มณฑล::province (of China)", "หนึ่ง::1 — one", "ของ::of / belonging to", "จีน::China", "ก๋วยเตี๋ยว::noodle soup", "อร่อย::delicious", "สีฟ้า::light blue / sky blue (the colour)", "ฟ้า::sky / light blue", "แม่น้ำ::river", "โขง::the Mekong", "เจอ::to meet / find / run into", "ป้า::aunt (older than your parent)", "ที่นั่น::there", "ภูมิภาค::region", "เยอะ::a lot / lots (casual)", "จัง::so / really (casual)", "พอ::enough / as soon as", "ก็::then / also / well…", "อยาก::to want (to do)", "ไป::to go", "ไหน::where / which", "ไกล::far (from)"]
+    },
+    {
+      "id": "rs-the-elephant-wont-get-on",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "The Elephant Won't Get On",
+      "description": "A good reason to be late for work.",
+      "passage": [{"th": "เฟิร์น|ทำงาน|ใน|นิคม|ที่|ชลบุรี", "en": "Fern works on an industrial estate in Chonburi."}, {"th": "ทุก|เช้า เธอ|โดยสาร|รถ|ของ|บริษัท|ไป|กับ|เพื่อน", "en": "Every morning she travels with her friends on the company bus."}, {"th": "วันนี้ รถ|วิ่ง|อืด|มาก", "en": "Today the bus is crawling along."}, {"th": "คนขับรถ: ข้างหน้า|เขา|กำลัง|เคลื่อนย้าย|ช้าง|ครับ แต่|มัน|ไม่|ยอม|ขึ้น|รถ", "en": "Driver: \"They're moving an elephant up ahead, but it won't get on the lorry.\""}, {"th": "เฟิร์น: บอก|หัวหน้า|ไป เขา|จะ|เชื่อ|ไหม|เนี่ย", "en": "Fern: \"Will the boss ever believe this?\""}, {"th": "เฟิร์น|ถ่ายรูป|ช้าง|ส่ง|ไป|ให้|หัวหน้า", "en": "Fern takes a photo of the elephant and sends it to her boss."}, {"th": "หัวหน้า: มา|สาย|ได้|ครับ แต่|ขอ|รูป|อีก", "en": "Boss: \"You can be late. But send more photos.\""}],
+      "cards": ["เฟิร์น::Fern (nickname, from English)", "ทำงาน::to work", "ใน::in / inside", "นิคม::estate (industrial), settlement", "ที่::at", "ชลบุรี::Chonburi", "ทุก::every", "เช้า::morning", "เธอ::you (intimate) / she", "โดยสาร::to travel (as a passenger)", "รถ::car / vehicle", "ของ::of / belonging to", "บริษัท::company", "ไป::to go", "กับ::with / and", "เพื่อน::friend", "วันนี้::today", "วิ่ง::to run", "อืด::bloated; sluggish", "มาก::very / a lot", "คนขับรถ::driver", "ข้างหน้า::in front / ahead", "เขา::he / she / they", "กำลัง::currently / -ing (before verb)", "เคลื่อนย้าย::to move, shift (something)", "ช้าง::elephant", "ครับ::polite particle (male)", "แต่::but", "มัน::it / (rude) he, she", "ไม่::not / no", "ยอม::to give in / allow", "ขึ้น::to go up / get on", "บอก::to tell / say", "หัวหน้า::head / chief / boss", "จะ::will / going to", "เชื่อ::to believe", "ไหม::yes/no question particle", "เนี่ย::this here (emphatic)", "ถ่ายรูป::to take photos", "ส่ง::to send", "ให้::to give / let / for", "มา::to come", "สาย::late (morning) / line, cable", "ได้::can / get / did", "ขอ::to ask for / may I", "รูป::photo / picture / shape", "อีก::again / more / another"]
+    },
+    {
+      "id": "rs-the-secret-ingredient",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "The Secret Ingredient",
+      "description": "A cooking contest, and a famous chef who can't guess.",
+      "passage": [{"th": "รายการ|แข่ง|ทำ|อาหาร|คืนนี้|อลังการ|มาก", "en": "Tonight's cooking contest is spectacular."}, {"th": "กลิ่น|แกง|ของ|มาลี|แผ่|ไป|ทั่ว", "en": "The smell of Malee's curry spreads everywhere."}, {"th": "เชฟ: แกง|ฟัก|ถ้วย|นี้|นัว|มาก|ครับ ใส่|อะไร|ครับ", "en": "Chef: \"This winter melon curry's so rich and savoury. What's in it?\""}, {"th": "มาลี: ลอง|คาดเดา|ดู|สิ|คะ", "en": "Malee: \"Try and guess.\""}, {"th": "เชฟ: กระเทียม|เจียว|ใช่|ไหม|ครับ", "en": "Chef: \"Fried garlic, is it?\""}, {"th": "มาลี: ไม่|ใช่|ค่ะ", "en": "Malee: \"No.\""}, {"th": "เชฟ: เฉลย|เถอะ|ครับ", "en": "Chef: \"Please, tell me the answer.\""}, {"th": "มาลี: ผงชูรส|ค่ะ", "en": "Malee: \"MSG.\""}, {"th": "เชฟ|เงียบ|ไป แล้ว|ก็|หัวเราะ|ดัง|ลั่น", "en": "The chef falls silent, then roars with laughter."}],
+      "cards": ["รายการ::programme", "แข่ง::to compete / race", "ทำ::to do / to make", "อาหาร::food", "คืนนี้::tonight", "อลังการ::spectacular, magnificent", "มาก::very / a lot", "กลิ่น::smell", "แกง::curry", "ของ::of / belonging to", "มาลี::Malee (a woman's name)", "แผ่::to spread (out)", "ไป::to go", "ทั่ว::all over / throughout", "เชฟ::chef", "ฟัก::winter melon; to hatch, sit on (eggs)", "ถ้วย::(classifier) cups, bowls of soup", "นี้::this (after a noun)", "นัว::rich and savoury", "ครับ::polite particle (male)", "ใส่::to put in / wear / put on", "อะไร::what", "ลอง::to try (out)", "คาดเดา::to guess, predict", "ดู::to look / to watch", "สิ::emphatic / \"do it\"", "คะ::polite particle (female, question)", "กระเทียม::garlic", "เจียว::to fry till golden (eggs, garlic)", "ใช่::yes / that's right", "ไหม::yes/no question particle", "ไม่::not / no", "ค่ะ::polite particle (female, statement)", "เฉลย::to give the answer, reveal", "เถอะ::let's / go ahead and (suggestion)", "ผงชูรส::MSG", "เงียบ::quiet / silent", "แล้ว::already / and then", "ก็::then / also / well…", "หัวเราะ::to laugh", "ดัง::loud / to ring (a phone)", "ลั่น::to ring out, crack; to go off (a gun)"]
+    },
+    {
+      "id": "rs-follow-me",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Follow Me",
+      "description": "A car cuts in on a Monday morning.",
+      "passage": [{"th": "เช้า|วันจันทร์ รถ|คัน|หนึ่ง|ปาด|หน้า|ก้อง", "en": "On Monday morning, a car cuts in front of Kong."}, {"th": "ก้อง|จี๊ด|ขึ้น|มา|ทันที", "en": "Kong feels a sharp sting of anger."}, {"th": "ที่|ไฟแดง คนขับ|เปิด|กระจก", "en": "At the red light, the driver opens his window."}, {"th": "คนขับ: ขอโทษ|ครับ เมีย|ผม|จะ|คลอด|แล้ว", "en": "Driver: \"I'm sorry! My wife's about to have our baby.\""}, {"th": "ก้อง: ตาม|ผม|มา|ครับ ผม|รู้|ทางลัด", "en": "Kong: \"Follow me. I know a short cut.\""}, {"th": "วัน|นั้น ก้อง|ไป|ทำงาน|สาย โดน|หัวหน้า|เหวี่ยง|ใส่", "en": "That day Kong is late for work, and his boss snaps at him."}, {"th": "ตอน|เย็น คนขับ|ส่ง|ข้อความ|มา ลูกชาย|ครับ ผม|ตั้ง|ชื่อ|ว่า|ก้อง", "en": "In the evening, a message comes from the driver: \"It's a boy. We've named him Kong.\""}],
+      "cards": ["เช้า::morning", "วันจันทร์::Monday", "รถ::car / vehicle", "คัน::(classifier) cars, vehicles, umbrellas, spoons", "หนึ่ง::1 — one", "ปาด::to wipe off; to cut in (in traffic)", "หน้า::in front of", "ก้อง::Kong (nickname; lit. to echo)", "จี๊ด::stinging, sharp (a pain, a taste, a feeling)", "ขึ้น::to go up / get on", "มา::to come", "ทันที::at once / immediately", "ที่::at", "ไฟแดง::red light / traffic light", "คนขับ::driver", "เปิด::to open / turn on", "กระจก::mirror / glass", "ขอโทษ::sorry / excuse me", "ครับ::polite particle (male)", "เมีย::wife (casual)", "ผม::I / me (male)", "จะ::will / going to", "คลอด::to give birth", "แล้ว::already / and then", "ตาม::to follow / according to", "รู้::to know (information)", "ทางลัด::short cut", "วัน::day", "นั้น::that (after a noun)", "ไป::to go", "ทำงาน::to work", "สาย::late (morning) / line, cable", "โดน::to get (hit) — bad-news passive", "หัวหน้า::head / chief / boss", "เหวี่ยง::to swing, fling; to snap (at someone)", "ใส่::to put in / wear / put on", "ตอน::when / during / part", "เย็น::evening (4–6 pm) / cool", "ส่ง::to send", "ข้อความ::message / text", "ลูกชาย::son", "ตั้ง::to set up / place / a whole lot of", "ชื่อ::name / to be called", "ว่า::that (reporting) / to say"]
+    },
+    {
+      "id": "rs-spilt-sugar",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Spilt Sugar",
+      "description": "Two friends on a hill, under the stars.",
+      "passage": [{"th": "นุ่น|กับ|แพร|ขึ้น|ดอย|ไป|ดู|ดวงดาว", "en": "Noon and Prae go up the mountain to see the stars."}, {"th": "แพร: ทำไม|เธอ|เงียบ|จัง", "en": "Prae: \"Why are you so quiet?\""}, {"th": "นุ่น: กำลัง|ซึมซับ|บรรยากาศ|อยู่", "en": "Noon: \"I'm soaking up the atmosphere.\""}, {"th": "เสียง|กระดิ่ง|วัว|ดัง|มา|จาก|ที่|ไกล_ๆ", "en": "From far away comes the sound of a cow bell."}, {"th": "แพร: ใน|มุมมอง|ของ|ฉัน ดาว|เหมือน|น้ำตาล|หก", "en": "Prae: \"From my point of view, the stars are like spilt sugar.\""}, {"th": "นุ่น: นั่น|มัน|มุมมอง|ของ|คน|หิว", "en": "Noon: \"That's the point of view of somebody who's hungry.\""}, {"th": "แพร: แล้ว|มี|ขนม|ไหม|ล่ะ", "en": "Prae: \"Well, have you got any snacks?\""}, {"th": "นุ่น|เปิด|ถุง|ขนม เสียงดัง|ไป|ทั้ง|ดอย", "en": "Noon opens a bag of crisps, and the whole mountain hears it."}],
+      "cards": ["นุ่น::Noon (nickname; lit. kapok)", "กับ::with / and", "แพร::Prae (nickname; lit. fine silk)", "ขึ้น::to go up / get on", "ดอย::mountain (Northern)", "ไป::to go", "ดู::to look / to watch", "ดวงดาว::the stars", "ทำไม::why", "เธอ::you (intimate) / she", "เงียบ::quiet / silent", "จัง::so / really (casual)", "กำลัง::currently / -ing (before verb)", "ซึมซับ::to absorb, soak up", "บรรยากาศ::atmosphere", "อยู่::ongoing (after verb)", "เสียง::sound / voice", "กระดิ่ง::(small) bell", "วัว::cow, cattle", "ดัง::loud / to ring (a phone)", "มา::to come", "จาก::from", "ที่::that / which / at / place", "ไกล ๆ::far away, a long way off", "ใน::in / inside", "มุมมอง::point of view", "ของ::of / belonging to", "ฉัน::I / me (female, informal)", "ดาว::star", "เหมือน::like / as / similar", "น้ำตาล::sugar", "หก::to spill", "นั่น::that (over there)", "มัน::it / (rude) he, she", "คน::person / people", "หิว::hungry", "แล้ว::already / and then", "มี::to have / there is", "ขนม::snack / sweet", "ไหม::yes/no question particle", "ล่ะ::\"so?\" / \"and what about?\"", "เปิด::to open / turn on", "ถุง::bag", "เสียงดัง::loud, noisy", "ทั้ง::both / all / entire"]
+    },
+    {
+      "id": "rs-playing-for-cabbages",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Playing for Cabbages",
+      "description": "The police have been watching the house all night.",
+      "passage": [{"th": "ตำรวจ|ซุ่ม|อยู่|หลังบ้าน|ยาย|ทั้ง|คืน", "en": "The police lie in wait behind Granny's house all night."}, {"th": "ตำรวจ: มี|คน|แจ้ง|ว่า|บ้าน|นี้|เล่น|การพนัน|ครับ", "en": "Policeman: \"Somebody reported gambling in this house.\""}, {"th": "พอ|ตำรวจ|เข้า|ไป ยาย|สี่|คน|กำลัง|เล่น|ไพ่|กัน|อยู่", "en": "When the police go in, four old ladies are playing cards."}, {"th": "ไม่|มี|ใคร|ขัดขืน", "en": "Nobody resists."}, {"th": "ตำรวจ: เดิมพัน|อะไร|กัน|ครับ", "en": "Policeman: \"What are you playing for?\""}, {"th": "ยาย: กะหล่ำปลี|จ้ะ ใคร|แพ้ ต้อง|ให้|กะหล่ำปลี|คน|ชนะ", "en": "Granny: \"Cabbages, dear. The losers give the winner a cabbage.\""}, {"th": "ตำรวจ|ถอนหายใจ แล้ว|เก็บ|กุญแจมือ", "en": "The policeman sighs, and puts his handcuffs away."}, {"th": "ยาย: หิว|ไหม|ลูก วันนี้|ยาย|ชนะ", "en": "Granny: \"Are you hungry, dear? I won today.\""}],
+      "cards": ["ตำรวจ::police / police officer", "ซุ่ม::to lie in wait", "อยู่::ongoing (after verb)", "หลังบ้าน::behind the house, the back yard", "ยาย::granny (any old woman)", "ทั้ง::both / all / entire", "คืน::night / to give back", "มี::to have / there is", "คน::person / people", "แจ้ง::to report / inform", "ว่า::that (reporting) / to say", "บ้าน::house / home", "นี้::this (after a noun)", "เล่น::to play", "การพนัน::gambling", "ครับ::polite particle (male)", "พอ::enough / as soon as", "เข้าไป::go in", "เข้า::to enter / go in", "ไป::to go", "สี่::4 — four", "กำลัง::currently / -ing (before verb)", "ไพ่::playing cards", "กัน::together / each other", "ไม่::not / no", "ใคร::who", "ขัดขืน::to resist, defy", "เดิมพัน::stake; to bet", "อะไร::what", "กะหล่ำปลี::cabbage", "จ้ะ::casual yes / soft polite (to someone younger or close)", "แพ้::to lose / be defeated", "ต้อง::must / have to", "ให้::to give / let / for", "ชนะ::to win", "ถอนหายใจ::to sigh", "แล้ว::already / and then", "เก็บ::to keep / collect / tidy", "กุญแจมือ::handcuffs", "หิว::hungry", "ไหม::yes/no question particle", "ลูก::child / kid (one's own)", "วันนี้::today"]
+    },
+    {
+      "id": "rs-two-boxes-of-cakes",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Two Boxes of Cakes",
+      "description": "The work must be handed over today, and the printer has died.",
+      "passage": [{"th": "วันนี้|ต้อง|ส่งมอบ|งาน|ให้|ลูกค้า ทั้ง|บริษัท|วุ่น|มาก", "en": "The work has to be handed over to the client today, and the whole company is in a flurry."}, {"th": "หัวหน้า: เครื่อง|พิมพ์|เสีย ใคร|แก้ปัญหา|ได้|บ้าง", "en": "Boss: \"The printer's broken. Who can solve this?\""}, {"th": "อาร์ม: ผม|จัดหา|เครื่อง|ใหม่|มา|แล้ว|ครับ", "en": "Arm: \"I've got hold of another one.\""}, {"th": "หัวหน้า: เอา|มา|จาก|ไหน", "en": "Boss: \"Where from?\""}, {"th": "อาร์ม: บริษัท|ข้าง_ๆ|ครับ มี|สอง|ตัวเลือก ให้|เงิน|หรือ|ให้|ขนม ผม|เลย|ให้|ขนม|สอง|กล่อง", "en": "Arm: \"The company next door. There were two options, money or cakes. So I gave them two boxes of cakes.\""}, {"th": "งาน|เสร็จสิ้น|ตอน|สี่|โมง|พอดี", "en": "The work is finished at four o'clock exactly."}, {"th": "ลูกค้า|ทิ้งท้าย|ว่า คราวหน้า|ขอ|ขนม|ด้วย|นะ|ครับ", "en": "The client's parting words are: \"Next time, some cakes for us too, please.\""}],
+      "cards": ["วันนี้::today", "ต้อง::must / have to", "ส่งมอบ::to hand over, deliver (formal)", "งาน::work / job / event", "ให้::to give / let / for", "ลูกค้า::customer / client", "ทั้ง::both / all / entire", "บริษัท::company", "วุ่น::busy, in a flurry", "มาก::very / a lot", "หัวหน้า::head / chief / boss", "เครื่อง::machine / device / engine", "พิมพ์::to type; to print", "เสีย::broken / spoiled / to lose", "ใคร::who", "แก้ปัญหา::to solve a problem", "ได้::can / get / did", "บ้าง::some / any (at all)", "อาร์ม::Arm (nickname, from English)", "ผม::I / me (male)", "จัดหา::to provide, get hold of", "ใหม่::new / again", "มา::to come", "แล้ว::already / and then", "ครับ::polite particle (male)", "เอา::to take / want (a thing)", "จาก::from", "ไหน::where / which", "ข้าง ๆ::next to / beside", "มี::to have / there is", "สอง::2 — two", "ตัวเลือก::option, choice", "เงิน::money / silver", "หรือ::or / (question tag)", "ขนม::snack / sweet", "เลย::so / therefore (casual)", "กล่อง::(classifier) boxes, cartons", "เสร็จสิ้น::to be finished, completed", "ตอน::when / during / part", "สี่::4 — four", "โมง::o'clock (daytime hours)", "พอดี::just right / fits perfectly", "ทิ้งท้าย::to leave as a parting word", "ว่า::that (reporting) / to say", "คราวหน้า::next time", "ขอ::to ask for / may I", "ด้วย::too / also / with / please", "นะ::softener / \"you know?\""]
+    },
+    {
+      "id": "rs-is-it-soup",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Is It Soup?",
+      "description": "The great debate of the day.",
+      "passage": [{"th": "ครู|เกริ่น|ว่า วันนี้|เรา|จะ|ถกเถียง|กัน|เรื่อง|สำคัญ", "en": "The teacher leads in: today we'll debate something important."}, {"th": "แล้ว|ครู|ก็|ตั้งคำถาม|ว่า ก๋วยเตี๋ยว|เป็น|ซุป|หรือเปล่า", "en": "Then she poses the question: are noodles a soup?"}, {"th": "โอ๊ต: เป็น|ครับ เพราะ|มี|น้ำ", "en": "Oat: \"Yes, because they have broth.\""}, {"th": "มิ้นท์: แล้ว|ก๋วยเตี๋ยว|แห้ง|ล่ะ เธอ|อ้างอิง|จาก|ไหน", "en": "Mint: \"What about dry noodles? What's your source?\""}, {"th": "โอ๊ต: แม่ค้า|หน้า|โรงเรียน", "en": "Oat: \"The seller in front of the school.\""}, {"th": "ครู: ลอง|ทำความเข้าใจ|อีก|ฝ่าย|ดู|นะ อย่า|สุดโต่ง|เกินไป", "en": "Teacher: \"Try to understand the other side. Don't be too extreme.\""}, {"th": "ทั้ง|ห้อง|เถียง|กัน|จนถึง|เที่ยง", "en": "The whole class argues until noon."}, {"th": "ครู: สรุป|ว่า|ยังไง|คะ", "en": "Teacher: \"So what's the conclusion?\""}, {"th": "ทุกคน: หิว|ครับ", "en": "Everyone: \"We're hungry.\""}],
+      "cards": ["ครู::teacher / coach", "เกริ่น::to lead into (a subject)", "ว่า::that (reporting) / to say", "วันนี้::today", "เรา::we / us / I (casual)", "จะ::will / going to", "ถกเถียง::to debate, argue", "กัน::together / each other", "เรื่อง::story / matter / about", "สำคัญ::important", "แล้ว::already / and then", "ก็::then / also / well…", "ตั้งคำถาม::to pose a question; to question", "ก๋วยเตี๋ยว::noodle soup", "เป็น::to be (identity / role)", "ซุป::soup", "หรือเปล่า::…or not? (question tag)", "โอ๊ต::Oat (nickname, from English)", "ครับ::polite particle (male)", "เพราะ::because", "มี::to have / there is", "น้ำ::water", "มิ้นท์::Mint (nickname, from English)", "แห้ง::dry", "ล่ะ::\"so?\" / \"and what about?\"", "เธอ::you (intimate) / she", "อ้างอิง::to cite, refer to", "จาก::from", "ไหน::where / which", "แม่ค้า::vendor (woman)", "หน้า::in front of", "โรงเรียน::school", "ลอง::to try (out)", "ทำความเข้าใจ::to (try to) understand, get to grips with", "อีก::again / more / another", "ฝ่าย::side / party / department", "ดู::to look / to watch", "นะ::softener / \"you know?\"", "อย่า::don't", "สุดโต่ง::extreme", "เกินไป::too (much)", "ทั้ง::both / all / entire", "ห้อง::room", "เถียง::to argue", "จนถึง::until / up to", "เที่ยง::noon / midday", "สรุป::to conclude / summarise", "ยังไง::how (casual)", "คะ::polite particle (female, question)", "ทุกคน::everyone", "หิว::hungry"]
+    },
+    {
+      "id": "rs-please-do-not-touch",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Please Do Not Touch",
+      "description": "They say the ship moves at night.",
+      "passage": [{"th": "ใน|พิพิธภัณฑ์|มี|เรือ|จำลอง|ลำ|ใหญ่ ห้าม|จับต้อง", "en": "In the museum there's a big model ship. You mustn't touch it."}, {"th": "พนักงาน: มี|เรื่องเล่า|ว่า ตอน|กลางคืน|เรือ|ขยับ|เอง|ได้|ครับ", "en": "Guide: \"There's a tale that at night the ship moves by itself.\""}, {"th": "เจมส์: ปรากฏการณ์|นี้|ผม|ต้อง|เห็น|เอง", "en": "James: \"I have to see this phenomenon for myself.\""}, {"th": "เขา|นั่ง|รอ|จน|พิพิธภัณฑ์|จะ|ปิด", "en": "He sits and waits until the museum is about to close."}, {"th": "แล้ว|สิ่ง|ที่|ไม่|คาดคิด|ก็|เกิดขึ้น เรือ|ขยับ", "en": "Then the unexpected happens. The ship moves."}, {"th": "แม่บ้าน|เดิน|ออก|มา|จาก|หลัง|เรือ", "en": "A cleaner walks out from behind it."}, {"th": "แม่บ้าน: ขอโทษ|ค่ะ ป้า|กวาด|ข้างล่าง|ทุก|คืน", "en": "Cleaner: \"Excuse me. I sweep underneath it every night.\""}],
+      "cards": ["ใน::in / inside", "พิพิธภัณฑ์::museum", "มี::to have / there is", "เรือ::boat, ship", "จำลอง::model, replica; to simulate", "ลำ::(classifier) boats, airplanes", "ใหญ่::big", "ห้าม::to forbid / no (doing)", "จับต้อง::to touch, handle", "พนักงาน::employee / staff member", "เรื่องเล่า::tale, story (people tell)", "ว่า::that (reporting) / to say", "ตอน::when / during / part", "กลางคืน::night", "ขยับ::to move / shift", "เอง::self / just / only", "ได้::can / get / did", "ครับ::polite particle (male)", "เจมส์::James (nickname, from English)", "ปรากฏการณ์::phenomenon", "นี้::this (after a noun)", "ผม::I / me (male)", "ต้อง::must / have to", "เห็น::to see / think (opinion)", "เขา::he / she / they", "นั่ง::to sit", "รอ::to wait", "จน::until / poor", "จะ::will / going to", "ปิด::to close / turn off", "แล้ว::already / and then", "สิ่ง::thing", "ที่::that / which / at / place", "ไม่::not / no", "คาดคิด::to expect, imagine", "ก็::then / also / well…", "เกิดขึ้น::to happen, occur", "แม่บ้าน::housewife; maid / housekeeper", "เดิน::to walk", "ออก::to go out / exit / leave", "มา::to come", "จาก::from", "หลัง::behind / after", "ขอโทษ::sorry / excuse me", "ค่ะ::polite particle (female, statement)", "ป้า::auntie (any older woman)", "กวาด::to sweep", "ข้างล่าง::below / downstairs", "ทุก::every", "คืน::night / to give back"]
+    },
+    {
+      "id": "rs-this-noise-doesnt-count",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "This Noise Doesn't Count",
+      "description": "A strict temple, and a dog at the gate.",
+      "passage": [{"th": "วัด|นี้|เคร่ง|มาก ห้าม|เสียงดัง", "en": "This temple is very strict. No noise is allowed."}, {"th": "คืน|หนึ่ง หมา|เจ็บ|ตัว|หนึ่ง|เดิน|เข้า|มา", "en": "One night, a hurt dog walks in."}, {"th": "หลวงพ่อ: มัน|ทุกข์ทรมาน|มาก ไป|ตาม|หมอ|มา|เร็ว", "en": "Abbot: \"It's suffering badly. Go and fetch the vet, quickly.\""}, {"th": "เณร|วิตก|จน|นอน|ไม่|หลับ", "en": "The young novice is too anxious to sleep."}, {"th": "พอ|เช้า หมา|ก็|ผ่านพ้น|มา|ได้ แล้ว|ก็|เห่า|ดัง|ลั่น", "en": "By morning the dog has pulled through, and it barks at the top of its voice."}, {"th": "เณร|ร้องขอ|ให้|มัน|อยู่|ที่|วัด", "en": "The novice pleads for it to stay."}, {"th": "หลวงพ่อ: ได้", "en": "Abbot: \"Very well.\""}, {"th": "เณร: แต่|มัน|เสียงดัง|นะ|ครับ", "en": "Novice: \"But it's noisy, sir.\""}, {"th": "หลวงพ่อ: เสียง|นี้|ไม่|นับ", "en": "Abbot: \"This noise doesn't count.\""}],
+      "cards": ["วัด::temple", "นี้::this (after a noun)", "เคร่ง::strict, devout", "มาก::very / a lot", "ห้าม::to forbid / no (doing)", "เสียงดัง::loud, noisy", "คืน::night / to give back", "หนึ่ง::1 — one", "หมา::dog (casual)", "เจ็บ::to hurt / be in pain", "ตัว::(classifier) animals, clothing, furniture", "เดิน::to walk", "เข้า::to enter / go in", "มา::to come", "หลวงพ่อ::Luang Por (a senior monk; lit. royal father)", "มัน::it / (rude) he, she", "ทุกข์ทรมาน::to suffer, be in agony", "ไป::to go", "ตาม::to follow / according to", "หมอ::doctor", "เร็ว::fast / quick", "เณร::novice monk", "วิตก::to be anxious, worry", "จน::until / poor", "นอน::to sleep / lie down", "ไม่::not / no", "หลับ::to fall asleep / be asleep", "พอ::enough / as soon as", "เช้า::morning", "ก็::then / also / well…", "ผ่านพ้น::to get through, get past", "ได้::can / get / did", "แล้ว::already / and then", "เห่า::to bark", "ดัง::loud / to ring (a phone)", "ลั่น::to ring out, crack; to go off (a gun)", "ร้องขอ::to request, plead for", "ให้::to give / let / for", "อยู่::to be at / stay / live", "ที่::at", "แต่::but", "นะ::softener / \"you know?\"", "ครับ::polite particle (male)", "เสียง::sound / voice", "นับ::to count"]
+    },
+    {
+      "id": "rs-six-months-on",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Six Months On",
+      "description": "Everything looked dark, and then it didn't.",
+      "passage": [{"th": "หก|เดือน|ก่อน แฟน|บอก|เลิก|กับ|แนน", "en": "Six months ago, Nan's boyfriend broke up with her."}, {"th": "แนน|เป็น|คน|อ่อนไหว ตอน|นั้น|ทุก|อย่าง|ดู|มืดมน|ไป|หมด", "en": "Nan takes things to heart. Everything looked bleak then."}, {"th": "เพื่อน: อย่า|ยื้อ|เลย เรื่อง|มัน|จบสิ้น|ไป|แล้ว", "en": "Friend: \"Don't hang on. It's over.\""}, {"th": "ตอนนี้ ชีวิต|เข้าที่|แล้ว งาน|ใหม่|ก็|อยู่ตัว", "en": "Now her life is back in order, and the new job has settled down."}, {"th": "เพื่อน: เขา|ยัง|ส่ง|ข้อความ|มา|ไหม", "en": "Friend: \"Does he still send you messages?\""}, {"th": "แนน: ไม่|รู้|สิ ฉัน|เปลี่ยน|เบอร์|แล้ว", "en": "Nan: \"I don't know. I've changed my number.\""}],
+      "cards": ["หก::6 — six", "เดือน::month", "ก่อน::before / first", "แฟน::boyfriend / girlfriend / partner", "บอก::to tell / say", "เลิก::to stop / quit / break up", "กับ::with / and", "แนน::Nan (nickname)", "เป็น::to be (identity / role)", "คน::person / people", "อ่อนไหว::sensitive, easily moved", "ตอน::when / during / part", "นั้น::that (after a noun)", "ทุก::every", "อย่าง::kind / like / as", "ดู::to look / to watch", "มืดมน::gloomy, bleak", "ไป::to go", "หมด::all gone / used up", "เพื่อน::friend", "อย่า::don't", "ยื้อ::to hang on (to), drag out", "เลย::completely / immediately / really", "เรื่อง::story / matter / about", "มัน::it / (rude) he, she", "จบสิ้น::to come to an end, be over", "แล้ว::already / and then", "ตอนนี้::now", "ชีวิต::life", "เข้าที่::in place, back in order", "งาน::work / job / event", "ใหม่::new / again", "ก็::then / also / well…", "อยู่ตัว::settled, steady", "เขา::he / she / they", "ยัง::still / yet / not yet", "ส่ง::to send", "ข้อความ::message / text", "มา::to come", "ไหม::yes/no question particle", "ไม่::not / no", "รู้::to know (information)", "สิ::emphatic / \"do it\"", "ฉัน::I / me (female, informal)", "เปลี่ยน::to change", "เบอร์::number (phone, size, ticket)"]
+    },
+    {
+      "id": "rs-cut",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "Cut!",
+      "description": "The villain has one job: to fall down at the right time.",
+      "passage": [{"th": "ผู้ร้าย|จ่อ|ปืน|ใส่|พระเอก", "en": "The villain points his gun right at the hero."}, {"th": "พระเอก|เหวี่ยง|เก้าอี้ ประตู|ทลาย|ลง|มา", "en": "The hero swings a chair, and the door comes crashing down."}, {"th": "ผู้ร้าย|ล้ม|ลง|ไป|สลบ", "en": "The villain falls down, out cold."}, {"th": "ผู้กำกับ: หยุด พระเอก|ยัง|ไม่|ได้|ตี|เลย ทำไม|สลบ|แล้ว", "en": "Director: \"Cut! The hero hasn't hit you yet. Why are you out cold?\""}, {"th": "ผู้ร้าย: ขอโทษ|ครับ ผม|ง่วง", "en": "Villain: \"Sorry. I'm sleepy.\""}, {"th": "ผู้กำกับ: เรื่อง|ที่แล้ว|เขา|เล่น|หนัง|อะไร|มา", "en": "Director: \"What was his last film?\""}, {"th": "ผู้ช่วย: หนัง|โป้|ครับ เขา|นอน|ทั้ง|เรื่อง", "en": "Assistant: \"A blue movie, sir. He was lying down all the way through.\""}],
+      "cards": ["ผู้ร้าย::villain, criminal", "จ่อ::to hold right up to, point at", "ปืน::gun", "ใส่::to put in / wear / put on", "พระเอก::male lead", "เหวี่ยง::to swing, fling; to snap (at someone)", "เก้าอี้::chair", "ประตู::door", "ทลาย::to smash down, collapse", "ลง::to go down / get off", "มา::to come", "ล้ม::to fall over", "ไป::to go", "สลบ::to pass out, be knocked out", "ผู้กำกับ::director", "หยุด::to stop", "ยัง::still / yet / not yet", "ไม่::not / no", "ได้::can / get / did", "ตี::to strike, beat", "เลย::completely / immediately / really", "ทำไม::why", "แล้ว::already / and then", "ขอโทษ::sorry / excuse me", "ครับ::polite particle (male)", "ผม::I / me (male)", "ง่วง::sleepy", "เรื่อง::story / matter / about", "ที่แล้ว::last, previous (week, year…)", "เขา::he / she / they", "เล่น::to play", "หนัง::movie / film", "อะไร::what", "ผู้ช่วย::assistant", "โป้::nude, blue (pictures, films)", "นอน::to sleep / lie down", "ทั้ง::both / all / entire"]
+    },
+    {
+      "id": "rs-the-monkeys-of-lopburi",
+      "category": "Reading",
+      "group": "Medium",
+      "name": "The Monkeys of Lopburi",
+      "description": "They come for the food, and nobody knows when.",
+      "passage": [{"th": "ที่|ลพบุรี ลิง|ป่วน|ไป|ทั้ง|เมือง", "en": "In Lopburi, the monkeys cause trouble all over town."}, {"th": "วันนี้|ร้าน|ของ|ป้า|โดน|ลิง|รื้อ|จน|แหลก", "en": "Today monkeys have torn Auntie's shop to bits."}, {"th": "ป้า: ไม่|มี|ใคร|คาดการณ์|ได้|เลย|ว่า|มัน|จะ|มา|เมื่อไหร่", "en": "Auntie: \"Nobody can ever predict when they'll come.\""}, {"th": "เต้ย: เรา|ต้อง|ตั้งต้น|จาก|ป่า|ครับ ถ้า|ป่า|อุดม มัน|ก็|ไม่|มา", "en": "Toei: \"We have to start with the forest. If the forest's rich, they won't come.\""}, {"th": "ทุกคน|ช่วย|กัน|ปลูก|ต้นไม้|ตาม|ทาง|ลาด|หลัง|เมือง", "en": "Everybody helps to plant trees along the slope behind the town."}, {"th": "สาม|ปี|ต่อ|มา ลิง|ก็|กลับ|ไป|อยู่|ใน|ป่า", "en": "Three years later, the monkeys go back to live in the forest."}, {"th": "ป้า: เงียบ|จัง คิดถึง|มัน|เหมือน|กัน|นะ", "en": "Auntie: \"It's so quiet. I do miss them, you know.\""}],
+      "cards": ["ที่::at", "ลพบุรี::Lopburi", "ลิง::monkey", "ป่วน::to stir up trouble; in turmoil", "ไป::to go", "ทั้ง::both / all / entire", "เมือง::city / town", "วันนี้::today", "ร้าน::shop / store", "ของ::of / belonging to", "ป้า::auntie (any older woman)", "โดน::to get (hit) — bad-news passive", "รื้อ::to pull apart, demolish", "จน::until / poor", "แหลก::smashed to bits; like mad", "ไม่::not / no", "มี::to have / there is", "ใคร::who", "คาดการณ์::to forecast, anticipate", "ได้::can / get / did", "เลย::at all / totally / so (then)", "ว่า::that (reporting) / to say", "มัน::it / (rude) he, she", "จะ::will / going to", "มา::to come", "เมื่อไหร่::when", "เต้ย::Toei (nickname)", "เรา::we / us / I (casual)", "ต้อง::must / have to", "ตั้งต้น::to start out (from)", "จาก::from", "ป่า::forest", "ครับ::polite particle (male)", "ถ้า::if", "อุดม::rich (in), fertile", "ก็::then / also / well…", "ทุกคน::everyone", "ช่วย::to help / please (do)", "กัน::together / each other", "ปลูก::to plant, grow", "ต้นไม้::tree / plant", "ตาม::to follow / according to", "ทาง::way / path / direction", "ลาด::sloping, a slope; to surface (a road)", "หลัง::behind / after", "สาม::3 — three", "ปี::year", "ต่อมา::later / afterwards", "ต่อ::to continue / connect / per", "กลับ::to return / go back", "อยู่::to be at / stay / live", "ใน::in / inside", "เงียบ::quiet / silent", "จัง::so / really (casual)", "คิดถึง::to miss (someone)", "เหมือน::like / as / similar", "นะ::softener / \"you know?\""]
+    },
+    {
       "id": "read-my-morning",
       "category": "Reading",
       "group": "Harder",
@@ -21249,7 +21556,10 @@
         { "thai": "ผู้ชนะ", "translit": "phûu-chá-ná", "english": "winner" },
         { "thai": "ความเป็นจริง", "translit": "khwaam-pen-jing", "english": "reality" },
         { "thai": "จุดจบ", "translit": "jùt-jòp", "english": "the end; downfall" },
-        { "thai": "ร่าย", "translit": "râai", "english": "to cast (a spell)", "note": "ร่ายมนตร์: to cast a spell." }
+        { "thai": "ร่าย", "translit": "râai", "english": "to cast (a spell)", "note": "ร่ายมนตร์: to cast a spell." },
+        { "thai": "เสก", "translit": "sèek", "english": "to conjure up, cast (a spell)" },
+        { "thai": "ขุน", "translit": "khǔn", "english": "to fatten up; khun (an old title); king (in chess)" },
+        { "thai": "พ่อมด", "translit": "phɔ̂ɔ-mót", "english": "wizard" }
       ]
     },
     {
@@ -21932,7 +22242,8 @@
         { "thai": "เป็นไปตาม", "translit": "pen-pai-taam", "english": "to go according to", "note": "เป็นไปตามแผน = to go to plan." },
         { "thai": "นำไปสู่", "translit": "nam-pai-sùu", "english": "to lead to (formal)" },
         { "thai": "เต็มไปด้วย", "translit": "tem-pai-dûai", "english": "to be full of" },
-        { "thai": "ติดกับ", "translit": "tìt-gàp", "english": "right next to, attached to" }
+        { "thai": "ติดกับ", "translit": "tìt-gàp", "english": "right next to, attached to" },
+        { "thai": "ปั๊บ", "translit": "páp", "english": "the moment (that), at once", "note": "After the verb: นั่งปั๊บ = the moment you sit down." }
       ]
     },
     {
@@ -22712,6 +23023,72 @@
       ]
     },
     {
+      "id": "core-3-bounce-wipe",
+      "category": "Core Words",
+      "group": "Actions",
+      "name": "Core Verbs: Bouncing, Jerking & Wiping",
+      "cards": [
+        { "thai": "เด้ง", "translit": "dêng", "english": "to bounce, spring up; to pop up (on a screen)" },
+        { "thai": "กระตุก", "translit": "grà-tùk", "english": "to jerk, twitch; to lag (of video)" },
+        { "thai": "รัว", "translit": "rua", "english": "rapid, one after another (drums, shots, typing)" },
+        { "thai": "สะเทือน", "translit": "sà-thʉan", "english": "to shake, tremble" },
+        { "thai": "แลบ", "translit": "lɛ̂ɛp", "english": "to stick out (the tongue); to flash (of lightning)" },
+        { "thai": "แผ่", "translit": "phɛ̀ɛ", "english": "to spread (out)" },
+        { "thai": "ปาด", "translit": "pàat", "english": "to wipe off; to cut in (in traffic)", "note": "ปาดหน้า = to cut in front of someone." },
+        { "thai": "คั้น", "translit": "khán", "english": "to squeeze (for the juice)" },
+        { "thai": "เหวี่ยง", "translit": "wìang", "english": "to swing, fling; to snap (at someone)" },
+        { "thai": "จับต้อง", "translit": "jàp-tɔ̂ng", "english": "to touch, handle" },
+        { "thai": "คล้อง", "translit": "khlɔ́ɔng", "english": "to loop over, hang round (the neck)" },
+        { "thai": "เขี่ย", "translit": "khìa", "english": "to flick, poke aside" },
+        { "thai": "โปะ", "translit": "pò", "english": "to pile on top; to pay extra (off a debt)" },
+        { "thai": "จ่อ", "translit": "jɔ̀ɔ", "english": "to hold right up to, point at" },
+        { "thai": "ซุ่ม", "translit": "sûm", "english": "to lie in wait" },
+        { "thai": "โป่ง", "translit": "pòong", "english": "to bulge, swell out" },
+        { "thai": "เคลื่อนย้าย", "translit": "khlʉ̂an-yáai", "english": "to move, shift (something)" },
+        { "thai": "เชื่อมต่อ", "translit": "chʉ̂am-tɔ̀ɔ", "english": "to connect" },
+        { "thai": "ซิ่ง", "translit": "sîng", "english": "to race, tear along (in a car, on a motorbike)" },
+        { "thai": "เบิ้ล", "translit": "bə̂n", "english": "to double; to rev (an engine)", "note": "From \"double\"." },
+        { "thai": "ยื้อ", "translit": "yʉ́ʉ", "english": "to hang on (to), drag out" },
+        { "thai": "รุก", "translit": "rúk", "english": "to attack, advance; to make the first move" },
+        { "thai": "สกัด", "translit": "sà-gàt", "english": "to block, intercept; to extract" },
+        { "thai": "ทลาย", "translit": "thá-laai", "english": "to smash down, collapse" },
+        { "thai": "ขัดขืน", "translit": "khàt-khʉ̌ʉn", "english": "to resist, defy" }
+      ]
+    },
+    {
+      "id": "core-3-solve-guess",
+      "category": "Core Words",
+      "group": "Actions",
+      "name": "Core Verbs: Solving, Guessing & Finishing",
+      "cards": [
+        { "thai": "แก้ปัญหา", "translit": "gɛ̂ɛ-pan-hǎa", "english": "to solve a problem" },
+        { "thai": "ประสบความสำเร็จ", "translit": "prà-sòp-khwaam-sǎm-rèt", "english": "to succeed, be successful" },
+        { "thai": "ทำความเข้าใจ", "translit": "tham-khwaam-khâo-jai", "english": "to (try to) understand, get to grips with" },
+        { "thai": "ตั้งคำถาม", "translit": "tâng-kham-thǎam", "english": "to pose a question; to question" },
+        { "thai": "ลงมือทำ", "translit": "long-mʉʉ-tham", "english": "to get down to doing" },
+        { "thai": "คาดเดา", "translit": "khâat-dao", "english": "to guess, predict" },
+        { "thai": "คาดคิด", "translit": "khâat-khít", "english": "to expect, imagine", "note": "Mostly ไม่คาดคิด = unexpected." },
+        { "thai": "คาดการณ์", "translit": "khâat-gaan", "english": "to forecast, anticipate" },
+        { "thai": "เฉลย", "translit": "chà-lə̌əi", "english": "to give the answer, reveal" },
+        { "thai": "เกริ่น", "translit": "grə̀ən", "english": "to lead into (a subject)" },
+        { "thai": "พูดเล่น", "translit": "phûut-lên", "english": "to joke, be kidding" },
+        { "thai": "ถกเถียง", "translit": "thòk-thǐang", "english": "to debate, argue" },
+        { "thai": "ทิ้งท้าย", "translit": "thíng-tháai", "english": "to leave as a parting word" },
+        { "thai": "ตั้งต้น", "translit": "tâng-tôn", "english": "to start out (from)" },
+        { "thai": "ตัดต่อ", "translit": "tàt-tɔ̀ɔ", "english": "to edit (film, photos)" },
+        { "thai": "จัดหา", "translit": "jàt-hǎa", "english": "to provide, get hold of" },
+        { "thai": "ส่งมอบ", "translit": "sòng-mɔ̂ɔp", "english": "to hand over, deliver (formal)" },
+        { "thai": "เสร็จสิ้น", "translit": "sèt-sîn", "english": "to be finished, completed" },
+        { "thai": "จบสิ้น", "translit": "jòp-sîn", "english": "to come to an end, be over" },
+        { "thai": "ผ่านพ้น", "translit": "phàan-phón", "english": "to get through, get past" },
+        { "thai": "จับตา", "translit": "jàp-taa", "english": "to keep a close eye on" },
+        { "thai": "ร้องขอ", "translit": "rɔ́ɔng-khɔ̌ɔ", "english": "to request, plead for" },
+        { "thai": "อ้างอิง", "translit": "âang-ing", "english": "to cite, refer to" },
+        { "thai": "ซึมซับ", "translit": "sʉm-sáp", "english": "to absorb, soak up" },
+        { "thai": "จำลอง", "translit": "jam-lɔɔng", "english": "model, replica; to simulate" }
+      ]
+    },
+    {
       "id": "core-4-feelings",
       "category": "Core Words",
       "group": "People & Description",
@@ -23222,6 +23599,103 @@
         { "thai": "หนักหนา", "translit": "nàk-nǎa", "english": "serious, severe" },
         { "thai": "ยืดเยื้อ", "translit": "yʉ̂ʉt-yʉ́a", "english": "drawn out, dragging on" },
         { "thai": "แล้วเสร็จ", "translit": "lɛ́ɛo-sèt", "english": "completed (formal)" }
+      ]
+    },
+    {
+      "id": "core-4-worn-out",
+      "category": "Core Words",
+      "group": "People & Description",
+      "name": "Core Words: Excited, Worn Out & Hopeless",
+      "cards": [
+        { "thai": "ลุ้น", "translit": "lún", "english": "to root for, wait in suspense" },
+        { "thai": "ท้อ", "translit": "thɔ́ɔ", "english": "to lose heart" },
+        { "thai": "ล้า", "translit": "láa", "english": "worn out, weary" },
+        { "thai": "มึน", "translit": "mʉn", "english": "dazed, fuzzy-headed" },
+        { "thai": "จุก", "translit": "jùk", "english": "to have a tight pain (in the belly), be winded; to choke up" },
+        { "thai": "หมดแรง", "translit": "mòt-rɛɛng", "english": "to have no strength left" },
+        { "thai": "หมดหวัง", "translit": "mòt-wǎng", "english": "to lose hope; hopeless" },
+        { "thai": "อ่อนไหว", "translit": "ɔ̀ɔn-wǎi", "english": "sensitive, easily moved" },
+        { "thai": "หวาดกลัว", "translit": "wàat-glua", "english": "terrified, fearful" },
+        { "thai": "วิตก", "translit": "wí-tòk", "english": "to be anxious, worry" },
+        { "thai": "ทุกข์ทรมาน", "translit": "thúk-thɔɔ-rá-maan", "english": "to suffer, be in agony" },
+        { "thai": "มืดมน", "translit": "mʉ̂ʉt-mon", "english": "gloomy, bleak" },
+        { "thai": "หมกมุ่น", "translit": "mòk-mûn", "english": "to be obsessed (with)" },
+        { "thai": "จี๊ด", "translit": "jíit", "english": "stinging, sharp (a pain, a taste, a feeling)" },
+        { "thai": "สลบ", "translit": "sà-lòp", "english": "to pass out, be knocked out" },
+        { "thai": "สยอง", "translit": "sà-yɔ̌ɔng", "english": "horrifying, gruesome" },
+        { "thai": "วุ่น", "translit": "wûn", "english": "busy, in a flurry" },
+        { "thai": "ป่วน", "translit": "pùan", "english": "to stir up trouble; in turmoil" },
+        { "thai": "ดุเดือด", "translit": "dù-dʉ̀at", "english": "fierce, heated" },
+        { "thai": "ร้อนแรง", "translit": "rɔ́ɔn-rɛɛng", "english": "red-hot, fiery" },
+        { "thai": "เคร่ง", "translit": "khrêng", "english": "strict, devout" },
+        { "thai": "โวย", "translit": "wooi", "english": "to kick up a fuss" },
+        { "thai": "อืด", "translit": "ʉ̀ʉt", "english": "bloated; sluggish" }
+      ]
+    },
+    {
+      "id": "core-4-messy-plenty",
+      "category": "Core Words",
+      "group": "People & Description",
+      "name": "Core Words: Messy, Plenty & Old-Fashioned",
+      "cards": [
+        { "thai": "งก", "translit": "ngók", "english": "stingy, tight-fisted" },
+        { "thai": "เลอะ", "translit": "lə́", "english": "smeared, messy" },
+        { "thai": "มั่ว", "translit": "mûa", "english": "muddled, made up, at random" },
+        { "thai": "เพียบ", "translit": "phîap", "english": "loads, packed" },
+        { "thai": "แยะ", "translit": "yɛ́", "english": "lots, plenty" },
+        { "thai": "แหลก", "translit": "lɛ̀ɛk", "english": "smashed to bits; like mad" },
+        { "thai": "ยับ", "translit": "yáp", "english": "creased, crumpled; wrecked" },
+        { "thai": "เกลี้ยง", "translit": "glîang", "english": "all gone, not a scrap left" },
+        { "thai": "นิ่ม", "translit": "nîm", "english": "soft (to the touch)" },
+        { "thai": "แกร่ง", "translit": "grɛ̀ng", "english": "tough, strong" },
+        { "thai": "เชย", "translit": "chəəi", "english": "old-fashioned, uncool" },
+        { "thai": "เพียว", "translit": "phiao", "english": "pure, neat (nothing added)", "note": "From \"pure\"." },
+        { "thai": "โป้", "translit": "pôo", "english": "nude, blue (pictures, films)" },
+        { "thai": "อลังการ", "translit": "à-lang-gaan", "english": "spectacular, magnificent" },
+        { "thai": "เสียงดัง", "translit": "sǐang-dang", "english": "loud, noisy" },
+        { "thai": "เฮง", "translit": "heeng", "english": "lucky, in luck", "note": "From Teochew." },
+        { "thai": "เข้าที่", "translit": "khâo-thîi", "english": "in place, back in order" },
+        { "thai": "อยู่ตัว", "translit": "yùu-tua", "english": "settled, steady" },
+        { "thai": "นัว", "translit": "nua", "english": "rich and savoury", "note": "An Isan word, now said everywhere." },
+        { "thai": "ลาด", "translit": "lâat", "english": "sloping, a slope; to surface (a road)" },
+        { "thai": "ทรงพลัง", "translit": "song-phá-lang", "english": "powerful" },
+        { "thai": "เบ็ดเสร็จ", "translit": "bèt-sèt", "english": "all in, altogether" },
+        { "thai": "สุดโต่ง", "translit": "sùt-tòong", "english": "extreme" },
+        { "thai": "อมตะ", "translit": "à-má-tà", "english": "immortal, timeless" },
+        { "thai": "อุดม", "translit": "ù-dom", "english": "rich (in), fertile" }
+      ]
+    },
+    {
+      "id": "core-4-views-tales",
+      "category": "Core Words",
+      "group": "People & Description",
+      "name": "Core Words: Views, Tales & Odds and Ends",
+      "cards": [
+        { "thai": "มุมมอง", "translit": "mum-mɔɔng", "english": "point of view" },
+        { "thai": "ตัวเลือก", "translit": "tua-lʉ̂ak", "english": "option, choice" },
+        { "thai": "เรื่องเล่า", "translit": "rʉ̂ang-lâo", "english": "tale, story (people tell)" },
+        { "thai": "แรงบันดาลใจ", "translit": "rɛɛng-ban-daan-jai", "english": "inspiration" },
+        { "thai": "คติ", "translit": "khá-tì", "english": "motto, moral" },
+        { "thai": "วลี", "translit": "wá-lii", "english": "phrase" },
+        { "thai": "ฉายา", "translit": "chǎa-yaa", "english": "nickname, epithet; a monk's name in religion" },
+        { "thai": "เกร็ด", "translit": "grèt", "english": "titbit, snippet" },
+        { "thai": "เดิมพัน", "translit": "dəəm-phan", "english": "stake; to bet" },
+        { "thai": "เงินก้อน", "translit": "ngən-gɔ̂ɔn", "english": "lump sum" },
+        { "thai": "กระปุก", "translit": "grà-pùk", "english": "small jar; money box" },
+        { "thai": "กระดิ่ง", "translit": "grà-dìng", "english": "(small) bell" },
+        { "thai": "หมุด", "translit": "mùt", "english": "pin, stud" },
+        { "thai": "ดวงดาว", "translit": "duang-daao", "english": "the stars" },
+        { "thai": "ยาพิษ", "translit": "yaa-phít", "english": "poison" },
+        { "thai": "โถ", "translit": "thǒo", "english": "jar, urn; aw, poor thing" },
+        { "thai": "เยน", "translit": "yeen", "english": "yen" },
+        { "thai": "เสี่ย", "translit": "sìa", "english": "rich businessman (often Thai-Chinese)" },
+        { "thai": "ป๋า", "translit": "pǎa", "english": "dad; a generous older man, sugar daddy" },
+        { "thai": "สมุน", "translit": "sà-mǔn", "english": "henchman" },
+        { "thai": "บริวาร", "translit": "bɔɔ-rí-waan", "english": "followers, retinue" },
+        { "thai": "น่อง", "translit": "nɔ̂ng", "english": "calf (of the leg); drumstick" },
+        { "thai": "พัฒนาการ", "translit": "phát-thá-naa-gaan", "english": "development (of a child, an art)" },
+        { "thai": "ปรากฏการณ์", "translit": "praa-gòt-gaan", "english": "phenomenon" },
+        { "thai": "จริต", "translit": "jà-rìt", "english": "airs, affected manner; temperament" }
       ]
     },
     {
@@ -24418,7 +24892,8 @@
         { "thai": "ผิวขาว", "translit": "phǐu-khǎao", "english": "fair skin" },
         { "thai": "ผิวสองสี", "translit": "phǐu-sɔ̌ɔng-sǐi", "english": "light-brown skin", "note": "Lit. two-tone skin; the polite word for a tanned Thai complexion." },
         { "thai": "ผิวคล้ำ", "translit": "phǐu-khlám", "english": "dark skin", "note": "The plain, neutral word." },
-        { "thai": "ผิวแทน", "translit": "phǐu-thɛɛn", "english": "tanned skin" }
+        { "thai": "ผิวแทน", "translit": "phǐu-thɛɛn", "english": "tanned skin" },
+        { "thai": "ปาน", "translit": "paan", "english": "birthmark" }
       ]
     },
     {
@@ -24722,7 +25197,8 @@
         { "thai": "พาไปเจอพ่อแม่", "translit": "phaa pai jəə phɔ̂ɔ-mɛ̂ɛ", "english": "to take someone to meet your parents", "words": ["พา::to take (someone) / lead", "ไป::to go", "เจอ::to meet / find / run into", "พ่อแม่::parents"] },
         { "thai": "อยู่ด้วยกัน", "translit": "yùu dûai gan", "english": "to live together", "words": ["อยู่::to be at / stay / live", "ด้วย::with (by means of)", "กัน::together / each other"] },
         { "thai": "คู่ชีวิต", "translit": "khûu-chii-wít", "english": "life partner" },
-        { "thai": "ทางไกล", "translit": "thaang-glai", "english": "long-distance" }
+        { "thai": "ทางไกล", "translit": "thaang-glai", "english": "long-distance" },
+        { "thai": "จุ๊บ", "translit": "júp", "english": "to give a kiss; mwah" }
       ]
     },
     {
@@ -24748,7 +25224,8 @@
         { "thai": "ส่งเงินให้ทางบ้าน", "translit": "sòng ngən hâi thaang bâan", "english": "to send money home", "note": "Expected of many Thai sons and daughters.", "words": ["ส่ง::to send", "เงิน::money / silver", "ให้::to give / let / for", "ทาง::way / path / direction", "บ้าน::house / home"] },
         { "thai": "ดูแลพ่อแม่", "translit": "duu-lɛɛ phɔ̂ɔ-mɛ̂ɛ", "english": "to look after one's parents", "words": ["ดูแล::to look after", "พ่อแม่::parents"] },
         { "thai": "ทองหมั้น", "translit": "thɔɔng-mân", "english": "engagement gold" },
-        { "thai": "เท่าเทียม", "translit": "thâo-thiam", "english": "equal" }
+        { "thai": "เท่าเทียม", "translit": "thâo-thiam", "english": "equal" },
+        { "thai": "ดูตัว", "translit": "duu-tua", "english": "to meet a match (arranged by family)" }
       ]
     },
     {
@@ -26431,7 +26908,8 @@
         { "thai": "ชาม", "translit": "chaam", "english": "bowl" },
         { "thai": "ครีม", "translit": "khriim", "english": "cream" },
         { "thai": "ช้อนกลาง", "translit": "chɔ́ɔn glaang", "english": "serving spoon", "words": ["ช้อน::spoon", "กลาง::middle, centre"] },
-        { "thai": "แป้ง", "translit": "pɛ̂ɛng", "english": "flour / powder" }
+        { "thai": "แป้ง", "translit": "pɛ̂ɛng", "english": "flour / powder" },
+        { "thai": "เจียว", "translit": "jiao", "english": "to fry till golden (eggs, garlic)" }
       ]
     },
     {
@@ -26568,7 +27046,8 @@
         { "thai": "ผักชี", "translit": "phàk-chii", "english": "coriander" },
         { "thai": "โหระพา", "translit": "hǒo-rá-phaa", "english": "Thai sweet basil" },
         { "thai": "กะเพรา", "translit": "gà-phrao", "english": "holy basil" },
-        { "thai": "ใบเตย", "translit": "bai-tooi", "english": "pandan leaf" }
+        { "thai": "ใบเตย", "translit": "bai-tooi", "english": "pandan leaf" },
+        { "thai": "ฟัก", "translit": "fák", "english": "winter melon; to hatch, sit on (eggs)" }
       ]
     },
     {
@@ -26743,7 +27222,8 @@
         { "thai": "เค้ก", "translit": "khéek", "english": "cake" },
         { "thai": "พาย", "translit": "phaai", "english": "pie" },
         { "thai": "หมากฝรั่ง", "translit": "màak-fà-ràng", "english": "chewing gum" },
-        { "thai": "ไอติม", "translit": "ai-tim", "english": "ice cream (casual)", "note": "The everyday word; ไอศกรีม is the careful one." }
+        { "thai": "ไอติม", "translit": "ai-tim", "english": "ice cream (casual)", "note": "The everyday word; ไอศกรีม is the careful one." },
+        { "thai": "วุ้น", "translit": "wún", "english": "jelly (agar)" }
       ]
     },
     {
@@ -27535,7 +28015,8 @@
         { "thai": "ดวงตรา", "translit": "duang-traa", "english": "seal, stamp (formal)" },
         { "thai": "ไปรษณียากร", "translit": "prai-sà-nii-yaa-gɔɔn", "english": "postage (formal)" },
         { "thai": "พัสดุ", "translit": "phát-sà-dù", "english": "parcel" },
-        { "thai": "ส่ง", "translit": "sòng", "english": "to send" }
+        { "thai": "ส่ง", "translit": "sòng", "english": "to send" },
+        { "thai": "โปสการ์ด", "translit": "pòot-sà-gáat", "english": "postcard" }
       ]
     },
     {
@@ -27764,7 +28245,8 @@
         { "thai": "มูลค่าเพิ่ม", "translit": "muun-lá-khâa-phə̂əm", "english": "value added" },
         { "thai": "แข็งค่า", "translit": "khɛ̌ng-khâa", "english": "to strengthen (of a currency)", "note": "เงินบาทแข็งค่าขึ้น = the baht has strengthened. The opposite is อ่อนค่า." },
         { "thai": "ใช้หนี้", "translit": "chái-nîi", "english": "to pay off a debt", "note": "ใช้หนี้หมดแล้ว = the debt is all paid off." },
-        { "thai": "วอน", "translit": "wɔɔn", "english": "won (Korean money)" }
+        { "thai": "วอน", "translit": "wɔɔn", "english": "won (Korean money)" },
+        { "thai": "เป็นหนี้", "translit": "pen-nîi", "english": "to be in debt, owe" }
       ]
     },
     {
@@ -27999,7 +28481,8 @@
         { "thai": "รถไฟฟ้า", "translit": "rót-fai-fáa", "english": "skytrain (BTS)", "note": "Literally \"electric train\"." },
         { "thai": "รถไฟใต้ดิน", "translit": "rót-fai-tâi-din", "english": "subway (MRT)", "note": "Literally \"underground train\"." },
         { "thai": "เครื่องบิน", "translit": "khrʉ̂ang-bin", "english": "airplane", "note": "Literally \"flying machine\"." },
-        { "thai": "เกวียน", "translit": "gwian", "english": "ox cart" }
+        { "thai": "เกวียน", "translit": "gwian", "english": "ox cart" },
+        { "thai": "โดยสาร", "translit": "dooi-sǎan", "english": "to travel (as a passenger)" }
       ]
     },
     {
@@ -28328,7 +28811,8 @@
         { "thai": "สุราษฎร์ธานี", "translit": "sù-râat-thaa-nii", "english": "Surat Thani" },
         { "thai": "หาดใหญ่", "translit": "hàat-yài", "english": "Hat Yai" },
         { "thai": "ระยอง", "translit": "rá-yɔɔng", "english": "Rayong" },
-        { "thai": "สุพรรณบุรี", "translit": "sù-phan-bù-rii", "english": "Suphan Buri (a province north-west of Bangkok)", "note": "Often just สุพรรณ. Known all over Thailand for its accent." }
+        { "thai": "สุพรรณบุรี", "translit": "sù-phan-bù-rii", "english": "Suphan Buri (a province north-west of Bangkok)", "note": "Often just สุพรรณ. Known all over Thailand for its accent." },
+        { "thai": "ลพบุรี", "translit": "lóp-bù-rii", "english": "Lopburi", "note": "Known for its Khmer temples and its monkeys." }
       ]
     },
     {
@@ -28490,6 +28974,31 @@
         { "thai": "อิสราเอล", "translit": "ìt-sà-raa-een", "english": "Israel" },
         { "thai": "โตเกียว", "translit": "too-kiao", "english": "Tokyo" },
         { "thai": "ไทย", "translit": "thai", "english": "Thai" }
+      ]
+    },
+    {
+      "id": "places-countries-further",
+      "category": "Getting Around",
+      "group": "Places",
+      "name": "Countries: Further Afield, Regions & Rivers",
+      "cards": [
+        { "thai": "ยูเครน", "translit": "yuu-khreen", "english": "Ukraine" },
+        { "thai": "ไต้หวัน", "translit": "tâi-wǎn", "english": "Taiwan" },
+        { "thai": "เกาหลีใต้", "translit": "gao-lǐi-tâai", "english": "South Korea" },
+        { "thai": "แคนาดา", "translit": "khɛɛ-naa-daa", "english": "Canada" },
+        { "thai": "นิวซีแลนด์", "translit": "niu-sii-lɛɛn", "english": "New Zealand" },
+        { "thai": "บราซิล", "translit": "braa-sin", "english": "Brazil" },
+        { "thai": "อียิปต์", "translit": "ii-yíp", "english": "Egypt" },
+        { "thai": "โซเวียต", "translit": "soo-wîat", "english": "Soviet" },
+        { "thai": "โรมัน", "translit": "roo-man", "english": "Roman" },
+        { "thai": "โรม", "translit": "room", "english": "Rome" },
+        { "thai": "อาหรับ", "translit": "aa-ràp", "english": "Arab" },
+        { "thai": "เขมร", "translit": "khà-měen", "english": "Khmer; Cambodia (informal)" },
+        { "thai": "โขง", "translit": "khǒong", "english": "the Mekong" },
+        { "thai": "ชลบุรี", "translit": "chon-bù-rii", "english": "Chonburi" },
+        { "thai": "มณฑล", "translit": "mon-thon", "english": "province (of China)" },
+        { "thai": "ภูมิภาค", "translit": "phuu-mí-phâak", "english": "region" },
+        { "thai": "นิคม", "translit": "ní-khom", "english": "estate (industrial), settlement" }
       ]
     },
     {
@@ -31459,7 +31968,9 @@
         { "thai": "ทัวร์ลง", "translit": "thua-long", "english": "getting piled on online (lit. the tour arrives)", "note": "Lit. the tour bus arrives: a crowd floods your comments." },
         { "thai": "เกรียนคีย์บอร์ด", "translit": "grian khii-bɔ̀ɔt", "english": "keyboard warrior", "words": ["เกรียน::troll / bratty kid (lit. crew cut)", "คีย์บอร์ด::keyboard"] },
         { "thai": "ข่าวปลอม", "translit": "khàao-plɔɔm", "english": "fake news" },
-        { "thai": "บล็อก", "translit": "blɔ́k", "english": "to block", "note": "Also = blog." }
+        { "thai": "บล็อก", "translit": "blɔ́k", "english": "to block", "note": "Also = blog." },
+        { "thai": "แฉ", "translit": "chɛ̌ɛ", "english": "to expose, spill the beans on" },
+        { "thai": "ปิดปาก", "translit": "pìt-pàak", "english": "to silence; to keep one's mouth shut" }
       ]
     },
     {
