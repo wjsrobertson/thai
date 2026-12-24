@@ -78,7 +78,9 @@ NAME_SYLLABLES = {
 NOT_NAMES = {'เอ้ย', 'ชิบ', 'ฉิบ', 'ฮ่า', 'ฮึ', 'มัย', 'หละ', 'แห', 'ใม', 'เปน', 'ใช'}
 # Card words that are nearly always two words in speech, so not kept whole (2026-12-17): ขอบคุณ|ที่|มา (thanks for
 # coming) isn't ที่มา (source), nor is ไม่|ว่า|ที่|ไหน ว่าที่ (-to-be). Kept whole, ที่มา came 614th.
-TWO_WORDS = {'ที่มา', 'ว่าที่'}
+# 2026-12-24: เกิดอะไร|ขึ้น|กับ|คุณ (what happened to you) isn't ขึ้นกับ (to depend on), ทำ|ดี|มาก
+# (well done) ทำดี (to do good), พยายามหา|ว่า (to find out that) หาว่า (to accuse), nor ยึดติด|กับ ติดกับ (next to).
+TWO_WORDS = {'ที่มา', 'ว่าที่', 'ขึ้นกับ', 'ทำดี', 'หาว่า', 'ติดกับ'}
 DRAWN_OUT = re.compile(r'^(.)\1+$')
 
 WORD_START = re.compile('[\u0e01-\u0e2e\u0e40-\u0e44]')  # consonant or leading vowel เ แ โ ใ ไ

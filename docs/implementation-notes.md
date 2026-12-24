@@ -14615,7 +14615,7 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
   ThaiTrees (hand-captioned YouTube), OpenSubtitles and 12 channels' automatic captions, a word needing two of the three; names, fragments and
   glued-together phrases sorted out. 699 had no card outside Thai Script. Used only to choose words: no copy is kept here, and the
   transliterations, English and notes are ours.
-- **Left out, about 110:** noises (ฮึ, อุย, โอ๊), spellings of a word that's in (กฏ, เกมส์, สมมุติ, ดิจิตอล), fragments (เนา, ราช, พ), and names of
+- **Left out, 101:** noises (ฮึ, อุย, โอ๊), spellings of a word that's in (กฏ, เกมส์, สมมุติ, ดิจิตอล), fragments (เนา, ราช, พ), and names of
   people, parties, universities and towns. A misspelling with no right spelling in the app goes in spelt right (ช็อก, สเปก).
 - **Batches,** each with its topics and stories, each pushed as it passes. A story's people have names with a nickname card (ก้อง, แป้ง): ก้อย
   and ไผ่ took the cards for a salad and bamboo.
@@ -14633,5 +14633,14 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
   topics that suited them (จุ๊บ, แฉ, ดูตัว, เจียว). พ่อมด, ลพบุรี and โปสการ์ด aren't on the list: stories needed them. Source: `…-spoken-core-4.json`.
 - **Batch 5,** 83 cards, 18 stories, the formal ones: Core Society: Regimes, Rebels & Ideals; Dynasties, Faith & Civilisation; Resources, Vision &
   Progress; and a few in Press & Publicity, Literature, Media & Technology and Core Linking. Source: `…-spoken-core-5.json`.
-- **Together:** 616 cards and 121 stories; every new word is in at least one. Six aren't on the list, but a story needed them (โรงอาหาร, พ่อมด…).
+- **Together:** 616 cards and 121 stories; every new word is in at least one. 598 of the 699 went in as listed, 14 of the 101 left out are in under their
+  dictionary spelling or in a fuller form (อัพ: อัป; ทั้งๆ: ทั้ง ๆ ที่), and four weren't on it, but a story needed them (โรงอาหาร, พ่อมด, ลพบุรี, โปสการ์ด).
   The 109 of `docs/nilsen-gaps.md`'s words that have a card now are out of it.
+- **Most used rebuilt** (`subs.py --cards`, then `frequency.py`; last done 2026-12-17): 7,820 words with a rank, from 7,230. None is lost. New cards take 15 places in
+  the Top 500 (ที่จะ, เกิดขึ้น, ควรจะ, ไปหา …), 38 in the Top 1,000 and 110 in the Top 2,000. What fell had been counted inside them: จำเป็น (in จำเป็นต้อง), สัมพันธ์
+  (ความสัมพันธ์), ตราบใด (ตราบใดที่), มด (พ่อมด).
+  - Each new word ranked above 16,000th was sampled with what's beside it in the subtitles, and the likely mis-splits read by hand. ขึ้นกับ, ทำดี, หาว่า and
+    ติดกับ are nearly always two words (`TWO_WORDS`), and 21 more, such as เอ (Emily) and เวอร์ (Trevor), are in `NOT_THE_WORD`: these have no rank.
+  - The subtitle list itself (277 MB) isn't kept: subs.py says where it's from.
+- Headless (390 × 664): the 25 new topics' lists and all 121 stories opened, every line there, nothing wider than the screen and no script errors. The recordings
+  haven't been listened to.

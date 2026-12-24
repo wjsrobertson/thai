@@ -85,9 +85,16 @@ def card_words():
 # and เอกซ์, the letter x; and a word whose count is a mis-split or a spelling of another (มานะ from มา|นะ,
 # การพา, ใจ๋ in เข้าใจ๋, เมือ, ไคร, ไตร- in ไตรภาค), ชาร์ป (Sharp, for "sharp ♯") and ฮู้ (woo-hoo, for Northern "to know").
 # 2026-12-17: โบ (Bo, for "ribbon") and ซับ (the subtitles' own credits, ซับไทยโดย, for "to blot").
+# 2026-12-24, from a sample of what's beside each new card's word: pieces of names and of longer loanwords (เอมิลี่ Emily, เทรเวอร์
+# Trevor, ดันแฮม Dunham, เซบาสเตียน Sebastian, เคเบิ้ล, แจ็คเก็ต, อินเตอร์เน็ต, ไอเฟล Eiffel, มิลเบิร์น Milburn, แคปเจอร์, เฟสบุ๊ค, อพาร์ทเมนต์,
+# แมสเตอร์, อัปโชค, อิงแกรม Ingram), เพจ (Page, a name), หิวโหย (starving) for โหย "aw, come on", ฟอลโคน (Falcone) for โคน "base", จุก
+# (a stopper) for "to have a tight pain", ปานนั้น (like that) for ปาน "birthmark",
+# and คนใน|ครอบครัว (people in the family) for คนใน "insider": TNC has it as one word, so TWO_WORDS can't part it.
 NOT_THE_WORD = {'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์',
                 'มานะ', 'การพา', 'ใจ๋', 'เมือ', 'ไคร', 'ไตร', 'ชาร์ป', 'ฮู้',
-                'โบ', 'ซับ'}
+                'โบ', 'ซับ',
+                'เอ', 'เวอร์', 'แฮม', 'บาส', 'เบิ้ล', 'เก็ต', 'เพจ', 'อินเตอร์', 'เฟล', 'เบิร์น', 'โหย', 'โคน', 'แคป', 'เฟส',
+                'เมนต์', 'แมส', 'จุก', 'ปาน', 'อัป', 'อิง', 'คนใน'}
 
 
 def main():
