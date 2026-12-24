@@ -1814,8 +1814,8 @@ the user said yes to all of them.
 - **My lists has a search** (the user's request, the same day), the same box and hairline as Topics'
   ("Search your lists and their words…"): a list shows if its name has the text, or one of its
   words matches it as the List page's search does (`wordMatches`: Thai, English, transliteration).
-  ＋ New list stays under them (over them since 2026-12-24); none found says so. Changing tab clears the search (a topic's and a
-  list's are different searches); Enter picks the first. Checked in headless Chromium at 390 × 664
+  ＋ New list stays under them (over them since 2026-12-24); none found says so. Changing tab cleared the search (a topic's and a
+  list's are different searches; it stays since 2026-12-24); Enter picks the first. Checked in headless Chromium at 390 × 664
   (`listsearch_probe.py`): "food", "rice" and ข้าว finding Food words, no match, the tabs, Enter.
 - **"Wordlist", not "list"** (the user's calls, the same day): the picker's title is "Choose a topic
   or wordlist", its second tab "My Wordlists", its search "Search your wordlists"; ＋ New wordlist
@@ -6067,7 +6067,7 @@ My Words' like it used to be. Same for Phrases and Stories".
   `storyListsSection`).
 - **It opens on the tab of the current choice:** one of your lists, the lists' tab; a topic, Topics.
   Add words (or phrases) and Vocabulary open on Topics, with My Words (or My Phrases) beside it; Add
-  words' line says "Pick a topic" or "Pick a list". A new tab clears the search. Placeholders:
+  words' line says "Pick a topic" or "Pick a list". A new tab cleared the search (till 2026-12-24). Placeholders:
   "Search topics and words" (phrases; Stories "Search topics"), "Search your words" (phrases,
   stories).
 - Checked headless (scratch `picker_tabs_probe.py`) at 390 × 664 (text 1.3) and 1280 × 800: each
@@ -14647,3 +14647,11 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
 - **Five of the noises after all** (the user's request, the same day): ฮ่า ๆ, ฮือ ๆ, หึ, อิอิ and อึ, which no card had. The other twenty stay out: other spellings of an
   interjection that's in (อุ้ย: อุ๊ย; เห้ย: เฮ้ย), or rarer ones (ฮึ, วู้). อึ wasn't only a noise: it's the everyday word for "poo", noun and verb (the Royal Institute's
   dictionary). Two stories, Whose Is This? and Who Ate My Cake? Source: `tools/specs/stories-2026-12-24-sounds.json`.
+
+## The picker's search stays from tab to tab (2026-12-24)
+
+The user: "do not clear the search box when moving between My Words and Topics, instead keep the search and apply it to the new list type".
+
+- `pickPickerTab` no longer clears it. It's the one handler of every picker's tabs, so it holds for Words, Phrases, Stories, Add words, Vocabulary, Typing (three tabs),
+  the Alphabet and Classifiers; each list filtered by the search box already. A picker still opens with an empty search.
+- Tested: `test.py picker-tabs`, each of those pickers there and back.

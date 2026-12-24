@@ -199,11 +199,9 @@ function renderPickerHead() {
   els.deckPickerSearch.placeholder = mine ? `Search your ${of}` : of === 'stories' ? 'Search topics and stories' : `Search topics and ${of}`;
 }
 
+// Every picker's tabs. What's in the search stays and is applied to the new tab's list (2026-12-24, the user's call; a new
+// tab cleared it till then). Opening a picker starts with none (openDeckPicker).
 export function pickPickerTab(pane) {
-  if (pane !== state.pickerPane) { // a new tab, a new search
-    state.pickerFilter = '';
-    els.deckPickerSearch.value = '';
-  }
   state.pickerPane = pane;
   renderPickerHead();
   renderDeckPicker();

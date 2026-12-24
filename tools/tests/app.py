@@ -465,6 +465,45 @@ def search(open_app):
 
 
 @test
+def picker_tabs(open_app):
+    """Changing a picker's tab keeps what's in its search and applies it there, in every picker (2026-12-24, the user's call)."""
+    with open_app() as a:
+        wid = a.ev("""(() => { ['Water list', 'Other'].forEach((n) => { createList(n, { target: false }); createList(n, { kind: 'phrases', target: false });
+            createStoryList(n, { target: false }); createAlphaList(n); createClfList(n); }); return createList('Adding to', { target: false }).id; })()""")
+        pickers = {'Words': "goTo('words'); openDeckPicker()", 'Phrases': "goTo('phrases'); openDeckPicker()", 'Stories': "goTo('stories'); openDeckPicker()",
+                   'Add words': f"goTo('words'); openAddWords('{wid}')", 'Vocabulary': "goTo('vocab'); openDeckPicker({ vocab: true })",
+                   'Typing': "goTo('typing'); openDeckPicker({ typing: true })", 'Letters': "goTo('alphabet'); openDeckPicker({ letters: true })",
+                   'Classifiers': "goTo('classifiers'); openClfPicker()"}
+        look = """(() => { const t = document.querySelector('#deck-picker-tree'); return { q: document.querySelector('#deck-picker-search').value, text: t.innerText,
+            lists: [...t.querySelectorAll('.list-row')].map((r) => r.querySelector('.deck-row-name').textContent) }; })()"""
+        def type_in(q):
+            a.js(f"(() => {{ const b = document.querySelector('#deck-picker-search'); b.value = {q!r}; b.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()")
+        for name, go in pickers.items():
+            a.ev(f"(() => {{ if (state.pickerOpen) closeDeckPicker(); {go}; }})()")
+            a.ok(f'{name}: opens with no search', a.js(look)['q'] == '')
+            a.tap('[data-picker-tab=topics]')
+            whole = a.js(look)['text']
+            type_in('water')
+            found = a.js(look)['text']
+            a.ok(f'{name}: the search narrows the topics', found != whole)
+            a.tap('[data-picker-tab=mine]')
+            p = a.js(look)
+            both = 2 if name == 'Typing' else 1  # word lists and phrase lists
+            a.ok(f'{name}: kept, and applied to your lists', p['q'] == 'water' and p['lists'] == ['Water list'] * both, p)
+            if name == 'Typing':
+                a.tap('[data-picker-tab=typing]')
+                p = a.js(look)
+                a.ok('Typing: and to its own tab', p['q'] == 'water' and 'Nothing matches' in p['text'], p)
+            a.tap('[data-picker-tab=topics]')
+            p = a.js(look)
+            a.ok(f'{name}: and back on the topics', p['q'] == 'water' and p['text'] == found, p['q'])
+            type_in('')
+            a.ok(f'{name}: cleared, all of them again', a.js(look)['text'] == whole)
+        a.clean('picker tabs')
+        return a
+
+
+@test
 def offline(open_app):
     """Installed, then with no server at all: the app opens. A module left out of sw.js's SHELL fails here."""
     from browser import serve
