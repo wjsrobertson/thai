@@ -14647,6 +14647,7 @@ The user, shown the app's words against a better list of spoken Thai: "Can't you
 - **Five of the noises after all** (the user's request, the same day): ฮ่า ๆ, ฮือ ๆ, หึ, อิอิ and อึ, which no card had. The other twenty stay out: other spellings of an
   interjection that's in (อุ้ย: อุ๊ย; เห้ย: เฮ้ย), or rarer ones (ฮึ, วู้). อึ wasn't only a noise: it's the everyday word for "poo", noun and verb (the Royal Institute's
   dictionary). Two stories, Whose Is This? and Who Ate My Cake? Source: `tools/specs/stories-2026-12-24-sounds.json`.
+  Most used rebuilt with them, 7,825 words: อึ 1,399th, หึ 2,647th, ฮ่า ๆ 3,539th, อิอิ 5,967th, ฮือ ๆ 6,994th. Sampled in the subtitles, they're mostly the words themselves.
 
 ## The picker's search stays from tab to tab (2026-12-24)
 
