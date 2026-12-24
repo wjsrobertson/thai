@@ -12,8 +12,10 @@ import re
 import sys
 from pathlib import Path
 
+import decks_io
+
 ROOT = Path(__file__).resolve().parent.parent
-DECKS = json.loads((ROOT / 'data/decks.json').read_text())['decks']
+DECKS = decks_io.load()['decks']
 RECORDED = json.loads((ROOT / 'data/audio/manifest.json').read_text())['th']['files']
 
 

@@ -7,6 +7,7 @@ import { WEEKDAYS, MONTHS, RELATIVE, datePhrase, daysIn, buddhistYear } from './
 import { CHAPTERS as GRAMMAR_CHAPTERS, SAY as GRAMMAR_SAY, CARD as GRAMMAR_CARD, WORD_GAP as GRAMMAR_GAP, SLOT_GAP as GRAMMAR_SLOT_GAP, SWEARS as GRAMMAR_SWEARS, WHO as GRAMMAR_WHO, ACTS as GRAMMAR_ACTS, MOODS as GRAMMAR_MOODS, WAYS as GRAMMAR_WAYS, sentence as grammarSentence } from './grammar.js';
 import { median, st as semitones, thin, pitchAt, trackOf, voiced, contour, moreOf, lerpShape, syllableIn, hearTone, judgeTone, deadOf, SHAPES as SPEAK_SHAPES } from './speak.js';
 import { APP_VERSION } from './version.js';
+import { expandDecks } from './decks.js';
 import * as Backup from './backup.js';
 import * as Sync from './sync.js';
 import * as Nostr from './nostr.js';
@@ -1145,8 +1146,7 @@ async function loadDecks() {
   // classifiers.json, so no classifiers in the word dialog). Under the worker its copy is used anyway.
   const res = await fetch('data/decks.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Failed to load decks: ${res.status}`);
-  const data = await res.json();
-  return data.decks;
+  return expandDecks(await res.json()); // a story's cards are keys in the file
 }
 
 // Built by tools/gen_audio.py. If it's missing, everything just uses browser TTS.

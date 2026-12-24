@@ -20,6 +20,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import decks_io  # noqa: E402
 from gen_audio import spoken_text, synth  # noqa: E402  the app's own respellings and retries
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +31,7 @@ def words():
     """The one-syllable words speak_check.mjs trains on: Thai only, one syllable, a clip in the app."""
     files = json.loads((ROOT / 'data/audio/manifest.json').read_text())['th']['files']
     seen, out = set(), []
-    for d in json.loads((ROOT / 'data/decks.json').read_text())['decks']:
+    for d in decks_io.load()['decks']:
         for c in d['cards']:
             tl = (c.get('translit') or '').strip()
             thai = c['thai']

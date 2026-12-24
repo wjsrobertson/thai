@@ -27,6 +27,7 @@ from pathlib import Path
 import edge_tts
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decks_io  # noqa: E402
 from gen_audio import AUDIO_DIR, DECKS, sample_name, sentence_text, spoken_text  # noqa: E402
 
 TIMINGS = AUDIO_DIR / 'timings.json'
@@ -101,7 +102,7 @@ async def main():
         data = {'voice': args.th_voice, 'rate': args.rate, 'words': {}}
     have = data['words']
     sentences = []
-    for d in json.loads(DECKS.read_text())['decks']:
+    for d in decks_io.load(DECKS)['decks']:
         for line in d.get('passage', []):
             text = sentence_text(line['th'])
             if text not in have and text not in sentences:

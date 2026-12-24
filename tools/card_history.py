@@ -31,6 +31,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import decks_io
+
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / 'data' / 'card-history.json'
 DECKS = 'data/decks.json'
@@ -49,11 +51,11 @@ def keys_of(decks):
 def decks_at(rev):
     raw = subprocess.run(['git', 'show', f'{rev}:{DECKS}'], cwd=ROOT, capture_output=True, check=True).stdout
     data = json.loads(raw)
-    return data['decks'] if isinstance(data, dict) else data
+    return decks_io.expand(data)['decks'] if isinstance(data, dict) else data
 
 
 def decks_now():
-    return json.loads((ROOT / DECKS).read_text())['decks']
+    return decks_io.load()['decks']
 
 
 def load():

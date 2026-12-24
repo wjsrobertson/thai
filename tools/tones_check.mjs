@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expandDecks } from '../decks.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // spell.js and tones.js are ES modules without a package.json "type", so load them from source,
@@ -18,7 +19,7 @@ const spellUrl = dataUrl(readFileSync(join(ROOT, 'spell.js'), 'utf8'));
 const tonesSrc = readFileSync(join(ROOT, 'tones.js'), 'utf8').replace("from './spell.js'", `from '${spellUrl}'`);
 const { toneBreakdown } = await import(dataUrl(tonesSrc));
 
-const decks = JSON.parse(readFileSync(join(ROOT, 'data', 'decks.json'), 'utf8')).decks;
+const decks = expandDecks(JSON.parse(readFileSync(join(ROOT, 'data', 'decks.json'), 'utf8')));
 const seen = new Set();
 const out = [];
 for (const d of decks) {

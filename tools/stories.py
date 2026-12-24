@@ -2,7 +2,7 @@
 how well they cover the topics' words.
 
     python3 -u tools/stories.py check               # every story's passage and cards are consistent
-    python3 -u tools/stories.py sync [--dry-run]    # story cards = their topic cards, after topic edits
+    python3 -u tools/stories.py sync [--dry-run]    # follow topic cards whose English changed
     python3 -u tools/stories.py add FILE [--dry-run]  # add or replace stories from a JSON file
     python3 -u tools/stories.py coverage [--list N] # topic words in stories; topics with few stories
     python3 -u tools/stories.py show ID             # a story's lines and the cards its words use
@@ -11,8 +11,8 @@ how well they cover the topics' words.
 data/decks.json is the source of truth: a story is a topic with a `passage` (category Reading,
 group Little Stories, Easy, Medium or Harder). Each passage line's `th` has its words split with |
 (spaces separate runs of words; a word ending in : is a speaker label; _ is a space inside a word).
-Every Thai word is a card in the story's `cards`, copied from a topic card (without `partners`);
-digits and symbols need none. A phrase card (with `words`, e.g. โทรศัพท์โดนวิ่งราว) is split into its
+Every Thai word is a card in the story's `cards`: in the file, the topic card's key (thai::english),
+which decks_io.load() makes the card again (2026-12-24; a copy of it till then). Digits and symbols need none. A phrase card (with `words`, e.g. โทรศัพท์โดนวิ่งราว) is split into its
 words in the passage, and the story keeps the phrase card as well as each word's card. Which sense a
 word takes (ร้อง "to sing" or "to call (an animal)") is simply the card the story holds.
 
@@ -37,7 +37,7 @@ import sys
 from collections import Counter, defaultdict
 
 import decks_io
-from decks_io import key, is_story
+from decks_io import key, is_story, story_copy
 
 GROUPS = ['Little Stories', 'Easy', 'Medium', 'Harder']
 STORY_MIN, STORY_MAX = 3, 90  # as tools/audit_decks.py
@@ -58,12 +58,6 @@ def words_of(th):
                 yield tok, w
 
 
-# A story's copy of a topic card: not its partners, nor `suggest` (whether Vocabulary suggests the
-# phrase, 2026-11-28: about the topic, and a story's cards aren't phrases to suggest).
-def story_copy(card):
-    return {k: v for k, v in card.items() if k not in ('partners', 'suggest', 'tag')}
-
-
 class Index:
     """The topic cards, and how stories use them."""
 
@@ -78,28 +72,15 @@ class Index:
                 self.by_thai[c['thai']].append((t, c))
                 self.by_key[key(c)].append((t, c))
         self.uses = Counter()              # key -> stories using it
-        self.copies = defaultdict(Counter)  # key -> Counter of story copies (as JSON)
         for t in self.decks:
             if not is_story(t):
                 continue
             for c in t['cards']:
                 self.uses[key(c)] += 1
-                self.copies[key(c)][json.dumps(c, ensure_ascii=False, sort_keys=True)] += 1
 
     def copy_for(self, k):
-        """The story copy of the card with key k: the copy stories use most, else the first topic's
-        (outside Thai Script if it can)."""
-        options = [story_copy(c) for _, c in self.by_key[k]]
-        if not options:
-            return None
-        seen = self.copies.get(k)
-        if seen:
-            for js, _ in seen.most_common():
-                c = json.loads(js)
-                if c in options:
-                    return next(o for o in options if o == c)
-        main = [story_copy(c) for t, c in self.by_key[k] if t['category'] != 'Thai Script']
-        return (main or options)[0]
+        """The story's card with key k: the first topic's (decks_io.expand)."""
+        return story_copy(self.by_key[k][0][1]) if self.by_key.get(k) else None
 
     def senses(self, thai):
         """The distinct cards for a word, best first: not Thai Script if there's another, then the
@@ -125,11 +106,8 @@ def check(data, quiet=False):
             if c['thai'] in own:
                 problems.append(f'{sid}: two cards for {c["thai"]}')
             own[c['thai']] = c
-            options = [story_copy(x) for _, x in ix.by_key.get(key(c), [])]
-            if not options:
-                problems.append(f'{sid}: {key(c)} is in no topic')
-            elif c not in options:
-                problems.append(f'{sid}: {key(c)} differs from its topic card (run sync)')
+            if not ix.by_key.get(key(c)):
+                problems.append(f'{sid}: {key(c)} is in no topic (run sync)')
         used = set()
         for line in t['passage']:
             for _, w in words_of(line['th']):
@@ -148,7 +126,8 @@ def check(data, quiet=False):
 
 
 def sync(data):
-    """Story cards = their topic cards. Returns (changes, problems)."""
+    """A story's key whose topic card has gone (its English reworded): the same word's card, if it has
+    one. Returns (changes, problems). Nothing else needs it: the file holds only the keys (2026-12-24)."""
     ix = Index(data)
     changes, problems = [], []
     for t in data['decks']:
@@ -157,12 +136,7 @@ def sync(data):
         for i, c in enumerate(t['cards']):
             k = key(c)
             if ix.by_key.get(k):
-                options = [story_copy(x) for _, x in ix.by_key[k]]
-                if c not in options:
-                    t['cards'][i] = ix.copy_for(k)
-                    changes.append(f'{t["id"]}: {k} updated from its topic')
                 continue
-            # The topic card's English changed (or it went): the same word's card, if it has one.
             senses = ix.senses(c['thai'])
             if len(senses) == 1:
                 t['cards'][i] = ix.copy_for(senses[0])
@@ -174,20 +148,17 @@ def sync(data):
     return changes, problems
 
 
-def build_story(src, ix, keep=()):
-    """A story topic from a source entry. Returns (topic, notes, errors). `keep`: the cards of the
-    story it replaces, whose copies it keeps (topics can hold one card with different notes)."""
+def build_story(src, ix):
+    """A story topic from a source entry. Returns (topic, notes, errors)."""
     notes, errors = [], []
     picks = src.get('picks', {})
-    kept = {key(c): c for c in keep}
     cards, have = [], set()
     chosen = {}  # thai -> key: one card per word in a story (the reader looks words up by their Thai)
 
     def add(k):
         if k not in have:
             have.add(k)
-            options = [story_copy(c) for _, c in ix.by_key[k]]
-            cards.append(kept[k] if kept.get(k) in options else ix.copy_for(k))
+            cards.append(ix.copy_for(k))
         chosen.setdefault(k.split('::', 1)[0], k)
 
     def pinned(w):
@@ -257,7 +228,7 @@ def add_stories(data, sources):
     ok = True
     for src in sources:
         at = next((i for i, t in enumerate(decks) if t['id'] == src['id']), None)
-        topic, notes, errors = build_story(src, ix, decks[at]['cards'] if at is not None else ())
+        topic, notes, errors = build_story(src, ix)
         print(f'{src["id"]}: {len(topic["cards"])} cards')
         for n in notes:
             print(f'  sense: {n}')

@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import card_history  # tools/, beside this file
 import compounds
+import decks_io
 
 DECKS_JSON = Path(__file__).resolve().parent.parent / 'data' / 'decks.json'
 TRANSLIT_OK = re.compile(r"^[a-zà-ǿɔɛəʉ̀-ͯ .\-]+$")
@@ -254,7 +255,7 @@ def show(title, found, limit):
 
 
 def main():
-    decks = json.loads(DECKS_JSON.read_text())['decks']
+    decks = decks_io.load(DECKS_JSON)['decks']
     cards, errors, review = audit(decks)
     errors['tone differs from the rules (fix the translit, or list the syllable in tools/tone_exceptions.txt)'] += tone_errors()
     # Every card key that's gone is recorded, so saved progress and backups follow it (2026-12-03,

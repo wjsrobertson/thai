@@ -15,10 +15,11 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as Backup from '../backup.js';
+import { expandDecks } from '../decks.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIR = path.join(ROOT, 'tools/fixtures/backups');
-const decks = JSON.parse(readFileSync(path.join(ROOT, 'data/decks.json'), 'utf8')).decks;
+const decks = expandDecks(JSON.parse(readFileSync(path.join(ROOT, 'data/decks.json'), 'utf8')));
 const history = JSON.parse(readFileSync(path.join(ROOT, 'data/card-history.json'), 'utf8'));
 const phraseTopics = new Set(decks.filter((d) => d.phrases).map((d) => d.id));
 const ctxFor = (deviceId) => Backup.makeContext({

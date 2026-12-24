@@ -31,6 +31,8 @@ from pathlib import Path
 
 import edge_tts
 
+import decks_io
+
 ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / 'data' / 'decks.json'
 AUDIO_DIR = ROOT / 'data' / 'audio'
@@ -204,7 +206,7 @@ async def main():
     args = ap.parse_args()
     voices = {'th': args.th_voice, 'en': args.en_voice}
 
-    decks = json.loads(DECKS.read_text())['decks']
+    decks = decks_io.load(DECKS)['decks']
     for c in (c for d in decks for c in d['cards']):
         if len(c['thai']) == 1 and ' ' in c.get('say', ''):
             LETTER_NAMES[f"{c['thai']} {c['say'].split(' ', 1)[1]}"] = c['say']

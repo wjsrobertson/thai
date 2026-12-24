@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expandDecks } from '../decks.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // spell.js is an ES module without a package.json "type", so load it from source.
@@ -16,7 +17,7 @@ const src = readFileSync(join(ROOT, 'spell.js'), 'utf8');
 const { letterSpelling, schoolSpelling, vowelSpelling, spellingText, spellingSteps, isSpellable } = await import(
   'data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
 
-const decks = JSON.parse(readFileSync(join(ROOT, 'data', 'decks.json'), 'utf8')).decks;
+const decks = expandDecks(JSON.parse(readFileSync(join(ROOT, 'data', 'decks.json'), 'utf8')));
 const cards = new Map();
 for (const d of decks) for (const c of d.cards) if (!cards.has(c.thai) && isSpellable(c.thai)) cards.set(c.thai, { ...c, topic: d.name });
 

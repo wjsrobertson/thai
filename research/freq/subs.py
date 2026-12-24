@@ -25,6 +25,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.resolve().parents[1] / 'tools'))
+import decks_io  # noqa: E402  a story's cards are keys in the file, put back by its load()
 SLANG = HERE.parent / 'slang' / 'lexicon.json'
 DECKS = HERE.parents[1] / 'data' / 'decks.json'  # this checkout's own (it named the main one's, wrong in a worktree)
 MIN_COUNT = 1          # entries are phrases, so many genuine ones occur once
@@ -96,7 +98,7 @@ def load_freq(path):
 def card_words():
     """As tools/frequency.py's: the Thai of every word card, not a story's, a letter or a phrase."""
     out = set()
-    for d in json.load(open(DECKS))['decks']:
+    for d in decks_io.load(DECKS)['decks']:
         if d.get('passage'): continue
         for c in d['cards']:
             if c.get('alpha') or len(c.get('words') or []) > 1 or ' ' in c['thai'].replace(' ๆ', 'ๆ'): continue
@@ -107,7 +109,7 @@ def name_filter(segment):
     """A function of a chunk's tokens (as segment, build()'s, splits it): the places of the card words in
     it not to credit, as they're a name's syllables (above)."""
     known = card_words() | slang_forms() | SPOKEN_EXTRA | NOT_NAMES
-    for d in json.load(open(DECKS))['decks']:
+    for d in decks_io.load(DECKS)['decks']:
         for c in d['cards']:
             known.add(c['thai'].replace(' ', ''))  # a phrase card (ไม่เป็นไร) is a real piece too
     odd = lambda t: t not in known and WORD_START.match(t) and not DRAWN_OUT.match(t)
@@ -177,7 +179,7 @@ def build():
                 if THAI.search(part):
                     slang.setdefault(part, e['register'])
     deck_words = set()
-    for d in json.load(open(DECKS))['decks']:
+    for d in decks_io.load(DECKS)['decks']:
         for c in d['cards']:
             for part in re.split(r'\s+|\.\.\.', c['thai']):
                 if THAI.search(part): deck_words.add(part)

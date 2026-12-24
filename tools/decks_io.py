@@ -1,6 +1,11 @@
 """Read and write data/decks.json in its hand-written layout: one topic key per line, one card per
 line. dump(load()) reproduces the file byte for byte, so a tool that changes a few cards leaves a
-small diff."""
+small diff.
+
+In the file a story's `cards` are card keys, thai::english, each a card some topic has (2026-12-24, the
+user's call; till then each story carried its own copies, 7 of the file's 12 MB). load() puts the cards
+back and dump() writes the keys, so the tools see a story's cards as dicts, as before. decks.js does the
+same for the app and the node tools; keep the two in step."""
 import json
 from pathlib import Path
 
@@ -8,8 +13,40 @@ ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / 'data' / 'decks.json'
 
 
+# What a card says about its topic, not the word: left off a story's card.
+TOPIC_ONLY = ('partners', 'suggest', 'tag')
+
+
+def story_copy(card):
+    return {k: v for k, v in card.items() if k not in TOPIC_ONLY}
+
+
+def expand(data):
+    """The stories' keys as cards: the first topic's that has the key. A key no topic has (its card was
+    reworded or removed) comes back with no transliteration, for stories.py check to report and sync to
+    follow. Data from before 2026-12-24, with the cards in place, is left as it is (card_history reads
+    old commits)."""
+    by_key = {}
+    for t in data['decks']:
+        if not is_story(t):
+            for c in t['cards']:
+                by_key.setdefault(key(c), c)
+
+    def card(k):
+        if isinstance(k, dict):
+            return k
+        if k in by_key:
+            return story_copy(by_key[k])
+        thai, english = k.split('::', 1)
+        return {'thai': thai, 'translit': '', 'english': english}
+    for t in data['decks']:
+        if is_story(t):
+            t['cards'] = [card(k) for k in t['cards']]
+    return data
+
+
 def load(path=DECKS):
-    return json.loads(Path(path).read_text())
+    return expand(json.loads(Path(path).read_text()))
 
 
 def dump(data):
@@ -19,6 +56,10 @@ def dump(data):
         out.append('    {')
         for k in [k for k in d if k != 'cards']:
             out.append(f'      {j(k)}: {j(d[k])},')
+        if is_story(d):
+            out.append(f'      "cards": {j([key(c) for c in d["cards"]])}')
+            out.append('    }' + (',' if di < len(data['decks']) - 1 else ''))
+            continue
         out.append('      "cards": [')
         for ci, c in enumerate(d['cards']):
             body = ', '.join(f'{j(k)}: {j(v)}' for k, v in c.items())

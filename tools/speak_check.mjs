@@ -26,6 +26,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TONES, N, median, trackOf, voiced, contour, moreOf, hearTone, deadOf } from '../speak.js';
 import { train } from './speak_train.mjs';
+import { expandDecks } from '../decks.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i < 0 ? dflt : process.argv[i + 1]; };
@@ -43,7 +44,7 @@ const VOICES = arg('--voices', 'app').split(',');
 const VOICE_DIR = (v) => join(homedir(), '.cache/learnthai/voices', v);
 const voiceIndex = Object.fromEntries(VOICES.filter((v) => v !== 'app').map((v) => [v, JSON.parse(readFileSync(join(VOICE_DIR(v), 'index.json'), 'utf8'))]));
 const clipPath = (v, thai) => (v === 'app' ? (files[thai] ? join(ROOT, 'data/audio', files[thai]) : null) : voiceIndex[v][thai] ? join(VOICE_DIR(v), voiceIndex[v][thai]) : null);
-const decks = JSON.parse(readFileSync(join(ROOT, 'data/decks.json'), 'utf8')).decks;
+const decks = expandDecks(JSON.parse(readFileSync(join(ROOT, 'data/decks.json'), 'utf8')));
 const seen = new Set(), byTone = Object.fromEntries(TONES.map((t) => [t, []]));
 for (const d of decks) for (const c of d.cards) {
   const tl = (c.translit || '').trim();

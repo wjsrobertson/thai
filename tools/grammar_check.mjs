@@ -7,10 +7,11 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expandDecks } from '../decks.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 const G = await import(`data:text/javascript;base64,${Buffer.from(read('grammar.js')).toString('base64')}`); // no package.json "type", as tones_check
-const { decks } = JSON.parse(read('data/decks.json'));
+const decks = expandDecks(JSON.parse(read('data/decks.json')));
 const recorded = JSON.parse(read('data/audio/manifest.json')).th.files;
 const bare = (t) => t.replace(/[\s|_]/g, '');
 const known = new Map(); // a Thai sentence, spaces aside -> as it's written (and recorded)

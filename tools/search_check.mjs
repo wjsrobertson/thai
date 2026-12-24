@@ -12,6 +12,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { expandDecks } from '../decks.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appAt = process.argv.indexOf('--app');
@@ -29,7 +30,7 @@ function lift(name) {
 // Those an older app.js lacks are left out, so --app can run one from before them.
 const names = ['THAI_SOUND_ALIKE', 'looseThai', 'looseTranslit', 'soundTranslit', 'popularTranslit', 'translitKeys',
   'startDistance', 'wordSearch', 'wordMatches'].filter((n) => new RegExp(`^(?:function ${n}\\(|const ${n} = )`, 'm').test(app));
-const decks = JSON.parse(fs.readFileSync(path.join(root, 'data', 'decks.json'), 'utf8')).decks;
+const decks = expandDecks(JSON.parse(fs.readFileSync(path.join(root, 'data', 'decks.json'), 'utf8')));
 const cardKey = (c) => `${c.thai}::${c.english}`;
 const state = { cardIndex: new Map() };
 for (const d of decks) for (const c of d.cards) {

@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expandDecks } from '../decks.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
@@ -41,7 +42,7 @@ for (let i = 0; i < 100000; i++) tryIt(Math.floor(Math.random() * 10 ** (1 + Mat
 
 // The topics' cards: "25 — twenty-five".
 let cards = 0;
-for (const d of JSON.parse(read('data/decks.json')).decks.filter((x) => /^numbers/.test(x.id))) {
+for (const d of expandDecks(JSON.parse(read('data/decks.json'))).filter((x) => /^numbers/.test(x.id))) {
   for (const c of d.cards) {
     const m = /^([\d,]+) — /.exec(c.english);
     if (!m) continue;

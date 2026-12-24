@@ -58,8 +58,13 @@ docs/                 these notes
 
 ```jsonc
 { "decks": [ { "id": "greetings", "category": "Basics", "group": "optional", "name": "…", "description": "…",
-  "cards": [ { "thai": "สวัสดี", "translit": "sà-wàt-dii", "english": "hello / hi", "note": "optional" } ] } ] }
+  "cards": [ { "thai": "สวัสดี", "translit": "sà-wàt-dii", "english": "hello / hi", "note": "optional" } ] },
+  { "id": "rs-…", "category": "Reading", "name": "…", "description": "…", "passage": [ … ],
+  "cards": [ "สวัสดี::hello / hi", … ] } ] }
 ```
+
+A story's `cards` are keys (`thai::english`) of cards in topics, not cards (2026-12-24; see Stories hold keys, not
+cards). `decks.js` (the app and node's tools) and `tools/decks_io.py` put the cards back as they load.
 
 A card can also have an optional `say`: what the Thai voice reads instead of `thai` (see
 Audio / TTS → Generator).
@@ -14444,3 +14449,21 @@ to three lines, its icon off the screen's edge, and Read all ran off the other s
 - **Now that rule leaves out a hidden button,** so it's All in list and Read all, on one row.
 - Checked with `tools/probes/list_buttons.py` at 390×664, 390×844 (Light, Largest), 430×844 (E-ink) and 1280×800: a topic, a
   phrase topic and a set, with none, one, all, then all but one in the list. Not yet tried on the iPhone.
+
+## Stories hold keys, not cards (2026-12-24)
+
+The user, told that stories carry their own copy of each card: "this sound wrong. However not all stories have topics I
+believe. Is there a clean way to remove the duplication". A story needn't belong to a topic, but every word in every story
+is on some topic's card already (`stories.py check` fails on one that isn't), so a story can name its cards.
+
+- **In the file** a story's `cards` is a list of keys, `thai::english`, on one line. decks.json goes from 12.1 MB to 6.3 MB
+  (2.4 MB to 1.5 MB as sent, gzipped), and a card is corrected in one place.
+- **As it loads,** `expandDecks` (decks.js) puts the card in for each key, the first topic's that has it, without what only
+  matters in a topic (`partners`, `suggest`, `tag`). The rest of the app sees stories as before. `decks_io.load` does the
+  same for the Python tools, and `dump` writes the keys back.
+- **What it replaced:** copies kept in step by `stories.py sync`. 8,637 copies had an old note; a story's words never show
+  the note, so nothing on screen changes. `sync` now only follows a card whose key has changed.
+- **Saved progress** is by key, so none moved. An older app can't read the new form: the version check stores a version whole
+  or not at all, and an install does too now (next section).
+- Checked: every topic and every story card the same as the old file's, but for those notes; `dump(load())` gives the
+  file back byte for byte; every golden backup loads; no recording needed.

@@ -22,6 +22,8 @@ import re
 import sys
 import zipfile
 
+import decks_io
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIP = os.path.expanduser('~/Development/datasets/thai-speech/ccost/C-COST.zip')
 THAI = re.compile(r'[ก-๛]+')
@@ -75,7 +77,7 @@ def main(args):
                 w = bare(w)
                 count[w] += 1
                 who_says[w].add(who)
-    decks = json.load(open(os.path.join(ROOT, 'data', 'decks.json'), encoding='utf-8'))['decks']
+    decks = decks_io.load()['decks']
     cards = {bare(c['thai']) for d in decks if not d.get('passage') for c in d['cards']}
     rank = {}
     for line in open(os.path.join(ROOT, 'research', 'freq', 'subs_cardwords.tsv'), encoding='utf-8'):
