@@ -6,7 +6,7 @@ import { vocabIndex } from './known.js';
 import {
   buildLesson, leaveLesson, lessonChip, lessonChips, lessonEl, lessonPractise, lessonRow, lessonSub, lessonText, lessonTop, setLessonBack,
 } from './lessons.js';
-import { askListName, listGone, listNames, newListId, openMoveWords, stampList } from './lists.js';
+import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList } from './lists.js';
 import { closeMore, sectionEngines, setView } from './nav.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
 import { closeDeckPicker, ICON_MOVE, ICON_REMOVE, listRowTools, openDeckPicker } from './picker.js';
@@ -454,7 +454,7 @@ export function changeClfList(id, change) {
 }
 
 export const CLF_LISTS = {
-  lists: getClfLists, change: changeClfList, create: createClfList, setTarget: setClfTarget,
+  lists: () => recentFirst(getClfLists()), change: changeClfList, create: createClfList, setTarget: setClfTarget,
   key: 'clfs', one: 'classifier', many: 'classifiers', also: 'Add new classifiers there too',
 };
 
@@ -533,7 +533,7 @@ async function deleteClfList(id) {
   store.clfLists = (store.clfLists || []).filter((l) => l.id !== id);
   listGone(store, id);
   saveStore(store);
-  if (getPreferences().clfTargetId === id) setClfTarget(store.clfLists[0]?.id || null);
+  if (getPreferences().clfTargetId === id) setClfTarget(recentFirst(store.clfLists)[0]?.id || null);
   if (getPreferences().clfSet === `list:${id}`) applyClfSet('everyday'); // showing it: Everyday
   clfListsChanged();
   if (state.view === 'classifiers') renderClf();
@@ -545,15 +545,16 @@ async function deleteClfList(id) {
 export function renderClfListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const adding = !!state.addTo;
-  const lists = [...getClfLists()].reverse().filter((l) => (!adding || l.id !== state.addTo)
+  const lists = recentFirst(getClfLists()).filter((l) => (!adding || l.id !== state.addTo)
     && (!q || l.name.toLowerCase().includes(q) || clfListClfs(l).some((c) => clfMatches(c, q))));
   const set = clfSet();
   const rows = lists.map((l) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'deck-row list-row' + (!adding && set === `list:${l.id}` ? ' current' : '');
-    b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"></span></span>'; // no count, as Words' lists (2026-11-27)
+    b.innerHTML = '<span class="deck-row-main"><span class="deck-row-name"></span></span>';
     b.querySelector('.deck-row-name').textContent = l.name;
+    b.firstElementChild.append(listCount(clfListClfs(l).length));
     b.addEventListener('click', () => pickClfSet(`list:${l.id}`));
     return adding ? b : listRowTools(b, l.name, () => renameClfList(l.id), () => deleteClfList(l.id));
   });
@@ -881,6 +882,7 @@ export function applyClfSet(set) {
 }
 
 function pickClfSet(set) {
+  listOpened(set);
   const addTo = state.pickerFor === 'clf' ? state.addTo : null;
   closeDeckPicker();
   if (addTo) { // a list's Add classifiers: One by one over the set's classifiers not in it yet

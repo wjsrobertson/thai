@@ -1,5 +1,5 @@
 // Your lists of stories.
-import { askListName, listGone, listNames, newListId, openMoveWords, stampList, vocabListsChanged } from './lists.js';
+import { askListName, listGone, listNames, newListId, openMoveWords, recentFirst, stampList, vocabListsChanged } from './lists.js';
 import { currentScope, renderDeckButton, scopeCache, selectDeck, storiesScopeId } from './scopes.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore, saveStore, setPreferences } from './store.js';
@@ -48,7 +48,7 @@ export function changeStoryList(id, change) {
 }
 
 export const STORY_LISTS = {
-  lists: getStoryLists, change: changeStoryList, create: createStoryList, setTarget: setStoryTarget,
+  lists: () => recentFirst(getStoryLists()), change: changeStoryList, create: createStoryList, setTarget: setStoryTarget,
   key: 'stories', one: 'story', many: 'stories', also: 'Save new stories there too',
 };
 
@@ -140,12 +140,13 @@ export async function deleteStoryList(id) {
   store.storyLists = (store.storyLists || []).filter((l) => l.id !== id);
   listGone(store, id);
   saveStore(store);
-  if (getPreferences().storyTargetId === id) setStoryTarget(store.storyLists[0]?.id || null);
+  const next = recentFirst(store.storyLists)[0];
+  if (getPreferences().storyTargetId === id) setStoryTarget(next?.id || null);
   for (const k of [...scopeCache.keys()]) if (k.startsWith('stories:')) scopeCache.delete(k);
   // Showing it: the next story list, or the first topic, as a word list's Delete does.
   if (state.currentDeckId === storiesScopeId(id)) {
     if (storyRunOn()) stopReadStories();
-    selectDeck(store.storyLists[0] ? storiesScopeId(store.storyLists[0].id) : state.kindScopes.words || state.decks.find((d) => !d.passage && !d.phrases).id);
+    selectDeck(next ? storiesScopeId(next.id) : state.kindScopes.words || state.decks.find((d) => !d.passage && !d.phrases).id);
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('.story-save').forEach((b) => b.paint?.());

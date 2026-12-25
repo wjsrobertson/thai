@@ -5,7 +5,7 @@ import {
   knownLook, knownMap, knownSenses, knownView, loadVocabFreq, markCards, VOCAB_BANDS, VOCAB_MOST_USED, VOCAB_PRELOAD, vocabFreq,
   vocabIndex, vocabProgress, vocabSource, vocabTotals, vocabWordCard,
 } from './known.js';
-import { keyKind, reviewButton, setInTarget, targetName, targetWords, toastAdded } from './lists.js';
+import { getLists, keyKind, listOpened, listScopeId, recentFirst, reviewButton, setInTarget, targetName, targetWords, toastAdded } from './lists.js';
 import { setView } from './nav.js';
 import { bindCardSwipe, bindPhraseSortSwipe, bindYesNoSwipe, openPhraseSort, openSort, wordSortQueue } from './one-by-one.js';
 import { openDeckPicker } from './picker.js';
@@ -73,7 +73,7 @@ export const vocabRowButton = (id) => els.vocabSources.querySelector(`.vocab-row
 // tree"): a header a category (▸ or ▾, its name, a bar of their words together), its
 // topics' rows (vocabSourceRow) under it when open; your word lists under "Your lists", last. A whole
 // category or group gone through is a row in its category, first. Categories and topics in the app's
-// order, not by when, so each stays where it was; which are open is kept (vocabOpen), and going
+// order, not by when, so each stays where it was (your lists: the last used first, as everywhere); which are open is kept (vocabOpen), and going
 // through a topic opens its category.
 const VOCAB_LISTS_CAT = 'Your lists';
 function vocabTreeCat(id) {
@@ -101,7 +101,8 @@ function vocabTree(look) {
   const open = new Set(getPreferences().vocabOpen || []);
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
   return [...cats].sort((a, b) => catPlace(a[0]) - catPlace(b[0])).map(([cat, ids]) => {
-    ids.sort((a, b) => place(a) - place(b) || a.localeCompare(b));
+    if (cat === VOCAB_LISTS_CAT) ids = recentFirst(getLists()).map((l) => listScopeId(l.id)).filter((id) => ids.includes(id)); // as the pickers' (2026-12-25)
+    else ids.sort((a, b) => place(a) - place(b) || a.localeCompare(b));
     const srcs = ids.map((id) => vocabSource(id)).filter((src) => src?.words.length);
     if (!srcs.length) return null; // a list since deleted or emptied
     const isOpen = open.has(cat);
@@ -487,6 +488,7 @@ export async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STO
     pass.total = vocabPassLeft(src.words, pass, view.known, view.at);
     setVocabPass(id, pass);
   }
+  listOpened(id);
   if (!dialog) closeVocabCheck();
   state.vocabRun = { id, src, history: [], thai: null, card: null, dialog };
   if (![VOCAB_MOST_USED, VOCAB_STORY_WORDS, VOCAB_CHECK_KNOWN].includes(id)) { // Check new words isn't a list to come back to

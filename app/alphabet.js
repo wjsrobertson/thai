@@ -7,7 +7,7 @@ import { sayingNow, speak, speakerPress } from './audio.js';
 import { fitCardText, toneOfTranslit } from './cards.js';
 import { cardKey, cardSay } from './data.js';
 import { showLetterPop, showMarkPop, showVowelPop } from './letter-dialogs.js';
-import { askListName, listGone, listNames, newListId, openMoveWords, stampList } from './lists.js';
+import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList } from './lists.js';
 import { sectionEngines } from './nav.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
 import { closeDeckPicker, ICON_MOVE, ICON_REMOVE, listRowTools, openDeckPicker } from './picker.js';
@@ -178,7 +178,7 @@ export function toneReason(s) {
 // The user: "There is no way to make custom lists, as per words/phrases". Any mix of consonants, vowels, symbols and
 // digits, used by Letters, Cards and Write as a set is. store.alphaLists, [{ id, name, letters: [card key…] }] (abc:ก,
 // abc:vowels:อะ), stamped for merging as the other lists are (stampList; backup.js's `letters` section). Shown in the
-// Alphabet's own order, newest list first. The target (prefs.alphaTargetId) is where a bookmark puts a letter.
+// Alphabet's own order, the list last used first (recentFirst). The target (prefs.alphaTargetId) is where a bookmark puts a letter.
 export const ALPHA_DEFAULT_LIST = 'My letters';
 const getAlphaLists = () => (loadStore().alphaLists || []).map((l) => Object.assign(l, { letters: l.letters || [] }));
 export const alphaListById = (id) => getAlphaLists().find((l) => l.id === id) || null;
@@ -222,7 +222,7 @@ function changeAlphaList(id, change) {
   return list;
 }
 export const ALPHA_LISTS = {
-  lists: getAlphaLists, change: changeAlphaList, create: createAlphaList, setTarget: setAlphaTarget,
+  lists: () => recentFirst(getAlphaLists()), change: changeAlphaList, create: createAlphaList, setTarget: setAlphaTarget,
   key: 'letters', one: 'letter', many: 'letters', also: 'Add new letters there too',
 };
 // After a change: the bookmarks; Cards made again when next opened; on the list's own page a letter taken out stays,
@@ -293,7 +293,7 @@ async function deleteAlphaList(id) {
   store.alphaLists = (store.alphaLists || []).filter((l) => l.id !== id);
   listGone(store, id);
   saveStore(store);
-  if (getPreferences().alphaTargetId === id) setAlphaTarget(store.alphaLists.at(-1)?.id || null);
+  if (getPreferences().alphaTargetId === id) setAlphaTarget(recentFirst(store.alphaLists)[0]?.id || null);
   if (showing) setAlphaSet(alphaBaseSet());
   alphaListsChanged();
   toast(`Deleted '${list.name}'`);
@@ -400,12 +400,12 @@ export function renderAlphaListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const adding = !!state.addTo;
   const on = alphaListNow()?.id;
-  const rows = [...getAlphaLists()].reverse().filter((l) => (!adding || l.id !== state.addTo)
+  const rows = recentFirst(getAlphaLists()).filter((l) => (!adding || l.id !== state.addTo)
     && (!q || l.name.toLowerCase().includes(q) || alphaListCards(l).some((c) => alphaMatches(c, q)))).map((l) => {
     const b = popEl('button', `deck-row list-row${!adding && l.id === on ? ' current' : ''}`);
     b.type = 'button';
     const main = popEl('span', 'deck-row-main');
-    main.append(popEl('span', 'deck-row-name', l.name));
+    main.append(popEl('span', 'deck-row-name', l.name), listCount(alphaListCards(l).length));
     b.append(main);
     b.addEventListener('click', () => pickAlphaSet(`list:${l.id}`));
     return adding ? b : listRowTools(b, l.name, () => renameAlphaList(l.id), () => deleteAlphaList(l.id));
@@ -429,6 +429,7 @@ export function renderAlphaListsPane() {
 }
 function pickAlphaSet(set) {
   const { addTo } = state;
+  listOpened(set);
   closeDeckPicker();
   if (!addTo) {
     setAlphaSet(set);

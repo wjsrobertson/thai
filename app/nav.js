@@ -11,6 +11,7 @@ import { listedTopic } from './data.js';
 import { renderDictionary } from './dictionary.js';
 import { paintGrammarSwitch, renderGrammar, toggleGrammarMenu } from './grammar-page.js';
 import { arriveLessons, lessonTop } from './lessons.js';
+import { listOpened } from './lists.js';
 import { renderNumbers } from './numbers-page.js';
 import { foldTryNext } from './progress.js';
 import { renderToday } from './recall.js';
@@ -22,6 +23,7 @@ import { els, state } from './state.js';
 import { getPreferences, setPreferences } from './store.js';
 import { isPassage, renderReading, stopReadStories, storyRunOn } from './stories.js';
 import { getStoryLists } from './story-lists.js';
+import { onSoloStory } from './story-practice.js';
 import { renderStudyLearn } from './study-learn.js';
 import { renderTimeSection } from './time-page.js';
 import { paintToneSwitch, renderTones } from './tones-page.js';
@@ -231,6 +233,15 @@ function switchKind(kind) {
 
 // ---------- view switching ----------
 
+// The list of yours (or topic, or set) the page coming up shows, for the lists' order (listOpened): coming back to one is using it.
+function listOnShow() {
+  const { view, section } = state;
+  if (view === 'alphabet' || (view === 'flashcards' && section === 'alphabet')) return getPreferences().alphaSet;
+  if (view === 'classifiers' || (view === 'flashcards' && section === 'classifiers')) return getPreferences().clfSet;
+  if (view === 'wordlist' || view === 'flashcards' || (view === 'reading' && !onSoloStory())) return state.currentDeckId;
+  return null;
+}
+
 // `section`: a kind, Words, Phrases or Stories, for its List, Cards or Read (the one showing, or last
 // shown, if not given); or on Cards, the Alphabet's (its Cards page). Anywhere else the engine holds
 // the last kind's (useSection).
@@ -262,6 +273,7 @@ export function setView(view, { section = state.kind } = {}) {
   useSection(section);
   const entering = view === 'flashcards' && (!wasCards || section !== leavingSection);
   state.view = view;
+  listOpened(listOnShow());
   if (view !== 'home') foldTryNext(); // Try next's Show more folds on leaving Home
   if (view !== 'home') state.leftHome = true; // Home lights More from now on (markMore)
   els.stage.dataset.view = view;

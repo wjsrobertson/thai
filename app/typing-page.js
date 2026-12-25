@@ -6,6 +6,7 @@ import {
 import { speak } from './audio.js';
 import { bumpDay } from './day-log.js';
 import { loadVocabFreq, vocabFreq, vocabIndex, vocabSlangOnly, vocabWordCard } from './known.js';
+import { listOpened } from './lists.js';
 import { goTo } from './nav.js';
 import { closeDeckPicker } from './picker.js';
 import { pgFact, pgFold, pgLink, progressPanel, RATE_DAYS, strengthCounts } from './progress.js';
@@ -140,6 +141,7 @@ export function startTypingScope(id) {
 export function startTyping(stage, focus = null, { tap = true, fromKeys = false } = {}) {
   const words = typingRoundWords(stage, focus);
   if (!words.length) return toast('No words for that yet');
+  if (stage.own) listOpened(stage.scope);
   state.typingRun = { stage, focus, fromKeys, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
   tyNewWord();
   renderTyping();

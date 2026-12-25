@@ -4,7 +4,7 @@ import { clfListById, clfSet, renderClfListsPane, renderClfPicker } from './clas
 import { cardKey, nameUnder, openSectionLink, SECTION_LINKS } from './data.js';
 import { vocabSource } from './known.js';
 import {
-  askListName, createList, deleteList, getLists, kindNoun, listById, listKind, listScopeId, listsOfKind, renameList, setTarget,
+  askListName, createList, deleteList, getLists, kindNoun, listById, listCount, listKind, listOpened, listScopeId, listsOfKind, recentFirst, renameList, setTarget,
 } from './lists.js';
 import { setView } from './nav.js';
 import { sortIntoList, sortStoriesIntoList } from './one-by-one.js';
@@ -94,6 +94,7 @@ function pickerSelectedId() {
 }
 
 function pickScope(id) {
+  listOpened(id);
   if (state.pickerFor === 'vocab') { // Vocabulary's "Go through a topic or list": a run, not the topic
     closeDeckPicker();
     startVocabRun(id);
@@ -211,7 +212,7 @@ export function pickPickerTab(pane) {
 // The kind of topics the picker lists: Stories' are the word topics.
 const pickerKind = () => (state.pickerOf === 'phrases' ? 'phrases' : 'words');
 
-// My Words or My Phrases: New list, then your lists of the kind, a row each (its count, not its progress).
+// My Words or My Phrases: New list, then your lists of the kind, a row each (its count, not its progress), the last used first.
 // New list was under them till 2026-12-24, off the screen with many lists (the user's call; the other panes' too).
 // Add words leaves out the list being added to. A search finds a list by its name or by a word in it
 // (wordMatches). Typing's My Lists has both kinds ('all'), word lists then phrase lists, each
@@ -219,7 +220,7 @@ const pickerKind = () => (state.pickerOf === 'phrases' ? 'phrases' : 'words');
 // which", as names can be alike or the same); a kind with no list to show has no heading.
 function renderListsPane(kind) {
   const q = state.pickerFilter.trim();
-  const lists = (kind === 'all' ? getLists() : listsOfKind(kind)).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo)
+  const lists = recentFirst(kind === 'all' ? getLists() : listsOfKind(kind)).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo)
     && (!q || l.name.toLowerCase().includes(q.toLowerCase()) || resolveScope(listScopeId(l.id)).cards.some((c) => wordMatches(c, q))));
   const listRow = (l) => {
     const id = listScopeId(l.id);
@@ -227,6 +228,7 @@ function renderListsPane(kind) {
     // No "11 words" under the name (2026-11-27, the user's call, with the row's Rename and Delete icons).
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
+    row.firstElementChild.append(listCount(scope.cards.length));
     return listRowTools(row, l.name, () => renameList(l.id), () => deleteList(l.id));
   };
   const under = (title, of) => {
@@ -292,17 +294,18 @@ export function listRowTools(row, name, rename, del) {
   return wrap;
 }
 
-// My Stories (2026-11-22): New list, then a row for each of your story lists (how many stories and words).
+// My Stories (2026-11-22): New list, then a row for each of your story lists (how many stories), the last used first.
 // A search finds one by its name or a story's title in it.
 function renderStoryListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
-  const lists = getStoryLists().filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo) && (!q || l.name.toLowerCase().includes(q) || savedStories(l).some((d) => d.name.toLowerCase().includes(q))));
+  const lists = recentFirst(getStoryLists()).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo) && (!q || l.name.toLowerCase().includes(q) || savedStories(l).some((d) => d.name.toLowerCase().includes(q))));
   const rows = lists.map((l) => {
     const id = storiesScopeId(l.id);
     const scope = resolveScope(id);
     // No "11 words" under the name (2026-11-27, the user's call, with the row's Rename and Delete icons).
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
+    row.firstElementChild.append(listCount(savedStories(l).length));
     return listRowTools(row, l.name, () => renameStoryList(l.id), () => deleteStoryList(l.id));
   });
   if (!lists.length) {

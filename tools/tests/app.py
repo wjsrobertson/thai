@@ -504,6 +504,62 @@ def picker_tabs(open_app):
 
 
 @test
+def list_order(open_app):
+    """Your lists are last used first wherever they're shown, and the pickers' rows say how many are in each (2026-12-25, the user's
+    request): by when each was made, changed or opened, a list from before those times last, a long name cut and not its count."""
+    long = 'A list with a name much too long for its row on a phone'
+    with open_app() as a:
+        a.ev("""(() => { const s = loadStore(), day = 864e5, now = Date.now();
+          const cards = (p) => state.decks.find((d) => listedTopic(d) && !!d.phrases === p).cards.map(cardKey), st = state.decks.filter((d) => d.passage).map((d) => d.id);
+          const of = (k, items, kind) => ['Old', 'Edited', 'Opened', 'LONG'].map((name, i) => ({ id: k + i, name, [items.key]: items.of.slice(0, i + 1), ...(kind ? { kind } : {}),
+            ...(i ? { changed: now - (10 - i) * day } : {}) }));
+          s.lists = [...of('w', { key: 'words', of: cards(false) }), ...of('p', { key: 'words', of: cards(true) }, 'phrases')];
+          s.storyLists = of('s', { key: 'stories', of: st }); s.alphaLists = of('a', { key: 'letters', of: ['abc:ก', 'abc:ข', 'abc:ค', 'abc:ง'] });
+          s.clfLists = of('c', { key: 'clfs', of: ['คน', 'ตัว', 'อัน', 'เล่ม'] }); saveStore(s); })()""".replace('LONG', long))
+        a.reload()
+        rows = """[...document.querySelectorAll('#deck-picker-tree .list-row')].map((r) => [r.querySelector('.deck-row-name').textContent, r.querySelector('.list-row-count').textContent])"""
+        pickers = {'Words': ("goTo('words'); openDeckPicker()", 'w'), 'Phrases': ("goTo('phrases'); openDeckPicker()", 'p'), 'Stories': ("goTo('stories'); openDeckPicker()", 's'),
+                   'Letters': ("goAlphaPage('letters'); openDeckPicker({ letters: true })", 'a'), 'Classifiers': ("goTo('classifiers'); openClfPicker()", 'c')}
+        def show(go):
+            a.ev(f"(() => {{ if (state.pickerOpen) closeDeckPicker(); {go}; }})()")
+            a.tap('[data-picker-tab=mine]')
+            return a.js(rows)
+        o, e, p, n = ['Old', ' · 1'], ['Edited', ' · 2'], ['Opened', ' · 3'], [long, ' · 4']
+        for name, (go, k) in pickers.items():
+            got = show(go)
+            a.ok(f'{name}: by when changed, one with no time last, each with its count', got == [n, p, e, o], got)
+            fit = a.js("""[...document.querySelectorAll('#deck-picker-tree .list-row')].map((r) => { const n = r.querySelector('.deck-row-name'), c = r.querySelector('.list-row-count').getBoundingClientRect(),
+                b = r.getBoundingClientRect(); return { cut: n.scrollWidth > n.clientWidth, h: b.height, in: c.right <= b.right && c.width > 0, muted: getComputedStyle(r.querySelector('.list-row-count')).color !== getComputedStyle(n).color }; })""")
+            a.ok(f'{name}: the long name cut, no count', [f['cut'] for f in fit] == [True, False, False, False] and all(f['in'] and f['muted'] and round(f['h']) == 44 for f in fit), fit)
+            a.js("[...document.querySelectorAll('#deck-picker-tree .list-row')].find((r) => r.innerText.startsWith('Opened')).click()")
+            got = show(go)
+            a.ok(f'{name}: opened, it is first', got == [p, n, e, o], got)
+        a.ev("closeDeckPicker(); changeList('w1', (l) => { l.name = 'Renamed'; }); changeStoryList('s1', (l) => { l.stories.pop(); })")
+        r = ['Renamed', ' · 2']
+        got = show("goTo('home'); openDeckPicker({ typing: true })")
+        a.ok('Typing: words then phrases, each in the order', got == [r, p, n, o, p, n, e, o], got)
+        got = show("goTo('home'); openDeckPicker({ vocab: true })")
+        a.ok('Vocabulary, the list renamed first', got == [r, p, n, o], got)
+        got = show(pickers['Stories'][0])
+        a.ok("a story out of a list: that one first, its count less (then Opened, come back to)", got[0][0] == 'Opened' and got[1] == ['Edited', ' · 1'], got)
+        a.ev('closeDeckPicker()')
+        for of, first in {'words': 'Renamed', 'stories': 'Opened', 'letters': 'Opened', 'clf': 'Opened'}.items():
+            a.ev(f"openListChooser({{ title: 'x', kind: listKindsOf('{of}'), current: null, pick() {{}} }})")
+            got = a.js("[...document.querySelectorAll('#move-lists .move-name')].map((x) => x.textContent)")
+            a.ok(f"Change's dialog, {of}", got[0] == first and got[-1] == 'Old', got)
+            a.ev('closeMoveWords()')
+        a.ev("setPreferences({ vocabRecent: ['list:w0', 'list:w1', 'list:w2'], vocabOpen: ['Your lists'] }); goTo('vocab')")
+        got = a.js("[...document.querySelectorAll('.vocab-cat-rows .vocab-row-name')].map((x) => x.textContent)")
+        a.ok("Vocabulary's Your lists", got == ['Renamed', 'Opened', 'Old'], got)
+        a.ev("startVocabRun('list:w0'); leaveVocabRun(); goTo('home')")
+        a.reload()
+        got = show("openDeckPicker({ vocab: true })")
+        a.ok('gone through in Vocabulary, first; and kept over a reload', got[0] == o, got)
+        a.clean('list order')
+        return a
+
+
+@test
 def topic_names(open_app):
     """A topic under a heading leaves out what the heading says (nameUnder, 2026-12-24, the user's call): at the largest text no
     idioms topic is cut short, no heading has two topics alike, and the whole name is kept where there's no heading."""

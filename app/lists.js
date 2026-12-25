@@ -7,7 +7,7 @@ import { currentScope, renderDeckButton, scopeCache, selectDeck } from './scopes
 import { els, state } from './state.js';
 import { cachedListsOf, getPreferences, loadStore, saveStore, setPreferences } from './store.js';
 import { STORY_LISTS } from './story-lists.js';
-import { confirmDialog, reviewIcon, setModalOpen, toast } from './ui.js';
+import { confirmDialog, fmtCount, reviewIcon, setModalOpen, toast } from './ui.js';
 import { renderVocab } from './vocab.js';
 import { isPhraseCard } from './word-dialog.js';
 import { freshListCards, renderWordlist } from './wordlist.js';
@@ -25,6 +25,24 @@ import { freshListCards, renderWordlist } from './wordlist.js';
 export const listScopeId = (id) => `list:${id}`;
 export const getLists = () => loadStore().lists || [];
 export const listById = (id) => getLists().find((l) => l.id === id) || null;
+
+// Your lists, of every kind, most recently used first wherever they're shown (2026-12-25, the user's request: "sort… by the
+// time they were most recently accessed/created/edited"): the pickers, Change's and Move's dialogs, Vocabulary's Your lists.
+// Made or edited is the list's own `changed`. Opened (picked, its page come to, a Vocabulary or Typing round of it) is
+// prefs.listOpened, a time by list id: this device's, so not in a backup, as the other prefs. The store keeps the order made.
+const listUsed = (l, opened) => Math.max(opened[l.id] || 0, l.changed || 0, ...Object.values(l.at || {}), ...Object.values(l.gone || {}));
+export function recentFirst(lists) {
+  const opened = getPreferences().listOpened || {};
+  return lists.map((l, i) => ({ l, i, t: listUsed(l, opened) })).sort((a, b) => b.t - a.t || b.i - a.i).map((x) => x.l); // no times: the newest made first
+}
+// `id`: a scope's or set's ('list:…', 'stories:…'); anything else, a topic's or a set's, is no list of yours.
+export function listOpened(id) {
+  const own = /^(?:list|stories):(.+)$/.exec(id || '')?.[1];
+  if (own) setPreferences({ listOpened: { ...(getPreferences().listOpened || {}), [own]: Date.now() } });
+}
+// How many are in it, after its name on a picker's row: "Weather · 2" (2026-12-25, the user's request; the "11 words" line
+// under it went on 2026-11-27). Its own element, so a long name is cut short and the count isn't.
+export const listCount = (n) => Object.assign(document.createElement('span'), { className: 'list-row-count', textContent: ` · ${fmtCount(n)}` });
 export const newListId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 export function migrateLists() {
@@ -134,7 +152,10 @@ export function stampList(list, field, before, name) {
   if (list.name !== name) list.named = now;
   if (changed) list.changed = now;
 }
-export const listGone = (store, id) => { (store.listsGone ||= {})[id] = Date.now(); }; // a deleted list, for merging
+export const listGone = (store, id) => { // a deleted list, for merging
+  (store.listsGone ||= {})[id] = Date.now();
+  delete store.prefs?.listOpened?.[id];
+};
 
 export function changeList(id, change) {
   const store = loadStore();
@@ -268,11 +289,11 @@ export function listNames(lists) {
 // fromId is null for words just taken out (toastRemoved's Move): nothing to take them out of.
 // `kind`: word lists, or story lists (STORY_LISTS, 2026-11-22: a saved story's Change and Move).
 const WORD_LISTS = {
-  lists: () => listsOfKind('words'), change: (id, fn) => changeList(id, fn), create: (name, o) => createList(name, o),
+  lists: () => recentFirst(listsOfKind('words')), change: (id, fn) => changeList(id, fn), create: (name, o) => createList(name, o),
   setTarget: (id) => setTarget(id), key: 'words', one: 'word', many: 'words', also: 'Add new words there too',
 };
 const PHRASE_LISTS = {
-  lists: () => listsOfKind('phrases'), change: (id, fn) => changeList(id, fn), create: (name, o) => createList(name, { ...o, kind: 'phrases' }),
+  lists: () => recentFirst(listsOfKind('phrases')), change: (id, fn) => changeList(id, fn), create: (name, o) => createList(name, { ...o, kind: 'phrases' }),
   setTarget: (id) => setTarget(id), key: 'words', one: 'phrase', many: 'phrases', also: 'Add new phrases there too',
 };
 export const LIST_KINDS = { words: WORD_LISTS, phrases: PHRASE_LISTS };
@@ -419,7 +440,7 @@ export async function deleteList(id) {
   listGone(store, id);
   saveStore(store);
   scopeCache.delete(listScopeId(id));
-  const next = store.lists.find((l) => listKind(l) === kind) || null; // the next of its kind
+  const next = recentFirst(listsOfKind(kind))[0] || null; // the next of its kind
   if (getPreferences()[TARGET_PREF[kind]] === id) setPreferences({ [TARGET_PREF[kind]]: next?.id || null });
   if (state.addingTo === id) state.addingTo = null;
   // Showing it: the next list of its kind, or the first topic of its kind.

@@ -14677,3 +14677,17 @@ Then review for others with similar long, redundant names".
 - **Reviewed and left:** a start that tells topics apart under their heading (Slurs:, Hotels:, Football:). At 390 wide, 21 of 558 word topics' names are still cut at Normal
   text, 88 at Larger and 143 at Largest. Not wrapped to two lines (the user's call).
 - Tested: `test.py topic-names` (new), at the largest text.
+
+## Your lists: the last used first, with how many are in each (2026-12-25)
+
+The user: "sort the My Words groups by the time they were most recently accessed/created/edited… add a ' · 2' lowlight count to the end of each name… Same for
+other list types… Use the order anywhere else in the app they are displayed in a list too - e.g. typing".
+
+- **The order** (`recentFirst`, app/lists.js): the latest of when a list was made, changed (its own `changed`, `at` and `gone`) or opened. Till now word, phrase and story
+  lists were in the order made, and letters' and classifiers' newest first. It's in every picker (My Words, My Phrases, My Stories, My Letters, My Classifiers, Typing's My Lists
+  within Words and Phrases, Vocabulary's, Add words'), Change's and Move's dialogs (`lists()` of each kind) and Vocabulary's Your lists. A list deleted while showing gives way to the last used.
+- **Opened** (`listOpened`): picked in a picker, its page come to (`setView`, `listOnShow`), or a round of it in Vocabulary or Typing. It's `prefs.listOpened`, a time by list id, so this
+  device's own and not in a backup; on another device the order goes by the changes, which are. A list from before `changed` (2026-12-03) and not opened since is last.
+- **The count** (`listCount`, `.list-row-count`): " · 2" in the muted colour after the name, its own element, so a long name is cut short and the count never is. The "11 words" line
+  under the name went on 2026-11-27; this doesn't bring it back. Vocabulary's page keeps its bars without counts (2026-11-28).
+- Tested: `test.py list-order` (new).
