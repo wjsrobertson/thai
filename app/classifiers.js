@@ -459,7 +459,7 @@ export const CLF_LISTS = {
 };
 
 // A list's classifiers, newest added first, those still in the data.
-const clfByThai = (thai) => clfData.classifiers.find((c) => c.thai === thai) || null;
+export const clfByThai = (thai) => clfData.classifiers.find((c) => c.thai === thai) || null;
 export const clfListClfs = (l) => (l ? [...l.clfs].reverse().map(clfByThai).filter(Boolean) : []);
 
 // After a change: the bookmarks repainted, the button's name; on the list shown, a classifier taken out
@@ -498,7 +498,7 @@ function clfSaveButton(c) {
   return b;
 }
 
-function toggleClfSaved(c, on) {
+export function toggleClfSaved(c, on) {
   const list = clfTarget() || createClfList(CLF_DEFAULT_LIST);
   changeClfList(list.id, (l) => {
     if (on && !l.clfs.includes(c.thai)) l.clfs.push(c.thai);

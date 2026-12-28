@@ -24,6 +24,7 @@ import {
 import { bindYesNoSwipe, closePhraseSort, handlePhraseSortKey, openMoveItems, openRemoveItems, openSelectInto, phraseSort } from './one-by-one.js';
 import { closeDeckPicker, openDeckPicker, pickPickerTab, renderDeckPicker } from './picker.js';
 import { gradeCurrent, handleReviewKey, revealAnswer, turnReviewCard } from './recall.js';
+import { bindRowSwipes } from './row-swipe.js';
 import { currentScope, scopeKind } from './scopes.js';
 import {
   bindSettings, closeSettings, closeSettingsCat, markSettingsScrolled, openSettings, renderMenuSettings, resetAllProgress, resetSettings,
@@ -556,6 +557,7 @@ export function bindEvents() {
   els.wordModalBack.addEventListener('click', popBack);
   bindDialogSwipe();
   bindSettingsSwipe();
+  bindRowSwipes();
 
   // Recall's card swipes once turned over (2026-11-28, the user's call): right Remembered, left Forgot (FSRS
   // Again), as Vocabulary's Yes and No, and the only two grades since the same day. Before the turn it doesn't move.

@@ -14735,3 +14735,19 @@ The combined ones were mostly the Spoken topics', kept apart on 2026-10-13 so no
 - **New cards:** สาย "line, cable" (Apps & Charging), beside "late / late morning"; จุด "to light (a candle, a fire)" (Handling Things), beside "point / spot / dot"; ใต้ "south, southern" (the regions),
   beside "under / beneath"; ช่าง "how (very) …!" (Old & Literary), beside "tradesman / technician / mechanic".
 - Stories, phrases, compounds, history and audio as for the 29. Some spellings still have several cards on purpose: a classifier beside its noun, slang, another word spelt the same.
+
+## A list row swiped: Remove, Move, Add (2026-12-28)
+
+The user's request: "in the list views (words, letters, etc.) I would like to be able to swipe left or right on the item and have an option appear full height of the item… a remove or
+move button (red or green, say)"; then that Move could open the picker or go "directly to the last moved to list… Ideally we'd allow both options". As Mail's (`app/row-swipe.js`).
+
+- **Where:** Words' and Phrases' List, the Dictionary, the Alphabet's List view, Classifiers' List and Stories' Read. Touch only. Not letter tiles, nor Vocabulary's lists.
+- **In a list of yours:** left, red **Remove**; right, a green block named for **the list last moved to**, and **Other…** (`openListChooser`, with ＋ New list). None moved to yet, or that's this list or
+  gone: one **Move…** block, which opens the chooser. One already taken out (faded, as its bookmark leaves it) has **Add** on the right, which puts it back.
+- **In a topic, a set or the Dictionary:** right, green **Add** to your list, as the bookmark; when it's in it, left **Remove** instead.
+- **Short or long:** short leaves the blocks open (88 each, 104 for one); long (half the row, and 40 past where it rests) does the main one on letting go. From that point the main one fills the space. A tap
+  elsewhere (which does nothing else), a scroll, or a swipe back closes it; one row's open at a time. In a Safari tab, not from the left 24 px (its own back swipe).
+- **After:** Remove's toast has **Undo** (back where it was in the list); a move's has Change, an add's Change, as before.
+- **The list last moved to** is `prefs.lastMoved`, an id by kind: this device's, not in a backup, as the targets. Change, Move, Move items and a swipe all set it (`putInList`, `movedTo`).
+- The blocks are a child of the row, put before its cells (`td:last-child` is the buttons' column), beside it, so they move with it; the table clips them.
+- Checked headless: `tools/probes/row_swipe.py`, in dark, light and e-ink, at the usual and the largest text size.

@@ -11,7 +11,7 @@ import {
 import { cardKey, cardSay } from './data.js';
 import { knownView, VOCAB_ASIDE, VOCAB_PRELOAD, vocabIndex } from './known.js';
 import {
-  askListName, changeList, DEFAULT_LIST, keyKind, LIST_KINDS, listById, listKind, listScopeId, openListChooser, setInTarget, setTarget,
+  askListName, changeList, DEFAULT_LIST, keyKind, LIST_KINDS, listById, listKind, listScopeId, movedTo, openListChooser, setInTarget, setTarget,
   targetList, targetWords,
 } from './lists.js';
 import { currentScope, reloadFlashcards, resolveScope, scopeKind } from './scopes.js';
@@ -415,6 +415,7 @@ function answerPhraseSort(yes) {
     if (yes) {
       kind.change(from, (l) => { l[kind.key] = l[kind.key].filter((k) => k !== key); });
       kind.change(to, (l) => { if (!l[kind.key].includes(key)) l[kind.key].push(key); });
+      movedTo(kind, to); // a row's swipe offers it next (app/row-swipe.js)
       ps.added += 1;
     }
     ps.i += 1;

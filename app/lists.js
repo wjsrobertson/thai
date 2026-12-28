@@ -208,7 +208,7 @@ export function setInTarget(keys, on, kind = keys.length ? keyKind(keys[0]) : 'w
 // 🔁 pressed: in or out of the target list, and the toast saying so.
 // A word put back on its own list's page (its faded row, or its dialog over the page) says
 // "Re-added", without Change (the user's call, 2026-10-20): it's going back where it was.
-function toggleInTarget(key, thai, on) {
+export function toggleInTarget(key, thai, on) {
   const back = on && state.view === 'wordlist' && ((currentScope()?.id === listScopeId(targetList(keyKind(key))?.id)
     && state.listCards.some((c) => c.key === key)) || (addingFrom() && state.takenOut.has(key)));
   const name = setInTarget([key], on);
@@ -399,6 +399,17 @@ function moveWordsTo(keys, what, fromId, toId, kind = WORD_LISTS) {
     if (always) kind.change(toId, () => {}); // repainted for the new target
     return;
   }
+  putInList(keys, what, fromId, toId, kind);
+}
+
+// The list of a kind something was last moved to (2026-12-28, the user's request: a swipe's Move goes "directly to the
+// last moved to list"): by Change, Move, Move items or a swipe. Not when it's `except` (the list it'd be moved out of) or
+// it's gone. prefs.lastMoved, a list id by kind: this device's, as the targets are.
+export const lastMovedTo = (kind, except) => kind.lists().find((l) => l.id === getPreferences().lastMoved?.[kind.many] && l.id !== except) || null;
+export const movedTo = (kind, id) => setPreferences({ lastMoved: { ...getPreferences().lastMoved, [kind.many]: id } });
+
+export function putInList(keys, what, fromId, toId, kind) {
+  movedTo(kind, toId);
   const out = new Set(keys);
   if (fromId) kind.change(fromId, (l) => { l[kind.key] = l[kind.key].filter((k) => !out.has(k)); });
   const to = kind.change(toId, (l) => {

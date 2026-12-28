@@ -104,7 +104,7 @@ export function storySaveButton(d) {
 // Saved to the target list (making My stories with none yet), or taken out of it, and a toast saying
 // so: Change to put it in another list instead, Move to put it back in one. One put back in the list
 // on show (its faded row) says "Re-added", without Change, as a word's does.
-function toggleStorySaved(d, on) {
+export function toggleStorySaved(d, on) {
   const list = storyTarget() || createStoryList('My stories');
   changeStoryList(list.id, (l) => {
     if (on && !l.stories.includes(d.id)) l.stories.push(d.id);

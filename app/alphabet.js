@@ -256,14 +256,14 @@ export function alphaSaveButton(card) {
     b.setAttribute('aria-pressed', String(saved));
   };
   b.paint();
-  b.addEventListener('click', () => {
-    const list = alphaTarget() || createAlphaList(ALPHA_DEFAULT_LIST);
-    const on = !list.letters.includes(key);
-    putAlpha(list.id, key, on);
-    if (on) toast(`✓ Added ${c.thai} to '${list.name}'`, { tone: 'good', action: { label: 'Change', fn: () => openMoveWords([key], c.thai, list.id, ALPHA_LISTS) } });
-    else toast(`Removed ${c.thai} from '${list.name}'`, { action: { label: 'Move', fn: () => openMoveWords([key], c.thai, null, ALPHA_LISTS) } });
-  });
+  b.addEventListener('click', () => toggleAlphaSaved(key, c.thai, !alphaTarget()?.letters.includes(key)));
   return b;
+}
+export function toggleAlphaSaved(key, thai, on) {
+  const list = alphaTarget() || createAlphaList(ALPHA_DEFAULT_LIST);
+  putAlpha(list.id, key, on);
+  if (on) toast(`✓ Added ${thai} to '${list.name}'`, { tone: 'good', action: { label: 'Change', fn: () => openMoveWords([key], thai, list.id, ALPHA_LISTS) } });
+  else toast(`Removed ${thai} from '${list.name}'`, { action: { label: 'Move', fn: () => openMoveWords([key], thai, null, ALPHA_LISTS) } });
 }
 export const putAlpha = (id, key, on) => changeAlphaList(id, (l) => {
   l.letters = l.letters.filter((k) => k !== key);
