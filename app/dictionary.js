@@ -6,6 +6,7 @@ import { wordSearch } from './search.js';
 import { els, state } from './state.js';
 import { getSettings, setPreferences } from './store.js';
 import { fmtCount } from './ui.js';
+import { phraseSuggested } from './vocab-lists.js';
 import { isPhraseCard } from './word-dialog.js';
 import { COL_META, wordlistColumns, wordRow } from './wordlist.js';
 
@@ -50,6 +51,17 @@ function isSelfClassifier(c) {
 // their notes sat among those meanings. Still in their topic (Notes, Scales & Chords).
 const isScaleNote = (c) => /^(do|re|mi|fa|sol|la|ti) \([A-G]\)$/.test(c.english);
 
+// Three more kinds left out, still in their topics (the user's picks, 2026-12-28): people's nicknames (นก "Nok" beside
+// "bird"); a drill's fill-ins (7 am, the 21st, two rooms), as Vocabulary goes by (phraseSuggested), but for a few that
+// are entries of their own; and numbers made of others (14, 30, 200), not the odd ones (11, 20, 21) or the units.
+const isNickname = (c) => /\(nickname[;,)]/.test(c.english);
+const DICT_KEPT_FILL_INS = new Set(['ไม่ใช่', 'สองยาม', 'บ่ายโมง']);
+const isFillIn = (d, c) => !phraseSuggested(d, c) && !DICT_KEPT_FILL_INS.has(c.thai);
+const DICT_MADE_NUMBERS = new Set(('สิบสอง สิบสี่ สิบห้า สิบเก้า ยี่สิบห้า สามสิบ สี่สิบ ห้าสิบ หกสิบ เจ็ดสิบ แปดสิบ เก้าสิบ เก้าสิบเก้า '
+  + 'หนึ่งร้อย ร้อยเอ็ด สองร้อย ห้าร้อย สองพัน สองพันห้าร้อย สิบล้าน').split(' '));
+const isMadeNumber = (c) => DICT_MADE_NUMBERS.has(c.thai) && /^(\d[\d,]* — |fourteen$)/.test(c.english);
+const dictLeavesOut = (d, c) => isSelfClassifier(c) || isScaleNote(c) || isNickname(c) || isFillIn(d, c) || isMadeNumber(c);
+
 export function buildDictionary() {
   if (dictEntries) return;
   const seen = new Map();
@@ -60,7 +72,7 @@ export function buildDictionary() {
       // Phrases too, mixed in (2026-11-27, the user's call: "all of them, mixed in. use the app's
       // definition"): a topic of phrases' cards, and the word topics' cards of several words (สีแดง,
       // สวัสดีครับ) the old rule had left out. A phrase's row opens the phrase dialog (wordRow).
-      if (!seen.has(key) && /^[ก-ฮเ-ไฤฦ]/.test(c.thai) && !isSelfClassifier(c) && !isScaleNote(c)) seen.set(key, { ...c, key, first: dictLetterOf(c.thai) });
+      if (!seen.has(key) && /^[ก-ฮเ-ไฤฦ]/.test(c.thai) && !dictLeavesOut(d, c)) seen.set(key, { ...c, key, first: dictLetterOf(c.thai) });
     }
   }
   const thaiOrder = new Intl.Collator('th');

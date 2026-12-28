@@ -60,7 +60,7 @@ let phraseCandidates = null; // [{ card, deck, words, thai: its words' Thai, eac
 // 21st, two hours, this book), marked in decks.json `suggest: false` on the card, or on the topic with
 // `suggest: true` on its cards that are phrases in their own right (at what time?). Still in their
 // topics everywhere else. A card in another topic too is suggested from there.
-const phraseSuggested = (d, c) => (c.suggest ?? d.suggest) !== false;
+export const phraseSuggested = (d, c) => (c.suggest ?? d.suggest) !== false;
 
 export function vocabPhraseSets(known = knownMap()) {
   if (!phraseCandidates) {

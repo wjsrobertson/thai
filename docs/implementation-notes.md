@@ -14783,3 +14783,12 @@ The user, after the lists' swipes: "what about the vocab section, it has lists b
 
 The user: "please exclude musical notes from the dictionary (e.g. "la (A)")". Do, re, mi, fa, sol, la and ti are out of it, by Thai, by English and in its search (`isScaleNote`), and so out of a letter's
 example words, which come from it. They stay in Music's Notes, Scales & Chords. The words about notes (โน้ต, ตัวกลม "whole note") stay in both.
+
+### Nicknames, fill-ins and made-up numbers out too (2026-12-28)
+
+"any other topics like this that should be excluded": the user's picks, 109 entries, all still in their topics (`dictLeavesOut`, app/dictionary.js).
+
+- **Nicknames (15):** นก "Nok" sat beside "bird". ชื่อเล่น and ชื่อจริง stay.
+- **A drill's fill-ins (74):** 7 am, the 21st, two rooms, by `suggest: false`, as Vocabulary goes by (`phraseSuggested`), so a new one marked so is left out by itself. ไม่ใช่, สองยาม and บ่ายโมง stay.
+- **Numbers made of others (20):** 12, 14, 30, 99, 200, 2,500…, a list (`DICT_MADE_NUMBERS`). 0–10, 11, 20, 21, the units up to a million, and a billion stay.
+- **Looked at and kept:** animal sounds, place names, zodiac years, and the specialist words of maths, poetry and rhythm.
