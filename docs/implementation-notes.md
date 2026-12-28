@@ -14778,3 +14778,8 @@ The user, after the lists' swipes: "what about the vocab section, it has lists b
 - A row that's leaving slides on out of sight, not back into place first.
 - A story's row there has a `.vs-body` inside its card, which is what moves, so the card's border stays put.
 - Checked headless: `row_swipe.py … vocab`, in dark, light and e-ink, at the usual and the largest text size.
+
+## The Dictionary without the notes of the scale (2026-12-28)
+
+The user: "please exclude musical notes from the dictionary (e.g. "la (A)")". Do, re, mi, fa, sol, la and ti are out of it, by Thai, by English and in its search (`isScaleNote`), and so out of a letter's
+example words, which come from it. They stay in Music's Notes, Scales & Chords. The words about notes (โน้ต, ตัวกลม "whole note") stay in both.

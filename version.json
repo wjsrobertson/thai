@@ -1,6 +1,6 @@
 {
-  "version": "1.0.857",
-  "date": "2026-12-28T14:45:34Z",
+  "version": "1.0.858",
+  "date": "2026-12-28T14:48:19Z",
   "files": {
     "": "bb3ddc15781e0d1c",
     "index.html": "bb3ddc15781e0d1c",
@@ -8,7 +8,7 @@
     "backup.js": "0979c6d175ef3025",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "e2ce5c77c5b3f0ab",
+    "version.js": "daafb7bf26c16d1e",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
@@ -31,7 +31,7 @@
     "app/data.js": "2d2a84de610bb264",
     "app/date-page.js": "9cd9e52659076193",
     "app/day-log.js": "67bf6b0c77702d73",
-    "app/dictionary.js": "6d2f4f85b8100b6c",
+    "app/dictionary.js": "48b9cd55ce7a57a5",
     "app/events.js": "750d721200d2b49a",
     "app/grammar-page.js": "c4716b493f95b99e",
     "app/known.js": "4f5207372e19146c",

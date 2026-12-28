@@ -46,6 +46,10 @@ function isSelfClassifier(c) {
   return DICT_SELF_CLASSIFIERS.has(c.thai) && c.english.startsWith('(classifier)');
 }
 
+// The notes of the scale, "la (A)", are left out too (the user's call, 2026-12-28): ลา, มี and ที are common words, and
+// their notes sat among those meanings. Still in their topic (Notes, Scales & Chords).
+const isScaleNote = (c) => /^(do|re|mi|fa|sol|la|ti) \([A-G]\)$/.test(c.english);
+
 export function buildDictionary() {
   if (dictEntries) return;
   const seen = new Map();
@@ -56,7 +60,7 @@ export function buildDictionary() {
       // Phrases too, mixed in (2026-11-27, the user's call: "all of them, mixed in. use the app's
       // definition"): a topic of phrases' cards, and the word topics' cards of several words (สีแดง,
       // สวัสดีครับ) the old rule had left out. A phrase's row opens the phrase dialog (wordRow).
-      if (!seen.has(key) && /^[ก-ฮเ-ไฤฦ]/.test(c.thai) && !isSelfClassifier(c)) seen.set(key, { ...c, key, first: dictLetterOf(c.thai) });
+      if (!seen.has(key) && /^[ก-ฮเ-ไฤฦ]/.test(c.thai) && !isSelfClassifier(c) && !isScaleNote(c)) seen.set(key, { ...c, key, first: dictLetterOf(c.thai) });
     }
   }
   const thaiOrder = new Intl.Collator('th');
