@@ -49,15 +49,34 @@ import {
   fitDialogKeyboard, fitTypeKeyboard, holdStill, holdTop, onTypeInput, onTypeKey, onTypeSubmit, setHeldY, typeThaiKey, typingOnPhone,
 } from './type-mode.js';
 import { handleTypingKey, onTyInput, openTypingWord, setTypingPage } from './typing-page.js';
-import { closeConfirm, confirmDialog, holdToast, keyboardField, PHONE_LAYOUT, speakerIcon, syncKeyboardUp, toast, TOUCH_SCREEN } from './ui.js';
+import { closeConfirm, confirmDialog, holdToast, keyboardField, PHONE_LAYOUT, SCROLL_BEHAVIOR, speakerIcon, syncKeyboardUp, toast, TOUCH_SCREEN } from './ui.js';
 import { bindVocab, handleVocabKey, leaveVocabRun, resetVocab } from './vocab.js';
-import { bindDialogSwipe, bindSettingsSwipe, closeWordPop, hideWordPop, popBack, showWordPop, wordPop } from './word-dialog.js';
+import { bindDialogSwipe, bindSettingsSwipe, bindSheetSwipe, closeWordPop, hideWordPop, popBack, showWordPop, wordPop } from './word-dialog.js';
 import { renderWordlist, stopReadAloud, toggleReadAloud, WORD_PAGE } from './wordlist.js';
 import { bindWritePad } from './write.js';
 
 // ---------- wiring ----------
 
+// The tab, or the pinned row's page, you're on tapped again goes to the page's top, as an iPhone's apps do (2026-12-28, the
+// user's pick). Not when the tap is for closing something over the page (More, Settings, a dialog, which a tap on the
+// bars closes on pointerdown): the page is left where it was.
+function bindTapToTop() {
+  let covered = false;
+  document.addEventListener('pointerdown', () => {
+    covered = state.moreOpen || !!document.querySelector('.modal:not([hidden])');
+  }, true);
+  document.addEventListener('click', (e) => {
+    const over = covered || state.moreOpen || state.settingsOpen;
+    covered = false;
+    const b = e.target.closest?.('.tabs [data-view], .page-switch [role=radio]');
+    if (!b || over) return;
+    if (b.dataset.view ? b.dataset.view !== pageNow() : b.getAttribute('aria-checked') !== 'true') return;
+    setTimeout(() => { if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR() }); }); // after its own handler
+  }, true);
+}
+
 export function bindEvents() {
+  bindTapToTop();
   bindVocab();
   bindClf();
   bindProgress();
@@ -69,7 +88,7 @@ export function bindEvents() {
         closeSettings();
         if (t.dataset.view === pageNow()) return;
       }
-      if (t.dataset.view === pageNow()) return; // already there
+      if (t.dataset.view === pageNow()) return; // already there: to its top (bindTapToTop)
       goTo(t.dataset.view);
     });
   });
@@ -557,6 +576,9 @@ export function bindEvents() {
   els.wordModalBack.addEventListener('click', popBack);
   bindDialogSwipe();
   bindSettingsSwipe();
+  bindSheetSwipe(els.deckPicker, closeDeckPicker);
+  bindSheetSwipe(els.settingsModal, closeSettings);
+  bindSheetSwipe(els.moveModal, closeMoveWords);
   bindRowSwipes();
 
   // Recall's card swipes once turned over (2026-11-28, the user's call): right Remembered, left Forgot (FSRS

@@ -14751,3 +14751,17 @@ move button (red or green, say)"; then that Move could open the picker or go "di
 - **The list last moved to** is `prefs.lastMoved`, an id by kind: this device's, not in a backup, as the targets. Change, Move, Move items and a swipe all set it (`putInList`, `movedTo`).
 - The blocks are a child of the row, put before its cells (`td:last-child` is the buttons' column), beside it, so they move with it; the table clips them.
 - Checked headless: `tools/probes/row_swipe.py`, in dark, light and e-ink, at the usual and the largest text size.
+
+## The tab you're on goes to the top; sheets close by a swipe down (2026-12-28)
+
+The user's picks from a list of phone improvements ("do 2,3 please").
+
+- **To the top** (`bindTapToTop`, events.js): the tab bar's tab, or the pinned row's page (Learn | List | Cards and the like), tapped when it's the one showing scrolls the page to its top, smoothly
+  unless motion's reduced or it's E-ink. In the Dictionary that's the top of the same letter. A tap that closes something over the page (a dialog, the picker, More, Settings) leaves the page where it was; the
+  next one goes up.
+- **Swipe down** (`bindSheetSwipe`, word-dialog.js): the topic picker (every section's), Settings and the list chooser (Move, Change), as the word dialog: it follows the finger, closes past 80 px, eases back
+  short of it. Only with nothing scrolled under the finger, so a long list scrolls to its top first; from the title at any time. With the keyboard up, a drag only puts that away.
+- **Where each lands:** as its ✕. The picker and Settings to the page, where it was scrolled to; the chooser to what was under it (a word's dialog stays open). In one of Settings' sections it closes all of
+  Settings, as an iPhone's sheet does; ‹ and the swipe right still go back to its list.
+- Not on Link devices, the confirm box, or One by one and Check new words (their card has its own swipe): not asked for.
+- Checked headless: `tools/probes/sheet_swipe.py`, in dark, light and e-ink, at the usual and the largest text size.

@@ -167,6 +167,51 @@ export function bindSettingsSwipe() {
   panel.addEventListener('touchcancel', end);
 }
 
+// The topic picker, Settings and the list chooser close by a swipe down too (2026-12-28, the user's pick), as the word
+// dialog does: `close` is their ✕'s. From anywhere on them with nothing scrolled under the finger, so a long list scrolls to
+// its top first, and from the title or the search box at any time. Settings closes whole, from a section's page as well: ‹
+// and the swipe right are the way back to its list. With the keyboard up a drag only puts that away (dragClosesKeyboard).
+export function bindSheetSwipe(modal, close) {
+  const panel = modal.querySelector('.modal-panel');
+  panel.classList.add('sheet');
+  const atTop = (el) => {
+    for (let e = el; e && e !== panel; e = e.parentElement) if (e.scrollTop > 0) return false;
+    return true;
+  };
+  let g = null;
+  panel.addEventListener('touchstart', (e) => {
+    g = null;
+    if (e.touches.length !== 1 || document.documentElement.classList.contains('kb') || e.target.closest('input[type=range]')) return;
+    if (!atTop(e.target)) return;
+    g = { x: e.touches[0].clientX, y: e.touches[0].clientY, down: false, d: 0 };
+  }, { passive: true });
+  panel.addEventListener('touchmove', (e) => {
+    if (!g) return;
+    const dx = e.touches[0].clientX - g.x;
+    const dy = e.touches[0].clientY - g.y;
+    if (!g.down) {
+      if (Math.hypot(dx, dy) < 10) return;
+      if (dy <= Math.abs(dx)) { g = null; return; } // up scrolls; across is another's (bindSettingsSwipe)
+      g.down = true;
+      panel.classList.add('dragging');
+    }
+    e.preventDefault();
+    g.d = Math.max(0, dy);
+    panel.style.transform = `translateY(${g.d}px)`;
+  }, { passive: false });
+  const end = (e) => {
+    const was = g;
+    g = null;
+    if (!was?.down) return;
+    swallowClicks(300); // not a tap on what was under the finger
+    panel.classList.remove('dragging');
+    panel.style.transform = ''; // eases back, or in place for the next time it opens
+    if (e.type === 'touchend' && was.d >= DIALOG_SWIPE) close();
+  };
+  panel.addEventListener('touchend', end);
+  panel.addEventListener('touchcancel', end);
+}
+
 // A dialog says what it opens on, but not when ‹ comes back to it.
 export function popSay(say) {
   if (!popReturning) speak(say);
