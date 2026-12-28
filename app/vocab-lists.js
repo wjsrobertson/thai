@@ -137,8 +137,8 @@ export function loadCompounds() {
 // Is a part known, in its meaning? A classifier that counts the thing itself has the thing's meaning: กล่อง's
 // "(classifier) boxes, cartons" and its "box". Most used asks by the classifier's card for some 40 of those, and
 // that Yes left กล่องข้าว "lunchbox" a part short; so either card's does, unless the part's own was a No.
-const isClfCard = (c) => c.english.startsWith('(classifier)');
-const countedThings = (c) => glossParts(c.english.replace(/\([^)]*\)/g, ''))
+export const isClfCard = (c) => c.english.startsWith('(classifier)');
+export const countedThings = (c) => glossParts(c.english.replace(/\([^)]*\)/g, ''))
   .map((m) => m.replace(/^(an?|to) /, '').replace(/ies$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/([^s])s$/, '$1'));
 function partKnown(c, look) {
   const own = look.card(c);

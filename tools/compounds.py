@@ -65,7 +65,7 @@ def save(compounds, nots):
 
 def word_cards(decks):
     """Thai -> its cards in the word topics Vocabulary has, the everyday sense first (as app.js
-    vocabWordCard: frequency.json's lead, Top 500 Spoken Words', then the one in the most topics)."""
+    vocabWordCard: frequency.json's lead, Top 500 Spoken Words', a classifier last, then the one in the most topics)."""
     lead = json.loads((ROOT / 'data' / 'frequency.json').read_text()).get('lead', {})
     phrases = {key_of(c) for d in decks if d.get('phrases') for c in d['cards']}
     seen = OrderedDict()
@@ -77,8 +77,8 @@ def word_cards(decks):
                 seen.setdefault(key_of(c), (c, []))[1].append(d)
     out = defaultdict(list)
     for c, ds in seen.values():
-        out[c['thai']].append((c['english'] != lead.get(c['thai']), not any(d.get('group') == 'Top 500 Spoken Words' for d in ds), -len(ds), c))
-    return {t: [x[-1] for x in sorted(v, key=lambda x: x[:3])] for t, v in out.items()}
+        out[c['thai']].append((c['english'] != lead.get(c['thai']), not any(d.get('group') == 'Top 500 Spoken Words' for d in ds), c['english'].startswith('(classifier)'), -len(ds), c))
+    return {t: [x[-1] for x in sorted(v, key=lambda x: x[:4])] for t, v in out.items()}
 
 
 def split(thai, have):

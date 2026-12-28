@@ -7877,17 +7877,11 @@
   "phrase": "ป้ออุ๊ยห้าคน",
   "phrase_en": "five grandfathers"
  },
- "ป้า::aunt (older than your parent)": {
+ "ป้า::aunt (older than your parent) / any older woman": {
   "clf": "คน",
   "english": "aunts",
   "phrase": "ป้าเก้าคน",
   "phrase_en": "nine aunts"
- },
- "ป้า::auntie (any older woman)": {
-  "clf": "คน",
-  "english": "aunties",
-  "phrase": "ป้าสิบคน",
-  "phrase_en": "ten aunties"
  },
  "ป้าย::sign / label": {
   "clf": "self",
@@ -11339,17 +11333,11 @@
   "phrase": "สามลิ้นชัก",
   "phrase_en": "three drawers"
  },
- "ลุง::uncle (any older man)": {
+ "ลุง::uncle (older than your parent) / any older man": {
   "clf": "คน",
   "english": "uncles",
   "phrase": "ลุงสองคน",
   "phrase_en": "two uncles"
- },
- "ลุง::uncle (older than your parent)": {
-  "clf": "คน",
-  "english": "uncles",
-  "phrase": "ลุงสามคน",
-  "phrase_en": "three uncles"
  },
  "ลูก::young (of an animal)": {
   "clf": "ตัว",

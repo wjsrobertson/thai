@@ -42,7 +42,7 @@ export function isPhrase(c) {
 // "(classifier) bowls" sat under "bowl" and added little. Those counting other things (คัน: cars,
 // ตัว: animals) stay. A list, not a rule on the glosses, which would also catch ใบ, ต้น and รูป.
 const DICT_SELF_CLASSIFIERS = new Set(('กระป๋อง กล่อง ขบวน คน จาน ชั่วโมง ชาม ชุด ตอน ถุง บท ปี ผล วง วัน '
-  + 'ห้อง เครื่อง เพลง แห่ง').split(' '));
+  + 'ห้อง เครื่อง เพลง แห่ง ไร่ งาน ตารางวา').split(' ')); // the last three, land measures (2026-12-28)
 function isSelfClassifier(c) {
   return DICT_SELF_CLASSIFIERS.has(c.thai) && c.english.startsWith('(classifier)');
 }

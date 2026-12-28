@@ -14803,3 +14803,19 @@ example words, which come from it. They stay in Music's Notes, Scales & Chords. 
   are only a name (ก้อง, แพร, โอ๊ต…) are out of the list, Home's next words and Typing's (`vocabLeftOut`). A run through Nicknames, or Notes, Scales & Chords, has all its words.
 - **Answers kept:** a Yes or No to นก in Most used had gone to its nickname's card. One given before 29 December 2026 is read as the word's (`knownLook`), so an old backup's is too; nothing in the store changes.
 - **Not changed:** numbers (only สิบสี่ is in Most used), and fill-ins, which Vocabulary left out already.
+
+## Most used asks by the everyday meaning; more doubles merged (2026-12-28)
+
+"any more cleanups like this": the user's OK to all three.
+
+- **The first meaning** (`vocabWordCard`), which a Yes or No is kept for: a classifier's card now comes after an ordinary word's, so กล่อง asks "box", เชือก "rope", ผูก "to tie". 81 words led with the
+  classifier. ครั้ง, ต้น, ซอง and กระสอบ still do: it's their main use. ควาย, แกง, ปืนใหญ่, ชน, ขัน and มาลี led with slang, a name or a rare sense, and now with the everyday one. Those choices, and which noun leads for
+  เส้น and ล้อ, are `tools/specs/common-senses-2026-12-28.json` (frequency.json's `lead`, by tools/frequency.py). tools/compounds.py ranks the same way.
+- **Answers:** one given before 29 December 2026 to a classifier that led, and counts the thing itself (boxes, box), is read as the noun's (`ledBefore`, in `knownLook`; nothing in the store changes). Where the
+  two differ (elephants, rope) it's asked again.
+- **One word written two ways:** ข้างๆ, ช้าๆ, ดังๆ and เบาๆ merged into the spaced spelling, the Royal Institute's; 12 story lines respelt and recorded again. Phrases with one inside keep their Thai.
+- **Answers by spelling follow a respelt word:** `followCardHistory` moved what's kept by card key, but not `known`, `knownAt` and `knownSince`, which are by Thai. Now it does, once no card has the old spelling: the later of
+  two answers, and the first time known.
+- **ลุง and ป้า** are one card each: "uncle (older than your parent) / any older man", "aunt (older than your parent) / any older woman".
+- **The Dictionary** has ไร่, งาน and ตารางวา once as a measure, without the classifier's card (`DICT_SELF_CLASSIFIERS`).
+- Left: ตีน's three (the South, an animal's, vulgar), หมา's two, and others that differ in tone or region.

@@ -80,6 +80,28 @@ export function followCardHistory() {
     if (!byCard[to] || (e.at || 0) > (byCard[to].at || 0)) byCard[to] = e;
     delete byCard[key];
   }
+  // Its answers by spelling (known, knownAt, knownSince), for a word respelt: ช้าๆ is ช้า ๆ since 2026-12-28, and till then
+  // these stayed under a spelling no card has. The later of two answers; the first time known, of two Yeses.
+  const known = store.known || {};
+  const at = (store.knownAt ||= {});
+  const since = (store.knownSince ||= {});
+  let spelt = null; // the spellings cards have
+  for (const key of Object.keys(cardHistory)) {
+    const was = key.slice(0, key.indexOf('::'));
+    if (!(was in known)) continue;
+    const to = cardKeyNow(key);
+    const thai = to && to.slice(0, to.indexOf('::'));
+    spelt ||= new Set([...state.cardIndex.keys()].map((k) => k.slice(0, k.indexOf('::'))));
+    if (!thai || spelt.has(was)) continue;
+    const firsts = known[was] === 1 && known[thai] === 1 ? [since[was] || at[was], since[thai] || at[thai]].filter(Boolean) : [];
+    if (!(thai in known) || (at[was] || 0) > (at[thai] || 0)) {
+      known[thai] = known[was];
+      for (const m of [at, since]) if (m[was]) m[thai] = m[was]; else delete m[thai];
+    }
+    if (firsts.length && Math.min(...firsts) < (at[thai] || 0)) since[thai] = Math.min(...firsts);
+    for (const m of [known, at, since]) delete m[was];
+    changed = true;
+  }
   const keyList = (keys) => [...new Set(keys.map(moved))]; // in order, a merged card once
   for (const l of store.lists || []) l.words = keyList(l.words || []);
   for (const t of Object.values(store.trySets || {})) if (t.keys) t.keys = keyList(t.keys);

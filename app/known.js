@@ -7,6 +7,7 @@ import { resolveScope } from './scopes.js';
 import { setupPending } from './setup.js';
 import { state } from './state.js';
 import { loadStore, saveStore } from './store.js';
+import { countedThings, isClfCard } from './vocab-lists.js';
 import { storyCheckSrc, VOCAB_STORY_WORDS } from './vocab-stories.js';
 import { knownCheckSrc, markKnown, renderVocab, VOCAB_CHECK_KNOWN } from './vocab.js';
 
@@ -91,8 +92,8 @@ export function knownLook(store = loadStore()) {
     const have = new Set(list.filter((x) => x.k === 1 && (!own || x.at > own.at)).flatMap((x) => x.parts));
     if (glossParts(c.english).every((m) => have.has(m))) return 1;
     if (own) return 0;
-    const name = list.find((x) => x.at < NAMES_OUT_AT && isNickname({ english: x.key.slice(x.key.indexOf('::') + 2) }));
-    return name && cardKey(vocabWordCard(c.thai).card) === cardKey(c) ? name.k : undefined;
+    const led = list.find((x) => x.at < LEADS_CHANGED_AT && ledBefore(x.key, c));
+    return led && cardKey(vocabWordCard(c.thai).card) === cardKey(c) ? led.k : undefined;
   };
   const cardAt = (c) => {
     if (!split(c.thai)) return at[c.thai];
@@ -162,7 +163,7 @@ export function vocabIndex() {
 }
 
 // A word as Most used shows it: Top 500 Spoken Words' card first (its gloss gives the word's main
-// senses), else the card in the most topics; then its other meanings, three at most, one that adds
+// senses), else the card in the most topics, a classifier after an ordinary word (2026-12-28); then its other meanings, three at most, one that adds
 // nothing left out (ที่'s "at", till it was merged, 2026-12-28). A card is ranked by every topic it's in: by its first alone, มี showed
 // Music's "mi (E)", as its "to have" was first in a Thai Script topic (the user's report, 2026-11-14).
 // A card only in Thai Script glosses a spelling rule ("said high, though spelt rising"), and one only in
@@ -179,21 +180,32 @@ const vocabSlangOnly = ({ decks }) => decks.every((d) => d.category === 'Slang &
 // a run through their own topics still has them.
 const vocabNameOnly = ({ card }) => isNickname(card) || isScaleNote(card);
 export const vocabLeftOut = (e) => e.cards.every((x) => vocabSlangOnly(x) || vocabNameOnly(x));
-// Till then a Yes to นก in Most used was kept on its nickname's card: it's read as the word's (knownLook).
-const NAMES_OUT_AT = Date.UTC(2026, 11, 29);
+// Till then a Yes to นก in Most used was kept on its nickname's card: it's read as the word's (knownLook). So is one
+// to a classifier that counts the thing itself, which led till the same day (กล่อง "(classifier) boxes" before "box",
+// vocabWordCard); เชือก's elephants aren't its rope, so that's asked again.
+const LEADS_CHANGED_AT = Date.UTC(2026, 11, 29);
+function ledBefore(key, c) {
+  const was = { english: key.slice(key.indexOf('::') + 2) };
+  if (isNickname(was)) return true;
+  if (!isClfCard(was) || isClfCard(c)) return false;
+  const [first] = [...vocabIndex().get(c.thai).cards].sort((a, b) => top(b) - top(a) || scriptOnly(a) - scriptOnly(b) || b.decks.length - a.decks.length);
+  if (!isClfCard(first.card)) return false; // its ordinary word led already (วัน "day")
+  const things = countedThings(was);
+  return countedThings(c).some((m) => things.includes(m));
+}
 // A gloss's senses, to tell one that adds nothing: นาย's "Mr" is in "you… / boss / Mr.", and ของ's
 // "of / belonging to" in "of, belonging to / thing" (both cut, 2026-12-28; some part-overlaps are left).
+const top = ({ decks }) => decks.some((d) => d.group === 'Top 500 Spoken Words');
 export const glossParts = (english) => english.toLowerCase().split(/\s*[\/,;]\s*/).map((m) => m.replace(/[.:]+$/, '').trim()).filter(Boolean);
 export function vocabWordCard(thai) {
   const e = vocabIndex().get(thai);
   if (!e) return null;
-  const top = ({ decks }) => decks.some((d) => d.group === 'Top 500 Spoken Words');
   // frequency.json's `lead`: the everyday sense's card, added beside a rarer one that was all Most used
   // had to show (2026-12-03, the review of the first 5,000: ประธาน "president", not "subject (grammar)").
   const lead = vocabFreq?.lead?.[thai];
   const first = ({ card }) => card.english === lead;
   const cards = e.cards.filter((x) => !vocabSlangOnly(x) && !vocabNameOnly(x));
-  const sorted = [...(cards.length ? cards : e.cards)].sort((a, b) => first(b) - first(a) || top(b) - top(a) || scriptOnly(a) - scriptOnly(b) || b.decks.length - a.decks.length);
+  const sorted = [...(cards.length ? cards : e.cards)].sort((a, b) => first(b) - first(a) || top(b) - top(a) || scriptOnly(a) - scriptOnly(b) || isClfCard(a.card) - isClfCard(b.card) || b.decks.length - a.decks.length);
   const meanings = [];
   const parts = new Set();
   for (const entry of sorted) {
