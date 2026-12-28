@@ -5,7 +5,7 @@ import { alphaSets, RARE_CONSONANTS, setAlphaSet } from './alphabet.js';
 import { applyClfSet, CLF_EVERYDAY, clfData, goClfPage } from './classifiers.js';
 import { cardKey, listedTopic } from './data.js';
 import { progressDays, strengthOf } from './day-log.js';
-import { knownView, loadVocabFreq, VOCAB_ASIDE, VOCAB_MOST_USED, vocabFreq, vocabIndex, vocabSource, vocabWordCard } from './known.js';
+import { isScriptPiece, knownView, loadVocabFreq, VOCAB_ASIDE, VOCAB_MOST_USED, vocabFreq, vocabIndex, vocabSource, vocabWordCard } from './known.js';
 import { kindNoun } from './lists.js';
 import { goTo, sectionEngines, setView } from './nav.js';
 import {
@@ -126,7 +126,7 @@ export function trySuggestions(known) {
   const gotRight = (it) => (it.h ? it.h.includes('1') : (it.reps || 0) > itemMisses(it));
   const faded = Object.entries(items).filter(([ik, it]) => ik.endsWith(`##${dir}`) && !ik.startsWith('abc:') && it.s && it.last && gotRight(it))
     .map(([ik, it]) => ({ key: ik.slice(0, -(dir.length + 2)), r: fsrsR((now - it.last) / DAY, it.s) }))
-    .filter((e) => e.r < 0.9 && state.cardIndex.has(e.key)).sort((a, b) => a.r - b.r);
+    .filter((e) => e.r < 0.9 && state.cardIndex.has(e.key) && !isScriptPiece(state.cardIndex.get(e.key).card)).sort((a, b) => a.r - b.r);
   const phraseOf = (e) => isPhraseCard(state.cardIndex.get(e.key).card);
   const fading = faded.filter((e) => !phraseOf(e)).slice(0, 20);
   const fadingPhrases = faded.filter(phraseOf).slice(0, 20);

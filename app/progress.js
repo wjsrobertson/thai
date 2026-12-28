@@ -11,7 +11,7 @@ import {
   dayAnswers, dayAway, dayRight, dayScore, daySeconds, dayStudied, dayWrite, flushStudyTime, PROGRESS_DAYS, PROGRESS_PARTS, progressDays,
   progressKnown, progressStreaks, strengthOf,
 } from './day-log.js';
-import { loadVocabFreq, vocabFreq, vocabIndex, vocabLeftOut, vocabWordCard } from './known.js';
+import { isScriptPiece, loadVocabFreq, vocabFreq, vocabIndex, vocabLeftOut, vocabWordCard } from './known.js';
 import { CHART_CLASSES, TONE_CHART } from './lessons.js';
 import { showLetterPop, showVowelPop } from './letter-dialogs.js';
 import { goTo, nudgeTopEdge, sectionEngines, setView } from './nav.js';
@@ -564,7 +564,7 @@ export function slipList() {
     const [key, dir] = ik.split('##');
     if (key.startsWith('abc:') || !(it.lapses > 0)) continue;
     const card = state.cardIndex.get(key)?.card;
-    if (!card || isPhraseCard(card)) continue;
+    if (!card || isPhraseCard(card) || isScriptPiece(card)) continue;
     const e = byKey.get(key) || { key, card, lapses: 0, h: '', last: 0 };
     e.lapses += it.lapses;
     if ((it.last || 0) > e.last || dir === 'th-en') { e.h = it.h || e.h; e.last = Math.max(e.last, it.last || 0); }

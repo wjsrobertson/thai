@@ -3,7 +3,7 @@ import * as Backup from '../backup.js';
 import { cardKey } from './data.js';
 import { isNickname, isPhrase, isScaleNote } from './dictionary.js';
 import { renderProgress } from './progress.js';
-import { resolveScope } from './scopes.js';
+import { deckOfId, resolveScope } from './scopes.js';
 import { setupPending } from './setup.js';
 import { state } from './state.js';
 import { loadStore, saveStore } from './store.js';
@@ -32,6 +32,7 @@ export const VOCAB_PRELOAD = 8; // the next words' clips fetched ahead
 
 export let vocabFreq = null;    // { words, ranks } once fetched (loadVocabFreq), on the first visit
 let vocabFreqLoad = null;
+let scriptSpellings = null; // Thai only a piece of the script has (isScriptSpelling), built with it
 let vocabByThai = null;  // Thai -> { cards: [{ card, decks }], phrase }, built once (vocabIndex)
 
 export const knownMap = () => loadStore().known || {};
@@ -136,6 +137,19 @@ export function loadVocabFreq() {
   return vocabFreqLoad;
 }
 
+// A piece of the script, or a lesson on it, not a word (2026-12-28, the user: "are numerals and letters included in
+// vocab? … I think I've seen vowels in fading words"): a Thai digit (๒๕), and a card only Thai Script's topics have
+// (อี "ii", ก "g — chicken", ปลา "true cluster"), but for a word in its letter names and pairs (ระฆัง "bell"). Not in
+// Vocabulary, nor in Fading words or Slipping words.
+const SCRIPT_WORD_TOPIC = /^script-(letter-names|tone-pairs|sound-pairs)/;
+const SCRIPT_WORDS = new Set(['ฟันทอง', 'ฮ่อ']); // words, though only Low Class's rhyme has them
+const isDigits = (thai) => /^[๐-๙]/.test(thai);
+const scriptPieceIn = (c, decks) => isDigits(c.thai)
+  || (decks.length > 0 && !SCRIPT_WORDS.has(c.thai) && decks.every((d) => d.category === 'Thai Script') && !decks.every((d) => SCRIPT_WORD_TOPIC.test(d.id)));
+export const isScriptPiece = (c) => !!c.alpha || scriptPieceIn(c, (state.cardIndex.get(cardKey(c))?.deckIds || []).map(deckOfId).filter((d) => d && !d.passage));
+// A spelling no word has: an answer to it isn't a word known.
+export const isScriptSpelling = (thai) => { vocabIndex(); return scriptSpellings.has(thai); };
+
 export function vocabIndex() {
   if (vocabByThai) return vocabByThai;
   vocabByThai = new Map();
@@ -154,6 +168,15 @@ export function vocabIndex() {
       const entry = { card: c, decks: [d] };
       seen.set(key, entry);
       e.cards.push(entry);
+    }
+  }
+  scriptSpellings = new Set();
+  for (const [thai, e] of vocabByThai) {
+    const words = e.cards.filter((x) => !scriptPieceIn(x.card, x.decks));
+    if (words.length) e.cards = words;
+    else {
+      vocabByThai.delete(thai);
+      scriptSpellings.add(thai);
     }
   }
   // Only in topics of phrases is a phrase too (13 isPhrase misses, as พูดช้าๆ): its dialog can mark it known
@@ -235,7 +258,7 @@ export function vocabSource(id) {
   if (!scope || scope.kind === 'all') return null;
   const cards = scope.kind === 'list' ? scope.cards : scope.decks.filter((d) => !d.phrases).flatMap((d) => d.cards); // a list has no topics
   const byThai = new Map();
-  for (const c of cards) if (!c.alpha && !byThai.has(c.thai)) byThai.set(c.thai, c);
+  for (const c of cards) if (!c.alpha && !isScriptPiece(c) && !byThai.has(c.thai)) byThai.set(c.thai, c);
   return { id, name: scope.name, words: [...byThai.keys()], shown: (thai) => ({ card: byThai.get(thai), meanings: [byThai.get(thai).english] }) };
 }
 
@@ -258,6 +281,7 @@ export function vocabTotals() {
   let phrases = 0;
   let answered = 0;
   for (const [thai, k] of Object.entries(knownMap())) {
+    if (isScriptSpelling(thai)) continue;
     answered += 1;
     if (k !== 1) continue;
     if (index.get(thai)?.phrase) phrases += 1;

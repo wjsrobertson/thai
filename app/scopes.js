@@ -6,6 +6,7 @@ import { bringEntry, buildFlashcardQueue, discardModes, renderCard, renderReview
 import { clfFlashScope, clfSet, clfSetLabel } from './classifiers.js';
 import { cardKey, mergeProgressIntoCards, nameUnder, topicIdOf } from './data.js';
 import { grammarCardsScope, grammarChapter, onGrammar } from './grammar-page.js';
+import { isScriptPiece } from './known.js';
 import { kindNoun, listById, listKind } from './lists.js';
 import { nextEntry, presentEntry, renderToday, reviewPool } from './recall.js';
 import { els, state } from './state.js';
@@ -96,11 +97,12 @@ export const deckOfId = (id) => (deckById ||= new Map(state.decks.map((d) => [d.
 function resolveTryScope(id) {
   const set = loadStore().trySets?.[id.slice(4)];
   if (!set) return null;
+  const wordsOnly = /^try:(fading|slipping)/.test(id); // a set made before 2026-12-28 can have vowels in it
   const cards = [];
   const deckOf = new Map();
   for (const key of set.keys) {
     const entry = state.cardIndex.get(key);
-    if (!entry) continue;
+    if (!entry || (wordsOnly && isScriptPiece(entry.card))) continue;
     cards.push(entry.card);
     deckOf.set(key, deckOfId(topicIdOf(entry.deckIds)));
   }

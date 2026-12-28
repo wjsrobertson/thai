@@ -3,7 +3,7 @@ import * as Backup from '../backup.js';
 import { onAlphaQuiz } from './alphabet-quiz.js';
 import { clfPage } from './classifiers.js';
 import { grammarPage } from './grammar-page.js';
-import { vocabIndex } from './known.js';
+import { isScriptPiece, isScriptSpelling, vocabIndex } from './known.js';
 import { numberPage } from './numbers-page.js';
 import { TONE_LABELS } from './progress.js';
 import { dayKey, dayLog } from './review.js';
@@ -166,13 +166,13 @@ export function progressKnown() {
   const index = vocabIndex();
   const out = new Map();
   for (const [thai, k] of Object.entries(store.known || {})) {
-    if (k === 1 && !index.get(thai)?.phrase) out.set(thai, store.knownSince?.[thai] || store.knownAt?.[thai] || 0); // when first known, not when last asked (markKnown)
+    if (k === 1 && !index.get(thai)?.phrase && !isScriptSpelling(thai)) out.set(thai, store.knownSince?.[thai] || store.knownAt?.[thai] || 0); // when first known, not when last asked (markKnown)
   }
   for (const [ik, it] of Object.entries(store.items || {})) {
     if (!ik.endsWith('##th-en') || (it.s || 0) < PROGRESS_SOLID || ik.startsWith('abc:')) continue;
     const key = ik.slice(0, -7);
     const card = state.cardIndex.get(key)?.card;
-    if (!card || isPhraseCard(card) || out.has(card.thai)) continue;
+    if (!card || isPhraseCard(card) || out.has(card.thai) || isScriptPiece(card)) continue; // a vowel's card (อา) isn't the word's
     out.set(card.thai, it.solidAt || it.last || 0);
   }
   return out;

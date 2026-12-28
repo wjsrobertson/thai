@@ -14819,3 +14819,14 @@ example words, which come from it. They stay in Music's Notes, Scales & Chords. 
 - **ลุง and ป้า** are one card each: "uncle (older than your parent) / any older man", "aunt (older than your parent) / any older woman".
 - **The Dictionary** has ไร่, งาน and ตารางวา once as a measure, without the classifier's card (`DICT_SELF_CLASSIFIERS`).
 - Left: ตีน's three (the South, an animal's, vulgar), หมา's two, and others that differ in tone or region.
+
+## Letters, vowels and numerals aren't words (2026-12-28)
+
+The user: "are numerals and letters included in vocab? perhaps they should not be. I think I've seen vowels in fading words". Most used had none, but Fading words and Slipping words left out only the
+Alphabet's own Cards (`abc:`): one answered in the old Thai Script topics, or a numeral, came up as a word.
+
+- **A piece of the script** (`isScriptPiece`, known.js): a Thai digit (๒๕), or a card only Thai Script's topics have (อี "ii", ก "g — chicken", ปลา "true cluster"). The real words only those topics have stay
+  (ระฆัง "bell", หมี่, and by name ฟันทอง and ฮ่อ).
+- **Out of:** Fading words and phrases, Slipping words (and a set of either saved before), Vocabulary's index, a run through Thai Numerals (its two words stay), and the words known, on Home and Vocabulary. The
+  dialog of one has no "I know this word". A vowel solid on Cards no longer counts as the word spelt the same (อา).
+- **Still there:** the Alphabet's and Numbers' own cards, quizzes and progress. No answer is deleted.
