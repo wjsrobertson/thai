@@ -1,13 +1,16 @@
 // A list row swiped sideways, for what its bookmark, Move items and Remove items do.
 import { ALPHA_LISTS, alphaListNow, alphaTarget, toggleAlphaSaved } from './alphabet.js';
 import { CLF_LISTS, clfByThai, clfSet, clfTarget, toggleClfSaved } from './classifiers.js';
-import { addingFrom, keyKind, lastMovedTo, LIST_KINDS, openListChooser, putInList, targetList, toggleInTarget } from './lists.js';
+import { addingFrom, DEFAULT_LIST, keyKind, lastMovedTo, LIST_KINDS, openListChooser, putInList, targetList, toggleInTarget } from './lists.js';
 import { isInstalled } from './offline.js';
+import { SORT_CHOICES } from './one-by-one.js';
 import { ICON_MOVE, ICON_REMOVE } from './picker.js';
 import { currentScope } from './scopes.js';
 import { els, state } from './state.js';
+import { loadStore, saveStore } from './store.js';
 import { STORY_LISTS, storyById, storyTarget, toggleStorySaved } from './story-lists.js';
 import { lineIcon, PAGE_ICONS, STILL, swallowClicks, toast } from './ui.js';
+import { renderVocab, takeOffVocab } from './vocab.js';
 
 // ---------- swiping a row (2026-12-28) ----------
 // The user's request: "in the list views (words, letters, etc.) I would like to be able to swipe left or right on the
@@ -16,6 +19,8 @@ import { lineIcon, PAGE_ICONS, STILL, swallowClicks, toast } from './ui.js';
 //   - One of your own lists: left, Remove (red); right, the list last moved to by name (green) and Other… (the list
 //     chooser), or Move… alone with none yet. Taken out already (faded): right puts it back.
 //   - A topic, a set of letters, the Dictionary: right, Add to your list; or left, Remove, when it's in it.
+//   - Vocabulary's Phrases, Compound words and Stories from your words, which are suggestions: right, Add; left, No,
+//     as Select into list's two answers (sortOne). Its page's topics and lists: left, Remove.
 // A short swipe leaves the blocks open to tap; a long one (past half the row) does the main one on letting go, which
 // fills the space from then on, so it's seen first. A tap elsewhere, a scroll or a swipe back closes it. A shortcut
 // only: the bookmark and the list's buttons do all of it (style guide §2), so the blocks aren't tab stops.
@@ -23,12 +28,19 @@ import { lineIcon, PAGE_ICONS, STILL, swallowClicks, toast } from './ui.js';
 const BLOCK_W = 88; // a block of two, held open
 const ONE_W = 104; // one alone
 const EASE_MS = 200;
+const ICON_NO = 'M6 6l12 12M18 6 6 18';
 let closing = null; // the row sliding home
 let open = null; // the row moved: { row, mover, clip, box, blocks, side, d }
 
 // What a row is: its list kind, its key there, what a toast calls it, the list the page shows (null: not one of
 // yours), the list a bookmark saves to, and that bookmark's toggle.
+// A suggestion of Vocabulary's has `of` instead of a list (SORT_CHOICES' kind); a row of its page, `source`.
 function rowItem(row) {
+  if (row.classList.contains('vocab-row')) return { source: row.dataset.id };
+  if (row.classList.contains('vs-entry')) {
+    const d = storyById(row.dataset.id);
+    return d && { of: 'stories', kind: STORY_LISTS, key: d.id, what: `"${d.name}"`, target: storyTarget() };
+  }
   if (row.classList.contains('reading-entry')) {
     const d = storyById(row.dataset.id);
     const scope = currentScope();
@@ -45,6 +57,10 @@ function rowItem(row) {
   }
   const card = state.cardIndex.get(key)?.card;
   if (!card) return null;
+  if (row.closest('#vocab-phrase-rows')) {
+    const of = state.vocabPhraseOf;
+    return { of, kind: LIST_KINDS[of], key, what: card.thai, target: targetList(of) };
+  }
   const scope = state.view === 'wordlist' && !addingFrom() ? currentScope() : null; // adding words from another list: that one's as a topic
   const of = keyKind(key);
   return { kind: LIST_KINDS[of], key, what: card.thai, listId: scope?.kind === 'list' ? scope.id.slice(5) : null, target: targetList(of), toggle: (on) => toggleInTarget(key, card.thai, on) };
@@ -52,6 +68,17 @@ function rowItem(row) {
 
 // The blocks a swipe to each side brings out, the main one first: { left, right }, null for none.
 function rowActions(item) {
+  if (item.source) return { left: [{ label: 'Remove', icon: ICON_REMOVE, tone: 'remove', leaves: true, run: () => takeOffVocab(item.source) }], right: null };
+  if (item.of) {
+    const has = item.target?.[item.kind.key].includes(item.key);
+    const choice = loadStore()[SORT_CHOICES[item.of]]?.[item.key];
+    // One already sorted (Show … already sorted) can still change its answer.
+    const no = { label: has ? 'Remove' : 'No', icon: has ? ICON_REMOVE : ICON_NO, tone: 'remove', say: has ? '' : `Don't add ${item.what}`, leaves: !has, run: () => sortOne(item, false) };
+    return {
+      left: has || choice === undefined ? [no] : null,
+      right: has ? null : [{ label: 'Add', icon: PAGE_ICONS.mylist, tone: 'go', leaves: true, run: () => sortOne(item, true) }],
+    };
+  }
   const { kind, key, what, listId, target } = item;
   const own = listId && kind.lists().find((l) => l.id === listId);
   const list = own || target;
@@ -84,6 +111,41 @@ const putBack = (kind, id, key, at = -1) => kind.change(id, (l) => {
   if (!l[kind.key].includes(key)) l[kind.key].splice(at < 0 ? l[kind.key].length : at, 0, key);
 });
 
+// A suggestion answered, as Select into list does (answerPhraseSort): the answer kept, so it isn't suggested again, and
+// an Add put in your list, made if there's none. Undo takes back both.
+function sortOne({ of, kind, key, what, target }, yes) {
+  const choose = (v) => {
+    const store = loadStore();
+    const choices = (store[SORT_CHOICES[of]] ||= {});
+    const was = choices[key];
+    if (v === undefined) delete choices[key];
+    else choices[key] = v;
+    saveStore(store);
+    return was;
+  };
+  const was = choose(yes ? 1 : 0);
+  const redraw = () => { if (state.view === 'vocab') renderVocab(); };
+  let message = `Not added: ${what}`;
+  let back = () => {};
+  if (yes) {
+    const list = target || kind.create(DEFAULT_LIST[of] || 'My stories');
+    putBack(kind, list.id, key);
+    message = `✓ Added ${what} to '${list.name}'`;
+    back = () => kind.change(list.id, (l) => { l[kind.key] = l[kind.key].filter((k) => k !== key); });
+  } else if (target?.[kind.key].includes(key)) { // sorted already, and in your list: out of it
+    const at = target[kind.key].indexOf(key);
+    kind.change(target.id, (l) => { l[kind.key] = l[kind.key].filter((k) => k !== key); });
+    message = `Removed ${what} from '${target.name}'`;
+    back = () => putBack(kind, target.id, key, at);
+  }
+  redraw();
+  toast(message, { tone: yes ? 'good' : '', action: { label: 'Undo', fn: () => {
+    choose(was);
+    back();
+    redraw();
+  } } });
+}
+
 // `d`: how far the row has gone, right above 0.
 function moveTo(o, d) {
   o.d = d;
@@ -92,8 +154,8 @@ function moveTo(o, d) {
 }
 
 function start(row, side, acts) {
-  const mover = row.querySelector('.reading-head') || row;
-  const clip = row.closest('table') || row;
+  const mover = row.querySelector('.vs-body, .reading-head') || row;
+  const clip = row.closest('table, .vocab-cat') || row;
   const box = document.createElement('div');
   box.className = `swipe-acts ${side}`;
   const o = { row, mover, clip, box, side, acts, d: 0, openW: acts.length > 1 ? BLOCK_W * acts.length : ONE_W };
@@ -123,21 +185,24 @@ function clear(o) {
   if (!o.clip.querySelector('.swipe-row')) o.clip.classList.remove('swipe-clip');
 }
 
-// Back in place, then `then`: the list redraws after the row's slid home, not under it.
-function close(o = open, then = null) {
+// Back in place, then `then`: the list redraws after the row's slid home, not under it. `to`: or on out of sight,
+// for one that leaves the list.
+function close(o = open, then = null, to = 0) {
   if (!o) return;
   if (o === open) open = null;
   closing = o.row;
   o.mover.classList.add('easing');
-  moveTo(o, 0);
+  moveTo(o, to);
   setTimeout(() => {
+    if (to) then?.(); // redrawn without it, before it could show again
     clear(o);
-    then?.();
+    if (!to) then?.();
   }, STILL() || !o.row.isConnected ? 0 : EASE_MS);
 }
 function finish(o, act) {
   if (o !== open) return; // closing already: a second tap
-  close(o, act.run);
+  if (act.leaves) o.box.classList.add('far');
+  close(o, act.run, act.leaves ? o.row.offsetWidth * Math.sign(o.d) : 0);
 }
 
 // How far does the main one on letting go: past half the row, and clear of where it rests open.
@@ -211,6 +276,9 @@ export function bindRowSwipes() {
   bindRows(els.alphaRows.tBodies[0], 'tr[data-key]');
   bindRows(els.clfList, 'tr[data-thai]');
   bindRows(els.readingList, '.reading-entry');
+  bindRows(els.vocabPhraseRows, 'tr[data-key]');
+  bindRows(els.vocabStoryRows, '.vs-entry');
+  bindRows(els.vocabSources, '.vocab-cat .vocab-row'); // not Most used, which stays
   // A tap anywhere but its blocks only closes it, as in Mail; the message's own button still works.
   document.addEventListener('click', (e) => {
     if (!open || open.box.contains(e.target) || e.target.closest?.('.toast')) return;

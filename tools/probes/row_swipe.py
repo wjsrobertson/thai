@@ -1,7 +1,7 @@
 """A list row swiped (app/row-swipe.js, 2026-12-28), with touch: words in a list of yours (Remove and Undo, Move… with
 none moved to yet, then the last list and Other…, long swipes, a tap elsewhere, a scroll), a topic's Add and Remove, the
-Dictionary, letters, classifiers and stories. Screenshots of the blocks. Needs the server on :8765.
-  python3 tools/probes/row_swipe.py [390x664] [theme] [textSize] [own|rest]     (the two parts can run at once: a port and profile each)"""
+Dictionary, letters, classifiers and stories; Vocabulary's suggestions (Add, No) and its page's rows. Screenshots of the blocks. Needs the server on :8765.
+  python3 tools/probes/row_swipe.py [390x664] [theme] [textSize] [own|rest|vocab]     (the parts can run at once: a port and profile each)"""
 import os, sys
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_head.py')).read()
 PART = sys.argv[4] if len(sys.argv) > 4 else 'own'
@@ -61,6 +61,45 @@ exec(head + r'''
       swipe(row(k), 280); ok('faded, right: back in', k in st()['Food'], True)
       swipe(row(k), 25, 120); ok('up or down: nothing', ev(LAB), [])
       tap(row(k) + ' .col-thai'); ok('a tap still opens the word', ev("!document.getElementById('word-modal').hidden"), True); js(ws, "document.getElementById('word-modal-close').click()"); time.sleep(.4)
+    elif PART == 'vocab':
+      ch = lambda k: ev(f"JSON.parse(localStorage['learnthai:v1']).{k} || {{}}")
+      words = lambda n: st().get(n, [])
+      first = lambda sel: ev(f"document.querySelector({json.dumps(sel)})?.dataset.key || document.querySelector({json.dumps(sel)})?.dataset.id || null")
+      undo = lambda: (js(ws, "document.querySelector('#toast .toast-action').click()"), time.sleep(.5))
+      mod("const { state } = await import('./app/state.js'); const { loadStore, saveStore } = await import('./app/store.js'); const s = loadStore(); s.known = {}; s.knownAt = {}; for (const d of state.decks) for (const c of d.cards) if (!d.phrases && !c.thai.includes('เสือดาว')) { s.known[c.thai] = 1; s.knownAt[c.thai] = Date.now() } const cp = await (await fetch('data/compounds.json')).json(); for (const k of Object.keys(cp).slice(0, 60)) { const c = state.cardIndex.get(k)?.card; if (c) delete s.known[c.thai] } s.settings.vocabPhraseOrder = 'shortest'; saveStore(s); N.setView('vocab')")
+      time.sleep(1)
+      def leave(id): js(ws, f"document.getElementById('{id}').click()"); time.sleep(.5)
+      for panel, body, item, choices, name, tagn, done in [('vocab-phrase-panel', '#vocab-phrase-rows', 'tr[data-key]', 'phraseChoices', 'My phrases', 'phrase', 'vocab-phrase'), ('vocab-compound-panel', '#vocab-phrase-rows', 'tr[data-key]', 'wordChoices', 'Food', 'compound', 'vocab-phrase'), ('vocab-story-panel', '#vocab-story-rows', '.vs-entry', 'storyChoices', 'My stories', 'story', 'vocab-story')]:
+        leave(panel); sel = f'{body} {item}'; k = first(sel); before = words(name)
+        ok(f'{tagn}: a row', bool(k), True)
+        swipe(sel, 100, shotas=tagn + '-add'); ok(f'{tagn}: Add', ev(LAB), ['Add'])
+        l, t, w, h = rect(sel); b = rect('.swipe-act'); ok(f'{tagn}: full height', abs(b[3] - h) <= 2.5, True)
+        ok(f'{tagn}: no sideways scroll', ev('document.documentElement.scrollWidth - innerWidth'), 0)
+        tap('.swipe-act'); print('    ', ev(TOAST)); ok(f'{tagn}: in the list', [words(name), ch(choices).get(k), first(sel) != k], [before + [k], 1, True])
+        undo(); ok(f'{tagn}: Undo', [words(name), ch(choices).get(k), first(sel)], [before, None, k])
+        swipe(sel, -100, shotas=tagn + '-no'); ok(f'{tagn}: No', ev(LAB), ['No']); tap('.swipe-act'); print('    ', ev(TOAST)); ok(f'{tagn}: gone, not added', [words(name), ch(choices).get(k), first(sel) != k], [before, 0, True])
+        undo(); ok(f'{tagn}: Undo of No', [ch(choices).get(k), first(sel)], [None, k])
+        swipe(sel, -290); ok(f'{tagn}: long left', ch(choices).get(k), 0)
+        k2 = first(sel); swipe(sel, 290); ok(f'{tagn}: long right', [k2 in words(name), ch(choices).get(k2)], [True, 1])
+        ok(f'{tagn}: nothing left over', ev("document.querySelectorAll('.swipe-acts, .swipe-row, .swipe-clip').length"), 0)
+        leave(done + '-done-toggle'); attr = 'id' if tagn == 'story' else 'key'; one = f'{body} [data-{attr}="{k}"]'; two = f'{body} [data-{attr}="{k2}"]'
+        swipe(one, -100); ok(f'{tagn}: sorted No, left: nothing', ev(LAB), [])
+        swipe(two, -100, shotas=tagn + '-sorted'); ok(f'{tagn}: in the list: Remove', ev(LAB), ['Remove']); tap('.swipe-act'); ok(f'{tagn}: out', [k2 in words(name), ch(choices).get(k2)], [False, 0])
+        undo(); ok(f'{tagn}: back', [k2 in words(name), ch(choices).get(k2)], [True, 1])
+        swipe(one, 290); ok(f'{tagn}: No, added after all', [k in words(name), ch(choices).get(k)], [True, 1])
+        leave(done + '-done-toggle'); swipe(sel, 20, 110); ok(f'{tagn}: up or down', ev(LAB), [])
+        leave('vocab-stories-done' if tagn == 'story' else 'vocab-phrases-done')
+      P = "JSON.parse(localStorage['learnthai:v1']).prefs"
+      mod("const p = await import('./app/store.js'); const ds = (await import('./app/state.js')).state.decks.filter(d => !d.passage && !d.phrases && d.category === __k.category).slice(0, 3).map(d => d.id); p.setPreferences({ vocabRecent: ds, vocabOpen: [__k.category], vocabPasses: { [ds[1]]: { mode: 'all', since: Date.now() + 1000, total: 9 } } }); (await import('./app/vocab.js')).renderVocab()")
+      ds = ev(P + '.vocabRecent'); pas = ev(P + '.vocabPasses'); r = lambda i: f'.vocab-row[data-id="{ds[i]}"]'
+      swipe(r(1), 120); ok('page: right, nothing', ev(LAB), [])
+      swipe(r(1), -100, shotas='source'); ok('page: Remove', ev(LAB), ['Remove']); tap('.swipe-act'); print('    ', ev(TOAST))
+      ok('page: off, no question', [ev(P + '.vocabRecent'), ev(P + '.vocabPasses'), ev(f"!document.querySelector('{r(1)}')")], [[ds[0], ds[2]], {}, True])
+      undo(); ok('page: Undo, pass and all', [ev(P + '.vocabRecent'), ev(P + '.vocabPasses')], [ds, pas])
+      swipe(r(2), -290); ok('page: long left', ev(P + '.vocabRecent'), ds[:2])
+      swipe('#vocab-sources > .vocab-row', -290); ok('page: Most used stays', ev("!!document.querySelector('#vocab-sources > .vocab-row')"), True)
+      tap(r(0) + ' .vocab-row-main'); ok('page: a tap opens it', ev("!document.getElementById('word-modal').hidden"), True)
+      js(ws, "[...document.querySelectorAll('#word-modal button')].find(b => b.textContent.includes('Remove from')).click()"); time.sleep(.5); ok('its button still asks', ev("[...document.querySelectorAll('.modal:not([hidden])')].some(m => m.textContent.includes('Your answers are kept'))"), True)
     else:
       mod("S.selectDeck(__k.id)")
       k = K[6]; swipe(row(k), 100, shotas='add'); ok('topic: Add', ev(LAB), ['Add']); tap('.swipe-act'); ok('added', k in st()['Food'], True); print('    ', ev(TOAST))

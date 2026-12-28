@@ -232,7 +232,9 @@ function vocabStoryEntry(s, choices, isDone) {
     entry.classList.add('vp-chosen');
     line.append(el('span', 'vp-chosen-tag', choice === undefined ? 'In list' : choice ? 'Added' : 'Not added'));
   }
-  entry.append(head, line);
+  const body = el('div', 'vs-body'); // what a swipe moves, inside the card's border (app/row-swipe.js)
+  body.append(head, line);
+  entry.append(body);
   return entry;
 }
 

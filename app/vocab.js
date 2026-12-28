@@ -337,11 +337,25 @@ async function removeVocabSource(id, name) {
     confirmLabel: 'Remove',
   });
   if (!ok) return;
+  takeOffVocab(id, name);
+}
+
+// Off it, with Undo: back in its place, and going through it again where it was. A row's swipe comes straight here,
+// without asking (app/row-swipe.js; the user's OK, 2026-12-28).
+export function takeOffVocab(id, name = vocabSource(id)?.name) {
+  const at = (getPreferences().vocabRecent || []).indexOf(id);
+  const pass = vocabPasses()[id];
   setPreferences({ vocabRecent: (getPreferences().vocabRecent || []).filter((x) => x !== id) });
   setVocabPass(id, null);
   if (vocabPopId === id) hideWordPop();
   renderVocabHome();
-  toast(`Removed '${name}' from vocabulary. Your answers are kept.`);
+  toast(`Removed '${name}' from vocabulary. Your answers are kept.`, { action: { label: 'Undo', fn: () => {
+    const now = getPreferences().vocabRecent || [];
+    if (now.includes(id)) return; // gone through again since
+    setPreferences({ vocabRecent: [...now.slice(0, Math.max(at, 0)), id, ...now.slice(Math.max(at, 0))] });
+    if (pass) setVocabPass(id, pass);
+    if (state.view === 'vocab') renderVocab();
+  } } });
 }
 
 function vocabButton(text, label, onClick, icon = '') {

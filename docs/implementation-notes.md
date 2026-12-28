@@ -14741,7 +14741,7 @@ The combined ones were mostly the Spoken topics', kept apart on 2026-10-13 so no
 The user's request: "in the list views (words, letters, etc.) I would like to be able to swipe left or right on the item and have an option appear full height of the item… a remove or
 move button (red or green, say)"; then that Move could open the picker or go "directly to the last moved to list… Ideally we'd allow both options". As Mail's (`app/row-swipe.js`).
 
-- **Where:** Words' and Phrases' List, the Dictionary, the Alphabet's List view, Classifiers' List and Stories' Read. Touch only. Not letter tiles, nor Vocabulary's lists.
+- **Where:** Words' and Phrases' List, the Dictionary, the Alphabet's List view, Classifiers' List and Stories' Read. Touch only. Not letter tiles. Vocabulary's lists have their own (below).
 - **In a list of yours:** left, red **Remove**; right, a green block named for **the list last moved to**, and **Other…** (`openListChooser`, with ＋ New list). None moved to yet, or that's this list or
   gone: one **Move…** block, which opens the chooser. One already taken out (faded, as its bookmark leaves it) has **Add** on the right, which puts it back.
 - **In a topic, a set or the Dictionary:** right, green **Add** to your list, as the bookmark; when it's in it, left **Remove** instead.
@@ -14765,3 +14765,16 @@ The user's picks from a list of phone improvements ("do 2,3 please").
   Settings, as an iPhone's sheet does; ‹ and the swipe right still go back to its list.
 - Not on Link devices, the confirm box, or One by one and Check new words (their card has its own swipe): not asked for.
 - Checked headless: `tools/probes/sheet_swipe.py`, in dark, light and e-ink, at the usual and the largest text size.
+
+## Vocabulary's rows swiped: Add, No, Remove (2026-12-28)
+
+The user, after the lists' swipes: "what about the vocab section, it has lists but they are slightly different". No Move: none of its rows are in a list of yours (`app/row-swipe.js`).
+
+- **Phrases, Compound words and Stories from your words** are suggestions, so a swipe is Select into list's answer for one row (`sortOne`): right, green **Add** (into your list, made if there's
+  none); left, red **No**. Both count it as sorted (`phraseChoices`, `wordChoices`, `storyChoices`), so it leaves the list, and both have **Undo**. Till now one could only be turned down in Select into list.
+- **Show … already sorted:** a No has Add on the right; one in your list has **Remove** on the left, which takes it out and counts as a No.
+- **Vocabulary's page:** a topic's or list's row, left, **Remove** from vocabulary, without asking, with **Undo** (its place, and going through it again where it was). The dialog's button still asks, and
+  now has Undo too (`takeOffVocab`). Not the Top … words row, nor a category's heading.
+- A row that's leaving slides on out of sight, not back into place first.
+- A story's row there has a `.vs-body` inside its card, which is what moves, so the card's border stays put.
+- Checked headless: `row_swipe.py … vocab`, in dark, light and e-ink, at the usual and the largest text size.
