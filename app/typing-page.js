@@ -5,7 +5,7 @@ import {
 } from '../typing.js';
 import { speak } from './audio.js';
 import { bumpDay } from './day-log.js';
-import { loadVocabFreq, vocabFreq, vocabIndex, vocabSlangOnly, vocabWordCard } from './known.js';
+import { loadVocabFreq, vocabFreq, vocabIndex, vocabLeftOut, vocabWordCard } from './known.js';
 import { listOpened } from './lists.js';
 import { goTo } from './nav.js';
 import { closeDeckPicker } from './picker.js';
@@ -67,7 +67,7 @@ function typingPool(stage) {
   const idx = vocabIndex();
   const words = (vocabFreq?.words || []).filter((w) => {
     const e = idx.get(w);
-    return e && !e.cards.every(vocabSlangOnly) && stageFits(stage, w, keys);
+    return e && !vocabLeftOut(e) && stageFits(stage, w, keys);
   });
   if (vocabFreq) tyPools[stage.id] = words;
   return words;

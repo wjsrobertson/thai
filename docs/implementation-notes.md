@@ -14792,3 +14792,14 @@ example words, which come from it. They stay in Music's Notes, Scales & Chords. 
 - **A drill's fill-ins (74):** 7 am, the 21st, two rooms, by `suggest: false`, as Vocabulary goes by (`phraseSuggested`), so a new one marked so is left out by itself. ไม่ใช่, สองยาม and บ่ายโมง stay.
 - **Numbers made of others (20):** 12, 14, 30, 99, 200, 2,500…, a list (`DICT_MADE_NUMBERS`). 0–10, 11, 20, 21, the units up to a million, and a billion stay.
 - **Looked at and kept:** animal sounds, place names, zodiac years, and the specialist words of maths, poetry and rhythm.
+
+### Example sentences out of it, and nicknames and notes out of Most used (2026-12-28)
+
+"any phrases we should exclude? … should we exclude from vocabulary too?": the user's OK to both.
+
+- **The Dictionary, 60 fewer:** the sentences in Sentence Patterns (45) and Pronouns in Practice (15) that show a pattern ("I got bitten by a dog"). `DICT_KEPT_EXAMPLES` has those said as they are
+  (เสร็จแล้ว, ยิ่งเร็วยิ่งดี); one that's in another topic too (ฉันรักเธอ) is in from there. Phrases from your words still suggests them.
+- **Most used words:** a nickname's or a note's card is neither the word's card nor one of its meanings (`vocabNameOnly`): นก leads with "bird", not "Nok (nickname)", and มี has no "mi (E)". Nine words that
+  are only a name (ก้อง, แพร, โอ๊ต…) are out of the list, Home's next words and Typing's (`vocabLeftOut`). A run through Nicknames, or Notes, Scales & Chords, has all its words.
+- **Answers kept:** a Yes or No to นก in Most used had gone to its nickname's card. One given before 29 December 2026 is read as the word's (`knownLook`), so an old backup's is too; nothing in the store changes.
+- **Not changed:** numbers (only สิบสี่ is in Most used), and fill-ins, which Vocabulary left out already.

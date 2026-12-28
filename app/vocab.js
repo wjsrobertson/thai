@@ -52,7 +52,7 @@ export function renderVocab() {
 // Start or Continue and an Again row, the phrases' panel and a paragraph of help at the foot): the
 // count; Phrases from your words, a row; then one panel of rows, Most used and the topics and lists
 // gone through lately (vocabSourceRow), with ＋ Another topic or list at its foot. Slang & Swearing had
-// a row of its own after Most used till 2026-11-26 (the user's call; vocabSlangOnly).
+// a row of its own after Most used till 2026-11-26 (the user's call; vocabLeftOut).
 const vocabRecent = () => (getPreferences().vocabRecent || []).filter((id) => id !== VOCAB_MOST_USED);
 function renderVocabHome() {
   const known = knownMap();

@@ -11,7 +11,7 @@ import {
   dayAnswers, dayAway, dayRight, dayScore, daySeconds, dayStudied, dayWrite, flushStudyTime, PROGRESS_DAYS, PROGRESS_PARTS, progressDays,
   progressKnown, progressStreaks, strengthOf,
 } from './day-log.js';
-import { loadVocabFreq, vocabFreq, vocabIndex, vocabSlangOnly, vocabWordCard } from './known.js';
+import { loadVocabFreq, vocabFreq, vocabIndex, vocabLeftOut, vocabWordCard } from './known.js';
 import { CHART_CLASSES, TONE_CHART } from './lessons.js';
 import { showLetterPop, showVowelPop } from './letter-dialogs.js';
 import { goTo, nudgeTopEdge, sectionEngines, setView } from './nav.js';
@@ -209,7 +209,7 @@ export function nextMostUsed(known, enough) {
   for (let i = 0; i < vocabFreq.words.length && !enough(out.length, count); i++) {
     const w = vocabFreq.words[i];
     const e = !known.has(w) && index.get(w);
-    if (!e || e.phrase || e.cards.every(vocabSlangOnly) || isPhraseCard(vocabWordCard(w).card)) continue;
+    if (!e || e.phrase || vocabLeftOut(e) || isPhraseCard(vocabWordCard(w).card)) continue;
     count += vocabFreq.counts[i];
     out.push({ w, count: vocabFreq.counts[i] });
   }

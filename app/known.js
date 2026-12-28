@@ -1,7 +1,7 @@
 // The words you know, by meaning, and the most used words.
 import * as Backup from '../backup.js';
 import { cardKey } from './data.js';
-import { isPhrase } from './dictionary.js';
+import { isNickname, isPhrase, isScaleNote } from './dictionary.js';
 import { renderProgress } from './progress.js';
 import { resolveScope } from './scopes.js';
 import { setupPending } from './setup.js';
@@ -90,7 +90,9 @@ export function knownLook(store = loadStore()) {
     if (own?.k === 1) return 1;
     const have = new Set(list.filter((x) => x.k === 1 && (!own || x.at > own.at)).flatMap((x) => x.parts));
     if (glossParts(c.english).every((m) => have.has(m))) return 1;
-    return own ? 0 : undefined;
+    if (own) return 0;
+    const name = list.find((x) => x.at < NAMES_OUT_AT && isNickname({ english: x.key.slice(x.key.indexOf('::') + 2) }));
+    return name && cardKey(vocabWordCard(c.thai).card) === cardKey(c) ? name.k : undefined;
   };
   const cardAt = (c) => {
     if (!split(c.thai)) return at[c.thai];
@@ -171,7 +173,14 @@ const scriptOnly = ({ decks }) => decks.every((d) => VOCAB_ASIDE.has(d.category)
 // be in the vocabulary section by default… Users can still add it"): a word whose cards are all in
 // Slang & Swearing is left out (172 of 5,131: แม่ง at 976, เหี้ย at 2,269), and a slang card's meaning
 // isn't shown beside a word's others. A card in another topic too is a standard word's.
-export const vocabSlangOnly = ({ decks }) => decks.every((d) => d.category === 'Slang & Swearing');
+const vocabSlangOnly = ({ decks }) => decks.every((d) => d.category === 'Slang & Swearing');
+// Nor people's nicknames, nor the notes of the scale (the user's OK, 2026-12-28): นก led with "Nok (nickname)", its
+// "bird" second, and มี had "mi (E)" under "to have". A word that's only one of these (โอ๊ต "Oat") isn't in Most used;
+// a run through their own topics still has them.
+const vocabNameOnly = ({ card }) => isNickname(card) || isScaleNote(card);
+export const vocabLeftOut = (e) => e.cards.every((x) => vocabSlangOnly(x) || vocabNameOnly(x));
+// Till then a Yes to นก in Most used was kept on its nickname's card: it's read as the word's (knownLook).
+const NAMES_OUT_AT = Date.UTC(2026, 11, 29);
 // A gloss's senses, to tell one that adds nothing: นาย's "Mr" is in "you… / boss / Mr.", and ของ's
 // "of / belonging to" in "of, belonging to / thing" (both cut, 2026-12-28; some part-overlaps are left).
 export const glossParts = (english) => english.toLowerCase().split(/\s*[\/,;]\s*/).map((m) => m.replace(/[.:]+$/, '').trim()).filter(Boolean);
@@ -183,7 +192,7 @@ export function vocabWordCard(thai) {
   // had to show (2026-12-03, the review of the first 5,000: ประธาน "president", not "subject (grammar)").
   const lead = vocabFreq?.lead?.[thai];
   const first = ({ card }) => card.english === lead;
-  const cards = e.cards.filter((x) => !vocabSlangOnly(x));
+  const cards = e.cards.filter((x) => !vocabSlangOnly(x) && !vocabNameOnly(x));
   const sorted = [...(cards.length ? cards : e.cards)].sort((a, b) => first(b) - first(a) || top(b) - top(a) || scriptOnly(a) - scriptOnly(b) || b.decks.length - a.decks.length);
   const meanings = [];
   const parts = new Set();
@@ -208,7 +217,7 @@ export function vocabSource(id) {
   if (id === VOCAB_MOST_USED) {
     if (!vocabFreq) return null;
     const index = vocabIndex();
-    return { id, name: 'Most used words', words: vocabFreq.words.filter((w) => index.has(w) && !index.get(w).cards.every(vocabSlangOnly)), shown: vocabWordCard };
+    return { id, name: 'Most used words', words: vocabFreq.words.filter((w) => index.has(w) && !vocabLeftOut(index.get(w))), shown: vocabWordCard };
   }
   const scope = resolveScope(id);
   if (!scope || scope.kind === 'all') return null;
