@@ -1026,7 +1026,7 @@ function progressMore(known) {
   p.append(
     col('Stories you can read next', fmtCount(ready.length), 'not read yet; every word known, or all but one',
       ready.slice(0, 3).map((s) => [s.story.name, s.story.group || '', openStory(s.story)]),
-      () => { goTo('vocab'); openVocabStories('ready'); }), // Vocabulary's list of them
+      () => { goTo('vocab'); openVocabStories('ready', { fromHome: true }); }), // Vocabulary's list of them
     col('Stories read', fmtCount(read.length), read.length ? `to the end, ${fmtCount(read.filter((r) => r.ts >= weekAgo).length)} this week` : 'read one to its end, aloud or by eye',
       read.slice(0, 3).map((r) => [r.d.name, when(r.ts), openStory(r.d)]), () => goStoryPage('read')),
   );

@@ -322,6 +322,7 @@ export function setView(view, { section = state.kind } = {}) {
   if (view === 'classifiers') renderClf();
   else stopReadAllClf();
   els.vocabSection.hidden = view !== 'vocab';
+  if (view !== 'vocab') state.vocabFromHome = false; // gone elsewhere since: Done is Vocabulary's own again
   if (view !== 'vocab' && state.vocabRun?.dialog) { // Check new words' dialog doesn't outlast its page
     state.vocabRun = null;
     closeVocabCheck();

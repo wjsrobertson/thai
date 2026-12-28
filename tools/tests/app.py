@@ -343,6 +343,67 @@ def vocabulary(open_app):
 
 
 @test
+def from_home(open_app):
+    """What a link on Home opens ends back at Home, redrawn, by every way out; the same opened on its own page ends there."""
+    with open_app() as a:
+        a.ev(USED)
+        # Six words marked known long ago, never on Cards: Try next's Check words you know.
+        a.ev("""(() => { const st = loadStore(); const old = Date.now() - 60 * DAY; let n = 0;
+          for (const w of vocabFreq.words.slice(0, 300)) { const e = vocabIndex().get(w);
+            if (n < 6 && st.known[w] === 1 && e && !e.phrase && !e.cards.some(({ card }) => ['th-en', 'en-th'].some((d) => st.items[itemKeyOf(cardKey(card), d)]))) { st.knownAt[w] = old; (st.knownSince ||= {})[w] = old; n += 1; } }
+          st.typing = { keys: { 'ก': { n: 20, r: 0.2 } }, rounds: [], stages: {} };
+          saveStore(st); goTo('home'); renderProgress(); })()""")
+        n = a.ev("knownToCheck('words').length")
+        a.ok('some words to check', n >= 5, n)
+        at_home = lambda: a.ev('state.view') == 'home' and a.shown('.pg-try') and a.js('scrollY') == 0
+        check = lambda: a.ev("void checkKnown('words', knownToCheck('words'))")
+        # The user's case, by the button on Home itself.
+        a.ev("(() => { while (true) { const m = [...document.querySelectorAll('.pg-try button')]; const b = m.find((x) => /Check \\d+ words you know/.test(x.innerText)) ?? (/^Check \\d+ words/.test(document.querySelector('.pg-try-title').innerText) ? m[0] : null); if (b) return b.click(); const more = m.find((x) => /Show more/.test(x.innerText)); if (!more) throw new Error('not offered'); more.click(); } })()")
+        a.until("state.vocabRun?.src.name === 'Words you know'", 'the check')
+        for _ in range(n):
+            a.tap('#vocab-yes')
+        a.tap('.vocab-finish')
+        a.ok('Check words: Done at the end goes to Home', at_home(), a.ev('state.view'))
+        a.ok('and Home has none left to check', a.ev("knownToCheck('words').length") == 0 and 'words you know\nYou marked' not in a.text('.pg-try'), a.text('.pg-try'))
+        run = "startVocabRun(VOCAB_MOST_USED, null, { fromHome: true })"
+        for name, out in {'‹': lambda: a.tap('#vocab-done'), 'Escape': lambda: a.key('Escape')}.items():
+            a.ev(run)
+            a.until('!!state.vocabRun?.thai', 'a run')
+            out()
+            a.ok(f'a run part-way: {name} goes to Home', at_home(), a.ev('state.view'))
+        a.ev(run)
+        a.ev("startVocabRun(VOCAB_MOST_USED, 'all')")
+        a.tap('#vocab-done')
+        a.ok('gone through again: still Home', at_home())
+        a.ev(run)
+        a.ev("goTo('words')")
+        a.ev("goTo('vocab')")
+        a.tap('#vocab-done')
+        a.ok('left for another page first: Vocabulary', a.ev('state.view') == 'vocab' and a.shown('#vocab-home'))
+        a.ev('startVocabRun(VOCAB_MOST_USED)')
+        a.tap('#vocab-done')
+        a.ok("started on Vocabulary's page: Vocabulary", a.ev('state.view') == 'vocab' and a.shown('#vocab-home'))
+        # Stories you can read next, and the same list from Vocabulary's page.
+        a.ev("goTo('home'); goTo('vocab'); openVocabStories('ready', { fromHome: true })")
+        a.tap('#vocab-stories-done')
+        a.ok('the stories from Home: ‹ goes to Home', at_home())
+        a.ev("goTo('vocab'); openVocabStories('ready')")
+        a.tap('#vocab-stories-done')
+        a.ok('the stories from Vocabulary: ‹ goes to Vocabulary', a.ev('state.view') == 'vocab' and a.shown('#vocab-home'))
+        # Typing's weakest keys.
+        for opts, label, view in (('fromKeys: true, fromHome: true', 'Back to Home', 'home'), ('fromKeys: true', 'Back to Keys', 'typing')):
+            a.ev("setPreferences({ typingPage: 'keys' }); goTo('typing'); startTyping(TYPING_ALL, new Set(['ก']), { %s })" % opts)
+            for i in range(a.ev('state.typingRun.words.length')):
+                a.until(f'state.typingRun.done || (state.typingRun.i === {i} && !state.typingRun.w.finished)', f'word {i + 1}')
+                a.js("(() => { const b = document.querySelector('#ty-box'); b.value = %r; b.dispatchEvent(new Event('input', { bubbles: true })); })()" % a.ev('state.typingRun.words[state.typingRun.i]'))
+            a.until('state.typingRun.done', 'the end of the round')
+            a.js("[...document.querySelectorAll('#ty-done button')].find((b) => b.textContent === %r)?.click()" % label)
+            a.ok(f'keys: {label}', a.ev('state.view') == view and a.ev('state.typingRun') is None, a.text('#ty-done'))
+        a.clean('from home')
+        return a
+
+
+@test
 def quizzes(open_app):
     """Each quiz asks, takes an answer, says which was right, and asks another."""
     with open_app() as a:

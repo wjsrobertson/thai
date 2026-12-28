@@ -561,6 +561,7 @@ export const state = {
   addTo: null,              // the list the picker is choosing words for (Add words), or null
   addingTo: null,           // the list the List page's 🔁 are adding to from another topic or list (renderWordlist)
   vocabRun: null,           // Vocabulary's run while one is open: { id, src, history, thai, card } (startVocabRun)
+  vocabFromHome: false,     // that run, or the stories' list, was opened by a link on Home: Done goes back there (setView clears it)
   vocabPhrases: null,       // Phrases from your words while its list shows: 'known' | 'short' | 'short2' (renderVocabPhrases)
   vocabPhraseShown: 50,     // and how many of it show (VOCAB_PHRASE_PAGE more with each Show more), shortest first
   vocabPhraseOf: 'phrases', // what that list is of: 'phrases', or 'words' for Compound words from your words (FROM_WORDS)

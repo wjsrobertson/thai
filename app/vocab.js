@@ -6,7 +6,7 @@ import {
   vocabIndex, vocabProgress, vocabSource, vocabTotals, vocabWordCard,
 } from './known.js';
 import { getLists, keyKind, listOpened, listScopeId, recentFirst, reviewButton, setInTarget, targetName, targetWords, toastAdded } from './lists.js';
-import { setView } from './nav.js';
+import { goTo, setView } from './nav.js';
 import { bindCardSwipe, bindPhraseSortSwipe, bindYesNoSwipe, openPhraseSort, openSort, wordSortQueue } from './one-by-one.js';
 import { openDeckPicker } from './picker.js';
 import { renderProgress } from './progress.js';
@@ -213,7 +213,7 @@ export function knownToCheck(kind, store = loadStore()) {
 // A run of its own over them, "Do you still know it?", not a list to come back to.
 export function checkKnown(kind, words) {
   knownCheckSrc = { id: VOCAB_CHECK_KNOWN, name: kind === 'phrases' ? 'Phrases you know' : 'Words you know', words, shown: vocabWordCard };
-  return startVocabRun(VOCAB_CHECK_KNOWN, 'all');
+  return startVocabRun(VOCAB_CHECK_KNOWN, 'all', { fromHome: true });
 }
 const vocabPasses = () => getPreferences().vocabPasses || {};
 
@@ -472,8 +472,8 @@ function vocabBand(label, { yes, answered, total }, current = false) {
 }
 
 // mode: null carries on (a pass if one is under way, else new words); 'new' ends a pass for new words;
-// 'unknown' or 'all' begins a pass.
-export async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STORY_WORDS } = {}) { // Check new words' Again too
+// 'unknown' or 'all' begins a pass. `fromHome`: opened by a link on Home, so Done goes back there; its own Again keeps that.
+export async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STORY_WORDS, fromHome = false } = {}) { // Check new words' Again too
   if (vocabPopId) hideWordPop(); // from its dialog (showVocabPop)
   if (id === VOCAB_MOST_USED && !vocabFreq) await loadVocabFreq();
   const src = vocabSource(id);
@@ -496,6 +496,7 @@ export async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STO
     setPreferences({ vocabRecent: [id, ...recent], vocabOpen: [...new Set([...(getPreferences().vocabOpen || []), vocabTreeCat(id)])] }); // its category open, to come back to
   }
   if (state.view !== 'vocab') setView('vocab'); // renders the run without its sound: say it here
+  if (fromHome) state.vocabFromHome = true;
   if (dialog) {
     openVocabCheck();
     els.vocabRun.hidden = false;
@@ -520,6 +521,12 @@ export function leaveVocabRun() {
   state.vocabRun = null;
   stopAudio();
   closeVocabCheck();
+  // Opened from Home: back to it, redrawn (2026-12-28, the user: after Check words you know "I got dumped in vocab
+  // section"). Check new words' dialog closes to the stories' list under it, wherever that was opened from.
+  if (state.vocabFromHome && !dialog) {
+    goTo('home');
+    return;
+  }
   renderVocab();
   if (dialog) (els.vocabStoryCheck.hidden ? els.vocabStoriesDone : els.vocabStoryCheck).focus({ preventScroll: true }); // the list where it was; Check new words gone once none are left
   else window.scrollTo(0, 0);

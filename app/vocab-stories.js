@@ -2,6 +2,7 @@
 import { cardKey } from './data.js';
 import { PROGRESS_SOLID } from './day-log.js';
 import { knownLook, knownMap, multiCard, vocabWordCard } from './known.js';
+import { goTo } from './nav.js';
 import { ofCount, ofTargetName, openSort } from './one-by-one.js';
 import { itemKeyOf } from './review.js';
 import { els, state } from './state.js';
@@ -116,9 +117,10 @@ export function renderStoryPanel(known) {
 
 // Over a run left part-way or the phrases' list, both of which showed instead when it was opened from Home (till
 // 2026-12-23). The run's place is kept (vocabPasses), to continue from Vocabulary's page.
-export function openVocabStories(kind) {
+export function openVocabStories(kind, { fromHome = false } = {}) { // fromHome: Done goes back to Home
   state.vocabRun = null;
   state.vocabPhrases = null;
+  state.vocabFromHome = fromHome;
   state.vocabStories = kind;
   state.vocabStoryShown = VOCAB_STORY_PAGE;
   renderVocab();
@@ -127,6 +129,10 @@ export function openVocabStories(kind) {
 
 export function leaveVocabStories() {
   state.vocabStories = null;
+  if (state.vocabFromHome) {
+    goTo('home');
+    return;
+  }
   renderVocab();
   window.scrollTo(0, 0);
 }

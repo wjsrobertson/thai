@@ -252,7 +252,7 @@ export function trySuggestions(known) {
       title: known.size ? `Mark ${n} more common words` : 'Mark the words you know already',
       why: known.size ? `Together they make up about ${(gain / f.total * 100).toFixed(1)}% of everyday Thai.` // "Those you know add about…" till the user asked (2026-12-01)
         : 'Then stories, phrases and what’s suggested here can fit them.',
-      label: 'Go through them', go: () => { goTo('vocab'); loadVocabFreq().then(() => startVocabRun(VOCAB_MOST_USED)); },
+      label: 'Go through them', go: () => { goTo('vocab'); loadVocabFreq().then(() => startVocabRun(VOCAB_MOST_USED, null, { fromHome: true })); },
     });
   }
 
@@ -349,12 +349,12 @@ export function trySuggestions(known) {
     });
     else if (weak.length) add('typing', 'typing', 50 - typedToday, {
       title: `Practise ${weak.length === 1 ? 'your weakest key' : `your ${weak.length} weakest keys`}`, why: `${weak.map(onCircle).join(' ')} slip most often.`,
-      // Keys' own practice, as a key's from the Keys page: no topic button, back to Keys at its end. The button named
+      // Keys' own practice, as a key's from the Keys page: no topic button; back to Home at its end (Keys till 2026-12-28). The button named
       // the choice last typed ("My words") over keys from everywhere till 2026-12-23.
       label: 'Type', go: () => {
         setPreferences({ typingPage: 'keys' });
         goTo('typing');
-        startTyping(TYPING_ALL, new Set(weak), { fromKeys: true });
+        startTyping(TYPING_ALL, new Set(weak), { fromKeys: true, fromHome: true });
         window.scrollTo(0, 0);
       },
     });

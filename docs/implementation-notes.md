@@ -14691,3 +14691,17 @@ other list types… Use the order anywhere else in the app they are displayed in
 - **The count** (`listCount`, `.list-row-count`): " · 2" in the muted colour after the name, its own element, so a long name is cut short and the count never is. The "11 words" line
   under the name went on 2026-11-27; this doesn't bring it back. Vocabulary's page keeps its bars without counts (2026-11-28).
 - Tested: `test.py list-order` (new).
+
+## What a link on Home opens ends back at Home (2026-12-28)
+
+The user, after going through Try next's Check words you know: "after completing I got dumped in vocab section. I think it should take you back to (updated) home page.
+can you change and check for other similar links".
+
+- **Vocabulary's runs from Home** (Check *N* words, or phrases, you know; Mark *N* more common words): Done at the end, ‹ and Escape go to Home, drawn again with
+  the answers in it. Its own Go through again keeps that. `state.vocabFromHome`, which `setView` clears on any other page: gone elsewhere and back, or started on
+  Vocabulary's page, Done is Vocabulary's as before.
+- **Stories you can read next** (Home's list of them): its ‹ goes to Home too. Check new words, a dialog over the list, still closes to the list.
+- **Practise your weakest keys**: ends with Back to Home (`fromHome` on the typing run); a key's practice from the Keys page still has Back to Keys.
+- **Reviewed and left:** a story's dialog closed to Home already. Cards and the quizzes have no end; Listen, Build and a typing stage end with the next one, on their own
+  page. "Mark more in Vocabulary" opens Vocabulary itself, so a list gone through from there ends there.
+- Tested: `test.py from-home` (new).

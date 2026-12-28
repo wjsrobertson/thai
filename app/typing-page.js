@@ -137,12 +137,12 @@ export function startTypingScope(id) {
 // A round. `tap`: started in a tap (or on a computer), so the box can take the focus: a phone's
 // keyboard opens only in one, and focused outside one the page went to its keyboard-up layout
 // (html.type-kb) with no keyboard.
-// `fromKeys`: a key's practice from the Keys page (keysPractice, below).
-export function startTyping(stage, focus = null, { tap = true, fromKeys = false } = {}) {
+// `fromKeys`: a key's practice from the Keys page (keysPractice, below). `fromHome`: one Home's Try next started, which ends back at Home.
+export function startTyping(stage, focus = null, { tap = true, fromKeys = false, fromHome = false } = {}) {
   const words = typingRoundWords(stage, focus);
   if (!words.length) return toast('No words for that yet');
   if (stage.own) listOpened(stage.scope);
-  state.typingRun = { stage, focus, fromKeys, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
+  state.typingRun = { stage, focus, fromKeys, fromHome, words, i: 0, letters: 0, ms: 0, hits: 0, misses: 0, slipped: new Map(), wordSlip: new Set(), done: false, seq: 0 };
   tyNewWord();
   renderTyping();
   if (tap || !TOUCH_SCREEN) els.tyBox.focus({ preventScroll: true });
@@ -568,14 +568,14 @@ function renderTypingDone() {
   // The stage after: the path's next, or Messaging's; none after a topic or list.
   const seq = TYPING_STAGES.includes(run.stage) ? TYPING_STAGES : MESSAGING_SETS.includes(run.stage) ? MESSAGING_SETS : [];
   const after = seq[seq.indexOf(run.stage) + 1];
-  if (slipped.length) btn(`Practise ${slipped.length <= 4 ? slipped.map(onCircle).join(' ') : `${slipped.length} slipped keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped), { fromKeys: run.fromKeys }));
+  if (slipped.length) btn(`Practise ${slipped.length <= 4 ? slipped.map(onCircle).join(' ') : `${slipped.length} slipped keys`}`, 'ty-go', () => startTyping(run.stage, new Set(slipped), { fromKeys: run.fromKeys, fromHome: run.fromHome }));
   if (run.passed && after) btn(`Next: ${after.name}`, slipped.length ? 'ty-btn2' : 'ty-go', () => chooseTyping(after));
   // Again, or after a key's practice the choice again (Keys' is of every key). Typing (to the menu) went
   // with the menu (2026-12-10): another stage is the bar's button.
   // Keys' practice (keysPractice): back to Keys, or the same keys again; the choice isn't its business.
   if (run.fromKeys) {
-    btn('Back to Keys', slipped.length ? 'ty-btn2' : 'ty-go', backToTypingKeys);
-    btn('Again', 'ty-btn2', () => startTyping(run.stage, run.focus, { fromKeys: true }));
+    btn(run.fromHome ? 'Back to Home' : 'Back to Keys', slipped.length ? 'ty-btn2' : 'ty-go', run.fromHome ? () => goTo('home') : backToTypingKeys);
+    btn('Again', 'ty-btn2', () => startTyping(run.stage, run.focus, { fromKeys: true, fromHome: run.fromHome }));
   }
   const back = run.focus ? typingChoice() : run.stage;
   if (!run.fromKeys) btn(run.focus ? `Back to ${back.name}` : run.stage.own ? 'Another round' : 'Again', slipped.length || (run.passed && after) ? 'ty-btn2' : 'ty-go', () => startTyping(back));
