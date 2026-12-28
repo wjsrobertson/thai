@@ -53,7 +53,7 @@ OUT = os.path.join(ROOT, 'data', 'classifiers.json')
 SAME = {
     'กลอน::klon (rhyming verse)', 'ของขวัญ::gift', 'คำศัพท์::vocabulary', 'น้ำอัดลม::fizzy drink',
     'พระมหากษัตริย์::the monarch', 'ยา::medicine / drug', "ลูก::child / kid (one's own)", 'สมุด::exercise book',
-    'หมู::pig', 'หมู::pig / fatso', 'อาจารย์::professor / instructor', 'อาหาร::food', 'เครื่องบิน::airplane',
+    'หมู::pig', 'หมู::fatso (lit. pig)', 'อาจารย์::professor / instructor', 'อาหาร::food', 'เครื่องบิน::airplane',
 }
 # Checked by hand (2026-12-02): another sense of the Thai (a word shared, or none), not the noun counted.
 DIFFERENT = {

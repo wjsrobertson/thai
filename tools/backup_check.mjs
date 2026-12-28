@@ -144,11 +144,11 @@ for (let i = 0; i < good.length; i++) {
 {
   const perThai = new Map();
   for (const d of decks) if (!d.passage) for (const c of d.cards) { const k = `${c.thai}::${c.english}`; const l = perThai.get(c.thai) || perThai.set(c.thai, []).get(c.thai); if (!l.includes(k)) l.push(k); }
-  const MAIN = { 'หลัง': 'หลัง::back / behind / after' };
+  const MAIN = { 'หลัง': 'หลัง::behind / after' };
   const senses = (thai) => ((perThai.get(thai) || []).length > 1 ? { keys: perThai.get(thai), mains: MAIN[thai] ? [MAIN[thai]] : perThai.get(thai) } : null);
   const kctx = Object.assign(ctxFor('d-checker'), { senses });
   const kload = (store, text, opts) => Backup.mergeInto(store, Backup.readFile(text), kctx, opts);
-  const [BACK, CLF, ALL] = ['หลัง::back', 'หลัง::(classifier) houses, mosquito nets', 'หลัง::back / behind / after'];
+  const [BACK, CLF, ALL] = ['หลัง::back', 'หลัง::(classifier) houses, mosquito nets', 'หลัง::behind / after'];
   const gold = texts['v2-2026-12-21-known-cards.json'];
   const g = kload({}, gold).store;
   check('by meaning: each card its own answer', g.knownCards?.[BACK]?.k === 1 && g.knownCards[CLF]?.k === 0 && g.known['หลัง'] === 1);

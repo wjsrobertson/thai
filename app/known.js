@@ -161,7 +161,7 @@ export function vocabIndex() {
 
 // A word as Most used shows it: Top 500 Spoken Words' card first (its gloss gives the word's main
 // senses), else the card in the most topics; then its other meanings, three at most, one that adds
-// nothing left out (ที่'s "at"). A card is ranked by every topic it's in: by its first alone, มี showed
+// nothing left out (ที่'s "at", till it was merged, 2026-12-28). A card is ranked by every topic it's in: by its first alone, มี showed
 // Music's "mi (E)", as its "to have" was first in a Thai Script topic (the user's report, 2026-11-14).
 // A card only in Thai Script glosses a spelling rule ("said high, though spelt rising"), and one only in
 // a dialect's topics isn't the standard word the list counts (Southern ยัง "to have"): a last resort.
@@ -173,7 +173,7 @@ const scriptOnly = ({ decks }) => decks.every((d) => VOCAB_ASIDE.has(d.category)
 // isn't shown beside a word's others. A card in another topic too is a standard word's.
 export const vocabSlangOnly = ({ decks }) => decks.every((d) => d.category === 'Slang & Swearing');
 // A gloss's senses, to tell one that adds nothing: นาย's "Mr" is in "you… / boss / Mr.", and ของ's
-// "of / belonging to" in "of, belonging to / thing".
+// "of / belonging to" in "of, belonging to / thing" (both cut, 2026-12-28; some part-overlaps are left).
 export const glossParts = (english) => english.toLowerCase().split(/\s*[\/,;]\s*/).map((m) => m.replace(/[.:]+$/, '').trim()).filter(Boolean);
 export function vocabWordCard(thai) {
   const e = vocabIndex().get(thai);

@@ -14705,3 +14705,21 @@ can you change and check for other similar links".
 - **Reviewed and left:** a story's dialog closed to Home already. Cards and the quizzes have no end; Listen, Build and a typing stage end with the next one, on their own
   page. "Mark more in Vocabulary" opens Vocabulary itself, so a list gone through from there ends there.
 - Tested: `test.py from-home` (new).
+
+## One card a meaning, again: 29 words (2026-12-28)
+
+The user, on ของ twice in the Dictionary ("of / belonging to"; "of, belonging to / thing"): "Is this a mistake? … If it is, please report other cards that have dupds". Of the 505
+spellings with several cards, 51 overlapped: 4 the same meaning worded twice, 25 with a card wholly inside another, 22 partly. "do the 4 and 25 then we can discuss the rest".
+The combined ones were mostly the Spoken topics', kept apart on 2026-10-13 so no sense was lost.
+
+- **Merged:** ฉันรักเธอ, หักหลัง, คางคกขึ้นวอ, เสี่ย; and where the narrow card added nothing: ใบ (leaf), หลัง ("after" into "behind / after"), ขโมย ("thief!"; its note has the shout).
+- **Merged into the full card, not split:** ที่ ("at" into "that / which / at / place") and ให้ ("for (someone)" into "to give / let / for"). A story holds one card a spelling, and most use both senses.
+- **The repeat cut, the rest kept:** ตัวเอง "oneself", นาย, นาง, ค่า "cost / fee", ผล "result", เส้น "noodle / strand", หอม "onion / shallot", แพ้ "allergic to", หมู "fatso (lit. pig)".
+- **A sense given its own card:** ของ "thing, stuff" (Things & Objects), หน้า "next (week, month, year)" (Days of the Week), ถูก "(passive) get …ed" (Want, Need, Can & Must), ตา "turn / round"
+  (Homophones). Each word's **Spoken card is its main meaning's**, as Most used asks by it. ชั้น's "level" went to "floor / storey / level".
+- **Homophones & Homographs** keeps its lesson in the notes: จันทร์ "Monday (short form)", พยาธิ "illness (medical)" read phá-yaa-thí, ขัน "funny (in compounds)", สระ the pool's card.
+- **Stories:** each line with one of the split cards was read and its card picked. Six stories used a word in two senses: a compound took one of them (คราวหน้า, เดือนหน้า, ก่อนหน้านี้), or
+  a word changed (ยกข้าวของ, นัดคราวหน้า, สมัยเด็ก), three lines recorded again. Compounds and phrases' words were picked the same way.
+- **Saved progress:** each old key goes to its main meaning's card (`data/card-history.json`), so a new card ("thing, stuff", "next"…) starts unanswered.
+- **Left, to discuss:** สาย เย็น ช่าง จุด ใต้ นิ้ว ท้อง ตำแหน่ง ส่วน เลย ด้วย ผ่าน ถึง ตาม เป็น นั่ง จับ เอา เสมอ พิเศษ ลูกน้อง ละ. ลา's three (donkey, take leave, la) are different words.
+- `gen_audio.py --prune` also deletes recordings unused since before a change: 114 of them were put back.

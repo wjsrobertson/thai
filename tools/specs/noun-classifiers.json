@@ -1181,7 +1181,7 @@
   "phrase": "ขวานสี่เล่ม",
   "phrase_en": "four axes"
  },
- "ของ::of, belonging to / thing": {
+ "ของ::thing, stuff": {
   "clf": "ชิ้น",
   "english": "things",
   "phrase": "ของสามชิ้น",
@@ -3461,13 +3461,7 @@
   "phrase": "สามชั่วโมง",
   "phrase_en": "three hours"
  },
- "ชั้น::I / floor, level": {
-  "clf": "self",
-  "english": "floors",
-  "phrase": "หกชั้น",
-  "phrase_en": "six floors"
- },
- "ชั้น::floor / storey": {
+ "ชั้น::floor / storey / level": {
   "clf": "self",
   "english": "floors",
   "phrase": "สี่ชั้น",
@@ -4486,12 +4480,6 @@
   "english": "tree stumps",
   "phrase": "สามตอ",
   "phrase_en": "three tree stumps"
- },
- "ตอน::at the time / episode": {
-  "clf": "self",
-  "english": "episodes",
-  "phrase": "สองตอน",
-  "phrase_en": "two episodes"
  },
  "ตอน::episode": {
   "clf": "self",
@@ -7967,7 +7955,7 @@
   "phrase": "เจ็ดผล",
   "phrase_en": "seven fruits"
  },
- "ผล::result / fruit": {
+ "ผล::result": {
   "clf": "อย่าง",
   "english": "results",
   "phrase": "ผลแปดอย่าง",
@@ -13621,12 +13609,6 @@
   "phrase": "หนุ่มแปดคน",
   "phrase_en": "eight young men"
  },
- "หนู::mouse / I (girl, child)": {
-  "clf": "ตัว",
-  "english": "mice",
-  "phrase": "หนูเก้าตัว",
-  "phrase_en": "nine mice"
- },
  "หนู::mouse, rat": {
   "clf": "ตัว",
   "english": "mice, rats",
@@ -13664,10 +13646,6 @@
   "phrase_en": "three special forces units"
  },
  "หน้า::face / front": {
-  "clf": null,
-  "why": "unsure: counted หน้า, which reads as pages"
- },
- "หน้า::face / front / next": {
   "clf": null,
   "why": "unsure: counted หน้า, which reads as pages"
  },
@@ -14149,10 +14127,6 @@
   "clf": null,
   "why": "not counted (หลัง as a counter means houses)"
  },
- "หลัง::back / behind / after": {
-  "clf": null,
-  "why": "preposition sense"
- },
  "หลังคา::roof": {
   "clf": "หลัง",
   "english": "roofs",
@@ -14245,7 +14219,7 @@
   "phrase": "หอพักเจ็ดแห่ง",
   "phrase_en": "seven dormitories"
  },
- "หอม::onion / shallot / fragrant": {
+ "หอม::onion / shallot": {
   "clf": "หัว",
   "english": "onions",
   "phrase": "หอมเก้าหัว",
@@ -17355,7 +17329,7 @@
   "clf": null,
   "why": "one of the five named tones, not counted"
  },
- "เสี่ย::rich businessman (often Thai-Chinese)": {
+ "เสี่ย::rich boss / big shot": {
   "clf": "คน",
   "english": "rich men",
   "phrase": "เสี่ยสองคน",
@@ -17475,7 +17449,7 @@
   "phrase": "แปดเส้น",
   "phrase_en": "eight lines"
  },
- "เส้น::noodle / line / strand": {
+ "เส้น::noodle / strand": {
   "clf": "self",
   "english": "strands (of noodles)",
   "phrase": "เก้าเส้น",
@@ -19209,7 +19183,7 @@
   "phrase": "ในหลวงสองพระองค์",
   "phrase_en": "two Kings"
  },
- "ใบ::leaf (short for bai mai)": {
+ "ใบ::leaf / sheet": {
   "clf": "self",
   "english": "leaves",
   "phrase": "สิบใบ",
