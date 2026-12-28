@@ -3213,7 +3213,7 @@
   "phrase": "จุกหลอกห้าอัน",
   "phrase_en": "five dummies"
  },
- "จุด::full stop, point": {
+ "จุด::full stop": {
   "clf": "self",
   "english": "dots",
   "phrase": "เจ็ดจุด",
@@ -3225,13 +3225,7 @@
   "phrase": "สองจุด",
   "phrase_en": "two decimal places"
  },
- "จุด::point / dot": {
-  "clf": "self",
-  "english": "points",
-  "phrase": "เก้าจุด",
-  "phrase_en": "nine points"
- },
- "จุด::point / spot / to light": {
+ "จุด::point / spot / dot": {
   "clf": "self",
   "english": "spots",
   "phrase": "สิบจุด",
@@ -3785,13 +3779,7 @@
   "phrase": "ช่อดอกไม้หกช่อ",
   "phrase_en": "six bouquets"
  },
- "ช่าง::mechanic / how (very)…!": {
-  "clf": "คน",
-  "english": "mechanics",
-  "phrase": "ช่างสิบคน",
-  "phrase_en": "ten mechanics"
- },
- "ช่าง::tradesman / technician": {
+ "ช่าง::tradesman / technician / mechanic": {
   "clf": "คน",
   "english": "tradesmen",
   "phrase": "ช่างสองคน",
@@ -4929,7 +4917,7 @@
   "phrase": "หกตำลึง",
   "phrase_en": "six taels"
  },
- "ตำแหน่ง::place / position": {
+ "ตำแหน่ง::place (decimal)": {
   "clf": "self",
   "english": "places",
   "phrase": "เก้าตำแหน่ง",
@@ -5923,12 +5911,6 @@
   "phrase": "ท่าเรือสิบแห่ง",
   "phrase_en": "ten piers, ports"
  },
- "ท้อง::pregnant / belly": {
-  "clf": "self",
-  "english": "pregnancies",
-  "phrase": "สิบท้อง",
-  "phrase_en": "ten pregnancies"
- },
  "ท้อง::stomach / belly": {
   "clf": null,
   "why": "unsure: a belly is not counted with a number (สองท้อง is two pregnancies)"
@@ -6629,7 +6611,7 @@
   "phrase": "สิบนิ้ว",
   "phrase_en": "ten fingers"
  },
- "นิ้ว::inch / finger": {
+ "นิ้ว::inch": {
   "clf": "self",
   "english": "inches",
   "phrase": "สิบนิ้ว",
@@ -11457,7 +11439,7 @@
   "phrase": "ลูกธนูเก้าดอก",
   "phrase_en": "nine arrows"
  },
- "ลูกน้อง::henchman / underling": {
+ "ลูกน้อง::henchman": {
   "clf": "คน",
   "english": "henchmen",
   "phrase": "ลูกน้องเจ็ดคน",
@@ -12933,7 +12915,7 @@
   "phrase": "สามเหลี่ยมหกรูป",
   "phrase_en": "six triangles"
  },
- "สาย::late (morning) / line, cable": {
+ "สาย::line, cable": {
   "clf": "เส้น",
   "english": "cables, lines",
   "phrase": "สายแปดเส้น",
@@ -13355,17 +13337,11 @@
   "phrase": "สไลด์สิบแผ่น",
   "phrase_en": "ten slides"
  },
- "ส่วน::part / as for": {
+ "ส่วน::part / portion / as for": {
   "clf": "self",
   "english": "parts",
   "phrase": "สามส่วน",
   "phrase_en": "three parts"
- },
- "ส่วน::part / portion": {
-  "clf": "self",
-  "english": "parts",
-  "phrase": "แปดส่วน",
-  "phrase_en": "eight parts"
  },
  "ส่วนกลับ::reciprocal": {
   "clf": null,

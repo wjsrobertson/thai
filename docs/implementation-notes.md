@@ -14721,5 +14721,17 @@ The combined ones were mostly the Spoken topics', kept apart on 2026-10-13 so no
 - **Stories:** each line with one of the split cards was read and its card picked. Six stories used a word in two senses: a compound took one of them (คราวหน้า, เดือนหน้า, ก่อนหน้านี้), or
   a word changed (ยกข้าวของ, นัดคราวหน้า, สมัยเด็ก), three lines recorded again. Compounds and phrases' words were picked the same way.
 - **Saved progress:** each old key goes to its main meaning's card (`data/card-history.json`), so a new card ("thing, stuff", "next"…) starts unanswered.
-- **Left, to discuss:** สาย เย็น ช่าง จุด ใต้ นิ้ว ท้อง ตำแหน่ง ส่วน เลย ด้วย ผ่าน ถึง ตาม เป็น นั่ง จับ เอา เสมอ พิเศษ ลูกน้อง ละ. ลา's three (donkey, take leave, la) are different words.
+- ลา's three (donkey, take leave, la) are different words, and stay.
 - `gen_audio.py --prune` also deletes recordings unused since before a change: 114 of them were put back.
+
+### The 22 that partly overlapped (2026-12-28)
+
+"that split sounds fine - go ahead": a verb or helper word split by use is one card; different meanings that shared a word keep a card each, the shared part cut.
+
+- **One card:** ผ่าน "to pass / through / via", ถึง "to arrive / reach / until", ตาม "to follow / according to / along", ด้วย "too / also / with / please", เลย "at all / really / right away / so (then)"
+  (three cards; "past / beyond" stays), เป็น "to be (a…) / can (a skill)" ("alive" stays), นั่ง "to sit / ride (as a passenger)", จับ, เอา, ละ "already / now (casual)" ("per / each" stays), and ส่วน
+  "part / portion / as for". Each topic's note has its own use ("กินด้วยมือ = eat with your hands").
+- **Cut:** เย็น "evening (4–6 pm)" and "cool / cold (refreshing)"; นิ้ว "inch"; ท้อง "pregnant"; ตำแหน่ง "place (decimal)"; เสมอ "always"; พิเศษ "large (portion)"; ลูกน้อง "henchman"; จุด "full stop".
+- **New cards:** สาย "line, cable" (Apps & Charging), beside "late / late morning"; จุด "to light (a candle, a fire)" (Handling Things), beside "point / spot / dot"; ใต้ "south, southern" (the regions),
+  beside "under / beneath"; ช่าง "how (very) …!" (Old & Literary), beside "tradesman / technician / mechanic".
+- Stories, phrases, compounds, history and audio as for the 29. Some spellings still have several cards on purpose: a classifier beside its noun, slang, another word spelt the same.
