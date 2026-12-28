@@ -2323,7 +2323,8 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 }
 .swipe-act.go { background: var(--good); }
 .swipe-act.remove { background: var(--again); }
-.swipe-act.other { background: var(--control); color: var(--control-ink); }
+.swipe-act.other { background: color-mix(in srgb, var(--good) 28%, var(--panel)); color: var(--ink); } /* a quieter green, the pair's second (the user's call, 2026-12-28: grey, with no icon, looked messy) */
+:root[data-theme="eink"] .swipe-act.other { background: var(--panel); border-right: 2px solid var(--ink); } /* a line off the row */
 .swipe-acts.far .swipe-act:not(:first-child) { flex-grow: 0; }
 .swipe-act .page-icon { flex: none; width: 24px; height: 24px; }
 .swipe-label { flex: none; width: var(--open-w); padding: 0 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; text-align: center; } /* its width when open, so it's uncovered, not squeezed */

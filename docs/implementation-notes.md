@@ -14742,7 +14742,7 @@ The user's request: "in the list views (words, letters, etc.) I would like to be
 move button (red or green, say)"; then that Move could open the picker or go "directly to the last moved to list… Ideally we'd allow both options". As Mail's (`app/row-swipe.js`).
 
 - **Where:** Words' and Phrases' List, the Dictionary, the Alphabet's List view, Classifiers' List and Stories' Read. Touch only. Not letter tiles. Vocabulary's lists have their own (below).
-- **In a list of yours:** left, red **Remove**; right, a green block named for **the list last moved to**, and **Other…** (`openListChooser`, with ＋ New list). None moved to yet, or that's this list or
+- **In a list of yours:** left, red **Remove**; right, a green block named for **the list last moved to**, and **Other list** (`openListChooser`, with ＋ New list), a quieter green with a list icon (the user, the same day, on a grey "Other…" with no icon: "looks a bit messy"). None moved to yet, or that's this list or
   gone: one **Move…** block, which opens the chooser. One already taken out (faded, as its bookmark leaves it) has **Add** on the right, which puts it back.
 - **In a topic, a set or the Dictionary:** right, green **Add** to your list, as the bookmark; when it's in it, left **Remove** instead.
 - **Short or long:** short leaves the blocks open (88 each, 104 for one); long (half the row, and 40 past where it rests) does the main one on letting go. From that point the main one fills the space. A tap

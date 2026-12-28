@@ -1,5 +1,5 @@
 """A list row swiped (app/row-swipe.js, 2026-12-28), with touch: words in a list of yours (Remove and Undo, Move… with
-none moved to yet, then the last list and Other…, long swipes, a tap elsewhere, a scroll), a topic's Add and Remove, the
+none moved to yet, then the last list and Other list, long swipes, a tap elsewhere, a scroll), a topic's Add and Remove, the
 Dictionary, letters, classifiers and stories; Vocabulary's suggestions (Add, No) and its page's rows. Screenshots of the blocks. Needs the server on :8765.
   python3 tools/probes/row_swipe.py [390x664] [theme] [textSize] [own|rest|vocab]     (the parts can run at once: a port and profile each)"""
 import os, sys
@@ -44,13 +44,13 @@ exec(head + r'''
       ok('chosen: moved', [st()['Food'], st()['Travel plans for next year']], [K[:2] + K[3:5], [k]]); print('    ', ev(TOAST))
       ok('its row faded', ev(f"document.querySelector('{row(k)}').classList.contains('row-removed')"), True)
       k = K[0]
-      swipe(row(k), 190, shotas='move-two'); ok('two blocks', ev(LAB), ['Travel plans for next year', 'Other…']); shot(ws, f'{O}/rs-{tag}-move-rest.png')
+      swipe(row(k), 190, shotas='move-two'); ok('two blocks', ev(LAB), ['Travel plans for next year', 'Other list']); shot(ws, f'{O}/rs-{tag}-move-rest.png')
       l, t, w, h = rect(row(k)); bl = rect('.swipe-act'); ok('full height', abs(bl[3] - h) <= 1.5, True)
       tap(row(K[1]) + ' .col-thai'); ok('a tap elsewhere only closes it', ev("[document.querySelectorAll('.swipe-act').length, document.getElementById('word-modal').hidden]"), [0, True])
       swipe(row(k), 190); swipe(row(K[1]), 190); ok('one open at a time', ev("document.querySelectorAll('.swipe-acts').length"), 1)
       swipe(row(K[1]), -150); ok('swiped back closes', ev("document.querySelectorAll('.swipe-acts').length"), 0)
       js(ws, "document.body.style.minHeight = '3000px'"); swipe(row(k), 190); js(ws, 'scrollBy(0, 40)'); time.sleep(.5); ok('a scroll closes', ev("document.querySelectorAll('.swipe-acts').length"), 0)
-      swipe(row(k), 190); tap('.swipe-act.other'); ok('Other… opens the chooser', ev("!document.getElementById('move-modal').hidden"), True); js(ws, "document.querySelector('#move-modal [data-close]').click()"); time.sleep(.4)
+      swipe(row(k), 190); tap('.swipe-act.other'); ok('Other list opens the chooser', ev("!document.getElementById('move-modal').hidden"), True); js(ws, "document.querySelector('#move-modal [data-close]').click()"); time.sleep(.4)
       swipe(row(k), 290, shotas='move-far'); ok('long: straight to the last', st()['Travel plans for next year'], [K[2], k])
       ok('with Change', ev("document.querySelector('#toast .toast-action').textContent"), 'Change')
       was = st()['Food']; k = K[3]

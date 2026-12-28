@@ -16,7 +16,7 @@ import { renderVocab, takeOffVocab } from './vocab.js';
 // The user's request: "in the list views (words, letters, etc.) I would like to be able to swipe left or right on the
 // item and have an option appear full height of the item, coloured… a remove or move button (red or green, say)". As
 // Mail's: the row follows the finger and a flat block comes out beside it.
-//   - One of your own lists: left, Remove (red); right, the list last moved to by name (green) and Other… (the list
+//   - One of your own lists: left, Remove (red); right, the list last moved to by name (green) and Other list (the list
 //     chooser), or Move… alone with none yet. Taken out already (faded): right puts it back.
 //   - A topic, a set of letters, the Dictionary: right, Add to your list; or left, Remove, when it's in it.
 //   - Vocabulary's Phrases, Compound words and Stories from your words, which are suggestions: right, Add; left, No,
@@ -93,7 +93,7 @@ function rowActions(item) {
   const choose = () => openListChooser({ title: `Move ${what} to`, kind, current: null, exclude: own.id, pick: (id) => putInList([key], what, own.id, id, kind) });
   return {
     left: [remove],
-    right: last ? [{ label: last.name, icon: ICON_MOVE, tone: 'go', say: `Move to '${last.name}'`, run: () => putInList([key], what, own.id, last.id, kind) }, { label: 'Other…', tone: 'other', say: 'Move to another list', run: choose }]
+    right: last ? [{ label: last.name, icon: ICON_MOVE, tone: 'go', say: `Move to '${last.name}'`, run: () => putInList([key], what, own.id, last.id, kind) }, { label: 'Other list', icon: PAGE_ICONS.topics, tone: 'other', say: 'Move to another list', run: choose }]
       : [{ label: 'Move…', icon: ICON_MOVE, tone: 'go', say: 'Move to another list', run: choose }],
   };
 }
