@@ -1,6 +1,6 @@
 {
-  "version": "1.0.866",
-  "date": "2026-12-29T09:01:04Z",
+  "version": "1.0.867",
+  "date": "2026-12-29T14:47:45Z",
   "files": {
     "": "bb3ddc15781e0d1c",
     "index.html": "bb3ddc15781e0d1c",
@@ -8,7 +8,7 @@
     "backup.js": "0979c6d175ef3025",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "b46d20ca5c737775",
+    "version.js": "514e142d13e094af",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
@@ -70,7 +70,7 @@
     "app/vocab-lists.js": "1d775e7cc3352449",
     "app/vocab-stories.js": "2657558894c14d36",
     "app/vocab.js": "b3514750cedeb892",
-    "app/word-dialog.js": "f85ab74847c318cd",
+    "app/word-dialog.js": "7557d6c1222ceea4",
     "app/wordlist.js": "fd71901dbfaa09e3",
     "app/write.js": "b18a24681501b84d",
     "data/decks.json": "aa1173baf32be80a",

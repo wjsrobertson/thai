@@ -285,10 +285,10 @@ export function showWordPop(anchor, card) {
   popEnter(() => showWordPop(anchor, card), { home: !!symbol });
   const clf = clfData && clfSection(card);
   const made = madeOfSection(card);
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, made, tones?.el, context, topics, symbolWords].filter(Boolean));
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, context, topics, symbolWords].filter(Boolean));
   if (!compoundParts && !made && !card.alpha && !card.time) loadCompounds().then(() => { // as the classifiers, below
     const sec = big.isConnected && madeOfSection(card);
-    if (sec) (els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
+    if (sec) (tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
   });
   if (!clfData && !card.alpha && !card.time) loadClf().then(() => { // fetched the first time a word opens
     const sec = clfData && wordModalShows(card) && clfSection(card);
@@ -303,7 +303,7 @@ export function showWordPop(anchor, card) {
 
 // A compound's words, as a phrase's dialog lists its own (2026-12-29, the user's request): its parts by
 // data/compounds.json, เสือ and ดาว for เสือดาว; or those its card lists (ไม่ดี, in a topic of words). A part that's
-// a compound itself has its own, in its dialog.
+// a compound itself has its own, in its dialog. Under the tones and their table (2026-12-29, the user's call; it was over them).
 function madeOfSection(card) {
   if (card.alpha || card.time) return null;
   const parts = compoundParts?.[cardKey(card)]?.map((k) => state.cardIndex.get(k)?.card);
