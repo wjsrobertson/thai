@@ -1,6 +1,6 @@
 """A list row swiped (app/row-swipe.js, 2026-12-28), with touch: words in a list of yours (Remove and Undo, Move… with
 none moved to yet, then the last list and Other list, long swipes, a tap elsewhere, a scroll), a topic's Add and Remove, the
-Dictionary, letters, classifiers and stories; Vocabulary's suggestions (Add, No) and its page's rows. Screenshots of the blocks. Needs the server on :8765.
+Dictionary, letters, classifiers and stories; Vocabulary's suggestions (the list by name, Other list, Don't suggest) and its page's rows. Screenshots of the blocks. Needs the server on :8765.
   python3 tools/probes/row_swipe.py [390x664] [theme] [textSize] [own|rest|vocab]     (the parts can run at once: a port and profile each)"""
 import os, sys
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_head.py')).read()
@@ -72,12 +72,20 @@ exec(head + r'''
       for panel, body, item, choices, name, tagn, done in [('vocab-phrase-panel', '#vocab-phrase-rows', 'tr[data-key]', 'phraseChoices', 'My phrases', 'phrase', 'vocab-phrase'), ('vocab-compound-panel', '#vocab-phrase-rows', 'tr[data-key]', 'wordChoices', 'Food', 'compound', 'vocab-phrase'), ('vocab-story-panel', '#vocab-story-rows', '.vs-entry', 'storyChoices', 'My stories', 'story', 'vocab-story')]:
         leave(panel); sel = f'{body} {item}'; k = first(sel); before = words(name)
         ok(f'{tagn}: a row', bool(k), True)
-        swipe(sel, 100, shotas=tagn + '-add'); ok(f'{tagn}: Add', ev(LAB), ['Add'])
+        swipe(sel, 190, shotas=tagn + '-add'); ok(f'{tagn}: the list, Other list', ev(LAB), [name, 'Other list']); shot(ws, f'{O}/rs-{tag}-{tagn}-add-rest.png')
         l, t, w, h = rect(sel); b = rect('.swipe-act'); ok(f'{tagn}: full height', abs(b[3] - h) <= 2.5, True)
         ok(f'{tagn}: no sideways scroll', ev('document.documentElement.scrollWidth - innerWidth'), 0)
         tap('.swipe-act'); print('    ', ev(TOAST)); ok(f'{tagn}: in the list', [words(name), ch(choices).get(k), first(sel) != k], [before + [k], 1, True])
         undo(); ok(f'{tagn}: Undo', [words(name), ch(choices).get(k), first(sel)], [before, None, k])
-        swipe(sel, -100, shotas=tagn + '-no'); ok(f'{tagn}: No', ev(LAB), ['No']); tap('.swipe-act'); print('    ', ev(TOAST)); ok(f'{tagn}: gone, not added', [words(name), ch(choices).get(k), first(sel) != k], [before, 0, True])
+        swipe(sel, 190); tap('.swipe-act.other'); ok(f'{tagn}: the chooser', ev("!document.getElementById('move-modal').hidden"), True); js(ws, "document.querySelector('#move-modal [data-close]').click()"); time.sleep(.4)
+        ok(f'{tagn}: closed, nothing changed', [words(name), ch(choices).get(k), first(sel)], [before, None, k])
+        two = 'Other ' + tagn; mk = {'phrase': "L.createList(N0, { target: false, kind: 'phrases' })", 'compound': 'L.createList(N0, { target: false })', 'story': 'T.STORY_LISTS.create(N0, { target: false })'}[tagn]
+        mod(f'const N0 = {json.dumps(two)}; {mk}')
+        swipe(sel, 190); tap('.swipe-act.other'); js(ws, f"[...document.querySelectorAll('.move-row')].find(b => b.textContent.includes({json.dumps(two)})).click()"); time.sleep(.5); print('    ', ev(TOAST))
+        ok(f'{tagn}: in the other list', [words(two), words(name), ch(choices).get(k), first(sel) != k], [[k], before, 1, True])
+        swipe(sel, 190); ok(f'{tagn}: which is the first now', ev(LAB), [two, 'Other list']); js(ws, 'scrollBy(0, 40)'); time.sleep(.5); js(ws, "document.querySelector('#toast .toast-msg') || 0")
+        undo(); swipe(sel, 190); ok(f'{tagn}: Undo, and adds go where they did', [words(two), ch(choices).get(k), first(sel), ev(LAB)], [[], None, k, [name, 'Other list']]); swipe(sel, -150)
+        swipe(sel, -100, shotas=tagn + '-no'); ok(f'{tagn}: No', ev(LAB), ["Don't suggest"]); tap('.swipe-act'); print('    ', ev(TOAST)); ok(f'{tagn}: gone, not added', [words(name), ch(choices).get(k), first(sel) != k], [before, 0, True])
         undo(); ok(f'{tagn}: Undo of No', [ch(choices).get(k), first(sel)], [None, k])
         swipe(sel, -290); ok(f'{tagn}: long left', ch(choices).get(k), 0)
         k2 = first(sel); swipe(sel, 290); ok(f'{tagn}: long right', [k2 in words(name), ch(choices).get(k2)], [True, 1])

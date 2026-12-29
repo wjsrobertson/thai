@@ -14830,3 +14830,15 @@ Alphabet's own Cards (`abc:`): one answered in the old Thai Script topics, or a 
 - **Out of:** Fading words and phrases, Slipping words (and a set of either saved before), Vocabulary's index, a run through Thai Numerals (its two words stay), and the words known, on Home and Vocabulary. The
   dialog of one has no "I know this word". A vowel solid on Cards no longer counts as the word spelt the same (อา).
 - **Still there:** the Alphabet's and Numbers' own cards, quizzes and progress. No answer is deleted.
+
+## Vocabulary's Add swipe names its list, with Other list beside it (2026-12-29)
+
+The user asked which word list Add put a compound word in, then "why not have the same group and choose group swipe option as swiping right on a word list".
+
+- **Right**, on Phrases, Compound words and Stories from your words: a green block named for the list adds go to (My words, My phrases or My stories if there's none yet), and **Other list**, the chooser with ＋ New list. A long
+  swipe goes straight to the first.
+- **Left** says **Don't suggest**, with "… won't be suggested again" after it (the user: "'no' is very ambiguous and doesn't describe the action. hide or ignore are closer, but not ideal"). It does what No did.
+- **A list chosen with Other list** is where adds go from then on, the bookmark's too, as Select into list's Change (`setTarget`), so it's the block's name next time. **Undo** puts that back as well, and
+  leaves the word in the other list if it was there already.
+- A topic's, the Dictionary's and the Alphabet's Add are one block still.
+- Checked headless: `row_swipe.py … vocab`.

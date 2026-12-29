@@ -19,8 +19,8 @@ import { renderVocab, takeOffVocab } from './vocab.js';
 //   - One of your own lists: left, Remove (red); right, the list last moved to by name (green) and Other list (the list
 //     chooser), or Move… alone with none yet. Taken out already (faded): right puts it back.
 //   - A topic, a set of letters, the Dictionary: right, Add to your list; or left, Remove, when it's in it.
-//   - Vocabulary's Phrases, Compound words and Stories from your words, which are suggestions: right, Add; left, No,
-//     as Select into list's two answers (sortOne). Its page's topics and lists: left, Remove.
+//   - Vocabulary's Phrases, Compound words and Stories from your words, which are suggestions: right, the list an Add goes to
+//     by name, and Other list (the user, 2026-12-29: as a word list's Move); left, Don't suggest ("No" till then: "very ambiguous"). Select into list's two answers (sortOne). Its page's topics and lists: left, Remove.
 // A short swipe leaves the blocks open to tap; a long one (past half the row) does the main one on letting go, which
 // fills the space from then on, so it's seen first. A tap elsewhere, a scroll or a swipe back closes it. A shortcut
 // only: the bookmark and the list's buttons do all of it (style guide §2), so the blocks aren't tab stops.
@@ -73,10 +73,16 @@ function rowActions(item) {
     const has = item.target?.[item.kind.key].includes(item.key);
     const choice = loadStore()[SORT_CHOICES[item.of]]?.[item.key];
     // One already sorted (Show … already sorted) can still change its answer.
-    const no = { label: has ? 'Remove' : 'No', icon: has ? ICON_REMOVE : ICON_NO, tone: 'remove', say: has ? '' : `Don't add ${item.what}`, leaves: !has, run: () => sortOne(item, false) };
+    const no = { label: has ? 'Remove' : 'Don\'t suggest', icon: has ? ICON_REMOVE : ICON_NO, tone: 'remove', say: has ? '' : `Don't suggest ${item.what} again`, leaves: !has, run: () => sortOne(item, false) };
+    const { kind, what, target } = item;
+    const name = target?.name || DEFAULT_LIST[item.of] || 'My stories';
+    const other = () => openListChooser({ title: `Add ${what} to`, kind, current: null, exclude: target?.id, pick: (id) => sortOne(item, true, id) });
     return {
       left: has || choice === undefined ? [no] : null,
-      right: has ? null : [{ label: 'Add', icon: PAGE_ICONS.mylist, tone: 'go', leaves: true, run: () => sortOne(item, true) }],
+      right: has ? null : [
+        { label: name, icon: PAGE_ICONS.mylist, tone: 'go', say: `Add to '${name}'`, leaves: true, run: () => sortOne(item, true) },
+        { label: 'Other list', icon: PAGE_ICONS.topics, tone: 'other', say: 'Add to another list', run: other },
+      ],
     };
   }
   const { kind, key, what, listId, target } = item;
@@ -112,8 +118,9 @@ const putBack = (kind, id, key, at = -1) => kind.change(id, (l) => {
 });
 
 // A suggestion answered, as Select into list does (answerPhraseSort): the answer kept, so it isn't suggested again, and
-// an Add put in your list, made if there's none. Undo takes back both.
-function sortOne({ of, kind, key, what, target }, yes) {
+// an Add put in your list, made if there's none. `into`: another list instead, where adds go from then on, as Select into
+// list's Change. Undo takes back all of it.
+function sortOne({ of, kind, key, what, target }, yes, into = null) {
   const choose = (v) => {
     const store = loadStore();
     const choices = (store[SORT_CHOICES[of]] ||= {});
@@ -125,13 +132,18 @@ function sortOne({ of, kind, key, what, target }, yes) {
   };
   const was = choose(yes ? 1 : 0);
   const redraw = () => { if (state.view === 'vocab') renderVocab(); };
-  let message = `Not added: ${what}`;
+  let message = `${what} won't be suggested again`;
   let back = () => {};
   if (yes) {
-    const list = target || kind.create(DEFAULT_LIST[of] || 'My stories');
+    const list = kind.lists().find((l) => l.id === into) || target || kind.create(DEFAULT_LIST[of] || 'My stories');
+    const had = list[kind.key].includes(key); // in the other list already: Undo leaves it there
+    if (into) kind.setTarget(list.id);
     putBack(kind, list.id, key);
     message = `✓ Added ${what} to '${list.name}'`;
-    back = () => kind.change(list.id, (l) => { l[kind.key] = l[kind.key].filter((k) => k !== key); });
+    back = () => {
+      if (into && target) kind.setTarget(target.id);
+      if (!had) kind.change(list.id, (l) => { l[kind.key] = l[kind.key].filter((k) => k !== key); });
+    };
   } else if (target?.[kind.key].includes(key)) { // sorted already, and in your list: out of it
     const at = target[kind.key].indexOf(key);
     kind.change(target.id, (l) => { l[kind.key] = l[kind.key].filter((k) => k !== key); });
