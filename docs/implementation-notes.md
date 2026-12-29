@@ -14863,5 +14863,6 @@ The user: parts with no card of their own "should all be given cards", if sensib
 - **"(short form)"** is a word usually said with its class word: เพนกวิน for นกเพนกวิน, ศุกร์ for วันศุกร์.
 - **227 more compounds**, 4,063 in all; 23 new spellings-alike turned down (มั่นคง, หวั่นไหว: the card's sense isn't the one in it).
 - **Most used** has 137 of them. 20 are left out as their counts are names' (`NOT_THE_WORD`: เจ from James, ซุง from Hee-sung).
+- **Classifiers** for 56 of the 61 countable ones. Where two are said, the commoner or the one its long word has (the user's request): ก๊อก and กังหัน ตัว, สังข์ อัน, ยันต์ แผ่น.
 - **In no story yet.**
 - **Left:** pieces only used inside words (ยนต์, วิทยา, ภาย), to be explained in Word by word without a card, if wanted.

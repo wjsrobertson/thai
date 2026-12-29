@@ -690,8 +690,10 @@
   "phrase_en": "eight skulls"
  },
  "กังหัน::windmill, turbine; pinwheel": {
-  "clf": null,
-  "why": "ตัว or อัน, by its size"
+  "clf": "ตัว",
+  "english": "windmills",
+  "phrase": "กังหันสามตัว",
+  "phrase_en": "three windmills"
  },
  "กังหันลม::wind turbine, windmill": {
   "clf": "ต้น",
@@ -1098,8 +1100,10 @@
   "phrase_en": "four crews, gangs"
  },
  "ก๊อก::tap (short form)": {
-  "clf": null,
-  "why": "หัว and อัน both said; the long word ก๊อกน้ำ has its own"
+  "clf": "ตัว",
+  "english": "taps",
+  "phrase": "ก๊อกสองตัว",
+  "phrase_en": "two taps"
  },
  "ก๊อกน้ำ::tap": {
   "clf": "ตัว",
@@ -10090,8 +10094,10 @@
   "phrase_en": "three summits"
  },
  "ยันต์::yantra (sacred design, for protection)": {
-  "clf": null,
-  "why": "ผืน on cloth, แผ่น on metal"
+  "clf": "แผ่น",
+  "english": "yantras",
+  "phrase": "ยันต์สามแผ่น",
+  "phrase_en": "three yantras"
  },
  "ยางรถ::tyre": {
   "clf": "เส้น",
@@ -12922,8 +12928,10 @@
   "phrase_en": "two teaks"
  },
  "สังข์::conch shell": {
-  "clf": null,
-  "why": "ตัว the animal, ใบ the shell"
+  "clf": "อัน",
+  "english": "conch shells",
+  "phrase": "สังข์สองอัน",
+  "phrase_en": "two conch shells"
  },
  "สังคม::society": {
   "clf": "self",
