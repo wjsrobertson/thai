@@ -14878,8 +14878,12 @@ the summary line and longer text, but in the app we will only have the summary l
   and where it's from. `tools/etymology.py` makes `data/etymology.json` from it, summaries only, and its docstring has the rules.
 - **By card, not spelling:** ผม "I" and "hair", บน "on" and "to make a vow", มัน "it" and "oily" are told apart.
 - **Shown:** sure and likely ones. Not the partial ones (a relative in Lao, no origin), nor those with nothing found.
-- **The first 1,000** most-used words not made of others, and the trial's 100: 1,085 spellings, 1,340 cards. 993 cards show a line
-  (855 sure, 138 likely); 219 partial and 128 unknown don't.
+- **All of them** (the first 1,000 most used, then the other 4,207 the same day): every word not already split into its parts. 5,736
+  cards, of which 4,132 show a line (3,278 sure, 854 likely); 703 partial and 901 unknown don't.
+- **How the rest were done:** six agents, a share each, from one brief (Wiktionary's text for each word, nothing from memory), with every
+  line shown in the app read over before merging, and each unknown whose entry has an etymology looked at again for a missed sense.
+- **Our own reading, no source** (`own` in the research): plain English loans Wiktionary lacks, sounds and exclamations, and a few regional
+  or playful forms of a standard word. Words and phrases plainly made of others are split by us too, their parts documented.
 - **Source:** Wiktionary's Thai entries by kaikki.org (CC BY-SA 4.0), credited in Settings, the README and docs/licensing.md. It has an
   etymology for 87% of the 1,000 most used and 66% of all 5,293. Not cross-checked against the Royal Institute's dictionary. Web searches
   for the gaps found next to nothing (one lead in seven, a blog's), so gaps are left as unknown.

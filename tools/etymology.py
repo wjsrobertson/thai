@@ -21,6 +21,8 @@ up from memory sounds as good as a real one, and nobody would notice.
     python3 -u tools/etymology.py --write         # follow keys that changed (data/card-history.json), and rebuild the app's file
     python3 -u tools/etymology.py todo [N]        # the next N spellings with no entry (100), most used first, and what Wiktionary says
     python3 -u tools/etymology.py add FILE        # entries, one a line, and rebuild
+    python3 -u tools/etymology.py try FILE        # the same, saving nothing
+    python3 -u tools/etymology.py look WORD…      # what Wiktionary says of any words, a compound's parts say
 
 A line for `add` is word|code|summary|note, the note optional. word@2 is its second card in `todo`'s order, word alone
 all of them. The code is s, l, p or u (sure, likely, partial, unknown), then P (parts), M (own) or W (web) if it isn't
@@ -119,7 +121,7 @@ def summary(code, text):
     return text if re.search(r'[.?!]"?$', text) else text + '.'
 
 
-def add(decks, path):
+def add(decks, path, dry=False):
     spec, have, bad = load(), words(decks), []
     new = {}
     for n, line in enumerate(Path(path).read_text().splitlines(), 1):
@@ -143,7 +145,8 @@ def add(decks, path):
         print('Nothing added:', *bad, sep='\n  ')
         return 1
     spec.update(new)
-    save(spec)
+    if not dry:
+        save(spec)
     print(f'{len(new)} cards; now {len(spec)}:', dict(Counter(e['sure'] for e in spec.values())))
     # A spelling with some of its cards left out.
     left = [k for t in {k.split('::')[0] for k in new} for k in have[t] if k not in spec]
@@ -169,30 +172,33 @@ def said(text):
     return re.sub(r'\s+', ' ', ' '.join(p[:75] if re.match(r'In \w+ ?\w* Tai, c|Cognate|In other', p) else p for p in parts))[:420]
 
 
-def todo(decks, count):
+def show(words_, have):
     entries = defaultdict(list)
     for line in WIKTIONARY.open():
         e = json.loads(line)
         entries[e['word']].append(e)
-    left, have = undecided(decks), words(decks)
-    for t in left[:count]:
-        print(f'# {t} | ' + ' | '.join(k.split('::', 1)[1] for k in have[t]))
+    for t in words_:
+        print(f'# {t} | ' + ' | '.join(k.split('::', 1)[1] for k in have.get(t, [])))
         seen = {}
         for e in entries.get(t, []):
             means = ';'.join((s.get('glosses') or ['-'])[-1][:32] for s in e['senses'][:2])
             seen.setdefault(said(e.get('etymology_text', '')), []).append(f"{e['pos'][:4]} {means}")
         for text, senses in seen.items():
             print('  ', ' / '.join(senses[:2]), '||', text or '-')
-    print(f'{len(left)} left')
 
 
 def main(args):
     decks = card_history.decks_now()
     if args[:1] == ['todo']:
-        todo(decks, int(args[1]) if len(args) > 1 else 100)
+        left = undecided(decks)
+        show(left[:int(args[1]) if len(args) > 1 else 100], words(decks))
+        print(f'{len(left)} left')
         return 0
-    if args[:1] == ['add']:
-        return add(decks, args[1])
+    if args[:1] == ['look']:
+        show(args[1:], words(decks))
+        return 0
+    if args[:1] in (['add'], ['try']):
+        return add(decks, args[1], dry=args[0] == 'try')
     if '--write' in args:
         follow(decks)
     found = problems(decks)
