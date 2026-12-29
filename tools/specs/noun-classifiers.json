@@ -161,6 +161,12 @@
   "phrase": "กระดูกแปดชิ้น",
   "phrase_en": "eight bones"
  },
+ "กระติก::flask, cool box": {
+  "clf": "ใบ",
+  "english": "flasks",
+  "phrase": "กระติกห้าใบ",
+  "phrase_en": "five flasks"
+ },
  "กระติกน้ำร้อน::electric hot-water flask": {
   "clf": "ใบ",
   "english": "electric hot-water flasks",
@@ -236,6 +242,12 @@
   "english": "cacti",
   "phrase": "กระบองเพชรห้าต้น",
   "phrase_en": "five cacti"
+ },
+ "กระบะ::pickup (short form); tray": {
+  "clf": "คัน",
+  "english": "pickups",
+  "phrase": "กระบะสองคัน",
+  "phrase_en": "two pickups"
  },
  "กระบี่::sabre": {
   "clf": "เล่ม",
@@ -553,6 +565,12 @@
   "phrase": "กล้องโทรทรรศน์สี่ตัว",
   "phrase_en": "four telescopes"
  },
+ "กล้า::seedling": {
+  "clf": "ต้น",
+  "english": "seedlings",
+  "phrase": "กล้าสามต้น",
+  "phrase_en": "three seedlings"
+ },
  "กล้ามเนื้อ::muscle": {
   "clf": "มัด",
   "english": "muscles",
@@ -670,6 +688,10 @@
   "english": "skulls",
   "phrase": "กะโหลกแปดใบ",
   "phrase_en": "eight skulls"
+ },
+ "กังหัน::windmill, turbine; pinwheel": {
+  "clf": null,
+  "why": "ตัว or อัน, by its size"
  },
  "กังหันลม::wind turbine, windmill": {
   "clf": "ต้น",
@@ -1075,6 +1097,10 @@
   "phrase": "สี่ก๊วน",
   "phrase_en": "four crews, gangs"
  },
+ "ก๊อก::tap (short form)": {
+  "clf": null,
+  "why": "หัว and อัน both said; the long word ก๊อกน้ำ has its own"
+ },
  "ก๊อกน้ำ::tap": {
   "clf": "ตัว",
   "english": "taps",
@@ -1442,6 +1468,10 @@
   "english": "rumours",
   "phrase": "ข่าวลือสามเรื่อง",
   "phrase_en": "three rumours"
+ },
+ "ข้อ::joint (wrist, ankle) / point (in a list)": {
+  "clf": null,
+  "why": "counted by itself only for points"
  },
  "ข้อกล่าวหา::accusation / charge": {
   "clf": "ข้อ",
@@ -1979,6 +2009,12 @@
   "phrase": "คลัตช์ห้าอัน",
   "phrase_en": "five clutches"
  },
+ "คลับ::club": {
+  "clf": "แห่ง",
+  "english": "clubs",
+  "phrase": "คลับสี่แห่ง",
+  "phrase_en": "four clubs"
+ },
  "คลาริเน็ต::clarinet": {
   "clf": "ตัว",
   "english": "clarinets",
@@ -2304,6 +2340,12 @@
   "english": "class periods",
   "phrase": "สิบคาบ",
   "phrase_en": "ten class periods"
+ },
+ "คายัค::kayak (short form)": {
+  "clf": "ลำ",
+  "english": "kayaks",
+  "phrase": "คายัคสี่ลำ",
+  "phrase_en": "four kayaks"
  },
  "คาร์บูเรเตอร์::carburettor": {
   "clf": "ตัว",
@@ -3107,6 +3149,12 @@
   "phrase": "จันทร์เต็มดวงสองครั้ง",
   "phrase_en": "two full moons"
  },
+ "จากัวร์::jaguar (short form)": {
+  "clf": "ตัว",
+  "english": "jaguars",
+  "phrase": "จากัวร์สามตัว",
+  "phrase_en": "three jaguars"
+ },
  "จารย์::teacher, lecturer": {
   "clf": "คน",
   "english": "teachers",
@@ -3409,6 +3457,12 @@
   "phrase": "สามชนิด",
   "phrase_en": "three kinds, species"
  },
+ "ชบา::hibiscus (short form)": {
+  "clf": "ดอก",
+  "english": "hibiscuses",
+  "phrase": "ชบาห้าดอก",
+  "phrase_en": "five hibiscuses"
+ },
  "ชมพู่::guava": {
   "clf": "ลูก",
   "english": "guavas",
@@ -3627,6 +3681,12 @@
   "phrase": "ชีสี่คน",
   "phrase_en": "four nuns"
  },
+ "ชีตาห์::cheetah (short form)": {
+  "clf": "ตัว",
+  "english": "cheetahs",
+  "phrase": "ชีตาห์สองตัว",
+  "phrase_en": "two cheetahs"
+ },
  "ชีพจร::pulse": {
   "clf": null,
   "why": "measured in beats, not counted"
@@ -3716,6 +3776,12 @@
  "ชูสามนิ้ว::three-finger salute": {
   "clf": null,
   "why": "a gesture"
+ },
+ "ชู้::illicit lover (when one is married)": {
+  "clf": "คน",
+  "english": "lovers",
+  "phrase": "ชู้สองคน",
+  "phrase_en": "two lovers"
  },
  "ช็อต::shot (in sport, film); to give an electric shock": {
   "clf": "self",
@@ -4021,6 +4087,12 @@
   "phrase": "ซึงหกตัว",
   "phrase_en": "six Northern lutes"
  },
+ "ซุง::log, timber (whole trunks)": {
+  "clf": "ท่อน",
+  "english": "logs",
+  "phrase": "ซุงห้าท่อน",
+  "phrase_en": "five logs"
+ },
  "ซ้อมใหญ่::dress rehearsal": {
   "clf": null,
   "why": "verb-like; counted with ครั้ง"
@@ -4260,6 +4332,12 @@
   "english": "satellites",
   "phrase": "ดาวเทียมเก้าดวง",
   "phrase_en": "nine satellites"
+ },
+ "ดาวเรือง::marigold (short form)": {
+  "clf": "ดอก",
+  "english": "marigolds",
+  "phrase": "ดาวเรืองสองดอก",
+  "phrase_en": "two marigolds"
  },
  "ดินถล่ม::landslide": {
   "clf": "ครั้ง",
@@ -4977,6 +5055,12 @@
   "phrase": "ตุ๊กตาสิบตัว",
   "phrase_en": "ten dolls"
  },
+ "ตุ๊กตุ๊ก::tuk-tuk (short form)": {
+  "clf": "คัน",
+  "english": "tuk-tuks",
+  "phrase": "ตุ๊กตุ๊กห้าคัน",
+  "phrase_en": "five tuk-tuks"
+ },
  "ตุ๊กแก::tokay gecko": {
   "clf": "ตัว",
   "english": "tokay geckos",
@@ -5048,6 +5132,12 @@
   "english": "chest freezers",
   "phrase": "ตู้แช่แข็งสี่ตู้",
   "phrase_en": "four chest freezers"
+ },
+ "ต่อ::wasp, hornet (short form)": {
+  "clf": "ตัว",
+  "english": "wasps",
+  "phrase": "ต่อห้าตัว",
+  "phrase_en": "five wasps"
  },
  "ต่อม::gland": {
   "clf": "self",
@@ -5318,6 +5408,10 @@
   "english": "spheres",
   "phrase": "ทรงกลมสองลูก",
   "phrase_en": "two spheres"
+ },
+ "ทรวง::chest, bosom (literary)": {
+  "clf": null,
+  "why": "literary"
  },
  "ทรอมโบน::trombone": {
   "clf": "ตัว",
@@ -5622,6 +5716,12 @@
   "english": "options",
   "phrase": "ทางเลือกสองทาง",
   "phrase_en": "two options"
+ },
+ "ทานตะวัน::sunflower (short form)": {
+  "clf": "ดอก",
+  "english": "sunflowers",
+  "phrase": "ทานตะวันสี่ดอก",
+  "phrase_en": "four sunflowers"
  },
  "ทายาท::heir": {
   "clf": "คน",
@@ -6985,6 +7085,12 @@
   "phrase": "บัวรดน้ำสามใบ",
   "phrase_en": "three watering cans"
  },
+ "บัส::bus (short form)": {
+  "clf": "คัน",
+  "english": "buses",
+  "phrase": "บัสสามคัน",
+  "phrase_en": "three buses"
+ },
  "บั้งกู๋::little stool": {
   "clf": "ตัว",
   "english": "little stools",
@@ -7068,6 +7174,12 @@
  "บุปผา::flower (poetic)": {
   "clf": null,
   "why": "poetic; not counted"
+ },
+ "บุพบท::preposition (short form)": {
+  "clf": "คำ",
+  "english": "prepositions",
+  "phrase": "บุพบทสี่คำ",
+  "phrase_en": "four prepositions"
  },
  "บุรุษ::man (formal)": {
   "clf": "คน",
@@ -7427,6 +7539,12 @@
   "phrase": "ปลวกสิบตัว",
   "phrase_en": "ten termites"
  },
+ "ปลอก::case, cover, sleeve": {
+  "clf": "อัน",
+  "english": "covers",
+  "phrase": "ปลอกสี่อัน",
+  "phrase_en": "four covers"
+ },
  "ปลอกคอ::collar": {
   "clf": "เส้น",
   "english": "collars",
@@ -7556,6 +7674,12 @@
   "english": "leeches",
   "phrase": "ปลิงสองตัว",
   "phrase_en": "two leeches"
+ },
+ "ปล่อง::chimney, shaft": {
+  "clf": "self",
+  "english": "chimneys",
+  "phrase": "ห้าปล่อง",
+  "phrase_en": "five chimneys"
  },
  "ปล่องควัน::chimney, smokestack": {
   "clf": null,
@@ -8815,6 +8939,12 @@
   "phrase": "พลทหารห้านาย",
   "phrase_en": "five privates"
  },
+ "พลอง::staff, long stick (short form)": {
+  "clf": "อัน",
+  "english": "staffs",
+  "phrase": "พลองสามอัน",
+  "phrase_en": "three staffs"
+ },
  "พลอย::gemstone; to go along with": {
   "clf": "เม็ด",
   "english": "gemstones",
@@ -9049,6 +9179,12 @@
   "phrase": "พาสปอร์ตสามเล่ม",
   "phrase_en": "three passports"
  },
+ "พาหนะ::vehicle, means of transport (formal)": {
+  "clf": "คัน",
+  "english": "vehicles",
+  "phrase": "พาหนะสามคัน",
+  "phrase_en": "three vehicles"
+ },
  "พิกัด::coordinate": {
   "clf": "จุด",
   "english": "coordinates",
@@ -9186,6 +9322,12 @@
   "english": "basins",
   "phrase": "พุ่นสามใบ",
   "phrase_en": "three basins"
+ },
+ "พูม่า::puma (short form)": {
+  "clf": "ตัว",
+  "english": "pumas",
+  "phrase": "พูม่าสี่ตัว",
+  "phrase_en": "four pumas"
  },
  "พ่อ::father / dad": {
   "clf": "คน",
@@ -9609,6 +9751,12 @@
   "phrase": "มอเตอร์ไซค์ไฟฟ้าเก้าคัน",
   "phrase_en": "nine electric motorbikes"
  },
+ "มะกรูด::kaffir lime": {
+  "clf": "ลูก",
+  "english": "kaffir limes",
+  "phrase": "มะกรูดห้าลูก",
+  "phrase_en": "five kaffir limes"
+ },
  "มะกอก::hog plum (Thai olive)": {
   "clf": "ลูก",
   "english": "hog plums",
@@ -9919,6 +10067,12 @@
   "phrase": "ยศสองขั้น",
   "phrase_en": "two ranks"
  },
+ "ยอชต์::yacht (short form)": {
+  "clf": "ลำ",
+  "english": "yachts",
+  "phrase": "ยอชต์สองลำ",
+  "phrase_en": "two yachts"
+ },
  "ยอด::top / peak": {
   "clf": "self",
   "english": "peaks",
@@ -9934,6 +10088,10 @@
   "english": "summits",
   "phrase": "ยอดเขาสามยอด",
   "phrase_en": "three summits"
+ },
+ "ยันต์::yantra (sacred design, for protection)": {
+  "clf": null,
+  "why": "ผืน on cloth, แผ่น on metal"
  },
  "ยางรถ::tyre": {
   "clf": "เส้น",
@@ -10480,6 +10638,12 @@
   "english": "pitches",
   "phrase": "ระดับเสียงสามระดับ",
   "phrase_en": "three pitches"
+ },
+ "ระนาด::ranat (Thai xylophone)": {
+  "clf": "ราง",
+  "english": "ranats",
+  "phrase": "ระนาดสองราง",
+  "phrase_en": "two ranats"
  },
  "ระนาดทุ้ม::low xylophone": {
   "clf": "ราง",
@@ -11333,6 +11497,12 @@
   "phrase": "สามลิ้นชัก",
   "phrase_en": "three drawers"
  },
+ "ลีลาวดี::frangipani (short form)": {
+  "clf": "ดอก",
+  "english": "frangipanis",
+  "phrase": "ลีลาวดีสามดอก",
+  "phrase_en": "three frangipanis"
+ },
  "ลุง::uncle (older than your parent) / any older man": {
   "clf": "คน",
   "english": "uncles",
@@ -11408,6 +11578,12 @@
   "english": "meatballs",
   "phrase": "ลูกชิ้นสองลูก",
   "phrase_en": "two meatballs"
+ },
+ "ลูกซอง::shotgun (short form)": {
+  "clf": "กระบอก",
+  "english": "shotguns",
+  "phrase": "ลูกซองสี่กระบอก",
+  "phrase_en": "four shotguns"
  },
  "ลูกตอ::stink bean": {
   "clf": "ฝัก",
@@ -11628,6 +11804,12 @@
  "ลูกไม้::fruit (of a tree); trick": {
   "clf": null,
   "why": "proverb sense (the apple and the tree); not counted"
+ },
+ "ลู่::lane, track (for running)": {
+  "clf": "self",
+  "english": "lanes",
+  "phrase": "สามลู่",
+  "phrase_en": "three lanes"
  },
  "ลู่วิ่ง::treadmill": {
   "clf": "เครื่อง",
@@ -12067,6 +12249,12 @@
   "phrase": "วิหารแปดหลัง",
   "phrase_en": "eight assembly halls"
  },
+ "วิเศษณ์::adverb (short form)": {
+  "clf": "คำ",
+  "english": "adverbs",
+  "phrase": "วิเศษณ์สองคำ",
+  "phrase_en": "two adverbs"
+ },
  "วีซ่า::visa": {
   "clf": "ใบ",
   "english": "visas",
@@ -12133,6 +12321,12 @@
   "phrase": "สองศพ",
   "phrase_en": "two bodies"
  },
+ "ศร::arrow (of a bow)": {
+  "clf": "ดอก",
+  "english": "arrows",
+  "phrase": "ศรสองดอก",
+  "phrase_en": "two arrows"
+ },
  "ศศิธร::moon (lit. \"hare-bearer\")": {
   "clf": null,
   "why": "poetic word"
@@ -12142,6 +12336,10 @@
   "english": "elbow strikes",
   "phrase": "ศอกสามครั้ง",
   "phrase_en": "three elbow strikes"
+ },
+ "ศักราช::era (for counting years)": {
+  "clf": null,
+  "why": "not counted"
  },
  "ศัตรู::enemy": {
   "clf": "คน",
@@ -12399,6 +12597,12 @@
   "phrase": "สถาปนิกเจ็ดคน",
   "phrase_en": "seven architects"
  },
+ "สน::pine (tree, wood)": {
+  "clf": "ต้น",
+  "english": "pines",
+  "phrase": "สนห้าต้น",
+  "phrase_en": "five pines"
+ },
  "สนธิสัญญา::treaty": {
   "clf": "ฉบับ",
   "english": "treaties",
@@ -12546,6 +12750,12 @@
   "english": "henchmen",
   "phrase": "สมุนสามคน",
   "phrase_en": "three henchmen"
+ },
+ "สรรพนาม::pronoun (short form)": {
+  "clf": "คำ",
+  "english": "pronouns",
+  "phrase": "สรรพนามห้าคำ",
+  "phrase_en": "five pronouns"
  },
  "สรรเสริญพระบารมี::praising the King (the royal anthem)": {
   "clf": null,
@@ -12705,6 +12915,16 @@
   "phrase": "สะโพกสองข้าง",
   "phrase_en": "two hips"
  },
+ "สัก::teak": {
+  "clf": "ต้น",
+  "english": "teaks",
+  "phrase": "สักสองต้น",
+  "phrase_en": "two teaks"
+ },
+ "สังข์::conch shell": {
+  "clf": null,
+  "why": "ตัว the animal, ใบ the shell"
+ },
  "สังคม::society": {
   "clf": "self",
   "english": "societies",
@@ -12816,6 +13036,12 @@
   "english": "reptiles",
   "phrase": "สัตว์เลื้อยคลานห้าตัว",
   "phrase_en": "five reptiles"
+ },
+ "สันธาน::conjunction (short form)": {
+  "clf": "คำ",
+  "english": "conjunctions",
+  "phrase": "สันธานสามคำ",
+  "phrase_en": "three conjunctions"
  },
  "สับปะรด::pineapple": {
   "clf": "ลูก",
@@ -13287,6 +13513,12 @@
   "phrase": "สูติบัตรเจ็ดฉบับ",
   "phrase_en": "seven birth certificates"
  },
+ "สูท::suit; suit jacket": {
+  "clf": "ตัว",
+  "english": "suits",
+  "phrase": "สูทสามตัว",
+  "phrase_en": "three suits"
+ },
  "สเกลาร์::scalar": {
   "clf": "ตัว",
   "english": "scalars",
@@ -13362,6 +13594,10 @@
  "ส่วนแบ่งการตลาด::market share": {
   "clf": null,
   "why": "a percentage; not counted"
+ },
+ "ส้น::heel (of a foot, a shoe)": {
+  "clf": null,
+  "why": "ข้าง, of the foot"
  },
  "ส้นตีน::heel (vulgar) / like hell!": {
   "clf": "ข้าง",
@@ -14755,6 +14991,12 @@
   "phrase": "อัจฉริยะสิบคน",
   "phrase_en": "ten geniuses"
  },
+ "อัญชัน::butterfly pea (short form)": {
+  "clf": "ดอก",
+  "english": "butterfly peas",
+  "phrase": "อัญชันสี่ดอก",
+  "phrase_en": "four butterfly peas"
+ },
  "อัญประกาศ::quotation marks": {
   "clf": "คู่",
   "english": "pairs of quotation marks",
@@ -14974,6 +15216,12 @@
   "english": "bricks",
   "phrase": "อิฐห้าก้อน",
   "phrase_en": "five bricks"
+ },
+ "อินทรี::eagle (short form)": {
+  "clf": "ตัว",
+  "english": "eagles",
+  "phrase": "อินทรีสี่ตัว",
+  "phrase_en": "four eagles"
  },
  "อินทิกรัล::integral (loanword)": {
   "clf": null,
@@ -15371,6 +15619,12 @@
   "phrase": "เก้าเอ้สี่ตัว",
   "phrase_en": "four chairs"
  },
+ "เก๋ง::saloon car (short form)": {
+  "clf": "คัน",
+  "english": "saloon cars",
+  "phrase": "เก๋งสี่คัน",
+  "phrase_en": "four saloon cars"
+ },
  "เขต::district, zone": {
   "clf": "self",
   "english": "districts",
@@ -15400,6 +15654,12 @@
   "english": "eighth notes",
   "phrase": "เขบ็ตหนึ่งชั้นแปดตัว",
   "phrase_en": "eight eighth notes"
+ },
+ "เขย::man married into the family": {
+  "clf": "คน",
+  "english": "sons-in-law",
+  "phrase": "เขยสามคน",
+  "phrase_en": "three sons-in-law"
  },
  "เขา::horn": {
   "clf": "ข้าง",
@@ -15478,6 +15738,16 @@
   "english": "KPIs",
   "phrase": "เคพีไอสามตัว",
   "phrase_en": "three KPIs"
+ },
+ "เครน::crane (for lifting)": {
+  "clf": "คัน",
+  "english": "cranes",
+  "phrase": "เครนสองคัน",
+  "phrase_en": "two cranes"
+ },
+ "เครา::beard": {
+  "clf": null,
+  "why": "not counted"
  },
  "เครือข่าย::network": {
   "clf": "self",
@@ -15921,6 +16191,12 @@
   "phrase": "เชลโลเก้าตัว",
   "phrase_en": "nine cellos"
  },
+ "เชิ้ต::shirt (with a collar; short form)": {
+  "clf": "ตัว",
+  "english": "shirts",
+  "phrase": "เชิ้ตสองตัว",
+  "phrase_en": "two shirts"
+ },
  "เชียก::rope": {
   "clf": "เส้น",
   "english": "ropes",
@@ -16121,6 +16397,12 @@
   "phrase": "เด็กแว้นห้าคน",
   "phrase_en": "five teenage street racers"
  },
+ "เตย::pandan": {
+  "clf": "ต้น",
+  "english": "pandan plants",
+  "phrase": "เตยสี่ต้น",
+  "phrase_en": "four pandan plants"
+ },
  "เตะกลาง::body kick / middle kick": {
   "clf": "ลูก",
   "english": "body kicks",
@@ -16232,6 +16514,12 @@
   "english": "blocks of tofu",
   "phrase": "เต้าหู้สามก้อน",
   "phrase_en": "three blocks of tofu"
+ },
+ "เต๋า::dice (short form)": {
+  "clf": "ลูก",
+  "english": "dice",
+  "phrase": "เต๋าสองลูก",
+  "phrase_en": "two dice"
  },
  "เถาวัลย์::vine, creeper": {
   "clf": "เส้น",
@@ -16589,6 +16877,12 @@
   "clf": null,
   "why": "unsure: ceilings are rarely counted"
  },
+ "เพนกวิน::penguin (short form)": {
+  "clf": "ตัว",
+  "english": "penguins",
+  "phrase": "เพนกวินสามตัว",
+  "phrase_en": "three penguins"
+ },
  "เพล::the monks' late-morning meal": {
   "clf": null,
   "why": "the name of a mealtime, not counted"
@@ -16734,6 +17028,18 @@
   "english": "pieces of furniture",
   "phrase": "เฟอร์นิเจอร์แปดชิ้น",
   "phrase_en": "eight pieces of furniture"
+ },
+ "เฟอร์รี่::ferry (short form)": {
+  "clf": "ลำ",
+  "english": "ferries",
+  "phrase": "เฟอร์รี่ห้าลำ",
+  "phrase_en": "five ferries"
+ },
+ "เฟื่องฟ้า::bougainvillea (short form)": {
+  "clf": "ดอก",
+  "english": "bougainvilleas",
+  "phrase": "เฟื่องฟ้าห้าดอก",
+  "phrase_en": "five bougainvilleas"
  },
  "เภสัชกร::pharmacist": {
   "clf": "คน",
@@ -17136,6 +17442,12 @@
   "english": "yellow books",
   "phrase": "เล่มเหลืองสองเล่ม",
   "phrase_en": "two yellow books"
+ },
+ "เล้า::coop, pen (for poultry, pigs)": {
+  "clf": "self",
+  "english": "coops",
+  "phrase": "สี่เล้า",
+  "phrase_en": "four coops"
  },
  "เล้าไก่::chicken coop": {
   "clf": "หลัง",
@@ -18433,6 +18745,12 @@
   "phrase": "แร้งหกตัว",
   "phrase_en": "six vultures"
  },
+ "แล็บ::lab (casual, short form)": {
+  "clf": "แห่ง",
+  "english": "labs",
+  "phrase": "แล็บห้าแห่ง",
+  "phrase_en": "five labs"
+ },
  "แล็ปท็อป::laptop": {
   "clf": "เครื่อง",
   "english": "laptops",
@@ -18574,6 +18892,12 @@
   "english": "slices of ham",
   "phrase": "แฮมสามแผ่น",
   "phrase_en": "three slices of ham"
+ },
+ "แฮมสเตอร์::hamster (short form)": {
+  "clf": "ตัว",
+  "english": "hamsters",
+  "phrase": "แฮมสเตอร์ห้าตัว",
+  "phrase_en": "five hamsters"
  },
  "โกดัง::warehouse": {
   "clf": "หลัง",
@@ -18894,6 +19218,12 @@
   "english": "postcards",
   "phrase": "โปสการ์ดสามใบ",
   "phrase_en": "three postcards"
+ },
+ "โพธิ์::bodhi tree (short form)": {
+  "clf": "ต้น",
+  "english": "bodhi trees",
+  "phrase": "โพธิ์สี่ต้น",
+  "phrase_en": "four bodhi trees"
  },
  "โพรง::burrow, hollow": {
   "clf": null,
@@ -19231,6 +19561,12 @@
   "phrase": "ใบรับรองแพทย์หกใบ",
   "phrase_en": "six medical certificates"
  },
+ "ใบลาน::palm leaf (for manuscripts)": {
+  "clf": "ใบ",
+  "english": "palm leaves",
+  "phrase": "ใบลานสองใบ",
+  "phrase_en": "two palm leaves"
+ },
  "ใบสั่ง::traffic ticket": {
   "clf": "ใบ",
   "english": "traffic tickets",
@@ -19447,6 +19783,12 @@
   "phrase": "ไทยมุสลิมเก้าคน",
   "phrase_en": "nine Thai Muslims"
  },
+ "ไทร::banyan (short form)": {
+  "clf": "ต้น",
+  "english": "banyans",
+  "phrase": "ไทรสามต้น",
+  "phrase_en": "three banyans"
+ },
  "ไปรษณีย์::post office": {
   "clf": "แห่ง",
   "english": "post offices",
@@ -19652,6 +19994,12 @@
   "english": "delivery riders",
   "phrase": "ไรเดอร์หกคน",
   "phrase_en": "six delivery riders"
+ },
+ "ไรเฟิล::rifle (short form)": {
+  "clf": "กระบอก",
+  "english": "rifles",
+  "phrase": "ไรเฟิลสามกระบอก",
+  "phrase_en": "three rifles"
  },
  "ไร่::rai (1,600 m² of land)": {
   "clf": "self",

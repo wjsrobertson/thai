@@ -90,7 +90,11 @@ def card_words():
 # แมสเตอร์, อัปโชค, อิงแกรม Ingram), เพจ (Page, a name), หิวโหย (starving) for โหย "aw, come on", ฟอลโคน (Falcone) for โคน "base", จุก
 # (a stopper) for "to have a tight pain", ปานนั้น (like that) for ปาน "birthmark",
 # and คนใน|ครอบครัว (people in the family) for คนใน "insider": TNC has it as one word, so TWO_WORDS can't part it.
-NOT_THE_WORD = {'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์',
+# 2026-12-29, of the compounds' parts given cards that day: names and their pieces (เจ James and Jane, ซุง Hee-sung, บัส Buster, เลียน Lilian, ร่อน
+# Cameron, เครน Crane, ไทร, ลู่, โยง Yoyogi, มินิ Dominic, ไอซ์ Iceland, เบ้, เตย, คี่, บู๊, ชบา), วาย (a heart failing, Hawaii) for "BL", ต้อ from ต้อง,
+# คละ from ละคะ, and วิเศษณ์, a misspelling of วิเศษ "wonderful", for "adverb".
+NOT_THE_WORD = {'เจ', 'ซุง', 'บัส', 'เลียน', 'ร่อน', 'เครน', 'ไทร', 'ลู่', 'โยง', 'มินิ', 'ไอซ์', 'เบ้', 'เตย', 'คี่', 'บู๊', 'ชบา', 'วาย', 'ต้อ', 'คละ', 'วิเศษณ์',
+                'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์',
                 'มานะ', 'การพา', 'ใจ๋', 'เมือ', 'ไคร', 'ไตร', 'ชาร์ป', 'ฮู้',
                 'โบ', 'ซับ',
                 'เอ', 'เวอร์', 'แฮม', 'บาส', 'เบิ้ล', 'เก็ต', 'เพจ', 'อินเตอร์', 'เฟล', 'เบิร์น', 'โหย', 'โคน', 'แคป', 'เฟส',

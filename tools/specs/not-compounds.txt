@@ -33,6 +33,7 @@
 ก็แล้วแต่::it's up to (someone)
 ก็ได้::that's fine too / whatever
 ก่อให้เกิด::to cause, give rise to (formal)
+ก้าวร้าว::aggressive
 ขนมจีน::rice vermicelli with curry
 ขมิ้นชัน::turmeric (medicinal)
 ของเหลว::liquid
@@ -59,13 +60,8 @@
 ข่มขืน::rape / to rape
 ข่าวสาร::news, information
 ข้อต่อ::joint
-ข้อมือ::wrist
-ข้อศอก::elbow
 ข้อหา::(classifier) charges (offences)
 ข้อหา::charge (criminal)
-ข้อเคลื่อน::dislocated joint
-ข้อเท้า::ankle
-ข้อเสื่อม::osteoarthritis
 ข้าพระพุทธเจ้า::I (speaking to royalty)
 ข้ามเพลง::to skip a song
 ข้าราชการ::civil servant
@@ -87,13 +83,13 @@
 คอมเมนต์::comment
 คะน้า::Chinese kale
 คะแนน::score / points / marks
+คัดค้าน::to object to, oppose (formally)
 คัดจมูก::blocked nose
 คันกั้นน้ำ::flood bank, levee
 คันชัก::bow (of a violin)
 คันนา::paddy bank
 คันสตาร์ท::kick-start lever
 คันเร่ง::accelerator / throttle
-คัมภีร์ใบลาน::palm-leaf scriptures
 คาโป้::capo
 คำนึง::to take into account (formal)
 คีย์การ์ด::key card
@@ -145,13 +141,13 @@
 ช้าลง::slowing down
 ซออู้::low two-string fiddle
 ซักผ้า::to do the laundry
+ซักฟอก::to launder, wash clean
+ซักรีด::to wash and iron
 ซักแห้ง::dry cleaning
 ซับซ้อน::complex, complicated
-ซับไทย::Thai subtitles
 ซื้อซิม::to buy a SIM
 ซ่อมมือถือ::to repair a phone
 ซ่อมรองเท้า::shoe repair
-ดอกทานตะวัน::sunflower
 ดังกล่าว::the said, the above-mentioned (formal)
 ดังที่::as (as already said or known)
 ดังนั้น::therefore / so (formal)
@@ -163,6 +159,7 @@
 ดิฉัน::I / me (female, formal)
 ดีจ้า::hi there (friendly)
 ดีที่สุด::the best
+ดีเจ::DJ
 ดีเอ็นเอ::DNA
 ดีแล้ว::good, that's for the best
 ดีไซน์::a design; to design
@@ -187,7 +184,6 @@
 ตัดสั้น::cut it short
 ตัดเสียงรบกวน::noise-cancelling
 ตัดไหม::to remove stitches
-ตัวต่อ::wasp
 ตัวอย่าง::(classifier) examples
 ตัวเอง::you (couple talk)
 ตั้งการ์ด::to put up your guard
@@ -209,10 +205,8 @@
 ต่อวีซ่า::to extend a visa
 ต่อสัญญา::to renew a contract
 ต่างหาก::(it's X) rather, actually; separately
-ต้นกล้า::(rice) seedlings
-ต้นสน::pine
-ต้นสัก::teak
 ต้มน้ำ::to boil water
+ต้านทาน::to resist, hold out against
 ถอดรองเท้า::take off your shoes
 ถามอายุ::to ask someone's age
 ถึงแก่กรรม::to pass away (formal)
@@ -234,6 +228,7 @@
 ทับทิมกรอบ::red rubies (water-chestnut dessert)
 ทั้งหัวใจ::with all my heart
 ทางไหน::which way
+ทานตะวัน::sunflower (short form)
 ทารก::baby / newborn
 ทำความสะอาดห้อง::to clean the room
 ทำงานเกินเวลา::to work past hours
@@ -252,7 +247,6 @@
 ทุกสิ่งทุกอย่าง::everything
 ทุนนิยม::capitalism
 ท่องเที่ยว::to travel; tourism
-ท่อไอเสีย::exhaust pipe
 ท้อแท้::discouraged
 ท้าทาย::to challenge; challenging
 นกเขา::dove
@@ -291,6 +285,7 @@
 บานไม่รู้โรย::globe amaranth (flower)
 บ่งบอก::to indicate, show
 ปกติ::normal / usually
+ปกป้อง::to protect
 ประทับตรา::to stamp (a passport)
 ประทับใจ::impressed, moved; to make a lasting impression
 ประหยัดไฟ::to save electricity
@@ -303,19 +298,16 @@
 ปิดประชุม::to close the meeting
 ปิดไฟ::turn off the light
 ปีจอ::Year of the Dog
-ปีชง::clash year (unlucky for your animal)
 ปีนักษัตร::zodiac year
 ปีนเขา::climbing
 ปีมะเมีย::Year of the Horse
 ปีมะโรง::Year of the Dragon
-ปืนลูกซอง::shotgun
 ปืนใหญ่::Arsenal (lit. the cannon)
 ปูที่นอน::to make the bed
 ป่าช้า::cemetery
 ป้อนข้าว::to spoon-feed
 ผอมลง::to lose weight
 ผาสุก::well-being, contentment
-ผิวแทน::tanned skin
 ผีเสื้อ::butterfly
 ผีแดง::Man United (lit. red devils)
 ผู้ต้องหา::the accused (charged)
@@ -325,7 +317,6 @@
 ผู้โดยสาร::passenger
 ผ้าขาวม้า::checked cotton cloth
 ผ้าไตร::a set of monk's robes
-ผ้าไหม::silk
 ฝนหยุด::the rain has stopped
 ฝากกระเป๋า::to leave your luggage (with the hotel)
 ฝากพาสปอร์ต::to leave your passport (as a deposit)
@@ -339,6 +330,7 @@
 พระองค์::(classifier) kings, senior royals and the Buddha
 พระเครื่อง::amulet
 พริกน้ำส้ม::chillies in vinegar (for noodles)
+พวกพ้อง::cronies
 พวงมาลัย::steering wheel
 พอสมควร::a fair amount, fairly
 พันล้าน::1,000,000,000 — billion
@@ -346,6 +338,7 @@
 พับผ้าห่ม::to fold the blanket
 พายุ::storm
 พารา::paracetamol (short form)
+พาสปอร์ต::passport
 พาหมาไปเดินเล่น::to walk the dog
 พาไปเจอพ่อแม่::to take someone to meet your parents
 พึ่งพา::to rely on
@@ -369,6 +362,7 @@
 มักง่าย::slapdash, careless
 มัดจำ::deposit
 มันฝรั่ง::potato
+มั่นคง::stable, secure, firm
 มากกว่าหรือเท่ากับ::greater than or equal to (≥)
 มากที่สุด::the most
 มาตรา::(classifier) sections of a law
@@ -383,12 +377,12 @@
 มุมฉาก::right angle
 ยกกำลังสอง::squared
 ยกกำลังสาม::cubed
+ยกย่อง::to praise, honour
 ยอดเขา::summit
 ยักยอก::to embezzle
 ยังกับ::just like (casual, exaggerating)
 ยังไม่::not yet
 ยาสีฟัน::toothpaste
-ยาหยอดตา::eye drops
 ยาอี::ecstasy
 ยาใช้ภายนอก::for external use only
 ยิ้มทั้งน้ำตา::to smile through tears
@@ -426,7 +420,6 @@
 ร้องประสานเสียง::to sing in harmony
 ร้องเรียน::to make a complaint
 ร้อนมาก::very hot
-ร้านซักรีด::laundry shop
 ลดยี่สิบเปอร์เซ็นต์::20% off
 ลบไฟล์::to delete a file
 ลอกการบ้าน::to copy homework
@@ -442,8 +435,11 @@
 ลำพัง::alone; (just) by itself
 ลำเอียง::biased
 ลำไส้::intestines
+ลูกซอง::shotgun (short form)
 ลูกปัด::bead
 ลูกเห็บ::hail
+ลู่ออก::to diverge
+ลู่เข้า::to converge
 ล่ะสิ::I bet… / don't tell me…
 ล่าสุด::latest
 วันนั้นของเดือน::that time of the month
@@ -454,6 +450,7 @@
 วิเคราะห์ข้อมูล::to analyse data
 วิ่งราว::snatch theft (grab and run)
 วีซ่าหมดอายุ::the visa has expired
+วุ่นวาย::chaotic, hectic; in an uproar
 ว่าที่::future, -to-be; acting (in a post)
 ว่าแต่::by the way
 ว่าไง::what's up? / hey
@@ -465,7 +462,6 @@
 สภาวะ::condition, state
 สมุนไพร::herbs / herbal
 สยามเมืองยิ้ม::Siam, the land of smiles
-สระผม::to wash one's hair
 สวนศาสตร์::acoustics
 สวนสนาม::military parade
 สวัสดีครับ::hello (male speaker)
@@ -519,7 +515,6 @@
 หกสิบ::60 — sixty
 หกใส่::to spill on
 หงส์แดง::Liverpool (lit. red swans)
-หนอนไหม::silkworm
 หนังหมา::dog skin
 หนึ่งร้อย::100 — one hundred
 หนึ่งในสาม::one third (casual)
@@ -541,7 +536,9 @@
 หลอกให้โอนเงิน::to trick someone into transferring money
 หลังคา::roof
 หวัดดี::hi
+หวั่นไหว::to be stirred, waver (of the heart)
 หัดเดิน::to learn to walk
+หัวใจวาย::heart attack / heart failure
 หายนะ::disaster, catastrophe
 หายใจไม่ออก::can't breathe
 ห่วงโซ่::chain
@@ -582,6 +579,7 @@
 อีกเพลง::one more song! (encore)
 อีกแล้ว::again!
 อีกไม่นาน::before long
+อีสปอร์ต::esports
 อีสาน::Isan (the northeast)
 อีเมล::email
 อ่อนโยน::gentle, tender
@@ -653,6 +651,7 @@
 เพื่อที่จะ::in order to (longer)
 เฟอร์นิเจอร์ครบ::fully furnished
 เมื่อวาน::yesterday
+เรขาคณิต::geometry
 เรียกชื่อเล่นก็ได้::just call me by my nickname
 เรียกว่า::to be called; what you might call
 เรียนดนตรี::to take music lessons
@@ -694,8 +693,6 @@
 เอาเลย::go ahead!, go for it
 เอไอ::AI
 แกะเพลง::to work out a song by ear
-แก้ชง::to ward off clash-year bad luck (temple ritual)
-แก้บน::to fulfil a vow to a spirit
 แก้บั๊ก::to fix a bug
 แก้สมการ::to solve an equation
 แขวน::to hang / wear (an amulet)
@@ -734,6 +731,7 @@
 โปรตอน::proton
 โปรตีน::protein
 โรงสี::rice mill
+โวยวาย::to make a fuss
 โหมด::mode
 โหลด::to download / load
 โอ้โห::wow!
@@ -744,6 +742,7 @@
 ใช่มะ::right?
 ใช่ว่า::it's not as if …
 ใช่ไหม::…right? / isn't it?
+ใบลาน::palm leaf (for manuscripts)
 ใบสั่งยา::prescription
 ใส่ถ่านนาฬิกา::to put a battery in a watch
 ใส่รองเท้า::put on shoes
@@ -794,6 +793,6 @@
 ไวไฟไม่ติด::the wifi isn't connecting
 ไส้ติ่ง::appendix
 ไส้เดือน::earthworm
-ไหมขัดฟัน::dental floss
 ไอน้ำ::steam / water vapour
 ไอพ่น::jet (propulsion)
+ไอเสีย::exhaust fumes

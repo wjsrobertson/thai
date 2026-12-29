@@ -14849,6 +14849,19 @@ The user: "in the same way that phrases have each word on the phrase card, I'd l
 
 - **Word by word** (`madeOfSection`, word-dialog.js), the phrase dialog's own list (`phraseWordList`): each part's Thai, transliteration and meaning, with its bookmark, Play and ›; a tap opens it, and ‹ comes back. Under the
   buttons and the classifier, over the tones.
-- **From** `data/compounds.json`, 3,836 words. A part that's a compound shows its own parts in its own dialog. Or from a card's own `words`: the 251 phrases such as ไม่ดี that are in topics of words.
+- **From** `data/compounds.json`, 3,836 words then. A part that's a compound shows its own parts in its own dialog. Or from a card's own `words`: the 251 phrases such as ไม่ดี that are in topics of words.
 - The file's fetched with the first word opened, and the list put in when it comes, as the classifiers are.
 - Checked headless: `tools/probes/word_parts.py`.
+
+### Compounds' parts that had no card (2026-12-29)
+
+The user: parts with no card of their own "should all be given cards", if sensible; then "start with real words. you can look over it better than I can".
+
+- **How many:** about 1,280 pieces were left over when a known word was taken off a longer one. Most aren't parts (ประ in ประตู), so not all: only words you'd meet alone.
+- **193 cards** (`tools/specs/compound-parts-2026-12-29.txt`, added by `tools/add_parts.py SPEC --write`), each in a topic with room, with its noun tag and classifier: อาบ, ถี่, กลั่น, ฝ้าย, มะกรูด… Also second senses
+  that a split was turned down for lack of: ไหม "silk", สระ "to wash (hair)", สน "pine", สัก "teak" and "to tattoo", ต่อ "wasp", บน "to make a vow". ข้อ and หมี่ had cards only in Thai Script, and keep their keys.
+- **"(short form)"** is a word usually said with its class word: เพนกวิน for นกเพนกวิน, ศุกร์ for วันศุกร์.
+- **227 more compounds**, 4,063 in all; 23 new spellings-alike turned down (มั่นคง, หวั่นไหว: the card's sense isn't the one in it).
+- **Most used** has 137 of them. 20 are left out as their counts are names' (`NOT_THE_WORD`: เจ from James, ซุง from Hee-sung).
+- **In no story yet.**
+- **Left:** pieces only used inside words (ยนต์, วิทยา, ภาย), to be explained in Word by word without a card, if wanted.

@@ -412,7 +412,8 @@
         { "thai": "ลูกเขย", "translit": "lûuk-khə̌əi", "english": "son-in-law" },
         { "thai": "ลูกสะใภ้", "translit": "lûuk-sà-phái", "english": "daughter-in-law" },
         { "thai": "หม้าย", "translit": "mâai", "english": "widowed", "note": "แม่หม้าย: a widow." },
-        { "thai": "ม่าย", "translit": "mâai", "english": "widowed (another spelling)", "note": "Also spelt หม้าย." }
+        { "thai": "ม่าย", "translit": "mâai", "english": "widowed (another spelling)", "note": "Also spelt หม้าย." },
+        { "thai": "เขย", "translit": "khə̌əi", "english": "man married into the family" }
       ]
     },
     {
@@ -473,7 +474,9 @@
         { "thai": "ปวด", "translit": "pùat", "english": "to ache", "note": "e.g. ปวดท้อง = stomach ache." },
         { "thai": "เนื้อ", "translit": "nʉ́a", "english": "flesh, body" },
         { "thai": "ขับถ่าย", "translit": "khàp-thàai", "english": "to go to the toilet (polite, medical)" },
-        { "thai": "อึ", "translit": "ʉ̀", "english": "poo; to poo", "note": "The everyday word, said most to children. ขี้ is ruder." }
+        { "thai": "อึ", "translit": "ʉ̀", "english": "poo; to poo", "note": "The everyday word, said most to children. ขี้ is ruder." },
+        { "thai": "ส้น", "translit": "sôn", "english": "heel (of a foot, a shoe)" },
+        { "thai": "ข้อ", "translit": "khɔ̂ɔ", "english": "joint (wrist, ankle) / point (in a list)" }
       ]
     },
     {
@@ -562,7 +565,8 @@
         { "thai": "หนุ่ม", "translit": "nùm", "english": "young man" },
         { "thai": "สาว", "translit": "sǎao", "english": "young woman / girl; young (of a woman)" },
         { "thai": "แก่", "translit": "gɛ̀ɛ", "english": "old (people)" },
-        { "thai": "กว้าง", "translit": "gwâang", "english": "wide" }
+        { "thai": "กว้าง", "translit": "gwâang", "english": "wide" },
+        { "thai": "มินิ", "translit": "mí-ní", "english": "mini" }
       ]
     },
     {
@@ -724,7 +728,10 @@
         { "thai": "หิน", "translit": "hǐn", "english": "rock / stone" },
         { "thai": "ปูน", "translit": "puun", "english": "cement / concrete" },
         { "thai": "ดินเผา", "translit": "din-phǎo", "english": "terracotta", "note": "Lit. \"burnt earth\"." },
-        { "thai": "วัสดุ", "translit": "wát-sà-dù", "english": "material" }
+        { "thai": "วัสดุ", "translit": "wát-sà-dù", "english": "material" },
+        { "thai": "ฝ้าย", "translit": "fâai", "english": "cotton (the plant, the fibre)" },
+        { "thai": "ไหม", "translit": "mǎi", "english": "silk (thread)" },
+        { "thai": "ซุง", "translit": "sung", "english": "log, timber (whole trunks)" }
       ]
     },
     {
@@ -1466,7 +1473,8 @@
         { "thai": "สำนวน", "translit": "sǎm-nuan", "english": "saying / idiom" },
         { "thai": "สแลง", "translit": "sà-lɛɛng", "english": "slang (loanword)" },
         { "thai": "บาลี", "translit": "baa-lii", "english": "Pali" },
-        { "thai": "สันสกฤต", "translit": "sǎn-sà-grìt", "english": "Sanskrit" }
+        { "thai": "สันสกฤต", "translit": "sǎn-sà-grìt", "english": "Sanskrit" },
+        { "thai": "สันธาน", "translit": "sǎn-thaan", "english": "conjunction (short form)" }
       ]
     },
     {
@@ -1495,7 +1503,10 @@
         { "thai": "โท", "translit": "thoo", "english": "second" },
         { "thai": "ตรี", "translit": "trii", "english": "third" },
         { "thai": "จัตวา", "translit": "jàt-tà-waa", "english": "fourth" },
-        { "thai": "โทน", "translit": "thoon", "english": "tone (of a colour or voice)", "note": "From English; a Thai word's tone is วรรณยุกต์." }
+        { "thai": "โทน", "translit": "thoon", "english": "tone (of a colour or voice)", "note": "From English; a Thai word's tone is วรรณยุกต์." },
+        { "thai": "บุพบท", "translit": "bùp-phá-bòt", "english": "preposition (short form)" },
+        { "thai": "สรรพนาม", "translit": "sàp-phá-naam", "english": "pronoun (short form)" },
+        { "thai": "วิเศษณ์", "translit": "wí-sèet", "english": "adverb (short form)" }
       ]
     },
     {
@@ -1548,7 +1559,9 @@
         { "thai": "พิมพ์", "translit": "phim", "english": "to type; to print" },
         { "thai": "พิมพ์ผิด", "translit": "phim-phìt", "english": "typo" },
         { "thai": "คำผิด", "translit": "kham-phìt", "english": "misspelling" },
-        { "thai": "คีย์บอร์ดไทย", "translit": "khii-bɔ̀ɔt thai", "english": "Thai keyboard", "words": ["คีย์บอร์ด::keyboard", "ไทย::Thai"] }
+        { "thai": "คีย์บอร์ดไทย", "translit": "khii-bɔ̀ɔt thai", "english": "Thai keyboard", "words": ["คีย์บอร์ด::keyboard", "ไทย::Thai"] },
+        { "thai": "พ้อง", "translit": "phɔ́ɔng", "english": "to coincide, be the same (in sound, meaning)" },
+        { "thai": "อารบิก", "translit": "aa-rá-bìk", "english": "Arabic" }
       ]
     },
     {
@@ -3473,7 +3486,11 @@
         { "thai": "หงาย", "translit": "ngǎai", "english": "face up / on its back" },
         { "thai": "โผล่", "translit": "phlòo", "english": "to pop out / appear" },
         { "thai": "เซ", "translit": "see", "english": "to stagger / sway", "note": "เดินเซ = to walk unsteadily (drunk or dizzy)." },
-        { "thai": "ล้ม", "translit": "lóm", "english": "to fall over", "note": "ล้มลง = to fall down. Also to topple (a government)." }
+        { "thai": "ล้ม", "translit": "lóm", "english": "to fall over", "note": "ล้มลง = to fall down. Also to topple (a government)." },
+        { "thai": "กระดิก", "translit": "grà-dìk", "english": "to wag, wiggle" },
+        { "thai": "โน้ม", "translit": "nóom", "english": "to bend, lean (towards)" },
+        { "thai": "เบี่ยง", "translit": "bìang", "english": "to swerve, turn aside" },
+        { "thai": "ร่อน", "translit": "rɔ̂ɔn", "english": "to glide" }
       ]
     },
     {
@@ -22057,7 +22074,9 @@
         { "thai": "ระยะ", "translit": "rá-yá", "english": "period, phase; distance", "note": "ระยะนี้ฝนตกบ่อย = It's been raining a lot lately." },
         { "thai": "เมื่อไร", "translit": "mʉ̂a-rai", "english": "when?", "note": "Often spelt and said เมื่อไหร่. จะกลับเมื่อไร = When are you coming back?" },
         { "thai": "เมื่อใด", "translit": "mʉ̂a-dai", "english": "when; whenever (formal)", "note": "เมื่อใดที่ฝนตก ถนนสายนี้จะมีน้ำท่วม = Whenever it rains, this road floods." },
-        { "thai": "วันรุ่งขึ้น", "translit": "wan rûng-khʉ̂n", "english": "the next day", "note": "Mostly in stories. In speech, วันต่อมา." }
+        { "thai": "วันรุ่งขึ้น", "translit": "wan rûng-khʉ̂n", "english": "the next day", "note": "Mostly in stories. In speech, วันต่อมา." },
+        { "thai": "มะรืน", "translit": "má-rʉʉn", "english": "the day after tomorrow (short form)" },
+        { "thai": "วานซืน", "translit": "waan-sʉʉn", "english": "the day before yesterday (short form)" }
       ]
     },
     {
@@ -22111,7 +22130,9 @@
         { "thai": "ทั้งปวง", "translit": "tháng-puang", "english": "all (literary)", "note": "สัตว์ทั้งปวง = all creatures." },
         { "thai": "ผู้นั้น", "translit": "phûu-nán", "english": "that person (formal)", "note": "ผู้ใดทำผิด ผู้นั้นต้องรับโทษ = Whoever does wrong must be punished." },
         { "thai": "เป็นอัน", "translit": "pen-an", "english": "(so) it's settled; absolutely (with a ban)", "note": "เป็นอันว่าเราตกลงกันแล้ว = So it's agreed, then. ห้ามเป็นอันขาด = Absolutely forbidden." },
-        { "thai": "ช่าง", "translit": "châang", "english": "how (very) …!", "note": "Before an adjective, in books and songs: ช่างสวยจริง ๆ = how beautiful! Also = a tradesman." }
+        { "thai": "ช่าง", "translit": "châang", "english": "how (very) …!", "note": "Before an adjective, in books and songs: ช่างสวยจริง ๆ = how beautiful! Also = a tradesman." },
+        { "thai": "ศักราช", "translit": "sàk-gà-râat", "english": "era (for counting years)" },
+        { "thai": "ตราบ", "translit": "tràap", "english": "as long as, until (literary)" }
       ]
     },
     {
@@ -22280,7 +22301,9 @@
         { "thai": "บริบท", "translit": "bɔɔ-rí-bòt", "english": "context" },
         { "thai": "ภาพรวม", "translit": "phâap-ruam", "english": "overall picture, overview", "note": "ในภาพรวม = overall." },
         { "thai": "แง่มุม", "translit": "ngɛ̂ɛ-mum", "english": "angle, aspect" },
-        { "thai": "แบบนั้น", "translit": "bɛ̀ɛp nán", "english": "like that, that kind" }
+        { "thai": "แบบนั้น", "translit": "bɛ̀ɛp nán", "english": "like that, that kind" },
+        { "thai": "คละ", "translit": "khlá", "english": "mixed, assorted" },
+        { "thai": "หลาก", "translit": "làak", "english": "various, all sorts of" }
       ]
     },
     {
@@ -22538,7 +22561,11 @@
         { "thai": "จ่า", "translit": "jàa", "english": "sergeant; Sarge" },
         { "thai": "ครอบครอง", "translit": "khrɔ̂ɔp-khrɔɔng", "english": "to possess, occupy", "note": "มียาบ้าไว้ในครอบครอง = in possession of meth pills." },
         { "thai": "อิทธิพล", "translit": "ìt-thí-phon", "english": "influence" },
-        { "thai": "ความขัดแย้ง", "translit": "khwaam-khàt-yɛ́ɛng", "english": "conflict, disagreement" }
+        { "thai": "ความขัดแย้ง", "translit": "khwaam-khàt-yɛ́ɛng", "english": "conflict, disagreement" },
+        { "thai": "ค้าน", "translit": "kháan", "english": "to object, disagree" },
+        { "thai": "ต้าน", "translit": "tâan", "english": "to resist, withstand" },
+        { "thai": "ต้านทาน", "translit": "tâan-thaan", "english": "to resist, hold out against" },
+        { "thai": "ปราม", "translit": "praam", "english": "to warn off, restrain" }
       ]
     },
     {
@@ -22895,7 +22922,10 @@
         { "thai": "เติม", "translit": "təəm", "english": "to add, top up, fill in", "note": "เติมน้ำ = to top up the water." },
         { "thai": "ตาก", "translit": "tàak", "english": "to dry in the sun; to be out in (rain, sun)", "note": "ตากผ้า = to hang out washing; ตากฝน = to get caught in the rain." },
         { "thai": "สัมผัส", "translit": "sǎm-phàt", "english": "to touch; a touch" },
-        { "thai": "ไส", "translit": "sǎi", "english": "to shove", "note": "ไสหัวไป: get lost! (rude)" }
+        { "thai": "ไส", "translit": "sǎi", "english": "to shove", "note": "ไสหัวไป: get lost! (rude)" },
+        { "thai": "หนีบ", "translit": "nìip", "english": "to clip, pinch, grip" },
+        { "thai": "ล้วง", "translit": "lúang", "english": "to reach into (a pocket, a bag)" },
+        { "thai": "โบก", "translit": "bòok", "english": "to wave; to flag down" }
       ]
     },
     {
@@ -22954,7 +22984,8 @@
         { "thai": "เว้น", "translit": "wén", "english": "to leave out, skip; to leave a gap", "note": "เว้นวันอาทิตย์ = except Sundays; วันเว้นวัน = every other day." },
         { "thai": "แทรก", "translit": "sɛ̂ɛk", "english": "to squeeze in, cut in", "note": "แทรกคิว = to jump the queue." },
         { "thai": "ปน", "translit": "pon", "english": "to mix, be mixed (in)", "note": "ภาษาไทยปนอังกฤษ = Thai mixed with English." },
-        { "thai": "สร้างสรรค์", "translit": "sâang-sǎn", "english": "to create; creative", "note": "ความคิดสร้างสรรค์ = creativity." }
+        { "thai": "สร้างสรรค์", "translit": "sâang-sǎn", "english": "to create; creative", "note": "ความคิดสร้างสรรค์ = creativity." },
+        { "thai": "กลั่น", "translit": "glàn", "english": "to distil, refine" }
       ]
     },
     {
@@ -22975,7 +23006,11 @@
         { "thai": "เตรียมพร้อม", "translit": "triam-phrɔ́ɔm", "english": "to get ready, be prepared" },
         { "thai": "บ่งบอก", "translit": "bòng-bɔ̀ɔk", "english": "to indicate, show" },
         { "thai": "เจาะจง", "translit": "jɔ̀-jong", "english": "to specify; on purpose" },
-        { "thai": "แยกแยะ", "translit": "yɛ̂ɛk-yɛ́", "english": "to tell apart, distinguish" }
+        { "thai": "แยกแยะ", "translit": "yɛ̂ɛk-yɛ́", "english": "to tell apart, distinguish" },
+        { "thai": "ค้ำ", "translit": "khám", "english": "to prop up, support" },
+        { "thai": "ปัน", "translit": "pan", "english": "to share out" },
+        { "thai": "ผสาน", "translit": "phà-sǎan", "english": "to join, knit together" },
+        { "thai": "ป้อง", "translit": "pɔ̂ng", "english": "to shield, protect" }
       ]
     },
     {
@@ -23036,7 +23071,8 @@
         { "thai": "โน้มน้าว", "translit": "nóom-náao", "english": "to persuade" },
         { "thai": "ย้ำ", "translit": "yám", "english": "to stress, say again", "note": "ผมขอย้ำว่า… = Let me stress that…." },
         { "thai": "พึมพำ", "translit": "phʉm-pham", "english": "to mumble" },
-        { "thai": "โวยวาย", "translit": "wooi-waai", "english": "to make a fuss" }
+        { "thai": "โวยวาย", "translit": "wooi-waai", "english": "to make a fuss" },
+        { "thai": "อุทาน", "translit": "ù-thaan", "english": "to exclaim" }
       ]
     },
     {
@@ -23057,7 +23093,8 @@
         { "thai": "ลือ", "translit": "lʉʉ", "english": "to be rumoured", "note": "เขาลือกันว่า… = People are saying… ; ข่าวลือ = a rumour." },
         { "thai": "เอาเรื่อง", "translit": "ao-rʉ̂ang", "english": "to take action against; quite something" },
         { "thai": "แนะแนว", "translit": "nɛ́-nɛɛo", "english": "to give guidance", "note": "ครูแนะแนว = a careers teacher." },
-        { "thai": "นัดหมาย", "translit": "nát-mǎai", "english": "to make an appointment", "note": "Formal. In speech, นัด." }
+        { "thai": "นัดหมาย", "translit": "nát-mǎai", "english": "to make an appointment", "note": "Formal. In speech, นัด." },
+        { "thai": "แนะ", "translit": "nɛ́", "english": "to suggest, advise" }
       ]
     },
     {
@@ -23163,7 +23200,8 @@
         { "thai": "คลี่คลาย", "translit": "khlîi-khlaai", "english": "to ease, be resolved" },
         { "thai": "งด", "translit": "ngót", "english": "to refrain from, cancel", "note": "On signs: งดใช้เสียง = quiet, please." },
         { "thai": "ละเลย", "translit": "lá-ləəi", "english": "to neglect" },
-        { "thai": "ชะลอ", "translit": "chá-lɔɔ", "english": "to slow down", "note": "ชะลอรถ = to slow the car." }
+        { "thai": "ชะลอ", "translit": "chá-lɔɔ", "english": "to slow down", "note": "ชะลอรถ = to slow the car." },
+        { "thai": "ลาม", "translit": "laam", "english": "to spread (of fire, disease)" }
       ]
     },
     {
@@ -23191,7 +23229,8 @@
         { "thai": "จำกัด", "translit": "jam-gàt", "english": "to limit, restrict", "note": "จำนวนจำกัด = limited numbers." },
         { "thai": "ตอบโต้", "translit": "tɔ̀ɔp-tôo", "english": "to hit back, retaliate" },
         { "thai": "เข้าข้าง", "translit": "khâo-khâang", "english": "to take (someone's) side", "note": "แม่เข้าข้างน้องตลอด = Mum always takes my little brother's side." },
-        { "thai": "กีดกัน", "translit": "gìit-gan", "english": "to keep out, discriminate against" }
+        { "thai": "กีดกัน", "translit": "gìit-gan", "english": "to keep out, discriminate against" },
+        { "thai": "ผจญ", "translit": "phà-jon", "english": "to face, battle (danger)" }
       ]
     },
     {
@@ -23217,7 +23256,10 @@
         { "thai": "สูญเสีย", "translit": "sǔun-sǐa", "english": "to lose (someone or something precious)", "note": "สูญเสียคนที่รัก = to lose a loved one." },
         { "thai": "บันดาล", "translit": "ban-daan", "english": "to bring about (as if by magic)", "note": "แรงบันดาลใจ = inspiration." },
         { "thai": "ตอบสนอง", "translit": "tɔ̀ɔp-sà-nɔ̌ɔng", "english": "to respond (to)", "note": "ตอบสนองความต้องการของลูกค้า = to meet customers' needs." },
-        { "thai": "อาศัย", "translit": "aa-sǎi", "english": "to live (in); to rely on", "note": "อาศัยอยู่ที่ = to live at (written)." }
+        { "thai": "อาศัย", "translit": "aa-sǎi", "english": "to live (in); to rely on", "note": "อาศัยอยู่ที่ = to live at (written)." },
+        { "thai": "สูญ", "translit": "sǔun", "english": "to vanish, be lost" },
+        { "thai": "โยง", "translit": "yoong", "english": "to link, tie together" },
+        { "thai": "พ่วง", "translit": "phûang", "english": "to tow; to attach, bundle" }
       ]
     },
     {
@@ -23242,7 +23284,8 @@
         { "thai": "ทน", "translit": "thon", "english": "to bear, put up with", "note": "ทนไม่ไหว = can't stand it any more." },
         { "thai": "เมิน", "translit": "məən", "english": "to ignore, turn away from" },
         { "thai": "เล่นตลก", "translit": "lên-tà-lòk", "english": "to joke around, play the fool", "note": "Also what a comedian does on stage." },
-        { "thai": "สมัครใจ", "translit": "sà-màk-jai", "english": "to be willing, do by choice" }
+        { "thai": "สมัครใจ", "translit": "sà-màk-jai", "english": "to be willing, do by choice" },
+        { "thai": "เลียน", "translit": "lian", "english": "to mimic, copy" }
       ]
     },
     {
@@ -23432,7 +23475,11 @@
         { "thai": "เยียวยา", "translit": "yiao-yaa", "english": "to heal; to compensate", "note": "เงินเยียวยา = relief money from the government." },
         { "thai": "เอ็นดู", "translit": "en-duu", "english": "to be fond of (someone younger)" },
         { "thai": "แวว", "translit": "wɛɛo", "english": "gleam; sign of promise", "note": "มีแวว = to show promise." },
-        { "thai": "แววตา", "translit": "wɛɛo-taa", "english": "look in the eyes" }
+        { "thai": "แววตา", "translit": "wɛɛo-taa", "english": "look in the eyes" },
+        { "thai": "กลุ้ม", "translit": "glûm", "english": "worried, fed up" },
+        { "thai": "สำราญ", "translit": "sǎm-raan", "english": "to enjoy oneself, at leisure (formal)" },
+        { "thai": "หวั่น", "translit": "wàn", "english": "to be apprehensive, waver" },
+        { "thai": "หวาด", "translit": "wàat", "english": "fearful, nervous" }
       ]
     },
     {
@@ -23490,7 +23537,8 @@
         { "thai": "เด่น", "translit": "dèn", "english": "outstanding, prominent, standing out" },
         { "thai": "คนดี", "translit": "khon-dii", "english": "a good person" },
         { "thai": "ปรับตัว", "translit": "pràp-tua", "english": "to adapt, adjust", "note": "ปรับ = to adjust. To a new place, school or job: ยังปรับตัวไม่ได้ = I haven't settled in yet." },
-        { "thai": "เอาตัวรอด", "translit": "ao-tua-rɔ̂ɔt", "english": "to get by on your own, survive", "note": "Lit. get yourself through safely. Also, disapprovingly, to look after number one." }
+        { "thai": "เอาตัวรอด", "translit": "ao-tua-rɔ̂ɔt", "english": "to get by on your own, survive", "note": "Lit. get yourself through safely. Also, disapprovingly, to look after number one." },
+        { "thai": "เฉื่อย", "translit": "chʉ̀ai", "english": "sluggish, inert" }
       ]
     },
     {
@@ -23516,7 +23564,8 @@
         { "thai": "เคร่งครัด", "translit": "khrêng-khrát", "english": "strict (about rules)" },
         { "thai": "เชี่ยวชาญ", "translit": "chîao-chaan", "english": "expert, skilled" },
         { "thai": "เต็มตัว", "translit": "tem-tua", "english": "fully, wholeheartedly; full-length" },
-        { "thai": "แม่นยำ", "translit": "mɛ̂ɛn-yam", "english": "accurate, precise" }
+        { "thai": "แม่นยำ", "translit": "mɛ̂ɛn-yam", "english": "accurate, precise" },
+        { "thai": "บรรจง", "translit": "ban-jong", "english": "with great care, neatly" }
       ]
     },
     {
@@ -23596,7 +23645,8 @@
         { "thai": "ชรา", "translit": "chá-raa", "english": "old, aged (formal)", "note": "หญิงชรา = An old woman." },
         { "thai": "แก่ตัว", "translit": "gɛ̀ɛ-tua", "english": "to grow old, get on in years" },
         { "thai": "ทำหน้า", "translit": "tham-nâa", "english": "to make a face, to look (puzzled, sad…)", "note": "The look comes after it: ทำหน้างง = to look puzzled." },
-        { "thai": "เปลือย", "translit": "plʉai", "english": "naked, bare" }
+        { "thai": "เปลือย", "translit": "plʉai", "english": "naked, bare" },
+        { "thai": "พรุน", "translit": "phrun", "english": "full of holes, porous" }
       ]
     },
     {
@@ -23622,7 +23672,10 @@
         { "thai": "ยากลำบาก", "translit": "yâak-lam-bàak", "english": "hard, full of hardship" },
         { "thai": "ธรรมดา", "translit": "tham-má-daa", "english": "ordinary, normal" },
         { "thai": "เพี้ยน", "translit": "phían", "english": "weird, nuts", "note": "คนเพี้ยน: a weirdo." },
-        { "thai": "เด็ด", "translit": "dèt", "english": "great, killer", "note": "ของเด็ด: the best stuff." }
+        { "thai": "เด็ด", "translit": "dèt", "english": "great, killer", "note": "ของเด็ด: the best stuff." },
+        { "thai": "ปลอด", "translit": "plɔ̀ɔt", "english": "free of, without (danger, smoke)" },
+        { "thai": "มั่น", "translit": "mân", "english": "firm, steadfast" },
+        { "thai": "ถี่", "translit": "thìi", "english": "frequent, close together" }
       ]
     },
     {
@@ -23739,7 +23792,8 @@
         { "thai": "หนาแน่น", "translit": "nǎa-nɛ̂n", "english": "dense, crowded", "note": "การจราจรหนาแน่น = heavy traffic." },
         { "thai": "ห่าง", "translit": "hàang", "english": "far apart / distant", "note": "บ้านเราห่างกันสิบกิโล = Our houses are ten kilometres apart. Of people too: to drift apart." },
         { "thai": "ห่างไกล", "translit": "hàang-glai", "english": "remote, far away" },
-        { "thai": "เสี้ยว", "translit": "sîao", "english": "quarter, sliver", "note": "เสี้ยววินาที = a split second." }
+        { "thai": "เสี้ยว", "translit": "sîao", "english": "quarter, sliver", "note": "เสี้ยววินาที = a split second." },
+        { "thai": "แวดล้อม", "translit": "wɛ̂ɛt-lɔ́ɔm", "english": "to surround" }
       ]
     },
     {
@@ -23768,7 +23822,9 @@
         { "thai": "ผง", "translit": "phǒng", "english": "powder, dust" },
         { "thai": "ม่าน", "translit": "mâan", "english": "curtain, screen" },
         { "thai": "หมึก", "translit": "mʉ̀k", "english": "ink; squid", "note": "The squid is short for ปลาหมึก." },
-        { "thai": "เคล็ดลับ", "translit": "khlét-láp", "english": "secret (of doing something well), tip" }
+        { "thai": "เคล็ดลับ", "translit": "khlét-láp", "english": "secret (of doing something well), tip" },
+        { "thai": "เครน", "translit": "khreen", "english": "crane (for lifting)" },
+        { "thai": "ปลอก", "translit": "plɔ̀ɔk", "english": "case, cover, sleeve" }
       ]
     },
     {
@@ -23920,7 +23976,9 @@
         { "thai": "ร้อนแรง", "translit": "rɔ́ɔn-rɛɛng", "english": "red-hot, fiery" },
         { "thai": "เคร่ง", "translit": "khrêng", "english": "strict, devout" },
         { "thai": "โวย", "translit": "wooi", "english": "to kick up a fuss" },
-        { "thai": "อืด", "translit": "ʉ̀ʉt", "english": "bloated; sluggish" }
+        { "thai": "อืด", "translit": "ʉ̀ʉt", "english": "bloated; sluggish" },
+        { "thai": "ร้าว", "translit": "ráao", "english": "cracked; (of pain) shooting, spreading" },
+        { "thai": "ผุ", "translit": "phù", "english": "decayed, rotten, rusted through" }
       ]
     },
     {
@@ -25134,7 +25192,8 @@
         { "thai": "เศร้า", "translit": "sâo", "english": "sad" },
         { "thai": "สงบ", "translit": "sà-ngòp", "english": "calm / peaceful" },
         { "thai": "เดือดร้อน", "translit": "dʉ̀at-rɔ́ɔn", "english": "in trouble / distressed", "note": "ไม่อยากให้ใครเดือดร้อน = I don't want to cause anyone trouble." },
-        { "thai": "เข็ด", "translit": "khèt", "english": "to have learnt your lesson, be put off", "note": "เข็ดแล้ว: never again." }
+        { "thai": "เข็ด", "translit": "khèt", "english": "to have learnt your lesson, be put off", "note": "เข็ดแล้ว: never again." },
+        { "thai": "กระหาย", "translit": "grà-hǎai", "english": "to thirst (for), crave" }
       ]
     },
     {
@@ -25159,7 +25218,9 @@
         { "thai": "ยิ้มรับ", "translit": "yím-ráp", "english": "to take it with a smile", "note": "Accepting bad news, or praise, without a fuss." },
         { "thai": "ยิ้มทั้งน้ำตา", "translit": "yím tháng náam-taa", "english": "to smile through tears" },
         { "thai": "ยิ้มไม่ออก", "translit": "yím mâi ɔ̀ɔk", "english": "can't raise a smile", "note": "Too worried or upset to smile." },
-        { "thai": "หน้าบึ้ง", "translit": "nâa-bʉ̂ng", "english": "a sulky face, a scowl", "note": "The face that doesn't smile." }
+        { "thai": "หน้าบึ้ง", "translit": "nâa-bʉ̂ng", "english": "a sulky face, a scowl", "note": "The face that doesn't smile." },
+        { "thai": "บึ้ง", "translit": "bʉ̂ng", "english": "sulky, scowling" },
+        { "thai": "เยาะ", "translit": "yɔ́", "english": "to sneer, mock" }
       ]
     },
     {
@@ -25185,7 +25246,9 @@
         { "thai": "ผิวสองสี", "translit": "phǐu-sɔ̌ɔng-sǐi", "english": "light-brown skin", "note": "Lit. two-tone skin; the polite word for a tanned Thai complexion." },
         { "thai": "ผิวคล้ำ", "translit": "phǐu-khlám", "english": "dark skin", "note": "The plain, neutral word." },
         { "thai": "ผิวแทน", "translit": "phǐu-thɛɛn", "english": "tanned skin" },
-        { "thai": "ปาน", "translit": "paan", "english": "birthmark" }
+        { "thai": "ปาน", "translit": "paan", "english": "birthmark" },
+        { "thai": "แทน", "translit": "thɛɛn", "english": "tanned" },
+        { "thai": "สัก", "translit": "sàk", "english": "to tattoo" }
       ]
     },
     {
@@ -25212,7 +25275,11 @@
         { "thai": "เล็ม", "translit": "lem", "english": "to trim" },
         { "thai": "ขนตา", "translit": "khǒn-taa", "english": "eyelash" },
         { "thai": "ทรง", "translit": "song", "english": "shape / style (of hair, clothes, a car)", "note": "ทรงผม = hairstyle. รถทรงสปอร์ต = a sporty-looking car." },
-        { "thai": "คาง", "translit": "khaang", "english": "chin" }
+        { "thai": "คาง", "translit": "khaang", "english": "chin" },
+        { "thai": "หงอก", "translit": "ngɔ̀ɔk", "english": "grey, white (of hair)" },
+        { "thai": "หยิก", "translit": "yìk", "english": "curly, frizzy" },
+        { "thai": "เครา", "translit": "khrao", "english": "beard" },
+        { "thai": "โด่ง", "translit": "dòong", "english": "high-bridged, prominent (of a nose)" }
       ]
     },
     {
@@ -25490,7 +25557,9 @@
         { "thai": "อยู่ด้วยกัน", "translit": "yùu dûai gan", "english": "to live together", "words": ["อยู่::to be at / stay / live", "ด้วย::too / also / with / please", "กัน::together / each other"] },
         { "thai": "คู่ชีวิต", "translit": "khûu-chii-wít", "english": "life partner" },
         { "thai": "ทางไกล", "translit": "thaang-glai", "english": "long-distance" },
-        { "thai": "จุ๊บ", "translit": "júp", "english": "to give a kiss; mwah" }
+        { "thai": "จุ๊บ", "translit": "júp", "english": "to give a kiss; mwah" },
+        { "thai": "ชู้", "translit": "chúu", "english": "illicit lover (when one is married)" },
+        { "thai": "วาเลนไทน์", "translit": "waa-len-thai", "english": "Valentine's (short form)" }
       ]
     },
     {
@@ -25865,7 +25934,9 @@
         { "thai": "เทศน์", "translit": "thêet", "english": "a sermon; to preach (of a monk)", "note": "พระเทศน์ = a monk gives a sermon; counted กัณฑ์." },
         { "thai": "นะโม", "translit": "ná-moo", "english": "the Namo (homage chant)", "note": "Said three times before chanting: ตั้งนะโมสามจบ." },
         { "thai": "ธรรม", "translit": "tham", "english": "dharma, righteousness", "note": "Also ธรรมะ." },
-        { "thai": "ปล่อยวาง", "translit": "plɔ̀i-waang", "english": "to let go (of worries, of what you can't change)", "note": "A Buddhist idea, and everyday advice: ปล่อยวางบ้าง = let it go a little." }
+        { "thai": "ปล่อยวาง", "translit": "plɔ̀i-waang", "english": "to let go (of worries, of what you can't change)", "note": "A Buddhist idea, and everyday advice: ปล่อยวางบ้าง = let it go a little." },
+        { "thai": "มาฆบูชา", "translit": "maa-khá-buu-chaa", "english": "Makha Bucha (short form)" },
+        { "thai": "วิสาขบูชา", "translit": "wí-sǎa-khà-buu-chaa", "english": "Visakha Bucha (short form)" }
       ]
     },
     {
@@ -25985,7 +26056,10 @@
         { "thai": "ชะตา", "translit": "chá-taa", "english": "fate, destiny", "note": "ชะตาชีวิต = one's lot in life." },
         { "thai": "ราศี", "translit": "raa-sǐi", "english": "zodiac sign; aura", "note": "ราศีอะไร = What's your star sign?" },
         { "thai": "ลาภ", "translit": "lâap", "english": "windfall, good fortune", "note": "ลาภลอย = money out of the blue." },
-        { "thai": "เคราะห์", "translit": "khrɔ́", "english": "bad luck, misfortune", "note": "สะเดาะเคราะห์ = to ward off bad luck." }
+        { "thai": "เคราะห์", "translit": "khrɔ́", "english": "bad luck, misfortune", "note": "สะเดาะเคราะห์ = to ward off bad luck." },
+        { "thai": "ยันต์", "translit": "yan", "english": "yantra (sacred design, for protection)" },
+        { "thai": "บน", "translit": "bon", "english": "to make a vow to a spirit" },
+        { "thai": "ชง", "translit": "chong", "english": "to clash (with your zodiac year)" }
       ]
     },
     {
@@ -26049,7 +26123,8 @@
         { "thai": "เด็กแรกเกิด", "translit": "dèk-rɛ̂ɛk-gə̀ət", "english": "newborn" },
         { "thai": "ตั้งชื่อ", "translit": "tâng-chʉ̂ʉ", "english": "to name (a baby)" },
         { "thai": "ชื่อเล่น", "translit": "chʉ̂ʉ-lên", "english": "nickname", "note": "Almost every Thai has one and uses it daily, often an English word, a fruit or an animal: Nok, Lek, Ben…" },
-        { "thai": "การ์ด", "translit": "gáat", "english": "card (greeting)" }
+        { "thai": "การ์ด", "translit": "gáat", "english": "card (greeting)" },
+        { "thai": "สังข์", "translit": "sǎng", "english": "conch shell" }
       ]
     },
     {
@@ -26190,7 +26265,8 @@
         { "thai": "ยอก", "translit": "yɔ̂ɔk", "english": "to prick (of a thorn)" },
         { "thai": "บ่ง", "translit": "bòng", "english": "to dig out (a thorn)" },
         { "thai": "ย่อม", "translit": "yɔ̂m", "english": "naturally, bound to" },
-        { "thai": "ปะ", "translit": "pà", "english": "to run into, meet (old word)" }
+        { "thai": "ปะ", "translit": "pà", "english": "to run into, meet (old word)" },
+        { "thai": "ใบลาน", "translit": "bai-laan", "english": "palm leaf (for manuscripts)" }
       ]
     },
     {
@@ -26245,7 +26321,8 @@
         { "thai": "ทำนองเสนาะ", "translit": "tham-nɔɔng-sà-nò", "english": "the melody for reciting verse", "note": "How Thais chant a poem aloud, as children do with a บทอาขยาน." },
         { "thai": "ฉันทลักษณ์", "translit": "chǎn-thá-lák", "english": "the rules of verse, prosody", "note": "Lines, syllables, rhymes and tones, for every form." },
         { "thai": "กลอนเปล่า", "translit": "glɔɔn-plàao", "english": "free verse", "note": "Lit. \"empty verse\": no set rhymes or line lengths." },
-        { "thai": "นิราศ", "translit": "ní-râat", "english": "nirat (a journey poem of longing)", "note": "The poet travels and misses his love, punning on the places he passes. Sunthorn Phu's นิราศภูเขาทอง is the most famous." }
+        { "thai": "นิราศ", "translit": "ní-râat", "english": "nirat (a journey poem of longing)", "note": "The poet travels and misses his love, punning on the places he passes. Sunthorn Phu's นิราศภูเขาทอง is the most famous." },
+        { "thai": "เสนาะ", "translit": "sà-nò", "english": "melodious (literary)" }
       ]
     },
     {
@@ -26340,7 +26417,10 @@
         { "thai": "ศรีศักดิ์", "translit": "sǐi-sàk", "english": "honour, dignity (literary)", "note": "ศรี, glory + ศักดิ์, rank." },
         { "thai": "ถ้อย", "translit": "thɔ̂i", "english": "words, speech (literary)", "note": "ถ้อยคำ, words." },
         { "thai": "แม้น", "translit": "mɛ́ɛn", "english": "if, even if (literary)", "note": "Old Thai for ถ้า and แม้." },
-        { "thai": "ชอบผิด", "translit": "chɔ̂ɔp-phìt", "english": "right or wrong (literary)", "note": "In old Thai ชอบ also means right, proper: ชอบด้วยกฎหมาย, lawful." }
+        { "thai": "ชอบผิด", "translit": "chɔ̂ɔp-phìt", "english": "right or wrong (literary)", "note": "In old Thai ชอบ also means right, proper: ชอบด้วยกฎหมาย, lawful." },
+        { "thai": "ทรวง", "translit": "suang", "english": "chest, bosom (literary)" },
+        { "thai": "ลิขิต", "translit": "lí-khìt", "english": "to ordain, decree (literary)" },
+        { "thai": "อรุณ", "translit": "à-run", "english": "dawn (literary)" }
       ]
     },
     {
@@ -27186,7 +27266,8 @@
         { "thai": "ครีม", "translit": "khriim", "english": "cream" },
         { "thai": "ช้อนกลาง", "translit": "chɔ́ɔn glaang", "english": "serving spoon", "words": ["ช้อน::spoon", "กลาง::middle, centre"] },
         { "thai": "แป้ง", "translit": "pɛ̂ɛng", "english": "flour / powder" },
-        { "thai": "เจียว", "translit": "jiao", "english": "to fry till golden (eggs, garlic)" }
+        { "thai": "เจียว", "translit": "jiao", "english": "to fry till golden (eggs, garlic)" },
+        { "thai": "ตุ๋น", "translit": "tǔn", "english": "to stew, steam slowly; to con" }
       ]
     },
     {
@@ -27271,7 +27352,8 @@
         { "thai": "สะเต๊ะ", "translit": "sà-té", "english": "satay" },
         { "thai": "หมูกระทะ", "translit": "mǔu-grà-thá", "english": "Thai barbecue hotpot (lit. pork pan)" },
         { "thai": "สุกี้", "translit": "sù-gîi", "english": "Thai sukiyaki (hotpot)" },
-        { "thai": "ชาบู", "translit": "chaa-buu", "english": "shabu (hotpot)" }
+        { "thai": "ชาบู", "translit": "chaa-buu", "english": "shabu (hotpot)" },
+        { "thai": "หมี่", "translit": "mìi", "english": "thin rice noodles" }
       ]
     },
     {
@@ -27324,7 +27406,9 @@
         { "thai": "โหระพา", "translit": "hǒo-rá-phaa", "english": "Thai sweet basil" },
         { "thai": "กะเพรา", "translit": "gà-phrao", "english": "holy basil" },
         { "thai": "ใบเตย", "translit": "bai-tooi", "english": "pandan leaf" },
-        { "thai": "ฟัก", "translit": "fák", "english": "winter melon; to hatch, sit on (eggs)" }
+        { "thai": "ฟัก", "translit": "fák", "english": "winter melon; to hatch, sit on (eggs)" },
+        { "thai": "มะกรูด", "translit": "má-grùut", "english": "kaffir lime" },
+        { "thai": "เตย", "translit": "təəi", "english": "pandan" }
       ]
     },
     {
@@ -27402,7 +27486,8 @@
         { "thai": "ธรรมดา", "translit": "tham-má-daa", "english": "regular (size)" },
         { "thai": "สด", "translit": "sòt", "english": "fresh" },
         { "thai": "ดิบ", "translit": "dìp", "english": "raw / unripe", "note": "ปลาดิบ = raw fish. มะม่วงดิบ = unripe (green) mango." },
-        { "thai": "สุก", "translit": "sùk", "english": "cooked / done (of food)", "note": "หมูยังไม่สุก = the pork isn't cooked yet." }
+        { "thai": "สุก", "translit": "sùk", "english": "cooked / done (of food)", "note": "หมูยังไม่สุก = the pork isn't cooked yet." },
+        { "thai": "เจ", "translit": "jee", "english": "vegan (the Chinese-Thai way)" }
       ]
     },
     {
@@ -27500,7 +27585,8 @@
         { "thai": "พาย", "translit": "phaai", "english": "pie" },
         { "thai": "หมากฝรั่ง", "translit": "màak-fà-ràng", "english": "chewing gum" },
         { "thai": "ไอติม", "translit": "ai-tim", "english": "ice cream (casual)", "note": "The everyday word; ไอศกรีม is the careful one." },
-        { "thai": "วุ้น", "translit": "wún", "english": "jelly (agar)" }
+        { "thai": "วุ้น", "translit": "wún", "english": "jelly (agar)" },
+        { "thai": "ฝอย", "translit": "fɔ̌ɔi", "english": "fine strands, shreds" }
       ]
     },
     {
@@ -27531,7 +27617,8 @@
         { "thai": "ข้างบ้าน", "translit": "khâang-bâan", "english": "next door; the neighbours" },
         { "thai": "ส่วนกลาง", "translit": "sùan-glaang", "english": "shared, communal (area or money); central", "note": "เงินส่วนกลาง = the residents' shared fund; ค่าส่วนกลาง = a condo's service charge. In the news, the central government." },
         { "thai": "โถง", "translit": "thǒong", "english": "hall", "note": "ห้องโถง = a hall, lobby." },
-        { "thai": "ชาน", "translit": "chaan", "english": "porch / platform", "note": "ชานชาลา = station platform." }
+        { "thai": "ชาน", "translit": "chaan", "english": "porch / platform", "note": "ชานชาลา = station platform." },
+        { "thai": "ปล่อง", "translit": "plɔ̀ng", "english": "chimney, shaft" }
       ]
     },
     {
@@ -27672,7 +27759,9 @@
         { "thai": "หม้อทอด", "translit": "mɔ̂ɔ-thɔ̂ɔt", "english": "fryer" },
         { "thai": "ปิ่นโต", "translit": "pìn-too", "english": "tiffin carrier", "note": "Stacked food tins with a handle; counted เถา." },
         { "thai": "ฟืน", "translit": "fʉʉn", "english": "firewood", "note": "Tied in bundles: ฟืนสองมัด." },
-        { "thai": "ฝา", "translit": "fǎa", "english": "lid" }
+        { "thai": "ฝา", "translit": "fǎa", "english": "lid" },
+        { "thai": "กระติก", "translit": "grà-tìk", "english": "flask, cool box" },
+        { "thai": "ก๊อก", "translit": "gɔ́k", "english": "tap (short form)" }
       ]
     },
     {
@@ -27733,7 +27822,9 @@
         { "thai": "เข้าห้องน้ำ", "translit": "khâo-hɔ̂ng-náam", "english": "to go to the toilet" },
         { "thai": "ไปทำธุระ", "translit": "pai tham thú-rá", "english": "to go and see to something (also: the loo)", "note": "Covers anything you'd rather not explain, the toilet included.", "words": ["ไป::to go", "ทำ::to do / to make", "ธุระ::business, errand (something to see to)"] },
         { "thai": "กดชักโครก", "translit": "gòt chák-khrôok", "english": "to flush", "words": ["กด::to press", "ชักโครก::flush toilet"] },
-        { "thai": "อ่าง", "translit": "àang", "english": "basin / tub" }
+        { "thai": "อ่าง", "translit": "àang", "english": "basin / tub" },
+        { "thai": "สระ", "translit": "sà", "english": "to wash (hair)" },
+        { "thai": "อาบ", "translit": "àap", "english": "to bathe, bask (in)" }
       ]
     },
     {
@@ -27787,7 +27878,8 @@
         { "thai": "นอนกรน", "translit": "nɔɔn-gron", "english": "to snore" },
         { "thai": "ฝันร้าย", "translit": "fǎn-ráai", "english": "nightmare" },
         { "thai": "เปลี่ยนเสื้อผ้า", "translit": "plìan sʉ̂a-phâa", "english": "to get changed", "words": ["เปลี่ยน::to change", "เสื้อผ้า::clothing / clothes"] },
-        { "thai": "พับผ้าห่ม", "translit": "pháp phâa-hòm", "english": "to fold the blanket", "words": ["พับ::to fold", "ผ้าห่ม::blanket"] }
+        { "thai": "พับผ้าห่ม", "translit": "pháp phâa-hòm", "english": "to fold the blanket", "words": ["พับ::to fold", "ผ้าห่ม::blanket"] },
+        { "thai": "กรน", "translit": "gron", "english": "to snore (short form)" }
       ]
     },
     {
@@ -27876,7 +27968,10 @@
         { "thai": "เก็บผ้า", "translit": "gèp-phâa", "english": "to bring in the washing" },
         { "thai": "รีดผ้า", "translit": "rîit-phâa", "english": "to iron clothes" },
         { "thai": "พับผ้า", "translit": "pháp-phâa", "english": "to fold clothes" },
-        { "thai": "ผ้านุ่ม", "translit": "phâa-nûm", "english": "soft cloth (in fabric softener)" }
+        { "thai": "ผ้านุ่ม", "translit": "phâa-nûm", "english": "soft cloth (in fabric softener)" },
+        { "thai": "ซักฟอก", "translit": "sák-fɔ̂ɔk", "english": "to launder, wash clean" },
+        { "thai": "ซักรีด", "translit": "sák-rîit", "english": "to wash and iron" },
+        { "thai": "ฟอก", "translit": "fɔ̂ɔk", "english": "to cleanse, bleach; to launder (money)" }
       ]
     },
     {
@@ -28177,7 +28272,11 @@
         { "thai": "ชาย", "translit": "chaai", "english": "edge, hem" },
         { "thai": "นุ่ง", "translit": "nûng", "english": "to wear (on the lower half)", "note": "นุ่งผ้าถุง = to wear a tube skirt." },
         { "thai": "ผ้าถุง", "translit": "phâa-thǔng", "english": "tube skirt (sarong)", "note": "A tube of cloth, wrapped and tucked at the waist." },
-        { "thai": "ผ้าพันคอ", "translit": "phâa-phan-khɔɔ", "english": "scarf" }
+        { "thai": "ผ้าพันคอ", "translit": "phâa-phan-khɔɔ", "english": "scarf" },
+        { "thai": "สปอร์ต", "translit": "sà-pɔ̀ɔt", "english": "sporty" },
+        { "thai": "ยีนส์", "translit": "yiin", "english": "jeans, denim" },
+        { "thai": "เชิ้ต", "translit": "chə́ət", "english": "shirt (with a collar; short form)" },
+        { "thai": "สูท", "translit": "sùut", "english": "suit; suit jacket" }
       ]
     },
     {
@@ -28490,7 +28589,8 @@
         { "thai": "ถ้วน", "translit": "thûan", "english": "exactly (of a sum)", "note": "On receipts: หนึ่งพันบาทถ้วน = one thousand baht exactly." },
         { "thai": "วงเงิน", "translit": "wong-ngən", "english": "credit limit; sum set aside" },
         { "thai": "โอน", "translit": "oon", "english": "to transfer", "note": "โอนมาได้เลย = You can transfer it now." },
-        { "thai": "แบงก์", "translit": "bɛ́ng", "english": "banknote; bank", "note": "แบงก์พัน = a thousand-baht note. From English “bank”." }
+        { "thai": "แบงก์", "translit": "bɛ́ng", "english": "banknote; bank", "note": "แบงก์พัน = a thousand-baht note. From English “bank”." },
+        { "thai": "เดบิต", "translit": "dee-bìt", "english": "debit" }
       ]
     },
     {
@@ -28611,7 +28711,9 @@
         { "thai": "รายจ่าย", "translit": "raai-jàai", "english": "expenditure, outgoings", "note": "รายรับรายจ่าย = income and outgoings." },
         { "thai": "หนี้สิน", "translit": "nîi-sǐn", "english": "debts" },
         { "thai": "เงินทุน", "translit": "ngən-thun", "english": "capital, funds" },
-        { "thai": "ใช้จ่าย", "translit": "chái-jàai", "english": "to spend (money)", "note": "ค่าใช้จ่าย = expenses." }
+        { "thai": "ใช้จ่าย", "translit": "chái-jàai", "english": "to spend (money)", "note": "ค่าใช้จ่าย = expenses." },
+        { "thai": "ครองชีพ", "translit": "khrɔɔng-chîip", "english": "to make a living (formal)" },
+        { "thai": "เฟ้อ", "translit": "fə́ə", "english": "excessive, inflated" }
       ]
     },
     {
@@ -28759,7 +28861,11 @@
         { "thai": "รถไฟใต้ดิน", "translit": "rót-fai-tâi-din", "english": "subway (MRT)", "note": "Literally \"underground train\"." },
         { "thai": "เครื่องบิน", "translit": "khrʉ̂ang-bin", "english": "airplane", "note": "Literally \"flying machine\"." },
         { "thai": "เกวียน", "translit": "gwian", "english": "ox cart" },
-        { "thai": "โดยสาร", "translit": "dooi-sǎan", "english": "to travel (as a passenger)" }
+        { "thai": "โดยสาร", "translit": "dooi-sǎan", "english": "to travel (as a passenger)" },
+        { "thai": "กระบะ", "translit": "grà-bà", "english": "pickup (short form); tray" },
+        { "thai": "บัส", "translit": "bát", "english": "bus (short form)" },
+        { "thai": "เก๋ง", "translit": "gěng", "english": "saloon car (short form)" },
+        { "thai": "ตุ๊กตุ๊ก", "translit": "túk-túk", "english": "tuk-tuk (short form)" }
       ]
     },
     {
@@ -28878,7 +28984,8 @@
         { "thai": "ปิดปรับปรุง", "translit": "pìt pràp-prung", "english": "closed for renovation", "words": ["ปิด::to close / turn off", "ปรับปรุง::to improve / renovate"] },
         { "thai": "ลดราคา", "translit": "lót raa-khaa", "english": "to discount / on sale", "words": ["ลด::to reduce / give a discount", "ราคา::price"] },
         { "thai": "ประกาศ", "translit": "prà-gàat", "english": "notice / to announce" },
-        { "thai": "ขออภัย", "translit": "khɔ̌ɔ à-phai", "english": "we apologise (formal)", "words": ["ขอ::to ask for / may I", "อภัย::forgiveness, pardon"] }
+        { "thai": "ขออภัย", "translit": "khɔ̌ɔ à-phai", "english": "we apologise (formal)", "words": ["ขอ::to ask for / may I", "อภัย::forgiveness, pardon"] },
+        { "thai": "พาหนะ", "translit": "phaa-hà-ná", "english": "vehicle, means of transport (formal)" }
       ]
     },
     {
@@ -29151,7 +29258,8 @@
         { "thai": "โซลาร์เซลล์", "translit": "soo-lâa-seen", "english": "solar panels" },
         { "thai": "พลังงานทดแทน", "translit": "phá-lang-ngaan-thót-thɛɛn", "english": "renewable energy", "note": "Lit. \"replacement energy\". Also พลังงานหมุนเวียน." },
         { "thai": "ก๊าซธรรมชาติ", "translit": "gáat-tham-má-châat", "english": "natural gas", "note": "ก๊าซ is the formal spelling; everyday, แก๊ส." },
-        { "thai": "โรงกลั่นน้ำมัน", "translit": "roong-glàn-nám-man", "english": "oil refinery", "note": "กลั่น = to distil, refine." }
+        { "thai": "โรงกลั่นน้ำมัน", "translit": "roong-glàn-nám-man", "english": "oil refinery", "note": "กลั่น = to distil, refine." },
+        { "thai": "กังหัน", "translit": "gang-hǎn", "english": "windmill, turbine; pinwheel" }
       ]
     },
     {
@@ -29404,7 +29512,8 @@
         { "thai": "ไฟเบรก", "translit": "fai-brèek", "english": "brake light" },
         { "thai": "ไฟตัดหมอก", "translit": "fai-tàt-mɔ̀ɔk", "english": "fog light" },
         { "thai": "ท่อไอเสีย", "translit": "thɔ̂ɔ-ai-sǐa", "english": "exhaust pipe" },
-        { "thai": "กรองแสง", "translit": "grɔɔng-sɛ̌ɛng", "english": "light-filtering, tinted" }
+        { "thai": "กรองแสง", "translit": "grɔɔng-sɛ̌ɛng", "english": "light-filtering, tinted" },
+        { "thai": "ไอเสีย", "translit": "ai-sǐa", "english": "exhaust fumes" }
       ]
     },
     {
@@ -29536,7 +29645,11 @@
         { "thai": "เรือสินค้า", "translit": "rʉa-sǐn-kháa", "english": "cargo ship" },
         { "thai": "เรือสำราญ", "translit": "rʉa-sǎm-raan", "english": "cruise ship" },
         { "thai": "เรือเดินสมุทร", "translit": "rʉa-dəən-sà-mùt", "english": "ocean liner" },
-        { "thai": "สำเภา", "translit": "sǎm-phao", "english": "junk (Chinese sailing ship)" }
+        { "thai": "สำเภา", "translit": "sǎm-phao", "english": "junk (Chinese sailing ship)" },
+        { "thai": "ข้ามฟาก", "translit": "khâam-fâak", "english": "to cross to the other side" },
+        { "thai": "คายัค", "translit": "khaa-yák", "english": "kayak (short form)" },
+        { "thai": "เฟอร์รี่", "translit": "fəə-rîi", "english": "ferry (short form)" },
+        { "thai": "ยอชต์", "translit": "yɔ́ɔt", "english": "yacht (short form)" }
       ]
     },
     {
@@ -29619,7 +29732,8 @@
         { "thai": "จ้าง", "translit": "jâang", "english": "to hire" },
         { "thai": "รับจ้าง", "translit": "ráp-jâang", "english": "hired / for hire" },
         { "thai": "แรงงาน", "translit": "rɛɛng-ngaan", "english": "workers / labour" },
-        { "thai": "เสิร์ฟ", "translit": "sə̀əp", "english": "to serve (food)" }
+        { "thai": "เสิร์ฟ", "translit": "sə̀əp", "english": "to serve (food)" },
+        { "thai": "ประมง", "translit": "prà-mong", "english": "fishing, fisheries" }
       ]
     },
     {
@@ -29901,7 +30015,8 @@
         { "thai": "ส่วนแบ่ง", "translit": "sùan-bɛ̀ng", "english": "share, portion" },
         { "thai": "ตัวแทน", "translit": "tua-thɛɛn", "english": "representative, agent" },
         { "thai": "จำหน่าย", "translit": "jam-nàai", "english": "to sell, distribute" },
-        { "thai": "การขาย", "translit": "gaan-khǎai", "english": "sales, selling" }
+        { "thai": "การขาย", "translit": "gaan-khǎai", "english": "sales, selling" },
+        { "thai": "ปลีก", "translit": "plìik", "english": "retail (not wholesale)" }
       ]
     },
     {
@@ -30425,7 +30540,8 @@
         { "thai": "เจ็บคอ", "translit": "jèp-khɔɔ", "english": "sore throat" },
         { "thai": "เสียงแหบ", "translit": "sǐang-hɛ̀ɛp", "english": "hoarse voice" },
         { "thai": "คัดจมูก", "translit": "khát-jà-mùuk", "english": "blocked nose" },
-        { "thai": "หน้าอก", "translit": "nâa-òk", "english": "chest" }
+        { "thai": "หน้าอก", "translit": "nâa-òk", "english": "chest" },
+        { "thai": "แหบ", "translit": "hɛ̀ɛp", "english": "hoarse, husky" }
       ]
     },
     {
@@ -30521,7 +30637,8 @@
         { "thai": "ลึกๆ", "translit": "lʉ́k-lʉ́k", "english": "deeply" },
         { "thai": "ร้ายแรง", "translit": "ráai-rɛɛng", "english": "serious, severe" },
         { "thai": "ภาวะ", "translit": "phaa-wá", "english": "state, condition" },
-        { "thai": "แทรกซ้อน", "translit": "sɛ̂ɛk-sɔ́ɔn", "english": "complicating, added on top" }
+        { "thai": "แทรกซ้อน", "translit": "sɛ̂ɛk-sɔ́ɔn", "english": "complicating, added on top" },
+        { "thai": "หนวก", "translit": "nùak", "english": "deaf" }
       ]
     },
     {
@@ -30580,7 +30697,8 @@
         { "thai": "ยาธาตุน้ำขาว", "translit": "yaa-thâat-náam-khǎao", "english": "white stomach mixture (antacid)", "note": "A classic Thai pharmacy remedy." },
         { "thai": "ใบสั่งยา", "translit": "bai-sàng-yaa", "english": "prescription" },
         { "thai": "วิตามิน", "translit": "wí-dtaa-min", "english": "vitamin" },
-        { "thai": "พารา", "translit": "phaa-raa", "english": "paracetamol (short form)", "note": "Short for พาราเซตามอล." }
+        { "thai": "พารา", "translit": "phaa-raa", "english": "paracetamol (short form)", "note": "Short for พาราเซตามอล." },
+        { "thai": "หยอด", "translit": "yɔ̀ɔt", "english": "to put in drops" }
       ]
     },
     {
@@ -30824,7 +30942,9 @@
         { "thai": "เอดส์", "translit": "èet", "english": "AIDS" },
         { "thai": "พยาธิ", "translit": "phá-yâat", "english": "worm (parasite)" },
         { "thai": "พิษ", "translit": "phít", "english": "poison, toxin" },
-        { "thai": "ระบาด", "translit": "rá-bàat", "english": "to spread (of a disease)", "note": "โรคระบาด = an epidemic." }
+        { "thai": "ระบาด", "translit": "rá-bàat", "english": "to spread (of a disease)", "note": "โรคระบาด = an epidemic." },
+        { "thai": "ต้อ", "translit": "tɔ̂ɔ", "english": "eye disease (cataract, glaucoma)" },
+        { "thai": "หืด", "translit": "hʉ̀ʉt", "english": "asthma (everyday word)" }
       ]
     },
     {
@@ -31023,7 +31143,8 @@
         { "thai": "พาหมาไปเดินเล่น", "translit": "phaa mǎa pai dəən-lên", "english": "to walk the dog", "words": ["พา::to take (someone) / lead", "หมา::dog (casual)", "ไป::to go", "เดินเล่น::to go for a walk, stroll"] },
         { "thai": "เลี้ยง", "translit": "líang", "english": "to keep, raise (an animal)", "note": "เลี้ยงแมว = to have a cat. Also: to treat someone (เลี้ยงข้าว)." },
         { "thai": "ทาสแมว", "translit": "thâat-mɛɛo", "english": "devoted cat owner", "note": "Slang, lit. cat slave." },
-        { "thai": "เดินเล่น", "translit": "dəən-lên", "english": "to go for a walk, stroll" }
+        { "thai": "เดินเล่น", "translit": "dəən-lên", "english": "to go for a walk, stroll" },
+        { "thai": "แฮมสเตอร์", "translit": "hɛm-sà-təə", "english": "hamster (short form)" }
       ]
     },
     {
@@ -31130,7 +31251,10 @@
         { "thai": "เสือชีตาห์", "translit": "sʉ̌a-chii-tâa", "english": "cheetah", "note": "Also just ชีตาห์. The last syllable is said with a falling tone, though no tone mark is written." },
         { "thai": "เสือจากัวร์", "translit": "sʉ̌a-jaa-gua", "english": "jaguar", "note": "จากัวร์ alone is usually the car." },
         { "thai": "เสือพูม่า", "translit": "sʉ̌a-phuu-mâa", "english": "puma, cougar", "note": "Also spelt เสือพูมา. Another name is สิงโตภูเขา (mountain lion)." },
-        { "thai": "เสือดาวหิมะ", "translit": "sʉ̌a-daao-hì-má", "english": "snow leopard", "note": "เสือดาว (leopard) + หิมะ (snow)." }
+        { "thai": "เสือดาวหิมะ", "translit": "sʉ̌a-daao-hì-má", "english": "snow leopard", "note": "เสือดาว (leopard) + หิมะ (snow)." },
+        { "thai": "ชีตาห์", "translit": "chii-tâa", "english": "cheetah (short form)" },
+        { "thai": "จากัวร์", "translit": "jaa-gua", "english": "jaguar (short form)" },
+        { "thai": "พูม่า", "translit": "phuu-mâa", "english": "puma (short form)" }
       ]
     },
     {
@@ -31160,7 +31284,9 @@
         { "thai": "หงส์", "translit": "hǒng", "english": "swan", "note": "Also the mythical hamsa bird on the royal barges." },
         { "thai": "นกเพนกวิน", "translit": "nók-phen-gwin", "english": "penguin" },
         { "thai": "นกกระจอกเทศ", "translit": "nók-grà-jɔ̀ɔk-thêet", "english": "ostrich", "note": "Lit. foreign sparrow." },
-        { "thai": "นกกระทา", "translit": "nók-grà-thaa", "english": "quail" }
+        { "thai": "นกกระทา", "translit": "nók-grà-thaa", "english": "quail" },
+        { "thai": "เพนกวิน", "translit": "phen-gwin", "english": "penguin (short form)" },
+        { "thai": "อินทรี", "translit": "in-sii", "english": "eagle (short form)" }
       ]
     },
     {
@@ -31262,7 +31388,8 @@
         { "thai": "เห็บ", "translit": "hèp", "english": "tick" },
         { "thai": "หมัด", "translit": "màt", "english": "flea", "note": "Same word as \"fist, punch\"." },
         { "thai": "เหา", "translit": "hǎo", "english": "head lice" },
-        { "thai": "หนู", "translit": "nǔu", "english": "mouse, rat", "note": "Also used as \"I\" by women and children talking to elders: \"little me\"." }
+        { "thai": "หนู", "translit": "nǔu", "english": "mouse, rat", "note": "Also used as \"I\" by women and children talking to elders: \"little me\"." },
+        { "thai": "ต่อ", "translit": "tɔ̀ɔ", "english": "wasp, hornet (short form)" }
       ]
     },
     {
@@ -31305,7 +31432,8 @@
         { "thai": "โพรง", "translit": "phroong", "english": "burrow, hollow" },
         { "thai": "เลื้อยคลาน", "translit": "lʉ́ai-khlaan", "english": "to crawl (reptile)" },
         { "thai": "ครึ่งบก", "translit": "khrʉ̂ng-bòk", "english": "half on land" },
-        { "thai": "ครึ่งน้ำ", "translit": "khrʉ̂ng-náam", "english": "half in water" }
+        { "thai": "ครึ่งน้ำ", "translit": "khrʉ̂ng-náam", "english": "half in water" },
+        { "thai": "เล้า", "translit": "láo", "english": "coop, pen (for poultry, pigs)" }
       ]
     },
     {
@@ -31330,7 +31458,8 @@
         { "thai": "สัตว์ประหลาด", "translit": "sàt-prà-làat", "english": "monster", "note": "Lit. strange animal." },
         { "thai": "อุทยาน", "translit": "ùt-thá-yaan", "english": "park (national, historical)" },
         { "thai": "แห่งชาติ", "translit": "hɛ̀ng-châat", "english": "national" },
-        { "thai": "ทารุณกรรม", "translit": "thaa-run-ná-gam", "english": "cruelty, abuse" }
+        { "thai": "ทารุณกรรม", "translit": "thaa-run-ná-gam", "english": "cruelty, abuse" },
+        { "thai": "ทารุณ", "translit": "thaa-run", "english": "cruel, brutal" }
       ]
     },
     {
@@ -31479,7 +31608,9 @@
         { "thai": "กิ่งไม้", "translit": "gìng-máai", "english": "branch, twig" },
         { "thai": "ตัดไม้", "translit": "tàt-máai", "english": "to fell trees, log" },
         { "thai": "ไม้", "translit": "máai", "english": "tree (old word); stick" },
-        { "thai": "ต้น", "translit": "tôn", "english": "trunk, base (of a tree)" }
+        { "thai": "ต้น", "translit": "tôn", "english": "trunk, base (of a tree)" },
+        { "thai": "สน", "translit": "sǒn", "english": "pine (tree, wood)" },
+        { "thai": "สัก", "translit": "sàk", "english": "teak" }
       ]
     },
     {
@@ -31504,7 +31635,15 @@
         { "thai": "ช่อ", "translit": "chɔ̂ɔ", "english": "bunch, bouquet; classifier for bunches" },
         { "thai": "นางพญาเสือโคร่ง", "translit": "naang-phá-yaa-sʉ̌a-khrôong", "english": "Thai cherry (Himalayan cherry)" },
         { "thai": "ชายเลน", "translit": "chaai-leen", "english": "mudflat, tidal shore" },
-        { "thai": "บานไม่รู้โรย", "translit": "baan-mâi-rúu-rooi", "english": "globe amaranth (flower)" }
+        { "thai": "บานไม่รู้โรย", "translit": "baan-mâi-rúu-rooi", "english": "globe amaranth (flower)" },
+        { "thai": "ทานตะวัน", "translit": "thaan-tà-wan", "english": "sunflower (short form)" },
+        { "thai": "ชบา", "translit": "chá-baa", "english": "hibiscus (short form)" },
+        { "thai": "ดาวเรือง", "translit": "daao-rʉang", "english": "marigold (short form)" },
+        { "thai": "ลีลาวดี", "translit": "lii-laa-wá-dii", "english": "frangipani (short form)" },
+        { "thai": "อัญชัน", "translit": "an-chan", "english": "butterfly pea (short form)" },
+        { "thai": "เฟื่องฟ้า", "translit": "fʉ̂ang-fáa", "english": "bougainvillea (short form)" },
+        { "thai": "ไทร", "translit": "sai", "english": "banyan (short form)" },
+        { "thai": "โพธิ์", "translit": "phoo", "english": "bodhi tree (short form)" }
       ]
     },
     {
@@ -31630,7 +31769,9 @@
         { "thai": "พุ่ม", "translit": "phûm", "english": "bush" },
         { "thai": "เนิน", "translit": "nəən", "english": "mound, rise" },
         { "thai": "ก้าน", "translit": "gâan", "english": "stem, stalk" },
-        { "thai": "บก", "translit": "bòk", "english": "land (not sea)", "note": "ทางบก = by land." }
+        { "thai": "บก", "translit": "bòk", "english": "land (not sea)", "note": "ทางบก = by land." },
+        { "thai": "กล้า", "translit": "glâa", "english": "seedling" },
+        { "thai": "บาดาล", "translit": "baa-daan", "english": "the underworld; deep underground" }
       ]
     },
     {
@@ -31684,7 +31825,9 @@
         { "thai": "กรม", "translit": "grom", "english": "department (of government)" },
         { "thai": "อุตุนิยมวิทยา", "translit": "ù-tù-ní-yom-wít-thá-yaa", "english": "meteorology" },
         { "thai": "โซนร้อน", "translit": "soon-rɔ́ɔn", "english": "tropical" },
-        { "thai": "ชุ่ม", "translit": "chûm", "english": "soaked, moist" }
+        { "thai": "ชุ่ม", "translit": "chûm", "english": "soaked, moist" },
+        { "thai": "แปรปรวน", "translit": "prɛɛ-pruan", "english": "changeable, unsettled (weather, mood)" },
+        { "thai": "แจ่ม", "translit": "jɛ̀m", "english": "bright, clear; great (casual)" }
       ]
     },
     {
@@ -31904,7 +32047,8 @@
         { "thai": "ฟัน", "translit": "fan", "english": "to slash, hack (with a blade or elbow)", "note": "ฟันศอก = to slash with an elbow. ใช้มีดฟัน = to hack with a knife." },
         { "thai": "สวน", "translit": "sǔan", "english": "to counter (a punch); to answer back", "note": "สวนหมัด = to counter-punch. สวนกลับ = to hit back." },
         { "thai": "คู่ต่อสู้", "translit": "khûu-tɔ̀ɔ-sûu", "english": "opponent" },
-        { "thai": "คู่ชก", "translit": "khûu-chók", "english": "opponent (in boxing)", "note": "The person you're matched against: คู่ = pair, ชก = to box. คู่ต่อสู้ is for any fight or contest, and a little more formal." }
+        { "thai": "คู่ชก", "translit": "khûu-chók", "english": "opponent (in boxing)", "note": "The person you're matched against: คู่ = pair, ชก = to box. คู่ต่อสู้ is for any fight or contest, and a little more formal." },
+        { "thai": "การ์ด", "translit": "gáat", "english": "guard (in fighting)" }
       ]
     },
     {
@@ -31960,7 +32104,9 @@
         { "thai": "ลู่วิ่ง", "translit": "lûu-wîng", "english": "treadmill", "note": "Literally \"running track\"." },
         { "thai": "เครื่องออกกำลังกาย", "translit": "khrʉ̂ang ɔ̀ɔk-gam-lang-gaai", "english": "exercise machine", "words": ["เครื่อง::machine / device / engine", "ออกกำลังกาย::to exercise / work out"] },
         { "thai": "เทรนเนอร์", "translit": "threen-nə̂ə", "english": "trainer / personal trainer" },
-        { "thai": "ล็อกเกอร์", "translit": "lɔ́k-kə̂ə", "english": "locker" }
+        { "thai": "ล็อกเกอร์", "translit": "lɔ́k-kə̂ə", "english": "locker" },
+        { "thai": "วอร์ม", "translit": "wɔɔm", "english": "to warm up" },
+        { "thai": "ลู่", "translit": "lûu", "english": "lane, track (for running)" }
       ]
     },
     {
@@ -32013,7 +32159,10 @@
         { "thai": "ฟิล์ม", "translit": "fiim", "english": "film (for a camera)" },
         { "thai": "ถ่ายภาพ", "translit": "thàai-phâap", "english": "to take photographs", "note": "Formal. In speech, ถ่ายรูป." },
         { "thai": "ผจญภัย", "translit": "phà-jon-phai", "english": "to have adventures" },
-        { "thai": "รูปปั้น", "translit": "rûup-pân", "english": "statue, sculpture" }
+        { "thai": "รูปปั้น", "translit": "rûup-pân", "english": "statue, sculpture" },
+        { "thai": "ไซไฟ", "translit": "sai-fai", "english": "sci-fi" },
+        { "thai": "บู๊", "translit": "búu", "english": "action (film); to fight" },
+        { "thai": "เต๋า", "translit": "tǎo", "english": "dice (short form)" }
       ]
     },
     {
@@ -32226,7 +32375,9 @@
         { "thai": "แชท", "translit": "chɛ́t", "english": "chat (messages)" },
         { "thai": "พาดหัว", "translit": "phâat-hǔa", "english": "headline; to headline" },
         { "thai": "สตรีม", "translit": "sà-trii", "english": "to stream (live)" },
-        { "thai": "ลงรูป", "translit": "long rûup", "english": "to post a photo", "note": "ลง = to put up (online, in print). ลงสตอรี่ = to post a story." }
+        { "thai": "ลงรูป", "translit": "long rûup", "english": "to post a photo", "note": "ลง = to put up (online, in print). ลงสตอรี่ = to post a story." },
+        { "thai": "วาย", "translit": "waai", "english": "BL, boys' love (from \"Y\")" },
+        { "thai": "ซับ", "translit": "sáp", "english": "subtitles (short form)" }
       ]
     },
     {
@@ -32272,7 +32423,8 @@
         { "thai": "ขลุ่ย", "translit": "khlùi", "english": "bamboo flute", "note": "Blown." },
         { "thai": "ปี่", "translit": "pìi", "english": "Thai oboe", "note": "Blown; a piercing reed sound that leads the ปี่พาทย์." },
         { "thai": "แคน", "translit": "khɛɛn", "english": "khaen (bamboo mouth organ)", "note": "The sound of Isan, and the backbone of หมอลำ." },
-        { "thai": "พิณ", "translit": "phin", "english": "phin (Isan lute)", "note": "Plucked; electric in modern หมอลำ." }
+        { "thai": "พิณ", "translit": "phin", "english": "phin (Isan lute)", "note": "Plucked; electric in modern หมอลำ." },
+        { "thai": "ระนาด", "translit": "rá-nâat", "english": "ranat (Thai xylophone)" }
       ]
     },
     {
@@ -32699,7 +32851,9 @@
         { "thai": "ถ่ายรูปคู่", "translit": "thàai-rûup-khûu", "english": "to have your photo taken with someone" },
         { "thai": "ตบมือ", "translit": "tòp-mʉʉ", "english": "to clap" },
         { "thai": "แฟน", "translit": "fɛɛn", "english": "fan / supporter" },
-        { "thai": "ประสาน", "translit": "prà-sǎan", "english": "to join, harmonise" }
+        { "thai": "ประสาน", "translit": "prà-sǎan", "english": "to join, harmonise" },
+        { "thai": "คลับ", "translit": "khláp", "english": "club" },
+        { "thai": "มีตติ้ง", "translit": "mîit-tîng", "english": "meeting, get-together (from English)" }
       ]
     },
     {
@@ -32731,7 +32885,8 @@
         { "thai": "ดีเจ", "translit": "dii-jee", "english": "DJ" },
         { "thai": "ดัง ๆ", "translit": "dang dang", "english": "loudly" },
         { "thai": "ไร้สาย", "translit": "rái-sǎai", "english": "wireless" },
-        { "thai": "บลูทูธ", "translit": "bluu-thúut", "english": "Bluetooth" }
+        { "thai": "บลูทูธ", "translit": "bluu-thúut", "english": "Bluetooth" },
+        { "thai": "ทุ้ม", "translit": "thúm", "english": "deep, low (of a sound)" }
       ]
     },
     {
@@ -32761,7 +32916,9 @@
         { "thai": "ทัวร์คอนเสิร์ต", "translit": "thua-khɔn-sə̀ət", "english": "concert tour" },
         { "thai": "ลิขสิทธิ์", "translit": "lík-khà-sìt", "english": "copyright" },
         { "thai": "ค่าลิขสิทธิ์", "translit": "khâa lík-khà-sìt", "english": "royalties", "words": ["ค่า::cost / fee", "ลิขสิทธิ์::copyright"] },
-        { "thai": "ประกวดร้องเพลง", "translit": "prà-gùat rɔ́ɔng-phleeng", "english": "singing contest", "note": "TV shows like The Voice Thailand and The Star.", "words": ["ประกวด::contest / to compete", "ร้องเพลง::to sing"] }
+        { "thai": "ประกวดร้องเพลง", "translit": "prà-gùat rɔ́ɔng-phleeng", "english": "singing contest", "note": "TV shows like The Voice Thailand and The Star.", "words": ["ประกวด::contest / to compete", "ร้องเพลง::to sing"] },
+        { "thai": "ร็อก", "translit": "rɔ́k", "english": "rock (music)" },
+        { "thai": "ป๊อป", "translit": "póp", "english": "pop (music)" }
       ]
     },
     {
@@ -32871,7 +33028,8 @@
         { "thai": "สารคดี", "translit": "sǎa-rá-khá-dii", "english": "documentary; non-fiction" },
         { "thai": "แถลงข่าว", "translit": "thà-lɛ̌ɛng-khàao", "english": "to hold a press conference" },
         { "thai": "วิพากษ์วิจารณ์", "translit": "wí-phâak-wí-jaan", "english": "to criticise" },
-        { "thai": "เยือน", "translit": "yʉan", "english": "to visit (formal)" }
+        { "thai": "เยือน", "translit": "yʉan", "english": "to visit (formal)" },
+        { "thai": "แถลง", "translit": "thà-lɛ̌ɛng", "english": "to announce, state officially" }
       ]
     },
     {
@@ -33042,7 +33200,9 @@
         { "thai": "เล็ง", "translit": "leng", "english": "to aim" },
         { "thai": "เสื้อเกราะ", "translit": "sʉ̂a-grɔ̀", "english": "bulletproof vest" },
         { "thai": "เหนี่ยว", "translit": "nìao", "english": "to pull (a trigger)" },
-        { "thai": "บรรจุ", "translit": "ban-jù", "english": "to load, pack, fill" }
+        { "thai": "บรรจุ", "translit": "ban-jù", "english": "to load, pack, fill" },
+        { "thai": "ไรเฟิล", "translit": "rai-fə̂n", "english": "rifle (short form)" },
+        { "thai": "ลูกซอง", "translit": "lûuk-sɔɔng", "english": "shotgun (short form)" }
       ]
     },
     {
@@ -33091,7 +33251,9 @@
         { "thai": "เกราะ", "translit": "grɔ̀", "english": "armour" },
         { "thai": "ช้างศึก", "translit": "cháang-sʉ̀k", "english": "war elephant" },
         { "thai": "ยุทธหัตถี", "translit": "yút-thá-hàt-thǐi", "english": "elephant duel", "note": "King Naresuan's famous 1593 duel." },
-        { "thai": "มวยโบราณ", "translit": "muai-boo-raan", "english": "traditional Muay Thai (Muay Boran)" }
+        { "thai": "มวยโบราณ", "translit": "muai-boo-raan", "english": "traditional Muay Thai (Muay Boran)" },
+        { "thai": "พลอง", "translit": "phlɔɔng", "english": "staff, long stick (short form)" },
+        { "thai": "ศร", "translit": "sɔ̌ɔn", "english": "arrow (of a bow)" }
       ]
     },
     {
@@ -33118,7 +33280,8 @@
         { "thai": "ตะเบ๊ะ", "translit": "tà-bé", "english": "to salute" },
         { "thai": "สวนสนาม", "translit": "sǔan-sà-nǎam", "english": "military parade" },
         { "thai": "ผู้บัญชาการ", "translit": "phûu-ban-chaa-gaan", "english": "commander" },
-        { "thai": "ทหารบก", "translit": "thá-hǎan-bòk", "english": "army, soldier" }
+        { "thai": "ทหารบก", "translit": "thá-hǎan-bòk", "english": "army, soldier" },
+        { "thai": "บัญชาการ", "translit": "ban-chaa-gaan", "english": "to command" }
       ]
     },
     {
@@ -33165,7 +33328,9 @@
         { "thai": "หยุดยิง", "translit": "yùt-ying", "english": "ceasefire" },
         { "thai": "สันติภาพ", "translit": "sǎn-tì-phâap", "english": "peace" },
         { "thai": "สนธิสัญญา", "translit": "sǒn-thí-sǎn-yaa", "english": "treaty" },
-        { "thai": "กลางเมือง", "translit": "glaang-mʉang", "english": "city centre; civil (war)" }
+        { "thai": "กลางเมือง", "translit": "glaang-mʉang", "english": "city centre; civil (war)" },
+        { "thai": "พ่าย", "translit": "phâai", "english": "to lose, be beaten (written)" },
+        { "thai": "ลี้ภัย", "translit": "líi-phai", "english": "to flee, seek refuge" }
       ]
     },
     {
@@ -33262,7 +33427,8 @@
         { "thai": "ยิง", "translit": "ying", "english": "to shoot" },
         { "thai": "ปืน", "translit": "pʉʉn", "english": "gun" },
         { "thai": "กระสุน", "translit": "grà-sǔn", "english": "bullet" },
-        { "thai": "มือปืน", "translit": "mʉʉ-pʉʉn", "english": "gunman / hitman" }
+        { "thai": "มือปืน", "translit": "mʉʉ-pʉʉn", "english": "gunman / hitman" },
+        { "thai": "ไถ่", "translit": "thài", "english": "to redeem, ransom" }
       ]
     },
     {
@@ -33314,7 +33480,8 @@
         { "thai": "ขโมยของในร้าน", "translit": "khà-mooi khɔ̌ɔng nai ráan", "english": "shoplifting", "words": ["ขโมย::to steal / thief", "ของ::of / belonging to", "ใน::in / inside", "ร้าน::shop / store"] },
         { "thai": "ถูกขโมย", "translit": "thùuk khà-mooi", "english": "to be stolen / robbed", "words": ["ถูก::cheap / correct", "ขโมย::to steal / thief"] },
         { "thai": "ของหาย", "translit": "khɔ̌ɔng-hǎai", "english": "lost / missing belongings" },
-        { "thai": "กระชาก", "translit": "grà-châak", "english": "to snatch, yank" }
+        { "thai": "กระชาก", "translit": "grà-châak", "english": "to snatch, yank" },
+        { "thai": "ย่อง", "translit": "yɔ̂ng", "english": "to tiptoe, creep" }
       ]
     },
     {
@@ -33366,7 +33533,8 @@
         { "thai": "ปลอมตัว", "translit": "plɔɔm-tua", "english": "to impersonate / disguise" },
         { "thai": "แอบอ้าง", "translit": "ɛ̀ɛp-âang", "english": "to falsely claim to be" },
         { "thai": "หลอกรัก", "translit": "lɔ̀ɔk-rák", "english": "to fake love (to deceive)" },
-        { "thai": "ไถ", "translit": "thǎi", "english": "to plough; to squeeze money out of", "note": "ไถเงิน: to squeeze someone for money." }
+        { "thai": "ไถ", "translit": "thǎi", "english": "to plough; to squeeze money out of", "note": "ไถเงิน: to squeeze someone for money." },
+        { "thai": "ลวง", "translit": "luang", "english": "to deceive, lure" }
       ]
     },
     {
@@ -33418,7 +33586,8 @@
         { "thai": "กระท่อม", "translit": "grà-thɔ̂m", "english": "kratom" },
         { "thai": "สี่คูณร้อย", "translit": "sìi-khuun-rɔ́ɔi", "english": "\"4×100\" kratom cocktail", "note": "Kratom boiled with cola and cough syrup; popular with rural teens." },
         { "thai": "เมายา", "translit": "mao-yaa", "english": "high (on drugs)" },
-        { "thai": "ตรวจปัสสาวะ", "translit": "trùat pàt-sǎa-wá", "english": "urine test", "note": "Police can demand one at checkpoints.", "words": ["ตรวจ::to examine / check", "ปัสสาวะ::urine / to urinate (formal)"] }
+        { "thai": "ตรวจปัสสาวะ", "translit": "trùat pàt-sǎa-wá", "english": "urine test", "note": "Police can demand one at checkpoints.", "words": ["ตรวจ::to examine / check", "ปัสสาวะ::urine / to urinate (formal)"] },
+        { "thai": "ไอซ์", "translit": "ai", "english": "crystal meth (short form)" }
       ]
     },
     {
@@ -33759,7 +33928,8 @@
         { "thai": "แหกตา", "translit": "hɛ̀ɛk-taa", "english": "to con (lit. pry open the eyes)" },
         { "thai": "ศาลเตี้ย", "translit": "sǎan-tîa", "english": "kangaroo court (lit. short court)", "tag": false },
         { "thai": "มือที่สาม", "translit": "mʉʉ-thîi-sǎam", "english": "a third hand (hidden instigator)", "note": "Also, very commonly, the third party in an affair." },
-        { "thai": "เดินยา", "translit": "dəən-yaa", "english": "to run drugs" }
+        { "thai": "เดินยา", "translit": "dəən-yaa", "english": "to run drugs" },
+        { "thai": "แว้น", "translit": "wɛ́ɛn", "english": "to race motorbikes on the street (slang)" }
       ]
     },
     {
@@ -33809,7 +33979,9 @@
         { "thai": "ผลลัพธ์", "translit": "phǒn-láp", "english": "result / answer" },
         { "thai": "คำตอบ", "translit": "kham-tɔ̀ɔp", "english": "answer" },
         { "thai": "โจทย์", "translit": "jòot", "english": "(maths) problem / exercise", "note": "โจทย์เลข = a maths problem." },
-        { "thai": "ปัดเศษ", "translit": "pàt-sèet", "english": "to round (a number)" }
+        { "thai": "ปัดเศษ", "translit": "pàt-sèet", "english": "to round (a number)" },
+        { "thai": "คณิต", "translit": "khá-nít", "english": "maths (short form)" },
+        { "thai": "คี่", "translit": "khîi", "english": "odd (of a number)" }
       ]
     },
     {
@@ -33914,7 +34086,8 @@
         { "thai": "โคไซน์", "translit": "khoo-sai", "english": "cosine" },
         { "thai": "แทนเจนต์", "translit": "thɛɛn-jen", "english": "tangent (trig function)" },
         { "thai": "ทฤษฎีบทพีทาโกรัส", "translit": "thrít-sà-dii-bòt phii-thaa-goo-rát", "english": "Pythagoras' theorem", "words": ["ทฤษฎีบท::theorem", "พีทาโกรัส::Pythagoras"] },
-        { "thai": "พีทาโกรัส", "translit": "phii-thaa-goo-rát", "english": "Pythagoras" }
+        { "thai": "พีทาโกรัส", "translit": "phii-thaa-goo-rát", "english": "Pythagoras" },
+        { "thai": "ทแยงมุม", "translit": "thá-yɛɛng-mum", "english": "diagonal, corner to corner" }
       ]
     },
     {
@@ -33994,7 +34167,9 @@
         { "thai": "สลับเปลี่ยน", "translit": "sà-làp-plìan", "english": "to swap, transpose" },
         { "thai": "ปริภูมิ", "translit": "pà-rí-phuum", "english": "space (in maths)" },
         { "thai": "เฉพาะ", "translit": "chà-phɔ́", "english": "specific, particular; only" },
-        { "thai": "การแปลง", "translit": "gaan-plɛɛng", "english": "transformation, conversion" }
+        { "thai": "การแปลง", "translit": "gaan-plɛɛng", "english": "transformation, conversion" },
+        { "thai": "แปรผัน", "translit": "prɛɛ-phǎn", "english": "to vary (with)" },
+        { "thai": "แปร", "translit": "prɛɛ", "english": "to change, vary" }
       ]
     },
     {
@@ -34266,7 +34441,11 @@
         { "thai": "การทดสอบ", "translit": "gaan-thót-sɔ̀ɔp", "english": "testing, a test" },
         { "thai": "รอง", "translit": "rɔɔng", "english": "second, deputy, alternative" },
         { "thai": "ความเชื่อมั่น", "translit": "khwaam-chʉ̂a-mân", "english": "confidence" },
-        { "thai": "ระดับ", "translit": "rá-dàp", "english": "level" }
+        { "thai": "ระดับ", "translit": "rá-dàp", "english": "level" },
+        { "thai": "คลาดเคลื่อน", "translit": "khlâat-khlʉ̂an", "english": "inaccurate, slightly off" },
+        { "thai": "เอนเอียง", "translit": "een-iang", "english": "leaning; biased" },
+        { "thai": "เบ้", "translit": "bêe", "english": "twisted, lopsided" },
+        { "thai": "เบี่ยงเบน", "translit": "bìang-been", "english": "to deviate; to divert" }
       ]
     },
     {
@@ -34290,7 +34469,8 @@
         { "thai": "ข้อสรุป", "translit": "khɔ̂ɔ-sà-rùp", "english": "conclusion" },
         { "thai": "กล้องจุลทรรศน์", "translit": "glɔ̂ng-jun-lá-thát", "english": "microscope", "note": "กล้อง = camera / scope; จุล = tiny." },
         { "thai": "หลอดทดลอง", "translit": "lɔ̀ɔt-thót-lɔɔng", "english": "test tube", "note": "Literally \"experiment tube\"." },
-        { "thai": "แว่นตานิรภัย", "translit": "wɛ̂n-taa ní-rá-phai", "english": "safety goggles", "words": ["แว่นตา::glasses / eyeglasses", "นิรภัย::safety (in names of safety gear)"] }
+        { "thai": "แว่นตานิรภัย", "translit": "wɛ̂n-taa ní-rá-phai", "english": "safety goggles", "words": ["แว่นตา::glasses / eyeglasses", "นิรภัย::safety (in names of safety gear)"] },
+        { "thai": "แล็บ", "translit": "lɛ́p", "english": "lab (casual, short form)" }
       ]
     },
     {
@@ -34394,7 +34574,9 @@
         { "thai": "จุดหลอมเหลว", "translit": "jùt-lɔ̌ɔm-lěeo", "english": "melting point" },
         { "thai": "สภาพ", "translit": "sà-phâap", "english": "state / condition" },
         { "thai": "เซลเซียส", "translit": "sen-sîat", "english": "Celsius" },
-        { "thai": "ฟาเรนไฮต์", "translit": "faa-ren-hai", "english": "Fahrenheit" }
+        { "thai": "ฟาเรนไฮต์", "translit": "faa-ren-hai", "english": "Fahrenheit" },
+        { "thai": "เยือกแข็ง", "translit": "yʉ̂ak-khɛ̌ng", "english": "to freeze solid" },
+        { "thai": "หลอมเหลว", "translit": "lɔ̌ɔm-lěeo", "english": "to melt (into a liquid)" }
       ]
     },
     {
@@ -34517,7 +34699,8 @@
         { "thai": "ไฮโดรเจน", "translit": "hai-droo-jên", "english": "hydrogen" },
         { "thai": "คาร์บอน", "translit": "khaa-bɔ̂n", "english": "carbon" },
         { "thai": "ไนโตรเจน", "translit": "nai-troo-jên", "english": "nitrogen" },
-        { "thai": "คาร์บอนไดออกไซด์", "translit": "khaa-bɔ̂n-dai-ɔ́k-sai", "english": "carbon dioxide" }
+        { "thai": "คาร์บอนไดออกไซด์", "translit": "khaa-bɔ̂n-dai-ɔ́k-sai", "english": "carbon dioxide" },
+        { "thai": "สังเคราะห์", "translit": "sǎng-khrɔ́", "english": "to synthesise; synthetic" }
       ]
     },
     {
@@ -34570,7 +34753,8 @@
         { "thai": "เชื้อโรค", "translit": "chʉ́a-rôok", "english": "germ / pathogen" },
         { "thai": "เชื้อรา", "translit": "chʉ́a-raa", "english": "fungus / mould" },
         { "thai": "จุลินทรีย์", "translit": "jù-lin-sii", "english": "microorganism" },
-        { "thai": "ปรสิต", "translit": "pà-rá-sìt", "english": "parasite" }
+        { "thai": "ปรสิต", "translit": "pà-rá-sìt", "english": "parasite" },
+        { "thai": "เยื่อ", "translit": "yʉ̂a", "english": "membrane, tissue; pulp" }
       ]
     },
     {
@@ -34700,7 +34884,14 @@
         { "thai": "กล้องโทรทรรศน์", "translit": "glɔ̂ng-thoo-rá-thát", "english": "telescope", "note": "โทร- = far, as in โทรศัพท์ (telephone)." },
         { "thai": "จรวด", "translit": "jà-rùat", "english": "rocket" },
         { "thai": "นักบินอวกาศ", "translit": "nák-bin à-wá-gàat", "english": "astronaut", "note": "Literally \"space pilot\".", "words": ["นักบิน::pilot", "อวกาศ::outer space"] },
-        { "thai": "พระจันทร์", "translit": "phrá-jan", "english": "the moon" }
+        { "thai": "พระจันทร์", "translit": "phrá-jan", "english": "the moon" },
+        { "thai": "อังคาร", "translit": "ang-khaan", "english": "Tuesday; Mars (short form)" },
+        { "thai": "พุธ", "translit": "phút", "english": "Wednesday; Mercury (short form)" },
+        { "thai": "พฤหัสบดี", "translit": "phá-rʉ́-hàt-sà-bɔɔ-dii", "english": "Thursday; Jupiter (short form)" },
+        { "thai": "ศุกร์", "translit": "sùk", "english": "Friday; Venus (short form)" },
+        { "thai": "เสาร์", "translit": "sǎo", "english": "Saturday; Saturn (short form)" },
+        { "thai": "เนปจูน", "translit": "nêep-juun", "english": "Neptune (short form)" },
+        { "thai": "ยูเรนัส", "translit": "yuu-ree-nát", "english": "Uranus (short form)" }
       ]
     },
     {
@@ -34722,7 +34913,9 @@
         { "thai": "ดิน", "translit": "din", "english": "soil / earth" },
         { "thai": "ถ้ำ", "translit": "thâm", "english": "cave" },
         { "thai": "การกัดเซาะ", "translit": "gaan-gàt-sɔ́", "english": "erosion", "note": "กัด = to bite, เซาะ = to wear away." },
-        { "thai": "ดินถล่ม", "translit": "din-thà-lòm", "english": "landslide", "note": "ถล่ม = to collapse." }
+        { "thai": "ดินถล่ม", "translit": "din-thà-lòm", "english": "landslide", "note": "ถล่ม = to collapse." },
+        { "thai": "กัดเซาะ", "translit": "gàt-sɔ́", "english": "to erode" },
+        { "thai": "ละออง", "translit": "lá-ɔɔng", "english": "fine particles, spray" }
       ]
     },
     {

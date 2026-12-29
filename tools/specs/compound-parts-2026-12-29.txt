@@ -1,0 +1,195 @@
+# Parts of compounds that are words of their own but had no card (2026-12-29, the user's request).
+# thai | translit | english | topic | nouns.py tag | compounds it's in, "whole = part + part" (part~words of its English, where it has several cards)
+กรน | gron | to snore (short form) | home-bedroom | x | นอนกรน = นอน + กรน
+กระดิก | grà-dìk | to wag, wiggle | verbs-everyday-moving | x | กระดิกหาง = กระดิก + หาง
+กระติก | grà-tìk | flask, cool box | home-kitchen | n | กระติกน้ำร้อน = กระติก + น้ำร้อน
+กระบะ | grà-bà | pickup (short form); tray | travel-transport | n | รถกระบะ = รถ~car + กระบะ
+กระหาย | grà-hǎai | to thirst (for), crave | emotions-emotions-moods-body-feelings | x | กระหายน้ำ = กระหาย + น้ำ~=water
+กลุ้ม | glûm | worried, fed up | core-4-joy-hurt | x | กลุ้มใจ = กลุ้ม + ใจ~heart
+กังหัน | gang-hǎn | windmill, turbine; pinwheel | places-water-power | n | กังหันลม = กังหัน + ลม~=wind
+กัดเซาะ | gàt-sɔ́ | to erode | sci-earth | x | การกัดเซาะ = การ + กัดเซาะ
+ก๊อก | gɔ́k | tap (short form) | home-kitchen | n | ก๊อกน้ำ = ก๊อก + น้ำ~=water
+กลั่น | glàn | to distil, refine | core-3-making | x | โรงกลั่นน้ำมัน = โรง + กลั่น + น้ำมัน
+คณิต | khá-nít | maths (short form) | math-arithmetic-arithmetic-calculating-number-types | m | เลขคณิต = เลข + คณิต
+คละ | khlá | mixed, assorted | core-1-kinds-details | x | จำนวนคละ = จำนวน~amount + คละ
+คลับ | khláp | club | music-concerts | n | แฟนคลับ = แฟน~supporter + คลับ
+คลาดเคลื่อน | khlâat-khlʉ̂an | inaccurate, slightly off | stats-probability-statistical-inference | x | ความคลาดเคลื่อน = ความ~noun-maker + คลาดเคลื่อน
+ครองชีพ | khrɔɔng-chîip | to make a living (formal) | fin-good-hard-times | x | ค่าครองชีพ = ค่า~cost + ครองชีพ
+คี่ | khîi | odd (of a number) | math-arithmetic-arithmetic-calculating-number-types | x | เลขคี่ = เลข + คี่
+ค้าน | kháan | to object, disagree | core-2-law-conflict | x | ฝ่ายค้าน = ฝ่าย~=side + ค้าน ; ตัวอย่างค้าน = ตัวอย่าง~=example + ค้าน
+ค้ำ | khám | to prop up, support | core-3-support-adapt | x | ค้ำประกัน = ค้ำ + ประกัน~guarantee ; ไม้ค้ำ = ไม้~stick + ค้ำ
+มะกรูด | má-grùut | kaffir lime | food-produce-vegetables-herbs | n | ใบมะกรูด = ใบ~=leaf + มะกรูด
+ทานตะวัน | thaan-tà-wan | sunflower (short form) | nature-plants-plants-kinds-of-tree-plant | n | ดอกทานตะวัน = ดอก~flowers + ทานตะวัน
+ชบา | chá-baa | hibiscus (short form) | nature-plants-plants-kinds-of-tree-plant | n | ดอกชบา = ดอก~flowers + ชบา
+ดาวเรือง | daao-rʉang | marigold (short form) | nature-plants-plants-kinds-of-tree-plant | n | ดอกดาวเรือง = ดอก~flowers + ดาวเรือง
+ลีลาวดี | lii-laa-wá-dii | frangipani (short form) | nature-plants-plants-kinds-of-tree-plant | n | ดอกลีลาวดี = ดอก~flowers + ลีลาวดี
+อัญชัน | an-chan | butterfly pea (short form) | nature-plants-plants-kinds-of-tree-plant | n | ดอกอัญชัน = ดอก~flowers + อัญชัน
+เฟื่องฟ้า | fʉ̂ang-fáa | bougainvillea (short form) | nature-plants-plants-kinds-of-tree-plant | n | ดอกเฟื่องฟ้า = ดอก~flowers + เฟื่องฟ้า
+ไทร | sai | banyan (short form) | nature-plants-plants-kinds-of-tree-plant | n | ต้นไทร = ต้น~trees + ไทร
+โพธิ์ | phoo | bodhi tree (short form) | nature-plants-plants-kinds-of-tree-plant | n | ต้นโพธิ์ = ต้น~trees + โพธิ์
+สน | sǒn | pine (tree, wood) | nature-plants | n | ต้นสน = ต้น~trees + สน~pine
+สัก | sàk | teak | nature-plants | n | ต้นสัก = ต้น~trees + สัก~teak
+กล้า | glâa | seedling | nature-land-water-fields | n | ต้นกล้า = ต้น~trees + กล้า~seedling
+เตย | təəi | pandan | food-produce-vegetables-herbs | n | ใบเตย = ใบ~=leaf + เตย
+เพนกวิน | phen-gwin | penguin (short form) | animals-birds | n | นกเพนกวิน = นก~=bird + เพนกวิน
+อินทรี | in-sii | eagle (short form) | animals-birds | n | นกอินทรี = นก~=bird + อินทรี
+แฮมสเตอร์ | hɛm-sà-təə | hamster (short form) | animals-pets | n | หนูแฮมสเตอร์ = หนู~mouse, rat + แฮมสเตอร์
+ชีตาห์ | chii-tâa | cheetah (short form) | animals-wild-cats | n | เสือชีตาห์ = เสือ + ชีตาห์
+จากัวร์ | jaa-gua | jaguar (short form) | animals-wild-cats | n | เสือจากัวร์ = เสือ + จากัวร์
+พูม่า | phuu-mâa | puma (short form) | animals-wild-cats | n | เสือพูม่า = เสือ + พูม่า
+ต่อ | tɔ̀ɔ | wasp, hornet (short form) | animals-insects-creepy-crawlies-pests | n | ตัวต่อ = ตัว~body + ต่อ~wasp
+เล้า | láo | coop, pen (for poultry, pigs) | animals-words | n | เล้าไก่ = เล้า + ไก่~=chicken
+ฝ้าย | fâai | cotton (the plant, the fibre) | basics-materials | m | ผ้าฝ้าย = ผ้า + ฝ้าย
+ไหม | mǎi | silk (thread) | basics-materials | m | ผ้าไหม = ผ้า + ไหม~silk ; ไหมขัดฟัน = ไหม~silk + ขัด + ฟัน~tooth ; หนอนไหม = หนอน + ไหม~silk
+ซุง | sung | log, timber (whole trunks) | basics-materials | n | ไม้ซุง = ไม้~=wood + ซุง
+ข้ามฟาก | khâam-fâak | to cross to the other side | veh-boats | x | เรือข้ามฟาก = เรือ + ข้ามฟาก
+คายัค | khaa-yák | kayak (short form) | veh-boats | n | เรือคายัค = เรือ + คายัค
+เฟอร์รี่ | fəə-rîi | ferry (short form) | veh-boats | n | เรือเฟอร์รี่ = เรือ + เฟอร์รี่
+ยอชต์ | yɔ́ɔt | yacht (short form) | veh-boats | n | เรือยอชต์ = เรือ + ยอชต์
+สำราญ | sǎm-raan | to enjoy oneself, at leisure (formal) | core-4-joy-hurt | x | เรือสำราญ = เรือ + สำราญ
+บัส | bát | bus (short form) | travel-transport | n | รถบัส = รถ~car + บัส
+เก๋ง | gěng | saloon car (short form) | travel-transport | n | รถเก๋ง = รถ~car + เก๋ง
+ตุ๊กตุ๊ก | túk-túk | tuk-tuk (short form) | travel-transport | n | รถตุ๊กตุ๊ก = รถ~car + ตุ๊กตุ๊ก
+เครน | khreen | crane (for lifting) | core-4-things | n | รถเครน = รถ~car + เครน
+สปอร์ต | sà-pɔ̀ɔt | sporty | clothing | x | รถสปอร์ต = รถ~car + สปอร์ต
+ยีนส์ | yiin | jeans, denim | clothing | m | กางเกงยีนส์ = กางเกง + ยีนส์
+เชิ้ต | chə́ət | shirt (with a collar; short form) | clothing | n | เสื้อเชิ้ต = เสื้อ + เชิ้ต
+สูท | sùut | suit; suit jacket | clothing | n | ชุดสูท = ชุด~dress + สูท
+พาหนะ | phaa-hà-ná | vehicle, means of transport (formal) | travel-signs | n | ยานพาหนะ = ยาน + พาหนะ
+ไอเสีย | ai-sǐa | exhaust fumes | veh-car-parts | m | ท่อไอเสีย = ท่อ~=pipe + ไอเสีย
+แว้น | wɛ́ɛn | to race motorbikes on the street (slang) | crime-slang-crime-slang-drugs-gangs-fights | x | เด็กแว้น = เด็ก + แว้น
+ชู้ | chúu | illicit lover (when one is married) | dating-couple | n | เจ้าชู้ = เจ้า~lord + ชู้
+วาเลนไทน์ | waa-len-thai | Valentine's (short form) | dating-couple | p | วันวาเลนไทน์ = วัน~=day + วาเลนไทน์
+เขย | khə̌əi | man married into the family | family-family-husbands-wives-in-laws | n | ลูกเขย = ลูก~kid + เขย
+ซักฟอก | sák-fɔ̂ɔk | to launder, wash clean | home-cleaning | x | ผงซักฟอก = ผง + ซักฟอก
+ซักรีด | sák-rîit | to wash and iron | home-cleaning | x | ร้านซักรีด = ร้าน~store + ซักรีด
+ฟอก | fɔ̂ɔk | to cleanse, bleach; to launder (money) | home-cleaning | x | ฟอกเงิน = ฟอก + เงิน~=money ; ฟอกสีฟัน = ฟอก + สี~=colour + ฟัน~tooth
+ปลอก | plɔ̀ɔk | case, cover, sleeve | core-4-things | n | ปลอกหมอน = ปลอก + หมอน ; ปลอกคอ = ปลอก + คอ
+ปล่อง | plɔ̀ng | chimney, shaft | house | n | ปล่องควัน = ปล่อง + ควัน
+หนีบ | nìip | to clip, pinch, grip | core-3-hands | x | ไม้หนีบผ้า = ไม้~stick + หนีบ + ผ้า
+ล้วง | lúang | to reach into (a pocket, a bag) | core-3-hands | x | ล้วงกระเป๋า = ล้วง + กระเป๋า
+โบก | bòok | to wave; to flag down | core-3-hands | x | โบกมือ = โบก + มือ
+สระ | sà | to wash (hair) | home-bathroom | x | สระผม = สระ~wash + ผม~hair
+อาบ | àap | to bathe, bask (in) | home-bathroom | x | อาบน้ำ = อาบ + น้ำ~=water ; อาบแดด = อาบ + แดด
+หยอด | yɔ̀ɔt | to put in drops | med-labels | x | ยาหยอดตา = ยา + หยอด~drops + ตา~=eye
+ต้อ | tɔ̂ɔ | eye disease (cataract, glaucoma) | med-diseases | m | ต้อกระจก = ต้อ + กระจก
+หืด | hʉ̀ʉt | asthma (everyday word) | med-diseases | m | หอบหืด = หอบ~wheezing + หืด
+หนวก | nùak | deaf | med-words | x | หูหนวก = หู + หนวก
+แหบ | hɛ̀ɛp | hoarse, husky | med-symptoms | x | เสียงแหบ = เสียง~voice + แหบ
+ร้าว | ráao | cracked; (of pain) shooting, spreading | core-4-worn-out | x | ปวดร้าว = ปวด + ร้าว
+ผุ | phù | decayed, rotten, rusted through | core-4-worn-out | x | ฟันผุ = ฟัน~tooth + ผุ
+พรุน | phrun | full of holes, porous | core-4-looks | x | กระดูกพรุน = กระดูก + พรุน
+ส้น | sôn | heel (of a foot, a shoe) | body-parts-body-lower-body-pain | n | ส้นเท้า = ส้น + เท้า
+ข้อ | khɔ̂ɔ | joint (wrist, ankle) / point (in a list) | body-parts-body-lower-body-pain | n | ข้อมือ = ข้อ~joint + มือ ; ข้อเท้า = ข้อ~joint + เท้า ; ข้อศอก = ข้อ~joint + ศอก ; ข้อเสื่อม = ข้อ~joint + เสื่อม ; ข้อเคลื่อน = ข้อ~joint + เคลื่อน
+หงอก | ngɔ̀ɔk | grey, white (of hair) | people-appearance-appearance-hair-face | x | ผมหงอก = ผม~hair + หงอก
+หยิก | yìk | curly, frizzy | people-appearance-appearance-hair-face | x | ผมหยิก = ผม~hair + หยิก
+เครา | khrao | beard | people-appearance-appearance-hair-face | n |
+โด่ง | dòong | high-bridged, prominent (of a nose) | people-appearance-appearance-hair-face | x | จมูกโด่ง = จมูก + โด่ง
+แทน | thɛɛn | tanned | people-appearance | x | ผิวแทน = ผิว + แทน~tanned
+สัก | sàk | to tattoo | people-appearance | x | สักยันต์ = สัก~tattoo + ยันต์
+บึ้ง | bʉ̂ng | sulky, scowling | people-smiles | x | หน้าบึ้ง = หน้า~face / front + บึ้ง
+เยาะ | yɔ́ | to sneer, mock | people-smiles | x | ยิ้มเยาะ = ยิ้ม + เยาะ
+ทรวง | suang | chest, bosom (literary) | lang-poem-words | n | ทรวงอก = ทรวง + อก
+ลิขิต | lí-khìt | to ordain, decree (literary) | lang-poem-words | x | ฟ้าลิขิต = ฟ้า~sky + ลิขิต
+อรุณ | à-run | dawn (literary) | lang-poem-words | m | วัดอรุณ = วัด~=temple + อรุณ
+หวั่น | wàn | to be apprehensive, waver | core-4-joy-hurt | x |
+หวาด | wàat | fearful, nervous | core-4-joy-hurt | x | หวาดกลัว = หวาด + กลัว
+มะรืน | má-rʉʉn | the day after tomorrow (short form) | core-1-past-present | m | มะรืนนี้ = มะรืน + นี้
+วานซืน | waan-sʉʉn | the day before yesterday (short form) | core-1-past-present | m |
+อังคาร | ang-khaan | Tuesday; Mars (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | วันอังคาร = วัน~=day + อังคาร ; ดาวอังคาร = ดาว + อังคาร
+พุธ | phút | Wednesday; Mercury (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | วันพุธ = วัน~=day + พุธ ; ดาวพุธ = ดาว + พุธ
+พฤหัสบดี | phá-rʉ́-hàt-sà-bɔɔ-dii | Thursday; Jupiter (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | วันพฤหัสบดี = วัน~=day + พฤหัสบดี ; ดาวพฤหัสบดี = ดาว + พฤหัสบดี
+ศุกร์ | sùk | Friday; Venus (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | วันศุกร์ = วัน~=day + ศุกร์ ; ดาวศุกร์ = ดาว + ศุกร์
+เสาร์ | sǎo | Saturday; Saturn (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | วันเสาร์ = วัน~=day + เสาร์ ; ดาวเสาร์ = ดาว + เสาร์
+เนปจูน | nêep-juun | Neptune (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | ดาวเนปจูน = ดาว + เนปจูน
+ยูเรนัส | yuu-ree-nát | Uranus (short form) | sci-astronomy-astronomy-galaxies-eclipses-space-travel | p | ดาวยูเรนัส = ดาว + ยูเรนัส
+ตุ๋น | tǔn | to stew, steam slowly; to con | cooking-cooking-recipes-utensils | x | ต้มตุ๋น = ต้ม + ตุ๋น
+หมี่ | mìi | thin rice noodles | food-dishes-thai-dishes-salads-grills-noodles | m | เส้นหมี่ = เส้น~noodle + หมี่
+เจ | jee | vegan (the Chinese-Thai way) | food-ordering | x | กินเจ = กิน + เจ
+ฝอย | fɔ̌ɔi | fine strands, shreds | food-drinks-desserts-desserts-sweets | m | ฝอยทอง = ฝอย + ทอง
+ปลีก | plìik | retail (not wholesale) | biz-sales-marketing | x | ขายปลีก = ขาย + ปลีก
+เฟ้อ | fə́ə | excessive, inflated | fin-good-hard-times | x | เงินเฟ้อ = เงิน~=money + เฟ้อ
+เดบิต | dee-bìt | debit | fin-banking | m | บัตรเดบิต = บัตร + เดบิต
+ปัน | pan | to share out | core-3-support-adapt | x | แบ่งปัน = แบ่ง + ปัน ; ปันผล = ปัน + ผล~=result
+ผสาน | phà-sǎan | to join, knit together | core-3-support-adapt | x | ผสมผสาน = ผสม + ผสาน
+ป้อง | pɔ̂ng | to shield, protect | core-3-support-adapt | x | ป้องกัน = ป้อง + กัน~guard
+ประมง | prà-mong | fishing, fisheries | work-jobs-jobs-service-trades | m | ชาวประมง = ชาว + ประมง ; เรือประมง = เรือ + ประมง
+บัญชาการ | ban-chaa-gaan | to command | mil-forces | x | ผู้บัญชาการ = ผู้~person + บัญชาการ
+มีตติ้ง | mîit-tîng | meeting, get-together (from English) | music-concerts | m | แฟนมีตติ้ง = แฟน~supporter + มีตติ้ง
+ร็อก | rɔ́k | rock (music) | music-industry | m | เพลงร็อก = เพลง~=song + ร็อก
+ป๊อป | póp | pop (music) | music-industry | m | เพลงป๊อป = เพลง~=song + ป๊อป
+วาย | waai | BL, boys' love (from "Y") | news-social | x | นิยายวาย = นิยาย + วาย ; สาววาย = สาว~girl + วาย
+ซับ | sáp | subtitles (short form) | news-social | m | ซับไทย = ซับ~subtitles + ไทย~=Thai
+ระนาด | rá-nâat | ranat (Thai xylophone) | music-thai-instruments | n | ระนาดเอก = ระนาด + เอก ; ระนาดทุ้ม = ระนาด + ทุ้ม
+ทุ้ม | thúm | deep, low (of a sound) | music-listening | x | เสียงทุ้ม = เสียง~voice + ทุ้ม
+เสนาะ | sà-nò | melodious (literary) | lang-poetry-forms | x | ทำนองเสนาะ = ทำนอง + เสนาะ
+ไซไฟ | sai-fai | sci-fi | hobbies | m | หนังไซไฟ = หนัง~film + ไซไฟ
+บู๊ | búu | action (film); to fight | hobbies | x | หนังบู๊ = หนัง~film + บู๊
+เต๋า | tǎo | dice (short form) | hobbies | n | ลูกเต๋า = ลูก~balls + เต๋า
+ไรเฟิล | rai-fə̂n | rifle (short form) | mil-weapons | n | ปืนไรเฟิล = ปืน + ไรเฟิล
+ลูกซอง | lûuk-sɔɔng | shotgun (short form) | mil-weapons | n | ปืนลูกซอง = ปืน + ลูกซอง
+พลอง | phlɔɔng | staff, long stick (short form) | mil-traditional | n | ไม้พลอง = ไม้~stick + พลอง
+ศร | sɔ̌ɔn | arrow (of a bow) | mil-traditional | n | ย้อนศร = ย้อน + ศร
+พ่าย | phâai | to lose, be beaten (written) | mil-war | x | พ่ายแพ้ = พ่าย + แพ้~defeated
+ลี้ภัย | líi-phai | to flee, seek refuge | mil-war | x | ผู้ลี้ภัย = ผู้~person + ลี้ภัย
+ลวง | luang | to deceive, lure | crime-scams | x | หลอกลวง = หลอก + ลวง
+ไถ่ | thài | to redeem, ransom | crime-violent | x | ค่าไถ่ = ค่า~cost + ไถ่ ; ไถ่โทษ = ไถ่ + โทษ~punishment
+ไอซ์ | ai | crystal meth (short form) | crime-drugs-vice | m | ยาไอซ์ = ยา + ไอซ์
+ย่อง | yɔ̂ng | to tiptoe, creep | crime-theft | x | ย่องเบา = ย่อง + เบา~soft
+ต้าน | tâan | to resist, withstand | core-2-law-conflict | x | ต่อต้าน = ต่อ~continue + ต้าน ; ยาต้านเศร้า = ยา + ต้าน + เศร้า
+ต้านทาน | tâan-thaan | to resist, hold out against | core-2-law-conflict | x | ความต้านทาน = ความ~noun-maker + ต้านทาน
+ปราม | praam | to warn off, restrain | core-2-law-conflict | x | ปราบปราม = ปราบ + ปราม
+แถลง | thà-lɛ̌ɛng | to announce, state officially | news-press | x | แถลงข่าว = แถลง + ข่าว
+ทารุณ | thaa-run | cruel, brutal | animals-words-animal-words-care-conservation | x | ทารุณกรรม = ทารุณ + กรรม~==karma
+ปลอด | plɔ̀ɔt | free of, without (danger, smoke) | core-4-quality | x | ปลอดภัย = ปลอด + ภัย
+มั่น | mân | firm, steadfast | core-4-quality | x | ยึดมั่น = ยึด + มั่น ; เชื่อมั่น = เชื่อ + มั่น ; มุ่งมั่น = มุ่ง + มั่น
+ถี่ | thìi | frequent, close together | core-4-quality | x | ความถี่ = ความ~noun-maker + ถี่
+หลาก | làak | various, all sorts of | core-1-kinds-details | x | หลากหลาย = หลาก + หลาย~=many
+สูญ | sǔun | to vanish, be lost | core-3-doing | x | สูญเสีย = สูญ + เสีย~lose ; สูญพันธุ์ = สูญ + พันธุ์
+โยง | yoong | to link, tie together | core-3-doing | x | เชื่อมโยง = เชื่อม + โยง
+พ่วง | phûang | to tow; to attach, bundle | core-3-doing | x | ปลั๊กพ่วง = ปลั๊ก + พ่วง
+โน้ม | nóom | to bend, lean (towards) | verbs-everyday-moving | x | แนวโน้ม = แนว~style + โน้ม
+เบี่ยง | bìang | to swerve, turn aside | verbs-everyday-moving | x | ทางเบี่ยง = ทาง~path + เบี่ยง
+ร่อน | rɔ̂ɔn | to glide | verbs-everyday-moving | x | เครื่องร่อน = เครื่อง~engine + ร่อน
+ผจญ | phà-jon | to face, battle (danger) | core-3-conflict | x | ผจญภัย = ผจญ + ภัย
+ลาม | laam | to spread (of fire, disease) | core-3-sudden-slow | x | ลุกลาม = ลุก + ลาม
+ละออง | lá-ɔɔng | fine particles, spray | sci-earth | m | ฝุ่นละออง = ฝุ่น + ละออง
+บาดาล | baa-daan | the underworld; deep underground | nature-land-water-fields | m | น้ำบาดาล = น้ำ~=water + บาดาล
+เลียน | lian | to mimic, copy | core-3-behaviour | x | เลียนแบบ = เลียน + แบบ~kind
+เอนเอียง | een-iang | leaning; biased | stats-probability-statistical-inference | x | ความเอนเอียง = ความ~noun-maker + เอนเอียง
+เบ้ | bêe | twisted, lopsided | stats-probability-statistical-inference | x | ความเบ้ = ความ~noun-maker + เบ้
+เบี่ยงเบน | bìang-been | to deviate; to divert | stats-probability-statistical-inference | x | ส่วนเบี่ยงเบน = ส่วน~=part + เบี่ยงเบน
+แปรปรวน | prɛɛ-pruan | changeable, unsettled (weather, mood) | weather-weather-rain-sun-wind | x | ความแปรปรวน = ความ~noun-maker + แปรปรวน
+แจ่ม | jɛ̀m | bright, clear; great (casual) | weather-weather-rain-sun-wind | x | แจ่มใส = แจ่ม + ใส
+แปรผัน | prɛɛ-phǎn | to vary (with) | math-algebra | x | การแปรผัน = การ + แปรผัน
+แปร | prɛɛ | to change, vary | math-algebra | x | ตัวแปร = ตัว~body + แปร
+เฉื่อย | chʉ̀ai | sluggish, inert | core-4-character | x | ความเฉื่อย = ความ~noun-maker + เฉื่อย
+เยือกแข็ง | yʉ̂ak-khɛ̌ng | to freeze solid | sci-heat | x | จุดเยือกแข็ง = จุด~dot + เยือกแข็ง
+หลอมเหลว | lɔ̌ɔm-lěeo | to melt (into a liquid) | sci-heat | x | จุดหลอมเหลว = จุด~dot + หลอมเหลว
+สังเคราะห์ | sǎng-khrɔ́ | to synthesise; synthetic | sci-chemistry | x | การสังเคราะห์ = การ + สังเคราะห์
+เยื่อ | yʉ̂a | membrane, tissue; pulp | sci-biology | m | เยื่อหุ้มเซลล์ = เยื่อ + หุ้ม + เซลล์
+พ้อง | phɔ́ɔng | to coincide, be the same (in sound, meaning) | lang-reading-reading-writing-punctuation-typing | x | สั่นพ้อง = สั่น + พ้อง
+แล็บ | lɛ́p | lab (casual, short form) | sci-method | n | ห้องแล็บ = ห้อง~=room + แล็บ
+แวดล้อม | wɛ̂ɛt-lɔ́ɔm | to surround | core-4-space | x | สภาพแวดล้อม = สภาพ + แวดล้อม ; สิ่งแวดล้อม = สิ่ง + แวดล้อม
+ทแยงมุม | thá-yɛɛng-mum | diagonal, corner to corner | math-geometry-geometry-lines-angles-trigonometry | x | เส้นทแยงมุม = เส้น~=line + ทแยงมุม
+อารบิก | aa-rá-bìk | Arabic | lang-reading-reading-writing-punctuation-typing | p | เลขอารบิก = เลข + อารบิก
+อุทาน | ù-thaan | to exclaim | core-3-talking | x | คำอุทาน = คำ~=word + อุทาน
+บุพบท | bùp-phá-bòt | preposition (short form) | lang-grammar-grammar-terms-sounds-tones | n | คำบุพบท = คำ~=word + บุพบท
+สรรพนาม | sàp-phá-naam | pronoun (short form) | lang-grammar-grammar-terms-sounds-tones | n | คำสรรพนาม = คำ~=word + สรรพนาม
+วิเศษณ์ | wí-sèet | adverb (short form) | lang-grammar-grammar-terms-sounds-tones | n | คำวิเศษณ์ = คำ~=word + วิเศษณ์
+สันธาน | sǎn-thaan | conjunction (short form) | lang-grammar | n | คำสันธาน = คำ~=word + สันธาน
+บรรจง | ban-jong | with great care, neatly | core-4-skill-drive | x | ตัวบรรจง = ตัว~body + บรรจง
+ศักราช | sàk-gà-râat | era (for counting years) | core-1-old-literary | n | พุทธศักราช = พุทธ + ศักราช ; คริสต์ศักราช = คริสต์ + ศักราช
+ตราบ | tràap | as long as, until (literary) | core-1-old-literary | x | ตราบใด = ตราบ + ใด
+มินิ | mí-ní | mini | adjectives | x | มินิบาร์ = มินิ + บาร์
+มาฆบูชา | maa-khá-buu-chaa | Makha Bucha (short form) | religion-religion-merit-karma-faiths | p | วันมาฆบูชา = วัน~=day + มาฆบูชา
+วิสาขบูชา | wí-sǎa-khà-buu-chaa | Visakha Bucha (short form) | religion-religion-merit-karma-faiths | p | วันวิสาขบูชา = วัน~=day + วิสาขบูชา
+ใบลาน | bai-laan | palm leaf (for manuscripts) | lang-literature | n | คัมภีร์ใบลาน = คัมภีร์ + ใบลาน
+สังข์ | sǎng | conch shell | cul-life-events | n | รดน้ำสังข์ = รดน้ำ + สังข์
+ยันต์ | yan | yantra (sacred design, for protection) | cul-ghosts-amulets-fortunes-luck | n |
+บน | bon | to make a vow to a spirit | cul-ghosts-amulets-fortunes-luck | x | แก้บน = แก้ + บน~vow
+ชง | chong | to clash (with your zodiac year) | cul-ghosts-amulets-fortunes-luck | x | ปีชง = ปี~=year + ชง~clash ; แก้ชง = แก้ + ชง~clash
+การ์ด | gáat | guard (in fighting) | muay-thai-muay-thai-strikes-defence | m |
+แนะ | nɛ́ | to suggest, advise | core-3-invite-provoke | x | แนะนำ = แนะ + นำ ; แนะแนว = แนะ + แนว~style
+วอร์ม | wɔɔm | to warm up | gym | x | วอร์มเสียง = วอร์ม + เสียง~voice
+ลู่ | lûu | lane, track (for running) | gym | n | ลู่วิ่ง = ลู่ + วิ่ง
