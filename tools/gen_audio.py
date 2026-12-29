@@ -40,6 +40,7 @@ MANIFEST = AUDIO_DIR / 'manifest.json'
 CLASSIFIERS = ROOT / 'data' / 'classifiers.json'  # its counted phrases aren't recorded (see the notes' loop)
 SPELLING_PARTS = ROOT / 'data' / 'spelling-parts.json'
 TIME_PHRASES = ROOT / 'data' / 'time-phrases.json'
+ETYMOLOGY = ROOT / 'data' / 'etymology.json'
 LEARN_PHRASES = ROOT / 'data' / 'learn-phrases.json'
 
 # manifest language -> card field
@@ -257,7 +258,9 @@ async def main():
     clf = json.loads(CLASSIFIERS.read_text()) if CLASSIFIERS.exists() else {}
     counted = {n['phrase'] for c in clf.get('classifiers', []) for n in c['nouns'] + c.get('more', [])}
     counted |= {n['phrase'] for n in clf.get('self', []) + clf.get('plain', [])}
-    for text in [c.get('note', '') for d in decks for c in d['cards']] + [d.get('about', '') for d in decks]:
+    # And the word dialog's Origin lines (2026-12-29): the parts they name.
+    origins = list(json.loads(ETYMOLOGY.read_text()).values()) if ETYMOLOGY.exists() else []
+    for text in [c.get('note', '') for d in decks for c in d['cards']] + [d.get('about', '') for d in decks] + origins:
         for run in THAI_RUN.findall(text):
             if not playable_thai(run) or ('th', run) in entries or run in counted:
                 continue

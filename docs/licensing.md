@@ -30,6 +30,7 @@ recordings need marking as not covered, but they would under any licence.
 | Noto Looped Thai, Noto Sans Thai (Google) | `fonts/` | SIL Open Font License 1.1 | Ships alongside, staying under the OFL (`fonts/OFL.txt`) |
 | EFF large wordlist | `vendor/eff_large_wordlist.txt` | CC BY 3.0 US | Data, credited in Settings → Credits |
 | Word frequencies, from OpenSubtitles 2018 via FrequencyWords (Hermit Dave) | `data/frequency.json` | CC BY-SA 4.0 (and PyThaiNLP's word lists, CC0) | Creative Commons lists BY-SA 4.0 as one-way compatible with GPLv3. ShareAlike: the file stays BY-SA (or GPLv3) |
+| Word origins, from Wiktionary via kaikki.org | `data/etymology.json`, `tools/specs/etymology.json` | CC BY-SA 4.0 | As the word frequencies: ShareAlike, so the files stay BY-SA |
 | FSRS-5 (Open Spaced Repetition) | `app.js` implements its published formulas and default parameters; no code copied | MIT (their implementations) | Compatible; credited |
 
 vendor/README.md lists each vendored file's version, source and licence. Settings → Credits credits them

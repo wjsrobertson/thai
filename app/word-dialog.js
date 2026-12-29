@@ -285,10 +285,15 @@ export function showWordPop(anchor, card) {
   popEnter(() => showWordPop(anchor, card), { home: !!symbol });
   const clf = clfData && clfSection(card);
   const made = madeOfSection(card);
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, context, topics, symbolWords].filter(Boolean));
+  const origin = originSection(card);
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, context, topics, symbolWords, origin].filter(Boolean));
   if (!compoundParts && !made && !card.alpha && !card.time) loadCompounds().then(() => { // as the classifiers, below
     const sec = big.isConnected && madeOfSection(card);
     if (sec) (tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
+  });
+  if (!origins && !card.alpha && !card.time) loadOrigins().then(() => { // as the compounds, above
+    const sec = big.isConnected && originSection(card);
+    if (sec) els.wordModalBody.append(sec);
   });
   if (!clfData && !card.alpha && !card.time) loadClf().then(() => { // fetched the first time a word opens
     const sec = clfData && wordModalShows(card) && clfSection(card);
@@ -309,6 +314,26 @@ function madeOfSection(card) {
   const parts = compoundParts?.[cardKey(card)]?.map((k) => state.cardIndex.get(k)?.card);
   const words = parts?.every(Boolean) ? parts : phraseWords(card);
   return words && phraseWordList(words);
+}
+
+// Where the word comes from, a line at the foot of its dialog (2026-12-29, the user's request): data/etymology.json,
+// a card's key -> its line (tools/etymology.py, which has the longer notes and the sources; the user's call: "in the
+// app we will only have the summary line"). A word whose origin isn't known has none.
+let origins = null;
+let originLoad = null;
+function loadOrigins() {
+  originLoad ||= fetch('data/etymology.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`etymology.json: ${res.status}`))))
+    .then((data) => { origins = data; })
+    .catch(() => { originLoad = null; }); // tried again with the next word
+  return originLoad;
+}
+function originSection(card) {
+  const line = !card.alpha && !card.time && origins?.[cardKey(card)];
+  if (!line) return null;
+  const box = popEl('div', 'pop-origin');
+  box.append(popEl('div', 'tones-head', 'Origin'), noteText(popEl('p'), line));
+  return box;
 }
 
 // A noun's classifier, under its buttons, a line each (2026-12-02, the user: "add classifiers to the word

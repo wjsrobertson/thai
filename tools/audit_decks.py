@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import card_history  # tools/, beside this file
 import compounds
+import etymology
 import decks_io
 
 DECKS_JSON = Path(__file__).resolve().parent.parent / 'data' / 'decks.json'
@@ -262,6 +263,7 @@ def main():
     # CLAUDE.md "Saved progress and backups"; tools/card_history.py).
     errors['card key gone without a record in data/card-history.json'] += card_history.check(quiet=True)
     errors['data/compounds.json (tools/compounds.py)'] += compounds.problems(decks)
+    errors['data/etymology.json (tools/etymology.py)'] += etymology.problems(decks)
     print(f"{len(decks)} topics, {len(cards)} cards, {len({(c['thai'], c['english']) for _, c in cards})} distinct")
     show('Errors', errors, 20)
     if '--errors' not in sys.argv:

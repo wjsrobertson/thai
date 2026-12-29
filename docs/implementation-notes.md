@@ -14866,3 +14866,22 @@ The user: parts with no card of their own "should all be given cards", if sensib
 - **Classifiers** for 56 of the 61 countable ones. Where two are said, the commoner or the one its long word has (the user's request): ก๊อก and กังหัน ตัว, สังข์ อัน, ยันต์ แผ่น.
 - **In no story yet.**
 - **Left:** pieces only used inside words (ยนต์, วิทยา, ภาย), to be explained in Word by word without a card, if wanted.
+
+## Where words come from (2026-12-29)
+
+The user: "how hard would it be for us to research the etymology of each word?", then a trial of 100, then "your research should keep
+the summary line and longer text, but in the app we will only have the summary line displayed at the bottom of the word dialog".
+
+- **Origin** (`originSection`, word-dialog.js): a line at the foot of a word's dialog, under its topics. Its Thai plays, as a note's does.
+  Not in a phrase's. The file's fetched with the first word opened, as the compounds are.
+- **The research** is `tools/specs/etymology.json`, by card: the summary, a longer note where there's something to say, how sure it is
+  and where it's from. `tools/etymology.py` makes `data/etymology.json` from it, summaries only, and its docstring has the rules.
+- **By card, not spelling:** ผม "I" and "hair", บน "on" and "to make a vow", มัน "it" and "oily" are told apart.
+- **Shown:** sure and likely ones. Not the partial ones (a relative in Lao, no origin), nor those with nothing found.
+- **The first 1,000** most-used words not made of others, and the trial's 100: 1,085 spellings, 1,340 cards. 993 cards show a line
+  (855 sure, 138 likely); 219 partial and 128 unknown don't.
+- **Source:** Wiktionary's Thai entries by kaikki.org (CC BY-SA 4.0), credited in Settings, the README and docs/licensing.md. It has an
+  etymology for 87% of the 1,000 most used and 66% of all 5,293. Not cross-checked against the Royal Institute's dictionary. Web searches
+  for the gaps found next to nothing (one lead in seven, a blog's), so gaps are left as unknown.
+- **Its weak side:** nearly everything rests on the one source, and Proto-Tai forms and early Chinese loans are scholars' reconstructions.
+- Checked headless: `tools/probes/word_origin.py`.

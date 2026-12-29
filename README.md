@@ -36,6 +36,9 @@ These are also listed in the app, under Settings → About.
 - **Most used words:** counted from the OpenSubtitles 2018 Thai list in Hermit Dave's
   [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0), split into words with
   [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp)'s word lists (CC0).
+- **Word origins:** based on [Wiktionary](https://en.wiktionary.org)'s Thai entries, by its contributors
+  (CC BY-SA 4.0), as extracted by [kaikki.org](https://kaikki.org) (Tatu Ylonen's Wiktextract), shortened
+  and reworded.
 - **Scheduling:** FSRS, the Free Spaced Repetition Scheduler, from the
   [Open Spaced Repetition](https://github.com/open-spaced-repetition) project (MIT).
 - **Handwriting:** Write → From memory recognises letters with a model trained on Burapha-TH,
@@ -82,6 +85,8 @@ and keep their own terms:
 - **`data/speak-model.json`, the tone model:** trained partly on LOTUS (CC BY-NC-SA 3.0) and C-COST
   (CC BY-NC-SA 4.0), so non-commercial and share-alike, and partly on the recordings above.
 - **`data/frequency.json`, the word counts:** from OpenSubtitles 2018 by way of FrequencyWords,
+  CC BY-SA 4.0.
+- **`data/etymology.json` and `tools/specs/etymology.json`, the word origins:** adapted from Wiktionary,
   CC BY-SA 4.0.
 - **`vendor/` and `fonts/`:** other people's work under their own licences (MIT, Apache 2.0,
   CC BY 3.0 US, SIL Open Font License 1.1), listed in `vendor/README.md` and `fonts/OFL.txt`.

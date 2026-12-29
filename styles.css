@@ -3508,6 +3508,9 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .pop-topics { margin: 12px 0 0; border-top: 1px solid var(--border); }
 .pop-topics .ctx-from { display: flex; margin: 0; }
 .pop-actions + .pop-topics { margin-top: 4px; }
+/* Where the word comes from, at the foot (2026-12-29). */
+.pop-origin { margin: 12px 0 0; border-top: 1px solid var(--border); }
+.pop-origin p { margin: 0; padding: 0 2px 4px; font-size: calc(15px * var(--fs, 1)); overflow-wrap: anywhere; }
 
 /* Tones (toneSection): each syllable's tone and its rule, under a heading (always open: it was a
    row of small curves that opened, until 2026-10-14). */
