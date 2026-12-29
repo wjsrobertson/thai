@@ -14842,3 +14842,13 @@ The user asked which word list Add put a compound word in, then "why not have th
   leaves the word in the other list if it was there already.
 - A topic's, the Dictionary's and the Alphabet's Add are one block still.
 - Checked headless: `row_swipe.py … vocab`.
+
+## A compound's words in its dialog (2026-12-29)
+
+The user: "in the same way that phrases have each word on the phrase card, I'd like compound words to also have each word listed on the word card".
+
+- **Word by word** (`madeOfSection`, word-dialog.js), the phrase dialog's own list (`phraseWordList`): each part's Thai, transliteration and meaning, with its bookmark, Play and ›; a tap opens it, and ‹ comes back. Under the
+  buttons and the classifier, over the tones.
+- **From** `data/compounds.json`, 3,836 words. A part that's a compound shows its own parts in its own dialog. Or from a card's own `words`: the 251 phrases such as ไม่ดี that are in topics of words.
+- The file's fetched with the first word opened, and the list put in when it comes, as the classifiers are.
+- Checked headless: `tools/probes/word_parts.py`.

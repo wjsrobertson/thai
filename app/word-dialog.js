@@ -15,6 +15,7 @@ import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunO
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
 import { cardNote, lineIcon, noteText, PHONE_LAYOUT, popEl, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
 import { knowButton } from './vocab.js';
+import { compoundParts, loadCompounds } from './vocab-lists.js';
 import { englishMarked } from './wordlist.js';
 
 // A tapped word (a story's, a Topics row's Thai, or a card back's Thai): say it, light it (`anchor`:
@@ -283,7 +284,12 @@ export function showWordPop(anchor, card) {
   const symbolWords = symbol && glyphWordsSection(`symbol:${symbol}`, `Words with ${card.thai}`, glyphMatchers.text(symbol));
   popEnter(() => showWordPop(anchor, card), { home: !!symbol });
   const clf = clfData && clfSection(card);
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, context, topics, symbolWords].filter(Boolean));
+  const made = madeOfSection(card);
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, made, tones?.el, context, topics, symbolWords].filter(Boolean));
+  if (!compoundParts && !made && !card.alpha && !card.time) loadCompounds().then(() => { // as the classifiers, below
+    const sec = big.isConnected && madeOfSection(card);
+    if (sec) (els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
+  });
   if (!clfData && !card.alpha && !card.time) loadClf().then(() => { // fetched the first time a word opens
     const sec = clfData && wordModalShows(card) && clfSection(card);
     if (sec) actions.after(sec);
@@ -293,6 +299,16 @@ export function showWordPop(anchor, card) {
   fitPopWord(big);
   tones?.shown();
   els.wordModalClose.focus({ preventScroll: true });
+}
+
+// A compound's words, as a phrase's dialog lists its own (2026-12-29, the user's request): its parts by
+// data/compounds.json, เสือ and ดาว for เสือดาว; or those its card lists (ไม่ดี, in a topic of words). A part that's
+// a compound itself has its own, in its dialog.
+function madeOfSection(card) {
+  if (card.alpha || card.time) return null;
+  const parts = compoundParts?.[cardKey(card)]?.map((k) => state.cardIndex.get(k)?.card);
+  const words = parts?.every(Boolean) ? parts : phraseWords(card);
+  return words && phraseWordList(words);
 }
 
 // A noun's classifier, under its buttons, a line each (2026-12-02, the user: "add classifiers to the word
