@@ -70,16 +70,11 @@ const further = (i) => { // the family's families: น่าสนใจ, from �
   while (todo.length) for (const c of kids[todo.pop()]) if (!seen.has(c)) { seen.add(c); out.push(c); todo.push(c); }
   return out.sort(used);
 };
-const mixed = (list) => { // one you know, one you don't, the most used of each first; what's left over at the end
-  const a = list.filter((i) => known.has(i)), b = list.filter((i) => !known.has(i)), out = [];
-  while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); }
-  return out;
-};
 const RING = [[17, 13], [50, 9], [83, 13], [16, 50], [84, 50], [17, 87], [50, 91], [83, 87]];
 const LOW = [[17, 72], [83, 72], [50, 76], [17, 92], [83, 92], [50, 94]];
 
 function layout(i) { // [word, x, y, the word its line goes to or -1 for the middle]
-  const p = [...new Set(W[i].p)], c = mixed(kids[i]), out = [];
+  const p = [...new Set(W[i].p)], c = kids[i], out = [];
   if (!p.length) { c.slice(page * 8, page * 8 + 8).forEach((w, n) => out.push([w, ...RING[n], -1])); return { out, size: 8 }; }
   if (c.length || p.length > 2) { // made of these, above; goes into those, below
     const xs = p.length === 1 ? [50] : p.length === 2 ? [27, 73] : p.map((_, n) => 15 + 70 * n / (p.length - 1));
@@ -89,7 +84,7 @@ function layout(i) { // [word, x, y, the word its line goes to or -1 for the mid
   }
   p.forEach((w, n) => { // a word that goes no further: its parts, each with two others it makes
     const [y, far] = n ? [74, 91] : [26, 9], at = out.push([w, 50, y, -1]) - 1;
-    mixed(kids[w]).filter((k) => k !== i && !p.includes(k) && !out.some((o) => o[0] === k)).slice(page * 2, page * 2 + 2).forEach((k, m) => out.push([k, [19, 81][m], far, at]));
+    kids[w].filter((k) => k !== i && !p.includes(k) && !out.some((o) => o[0] === k)).slice(page * 2, page * 2 + 2).forEach((k, m) => out.push([k, [19, 81][m], far, at]));
   });
   return { out, size: 2 };
 }
