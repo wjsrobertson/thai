@@ -192,6 +192,56 @@ WAYS = {
 }
 
 
+# The word family web's words: any off its edge or over another, over some words of each kind.
+WEB_CLASHES = """(async () => { await loadFamilies(); const keys = Object.keys(compoundParts); const all = [...new Set([...keys, ...Object.values(compoundParts).flat()])].filter((k) => state.cardIndex.has(k));
+  const bad = []; for (let i = START; i < all.length; i += STEP) { showFamilyPop(all[i]); const w = document.querySelector('.wf-web').getBoundingClientRect();
+    const b = [...document.querySelectorAll('.wf-word')].map((e) => e.getBoundingClientRect());
+    if (!b.length || b.some((r, n) => r.left < w.left - 1 || r.right > w.right + 1 || r.top < w.top - 1 || r.bottom > w.bottom + 1 || b.some((q, m) => m > n && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1))) bad.push(all[i]);
+    if (i % 25 === 0) hideWordPop(); }
+  hideWordPop(); return bad; })()"""
+
+
+@test
+def word_family(open_app):
+    """The word family web (Dev features): the way in, ‹ along the words walked, each way out, and no word over another."""
+    with open_app() as a:
+        up = lambda: a.shown('#word-modal')
+        mid = lambda: a.js("document.querySelector('.wf-word.middle .wf-th')?.textContent || ''")
+        word = lambda: a.js("document.querySelector('#word-modal .pop-word')?.textContent || ''")
+        a.ev('loadFamilies()')
+        key = a.ev("Object.values(compoundParts).flat().find((k) => k.startsWith('ใจ::'))")
+        go = f'showWordPop(null, state.cardIndex.get({key!r}).card)'
+        a.ev(go)
+        a.ok('Dev features off: no way in', up() and not a.shown('.pop-family'))
+        a.ev("hideWordPop(); setSettings({ devFeatures: true })")
+        for way, out in WAYS.items():
+            a.ev(go)
+            a.tap('.pop-family .ctx-from')
+            a.ok('the web opens on the word', mid() == 'ใจ', mid())
+            first = a.js("document.querySelector('.wf-word:not(.middle) .wf-th').textContent")
+            a.tap('.wf-word:not(.middle)')
+            a.ok('a word tapped is in the middle', mid() == first, [mid(), first])
+            a.tap('.wf-word.middle')
+            a.ok('the middle opens its word', word() == first, [word(), first])
+            out(a)
+            a.ok(f'a word from the web: {way} goes back to it', mid() == first, [mid(), first])
+            a.tap('#word-modal-back')
+            a.ok('‹ goes back along the words', mid() == 'ใจ', mid())
+            a.tap('.wf-word:not(.middle)')
+            out(a)
+            a.ok(f'the web: {way} closes it all', not up())
+        a.ev("showStoryPop(null, state.decks.find((d) => d.passage))")
+        a.ev(go)
+        a.tap('.pop-family .ctx-from')
+        a.key('Escape')
+        a.ok('over a story, a close goes back to the story', up() and not mid() and not word())
+        a.ev('hideWordPop()')
+        bad = a.ev(WEB_CLASHES.replace('START', '0').replace('STEP', '60'))
+        a.ok('no word off the web or over another', bad == [], bad)
+        a.clean('the word family web')
+        return a
+
+
 @test
 def dialogs(open_app):
     """Where a close returns to (CLAUDE.md): a word closes to what it was opened over, ‹ goes back one."""

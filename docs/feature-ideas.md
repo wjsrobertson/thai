@@ -1,10 +1,10 @@
 # Feature ideas
 
-Candidates suggested on 2026-12-30, when the user asked for ideas. None is agreed or built. Each was searched
+Candidates suggested on 2026-12-30, when the user asked for ideas. One is built, behind Dev features (7). Each was searched
 for in the code and the notes that day and not found; check again before starting one, and update its line here
 when it's built or dropped.
 
-**Being discussed:** Word family web (7).
+**Built, behind Settings → Update → Dev features:** Word family web (7; 2026-12-30).
 
 ## First batch
 
@@ -36,7 +36,8 @@ The user: "these are cool".
    part and on. Known words lit, the rest dim, so it fills in. *Has:* the same data.
    *Mock-up* (2026-12-30): `mockups/word-web.html`, its words from `tools/word_web_mock.py --write`. Eight or so words
    at a time, the most used first, known or not (the user's call), with Whole family listing all of them.
-   *Needs first:* missing links judged. compounds.json only has a word when every part has a card in the right sense,
+   *Built* the same day: `app/word-family.js`, and a section in docs/implementation-notes.md.
+   *Still needs:* missing links judged. compounds.json only has a word when every part has a card in the right sense,
    so รถเมล์ isn't under รถ, nor ขอบใจ and ภูมิใจ under ใจ. By spelling, 2,255 words may belong to a family they aren't
    linked to; many are chance (สามารถ and รถ). They'd go in as links to one part, apart from compounds.json, which
    Vocabulary needs whole.

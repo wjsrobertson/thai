@@ -10874,7 +10874,7 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 
 ## Backlog
 
-- **Feature ideas:** eleven candidates (2026-12-30), none agreed yet, are in docs/feature-ideas.md.
+- **Feature ideas:** eleven candidates (2026-12-30) are in docs/feature-ideas.md.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
@@ -14907,3 +14907,29 @@ marked as known". Fading words goes by answers on Cards and Check words you know
   brings them back later. A miss there doesn't make a word not known.
 - Tested: `test.py newest-words` (new); `tools/probes/home_next_words.py` at 390×664, 430×844 and 1280×800 (it takes "The next common
   word takes" now too). Not yet tried on the iPhone.
+
+## The word family web, behind Dev features (2026-12-30)
+
+The user picked it from docs/feature-ideas.md, tried a mock-up (`mockups/word-web.html`), then: "re-add the dev features setting and put
+this feature behind it - then add it please".
+
+- **Settings → Update → Dev features** is back, off by default (`devFeatures`; Settings is a free-form backup section, so no upgrader
+  step). The code asks the setting itself: no `html.dev` or `.dev-only` this time, as nothing in the page's HTML is behind it. A store
+  still holding an old `devFeatures: true` turns it on.
+- **The way in:** a word's dialog has **Word family** under Word by word: "Makes 80 words", or for a word that goes no further "See what
+  its parts make". None for a phrase, or a word with no family.
+- **The web** (`app/word-family.js`, `showFamilyPop`) is a page of the word dialog. The word is in the middle with eight of the words it
+  makes round it, the most used first, known or not (the user's call). Known ones are solid and outlined in the accent, the rest dashed.
+  A compound has its parts above and what it makes below; one that makes nothing has its two parts, each with two others they make.
+  A tap moves a word to the middle and says it; the middle one opens its dialog. **Next few** goes through the rest.
+- **Under it, the whole family as a list,** 12 at a time, so nothing is only in the web (the user: "how do we know we arent' mssing
+  important links"): Made of, Makes, Further on (made from those), and **Not linked yet**.
+- **Not linked yet** is words spelt with it at one end that no link has. compounds.json has a word only when every part has a card in the
+  right sense, so รถเมล์ isn't under รถ, nor ภูมิใจ under ใจ. Unchecked, and some are chance (สามารถ), so they're never in the web.
+  Judging them (2,255 by tools/word_web_mock.py) is still to do, as links apart from compounds.json, which Vocabulary needs whole.
+- **Ways out:** each word gone to is a page, so ‹ walks back. A word opened from the web closes back to it (`home: 'family'`). A close from
+  the web itself goes to what the dialog was opened over, or shuts it, not back through each word: only the latest web keeps `home`.
+- **Nothing overlaps:** words are pushed clear of each other (`settle`), and the web grows taller, and scrolls, when they don't fit.
+- **Checked** headless: `tools/test.py word-family` (the setting off, ‹, each way out, over a story) and the whole suite;
+  `tools/probes/word_family.py` over one word in four at 390x664, 390x664 with the largest text, 430x844 and 1280x800: none overlapping or
+  cut off, about 20 ms to open. No layout check run. Not yet tried on the iPhone.

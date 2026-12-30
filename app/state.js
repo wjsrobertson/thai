@@ -380,6 +380,7 @@ export const els = {
   psAnswers: document.getElementById('ps-answers'),
   psNo: document.getElementById('ps-no'),
   psYes: document.getElementById('ps-yes'),
+  setDevFeatures: document.getElementById('setting-dev-features'),
   setTopicWordGaps: document.getElementById('setting-topic-word-gaps'),
   setReadStoryTitles: document.getElementById('setting-read-story-titles'),
   setMenu: document.getElementById('setting-menu'),
@@ -486,9 +487,9 @@ export const DEFAULT_SETTINGS = {
   listOrder: 'newest',            // your lists' words: 'newest' | 'oldest' added first (Settings → List; resolveListScope)
   vocabPhraseOrder: 'topic',      // Vocabulary's Phrases and Compound words from your words: 'topic' | 'shortest' (Settings → Vocabulary)
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
-  // devFeatures went 2026-12-03, came back 2026-12-15 for Speaking's mock-up, and went again 2026-12-18
-  // (the user: "no longer required"; Speak is for everyone). A store's value is left there, unread, so a
-  // backup still carries it to an older version.
+  // devFeatures went 2026-12-03, came back 2026-12-15 for Speaking's mock-up, went again 2026-12-18 and came back
+  // 2026-12-30 (the user's call) for the word family web. A store's old true turns it on again.
+  devFeatures: false,             // Settings → Update → Dev features: work in progress shows (word-family.js)
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
   writeCheck: 'normal',           // Write → From memory: how sure the model must be, 'lenient' | 'normal' | 'strict' (WRITE_CHECK)

@@ -11,11 +11,13 @@ import { deckOfId } from './scopes.js';
 import { showWordInTopic } from './search.js';
 import { closeSettingsCat } from './settings.js';
 import { els, state } from './state.js';
+import { getSettings } from './store.js';
 import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
 import { cardNote, lineIcon, noteText, PHONE_LAYOUT, popEl, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
 import { knowButton } from './vocab.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
+import { familySection, loadFamilies } from './word-family.js';
 import { englishMarked } from './wordlist.js';
 
 // A tapped word (a story's, a Topics row's Thai, or a card back's Thai): say it, light it (`anchor`:
@@ -285,11 +287,16 @@ export function showWordPop(anchor, card) {
   popEnter(() => showWordPop(anchor, card), { home: !!symbol });
   const clf = clfData && clfSection(card);
   const made = madeOfSection(card);
+  const family = familySection(card);
   const origin = originSection(card);
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, context, topics, symbolWords, origin].filter(Boolean));
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, family, context, topics, symbolWords, origin].filter(Boolean));
   if (!compoundParts && !made && !card.alpha && !card.time) loadCompounds().then(() => { // as the classifiers, below
     const sec = big.isConnected && madeOfSection(card);
     if (sec) (tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
+  });
+  if (getSettings().devFeatures && !family && !card.alpha && !card.time) loadFamilies().then(() => { // its family (word-family.js)
+    const sec = big.isConnected && !els.wordModalBody.querySelector('.pop-family') && familySection(card);
+    if (sec) (els.wordModalBody.querySelector('.pop-words') || tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
   });
   if (!origins && !card.alpha && !card.time) loadOrigins().then(() => { // as the compounds, above
     const sec = big.isConnected && originSection(card);
@@ -534,7 +541,7 @@ function fitPopPhrase(el) {
 // Its words in order, a repeated one again (read down, they're the saying's literal sense), each
 // with its transliteration and meaning, which open the word's dialog (‹ comes back); then Add to Cards,
 // Play and › (the same), as a Topics row has them (2026-11-22, the user's request).
-function phraseWordList(words) {
+export function phraseWordList(words, title = 'Word by word') {
   const box = popEl('div', 'pop-words');
   const list = popEl('div', 'pw-list');
   for (const w of words) {
@@ -567,7 +574,7 @@ function phraseWordList(words) {
     row.append(open, actions);
     list.append(row);
   }
-  box.append(popEl('div', 'tones-head', 'Word by word'), list);
+  box.append(popEl('div', 'tones-head', title), list);
   return box;
 }
 

@@ -337,6 +337,7 @@ export function renderSettings() {
   els.setListOrder.value = s.listOrder === 'oldest' ? 'oldest' : 'newest';
   els.setVocabPhraseOrder.value = s.vocabPhraseOrder === 'shortest' ? 'shortest' : 'topic';
   els.setTopicWordGaps.checked = !!s.topicWordGaps;
+  els.setDevFeatures.checked = s.devFeatures === true;
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
   els.setAutoNext.checked = autoNextOn();
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
@@ -462,6 +463,7 @@ export function bindSettings() {
   els.setReadStoryTitles.addEventListener('change', () => setSettings({ readStoryTitles: els.setReadStoryTitles.checked }));
   els.setAutoNext.addEventListener('change', () => setAutoNext(els.setAutoNext.checked));
   els.setReadStoriesLoop.addEventListener('change', () => setSettings({ readStoriesLoop: els.setReadStoriesLoop.checked }));
+  els.setDevFeatures.addEventListener('change', () => setSettings({ devFeatures: els.setDevFeatures.checked }));
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
     els.wordtable.classList.toggle('show-spaces', els.setTopicWordGaps.checked);
