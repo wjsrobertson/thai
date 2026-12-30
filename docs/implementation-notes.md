@@ -14919,7 +14919,9 @@ this feature behind it - then add it please".
 - **The way in:** a word's dialog has **Word family** under Word by word: "Makes 80 words", or for a word that goes no further "See what
   its parts make". None for a phrase, or a word with no family.
 - **The web** (`app/word-family.js`, `showFamilyPop`) is a page of the word dialog. The word is in the middle with eight of the words it
-  makes round it, the most used first, known or not (the user's call). Known ones are solid and outlined in the accent, the rest dashed.
+  makes round it, the most used first, known or not (the user's call). New ones stand out in the accent, and
+  ones you know are quiet, with a ✓; the title counts the new ("80 words · 78 new"). It was the other way round at first (the user, the same
+  day: "I think this would vbe better as a place to find new words"). The middle word's Add and Play are beside Next few.
   A compound has its parts above and what it makes below; one that makes nothing has its two parts, each with two others they make.
   A tap moves a word to the middle and says it; the middle one opens its dialog. **Next few** goes through the rest.
 - **Under it, the whole family as a list,** 12 at a time, so nothing is only in the web (the user: "how do we know we arent' mssing

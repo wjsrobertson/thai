@@ -6,6 +6,8 @@ import { knownLook, loadVocabFreq, vocabFreq, VOCAB_ASIDE } from './known.js';
 import { deckOfId } from './scopes.js';
 import { els, state } from './state.js';
 import { getSettings } from './store.js';
+import { playButton } from './alphabet.js';
+import { reviewButton } from './lists.js';
 import { lineIcon, plural, popEl } from './ui.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
 import { isPhraseCard, phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
@@ -152,9 +154,9 @@ function drawWeb(web, key, at, again = false) {
     b.type = 'button';
     const th = popEl('span', 'wf-th', c.thai);
     th.lang = 'th';
-    b.append(th, popEl('span', 'wf-en', brief(c.english)));
+    b.append(th, popEl('span', 'wf-en', (known(k) ? '✓ ' : '') + brief(c.english)));
     b.title = middle ? `Open ${c.thai}` : `${c.thai}'s family`;
-    b.setAttribute('aria-label', `${c.thai}, ${c.english}${known(k) ? ', known' : ''}. ${middle ? 'Open the word' : 'Go to its family'}`);
+    b.setAttribute('aria-label', `${c.thai}, ${c.english}${known(k) ? ', known' : ', new'}. ${middle ? 'Open the word' : 'Go to its family'}`);
     b.addEventListener('click', () => (middle ? showWordPop(null, c) : showFamilyPop(k, { say: true })));
     return b;
   };
@@ -181,7 +183,7 @@ function drawWeb(web, key, at, again = false) {
     const to = all[o.to === undefined ? 0 : o.to + 1];
     const line = document.createElementNS(NS, 'line');
     for (const [k, v] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) line.setAttribute(k, v);
-    if (known(o.key) && known(o.to === undefined ? key : out[o.to].key)) line.classList.add('known');
+    if (!known(o.key)) line.classList.add('new');
     svg.append(line);
   });
 }
@@ -224,7 +226,7 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   popEnter(() => showFamilyPop(key, { at }), { home: 'family' });
   for (const b of wordPop.back) if (b.home === 'family') b.home = false;
   els.wordModalTr.textContent = 'Word family';
-  els.wordModalEn.textContent = made.length ? `${plural(made.length, 'word')} · ${n} known` : `${parts.map((k) => cardOf(k).thai).join(' + ')}`;
+  els.wordModalEn.textContent = made.length ? `${plural(made.length, 'word')} · ${made.length - n} new` : `${parts.map((k) => cardOf(k).thai).join(' + ')}`;
   const web = popEl('div', 'wf-web');
   const { pages } = webPlaces(key, 0);
   const next = popEl('button', 'ghost wf-next');
@@ -237,7 +239,12 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
     drawWeb(web, key, at);
   });
   label();
-  els.wordModalBody.replaceChildren(web, next, ...[
+  // The middle word's Add and Play, beside Next few: it's a place to find new words (2026-12-30, the user's call).
+  const foot = popEl('div', 'wf-foot');
+  const acts = popEl('span', 'pw-actions');
+  acts.append(reviewButton(key, card.thai), ...playButton(cardSay(card), `Play ${card.thai}`).children);
+  foot.append(next, acts);
+  els.wordModalBody.replaceChildren(web, foot, ...[
     familyList('Made of', parts),
     familyList('Makes', made, made.length > 1 ? 'The most used first.' : ''),
     familyList('Further on', further, 'Made from the words above.'),
@@ -247,7 +254,7 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   els.wordModalBody.scrollTop = 0;
   const panel = els.wordModal.querySelector('.modal-panel');
   const cs = getComputedStyle(els.wordModal);
-  web.dataset.room = els.wordModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - panel.querySelector('.modal-head').offsetHeight - (pages < 2 ? 24 : 80);
+  web.dataset.room = els.wordModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - panel.querySelector('.modal-head').offsetHeight - 80;
   drawWeb(web, key, at);
   let wide = web.clientWidth; // the phone turned, or the window resized
   const seen = new ResizeObserver(() => {

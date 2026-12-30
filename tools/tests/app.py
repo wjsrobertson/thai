@@ -221,6 +221,7 @@ def word_family(open_app):
             first = a.js("document.querySelector('.wf-word:not(.middle) .wf-th').textContent")
             a.tap('.wf-word:not(.middle)')
             a.ok('a word tapped is in the middle', mid() == first, [mid(), first])
+            a.ok('its Add and Play are there', a.shown('.wf-foot .row-review') and a.shown('.wf-foot .row-speak'))
             a.tap('.wf-word.middle')
             a.ok('the middle opens its word', word() == first, [word(), first])
             out(a)

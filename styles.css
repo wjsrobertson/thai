@@ -3508,11 +3508,12 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .pop-topics { margin: 12px 0 0; border-top: 1px solid var(--border); }
 .pop-topics .ctx-from { display: flex; margin: 0; }
 .pop-actions + .pop-topics { margin-top: 4px; }
-/* The word family web (word-family.js, 2026-12-30): a known word is solid and outlined in the accent, another dashed. */
+/* The word family web (word-family.js, 2026-12-30): a new word stands out, in the accent; one you know is quiet, with a ✓
+   (the user's call, the same day: it's a place to find new words). */
 .wf-web { position: relative; margin: 0 -8px; }
 .wf-web svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wf-web line { stroke: var(--border); stroke-width: 2; }
-.wf-web line.known { stroke: var(--accent); }
+.wf-web line.new { stroke: var(--accent); }
 .wf-word {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -3520,22 +3521,22 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
   max-width: 32%;
   min-height: 48px;
   padding: 4px 9px;
-  border: 1.5px dashed var(--control-border);
+  border: 1.5px solid var(--accent);
   border-radius: 16px;
   background: var(--panel);
-  color: var(--muted);
+  color: var(--ink);
   font: inherit;
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
 }
-.wf-word.known { border: 1.5px solid var(--accent); color: var(--ink); }
-.wf-word.middle { z-index: 1; max-width: 44%; padding: 10px 16px; border: 2px solid var(--accent); border-radius: 24px; color: var(--ink); }
-.wf-word.middle.known { background: var(--accent); color: var(--on-accent); }
+.wf-word.known { border: 1px solid var(--border); color: var(--muted); }
+.wf-word.middle { z-index: 1; max-width: 44%; padding: 10px 16px; border: 0; border-radius: 24px; background: var(--accent); color: var(--on-accent); }
 .wf-th { display: block; font-size: calc(19px * var(--fs, 1)); line-height: 1.45; overflow-wrap: anywhere; }
 .wf-word.middle .wf-th { font-size: calc(30px * var(--fs, 1)); font-weight: 700; }
 .wf-en { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: calc(13px * var(--fs, 1)); }
-.wf-next { display: block; width: 100%; min-height: 44px; margin: 10px 0 2px; }
+.wf-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 10px 0 2px; }
+.wf-next { flex: 1; min-height: 44px; }
 .wf-next[hidden] { display: none; }
 .wf-note { margin: 0; padding: 0 2px 4px; color: var(--muted); }
 /* Where the word comes from, at the foot (2026-12-29). */
