@@ -343,6 +343,35 @@ def vocabulary(open_app):
 
 
 @test
+def newest_words(open_app):
+    """Home's Refresh your 20 newest words: the last ones known, newest first, on Cards; by the meaning known."""
+    with open_app() as a:
+        a.ev("goTo('home')")
+        a.ok('nothing known: no line', not a.shown('.pg-newest'))
+        a.ev(USED)
+        # 30 with dates of their own, the first the newest; the rest long ago, and one with none.
+        a.ev("""(() => { const st = loadStore(); st.knownSince = {}; let i = 0; window.__want = [];
+          for (const w of Object.keys(st.known)) { st.knownAt[w] = Date.now() - 90 * DAY;
+            const c = vocabWordCard(w)?.card;
+            if (st.known[w] === 1 && i < 30 && c && !isPhraseCard(c) && !vocabIndex().get(w).phrase) { st.knownAt[w] = Date.now() - 1000 * ++i; window.__want.push(w); } }
+          saveStore(st); goTo('home'); renderProgress(); })()""")
+        want = a.ev('window.__want')
+        a.ok('its line', 'Refresh your 20 newest words.' in a.text('.pg-newest'), a.text('.pg-newest'))
+        a.tap('.pg-newest')
+        a.ok('on Cards, the 20 newest, in order', a.ev("[state.view, flashScope().name, flashScope().cards.map((c) => c.thai)]") == ['flashcards', 'Newest words', want[:20]], a.ev("[state.view, flashScope().name, flashScope().cards.map((c) => c.thai)]"))
+        a.ok('at the top', a.js('scrollY') == 0)
+        # Asked again and still known isn't new; a spelling known by another meaning than its main one is asked by that.
+        a.ev("(() => { const st = loadStore(); const w = vocabFreq.words.slice(0, 300).find((x) => st.known[x] === 1 && !window.__want.includes(x) && !multiCard(x)); window.__old = w; markKnown(st, w, true); saveStore(st); })()")
+        a.ok('a word asked again is not new', a.ev("!newestKnown(progressKnown()).some((k) => k.startsWith(window.__old + '::'))"))
+        other = a.ev("""(() => { const st = loadStore(); const main = vocabWordCard('หลัง').card; const c = vocabIndex().get('หลัง').cards.map((x) => x.card).find((x) => isClfCard(x) && x !== main);
+          delete st.known['หลัง']; delete st.knownSince['หลัง']; markCards(st, 'หลัง', [main], false); markCards(st, 'หลัง', [c], true, Date.now() + 1000); saveStore(st); return cardKey(c); })()""")
+        a.ok('หลัง by the meaning known', a.ev('newestKnown(progressKnown())[0]') == other, [other, a.ev('newestKnown(progressKnown())[0]')])
+        # Four known: too few for a line.
+        a.ev("(() => { const st = loadStore(); st.items = {}; st.knownCards = {}; st.known = Object.fromEntries(window.__want.slice(0, 4).map((w) => [w, 1])); saveStore(st); goTo('home'); renderProgress(); })()")
+        a.ok('four known: no line', not a.shown('.pg-newest'))
+
+
+@test
 def from_home(open_app):
     """What a link on Home opens ends back at Home, redrawn, by every way out; the same opened on its own page ends there."""
     with open_app() as a:

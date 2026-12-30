@@ -21,7 +21,7 @@ exec(head.split("    def fit(")[0].replace('9421', str(PORT_OWN)).replace('learn
     def shows(sel): return js(ws, f"!!document.querySelector({json.dumps(sel)})?.offsetParent")
     def wide(): return js(ws, "document.documentElement.scrollWidth - innerWidth")
     share = dict(zip(FREQ['words'], FREQ['counts'])); total = FREQ['total']
-    MORE, STEP = '.pg-hero button.pg-key', '.pg-hero button.pg-milestone'
+    MORE, STEP = '.pg-hero button.pg-key', '.pg-hero button.pg-milestone:not(.pg-newest)'
     ev("loadVocabFreq()")
     # A topic chosen on Words first, to be kept for the picker.
     own = ev("(() => { const d = state.decks.find((x) => !x.phrases && !x.passage && !x.section && x.cards.length > 10); setView('wordlist', { section: 'words' }); selectDeck(d.id); return d.id; })()")
@@ -38,12 +38,12 @@ exec(head.split("    def fit(")[0].replace('9421', str(PORT_OWN)).replace('learn
     ok('no sideways scroll', wide() <= 0, wide())
     sizes = js(ws, f"[...document.querySelectorAll({json.dumps(MORE + ' .pg-key-text, ' + STEP + ' span')})].map((e) => getComputedStyle(e).fontSize)"); fs = js(ws, "getComputedStyle(document.querySelector('.pg-hundred-key')).fontSize"); ok('both lines in the text size chosen', sizes[0] == fs and sizes[-1] == fs, [sizes, fs])
     import re
-    n, pct = map(int, re.search(r'next (\d+) common words take you to (\d+)%', step).groups())
+    m_ = re.search(r'next (?:(\d+) )?common words? takes? you to (\d+)%', step); n, pct = int(m_[1] or 1), int(m_[2])
     def pc(ws_): return (mine + sum(share[w] for w in ws_)) / total * 100
     ok(f'the next {n} do reach {pct}%, one fewer does not', pc(want[:n]) >= pct > pc(want[:n - 1]), [pc(want[:n]), pc(want[:n - 1])])
     ok('the 25 add what it says', int(re.search(r'(\d+) more', more).group(1)) == int(pc(want[:25]) + .5) - int(pc([]) + .5), [more, pc(want[:25]), pc([])])
     tap(STEP); v = listed()
-    ok('its line opens those words, in order, on the List', v[0] == 'wordlist' and v[1] == 'words' and v[4] == want[:n], v); ok('named for it', v[3] == f'Next {n} words to {pct}%' and v[3] in q('#deck-button'), [v[3], q('#deck-button')])
+    ok('its line opens those words, in order, on the List', v[0] == 'wordlist' and v[1] == 'words' and v[4] == want[:n], v); ok('named for it', v[3] == f"Next {n} word{'s' * (n != 1)} to {pct}%" and v[3] in q('#deck-button'), [v[3], q('#deck-button')])
     snap('list-step'); ok('at the top', js(ws, "scrollY") == 0)
     ev("goTo('home')"); time.sleep(.4); tap(MORE); v = listed()
     ok('the 25, in order', v[4] == want[:25] and v[3] == 'Next 25 most used words', v); ok('none Vocabulary never asks', not set(v[4]) & never)

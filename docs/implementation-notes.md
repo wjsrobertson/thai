@@ -14891,3 +14891,18 @@ the summary line and longer text, but in the app we will only have the summary l
 - Checked headless: `tools/probes/word_origin.py`.
 - **กระจอก** "lame / small-time" lost its "(lit. sparrow)" (2026-12-30, the user's call): the insult is from Old Khmer "to limp; lame", and
   the sparrow is another word that sounds the same. Its note says so. Saved progress follows the new key.
+
+## Home: refresh your newest words (2026-12-30)
+
+The user: "can you add something like 'Refresh 20 recently known words' to the front page… to review the words that have been recently
+marked as known". Fading words goes by answers on Cards and Check words you know waits 4 weeks, so nothing went over the latest ones.
+
+- **"Refresh your 20 newest words."**, a line in Home's headline under the week's count, always there (Try next's suggestions take turns).
+  It opens them on Words' Cards as a set of their own (`try:newest`, "Newest words"), as Fading words does. No store change.
+- **Which words** (`newestKnown`, progress.js): the last 20 of the words the headline counts, marked known or solid on Cards, by when each was
+  first known. One asked again and still known isn't new again; one with no date is left out. Fewer than 5: no line.
+- **By the meaning known:** หลัง marked known only as the classifier is asked as that. Phrases aren't in it.
+- **On Cards, not a "Do you still know it?" run:** it's a test of memory, and the answers put the words on Cards' schedule, so Fading words
+  brings them back later. A miss there doesn't make a word not known.
+- Tested: `test.py newest-words` (new); `tools/probes/home_next_words.py` at 390×664, 430×844 and 1280×800 (it takes "The next common
+  word takes" now too). Not yet tried on the iPhone.

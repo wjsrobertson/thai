@@ -11,7 +11,7 @@ import {
   dayAnswers, dayAway, dayRight, dayScore, daySeconds, dayStudied, dayWrite, flushStudyTime, PROGRESS_DAYS, PROGRESS_PARTS, progressDays,
   progressKnown, progressStreaks, strengthOf,
 } from './day-log.js';
-import { isScriptPiece, loadVocabFreq, vocabFreq, vocabIndex, vocabLeftOut, vocabWordCard } from './known.js';
+import { isScriptPiece, knownLook, loadVocabFreq, vocabFreq, vocabIndex, vocabLeftOut, vocabWordCard } from './known.js';
 import { CHART_CLASSES, TONE_CHART } from './lessons.js';
 import { showLetterPop, showVowelPop } from './letter-dialogs.js';
 import { goTo, nudgeTopEdge, sectionEngines, setView } from './nav.js';
@@ -221,6 +221,35 @@ export const countOf = (next) => next.reduce((n, x) => n + x.count, 0);
 // when you learn one, and Home's Open makes the set again.
 const openNextWords = (name, label, next) => pgGo(() => openTrySet(name, label, next.map((x) => cardKey(vocabWordCard(x.w).card)), 'words', 'wordlist'));
 
+// The words you came to know last (2026-12-30, the user's request: "Refresh 20 recently known words"), the newest first:
+// marked known, or solid on Cards, as the count beside it has them. Each by a card you know it by, so หลัง marked known
+// as "back" isn't asked as the classifier. One with no date (known before dates were kept) isn't recent. The cards' keys.
+const NEWEST_MAX = 20;
+const NEWEST_MIN = 5; // as Fading words: fewer isn't worth a line
+export function newestKnown(known) {
+  const look = knownLook();
+  const items = loadStore().items || {};
+  const knows = (c) => look.card(c) === 1 || strengthOf(items[itemKeyOf(cardKey(c), 'th-en')]) === 3;
+  const out = [];
+  for (const [thai] of [...known].filter(([, at]) => at).sort((a, b) => b[1] - a[1])) {
+    const e = vocabIndex().get(thai);
+    if (!e) continue; // its cards have gone
+    const card = [vocabWordCard(thai).card, ...e.cards.map((x) => x.card)].find((c) => knows(c) && !isPhraseCard(c));
+    if (card && out.push(cardKey(card)) === NEWEST_MAX) break;
+  }
+  return out;
+}
+// Its line on Home, always there (Try next's take turns): the words on Cards, a set of their own like Fading words.
+function progressNewest(known) {
+  const keys = newestKnown(known);
+  if (keys.length < NEWEST_MIN) return null;
+  const b = pEl('button', 'pg-next pg-milestone pg-newest');
+  b.type = 'button';
+  b.append(pEl('span', '', `Refresh your ${keys.length} newest words.`), pgOpen());
+  b.addEventListener('click', () => pgGo(() => openTrySet('newest', 'Newest words', keys)));
+  return b;
+}
+
 // How much everyday Thai your words make up: each word's share of the words in the subtitles
 // (frequency.json's counts), summed over those you know.
 function progressHeadline(known) {
@@ -266,7 +295,8 @@ function progressHeadline(known) {
   go.addEventListener('click', openVocabMarking);
   // The next 25 of the most used you don't know yet: what they'd add.
   const next = progressMilestone(known, mine);
-  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(next ? [next] : []), go);
+  const newest = progressNewest(known);
+  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(newest ? [newest] : []), ...(next ? [next] : []), go);
   p.append(text, progressHundred(cover, nextMostUsed(known, (m) => m === 25)));
   return p;
 }
