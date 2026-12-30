@@ -10874,6 +10874,7 @@ works on the GitHub Pages site but not over `http://192.168.0.239`.
 
 ## Backlog
 
+- **Feature ideas:** eleven candidates (2026-12-30), none agreed yet, are in docs/feature-ideas.md.
 - **Speaking** (parked 2026-12-01, the user: "we will come back to it"): record a word, its pitch
   curve beside the clip's in semitones from each voice's own middle, then a calibration so low and
   mid work for deep and high voices. The plan is in docs/speaking.md.
