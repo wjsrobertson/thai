@@ -2,36 +2,42 @@
 // Settings → Update → Dev features): a page of the word dialog. The word in the middle, what it makes (or is made of)
 // round it, a tap moving one to the middle; under it the whole family as a list, so nothing is only in the web.
 import { cardKey, cardSay } from './data.js';
-import { knownLook, loadVocabFreq, vocabFreq, VOCAB_ASIDE } from './known.js';
-import { deckOfId } from './scopes.js';
+import { knownLook, loadVocabFreq, vocabFreq } from './known.js';
 import { els, state } from './state.js';
 import { getSettings } from './store.js';
 import { playButton } from './alphabet.js';
 import { reviewButton } from './lists.js';
 import { lineIcon, plural, popEl } from './ui.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
-import { isPhraseCard, phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
+import { phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
 // ---------- who's related ----------
+// Words with another really in them that compounds.json has no whole split of: รถเมล์, under รถ (tools/family_links.py).
+let links = null;
+let linkLoad = null;
+const loadLinks = () => (linkLoad ||= fetch('data/family-links.json', { cache: 'no-cache' })
+  .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`family-links.json: ${res.status}`))))
+  .then((data) => { links = data; })
+  .catch(() => { linkLoad = null; })); // tried again with the next word
 let kids = null;   // card key -> the keys of the compounds it's in, the most used first
 let ranks = null;  // Thai -> its place in Most used
 
 const cardOf = (key) => state.cardIndex.get(key)?.card;
 const byUse = (a, b) => (ranks.get(a.split('::')[0]) ?? 1e6) - (ranks.get(b.split('::')[0]) ?? 1e6) || a.length - b.length;
-const partsOf = (key) => [...new Set(compoundParts[key] || [])].filter(cardOf);
+const partsOf = (key) => [...new Set([...(compoundParts[key] || []), ...(links[key] || [])])].filter(cardOf);
 const kidsOf = (key) => kids.get(key) || [];
 
 function buildFamilies() {
   if (kids && ranks) return;
   ranks = new Map((vocabFreq?.words || []).map((w, i) => [w, i]));
   kids = new Map();
-  for (const key of Object.keys(compoundParts)) {
+  for (const key of new Set([...Object.keys(compoundParts), ...Object.keys(links)])) {
     if (!cardOf(key)) continue;
     for (const p of partsOf(key)) (kids.get(p) || kids.set(p, []).get(p)).push(key);
   }
   for (const list of kids.values()) list.sort(byUse);
 }
-export const loadFamilies = () => Promise.all([loadCompounds(), loadVocabFreq()]).then(() => { if (compoundParts) buildFamilies(); });
+export const loadFamilies = () => Promise.all([loadCompounds(), loadLinks(), loadVocabFreq()]).then(() => { if (compoundParts && links) buildFamilies(); });
 
 // Its families' families: น่าสนใจ, from ใจ by way of สนใจ.
 function furtherOf(key) {
@@ -45,28 +51,6 @@ function furtherOf(key) {
       out.push(k);
       todo.push(k);
     }
-  }
-  return out.sort(byUse);
-}
-
-// Spelt with it, at one end, and not linked: compounds.json has a word only when every part has a card in the right
-// sense, so รถเมล์ isn't under รถ. By spelling alone, so some are chance (สามารถ): listed as unchecked, never in the web.
-const LEANS = /^[ะ-ฺ็-๎ๆ]/; // a vowel or mark that needs the letter before it: no word starts there
-function unlinkedOf(key, further) {
-  const thai = key.split('::')[0];
-  if (thai.length < 2) return [];
-  const linked = new Set([key, ...partsOf(key), ...kidsOf(key), ...further].map((k) => k.split('::')[0]));
-  const out = [];
-  for (const [k, { card, deckIds }] of state.cardIndex) {
-    const t = card.thai;
-    if (!t || t.length < thai.length + 2 || linked.has(t) || t.includes(' ') || card.words) continue;
-    const starts = t.startsWith(thai) && !LEANS.test(t.slice(thai.length));
-    const ends = t.endsWith(thai) && !/[เ-ไ]$/.test(t.slice(0, -thai.length));
-    if (!starts && !ends) continue;
-    const topics = deckIds.map(deckOfId).filter((d) => d && !d.passage);
-    if (!topics.some((d) => !VOCAB_ASIDE.has(d.category) && d.category !== 'Slang & Swearing') || isPhraseCard(card)) continue;
-    linked.add(t); // a spelling once
-    out.push(k);
   }
   return out.sort(byUse);
 }
@@ -226,7 +210,7 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   popEnter(() => showFamilyPop(key, { at }), { home: 'family' });
   for (const b of wordPop.back) if (b.home === 'family') b.home = false;
   els.wordModalTr.textContent = 'Word family';
-  els.wordModalEn.textContent = made.length ? `${plural(made.length, 'word')} · ${made.length - n} new` : `${parts.map((k) => cardOf(k).thai).join(' + ')}`;
+  els.wordModalEn.textContent = made.length ? `${plural(made.length, 'word')} · ${made.length - n} new` : `${compoundParts[key] ? '' : 'from '}${parts.map((k) => cardOf(k).thai).join(compoundParts[key] ? ' + ' : ', ')}`;
   const web = popEl('div', 'wf-web');
   const { pages } = webPlaces(key, 0);
   const next = popEl('button', 'ghost wf-next');
@@ -245,10 +229,9 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   acts.append(reviewButton(key, card.thai), ...playButton(cardSay(card), `Play ${card.thai}`).children);
   foot.append(next, acts);
   els.wordModalBody.replaceChildren(web, foot, ...[
-    familyList('Made of', parts),
+    familyList(compoundParts[key] ? 'Made of' : 'From', parts),
     familyList('Makes', made, made.length > 1 ? 'The most used first.' : ''),
     familyList('Further on', further, 'Made from the words above.'),
-    familyList('Not linked yet', unlinkedOf(key, further), `Spelt with ${card.thai}, but not checked: some are family, some are chance.`),
   ].filter(Boolean));
   showWordModal();
   els.wordModalBody.scrollTop = 0;

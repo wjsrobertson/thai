@@ -37,10 +37,7 @@ The user: "these are cool".
    *Mock-up* (2026-12-30): `mockups/word-web.html`, its words from `tools/word_web_mock.py --write`. Eight or so words
    at a time, the most used first, known or not (the user's call), with Whole family listing all of them.
    *Built* the same day: `app/word-family.js`, and a section in docs/implementation-notes.md.
-   *Still needs:* missing links judged. compounds.json only has a word when every part has a card in the right sense,
-   so รถเมล์ isn't under รถ, nor ขอบใจ and ภูมิใจ under ใจ. By spelling, 2,255 words may belong to a family they aren't
-   linked to; many are chance (สามารถ and รถ). They'd go in as links to one part, apart from compounds.json, which
-   Vocabulary needs whole.
+   Links compounds.json lacks are in `data/family-links.json` (1,025 words, judged by hand the same day).
 8. **Daily Thai puzzle.** Wordle-style, one word a day, with hints for the consonant, vowel, tone or class. Offline.
 9. **Province map.** Hear or read a province's name and tap where it is; those known get coloured in. *Has:* the
    Thai Provinces & Cities topic. *Needs:* the map, and cards for any provinces missing.

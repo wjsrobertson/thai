@@ -193,7 +193,7 @@ WAYS = {
 
 
 # The word family web's words: any off its edge or over another, over some words of each kind.
-WEB_CLASHES = """(async () => { await loadFamilies(); const keys = Object.keys(compoundParts); const all = [...new Set([...keys, ...Object.values(compoundParts).flat()])].filter((k) => state.cardIndex.has(k));
+WEB_CLASHES = """(async () => { await loadFamilies(); const all = [...new Set([...Object.entries(compoundParts), ...Object.entries(links)].flatMap(([k, p]) => [k, ...p]))].filter((k) => state.cardIndex.has(k));
   const bad = []; for (let i = START; i < all.length; i += STEP) { showFamilyPop(all[i]); const w = document.querySelector('.wf-web').getBoundingClientRect();
     const b = [...document.querySelectorAll('.wf-word')].map((e) => e.getBoundingClientRect());
     if (!b.length || b.some((r, n) => r.left < w.left - 1 || r.right > w.right + 1 || r.top < w.top - 1 || r.bottom > w.bottom + 1 || b.some((q, m) => m > n && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1))) bad.push(all[i]);
@@ -231,6 +231,8 @@ def word_family(open_app):
             a.tap('.wf-word:not(.middle)')
             out(a)
             a.ok(f'the web: {way} closes it all', not up())
+        bus = a.ev("(() => { const k = Object.keys(links).find((k) => k.startsWith('รถเมล์::')); return [partsOf(k).map((p) => p.split('::')[0]), kidsOf(links[k][0]).includes(k)]; })()")
+        a.ok('a word linked by one part is in its family (รถเมล์, รถ)', bus == [['รถ'], True], bus)
         a.ev("showStoryPop(null, state.decks.find((d) => d.passage))")
         a.ev(go)
         a.tap('.pop-family .ctx-from')

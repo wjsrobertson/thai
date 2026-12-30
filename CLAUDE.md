@@ -96,7 +96,9 @@ Edit stories with `tools/stories.py`. After changing cards or stories, run in or
 6. `python3 -u tools/compounds.py`, if word cards were added or renamed: which words are made of which
    (`data/compounds.json`, for Vocabulary's Compound words from your words). `todo` lists the undecided and `decide`
    records them, each split judged by hand; `--write` follows renamed keys. Step 1 fails on a split whose card has gone. `python3 -u tools/add_parts.py SPEC
-   --write` adds cards from a spec with the compounds they're part of.
+   --write` adds cards from a spec with the compounds they're part of. Then `python3 -u tools/family_links.py todo`: words that have
+   another in them though not every part has a card (รถเมล์, รถ), for the word family web (`data/family-links.json`); `set` decides one,
+   `--write` follows renamed keys, and step 1 fails on one whose card has gone.
 7. `python3 -u tools/etymology.py --write`, if a card with an origin was renamed or removed (step 1 says so). Where words come from:
    the research is `tools/specs/etymology.json`, the word dialog's lines `data/etymology.json`. `todo` lists words with none and what
    Wiktionary says, `add FILE` records them. Only what a source says goes in, never an origin from memory; then step 4, as a line's Thai is recorded.

@@ -14925,13 +14925,26 @@ this feature behind it - then add it please".
   A compound has its parts above and what it makes below; one that makes nothing has its two parts, each with two others they make.
   A tap moves a word to the middle and says it; the middle one opens its dialog. **Next few** goes through the rest.
 - **Under it, the whole family as a list,** 12 at a time, so nothing is only in the web (the user: "how do we know we arent' mssing
-  important links"): Made of, Makes, Further on (made from those), and **Not linked yet**.
-- **Not linked yet** is words spelt with it at one end that no link has. compounds.json has a word only when every part has a card in the
-  right sense, so รถเมล์ isn't under รถ, nor ภูมิใจ under ใจ. Unchecked, and some are chance (สามารถ), so they're never in the web.
-  Judging them (2,255 by tools/word_web_mock.py) is still to do, as links apart from compounds.json, which Vocabulary needs whole.
+  important links"): Made of, Makes, and Further on (made from those).
 - **Ways out:** each word gone to is a page, so ‹ walks back. A word opened from the web closes back to it (`home: 'family'`). A close from
   the web itself goes to what the dialog was opened over, or shuts it, not back through each word: only the latest web keeps `home`.
 - **Nothing overlaps:** words are pushed clear of each other (`settle`), and the web grows taller, and scrolls, when they don't fit.
 - **Checked** headless: `tools/test.py word-family` (the setting off, ‹, each way out, over a story) and the whole suite;
   `tools/probes/word_family.py` over one word in four at 390x664, 390x664 with the largest text, 430x844 and 1280x800: none overlapping or
   cut off, about 20 ms to open. No layout check run. Not yet tried on the iPhone.
+
+## The word family web's missing links (2026-12-30)
+
+The user: "yes go through them". compounds.json has a word only when every part has a card in the right sense, so รถเมล์ wasn't under รถ, nor
+ภูมิใจ under ใจ. The web listed such words as "Not linked yet"; that section has gone, as they're all decided.
+
+- **`data/family-links.json`** (`tools/family_links.py`): 1,025 words, 1,285 links, each to a word that's really in it. 989 of the words weren't
+  in the web at all (7,155 now, from 6,166). Apart from compounds.json, which Vocabulary needs whole. `tools/specs/not-family.txt` has the
+  1,464 decided against, so they aren't asked about again.
+- **How they were judged:** 4,078 pairs by spelling, including words that had no family yet. 1,240 went by sound (สามารถ ends in mâat, not
+  rót). The other 2,838 were read one by one, by the word's Origin line where it names the part, else by plain meaning. Unsettled ones are out.
+- **Another word of the same spelling is out:** หน้าต่าง "window" isn't ต่าง "different", สิงโต isn't โต "big", ภูเขา isn't เขา "horn" (there's no
+  card for เขา "mountain"), พ่อมด isn't มด "ant", ซักผ้า isn't ซัก "about". So a family can still lack a word whose part has no card in that sense.
+- **A word linked through another isn't linked twice:** หัวใจวาย is under หัวใจ, which is under ใจ; it's in ใจ's Further on.
+- A word with links but no split says "From รถ" in its list, not "Made of". Its dialog's Word by word is unchanged: that needs a whole split.
+- Step 1 of the data checks fails on a link whose card has gone.

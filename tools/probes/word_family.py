@@ -13,10 +13,10 @@ with browser.App(url, size=size, theme=theme, store={'settings': {'devFeatures':
     t = time.time(); bad = a.ev(app.WEB_CLASHES.replace('START', '0').replace('STEP', step))
     print(size, theme, ts, f'{time.time() - t:.1f} s; clashes:', bad)
     def shot(n): time.sleep(.3); open(f'{OUT}/{n}-{size}-{theme}-{ts}.png', 'wb').write(base64.b64decode(a.ws.call('Page.captureScreenshot')['data']))
-    key = lambda w: a.ev(f"Object.entries(compoundParts).flatMap(([k, p]) => [k, ...p]).find((k) => k.startsWith('{w}::'))")
-    for n, w in (('root', 'ใจ'), ('leaf', 'ใจดี'), ('both', 'รถไฟ')):
+    key = lambda w: a.ev(f"[...Object.entries(compoundParts), ...Object.entries(links)].flatMap(([k, p]) => [k, ...p]).find((k) => k.startsWith('{w}::'))")
+    for n, w in (('root', 'ใจ'), ('leaf', 'ใจดี'), ('both', 'รถไฟ'), ('linked', 'รถเมล์')):
         a.ev(f'showFamilyPop({key(w)!r})'); shot(n)
         print('  ', n, a.ev("[els.wordModalEn.textContent, document.querySelector('.wf-web').offsetHeight, els.wordModalBody.clientHeight, els.wordModalBody.scrollWidth - els.wordModalBody.clientWidth].join(' | ')"))
-    a.ev(f'showFamilyPop({key("ใจ")!r})'); a.js("[...document.querySelectorAll('.pop-words')].at(-1).scrollIntoView()"); shot('unlinked')
+    a.ev(f'showFamilyPop({key("ใจ")!r})'); a.js("[...document.querySelectorAll('.pop-words')].at(-1).scrollIntoView()"); shot('list')
     a.ev("hideWordPop()"); a.ev(f'showWordPop(null, state.cardIndex.get({key("ใจดี")!r}).card)'); a.js("document.querySelector('.pop-family').scrollIntoView({ block: 'center' })"); shot('entry')
     print('   opening ใจ, ms:', a.ev(f"(() => {{ const t = performance.now(); showFamilyPop({key('ใจ')!r}); return Math.round(performance.now() - t); }})()"), 'errors', a.js('JSON.stringify(__errs)'))
