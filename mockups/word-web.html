@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word family web</title>
+<meta name="claude:search" content="A clickable mock-up of a Thai word family web for a phone. One word sits in the middle with the words it makes, or is made of, around it; tapping one moves it to the middle. Known words are lit and others dim, and a list shows the whole family. Dark or light, like a mind map or word map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- A mock-up of the Word family web (docs/feature-ideas.md, 7; 2026-12-30, the user's request). Not part of the
+     app: nothing links here, it isn't in SHELL, and it saves nothing. Its words are mockups/word-web.json
+     (tools/word_web_mock.py). Which words are known is made up: the 2,500 most used. -->
+<style>
+@font-face{font-family:Looped;src:url(../fonts/NotoLoopedThai-Regular.woff2),url(fonts/NotoLoopedThai-Regular.woff2);font-weight:100 500}
+@font-face{font-family:Looped;src:url(../fonts/NotoLoopedThai-Bold.woff2),url(fonts/NotoLoopedThai-Bold.woff2);font-weight:600 900}
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f0,#0f1115);--panel:light-dark(#fff,#171a21);--ink:light-dark(#1f2328,#e8ecf2);--muted:light-dark(#5b6471,#93a0b3);--accent:light-dark(#9e5a00,#f7b733);--on:light-dark(#fff,#111);--line:light-dark(#8a8782,#67738c);--soft:light-dark(#dedad1,#2b3240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0 auto;max-width:640px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.th{font-family:Looped,"Noto Sans Thai Looped",sans-serif}
+header,footer{padding:10px 16px;display:flex;gap:8px;align-items:center}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);white-space:nowrap}
+.btn:disabled{opacity:.35}
+#q{flex:1;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px}
+#trail{padding:0 16px;height:24px;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-align:center}
+#web{position:relative;flex:1;min-height:340px;overflow:hidden}
+#web svg{position:absolute;inset:0;width:100%;height:100%}
+#web line{stroke:var(--soft);stroke-width:2}#web line.lit{stroke:var(--accent)}
+.n{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:31%;min-height:48px;padding:5px 10px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);color:var(--muted);text-align:center;line-height:1.25}
+.n .th{display:block;font-size:19px;line-height:1.45}
+.n small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.n.known{border:1.5px solid var(--accent);background:var(--panel);color:var(--ink)}
+.n.mid{max-width:42%;padding:12px 18px;border:2px solid var(--accent);border-radius:26px;background:var(--panel);color:var(--ink);z-index:2}
+.n.mid.known{background:var(--accent);color:var(--on)}
+.n.mid .th{font-size:30px;font-weight:700}
+footer{flex-direction:column;align-items:stretch;padding-bottom:16px}
+#count{text-align:center}#key{text-align:center;color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.fill{background:var(--accent);color:var(--on);border-color:var(--accent)}
+dialog{width:min(100%,560px);max-width:none;max-height:85%;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.in{padding:16px}.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+h2{margin:0;font-size:22px}h2 .th{font-size:32px}h3{margin:20px 0 2px;font-size:16px}p{margin:4px 0;color:var(--muted)}
+.item{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 0;border:0;border-bottom:1px solid var(--soft);background:none;text-align:left}
+.item .th{flex:0 0 38%;font-size:18px;overflow-wrap:anywhere}.item span:nth-child(2){flex:1;color:var(--muted);font-size:15px}
+.item.known .th{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.n{animation:in .3s both}.n.mid{animation:mid .3s both}
+@keyframes in{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
+@keyframes mid{from{left:var(--fx);top:var(--fy)}}}
+</style>
+</head>
+<body>
+<header><button class="btn" id="back" aria-label="Back">‹</button><input id="q" type="search" placeholder="Find a word, Thai or English" aria-label="Find a word" autocomplete="off"><button class="btn" id="any">Surprise me</button></header>
+<div id="trail" class="th"></div>
+<main id="web"></main>
+<footer><div id="count" role="status">Loading the words…</div><div class="row"><button class="btn" id="next">Next few</button><button class="btn fill" id="all">Whole family</button></div>
+<div id="key">Mock-up: the words lit as known are made up</div></footer>
+<dialog id="dlg"><div class="in" id="in"></div></dialog>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let W = [], kids = [], known = new Set(), now = -1, page = 0, trail = [], shown = [];
+const used = (a, b) => (W[a].k || 1e6) - (W[b].k || 1e6) || W[a].t.length - W[b].t.length;
+const brief = (e) => e.replace(/\s*\([^)]*\)/g, '').split(/\s*[;/,]\s/)[0].trim() || e; // the whole gloss is in the word's sheet
+const further = (i) => { // the family's families: น่าสนใจ, from ใจ by way of สนใจ
+  const seen = new Set([i, ...kids[i]]), out = [], todo = [...kids[i]];
+  while (todo.length) for (const c of kids[todo.pop()]) if (!seen.has(c)) { seen.add(c); out.push(c); todo.push(c); }
+  return out.sort(used);
+};
+const mixed = (list) => { // one you know, one you don't, the most used of each first; what's left over at the end
+  const a = list.filter((i) => known.has(i)), b = list.filter((i) => !known.has(i)), out = [];
+  while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); }
+  return out;
+};
+const RING = [[17, 13], [50, 9], [83, 13], [16, 50], [84, 50], [17, 87], [50, 91], [83, 87]];
+const LOW = [[17, 72], [83, 72], [50, 76], [17, 92], [83, 92], [50, 94]];
+
+function layout(i) { // [word, x, y, the word its line goes to or -1 for the middle]
+  const p = [...new Set(W[i].p)], c = mixed(kids[i]), out = [];
+  if (!p.length) { c.slice(page * 8, page * 8 + 8).forEach((w, n) => out.push([w, ...RING[n], -1])); return { out, size: 8 }; }
+  if (c.length || p.length > 2) { // made of these, above; goes into those, below
+    const xs = p.length === 1 ? [50] : p.length === 2 ? [27, 73] : p.map((_, n) => 15 + 70 * n / (p.length - 1));
+    p.forEach((w, n) => out.push([w, xs[n], p.length > 3 && n % 2 ? 9 : 20, -1]));
+    c.slice(page * 6, page * 6 + 6).forEach((w, n) => out.push([w, ...LOW[n], -1]));
+    return { out, size: 6 };
+  }
+  p.forEach((w, n) => { // a word that goes no further: its parts, each with two others it makes
+    const [y, far] = n ? [74, 91] : [26, 9], at = out.push([w, 50, y, -1]) - 1;
+    mixed(kids[w]).filter((k) => k !== i && !p.includes(k) && !out.some((o) => o[0] === k)).slice(page * 2, page * 2 + 2).forEach((k, m) => out.push([k, [19, 81][m], far, at]));
+  });
+  return { out, size: 2 };
+}
+function node(i, x, y, cls) {
+  const b = el('button', 'n ' + cls + (known.has(i) ? ' known' : ''));
+  b.style.left = x + '%'; b.style.top = y + '%';
+  b.append(el('span', 'th', W[i].t), el('small', '', brief(W[i].e)));
+  return b;
+}
+function draw(from = [50, 50]) {
+  const web = $('web'), { out, size } = layout(now), n = kids[now].length;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const mid = node(now, 50, 50, 'mid');
+  mid.style.setProperty('--fx', from[0] + '%'); mid.style.setProperty('--fy', from[1] + '%');
+  mid.onclick = () => word(now);
+  web.replaceChildren(svg, mid);
+  for (const [w, x, y, to] of out) {
+    const [tx, ty] = to < 0 ? [50, 50] : [out[to][1], out[to][2]];
+    const l = document.createElementNS(svg.namespaceURI, 'line');
+    for (const [k, v] of Object.entries({ x1: x, y1: y, x2: tx, y2: ty })) l.setAttribute(k, v + '%');
+    if (known.has(w) && known.has(to < 0 ? now : out[to][0])) l.setAttribute('class', 'lit');
+    svg.append(l);
+    const b = node(w, x, y, ''); b.onclick = () => go(w, [x, y]); web.append(b);
+  }
+  // Nothing off the edge, and none over another: each is pushed clear up or down, whichever is nearer.
+  const H = web.clientHeight, wide = web.clientWidth, all = [...web.querySelectorAll('.n')].map((b) => ({ b, w: b.offsetWidth / 2 + 3, h: b.offsetHeight / 2 + 3, x: parseFloat(b.style.left) * wide / 100, y: parseFloat(b.style.top) * H / 100 }));
+  for (let turn = 0; turn < 60; turn++) {
+    for (const a of all.slice(1)) for (const c of all) {
+      const dy = a.y - c.y, over = a.h + c.h - Math.abs(dy);
+      if (a === c || over <= 0 || Math.abs(a.x - c.x) >= a.w + c.w) continue;
+      const by = over * (dy < 0 ? -1 : 1);
+      if (c === all[0]) a.y += by; else { a.y += by / 2; c.y -= by / 2; }
+    }
+    for (const a of all) { a.x = Math.min(wide - a.w, Math.max(a.w, a.x)); a.y = Math.min(H - a.h, Math.max(a.h, a.y)); }
+  }
+  all.forEach((a) => { a.b.style.left = a.x + 'px'; a.b.style.top = a.y + 'px'; });
+  [...svg.children].forEach((l, n) => {
+    const a = all[n + 1], c = out[n][3] < 0 ? all[0] : all[out[n][3] + 1];
+    for (const [k, v] of Object.entries({ x1: a.x, y1: a.y, x2: c.x, y2: c.y })) l.setAttribute(k, v);
+  });
+  const most = Math.max(n, ...(size === 2 ? W[now].p.map((p) => kids[p].length - 1) : [0]));
+  shown = Math.ceil(most / size);
+  $('next').disabled = shown < 2;
+  $('next').textContent = shown < 2 ? 'All shown' : `Next few (${page + 1} of ${shown})`;
+  $('count').textContent = n ? `${W[now].t} makes ${n} word${n > 1 ? 's' : ''} · you know ${kids[now].filter((k) => known.has(k)).length}` : `${W[now].t} is made of ${W[now].p.map((p) => W[p].t).join(' + ')}`;
+  $('trail').textContent = trail.slice(-4).map((i) => W[i].t).join('  ›  ');
+  $('back').disabled = !trail.length;
+}
+function go(i, from) { if (i === now) return; if (now >= 0) trail.push(now); now = i; page = 0; draw(from); }
+function sheet(title, ...rest) {
+  const top = el('div', 'top'), x = el('button', 'btn', '✕'); x.setAttribute('aria-label', 'Close'); x.onclick = () => $('dlg').close();
+  top.append(title, x); $('in').replaceChildren(top, ...rest);
+  if (!$('dlg').open) $('dlg').showModal();
+  $('dlg').scrollTop = 0;
+}
+function word(i) {
+  const h = el('h2'); h.append(el('span', 'th', W[i].t), el('div', '', W[i].e));
+  const k = el('button', 'btn' + (known.has(i) ? ' fill' : ''), known.has(i) ? '✓ I know this word' : 'I know this word');
+  k.onclick = () => { known.has(i) ? known.delete(i) : known.add(i); draw(); word(i); };
+  sheet(h, el('p', '', W[i].r), k, el('p', '', 'In the app this is the usual word dialog, with its tones, sound and stories.'));
+}
+function rows(title, note, list) {
+  const d = el('section'); if (!list.length) return d;
+  d.append(el('h3', '', `${title} (${list.length})`)); if (note) d.append(el('p', '', note));
+  for (const i of list) {
+    const b = el('button', 'item' + (known.has(i) ? ' known' : ''));
+    b.append(el('span', 'th', W[i].t), el('span', '', W[i].e), el('span', '', known.has(i) ? '✓' : ''));
+    b.onclick = () => { $('dlg').close(); go(i); }; d.append(b);
+  }
+  return d;
+}
+function family() {
+  const h = el('h2'); h.append(el('span', 'th', W[now].t), ' family');
+  sheet(h, rows('Made of', '', [...new Set(W[now].p)]), rows('Makes', 'Most used first.', kids[now]), rows('Further on', 'Made from one of the words above.', further(now)),
+    rows('Not linked yet', 'Spelt with it, but nobody has checked. Some are family, some are chance.', W[now].s));
+}
+function find() {
+  const q = $('q').value.trim().toLowerCase(); if (!q) return;
+  const score = (w) => w.t === q ? 0 : w.e.toLowerCase().split(/[^a-z']+/).includes(q) ? 1 : w.t.startsWith(q) ? 2 : w.t.includes(q) || w.e.toLowerCase().includes(q) ? 3 : 9;
+  const hits = W.map((w, i) => [score(w), i]).filter(([s, i]) => s < 9 && (kids[i].length || W[i].p.length)).sort((a, b) => a[0] - b[0] || used(a[1], b[1])).slice(0, 30).map((x) => x[1]);
+  $('q').blur(); sheet(el('h2', '', `“${q}”`), hits.length ? rows('Words', '', hits) : el('p', '', 'No word with a family matches.'));
+}
+addEventListener('resize', () => now >= 0 && draw());
+$('back').onclick = () => { now = trail.pop(); page = 0; draw(); };
+$('next').onclick = () => { page = (page + 1) % shown; draw(); };
+$('all').onclick = family;
+$('any').onclick = () => { const big = W.map((_, i) => i).filter((i) => kids[i].length > 5 && !['การ', 'ความ', 'ที่', 'ผู้'].includes(W[i].t) && i !== now); go(big[Math.floor(Math.random() * big.length)]); };
+$('q').onkeydown = (e) => { if (e.key === 'Enter') find(); };
+$('dlg').onclick = (e) => { if (e.target === $('dlg')) $('dlg').close(); };
+fetch('word-web.json').then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => {
+  W = d; kids = W.map(() => []);
+  W.forEach((w, i) => { new Set(w.p).forEach((p) => kids[p].push(i)); if (w.k && w.k <= 2500) known.add(i); });
+  kids.forEach((k) => k.sort(used)); W.forEach((w) => w.s.sort(used));
+  go(W.reduce((b, w, i) => w.t === 'ใจ' && (b < 0 || kids[i].length > kids[b].length) ? i : b, -1));
+}).catch((e) => { $('count').textContent = 'The words didn’t load (' + e.message + '). Reload to try again.'; });
+}
+</script>
+</body>
+</html>
