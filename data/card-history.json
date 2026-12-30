@@ -1,4 +1,5 @@
 {
+  "กระจอก::lame / small-time (lit. sparrow)": {"to": "กระจอก::lame / small-time", "on": "2026-12-30"},
   "กลัว::afraid / scared": {"to": "กลัว::to be afraid / scared", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "กลัว::to be afraid": {"to": "กลัว::to be afraid / scared", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "กะ::with": {"to": "กะ::with / and", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},

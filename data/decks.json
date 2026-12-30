@@ -14240,7 +14240,7 @@
       "name": "The Coward",
       "description": "A thug looking for trouble.",
       "passage": [{"th": "นักเลง|มา|หา|เรื่อง", "en": "A thug comes looking for trouble."}, {"th": "เพื่อน|ฉัน|วิ่ง|หนี|ไป|ก่อน", "en": "My friend runs off first."}, {"th": "ขี้ขลาด|จริง_ๆ", "en": "What a coward."}, {"th": "นักเลง|หัวเราะ|ว่า กระจอก", "en": "The thug laughs: \"Small-time.\""}, {"th": "ไอ้อ้วน|ห่วย", "en": "\"Useless fatso.\""}, {"th": "ไปตายซะ", "en": "\"Go and die.\""}],
-      "cards": ["นักเลง::gangster / tough guy", "มา::to come", "หาเรื่อง::to look for trouble", "หา::to look for", "เรื่อง::story / matter / about", "เพื่อน::friend", "ฉัน::I / me (female, informal)", "วิ่ง::to run", "หนี::to flee / run away", "ไป::to go", "ก่อน::before / first", "ขี้ขลาด::coward", "จริง ๆ::really / truly", "หัวเราะ::to laugh", "ว่า::that (reporting) / to say", "กระจอก::lame / small-time (lit. sparrow)", "ไอ้อ้วน::fatso (to a man)", "ห่วย::crap / useless", "ไปตายซะ::go die"]
+      "cards": ["นักเลง::gangster / tough guy", "มา::to come", "หาเรื่อง::to look for trouble", "หา::to look for", "เรื่อง::story / matter / about", "เพื่อน::friend", "ฉัน::I / me (female, informal)", "วิ่ง::to run", "หนี::to flee / run away", "ไป::to go", "ก่อน::before / first", "ขี้ขลาด::coward", "จริง ๆ::really / truly", "หัวเราะ::to laugh", "ว่า::that (reporting) / to say", "กระจอก::lame / small-time", "ไอ้อ้วน::fatso (to a man)", "ห่วย::crap / useless", "ไปตายซะ::go die"]
     },
     {
       "id": "rs-locker-room",
@@ -24362,7 +24362,7 @@
         { "thai": "ขี้เหล้า", "translit": "khîi-lâo", "english": "drunk / alcoholic", "note": "Medium.", "tag": false },
         { "thai": "เสือก", "translit": "sʉ̀ak", "english": "to butt in (rude)", "note": "Strong. ไม่ต้องเสือก = mind your own fucking business." },
         { "thai": "สะเออะ", "translit": "sà-ə̀", "english": "to presume / stick your nose in", "note": "Medium." },
-        { "thai": "กระจอก", "translit": "grà-jɔ̀ɔk", "english": "lame / small-time (lit. sparrow)", "note": "Mild." },
+        { "thai": "กระจอก", "translit": "grà-jɔ̀ɔk", "english": "lame / small-time", "note": "Mild. Sounds the same as กระจอก, sparrow, but a different word." },
         { "thai": "ห่วย", "translit": "hùai", "english": "crap / useless", "note": "Mild." },
         { "thai": "ทุเรศ", "translit": "thú-rêet", "english": "disgusting / pathetic", "note": "Medium." },
         { "thai": "โสโครก", "translit": "sǒo-khrôok", "english": "filthy", "note": "Medium.", "tag": false },

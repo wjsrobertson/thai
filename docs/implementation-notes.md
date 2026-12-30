@@ -14889,3 +14889,5 @@ the summary line and longer text, but in the app we will only have the summary l
   for the gaps found next to nothing (one lead in seven, a blog's), so gaps are left as unknown.
 - **Its weak side:** nearly everything rests on the one source, and Proto-Tai forms and early Chinese loans are scholars' reconstructions.
 - Checked headless: `tools/probes/word_origin.py`.
+- **กระจอก** "lame / small-time" lost its "(lit. sparrow)" (2026-12-30, the user's call): the insult is from Old Khmer "to limp; lame", and
+  the sparrow is another word that sounds the same. Its note says so. Saved progress follows the new key.
