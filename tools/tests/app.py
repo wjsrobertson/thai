@@ -233,6 +233,8 @@ def word_family(open_app):
             a.ok(f'the web: {way} closes it all', not up())
         bus = a.ev("(() => { const k = Object.keys(links).find((k) => k.startsWith('รถเมล์::')); return [partsOf(k).map((p) => p.split('::')[0]), kidsOf(links[k][0]).includes(k)]; })()")
         a.ok('a word linked by one part is in its family (รถเมล์, รถ)', bus == [['รถ'], True], bus)
+        hill = a.ev("['เขา::hill / mountain', 'เขา::horn'].map((k) => kidsOf(k).map((x) => x.split('::')[0]))")
+        a.ok('a word is in the family of the meaning it has (ภูเขา: the hill, not the horn)', 'ภูเขา' in hill[0] and 'ยอดเขา' in hill[0] and 'ภูเขา' not in hill[1], hill)
         a.ev("showStoryPop(null, state.decks.find((d) => d.passage))")
         a.ev(go)
         a.tap('.pop-family .ctx-from')

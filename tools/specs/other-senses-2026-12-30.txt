@@ -1,0 +1,49 @@
+# Second meanings of words that only had a card for another (เขา "mountain" beside เขา "horn"), and a few with none, so the word
+# family web can link what they make (2026-12-30, the user's request). Words you'd meet alone only, as on 2026-12-29.
+# thai | translit | english | topic | nouns.py tag | what it's in: "whole = part + part", or "whole" alone, a family link (not every part has a card)
+เขา | khǎo | hill / mountain | nature-land-water-fields | n | ยอดเขา = ยอด~top + เขา~hill ; ชาวเขา = ชาว + เขา~hill ; ปีนเขา = ปีน + เขา~hill ; ภูเขา = ภู + เขา~hill ; หุบเขา = หุบ + เขา~hill ; เนินเขา = เนิน + เขา~hill ; เทือกเขา
+ภู | phuu | mountain (in place names) | nature-land-water-fields | n | ภูผา
+ธาร | thaan | stream (poetic) | nature-land-water-fields | n | ธารน้ำแข็ง = ธาร + น้ำแข็ง ; ลำธาร
+เลน | leen | mud, mire | nature-land-water-fields | m | ชายเลน = ชาย~edge + เลน~mud
+ซัก | sák | to wash (clothes) | home-cleaning | x | ซักผ้า = ซัก~wash + ผ้า ; ซักรีด = ซัก~wash + รีด ; ซักแห้ง = ซัก~wash + แห้ง ; ซักฟอก = ซัก~wash + ฟอก
+ปู | puu | to spread out, lay (a sheet, a mat) | home-cleaning | x | ปูที่นอน = ปู~spread + ที่นอน
+ราว | raao | rail, line (to hang things on) | home-cleaning | n | ราวตากผ้า = ราว~rail + ตากผ้า
+ศูนย์ | sǔun | centre (a place for something) | places-town | n | ศูนย์กลาง = ศูนย์~centre + กลาง~middle ; ศูนย์อพยพ = ศูนย์~centre + อพยพ ; ศูนย์การค้า
+ดัง | dang | like, as (written) | core-1-old-literary | x | ดังนั้น = ดัง~like + นั้น ; ดังนี้ = ดัง~like + นี้ ; ดังที่ = ดัง~like + ที่~that ; ดังกล่าว = ดัง~like + กล่าว
+ดำ | dam | to dive, duck under | beach-beach-sea-boats-kit-seafood | x | ดำน้ำ = ดำ~dive + น้ำ~=water
+ดำ | dam | to plant out (rice seedlings) | core-4-earth | x | ดำนา = ดำ~plant + นา
+มัน | man | potato, yam | food-produce-vegetables-herbs | n | มันฝรั่ง = มัน~potato + ฝรั่ง~Westerner ; มันสำปะหลัง
+แตง | tɛɛng | melon, cucumber (short form) | food-produce-vegetables-herbs | n | แตงกวา ; แตงโม ; แตงจีน
+ไข | khǎi | solid fat, tallow | food-ingredients | m | ไขมัน = ไข~fat + มัน~oily ; ไขสันหลัง
+ไอ | ai | vapour, fumes | sci-heat-heat-transfer-pressure | m | ไอน้ำ = ไอ~vapour + น้ำ~=water ; ไอพ่น = ไอ~vapour + พ่น ; ไอเสีย = ไอ~vapour + เสีย~broken
+สี | sǐi | to rub, brush; to mill (rice) | core-3-making | x | โรงสี = โรง + สี~mill ; แปรงสีฟัน = แปรง + สี~rub + ฟัน~tooth ; ยาสีฟัน = ยา + สี~rub + ฟัน~tooth
+ร้อย | rɔ́ɔi | to thread, string (flowers, beads) | core-3-making | x | เรียบร้อย = เรียบ + ร้อย~thread
+ไหว | wǎi | to shake, sway, stir | verbs-everyday-moving | x | แผ่นดินไหว = แผ่นดิน + ไหว~shake ; เคลื่อนไหว = เคลื่อน + ไหว~shake ; หวั่นไหว
+ทอด | thɔ̂ɔt | to cast; to lay down, stretch out | verbs-everyday-moving | x | ทอดสมอ = ทอด~cast + สมอ ; ทอดทิ้ง = ทอด~cast + ทิ้ง ; ถ่ายทอด = ถ่าย + ทอด~cast ; สืบทอด ; ทอดพระเนตร
+หา | hǎa | to accuse, allege | law-disputes | x | กล่าวหา = กล่าว + หา~accuse ; ข้อหา = ข้อ~joint + หา~accuse
+ทาน | thaan | to withstand, hold out against | core-3-conflict | x | ต้านทาน = ต้าน + ทาน~withstand ; ทนทาน = ทน + ทาน~withstand ; ทานตะวัน = ทาน~withstand + ตะวัน
+ทาน | thaan | alms, giving to others | religion-religion-merit-karma-faiths | m | ขอทาน = ขอ + ทาน~alms ; สังฆทาน ; พระราชทาน
+พึ่ง | phʉ̂ng | to depend on, turn to for help | core-3-support-adapt | x | พึ่งพิง = พึ่ง~depend + พิง ; พึ่งพา ; ที่พึ่ง
+ชั่ว | chûa | for the length of (an hour, a lifetime) | core-1-while-then | x | ชั่วคราว = ชั่ว~length + คราว ; ชั่วโมง
+กระทั่ง | grà-thâng | even; until | core-1-while-then | x | จนกระทั่ง = จน + กระทั่ง ; แม้กระทั่ง = แม้ + กระทั่ง
+ป้าย | pâai | to smear, dab on | verbs-soak-twist-smash | x | ป้ายยา = ป้าย~smear + ยา
+กับ | gàp | trap, snare | animals-words | n | กับดัก = กับ~trap + ดัก ; กับระเบิด = กับ~trap + ระเบิด
+หมาก | màak | piece (in a board game) | hobbies-free-time-films-games-going-out | n | หมากรุก = หมาก~piece + รุก ; หมากฮอส
+แรม | rɛɛm | the waning moon | sci-astronomy | m | ข้างแรม = ข้าง~side + แรม
+สม | sǒm | to suit, be fitting | core-1-kinds-details | x | สมควร = สม + ควร ; เหมาะสม = เหมาะ + สม ; สมเหตุสมผล = สม + เหตุ + สม + ผล~==result
+รวด | rûat | in one go, in a row | core-1-lessons-counting | x | รวดเดียว = รวด + เดียว ; รวดเร็ว = รวด + เร็ว
+หุบ | hùp | to close, fold shut | verbs-everyday-handling | x | หุบปาก = หุบ + ปาก
+กระจอก | grà-jɔ̀ɔk | sparrow (short form) | animals-birds | n | นกกระจอก = นก~==bird + กระจอก~sparrow
+เวร | ween | shift, turn of duty | work-work-office-schedules-leave | m | แพทย์เวร = แพทย์ + เวร~shift ; ร้อยเวร
+ฉาก | chàak | right angle; set square | math-geometry-geometry-lines-angles-trigonometry | m | มุมฉาก = มุม~=corner + ฉาก~angle ; ตั้งฉาก = ตั้ง~set + ฉาก~angle
+แชร์ | chɛɛ | savings circle | fin-good-hard-times | n | เล่นแชร์ = เล่น + แชร์~savings ; แชร์ลูกโซ่
+ผัน | phǎn | to vary; to change (a word's tone) | core-3-change | x | แปรผัน = แปร + ผัน ; ผันผวน ; ผกผัน
+ห่วง | hùang | ring, loop | core-4-things | n | ห่วงโซ่ = ห่วง~ring + โซ่
+ศาล | sǎan | shrine (to a spirit) | cul-ghosts | n | ศาลพระภูมิ
+ประทับ | prà-tháp | to stamp, press on | errands-post-parcels-shipping | x | ประทับตรา = ประทับ~stamp + ตรา ; ตราประทับ = ตรา + ประทับ~stamp ; ประทับใจ = ประทับ~stamp + ใจ~=mind
+ซอย | sɔɔi | to slice finely; to thin (hair) | cooking | x | ซอยผม = ซอย~slice + ผม~hair
+แก่ | gɛ̀ɛ | to, for (formal) | prepositions-prepositions-with-for-about | x | ได้แก่ = ได้ + แก่~formal ; เห็นแก่ตัว ; ถึงแก่กรรม
+แต่ | tɛ̀ɛ | since, from (a time) | prepositions-prepositions-distance-direction-time | x | ตั้งแต่ = ตั้ง~set + แต่~since ; แต่เช้า = แต่~since + เช้า ; แต่ก่อน = แต่~since + ก่อน
+ยัง | yang | to, as far as (formal) | prepositions-prepositions-distance-direction-time | x | ไปยัง = ไป + ยัง~far
+สาร | sǎan | message; content | news-press | m | ข่าวสาร = ข่าว + สาร~message ; สื่อสาร = สื่อ + สาร~message ; เอกสาร ; วารสาร ; นิตยสาร
+คัด | khát | blocked up (a nose) | med-symptoms | x | คัดจมูก = คัด~blocked + จมูก

@@ -4,6 +4,7 @@
 กระจง::mouse deer	จง
 กระดอง::shell (a turtle's or crab's)	ดอง
 กระทรวง::ministry	ทรวง
+กระทั่ง::even; until	ทั่ง
 กระบอก::(classifier) guns, tubes, bamboo sections	บอก
 กระรอก::squirrel	รอก
 กระสอบ::(classifier) sacks	สอบ
@@ -15,7 +16,6 @@
 กริยา::verb	ยา
 กลุ่มตัวอย่าง::sample	ย่าง
 กล่องพัสดุ::parcel box	ดุ
-กล่าวหา::to accuse	หา
 กองกำลัง::armed force, troops	ลัง
 กองหน้า::striker / forward	น้า
 กองหลัง::defender	ลัง
@@ -33,8 +33,6 @@
 กัญชา::cannabis	ชา
 กันตรึม::kantrum	กัน
 กันยายน::September	กัน
-กับดัก::trap	กับ
-กับระเบิด::landmine	กับ
 กัปตัน::captain	ตัน
 กัมพูชา::Cambodia	ชา
 กัลยา::beautiful woman (poetic)	ยา
@@ -85,8 +83,8 @@
 ขนมจีน::rice vermicelli with curry	จีน
 ขมิ้นชัน::turmeric (medicinal)	ชัน
 ของที่ระลึก::souvenir	ลึก
+ของผสม::mixture	สม
 ของหวาน::dessert	วาน
-ขอทาน::beggar; to beg	ทาน
 ขอบคุณ::thank you	ขอบ
 ขอบพระคุณ::thank you (very formal)	ขอบ
 ขอบใจ::thanks (to a junior / friend)	ขอบ
@@ -95,7 +93,6 @@
 ขายหน้า::to be shamed; shameful (lit. sell face)	น้า
 ขี้โมโห::quick-tempered	โห
 ขุนช้างขุนแผน::Khun Chang Khun Phaen	แผน
-ข่าวสาร::news, information	สาร
 ข้อกล่าวหา::accusation / charge	หา
 ข้อจำกัด::limitation	กัด
 ข้อหา::(classifier) charges (offences)	หา
@@ -148,7 +145,6 @@
 คะแนน::score / points / marks	แนน
 คะแนนเสียง::votes	คะ
 คัดค้าน::to object to, oppose (formally)	คัด
-คัดจมูก::blocked nose	คัด
 คันกั้นน้ำ::flood bank, levee	คัน
 คันชัก::bow (of a violin)	คัน
 คันนา::paddy bank	คัน
@@ -267,14 +263,10 @@
 ชะมัด::damn (…), so	มัด
 ชัยชนะ::victory	นะ
 ชั่งน้ำหนัก::to weigh	นัก
-ชั่วคราว::temporary	ชั่ว
-ชั่วโมง::(classifier) hours	ชั่ว
-ชั่วโมง::hour	ชั่ว
 ชาติหน้า::next life	น้า
 ชานมไข่มุก::bubble tea	มุก
 ชาบู::shabu (hotpot)	ชา
 ชายหนุ่ม::young man (written)	นุ่ม
-ชายเลน::mudflat, tidal shore	เลน
 ชิงช้า::a swing	ชิง
 ชิงช้า::a swing	ช้า
 ชีตาห์::cheetah (short form)	ชี
@@ -286,10 +278,6 @@
 ช่างประปา::plumber	ปา
 ช้อปปิ้ง::shopping	ปิ้ง
 ซออู้::low two-string fiddle	อู้
-ซักผ้า::to do the laundry	ซัก
-ซักฟอก::to launder, wash clean	ซัก
-ซักรีด::to wash and iron	ซัก
-ซักแห้ง::dry cleaning	ซัก
 ซับซ้อน::complex, complicated	ซับ
 ซัพพอร์ต::to support	พอร์ต
 ซีดี::CD	ดี
@@ -300,16 +288,10 @@
 ดอกทานตะวัน::sunflower	วัน
 ดอกลีลาวดี::frangipani	ดี
 ดอกอัญชัน::butterfly pea flower	ชัน
-ดังกล่าว::the said, the above-mentioned (formal)	ดัง
-ดังที่::as (as already said or known)	ดัง
-ดังนั้น::therefore / so (formal)	ดัง
-ดังนี้::as follows	ดัง
 ดารา::celebrity, star	รา
 ดาวน์โหลด::to download	ดาว
 ดาวน์โหลด::to download	ลด
 ดาวพฤหัสบดี::Jupiter	ดี
-ดำนา::to transplant rice seedlings	ดำ
-ดำน้ำ::to dive / snorkel	ดำ
 ดำรง::to maintain; to hold (a position) (formal)	ดำ
 ดำเนิน::to proceed, carry on (formal)	ดำ
 ดำเนิน::to proceed, carry on (formal)	เนิน
@@ -352,10 +334,7 @@
 ตัวส่วนร่วม::common denominator	ส่วนร่วม
 ตัวอย่าง::(classifier) examples	ย่าง
 ตัวอย่าง::sample / specimen / example	ย่าง
-ตั้งฉาก::perpendicular	ฉาก
 ตั้งเวลา::to set the timer	ลา
-ตั้งแต่::since / from (a time)	ตั้ง
-ตั้งแต่::since / from (a time)	แต่
 ตามปกติ::as usual, normally	ติ
 ตามลำพัง::on one's own, unaccompanied	พัง
 ตายทั้งกลม::to die while pregnant	กลม
@@ -390,13 +369,10 @@
 ต่างจังหวัด::upcountry (anywhere outside Bangkok)	วัด
 ต่างจังหวัด::upcountry (anywhere outside Bangkok)	หวัด
 ต่างหาก::(it's X) rather, actually; separately	หาก
-ต้านทาน::to resist, hold out against	ทาน
 ถอยหลัง::to reverse, back up	ลัง
 ถังขยะ::bin	ยะ
 ถังน้ำมัน::fuel tank	ถังน้ำ
 ถุงขยะ::bin bag	ยะ
-ถ่ายทอด::to broadcast; to pass on (knowledge)	ทอด
-ทนทาน::durable	ทาน
 ทรงกระบอก::cylinder	บอก
 ทรงพลัง::powerful	ทรง
 ทรงพลัง::powerful	ลัง
@@ -404,9 +380,6 @@
 ทวงหนี้::to collect a debt (often with threats)	นี้
 ทศนิยม::decimal	นิยม
 ทองคำ::gold	คำ
-ทอดทิ้ง::to abandon	ทอด
-ทอดพระเนตร::to look (royal)	ทอด
-ทอดสมอ::to drop anchor	ทอด
 ทอดสมอ::to drop anchor	มอ
 ทะลาย::(classifier) bunches of coconuts, areca nuts, oil-palm fruit	ลาย
 ทักทาย::to greet	ทาย
@@ -420,7 +393,6 @@
 ทั้งหมด::all / everything / the whole lot	มด
 ทั้งหลาย::all (the) (after a noun)	ลาย
 ทางหลวง::highway	ลวง
-ทานตะวัน::sunflower (short form)	ทาน
 ทานตะวัน::sunflower (short form)	วัน
 ทายาท::heir	ทา
 ทารก::baby / newborn	ทา
@@ -442,7 +414,6 @@
 ทีวี::TV	ที
 ทีหลัง::later	ลัง
 ทีแคส::TCAS (university admissions)	ที
-ที่พึ่ง::someone to rely on, refuge	พึ่ง
 ที่หนึ่ง::first / 1st	นึ่ง
 ทุกข์::suffering; unhappy	ทุก
 ทุกข์ทรมาน::to suffer, be in agony	ทุก
@@ -487,7 +458,6 @@
 นาฬิกาปลุก::alarm clock	นา
 นำหน้า::to lead, go in front	น้า
 นิคม::estate (industrial), settlement	คม
-นิตยสาร::magazine	สาร
 นิทาน::folk tale, fable	ทาน
 นินทา::to gossip about someone	ทา
 นิมนต์::to invite a monk	มนต์
@@ -546,8 +516,7 @@
 ประจำ::regular; assigned to	จำ
 ประชาชน::the people / citizens	ชน
 ประดับ::to decorate, adorn	ดับ
-ประทับตรา::to stamp (a passport)	ประทับ
-ประทับใจ::impressed, moved; to make a lasting impression	ประทับ
+ประทับ::to stamp, press on	ทับ
 ประทาน::to grant, give (of royals, gods)	ทาน
 ประธานาธิบดี::president (of a country)	ดี
 ประปา::mains water / water supply	ปา
@@ -580,14 +549,12 @@
 ปาสกาล::pascal (unit)	กาล
 ปิ่นโต::tiffin carrier	โต
 ปีจอ::Year of the Dog	จอ
-ปีนเขา::climbing	เขา
 ปีมะเมีย::Year of the Horse	เมีย
 ปีมะโรง::Year of the Dragon	โรง
 ปีศาจ::demon, devil	ปี
 ปีหนึ่ง::first-year student	นึ่ง
 ปีหน้า::next year	น้า
 ปืนลูกซอง::shotgun	ซอง
-ปูที่นอน::to make the bed	ปู
 ป่าช้า::cemetery	ช้า
 ผสมผสาน::to blend, combine	สาน
 ผาสุก::well-being, contentment	ผา
@@ -624,7 +591,6 @@
 พยายาม::to try	ยาม
 พรมแดน::border	พรม
 พระบรมเดชานุภาพ::royal majesty	ภาพ
-พระราชทาน::to bestow (by the King)	ทาน
 พระราชสำนัก::the royal court	นัก
 พระราชา::the king (in folk tales)	ชา
 พริกน้ำส้ม::chillies in vinegar (for noodles)	น้ำส้ม
@@ -659,8 +625,6 @@
 พิลึก::weird	ลึก
 พิเศษ::large (portion)	เศษ
 พิเศษ::special / extra	เศษ
-พึ่งพา::to rely on	พึ่ง
-พึ่งพิง::to depend on, lean on	พึ่ง
 พุทธศาสนา::Buddhism	นา
 พูม่า::puma (short form)	พู
 พ่อมด::wizard	มด
@@ -680,8 +644,12 @@
 ภายหลัง::later (on), afterwards	ลัง
 ภาวนา::to pray, meditate	นา
 ภาวะ::state, condition	วะ
+ภูบาล::king (lit. "protector of the land")	ภู
+ภูมิภาค::region	ภู
+ภูมิศาสตร์::geography	ภู
+ภูมิอากาศ::climate	ภู
+ภูเก็ต::Phuket	ภู
 ภูเก็ต::Phuket	เก็ต
-ภูเขา::mountain	เขา
 มกราคม::January	คม
 มดลูก::womb, uterus	มด
 มรณภาพ::to die (of a monk)	ภาพ
@@ -711,8 +679,6 @@
 มัดจำ::deposit	จำ
 มัธยฐาน::median	ฐาน
 มันนิ::Maniq (the forest people of the south)	มัน
-มันฝรั่ง::potato	มัน
-มันสำปะหลัง::cassava	มัน
 มันสำปะหลัง::cassava	ลัง
 มันสำปะหลัง::cassava	หลัง
 มัสมั่น::massaman curry	มั่น
@@ -743,12 +709,10 @@
 มีนาคม::March	คม
 มีนาคม::March	มี
 มีเดีย::media (a company, a kind)	มี
-มุมฉาก::right angle	ฉาก
 มุ่งหน้า::to head (for)	น้า
 ยกกำลัง::to raise to a power	ลัง
 ยกตัวอย่าง::to give an example	ย่าง
 ยกย่อง::to praise, honour	ย่อง
-ยอดเขา::summit	เขา
 ยักยอก::to embezzle	ยอก
 ยักยอก::to embezzle	ยัก
 ยักษ์::giant	ยัก
@@ -816,7 +780,6 @@
 ราตรี::night (formal)	ตรี
 ราตรี::night (formal)	รา
 รามเกียรติ์::Ramakien	รา
-ราวตากผ้า::clothes-drying rack	ราว
 ราศี::zodiac sign; aura	รา
 ราเมน::ramen	รา
 ราเมน::ramen	เมน
@@ -900,7 +863,6 @@
 วายุ::wind (poetic)	ยุ
 วายุ::wind (poetic)	วา
 วารสาร::journal	วา
-วารสาร::journal	สาร
 วาระ::(classifier) agenda items; terms of office	วา
 วาระ::agenda item; term (of office)	วา
 วารี::water (poetic)	วา
@@ -921,14 +883,10 @@
 วีซ่า::visa	ซ่า
 วุ่นวาย::chaotic, hectic; in an uproar	วาย
 ศักยภาพ::potential	ภาพ
-ศาลพระภูมิ::spirit house	ศาล
 ศาลา::pavilion	ลา
 ศาสนา::religion	นา
 ศิลปะ::art	ปะ
 ศึกษา::to study (formal)	ศึก
-ศูนย์กลาง::centre, hub	ศูนย์
-ศูนย์การค้า::shopping centre	ศูนย์
-ศูนย์อพยพ::evacuation centre	ศูนย์
 สงสาร::to feel sorry for, pity	สาร
 สตรีมมิ่ง::streaming	สตรี
 สถานะ::state (of matter)	นะ
@@ -944,9 +902,19 @@
 สนุกเกอร์::snooker	สนุก
 สภาวะ::condition, state	วะ
 สภาวะ::condition, state	สภา
+สมการ::equation	สม
+สมดุล::balance / equilibrium	สม
+สมบัติ::treasure, possessions	สม
+สมบูรณ์::complete; healthy, in full condition	สม
+สมบูรณ์แบบ::perfect	สม
+สมมติ::to assume / suppose	สม
+สมมติฐาน::hypothesis	สม
+สมมาตร::symmetry / symmetrical	สม
 สมรส::to marry (formal); marriage	รส
+สมรส::to marry (formal); marriage	สม
 สมาคม::association, club (formal)	คม
 สมุนไพร::herbs / herbal	สมุน
+สมเด็จ::(title) for the highest royals and senior monks	สม
 สรรเสริญพระบารมี::praising the King (the royal anthem)	มี
 สวนศาสตร์::acoustics	สวน
 สวนสนาม::military parade	นาม
@@ -956,8 +924,8 @@
 สะพาน::bridge	พาน
 สะพาย::to carry on the shoulder	พาย
 สะล้อ::Northern fiddle	ล้อ
+สะสม::to collect, build up	สม
 สังคม::society	คม
-สังฆทาน::gifts offered to monks	ทาน
 สังหาร::to kill, slay (written)	หาร
 สังเคราะห์::to synthesise; synthetic	เคราะห์
 สังเวียน::the (boxing) ring	เวียน
@@ -1001,10 +969,8 @@
 สีลม::Silom	สี
 สีหน้า::facial expression, the look on someone's face	น้า
 สึนามิ::tsunami	มิ
-สืบทอด::to pass down, carry on	ทอด
 สืบทอด::to pass down, carry on	สืบ
 สืบสวน::to investigate	สวน
-สื่อสาร::to communicate	สาร
 สุขภาพ::health	ภาพ
 สุขา::toilet (formal / on signs)	ขา
 สุภาพ::polite	ภาพ
@@ -1018,6 +984,7 @@
 สูตรเคมี::chemical formula	มี
 สเกตบอร์ด::skateboarding	บอร์ด
 สเปกตรัม::spectrum	สเปก
+ส่วนผสม::ingredients	สม
 ส่วนหนึ่ง::a part; partly	นึ่ง
 ส่ายหน้า::to shake one's head	น้า
 หนักหนา::serious, severe	นา
@@ -1034,8 +1001,6 @@
 หมดหวัง::to lose hope; hopeless	วัง
 หมดอายุ::expired	ยุ
 หมอลำ::mor lam (Isan folk)	ลำ
-หมากรุก::chess	หมาก
-หมากฮอส::draughts, checkers	หมาก
 หมาต๋า::cops (offensive)	หมา
 หมูยอ::pork roll (Vietnamese-style sausage)	ยอ
 หยาบคาย::rude	คาย
@@ -1046,7 +1011,6 @@
 หลุดจังหวะ::out of time, off the beat	วะ
 หวัดดี::hi	ดี
 หวัดดี::hi	หวัด
-หวั่นไหว::to be stirred, waver (of the heart)	ไหว
 หันหลัง::to turn one's back	ลัง
 หัวหน้า::head / chief / boss	น้า
 หัวเราะ::to laugh	หัว
@@ -1055,9 +1019,7 @@
 หายนะ::disaster, catastrophe	หา
 หิมะ::snow	มะ
 หิ่งห้อย::firefly	ห้อย
-หุบเขา::valley	เขา
 หูฉี่::outrageously (in one set phrase)	หู
-ห่วงโซ่::chain	ห่วง
 ห่วงใย::to care about, be concerned for	ใย
 ห้องสมุด::library	มุด
 ห้องอาหาร::dining room	หาร
@@ -1207,7 +1169,6 @@
 เครื่องดนตรี::musical instrument	ตรี
 เครื่องประดับ::jewellery, accessories	ดับ
 เครื่องราง::talisman / charm	ราง
-เคลื่อนไหว::to move (about); to campaign	ไหว
 เคล็ดลับ::secret (of doing something well), tip	เคล็ด
 เงินประกัน::security deposit	กัน
 เจดีย์::stupa / chedi	เจ
@@ -1238,9 +1199,7 @@
 เทควันโด::taekwondo	โด
 เทน้ำเทท่า::in floods, pouring out	ท่า
 เทปคาสเซ็ต::cassette	เซ็ต
-เทือกเขา::mountain range	เขา
 เท่าเทียม::equal	เทียม
-เนินเขา::hill	เขา
 เนื้อหา::content	หา
 เบาหวาน::diabetes (lit. light-sweet)	วาน
 เบาะหลัง::back seat	ลัง
@@ -1272,7 +1231,6 @@
 เราเตอร์::router	เรา
 เรียนดนตรี::to take music lessons	ตรี
 เรียนพิเศษ::extra tutoring	เศษ
-เรียบร้อย::well-mannered, proper	ร้อย
 เรือนจำ::prison (official)	จำ
 เรื้อรัง::chronic	รัง
 เลขชี้กำลัง::exponent / index	ลัง
@@ -1282,8 +1240,8 @@
 เลขา::secretary	ขา
 เลนส์::lens	เลน
 เล่นดนตรี::to play music	ตรี
-เล่นแชร์::to be in a rotating savings circle	แชร์
 เวที::ring / stage	ที
+เวรกรรม::oh God (lit. bad karma)	เวร
 เวลา::time / when	ลา
 เวหา::sky, the air (poetic)	หา
 เวอร์ชัน::version	ชัน
@@ -1308,7 +1266,6 @@
 เอกซเรย์::X-ray	เอก
 เอกซ์::x (the letter)	เอก
 เอกมัย::Ekkamai (eastern bus terminal)	เอก
-เอกสาร::document	สาร
 เอทีเอ็ม::ATM (the letters, as said)	เอ
 เอาชนะ::to beat, overcome	นะ
 เอเชีย::Asia	เอ
@@ -1326,7 +1283,6 @@
 แคมป์::camp	แคม
 แคมเปญ::campaign	แคม
 แจกัน::vase	กัน
-แชร์ลูกโซ่::Ponzi / pyramid scheme (lit. chain share)	แชร์
 แต่งหน้า::to do make-up	น้า
 แถวหน้า::front row	น้า
 แทนเจนต์::tangent (trig function)	แทน
@@ -1337,7 +1293,6 @@
 แบบจำลอง::model	ลอง
 แบบอย่าง::example, role model	ย่าง
 แปลกหน้า::unfamiliar, strange (of a person)	น้า
-แผ่นดินไหว::earthquake	ไหว
 แพนิก::panic attack	แพ
 แพลตฟอร์ม::platform	ฟอร์ม
 แพ้คะแนน::to lose on points	แนน
@@ -1392,8 +1347,8 @@
 โมเมนต์::a (special) moment	เมนต์
 โมโห::furious / very angry	โห
 โยคะ::yoga	คะ
-โรงสี::rice mill	สี
 โรงอาหาร::canteen	หาร
+โรงแรม::hotel	แรม
 โรตี::roti (sweet pancake)	ตี
 โรมัน::Roman	มัน
 โลมา::dolphin	มา
@@ -1419,21 +1374,17 @@
 ให้อภัย::to forgive	ภัย
 ไกด์::tour guide	ไก
 ไขควง::screwdriver	ควง
-ไขมัน::fat (in food or the body)	ไข
 ไขสันหลัง::spinal cord	ลัง
-ไขสันหลัง::spinal cord	ไข
 ไข่มุก::pearl	มุก
 ไข้หวัด::cold / flu (formal)	วัด
 ไซเบอร์::cyber	เบอร์
 ไซไฟ::sci-fi	ไฟ
 ไดโนเสาร์::dinosaur	เสาร์
 ได้เวลา::it's time (to)	ลา
-ได้แก่::namely, that is	แก่
 ไตรกีฬา::triathlon	ไตร
 ไตรมาส::quarter (of the year)	ไตร
 ไต้ฝุ่น::typhoon (the word, after storm)	ฝุ่น
 ไต้หวัน::Taiwan	วัน
-ไปยัง::to / towards (formal)	ยัง
 ไพเราะ::melodious / lovely (to hear)	ไพ
 ไฟล์::file	ไฟ
 ไฟล์แนบ::attachment	ไฟ
@@ -1456,9 +1407,6 @@
 ไอซ์::crystal meth (short form)	ไอ
 ไอดอล::idol (pop star)	ไอ
 ไอติม::ice cream (casual)	ไอ
-ไอน้ำ::steam / water vapour	ไอ
-ไอพ่น::jet (propulsion)	ไอ
 ไอศกรีม::ice cream	ไอ
 ไอออน::ion	ไอ
 ไอเดีย::idea	ไอ
-ไอเสีย::exhaust fumes	ไอ

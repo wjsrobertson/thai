@@ -93,7 +93,10 @@ def card_words():
 # 2026-12-29, of the compounds' parts given cards that day: names and their pieces (เจ James and Jane, ซุง Hee-sung, บัส Buster, เลียน Lilian, ร่อน
 # Cameron, เครน Crane, ไทร, ลู่, โยง Yoyogi, มินิ Dominic, ไอซ์ Iceland, เบ้, เตย, คี่, บู๊, ชบา), วาย (a heart failing, Hawaii) for "BL", ต้อ from ต้อง,
 # คละ from ละคะ, and วิเศษณ์, a misspelling of วิเศษ "wonderful", for "adverb".
+# 2026-12-30, of the second meanings given cards that day: the insults เวร (damn!) for "shift, turn of duty" and กระจอก (lame) for "sparrow",
+# and names, แรม (Ram) for "the waning moon" and ภู.
 NOT_THE_WORD = {'เจ', 'ซุง', 'บัส', 'เลียน', 'ร่อน', 'เครน', 'ไทร', 'ลู่', 'โยง', 'มินิ', 'ไอซ์', 'เบ้', 'เตย', 'คี่', 'บู๊', 'ชบา', 'วาย', 'ต้อ', 'คละ', 'วิเศษณ์',
+                'เวร', 'กระจอก', 'แรม', 'ภู',
                 'แดน', 'ทอม', 'เจมส์', 'แฮงค์', 'แนน', 'โบลท์', 'นาตาชา', 'นิวตัน', 'ซอ', 'หลา', 'เอกซ์',
                 'มานะ', 'การพา', 'ใจ๋', 'เมือ', 'ไคร', 'ไตร', 'ชาร์ป', 'ฮู้',
                 'โบ', 'ซับ',

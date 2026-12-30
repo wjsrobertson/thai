@@ -14943,8 +14943,22 @@ The user: "yes go through them". compounds.json has a word only when every part 
   1,464 decided against, so they aren't asked about again.
 - **How they were judged:** 4,078 pairs by spelling, including words that had no family yet. 1,240 went by sound (สามารถ ends in mâat, not
   rót). The other 2,838 were read one by one, by the word's Origin line where it names the part, else by plain meaning. Unsettled ones are out.
-- **Another word of the same spelling is out:** หน้าต่าง "window" isn't ต่าง "different", สิงโต isn't โต "big", ภูเขา isn't เขา "horn" (there's no
-  card for เขา "mountain"), พ่อมด isn't มด "ant", ซักผ้า isn't ซัก "about". So a family can still lack a word whose part has no card in that sense.
+- **Another word of the same spelling is out:** หน้าต่าง "window" isn't ต่าง "different", สิงโต isn't โต "big", ภูเขา isn't เขา "horn", พ่อมด isn't มด "ant", ซักผ้า isn't ซัก "about". A word whose part had no card in that sense was in no family; 46 such cards
+  were added next (below).
 - **A word linked through another isn't linked twice:** หัวใจวาย is under หัวใจ, which is under ใจ; it's in ใจ's Further on.
 - A word with links but no split says "From รถ" in its list, not "Made of". Its dialog's Word by word is unchanged: that needs a whole split.
 - Step 1 of the data checks fails on a link whose card has gone.
+
+### Second meanings that had no card (2026-12-30)
+
+The user: "add the missing cards like เขา 'mountain'".
+
+- **46 cards** (`tools/specs/other-senses-2026-12-30.txt`, by `tools/add_parts.py`): a word spelt like one there was a card for, but another meaning (ซัก "to wash", ศูนย์ "centre", หา "to accuse",
+  ทาน "alms" and "to withstand", สาร "message", ดำ "to dive"), and a few with no card (แตง, หุบ, สม, กระทั่ง). Found from the Origin lines: a part named there in a sense no card had. A whole alone in the spec is a family link.
+- **เขา "hill / mountain" had a card, but only in Tone Pairs**, which is a Learn page's data and in no word list. The same key, so its progress is one.
+- **Only words said alone,** as on 2026-12-29. Pieces have none: ภูมิ, ราช, พล, การณ์, ภาพ "state", ลำ "channel", คัน "lever", จำ "to confine", วาน "yesterday".
+- **Now whole splits:** ภูเขา, ยอดเขา, ซักผ้า, ข่าวสาร, แปรงสีฟัน and others: 4,137 compounds. Family links are 971 words, as the split ones left the file. Five splits had the wrong meaning
+  and were put right: ซอยผม (was "side street"), หาว่า (was "to look for"), อ่อนไหว, แต่เช้า, แต่ก่อน.
+- **Most used leads with the same meanings as before:** ป้าย, ทอด, ดัง, ซอย and แชร์ are pinned in `common-senses-2026-12-30.json`, as the new card would have led. เวร, กระจอก, แรม and ภู aren't
+  counted (`NOT_THE_WORD`): the counts are of the insults and of names.
+- Origins for all 46: 21 show a line; the rest have only a relative in Lao, or nothing found. **In no story yet.**

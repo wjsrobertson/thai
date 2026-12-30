@@ -125,6 +125,12 @@
   "phrase": "กระจงเจ็ดตัว",
   "phrase_en": "seven mouse deer"
  },
+ "กระจอก::sparrow (short form)": {
+  "clf": "ตัว",
+  "english": "sparrows",
+  "phrase": "กระจอกสี่ตัว",
+  "phrase_en": "four sparrows"
+ },
  "กระดอ::dick (crude)": {
   "clf": "อัน",
   "english": "dicks",
@@ -712,6 +718,12 @@
   "english": "awnings",
   "phrase": "กันสาดเก้าอัน",
   "phrase_en": "nine awnings"
+ },
+ "กับ::trap, snare": {
+  "clf": "อัน",
+  "english": "traps",
+  "phrase": "กับสองอัน",
+  "phrase_en": "two traps"
  },
  "กับข้าว::dishes to eat with rice": {
   "clf": "อย่าง",
@@ -6063,6 +6075,12 @@
   "phrase": "ธาตุสิบชนิด",
   "phrase_en": "ten elements"
  },
+ "ธาร::stream (poetic)": {
+  "clf": "สาย",
+  "english": "streams",
+  "phrase": "ธารสองสาย",
+  "phrase_en": "two streams"
+ },
  "ธารน้ำแข็ง::glacier": {
   "clf": "แห่ง",
   "english": "glaciers",
@@ -9631,6 +9649,10 @@
   "clf": null,
   "why": "unsure: a specific tax"
  },
+ "ภู::mountain (in place names)": {
+  "clf": null,
+  "why": "in names; not counted"
+ },
  "ภูบาล::king (lit. \"protector of the land\")": {
   "clf": null,
   "why": "poetic word; not counted"
@@ -9832,6 +9854,12 @@
  "มัธยม::secondary school": {
   "clf": null,
   "why": "a school level"
+ },
+ "มัน::potato, yam": {
+  "clf": "หัว",
+  "english": "potatoes",
+  "phrase": "มันสามหัว",
+  "phrase_en": "three potatoes"
  },
  "มันฝรั่ง::potato": {
   "clf": "หัว",
@@ -10956,6 +10984,12 @@
  "รายเดือน::monthly plan": {
   "clf": null,
   "why": "unsure: adjective-like (monthly)"
+ },
+ "ราว::rail, line (to hang things on)": {
+  "clf": "อัน",
+  "english": "rails",
+  "phrase": "ราวสองอัน",
+  "phrase_en": "two rails"
  },
  "ราวตากผ้า::clothes-drying rack": {
   "clf": "อัน",
@@ -12371,6 +12405,12 @@
   "phrase": "ศาลสามแห่ง",
   "phrase_en": "three courts"
  },
+ "ศาล::shrine (to a spirit)": {
+  "clf": "หลัง",
+  "english": "shrines",
+  "phrase": "ศาลสองหลัง",
+  "phrase_en": "two shrines"
+ },
  "ศาลฎีกา::Supreme Court": {
   "clf": "แห่ง",
   "english": "supreme courts",
@@ -12424,6 +12464,12 @@
  "ศึก::battle / warfare": {
   "clf": null,
   "why": "literary; not counted"
+ },
+ "ศูนย์::centre (a place for something)": {
+  "clf": "แห่ง",
+  "english": "centres",
+  "phrase": "ศูนย์สามแห่ง",
+  "phrase_en": "three centres"
  },
  "ศูนย์กลาง::centre, hub": {
   "clf": "แห่ง",
@@ -14051,6 +14097,12 @@
   "phrase": "หมัดเหวี่ยงสองหมัด",
   "phrase_en": "two hook punches"
  },
+ "หมาก::piece (in a board game)": {
+  "clf": "ตัว",
+  "english": "pieces",
+  "phrase": "หมากห้าตัว",
+  "phrase_en": "five pieces"
+ },
  "หมากพร้าว::coconut": {
   "clf": "ลูก",
   "english": "coconuts",
@@ -14634,6 +14686,12 @@
   "english": "wireless earbuds",
   "phrase": "หูฟังไร้สายสองอัน",
   "phrase_en": "two wireless earbuds"
+ },
+ "ห่วง::ring, loop": {
+  "clf": "อัน",
+  "english": "rings",
+  "phrase": "ห่วงสามอัน",
+  "phrase_en": "three rings"
  },
  "ห่วงโซ่::chain": {
   "clf": "self",
@@ -15668,6 +15726,12 @@
   "english": "sons-in-law",
   "phrase": "เขยสามคน",
   "phrase_en": "three sons-in-law"
+ },
+ "เขา::hill / mountain": {
+  "clf": "ลูก",
+  "english": "hills",
+  "phrase": "เขาสองลูก",
+  "phrase_en": "two hills"
  },
  "เขา::horn": {
   "clf": "ข้าง",
@@ -18171,6 +18235,12 @@
   "phrase": "แชมป์สามคน",
   "phrase_en": "three champions"
  },
+ "แชร์::savings circle": {
+  "clf": "วง",
+  "english": "savings circles",
+  "phrase": "แชร์สองวง",
+  "phrase_en": "two savings circles"
+ },
  "แชร์ลูกโซ่::Ponzi / pyramid scheme (lit. chain share)": {
   "clf": "วง",
   "english": "Ponzi schemes",
@@ -18192,6 +18262,12 @@
  "แดน::land, realm (literary)": {
   "clf": null,
   "why": "literary; not counted"
+ },
+ "แตง::melon, cucumber (short form)": {
+  "clf": "ลูก",
+  "english": "cucumbers",
+  "phrase": "แตงสี่ลูก",
+  "phrase_en": "four cucumbers"
  },
  "แตงกวา::cucumber": {
   "clf": "ลูก",

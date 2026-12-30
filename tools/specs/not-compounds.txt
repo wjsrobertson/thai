@@ -3,14 +3,11 @@
 กรอกแบบฟอร์ม::to fill in a form
 กลมกล่อม::well-balanced (flavour)
 กลางแจ้ง::outdoors, in the open
-กล่าวหา::to accuse
 กวาดบ้าน::to sweep the house
 กวาดใบไม้::to sweep up leaves
 กองทุน::(classifier) funds
 กะทันหัน::suddenly
 กะลา::coconut shell
-กับดัก::trap
-กับระเบิด::landmine
 กายภาพบำบัด::physiotherapy
 กำกับ::to supervise, direct
 กำจัด::to get rid of, eliminate
@@ -38,7 +35,6 @@
 ขมิ้นชัน::turmeric (medicinal)
 ของเหลว::liquid
 ของไม่ครบ::items are missing
-ขอทาน::beggar; to beg
 ขอบคุณ::thank you
 ขอบพระคุณ::thank you (very formal)
 ขอบใจ::thanks (to a junior / friend)
@@ -58,10 +54,8 @@
 ขโมยข้อมูล::data theft
 ขโมยรถ::car theft
 ข่มขืน::rape / to rape
-ข่าวสาร::news, information
 ข้อต่อ::joint
 ข้อหา::(classifier) charges (offences)
-ข้อหา::charge (criminal)
 ข้าพระพุทธเจ้า::I (speaking to royalty)
 ข้ามเพลง::to skip a song
 ข้าราชการ::civil servant
@@ -84,7 +78,6 @@
 คะน้า::Chinese kale
 คะแนน::score / points / marks
 คัดค้าน::to object to, oppose (formally)
-คัดจมูก::blocked nose
 คันกั้นน้ำ::flood bank, levee
 คันชัก::bow (of a violin)
 คันนา::paddy bank
@@ -130,31 +123,19 @@
 ชมพู::pink
 ชวนไปกินข้าว::to ask someone to dinner
 ชอบมาพากล::proper, above board (in one set phrase)
-ชั่วคราว::temporary
 ชั่วโมง::(classifier) hours
 ชั่วโมง::hour
 ชาติ::nation; life (birth)
-ชายเลน::mudflat, tidal shore
 ชิงช้า::a swing
 ชี้เท้า::to point your feet at something
 ช่างพูด::talkative
 ช้าลง::slowing down
 ซออู้::low two-string fiddle
-ซักผ้า::to do the laundry
-ซักฟอก::to launder, wash clean
-ซักรีด::to wash and iron
-ซักแห้ง::dry cleaning
 ซับซ้อน::complex, complicated
 ซื้อซิม::to buy a SIM
 ซ่อมมือถือ::to repair a phone
 ซ่อมรองเท้า::shoe repair
-ดังกล่าว::the said, the above-mentioned (formal)
-ดังที่::as (as already said or known)
-ดังนั้น::therefore / so (formal)
-ดังนี้::as follows
 ดาบสองมือ::two-sword fighting (lit. two-handed swords)
-ดำนา::to transplant rice seedlings
-ดำน้ำ::to dive / snorkel
 ดำเนิน::to proceed, carry on (formal)
 ดิฉัน::I / me (female, formal)
 ดีจ้า::hi there (friendly)
@@ -174,7 +155,6 @@
 ด้วยความเคารพ::Respectfully (sign-off)
 ตรงไป::go straight
 ตรงไหน::exactly where / which spot
-ตราประทับ::company stamp
 ตลอดจน::as well as, and also (formal)
 ตักอาหาร::to serve yourself food
 ตักเตือน::to warn, caution
@@ -187,9 +167,7 @@
 ตัวอย่าง::(classifier) examples
 ตัวเอง::you (couple talk)
 ตั้งการ์ด::to put up your guard
-ตั้งฉาก::perpendicular
 ตั้งนาฬิกาปลุก::to set an alarm
-ตั้งแต่::since / from (a time)
 ตากลม::round eyes (taa glom); also to sit out in the breeze (tàak lom)
 ตาชั่ง::scales (for weighing)
 ตามเอกสารแนบ::as per the attached document
@@ -206,29 +184,23 @@
 ต่อสัญญา::to renew a contract
 ต่างหาก::(it's X) rather, actually; separately
 ต้มน้ำ::to boil water
-ต้านทาน::to resist, hold out against
 ถอดรองเท้า::take off your shoes
 ถามอายุ::to ask someone's age
 ถึงแก่กรรม::to pass away (formal)
 ถูกขโมย::to be stolen / robbed
 ถ่านหิน::coal
-ถ่ายทอด::to broadcast; to pass on (knowledge)
 ถ้าอย่างนั้น::in that case
-ทนทาน::durable
 ทรงพระเจริญ::long live the King
 ทรงพลัง::powerful
 ทศนิยมสองตำแหน่ง::two decimal places
 ทองคำ::gold
-ทอดทิ้ง::to abandon
 ทอดพระเนตร::to look (royal)
 ทอดมัน::fish cakes
-ทอดสมอ::to drop anchor
 ทักทาย::to greet
 ทันใด::suddenly, all at once (literary)
 ทับทิมกรอบ::red rubies (water-chestnut dessert)
 ทั้งหัวใจ::with all my heart
 ทางไหน::which way
-ทานตะวัน::sunflower (short form)
 ทารก::baby / newborn
 ทำความสะอาดห้อง::to clean the room
 ทำงานเกินเวลา::to work past hours
@@ -286,8 +258,6 @@
 บ่งบอก::to indicate, show
 ปกติ::normal / usually
 ปกป้อง::to protect
-ประทับตรา::to stamp (a passport)
-ประทับใจ::impressed, moved; to make a lasting impression
 ประหยัดไฟ::to save electricity
 ปริพันธ์ไม่จำกัดเขต::indefinite integral
 ปลาไหล::eel
@@ -299,11 +269,9 @@
 ปิดไฟ::turn off the light
 ปีจอ::Year of the Dog
 ปีนักษัตร::zodiac year
-ปีนเขา::climbing
 ปีมะเมีย::Year of the Horse
 ปีมะโรง::Year of the Dragon
 ปืนใหญ่::Arsenal (lit. the cannon)
-ปูที่นอน::to make the bed
 ป่าช้า::cemetery
 ป้อนข้าว::to spoon-feed
 ผอมลง::to lose weight
@@ -342,7 +310,6 @@
 พาหมาไปเดินเล่น::to walk the dog
 พาไปเจอพ่อแม่::to take someone to meet your parents
 พึ่งพา::to rely on
-พึ่งพิง::to depend on, lean on
 พื้นเปียก::wet floor
 พูดเสียงดัง::to talk loudly
 พ่อมด::wizard
@@ -352,6 +319,14 @@
 ฟุตซอล::futsal
 ฟ้าทะลายโจร::andrographis (herbal remedy)
 ภาษาบาลีสันสกฤต::Pali and Sanskrit
+ภูผา::mountain, rocky hill (poetic)
+ภูมิคุ้มกัน::immunity
+ภูมิภาค::region
+ภูมิศาสตร์::geography
+ภูมิอากาศ::climate
+ภูมิแพ้::allergy
+ภูมิใจ::proud
+ภูเก็ต::Phuket
 มดลูก::womb, uterus
 มหาศาล::enormous (of an amount)
 มองข้าง::side-view (mirror)
@@ -361,7 +336,6 @@
 มะละกอ::papaya
 มักง่าย::slapdash, careless
 มัดจำ::deposit
-มันฝรั่ง::potato
 มั่นคง::stable, secure, firm
 มากกว่าหรือเท่ากับ::greater than or equal to (≥)
 มากที่สุด::the most
@@ -374,15 +348,12 @@
 มีนัยสำคัญทางสถิติ::statistically significant
 มีนาคม::March
 มีลูก::to have children
-มุมฉาก::right angle
 ยกกำลังสอง::squared
 ยกกำลังสาม::cubed
 ยกย่อง::to praise, honour
-ยอดเขา::summit
 ยักยอก::to embezzle
 ยังกับ::just like (casual, exaggerating)
 ยังไม่::not yet
-ยาสีฟัน::toothpaste
 ยาอี::ecstasy
 ยาใช้ภายนอก::for external use only
 ยิ้มทั้งน้ำตา::to smile through tears
@@ -411,7 +382,6 @@
 ราตรี::night (formal)
 รายการ::(classifier) programmes, shows
 รายงาน::report
-ราวตากผ้า::clothes-drying rack
 ราเมน::ramen
 รึยัง::…yet?
 รึเปล่า::or not?
@@ -432,6 +402,7 @@
 ลำกล้อง::barrel
 ลำดับ::sequence
 ลำตัด::lam tat
+ลำธาร::stream
 ลำพัง::alone; (just) by itself
 ลำเอียง::biased
 ลำไส้::intestines
@@ -454,12 +425,14 @@
 ว่าที่::future, -to-be; acting (in a post)
 ว่าแต่::by the way
 ว่าไง::what's up? / hey
-ศูนย์กลาง::centre, hub
+ศาลพระภูมิ::spirit house
 ศูนย์การค้า::shopping centre
-ศูนย์อพยพ::evacuation centre
 สตรีมเกม::to stream games
 สตาร์ทไม่ติด::won't start
 สภาวะ::condition, state
+สมการ::equation
+สมมติ::to assume / suppose
+สมรส::to marry (formal); marriage
 สมุนไพร::herbs / herbal
 สยามเมืองยิ้ม::Siam, the land of smiles
 สวนศาสตร์::acoustics
@@ -503,8 +476,8 @@
 สี่สิบ::40 — forty
 สืบทอด::to pass down, carry on
 สืบสวน::to investigate
-สื่อสาร::to communicate
 สุขภาพ::health
+สุวรรณภูมิ::Suvarnabhumi Airport
 สุ่มเพลง::shuffle
 ส่งการบ้าน::to hand in homework
 ส่งของ::to send something
@@ -522,7 +495,6 @@
 หน้าต่าง::window
 หน้าปัด::dashboard, dial
 หมอลำ::mor lam (Isan folk)
-หมากรุก::chess
 หมากัด::dog bite
 หมายความว่า::that means
 หมาหาย::lost dog
@@ -541,7 +513,6 @@
 หัวใจวาย::heart attack / heart failure
 หายนะ::disaster, catastrophe
 หายใจไม่ออก::can't breathe
-ห่วงโซ่::chain
 ห่วงใย::to care about, be concerned for
 ห่างกันสักพัก::to take a break
 ห้องมีกลิ่น::the room smells
@@ -598,7 +569,6 @@
 เข็มขัด::belt
 เข้มงวด::strict
 เครื่องราง::talisman / charm
-เคลื่อนไหว::to move (about); to campaign
 เคล็ดลับ::secret (of doing something well), tip
 เงินเดือนที่คาดหวัง::expected salary
 เจาะจง::to specify; on purpose
@@ -620,7 +590,6 @@
 เถอะน่า::come on!, just do it
 เทือกเขา::mountain range
 เท่าเทียม::equal
-เนินเขา::hill
 เนื้อหา::content
 เน็ตหมด::out of data
 เน็ตไม่อั้น::unlimited data
@@ -656,7 +625,6 @@
 เรียกว่า::to be called; what you might call
 เรียนดนตรี::to take music lessons
 เรียนเก่ง::good at studying
-เรียบร้อย::well-mannered, proper
 เรือคลองแสนแสบ::Saen Saep canal boat
 เรือนจำ::prison (official)
 เรือใบสีฟ้า::Man City (lit. sky-blue sailboat)
@@ -673,7 +641,7 @@
 เล่นผิด::to play a wrong note
 เล่นเกม::to play games / video games
 เล่นเป็น::to know how to play
-เล่นแชร์::to be in a rotating savings circle
+เวรกรรม::oh God (lit. bad karma)
 เวอร์ชัน::version
 เศษสามส่วนสี่::three quarters (¾)
 เศษหนึ่งส่วนสอง::one half (½)
@@ -706,10 +674,9 @@
 แบบจำลอง::model
 แบ่งกันจ่าย::to split the bill
 แปดสิบ::80 — eighty
-แปรงสีฟัน::toothbrush
 แปลว่า::it means / translates as
 แปลเอกสาร::to translate a document
-แผ่นดินไหว::earthquake
+แผนภูมิ::chart
 แพลง::sprained
 แมลงวัน::fly
 แม่นาก::Mae Nak (ghost wife of Phra Khanong)
@@ -730,7 +697,7 @@
 โทรไม่ติด::can't get through
 โปรตอน::proton
 โปรตีน::protein
-โรงสี::rice mill
+โรงแรม::hotel
 โวยวาย::to make a fuss
 โหมด::mode
 โหลด::to download / load
@@ -752,17 +719,14 @@
 ใหญ่ไป::too big
 ให้นมลูก::to breastfeed
 ไขควง::screwdriver
-ไขมัน::fat (in food or the body)
 ไข่มุก::pearl
 ได้งาน::to get the job
 ได้ที่หนึ่ง::to come first
-ได้แก่::namely, that is
 ได้แต่::can only …, can do nothing but …
 ได้ไหม::…can I? / can you? / is that OK?
 ไตรกีฬา::triathlon
 ไปก่อนนะ::I'm off / see you
 ไปทำธุระ::to go and see to something (also: the loo)
-ไปยัง::to / towards (formal)
 ไปรับลูก::to pick the kids up
 ไปสบายแล้ว::has gone to rest (lit. gone to be comfortable)
 ไปส่งลูก::to drop the kids off
@@ -793,6 +757,3 @@
 ไวไฟไม่ติด::the wifi isn't connecting
 ไส้ติ่ง::appendix
 ไส้เดือน::earthworm
-ไอน้ำ::steam / water vapour
-ไอพ่น::jet (propulsion)
-ไอเสีย::exhaust fumes
