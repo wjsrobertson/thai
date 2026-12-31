@@ -15028,4 +15028,7 @@ The user: "In origins - there are chinse and old khmer words. Can you make them 
 - **The living languages** (the user's pick, the same day; not Lao, for the old Tai words: "I don't think the Lao is worth it"): 83 words of Malay, French, Arabic, Persian, Japanese, Portuguese, Burmese and eight more, each in a voice of its own, and every line's
   English "word" (over 700), in the app's English voice ("use the same voice we used for other english in the app"). `tools/specs/origin-words.json` has each word as its line has it and what the voice reads: its own script, from Wiktionary (gulāb is read گلاب).
   In it too, the English a voice would misread (*do*, *re*; "present", the verb). In the app a word after a language's name plays if the manifest has it (`ORIGIN_LANGS`). *bass*, *bow* and *live* were measured against sound-alikes: said right.
-  Sanskrit and Pali have no voice (a Hindi one drops their last vowels), nor has Mon, nor Proto-Tai, which was never written.
+  Mon has no voice, nor has Proto-Tai, which was never written.
+- **Sanskrit and Pali** (the user's request, the same day): 334 and 256 words, with the parts a line gives after a + or a colon (rāja + vaṃśa). Neither has a voice, so `tools/indic.py` writes them in Kannada's script, letter for letter, for a Kannada voice
+  (kn-IN-SapnaNeural), and checks each written back. The line under says whose voice it is. The choice was measured: does *-a* sound nearer *-ā* than nothing? In 45 of 45 words tried it was that or longer than the word cut short.
+  Sri Lanka's Sinhala voices, tried first for Pali, say magga, maggā and magg the same; a Hindi one says guṇa as "gun". Vedic accents (samudrá) are left off for the voice.

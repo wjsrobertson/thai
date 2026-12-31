@@ -458,7 +458,7 @@ def origin_chinese(open_app):
         a.ok("คิด: today's Khmer, beside the Old Khmer it's from", says('คิด') == [['គិត', 'km']] and 'Old Khmer git' in a.text('.pop-origin'))
         a.tap('.pop-origin .say[lang]')
         a.ok('and it plays', a.ev("!!sampleUrl('គិត', 'km') && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('គិត', 'km')))"))
-        a.ok('วัด, its two words apart: a temple, to measure', a.ev("['temple', 'to measure'].map((e) => originSpoken(origins[`วัด::${e}`])[0].word)") == ['វត្ត', 'វាស់'])
+        a.ok('วัด, its two words apart: a temple, to measure', a.ev("['temple', 'to measure'].map((e) => originSpoken(origins[`วัด::${e}`]).at(-1).word)") == ['វត្ត', 'វាស់'])
         for thai, want in {'กุญแจ': ['kunci', 'ms'], 'กาแฟ': ['café', 'fr'], 'กุหลาบ': ['gulāb', 'fa'], 'โตเกียว': ['東京', 'ja'], 'เมียนมา': ['mranma', 'my'], 'เจมส์': ['James', 'en'], 'รัฐมนตรี': ["Conseiller d'État", 'fr']}.items():
             got = says(thai)
             a.ok(f'{thai}: {want[0]} plays', want in got, got)
@@ -469,6 +469,8 @@ def origin_chinese(open_app):
         a.ok('and every English one', quoted == [], quoted)
         old = a.ev("[...new Set(Object.values(origins).flatMap((l) => originSpoken(l).filter((x) => x.lang === 'en' && !l.includes(`\"${x.word}\"`)).map((x) => x.word)))].sort()")
         a.ok('bare English: only names and letters', old == sorted(['Shopee', 'Lazada', 'Grab', 'Bolt', 'LINE MAN', 'James', 'McCartney', 'RoV', 'P', 'X', 'Y']), old)
+        a.ok("ราชวงศ์: Sanskrit's word and its two parts, and whose voice", says('ราชวงศ์') == [['rājavaṃśa', 'sa'], ['rāja', 'sa'], ['vaṃśa', 'sa']] and 'south Indian' in a.text('.pop-origin-said'), says('ราชวงศ์'))
+        a.ok('เศรษฐกิจ: Sanskrit, then Pali', says('เศรษฐกิจ') == [['śreṣṭha', 'sa'], ['kicca', 'pi']] and 'Sanskrit and Pali are said' in a.text('.pop-origin-said'), says('เศรษฐกิจ'))
         for thai in ('ตู้', 'ซวย'):
             a.ok(f'{thai}: no voice for it, so not to tap', says(thai) == [])
         a.ok('every line reads the same as its data', a.ev("(() => { const el = document.createElement('div'); return Object.entries(origins).filter(([k]) => state.cardIndex.has(k)).every(([k, line]) => { el.replaceChildren(originSection(state.cardIndex.get(k).card)); return el.querySelector('p').textContent.replace(/\\s/g, '') === noteText(popEl('p'), line).textContent.replace(/\\s/g, ''); }); })()"))

@@ -351,6 +351,7 @@ const ORIGIN_LANGS = {
   Persian: 'fa', Arabic: 'ar', Hindi: 'hi', Bengali: 'bn', Tamil: 'ta', Burmese: 'my',
 };
 const ORIGIN_NAMED = new RegExp(`(?<!Old )\\b(${Object.keys(ORIGIN_LANGS).join('|')}) ((?:brand name |note name |initials |name of the letter |letter |name,? )?)`, 'g');
+const ORIGIN_NAMES = /\b(Sanskrit|Pali|Old Khmer|Middle Khmer|Khmer|Tamil|Malay|Hindi|Persian|Arabic|Chinese|Mon|Portuguese|French|English|Javanese|Lao)\b/g;
 function originSpoken(line) {
   const found = [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+|[\u1780-\u17ff]+/gu)].map((m) => {
     if (/[\u1780-\u17ff]/.test(m[0])) return { at: m.index, word: m[0], lang: 'km', name: 'Khmer' };
@@ -369,6 +370,17 @@ function originSpoken(line) {
     const word = quoted ?? [next, next.split(' ')[0]].flatMap((w) => [w, w.slice(0, -1)]).find((w) => w && Object.hasOwn(has, w));
     if (word) found.push({ at: at + (quoted ? 1 : 0), word, lang, name: m[1] });
   }
+  // Sanskrit and Pali, and the parts of a word of theirs after its + or colon, up to the next language's name (tools/indic.py's words()).
+  const bare = line.replace(/"[^"]*"/g, (q) => ' '.repeat(q.length));
+  const marks = [...bare.matchAll(ORIGIN_NAMES)];
+  marks.forEach((m, i) => {
+    const lang = { Sanskrit: 'sa', Pali: 'pi' }[m[1]];
+    const from = m.index + m[0].length;
+    if (!lang || !/^:? /.test(bare.slice(from))) return;
+    for (const w of bare.slice(from, marks[i + 1]?.index).matchAll(/(?<=(?:^:?|\+|:|\bor|\band)\s+)[^\s,.;:"()+]+/g)) {
+      if (Object.hasOwn(sampleFiles[lang] || {}, w[0])) found.push({ at: from + w.index, word: w[0], lang, name: m[1] });
+    }
+  });
   return found.sort((a, b) => a.at - b.at);
 }
 function originSection(card) {
@@ -387,8 +399,13 @@ function originSection(card) {
   }
   appendNoteText(text, line.slice(done));
   box.append(popEl('div', 'tones-head', 'Origin'), text);
-  // Which Chinese it's said in, where the line doesn't: today's Mandarin, not what Thai heard centuries ago.
-  if (spoken.has('zh') && !line.includes('Mandarin')) box.append(popEl('p', 'pop-origin-said', 'The Chinese is said in today\u2019s Mandarin.'));
+  // Whose voice it is, where the line doesn't say: today's Mandarin, not what Thai heard centuries ago; and Sanskrit and Pali,
+  // which have no voice of their own, by a Kannada one, which keeps their last vowels (tools/indic.py).
+  const said = [
+    spoken.has('zh') && !line.includes('Mandarin') && 'The Chinese is said in today\u2019s Mandarin.',
+    (spoken.has('sa') || spoken.has('pi')) && `The ${[spoken.has('sa') && 'Sanskrit', spoken.has('pi') && 'Pali'].filter(Boolean).join(' and ')} ${spoken.has('sa') && spoken.has('pi') ? 'are' : 'is'} said by a south Indian voice.`,
+  ].filter(Boolean);
+  if (said.length) box.append(popEl('p', 'pop-origin-said', said.join(' ')));
   return box;
 }
 

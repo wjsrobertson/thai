@@ -32,6 +32,7 @@ from pathlib import Path
 import edge_tts
 
 import decks_io
+import indic
 
 ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / 'data' / 'decks.json'
@@ -86,6 +87,8 @@ ORIGIN_WORDS = json.loads((ROOT / 'tools' / 'specs' / 'origin-words.json').read_
 ORIGIN_VOICES = {'ms': 'ms-MY-OsmanNeural', 'jv': 'jv-ID-DimasNeural', 'fr': 'fr-FR-YvesNeural', 'pt': 'pt-PT-DuarteNeural',
                  'it': 'it-IT-DiegoNeural', 'nl': 'nl-NL-MaartenNeural', 'vi': 'vi-VN-NamMinhNeural', 'ko': 'ko-KR-InJoonNeural',
                  'ja': 'ja-JP-KeitaNeural', 'fa': 'fa-IR-FaridNeural', 'ar': 'ar-SA-HamedNeural', 'hi': 'hi-IN-MadhurNeural',
+                 # Sanskrit and Pali, written in Kannada's script by tools/indic.py, which says why.
+                 'sa': 'kn-IN-SapnaNeural', 'pi': 'kn-IN-SapnaNeural',
                  'bn': 'bn-IN-BashkarNeural', 'ta': 'ta-IN-ValluvarNeural', 'my': 'my-MM-ThihaNeural'}
 ORIGIN_ENGLISH = re.compile('English (?:[a-z]+ )*"([^"]+)"')
 
@@ -317,7 +320,8 @@ async def main():
         entries[(lang, word)] = name
         samples[name] = (said, voices[lang], False)
     english = {w: spoken_text(w, 'en') for line in origins for w in ORIGIN_ENGLISH.findall(line)}
-    for lang, words in {**ORIGIN_WORDS, 'en': {**english, **ORIGIN_WORDS['en']}}.items():
+    ancient = {lang: {w: indic.written(w, lang) for line in origins for x, w in indic.words(line) if x == lang} for lang in indic.CODE.values()}
+    for lang, words in {**ORIGIN_WORDS, **ancient, 'en': {**english, **ORIGIN_WORDS['en']}}.items():
         for word, said in words.items():
             if (lang, word) in entries and word not in ORIGIN_WORDS['en']:
                 continue # a card's English too
