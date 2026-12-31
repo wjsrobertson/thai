@@ -389,18 +389,26 @@ const FAMILY_HITS = 40;
 function familySearch(q) {
   const thai = /[฀-๿]/.test(q);
   const { hits } = wordSearch(q, { limit: 400, keep: (w) => !!cardOf(w.key) && (kidsOf(w.key).length > 0 || partsOf(w.key).length > 0) });
-  hits.sort((a, b) => a.score - b.score || kidsOf(b.key).length - kidsOf(a.key).length); // as near, the bigger family: น้ำ, then นำ
-  const found = new Map(); // family -> the word that found it, or null for its root
+  // In what order (2026-12-31, the user: of four for "body", "the one I know, and the most useful one is last"): how near the
+  // match, any one of a word's meanings being as good as its only one (ตัว "body / self", ร่างกาย "body"; "go", ไป "to go");
+  // a root's own match before a word in its family's; then those you know; then the biggest.
+  const low = q.toLowerCase();
+  const near = (h) => (h.parts.includes(low) || h.parts.includes(`to ${low}`) ? 0 : h.score);
+  const found = new Map(); // family -> { key, via: the word that found it, or null for its root, at: how near }
+  const add = (key, via, at) => { if (!found.has(key) || at < found.get(key).at) found.set(key, { key, via, at }); };
   const go = (loose) => {
     for (const h of hits) {
-      if (kidsOf(h.key).length && !found.has(h.key)) found.set(h.key, null);
-      if (!loose && h.score >= (thai ? 2 : 2.2)) continue; // ใจ would list ดี for ใจดี, and all its others' families
-      for (const p of partsOf(h.key)) if (!found.has(p)) found.set(p, h.key);
+      const at = near(h);
+      if (kidsOf(h.key).length) add(h.key, null, at);
+      if (!loose && at >= (thai ? 2 : 2.2)) continue; // ใจ would list ดี for ใจดี, and all its others' families
+      for (const p of partsOf(h.key)) add(p, h.key, at + 0.3);
     }
   };
   go(false);
   if (!found.size) go(true);
-  return [...found].map(([key, via]) => ({ key, via }));
+  const look = knownLook();
+  const known = new Map([...found.keys()].map((k) => [k, partKnown(cardOf(k), look)]));
+  return [...found.values()].sort((a, b) => a.at - b.at || known.get(b.key) - known.get(a.key) || kidsOf(b.key).length - kidsOf(a.key).length);
 }
 
 // A family's row: the word, how many of its words you know, and some of them: `fresh` new ones, or its most used.

@@ -14982,7 +14982,8 @@ Both still behind Dev features.
 The user: the page "relies on browsing through all the words you know. with hundred or thousands, this becomes impossible", then of the suggestions, a search and picks: "OK go ahead". (243 families for the 500 commonest words, 390 for 1,000, 676 at most.)
 
 - **Search** (`familySearch`): the Dictionary's own (`wordSearch`), so Thai, English, transliteration and near misses. By a root or by any word in a family, which its row then names: สนใจ or "interested" finds ใจ. A word's
-  families only for a close match, or ใจ would list ดี for ใจดี. Roots you don't know are found too, marked "new": looked for, they'd seem missing. As near a match, the bigger family first.
+  families only for a close match, or ใจ would list ดี for ใจดี. Roots you don't know are found too, marked "new": looked for, they'd seem missing.
+  In order: how near the match, one of several meanings as good as the only one; a root's own match before a member's; roots you know; the biggest (the user: for "body", "the one I know, and the most useful one is last", ตัว after ร่างกาย, ร่าง and กาย).
 - **Good to explore now** (`familyPicks`): ten families by the words in them you don't know, each worth the square root of how often it's said (the user: "weight them by most commonly used as well"). Plain counts put หมด second for ทั้งหมด alone.
   Its rows name the new words, in the accent. No little words (`LITTLE`). A count is a spelling's, so only its everyday meaning gets it.
 - **Show all** puts every family of a word you know under the picks, the biggest first, 30 at a time.
