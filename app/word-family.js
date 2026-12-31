@@ -8,7 +8,7 @@ import { getSettings } from './store.js';
 import { playButton } from './alphabet.js';
 import { reviewButton } from './lists.js';
 import { wordSearch } from './search.js';
-import { lineIcon, plural, popEl } from './ui.js';
+import { lineIcon, PHONE_LAYOUT, plural, popEl } from './ui.js';
 import { renderVocab, vocabBar } from './vocab.js';
 import { compoundParts, loadCompounds, partKnown } from './vocab-lists.js';
 import { dotRoom, wordMap } from './word-map.js';
@@ -246,8 +246,9 @@ function drawWeb(web, map, key, again = false) {
   };
   const nodes = [node(key, true), ...out.map((o) => node(o.key))];
   const wide = web.clientWidth;
-  // As tall as the dialog has room for, with the buttons under it; taller when its words need it, and it scrolls.
-  const { all, lines, high } = placeWeb(web, nodes, out, Math.round(Math.max(320 * textScale(), Math.min(500, web.dataset.room))), 50, (o) => !known(o.key));
+  // As tall as the dialog has room for, with the buttons under it; taller when its words need it, and it scrolls. On a phone
+  // that's all of it, the lists a scroll away (2026-12-31, the user's request; it stopped at 500, as a computer's does).
+  const { all, lines, high } = placeWeb(web, nodes, out, Math.round(Math.max(320 * textScale(), Math.min(PHONE_LAYOUT.matches ? Infinity : 500, web.dataset.room))), 50, (o) => !known(o.key));
   if (web.clientWidth !== wide && !again) return drawWeb(web, map, key, true); // that height brought a scroll bar
   const rest = restOf(key, out);
   if (!rest.length) return map.show([], { wide, high });
@@ -434,10 +435,14 @@ export function showFamilyPop(key, { say = false, at = { z: 1, x: 0.5, y: 0.5 } 
   showWordModal();
   els.wordModalBody.scrollTop = 0;
   const panel = els.wordModal.querySelector('.modal-panel');
-  const cs = getComputedStyle(els.wordModal);
-  web.dataset.room = els.wordModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - panel.querySelector('.modal-head').offsetHeight - 80;
-  drawWeb(web, map, key);
-  onWidth(web, foot, () => drawWeb(web, map, key), web.clientWidth);
+  const draw = () => { // the room measured each time: a phone turned has another height
+    const cs = getComputedStyle(els.wordModal);
+    const under = PHONE_LAYOUT.matches ? foot.offsetHeight + 20 : 80; // its margins, and a little air over the tab bar
+    web.dataset.room = els.wordModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - panel.querySelector('.modal-head').offsetHeight - under;
+    drawWeb(web, map, key);
+  };
+  draw();
+  onWidth(web, foot, draw, web.clientWidth);
   els.wordModalClose.focus({ preventScroll: true });
 }
 
