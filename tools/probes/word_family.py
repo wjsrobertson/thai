@@ -8,7 +8,7 @@ import app, browser  # noqa: E402
 size, theme, ts, step = (sys.argv[1:] + ['390x664', 'dark', '0', '8'][len(sys.argv) - 1:])[:4]
 OUT = os.path.expanduser('~/snap/chromium/common/learnthai-shots-out/wf'); os.makedirs(OUT, exist_ok=True)
 server, url = browser.serve()
-with browser.App(url, size=size, theme=theme, store={'settings': {'devFeatures': True, 'textSize': int(ts)}}) as a:
+with browser.App(url, size=size, theme=theme, store={'settings': {'textSize': int(ts)}}) as a:
     a.ev(app.USED); a.ev('loadFamilies()')
     t = time.time(); bad = a.ev(app.WEB_CLASHES.replace('START', '0').replace('STEP', step))
     print(size, theme, ts, f'{time.time() - t:.1f} s; clashes:', bad)

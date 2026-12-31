@@ -1,11 +1,12 @@
-// The word family web (2026-12-30, the user's request, from docs/feature-ideas.md and mockups/word-web.html; behind
-// Settings → Update → Dev features): a page of the word dialog, reached from a word's dialog and Vocabulary's Word families. The word in the middle, what it makes (or is made of)
+// The word family web (2026-12-30, the user's request, from docs/feature-ideas.md and mockups/word-web.html; in Dev
+// features till 2026-12-31): a page of the word dialog, reached from a word's dialog, Vocabulary's Word families and Home. The word in the middle, what it makes (or is made of)
 // round it, a tap moving one to the middle; under it the whole family as a list, so nothing is only in the web.
 import { cardKey, cardSay } from './data.js';
 import { knownLook, loadVocabFreq, vocabFreq, vocabWordCard } from './known.js';
 import { inDictionary } from './dictionary.js';
-import { els, state } from './state.js';
-import { getSettings } from './store.js';
+import { DAY, els, state } from './state.js';
+import { dayKey } from './review.js';
+import { getPreferences, loadStore, saveStore, setPreferences } from './store.js';
 import { playButton } from './alphabet.js';
 import { reviewButton } from './lists.js';
 import { wordSearch } from './search.js';
@@ -105,7 +106,7 @@ function wordText(box, card, known) {
 }
 
 export function familySection(card) {
-  if (!getSettings().devFeatures || card.alpha || card.time || !kids) return null;
+  if (card.alpha || card.time || !kids) return null;
   const key = cardKey(card);
   const entry = entryOf(key);
   if (!entry) return null;
@@ -466,7 +467,7 @@ export function showFamilyPop(key, { say = false, at = { z: 1, x: 0.5, y: 0.5 } 
 // The families of the words you know (2026-12-31, the user's call: "only have root words that the user knows... the tree can
 // have all words though"; it was every family), of four words or more, each with some of its words and how much of it you know; a tap
 // opens its web (2026-12-31, the user: "it is too big a feature to hide way on thw word dialog"). In place of
-// Vocabulary's page, as the lists from your words are. Behind Dev features, as the rest.
+// Vocabulary's page, as the lists from your words are.
 export const FAMILY_PAGE = 30;
 let families = null;
 const allFamilies = () => (families ||= [...kids.keys()].filter((k) => cardOf(k) && kidsOf(k).length >= FAMILY_WEB).sort((a, b) => kidsOf(b).length - kidsOf(a).length || byUse(a, b)));
@@ -476,8 +477,7 @@ const yourFamilies = (look = knownLook()) => allFamilies().filter((k) => partKno
 // Its row on the page, under Compound words'. With none, it says what fills it and doesn't open, as theirs.
 export function renderFamilyPanel() {
   const panel = els.vocabFamilyPanel;
-  panel.hidden = !getSettings().devFeatures;
-  if (panel.hidden) return;
+  panel.hidden = false;
   if (!kids) loadFamilies().then(() => { if (kids && state.view === 'vocab') renderVocab(); });
   const n = kids ? yourFamilies().length : 0;
   const text = popEl('span', 'vocab-phrase-text');
@@ -508,13 +508,51 @@ const FAMILY_PICKS = 10;
 let uses = null; // Thai -> how often it's said, in the subtitles
 // A count is a spelling's, so it's only the everyday meaning's: not a rarer card spelt the same.
 const useOf = (k) => { const { thai } = cardOf(k); return vocabWordCard(thai)?.card === cardOf(k) ? uses.get(thai) || 0 : 0; };
-function familyPicks(list, look) {
+function familiesByWorth(list, look) {
   uses ||= new Map((vocabFreq?.words || []).map((w, i) => [w, vocabFreq.counts[i]]));
   return list.filter((k) => !LITTLE.has(cardOf(k).thai)).map((key) => {
     const fresh = oneEach(kidsOf(key).filter((k) => look.card(cardOf(k)) !== 1 && useOf(k)));
     return { key, fresh, worth: fresh.reduce((n, k) => n + Math.sqrt(useOf(k)), 0) };
-  }).filter((x) => x.worth).sort((a, b) => b.worth - a.worth).slice(0, FAMILY_PICKS);
+  }).filter((x) => x.worth).sort((a, b) => b.worth - a.worth);
 }
+const familyPicks = (list, look) => familiesByWorth(list, look).slice(0, FAMILY_PICKS);
+
+// ---------- Home's line ----------
+// A family to explore, one a day (2026-12-31, the user: "maybe for a recently known word with useful amounts of
+// siblings"): of your newest words' (`recent`, newestKnown's keys), the one with the most to give; with none, of all your
+// words'. The same all day, though its words are marked known meanwhile, unless none is left new. Then another: one shown
+// this week waits its turn, and one opened stays away two weeks. What was shown is this device's (prefs); what was opened
+// goes with your progress, in Try next's record of what you've started.
+const HOME_FRESH = 4; // the fewest new words in everyday use worth a line
+const SHOWN_DAYS = 7;
+const OPENED_DAYS = 14;
+const openedAt = (key, store) => store.tryDone?.[`family:${key}`] || 0;
+export function familyOfDay(recent) {
+  if (!kids) return null; // not fetched
+  const look = knownLook();
+  const counts = (key) => { const n = tally(kidsOf(key), look); return { key, total: n.total, fresh: n.total - n.yes }; };
+  const { day, key, shown = {} } = getPreferences().homeFamily || {};
+  const mine = yourFamilies(look);
+  if (day === dayKey() && mine.includes(key) && counts(key).fresh) return counts(key);
+  const store = loadStore();
+  const now = Date.now();
+  const good = (list) => familiesByWorth(list, look).filter((x) => x.fresh.length >= HOME_FRESH && now - openedAt(x.key, store) > OPENED_DAYS * DAY).map((x) => x.key);
+  const all = good(mine);
+  const unseen = (k) => !(now - shown[k] < SHOWN_DAYS * DAY);
+  const pick = all.find((k) => recent.includes(k) && unseen(k)) || all.find(unseen) || all.sort((a, b) => shown[a] - shown[b])[0];
+  if (!pick) return null;
+  const still = Object.entries(shown).filter(([k]) => !unseen(k));
+  setPreferences({ homeFamily: { day: dayKey(), key: pick, shown: { ...Object.fromEntries(still), [pick]: now } } });
+  return counts(pick);
+}
+export function openFamilyOfDay(key) {
+  const store = loadStore();
+  (store.tryDone ||= {})[`family:${key}`] = Date.now();
+  saveStore(store);
+  showFamilyPop(key);
+}
+export const familiesReady = () => !!kids;
+export const familyName = (key) => ({ thai: cardOf(key).thai, english: brief(cardOf(key).english) });
 
 // The Dictionary's search, over every family: by its root, or by any word in it, which its row then names (สนใจ, or
 // "interested", finds ใจ). One whose root you don't know is there too, marked new: looked for, it would seem missing.

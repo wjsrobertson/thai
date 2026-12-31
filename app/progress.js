@@ -29,6 +29,7 @@ import { cap, EINK, fmtCount, pEl, plural, TOUCH_SCREEN } from './ui.js';
 import { openVocabMarking } from './vocab-lists.js';
 import { openVocabStories, vocabStorySets } from './vocab-stories.js';
 import { isPhraseCard, showWordPop } from './word-dialog.js';
+import { familiesReady, familyName, familyOfDay, loadFamilies, openFamilyOfDay } from './word-family.js';
 
 const TRY_ROWS = 2; // the suggestions under the main one, before Show more
 const TRY_MORE = 3; // and how many each Show more adds
@@ -141,7 +142,7 @@ export async function renderProgress() {
   progressObservers.splice(0).forEach((ro) => ro.disconnect());
   flushStudyTime();
   const box = els.progressBody;
-  if (!vocabFreq) await loadVocabFreq();
+  if (!vocabFreq || !familiesReady()) await Promise.all([loadVocabFreq(), loadFamilies()]);
   if (!clfData) await loadClf();
   if (state.view !== 'home' || setupPending()) return; // moved on while the files came
   const known = progressKnown();
@@ -250,6 +251,23 @@ function progressNewest(known) {
   return b;
 }
 
+// Under it, where one of them leads: its word family (familyOfDay, word-family.js; 2026-12-31, the user's request). Over
+// Home, so a close is back here, where you were.
+function progressFamily(known) {
+  const f = familyOfDay(newestKnown(known));
+  if (!f) return null;
+  const { thai, english } = familyName(f.key);
+  const b = pEl('button', 'pg-next pg-milestone pg-family');
+  b.type = 'button';
+  const text = pEl('span', '');
+  const th = pEl('span', '', thai);
+  th.lang = 'th';
+  text.append(th, ` “${english}” makes ${f.total} more words, ${f.fresh === f.total ? 'all' : f.fresh} new to you.`);
+  b.append(text, pgOpen());
+  b.addEventListener('click', () => openFamilyOfDay(f.key));
+  return b;
+}
+
 // How much everyday Thai your words make up: each word's share of the words in the subtitles
 // (frequency.json's counts), summed over those you know.
 function progressHeadline(known) {
@@ -296,7 +314,8 @@ function progressHeadline(known) {
   // The next 25 of the most used you don't know yet: what they'd add.
   const next = progressMilestone(known, mine);
   const newest = progressNewest(known);
-  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(newest ? [newest] : []), ...(next ? [next] : []), go);
+  const family = progressFamily(known);
+  text.append(big, pEl('p', 'pg-lead', lead), facts, ...(newest ? [newest] : []), ...(family ? [family] : []), ...(next ? [next] : []), go);
   p.append(text, progressHundred(cover, nextMostUsed(known, (m) => m === 25)));
   return p;
 }

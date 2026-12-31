@@ -30,7 +30,7 @@ export function renderVocab() {
   const page = run && !run.dialog; // Check new words' run is in its dialog, over the stories' list
   const phrases = !page && !!state.vocabPhrases;
   const stories = !page && !phrases && !!state.vocabStories;
-  const families = !page && !phrases && !stories && !!state.vocabFamilies && getSettings().devFeatures;
+  const families = !page && !phrases && !stories && !!state.vocabFamilies;
   els.vocabHome.hidden = !!page || phrases || stories || families;
   els.vocabRun.hidden = !run;
   els.vocabPhrases.hidden = !phrases;

@@ -1,10 +1,10 @@
 # Feature ideas
 
-Candidates suggested on 2026-12-30, when the user asked for ideas. One is built, behind Dev features (7). Each was searched
+Candidates suggested on 2026-12-30, when the user asked for ideas. One is built (7). Each was searched
 for in the code and the notes that day and not found; check again before starting one, and update its line here
 when it's built or dropped.
 
-**Built, behind Settings → Update → Dev features:** Word family web (7; 2026-12-30), and Vocabulary → Word families (2026-12-31).
+**Built:** Word family web (7; 2026-12-30), Vocabulary → Word families and Home's family of the day (2026-12-31). In Dev features till 2026-12-31.
 
 ## First batch
 

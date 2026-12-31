@@ -11,7 +11,6 @@ import { deckOfId } from './scopes.js';
 import { showWordInTopic } from './search.js';
 import { closeSettingsCat } from './settings.js';
 import { els, state } from './state.js';
-import { getSettings } from './store.js';
 import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
 import { appendNoteText, cardNote, EINK, lineIcon, noteText, PHONE_LAYOUT, popEl, sayWord, setModalOpen, speakerIcon, spellIcon, STILL, swallowClicks } from './ui.js';
@@ -377,7 +376,7 @@ export function showWordPop(anchor, card) {
     const sec = big.isConnected && madeOfSection(card);
     if (sec) (tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
   });
-  if (getSettings().devFeatures && !family && !card.alpha && !card.time) loadFamilies().then(() => { // its family (word-family.js)
+  if (!family && !card.alpha && !card.time) loadFamilies().then(() => { // its family (word-family.js)
     const sec = big.isConnected && !els.wordModalBody.querySelector('.pop-family') && familySection(card);
     if (sec) (context || els.wordModalBody.querySelector('.pop-words') || tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
   });

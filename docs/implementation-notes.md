@@ -15076,3 +15076,17 @@ The user: "the 'in stories' examples were all for a different meaning of the wor
 - **20 new stories** (the user: "then add the new stories for the rest") for 80-odd meanings that had no line of their own: `rs-planting-not-diving` (ดำ to plant out, and to dive), `rs-pie-for-mum` (มัน potato, แป้ง flour), `rs-the-trap-in-the-pines` (กับ, ต่อ, สน, ขน, ตีน)…
   Left without: old, poetic, regional or one-off ones (เนื้อ deer, พยาธิ illness, ขัน funny, หวาน lying, พวง bunch, นม teat, แรง very, เยี่ยว, ไส, อู้, พิซซ่า, มาลี, ไข tallow, ม่าย, รา in the saying, หลาย ๆ in Isan) and 80 classifiers' cards.
 - Meanings with no card of their own are still not told apart; คาด was found by chance. Test: `story_senses`.
+
+## Word families for everyone, and one a day on Home (2026-12-31)
+
+The user: "anywhere on home page good for a link into word family? maybe for a recently known word with useful amounts of siblings", then "yes
+add the line, and take it out of dev features".
+
+- **Out of Dev features**, and the setting is gone, as nothing else is behind it (as on 2026-12-03 and 12-18). A store's old `devFeatures: true` is kept and does nothing.
+- **Home's line**, under Refresh your newest words: น้ำ “water” makes 78 more words, 70 new to you. It opens the web over Home, so every way out is back where you were.
+- **Which family** (`familyOfDay`, word-family.js): of the 20 newest words (`newestKnown`), the one with the most to give, scored as Good to explore now, with 4 or more new
+  words in everyday use. None: the best of all your words'. The counts said are the whole family's, as the web's title has them.
+- **One a day:** the same all day while any of it is new. One shown in the last week waits (unless all have been), and one opened stays away two weeks.
+  What was shown is `prefs.homeFamily` (this device's); what was opened is `tryDone['family:<card key>']`, which backups and Link devices already carry and merge by the later time. No store change.
+- Home now fetches compounds.json and family-links.json with frequency.json; both are in the service worker's list. Without them, no line.
+- Test: `home_family`. Seen at 390×664 (Largest), 390×844 and 1280×800. Not yet tried on the iPhone.

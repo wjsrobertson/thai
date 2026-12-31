@@ -225,14 +225,12 @@ WEB_CLASHES = """(async () => { await loadFamilies(); const all = [...new Set([.
 
 @test
 def word_families(open_app):
-    """Word families from Vocabulary (Dev features), and the small web in a word's dialog: what it shows, where it is, each way out."""
+    """Word families from Vocabulary, and the small web in a word's dialog: what it shows, where it is, each way out."""
     with open_app() as a:
         up = lambda: a.shown('#word-modal')
         key = lambda w: a.ev(f"[...kids.keys(), ...Object.keys(compoundParts), ...Object.keys(links)].find((k) => k.startsWith('{w}::'))")
         page = lambda: a.shown('#vocab-families') and not a.shown('#vocab-home')
         a.ev("goTo('vocab')")
-        a.ok('Dev features off: no Word families', not a.shown('#vocab-family-panel'))
-        a.ev('setSettings({ devFeatures: true }); renderVocab()')
         a.until("document.querySelector('#vocab-family-panel').textContent.includes('None yet')", 'its row')
         a.ok('no words known: it says so, and does not open', a.js("document.querySelector('#vocab-family-panel').disabled"))
         a.ev(USED)
@@ -324,7 +322,7 @@ def word_families(open_app):
 
 @test
 def word_family(open_app):
-    """The word family web (Dev features): the way in, ‹ along the words walked, each way out, and no word over another."""
+    """The word family web: the way in, ‹ along the words walked, each way out, and no word over another."""
     with open_app() as a:
         up = lambda: a.shown('#word-modal')
         mid = lambda: a.js("document.querySelector('.wf-word.middle .wf-th')?.textContent || ''")
@@ -333,11 +331,10 @@ def word_family(open_app):
         key = a.ev("Object.values(compoundParts).flat().find((k) => k.startsWith('ใจ::'))")
         go = f'showWordPop(null, state.cardIndex.get({key!r}).card)'
         a.ev(go)
-        a.ok('Dev features off: no way in', up() and not a.shown('.pop-family'))
         a.ev("hideWordPop(); goTo('dictionary')")
         a.ev(go)
         a.ok("over the Dictionary, its search is covered, its Thai | English isn't", a.js("(() => { const at = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); }; return !!at('#dict-search').closest('#word-modal') && !!at('.dict-switch').closest('.dict-pin'); })()"))
-        a.ev("hideWordPop(); setSettings({ devFeatures: true })")
+        a.ev("hideWordPop()")
         for way, out in WAYS.items():
             a.ev(go)
             a.tap('.pop-family .ctx-from')
@@ -408,7 +405,7 @@ def family_map(open_app):
             a.ws.call('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
             time.sleep(.45)
         a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
-        a.ev("setSettings({ devFeatures: true }); loadFamilies()")
+        a.ev("loadFamilies()")
         root = a.ev("[...kids.keys()].find((k) => k.startsWith('ใจ::'))")
         go = f'showFamilyPop({root!r})'
         a.ev(go)
@@ -715,6 +712,49 @@ def newest_words(open_app):
 
 
 @test
+def home_family(open_app):
+    """Home's word family of the day: a newest word's with enough new to it; the same all day, another the next; opened over Home."""
+    with open_app() as a:
+        line = lambda: a.text('.pg-family') if a.shown('.pg-family') else ''
+        pref = lambda: a.ev('getPreferences().homeFamily')
+        home = lambda: a.ev("(async () => { goTo('home'); await renderProgress(); })()")
+        next_day = lambda: a.ev("(() => { const f = getPreferences().homeFamily; for (const k in f.shown) f.shown[k] -= DAY; setPreferences({ homeFamily: { ...f, day: 'before' } }); })()")
+        home()
+        a.ok('nothing known: no line', not line())
+        a.ev(USED)
+        a.ev('setPreferences({ homeFamily: null })')
+        # รถ and น้ำ the newest known, the rest long ago.
+        a.ev("""(() => { const st = loadStore(); st.knownSince = {}; for (const w of Object.keys(st.known)) st.knownAt[w] = Date.now() - 90 * DAY;
+          for (const w of ['รถ', 'น้ำ']) { st.known[w] = 1; st.knownAt[w] = Date.now(); } saveStore(st); })()""")
+        home()
+        first = pref()['key']
+        newest = lambda: a.ev('newestKnown(progressKnown())')
+        a.ok("of a newest word's", first in newest() and first.split('::')[0] in line() and 'new to you' in line(), [first, line()])
+        home()
+        a.ok('the same all day', pref()['key'] == first)
+        for way, out in WAYS.items():
+            a.js("document.querySelector('.pg-family').scrollIntoView({ block: 'center' })")
+            y = a.js('scrollY')
+            a.tap('.pg-family')
+            a.ok(f'{way}: its family, over Home', a.shown('.wf-web') and first.split('::')[0] in a.text('#word-modal-en'), a.text('#word-modal-en'))
+            out(a)
+            a.until("els.wordModal.hidden", f'{way} closes it')
+            a.ok(f'{way}: back on Home, where you were', a.ev('state.view') == 'home' and a.shown('.pg-family') and abs(a.js('scrollY') - y) < 2)
+        next_day(); home()
+        second = pref()['key']
+        a.ok("the next day another newest word's", second != first and second in newest(), second)
+        next_day()
+        third = a.ev('familyOfDay([])')['key']
+        a.ok('none of them with enough: one of your other words, not shown this week', third not in (first, second), third)
+        a.ev("(() => { const f = getPreferences().homeFamily; setPreferences({ homeFamily: { ...f, day: 'before', shown: {} } }); })()")
+        home()
+        a.ok('one opened stays away', pref()['key'] == second, pref()['key'])
+        a.ev("(() => { const st = loadStore(); const k = Object.keys(st.tryDone).find((x) => x.startsWith('family:')); st.tryDone[k] -= 15 * DAY; saveStore(st); const f = getPreferences().homeFamily; f.shown[f.key] = Date.now(); setPreferences({ homeFamily: { ...f, day: 'before' } }); })()")
+        home()
+        a.ok('for two weeks', pref()['key'] == first, pref()['key'])
+
+
+@test
 def from_home(open_app):
     """What a link on Home opens ends back at Home, redrawn, by every way out; the same opened on its own page ends there."""
     with open_app() as a:
@@ -928,7 +968,7 @@ def swipe_back(open_app):
     with open_app() as a:
         a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
         a.ev(USED)
-        a.ev("setSettings({ devFeatures: true }); loadFamilies()")
+        a.ev("loadFamilies()")
         installed, drag, gone = swiping(a)
 
         def mid(sel):
@@ -989,7 +1029,7 @@ def swipe_close(open_app):
     """A dialog with only a ✕ closes by a swipe right; one with a ‹ goes back a step first."""
     with open_app() as a:
         a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
-        a.ev("setSettings({ devFeatures: true }); loadFamilies()")
+        a.ev("loadFamilies()")
         installed, drag, gone = swiping(a)
         # A dialog with nothing to go back to closes by it; with a ‹, one step at a time; the ones answered by a swipe don't.
         installed(True)
