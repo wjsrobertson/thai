@@ -11,6 +11,8 @@ isn't ผม "hair", nor บน "on" the vow in สินบน.
             The app shows sure and likely.
   khmer     the word in today's Khmer, [script, romanised, what it means if that's worth saying], from Wiktionary too (2026-12-31): Old Khmer has no voice to
             say it, and today's has. The app's line ends with it (with_khmer), and it plays there.
+  cantonese an Old Chinese word in today's Cantonese, [[character, Jyutping], …] (2026-12-31, the user's pick), for the same reason; the reading
+            is Unicode's (Unihan kCantonese), Wiktionary's where it has two. Not Mandarin: Cantonese kept the endings, as Thai did (針 zam, เข็ม).
   source    wiktionary; parts (each part from Wiktionary, that they're these two is ours); own (no source: a plain
             English loan, an exclamation); web (says so in the note); none.
 
@@ -78,6 +80,13 @@ def lines(data):
     return '{\n' + ',\n'.join(f'{j(k)}:{j(data[k])}' for k in sorted(data)) + '\n}\n'
 
 
+def with_today(e):
+    text = with_khmer(e)
+    if 'cantonese' in e:
+        text += ' Cantonese today: ' + ' or '.join(f'{w} ({said})' for w, said in e['cantonese']) + '.'
+    return text
+
+
 def with_khmer(e):
     """The line with today's Khmer word: in its place where the line has it romanised already, or at the end."""
     text = e['summary']
@@ -92,7 +101,7 @@ def with_khmer(e):
 
 
 def for_app(spec):
-    return {k: with_khmer(e) for k, e in spec.items() if e['sure'] in SHOWN}
+    return {k: with_today(e) for k, e in spec.items() if e['sure'] in SHOWN}
 
 
 def save(spec):
@@ -155,7 +164,7 @@ def add(decks, path, dry=False):
         if note:
             entry['note'] = note
         for k in keys:
-            new[k] = {**entry, **({'khmer': spec[k]['khmer']} if 'khmer' in spec.get(k, {}) else {})}
+            new[k] = {**entry, **{x: spec[k][x] for x in ('khmer', 'cantonese') if x in spec.get(k, {})}}
     if bad:
         print('Nothing added:', *bad, sep='\n  ')
         return 1

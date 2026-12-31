@@ -67,6 +67,8 @@ SAID_AS = {'了': '蓼', '地': '第', '干': '甘', '斗': '抖', '燕': '雁',
 
 # Today's Khmer, all of it in its script (tools/etymology.py's with_khmer): `km`. Old Khmer is romanised, and not said.
 KHMER_RUN = re.compile('[\u1780-\u17ff]+')
+# The same for Cantonese: 易 jik6 "exchange", not ji6 "easy"; 帽 mou6, not its everyday mou2; 鐙 the voice won't say.
+SAID_AS_YUE = {'易': '亦', '帽': '冒', '鐙': '凳'}
 
 
 def origin_chinese(line):
@@ -315,7 +317,7 @@ async def main():
             entries[('th', run)] = name
             samples[name] = (said, voices['th'], False)
     for lang, word in {x for line in origins for x in [*origin_chinese(line), *(('km', w) for w in KHMER_RUN.findall(line))]}:
-        said = SAID_AS.get(word, word) if lang == 'zh' else word
+        said = {'zh': SAID_AS, 'yue': SAID_AS_YUE}.get(lang, {}).get(word, word)
         name = sample_name(said, voices[lang], args.rate)
         entries[(lang, word)] = name
         samples[name] = (said, voices[lang], False)

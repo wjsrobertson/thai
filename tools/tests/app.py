@@ -487,6 +487,9 @@ def origin_chinese(open_app):
         a.ok('bare English: only names and letters', old == sorted(['Shopee', 'Lazada', 'Grab', 'Bolt', 'LINE MAN', 'James', 'McCartney', 'RoV', 'P', 'X', 'Y']), old)
         a.ok("ราชวงศ์: Sanskrit's word and its two parts", says('ราชวงศ์') == [['rājavaṃśa', 'sa'], ['rāja', 'sa'], ['vaṃśa', 'sa']], says('ราชวงศ์'))
         a.ok('เศรษฐกิจ: Sanskrit, then Pali', says('เศรษฐกิจ') == [['śreṣṭha', 'sa'], ['kicca', 'pi']], says('เศรษฐกิจ'))
+        a.ok("ตัว: today's Cantonese beside the Old Chinese, which stays text", says('ตัว') == [['頭', 'yue']] and 'From Old Chinese 頭' in a.text('.pop-origin'), says('ตัว'))
+        a.ok('เค็ม: both of its words', says('เค็ม') == [['鹹', 'yue'], ['鹽', 'yue']], says('เค็ม'))
+        a.ok("ฝรั่ง: today's French, not the Old French", says('ฝรั่ง') == [['farang', 'fa'], ['Franc', 'fr']], says('ฝรั่ง'))
         for thai in ('ตู้', 'ซวย'):
             a.ok(f'{thai}: no voice for it, so not to tap', says(thai) == [])
         a.ok('every line reads the same as its data', a.ev("(() => { const el = document.createElement('div'); return Object.entries(origins).filter(([k]) => state.cardIndex.has(k)).every(([k, line]) => { el.replaceChildren(originSection(state.cardIndex.get(k).card)); return el.querySelector('p').textContent.replace(/\\s/g, '') === noteText(popEl('p'), line).textContent.replace(/\\s/g, ''); }); })()"))

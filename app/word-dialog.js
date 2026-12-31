@@ -350,7 +350,7 @@ const ORIGIN_LANGS = {
   English: 'en', Malay: 'ms', Javanese: 'jv', French: 'fr', Portuguese: 'pt', Italian: 'it', Dutch: 'nl', Vietnamese: 'vi', Korean: 'ko', Japanese: 'ja',
   Persian: 'fa', Arabic: 'ar', Hindi: 'hi', Bengali: 'bn', Tamil: 'ta', Burmese: 'my',
 };
-const ORIGIN_NAMED = new RegExp(`(?<!Old )\\b(${Object.keys(ORIGIN_LANGS).join('|')}) ((?:brand name |note name |initials |name of the letter |letter |name,? )?)`, 'g');
+const ORIGIN_NAMED = new RegExp(`(?<!Old )\\b(${Object.keys(ORIGIN_LANGS).join('|')}) ((?:today: |brand name |note name |initials |name of the letter |letter |name,? )?)`, 'g');
 const ORIGIN_NAMES = /\b(Sanskrit|Pali|Old Khmer|Middle Khmer|Khmer|Tamil|Malay|Hindi|Persian|Arabic|Chinese|Mon|Portuguese|French|English|Javanese|Lao)\b/g;
 function originSpoken(line) {
   const found = [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+|[\u1780-\u17ff]+/gu)].map((m) => {
