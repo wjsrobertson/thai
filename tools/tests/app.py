@@ -268,6 +268,13 @@ def word_families(open_app):
         for q, want in {'ใจ': 'ใจ', 'heart': 'ใจ', 'jai': 'ใจ', 'สนใจ': 'ใจ', 'interested': 'ใจ', 'ไจ': 'ใจ', 'nam': 'น้ำ', 'rot fai': 'รถ', 'krueang': 'เครื่อง'}.items():
             got = look_for(q)
             a.ok(f'search {q}: finds {want}', want in got[:4], got[:8])
+        six = look_for('six')
+        a.ok('six: its family without sixty, which the Dictionary leaves out', 'หก' in six and 'หกสิบ' not in a.text('#vocab-family-rows'), [six, a.text('#vocab-family-rows')])
+        left = a.ev("[...kids.values()].flat().filter((k) => !inDictionary(k))")
+        a.ok('no family has a word the Dictionary leaves out', left == [], left)
+        a.ev("showWordPop(null, state.cardIndex.get('หกสิบ::60 — sixty').card)")
+        a.ok('sixty itself shows a family it came from, without it', a.shown('.pop-family') and 'หกสิบ' not in a.text('.pop-family'), a.text('.pop-family'))
+        a.ev('hideWordPop()')
         a.ok('as near a match, the bigger family first (nam: น้ำ)', look_for('nam')[0] == 'น้ำ', roots()[:3])
         a.ok('body: ตัว, whose family is the biggest, before ร่างกาย, though its English is just that', look_for('body')[0] == 'ตัว', roots()[:4])
         a.ev("setKnown(cardOf([...kids.keys()].find((k) => k.startsWith('เนื้อ::'))), true)")
@@ -326,6 +333,9 @@ def word_family(open_app):
         go = f'showWordPop(null, state.cardIndex.get({key!r}).card)'
         a.ev(go)
         a.ok('Dev features off: no way in', up() and not a.shown('.pop-family'))
+        a.ev("hideWordPop(); goTo('dictionary')")
+        a.ev(go)
+        a.ok("over the Dictionary, its search is covered, its Thai | English isn't", a.js("(() => { const at = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); }; return !!at('#dict-search').closest('#word-modal') && !!at('.dict-switch').closest('.dict-pin'); })()"))
         a.ev("hideWordPop(); setSettings({ devFeatures: true })")
         for way, out in WAYS.items():
             a.ev(go)
@@ -401,6 +411,12 @@ def family_map(open_app):
         root = a.ev("[...kids.keys()].find((k) => k.startsWith('ใจ::'))")
         go = f'showFamilyPop({root!r})'
         a.ev(go)
+        a.ev(f'showWordPop(null, cardOf({root!r}))')
+        small = a.js("""(() => { const w = document.querySelector('.wf-small'); const box = w.getBoundingClientRect(); const b = (e) => e.getBoundingClientRect();
+          const dots = [...w.querySelectorAll('.dot')].map(b); const words = [...w.querySelectorAll('.wf-word:not(.dot)')].map(b); const over = (p, q) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom;
+          return [dots.length, dots.filter((d, i) => words.some((x) => over(d, x)) || dots.some((x, j) => j < i && over(d, x)) || d.left < box.left || d.right > box.right || d.top < box.top || d.bottom > box.bottom).length]; })()""")
+        a.ok("the small web in the word's dialog has its dots, none over a word or another", small == [45, 0], small)
+        a.ev(f'hideWordPop(); {go}')
         a.ok('every word is on it', a.js("document.querySelectorAll('.pop-map .wf-word').length") == a.ev(f'kidsOf({root!r}).length') + 1 and dots() > 50, dots())
         sides = a.ev("""(() => { const m = document.querySelector('.wf-word.middle'); const by = { '-1': [], 1: [] };
           for (const e of document.querySelectorAll('.wf-word.dot')) { const w = e.querySelector('.wf-th').firstChild.textContent; const s = w.startsWith('ใจ') - w.endsWith('ใจ'); if (s) by[s].push(parseFloat(e.style.left) - parseFloat(m.style.left)); }

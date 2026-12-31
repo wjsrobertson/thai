@@ -85,6 +85,12 @@ export function buildDictionary() {
   dictKeys = new Set(seen.keys());
 }
 
+// Whether it's in the Dictionary: word families leave out what it does (2026-12-31, the user's call: "sixty is not useful here").
+export function inDictionary(key) {
+  buildDictionary();
+  return dictKeys.has(key);
+}
+
 // The English way in (2026-10-14, the user's design): A–Z, each letter's words English first. A word
 // files under each of its meanings' headwords: "to have / there is" under H (have) and T (there is),
 // "(classifier) leaves…" under L; "1,000 — thousand" under T.

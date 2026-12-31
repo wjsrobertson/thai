@@ -15011,6 +15011,10 @@ The user: "It is a shame we can't show all the links, but of course there are to
 - **+2** on a word is how many more words it's in, so you can see which lead on.
 - A family with no more words than places (eight or fewer) is as it was: no dots, no zoom.
 - Checked by `family_map` in tools/tests/app.py (touches included) and `MAP_CHECK`, at 390x664, 430x844, 1280x800 and text size 2.
+- **What the Dictionary leaves out, families do** (the user's call: "six" found sixty; "sixty is not useful here"): 24 words, the made numbers (หกสิบ, สิบสี่), two notes of the scale and three classifiers that count themselves (`inDictionary`). They're still shown as
+  what another word is made of, and their own dialogs show the family they came from, without them.
+- **Dots in the small web too** (the user's request): the 45 most used after the named ones, smaller than the map's. All of ใจ's 82 were a solid block at that size. Only to look at: the whole web is one button.
+- **Over the Dictionary** (the user's report), a dialog starts under Thai | English, not under the search, which it covers (`placeUnderRow`); the picker and One by one too.
 
 ## Origins' Chinese can be heard (2026-12-31)
 

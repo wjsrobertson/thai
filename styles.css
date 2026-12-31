@@ -3539,12 +3539,12 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
    scrolls the dialog until it's zoomed in, then moves the map. */
 .pop-map { overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .pop-map.zoomed { touch-action: none; cursor: grab; }
-.pop-map line.far { stroke-width: 1; opacity: calc(.5 - .3 * var(--far, 0)); }
+:is(.pop-map, .wf-small) line.far { stroke-width: 1; opacity: calc(.5 - .3 * var(--far, 0)); }
 /* The less used, the fainter, as it's further out (2026-12-31, the user's request: "so they fade as they move out"): its dot,
    its line and, once named, its outline; never its words. Solid, or its line would show through; the faintest still 3:1. */
-.pop-map .wf-word { --tone: color-mix(in srgb, var(--accent) calc(100% - var(--fade, 45%) * var(--far, 0)), var(--panel)); border-color: var(--tone); }
-.pop-map .wf-word.known { --tone: color-mix(in srgb, var(--muted) calc(100% - var(--fade, 30%) * var(--far, 0)), var(--panel)); border-color: var(--border); }
-:root[data-theme="light"] .pop-map { --fade: 20%; } /* its accent starts nearer the page */
+:is(.pop-map .wf-word, .wf-small .dot) { --tone: color-mix(in srgb, var(--accent) calc(100% - var(--fade, 45%) * var(--far, 0)), var(--panel)); border-color: var(--tone); }
+:is(.pop-map .wf-word, .wf-small .dot).known { --tone: color-mix(in srgb, var(--muted) calc(100% - var(--fade, 30%) * var(--far, 0)), var(--panel)); border-color: var(--border); }
+:root[data-theme="light"] :is(.pop-map, .wf-small) { --fade: 20%; } /* its accent starts nearer the page */
 .wf-word.thai { min-height: 36px; }
 .wf-word.thai .wf-en, .wf-word.dot > * { display: none; }
 .wf-word.dot { width: calc(11px - 4px * var(--far, 0)); height: calc(11px - 4px * var(--far, 0)); min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--tone); }
@@ -3556,6 +3556,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 @media (hover: hover) { .wf-open:hover .ctx-from { color: var(--accent); } }
 .wf-small { display: block; margin: 2px 0 0; min-height: 190px; }
 .wf-small .wf-word { cursor: inherit; min-height: 0; }
+.wf-small .dot { width: calc(8px - 3px * var(--far, 0)); height: calc(8px - 3px * var(--far, 0)); } /* the map's, smaller */
 .wf-small .wf-th { font-size: calc(17px * var(--fs, 1)); }
 .wf-small .middle { padding: 5px 14px; border-radius: 18px; }
 .wf-small .middle .wf-th { font-size: calc(23px * var(--fs, 1)); }

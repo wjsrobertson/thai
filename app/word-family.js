@@ -3,6 +3,7 @@
 // round it, a tap moving one to the middle; under it the whole family as a list, so nothing is only in the web.
 import { cardKey, cardSay } from './data.js';
 import { knownLook, loadVocabFreq, vocabFreq, vocabWordCard } from './known.js';
+import { inDictionary } from './dictionary.js';
 import { els, state } from './state.js';
 import { getSettings } from './store.js';
 import { playButton } from './alphabet.js';
@@ -30,12 +31,13 @@ const byUse = (a, b) => (ranks.get(a.split('::')[0]) ?? 1e6) - (ranks.get(b.spli
 const partsOf = (key) => [...new Set([...(compoundParts[key] || []), ...(links[key] || [])])].filter(cardOf);
 const kidsOf = (key) => kids.get(key) || [];
 
+// A word the Dictionary leaves out (หกสิบ "sixty", a note of the scale) is in no family, but is still shown as what another's made of.
 function buildFamilies() {
   if (kids && ranks) return;
   ranks = new Map((vocabFreq?.words || []).map((w, i) => [w, i]));
   kids = new Map();
   for (const key of new Set([...Object.keys(compoundParts), ...Object.keys(links)])) {
-    if (!cardOf(key)) continue;
+    if (!cardOf(key) || !inDictionary(key)) continue;
     for (const p of partsOf(key)) (kids.get(p) || kids.set(p, []).get(p)).push(key);
   }
   for (const list of kids.values()) list.sort(byUse);
@@ -70,6 +72,7 @@ const familySize = (keys, look) => `${plural(keys.length, 'word')} · ${keys.len
 // one line link undersells it", then the pick of the ideas). A family of three or fewer, which would look bare, is chips,
 // each opening its word. A word that makes none shows the family it's from, itself lit in it: ใจดี, in ใจ's.
 const FAMILY_WEB = 4; // the fewest words for a web, and for a family on Vocabulary's page
+const SMALL_DOTS = 45; // the most used: all of ใจ's 82 were a solid block at this size
 const SMALL = [[18, 20], [82, 20], [18, 80], [82, 80], [50, 9], [50, 91]];
 // Words more grammar than meaning: ความรัก shows รัก's family, not ความ's 87.
 const LITTLE = new Set(['การ', 'ความ', 'ผู้', 'นัก', 'ที่', 'น่า', 'เป็น', 'ได้', 'นี้', 'นั้น', 'กัน', 'ของ', 'ว่า', 'ไม่', 'ใน', 'ให้']);
@@ -87,7 +90,7 @@ function entryOf(key) {
   const all = kidsOf(of);
   if (all.length >= FAMILY_WEB) {
     const words = oneEach(all).slice(0, SMALL.length);
-    return { of, words: words.includes(key) ? words : [...words.slice(0, -1), key] };
+    return { of, words: words.includes(key) || !all.includes(key) ? words : [...words.slice(0, -1), key] };
   }
   const others = all.filter((k) => k !== key);
   return !others.length && compoundParts[key] ? null : { of, words: [of, ...others] }; // Word by word has its parts already
@@ -138,7 +141,20 @@ export function familySection(card) {
   const draw = () => {
     const node = (k, cls) => wordText(popEl('span', `wf-word${cls}${known(k) ? ' known' : ''}`), cardOf(k), known(k));
     const nodes = [node(of, ' middle'), ...words.map((k) => node(k, k === key ? ' lit' : ''))];
-    placeWeb(web, nodes, out, 190 * textScale(), 40, (o) => !known(o.key) || o.key === key);
+    const { all: at, high } = placeWeb(web, nodes, out, 190 * textScale(), 40, (o) => !known(o.key) || o.key === key);
+    // The rest of the family as dots among them, as on the map it opens (2026-12-31, the user's request); only to look at here.
+    const rest = restOf(of, out).slice(0, SMALL_DOTS);
+    const spots = dotSpots(rest, at, dotRoom(at, rest.length, web.clientWidth, high), [of]);
+    rest.forEach((r, i) => {
+      const { x, y } = spots[i];
+      const dot = popEl('span', `wf-word dot${known(r.key) ? ' known' : ''}`);
+      Object.assign(dot.style, { left: `${x}px`, top: `${y}px` });
+      const line = webLine({ x, y }, at[0], !known(r.key));
+      line.classList.add('far');
+      for (const e of [dot, line]) e.style.setProperty('--far', r.far.toFixed(2));
+      web.querySelector('svg').append(line);
+      web.append(dot);
+    });
   };
   onWidth(web, box.firstChild, draw); // drawn once it's in the dialog, and again when the phone's turned
   return box;
@@ -319,6 +335,13 @@ function restOf(key, out) {
 
 const textScale = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
 
+function webLine(from, to, isNew) {
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  for (const [k, v] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) line.setAttribute(k, v);
+  if (isNew) line.classList.add('new');
+  return line;
+}
+
 // The words put where `out` says round the first, and their lines (`lit(o)`: in the accent). `high` is the height to
 // try first, `step` more of it at a time until they fit.
 function placeWeb(web, nodes, out, high, step, lit) {
@@ -338,9 +361,7 @@ function placeWeb(web, nodes, out, high, step, lit) {
   const lines = out.map((o, i) => {
     const from = all[i + 1];
     const to = all[o.to === undefined ? 0 : o.to + 1];
-    const line = document.createElementNS(NS, 'line');
-    for (const [k, v] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) line.setAttribute(k, v);
-    if (lit(o)) line.classList.add('new');
+    const line = webLine(from, to, lit(o));
     svg.append(line);
     return line;
   });
@@ -505,7 +526,7 @@ function familyPicks(list, look) {
 const FAMILY_HITS = 40;
 function familySearch(q) {
   const thai = /[฀-๿]/.test(q);
-  const { hits } = wordSearch(q, { limit: 400, keep: (w) => !!cardOf(w.key) && (kidsOf(w.key).length > 0 || partsOf(w.key).length > 0) });
+  const { hits } = wordSearch(q, { limit: 400, keep: (w) => !!cardOf(w.key) && inDictionary(w.key) && (kidsOf(w.key).length > 0 || partsOf(w.key).length > 0) });
   // In what order (2026-12-31, the user: of four for "body", "the one I know, and the most useful one is last"): how near the
   // match, any one of a word's meanings being as good as its only one (ตัว "body / self", ร่างกาย "body"; "go", ไป "to go");
   // a root's own match before a word in its family's; then those you know; then the biggest.
