@@ -243,12 +243,14 @@ function drawWeb(web, map, key, again = false) {
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     if (!known(r.key)) line.classList.add('new');
     svg.append(line);
+    for (const e of [els2[i], line]) e.style.setProperty('--far', r.far.toFixed(2)); // it fades with use, as it's further out
     points.push({ el: els2[i], x, y, w: full[i][0], h: full[i][1], tw: thai[i][0], th: thai[i][1], to: r.to, line });
   });
   map.show(points, { wide, high });
 }
 
-// The words with no place of their own: { key, to: which of [the middle, ...out] its line goes to }. For a word that makes
+// The words with no place of their own: { key, to: which of [the middle, ...out] its line goes to, far: how far down its
+// family by use, 0 to 1 }. For a word that makes
 // none, its parts' others, turn about, so each part has its most used near it.
 function restOf(key, out) {
   const has = new Set([key, ...out.map((o) => o.key)]);
@@ -259,7 +261,7 @@ function restOf(key, out) {
     for (const [to, list] of from) {
       if (i >= list.length || has.has(list[i])) continue;
       has.add(list[i]);
-      rest.push({ key: list[i], to });
+      rest.push({ key: list[i], to, far: i / Math.max(1, list.length - 1) });
     }
   }
   return rest;

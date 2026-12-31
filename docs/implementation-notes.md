@@ -14998,6 +14998,8 @@ The user: "It is a shame we can't show all the links, but of course there are to
   has its parts' other words as dots round each part (ใจดี: ใจ's and ดี's), where it had two each. One made of three or more has only its parts, as before.
 - **Zooming in names them** (`word-map.js`). Distances grow and words stay the size they're read at. A dot becomes its Thai, then its Thai and meaning, once that covers no other word or dot, so nothing is hidden at any zoom. As far
   in as it goes is where every word is named.
+- **The less used, the fainter and smaller its dot** (the user's request, the same day: "so they fade as they move out"), by its place in the family by use (`--far`, 0 to 1). Its line and, once named, its outline fade too, not its words.
+  The faintest is still about 3:1 on the page in every theme, so Light, whose accent starts nearer the page, fades less.
 - A tap on a dot (or within 40px) goes in to it; then a tap on the word goes to its family. − and + are under the web; two fingers pinch; a computer drags, and zooms with Ctrl and the wheel.
 - **One finger is the dialog's until it's zoomed in** (scroll, swipe to close or back), then it moves the map. ‹ comes back to the same place at the same zoom (`at`).
 - **+2** on a word is how many more words it's in, so you can see which lead on.

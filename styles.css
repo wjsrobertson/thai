@@ -3539,11 +3539,15 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
    scrolls the dialog until it's zoomed in, then moves the map. */
 .pop-map { overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .pop-map.zoomed { touch-action: none; cursor: grab; }
-.pop-map line.far { stroke-width: 1; opacity: .4; }
+.pop-map line.far { stroke-width: 1; opacity: calc(.5 - .3 * var(--far, 0)); }
+/* The less used, the fainter, as it's further out (2026-12-31, the user's request: "so they fade as they move out"): its dot,
+   its line and, once named, its outline; never its words. Solid, or its line would show through; the faintest still 3:1. */
+.pop-map .wf-word { --tone: color-mix(in srgb, var(--accent) calc(100% - var(--fade, 45%) * var(--far, 0)), var(--panel)); border-color: var(--tone); }
+.pop-map .wf-word.known { --tone: color-mix(in srgb, var(--muted) calc(100% - var(--fade, 30%) * var(--far, 0)), var(--panel)); border-color: var(--border); }
+:root[data-theme="light"] .pop-map { --fade: 20%; } /* its accent starts nearer the page */
 .wf-word.thai { min-height: 36px; }
 .wf-word.thai .wf-en, .wf-word.dot > * { display: none; }
-.wf-word.dot { width: 10px; height: 10px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--accent); }
-.wf-word.dot.known { background: var(--muted); }
+.wf-word.dot { width: calc(11px - 4px * var(--far, 0)); height: calc(11px - 4px * var(--far, 0)); min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--tone); }
 .wf-on { margin-left: 5px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-weight: 400; white-space: nowrap; } /* the words it's in, in turn */
 /* The small one in a word's dialog (familySection, 2026-12-31): one button, its words not buttons of their own, too small to hit.
    The dialog's own word is lit in another's family; three words or fewer are chips. */

@@ -401,6 +401,7 @@ def family_map(open_app):
         go = f'showFamilyPop({root!r})'
         a.ev(go)
         a.ok('every word is on it', a.js("document.querySelectorAll('.pop-map .wf-word').length") == a.ev(f'kidsOf({root!r}).length') + 1 and dots() > 50, dots())
+        a.ok('the less used, the smaller and fainter', a.js("(() => { const d = [...document.querySelectorAll('.wf-word.dot:not(.known)')]; const [p, q] = [d[0], d.at(-1)].map((e) => getComputedStyle(e)); return parseFloat(p.width) > parseFloat(q.width) + 2 && p.backgroundColor !== q.backgroundColor; })()"))
         a.js("(() => { const e = document.querySelector('.wf-word.dot'); window.__dot = e; const r = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + 5, clientY: r.top + 5 })); })()")
         time.sleep(.5)
         a.ok('a tap on a dot goes in to it, named, and stays on the web', mid() == 'ใจ' and a.js("!__dot.matches('.dot, .thai')"))
