@@ -1,8 +1,9 @@
 // Word search: Thai, English or a loose transliteration, with near misses.
 import { sayingNow, speakerPress } from './audio.js';
-import { cardSay, listedTopic, openSectionLink, SECTION_LINKS } from './data.js';
+import { cardKey, cardSay, listedTopic, openSectionLink, SECTION_LINKS } from './data.js';
 import { kindNoun, reviewButton, targetWords } from './lists.js';
 import { setView } from './nav.js';
+import { loadVocabFreq, vocabFreq, vocabWordCard } from './known.js';
 import { closeDeckPicker } from './picker.js';
 import { deckOfId, resolveScope, selectDeck } from './scopes.js';
 import { els, state } from './state.js';
@@ -13,11 +14,30 @@ import { englishMarked, renderWordlist } from './wordlist.js';
 // ---------- word search (the picker's search box, below the topics) ----------
 
 // Added 2026-10-08: the user kept asking "do we have X?". A Thai query matches the Thai; any other
-// matches the English or the transliteration. Ranked: the whole thing exactly, then one meaning of
-// several ("time" in "once / time"), then starts-with (a word start, for English), then contains;
-// one row per card key, however many topics share it.
+// matches the English or the transliteration. Ranked: the whole of a meaning, be it one of several
+// ("time" in "once / time") or with a "to" ("eat", กิน), then starts-with (a word start, for English), then
+// contains; as near a match, the most used first (2026-12-31, the user: "searching for body gives the uncommon
+// one first"; it was the shortest Thai). One row per card key, however many topics share it.
 const WORD_HITS_SHOWN = 40;
 let searchIndex = null;
+
+// How far down Most used each word is, once frequency.json's here. A count is a spelling's, so it's its everyday
+// meaning's; another card spelt the same (ฉัน "to eat (of a monk)") is well behind it, and one with no count last.
+let usesFrom = null;
+function rankUses() {
+  if (!vocabFreq) { loadVocabFreq(); return; }
+  if (usesFrom === vocabFreq) return;
+  usesFrom = vocabFreq;
+  const ranks = new Map(vocabFreq.words.map((w, i) => [w, i]));
+  for (const w of searchIndex) {
+    const at = ranks.get(w.card.thai);
+    const main = at === undefined ? null : vocabWordCard(w.card.thai)?.card;
+    w.use = at === undefined ? 1e6 : at + (main && cardKey(main) === w.key ? 0 : 3000);
+  }
+}
+// A meaning's own words: no brackets, quotes or "to", so "eat" is all of "to eat (polite)".
+const meanings = (english) => english.toLowerCase().replace(/\([^)]*\)/g, '').split(/[/,;—]/)
+  .map((s) => s.replace(/["“”!?.…]/g, '').trim()).flatMap((s) => [s, s.replace(/^(to be|to|an|a|the) /, '')]);
 
 // Transliteration, loosely: no tone marks, hyphens or spaces, ʉ ɔ ɛ ə as u o e e (ue, ae and oe
 // typed for them too), and doubled letters single, so "nuea", "nua" and "nʉ̂a" all meet.
@@ -102,11 +122,14 @@ export function wordSearch(query, { limit = WORD_HITS_SHOWN, keep = null } = {})
       thai: card.thai.replace(/\s/g, ''),
       thaiLoose: looseThai(card.thai),
       english: card.english.toLowerCase(),
-      parts: card.english.toLowerCase().replace(/\([^)]*\)/g, '').split(/[/,;]/).map((s) => s.trim()),
+      plain: card.english.toLowerCase().replace(/\([^)]*\)/g, ' '),
+      parts: meanings(card.english),
+      use: 1e6,
       translit: looseTranslit(card.translit || ''),
     }));
     for (const w of searchIndex) w.sound = soundTranslit(w.translit);
   }
+  rankUses();
   const thai = /[฀-๿]/.test(query);
   const q = thai ? query.replace(/\s/g, '') : query.toLowerCase();
   if (!thai && q.length < 2) return { hits: [], total: 0 };
@@ -129,9 +152,9 @@ export function wordSearch(query, { limit = WORD_HITS_SHOWN, keep = null } = {})
         else if (w.thaiLoose.includes(qt)) score = Math.min(score, 3.5);
       }
     } else {
-      if (w.english === q) score = 0;
-      else if (w.parts.includes(q)) score = 1;
-      else if (wholeWord.test(w.english)) score = 1.5;
+      if (w.english === q || w.parts.includes(q)) score = 0;
+      else if (wholeWord.test(w.plain)) score = 1.5;
+      else if (wholeWord.test(w.english)) score = 1.7; // only in its brackets: "to mill (rice)"
       else if (wordStart.test(w.english)) score = 2;
       else if (w.english.includes(q)) score = 3;
       // Just behind an English match of the same kind, so "same" finds "about the same" before
@@ -153,6 +176,8 @@ export function wordSearch(query, { limit = WORD_HITS_SHOWN, keep = null } = {})
     }
     if (score < 4 && (!keep || keep(w))) hits.push({ ...w, score });
   }
+  // No meaning is just that: then it's likelier Thai, and the words that sound it come first ("mai": ไม่, not Chiang Mai).
+  if (!thai && !hits.some((h) => h.score === 0)) for (const h of hits) if (h.translit === qt) h.score = 1;
   // Near misses, only when nothing else matched (2026-11-01): the start of a card's sound 1 or 2
   // letters out (startDistance), the fewer first. With matches as well they'd trail a long tail
   // ("neung" added 132 to its 31), and odd ones: "kob kun" ended with ข่มขืน.
@@ -163,7 +188,7 @@ export function wordSearch(query, { limit = WORD_HITS_SHOWN, keep = null } = {})
       if (d <= edits) hits.push({ ...w, score: 3.7 + d / 10 });
     }
   }
-  hits.sort((a, b) => a.score - b.score || a.thai.length - b.thai.length);
+  hits.sort((a, b) => a.score - b.score || a.use - b.use || a.thai.length - b.thai.length);
   return { hits: hits.slice(0, limit), total: hits.length };
 }
 

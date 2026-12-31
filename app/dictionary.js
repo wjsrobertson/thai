@@ -1,6 +1,7 @@
 // The Dictionary.
 import { letterStep } from '../spell.js';
 import { cardKey } from './data.js';
+import { loadVocabFreq, vocabFreq } from './known.js';
 import { targetWords } from './lists.js';
 import { wordSearch } from './search.js';
 import { els, state } from './state.js';
@@ -136,6 +137,7 @@ export function renderDictionary() {
   let rows = null;
   let heading = '';
   if (q) {
+    if (!vocabFreq) loadVocabFreq().then(() => { if (vocabFreq && state.view === 'dictionary' && state.dictQuery.trim() === q) renderDictionary(); }); // the order goes by use
     const { hits, total } = wordSearch(q, { limit: DICT_SHOWN, keep: (w) => dictKeys.has(w.key) });
     const byKey = new Map(dictEntries.map((e) => [e.key, e]));
     rows = hits.map((h) => byKey.get(h.key));

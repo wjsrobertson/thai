@@ -15041,3 +15041,12 @@ The user: "In origins - there are chinse and old khmer words. Can you make them 
 - **Sanskrit and Pali** (the user's request, the same day): 334 and 256 words, with the parts a line gives after a + or a colon (rāja + vaṃśa). Neither has a voice, so `tools/indic.py` writes them in Kannada's script, letter for letter, for a Kannada voice
   (kn-IN-SapnaNeural), and checks each written back. A line under each origin said whose voice it was, as one did for today's Mandarin; both went the same day (the user's call: "we don't need the notes"). The choice was measured: does *-a* sound nearer *-ā* than nothing? In 45 of 45 words tried it was that or longer than the word cut short.
   Sri Lanka's Sinhala voices, tried first for Pali, say magga, maggā and magg the same; a Hindi one says guṇa as "gun". Vedic accents (samudrá) are left off for the voice.
+
+## Search: the most used first (2026-12-31)
+
+The user: "searching for body gives the uncommon one first. How is dictionary order currently handled and can we improve as we did for vocab search?" As near a match, it was the shortest Thai first: "house" gave สภา "council", "know" three particles before รู้.
+
+- **In `wordSearch`**, so the Dictionary, the topic picker's words and Word families all have it. A whole meaning is as good as the only one, whichever it is and with a "to" or not ("eat": กิน "to eat"); then a word of a gloss; then one only in its brackets.
+- **As near a match, by Most used** (frequency.json). A count is a spelling's, so only its everyday card has it whole: ฉัน "to eat (of a monk)" is 3,000 places behind "I". No count (most phrases): last, the shortest first. Known words don't come first here, as they do in Word families.
+- **No meaning is just that?** Then it's likelier Thai, and words that sound it come before a mention: "mai" gives ไม่, not Chiang Mai.
+- A letter's list is still in dictionary order.

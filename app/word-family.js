@@ -525,13 +525,11 @@ function familySearch(q) {
   // In what order (2026-12-31, the user: of four for "body", "the one I know, and the most useful one is last"): how near the
   // match, any one of a word's meanings being as good as its only one (ตัว "body / self", ร่างกาย "body"; "go", ไป "to go");
   // a root's own match before a word in its family's; then those you know; then the biggest.
-  const low = q.toLowerCase();
-  const near = (h) => (h.parts.includes(low) || h.parts.includes(`to ${low}`) ? 0 : h.score);
   const found = new Map(); // family -> { key, via: the word that found it, or null for its root, at: how near }
   const add = (key, via, at) => { if (!found.has(key) || at < found.get(key).at) found.set(key, { key, via, at }); };
   const go = (loose) => {
     for (const h of hits) {
-      const at = near(h);
+      const at = h.score;
       if (kidsOf(h.key).length) add(h.key, null, at);
       if (!loose && at >= (thai ? 2 : 2.2)) continue; // ใจ would list ดี for ใจดี, and all its others' families
       for (const p of partsOf(h.key)) add(p, h.key, at + 0.3);

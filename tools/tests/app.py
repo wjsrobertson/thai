@@ -856,6 +856,13 @@ def search(open_app):
             a.js(f"(() => {{ const b = document.querySelector('#deck-picker-search'); b.value = {q!r}; b.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()")
             a.ok(f'{q} finds {want}', want in a.until(f"(() => {{ const t = document.querySelector('#deck-picker-tree').innerText; return t.includes({want!r}) && t; }})()", want, raw=True))
         a.ok('nothing for nonsense', a.ev("wordSearch('zzqxv').total") == 0)
+        a.ev("closeDeckPicker(); goTo('dictionary')")
+        # As near a match, the most used first; and typed in the box the moment it opens, before the counts are in.
+        for q, want in {'body': 'ตัว', 'heart': 'ใจ', 'eat': 'กิน', 'house': 'บ้าน', 'see': 'เห็น', 'know': 'รู้', 'go': 'ไป', 'water': 'น้ำ', 'six': 'หก', 'mai': 'ไม่', 'ใจ': 'ใจ'}.items():
+            a.js(f"(() => {{ const b = document.querySelector('#dict-search'); b.value = {q!r}; b.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()")
+            first = "document.querySelector('#dict-table tbody tr')?.dataset.key.split('::')[0]"
+            time.sleep(.4)
+            a.ok(f'Dictionary, {q}: {want} first', a.js(first) == want, a.js(first))
         a.clean('search')
         return a
 
