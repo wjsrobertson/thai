@@ -170,7 +170,7 @@ function lightSpokenWord(playing, t) {
 
 export let thaiVoice = null;
 let englishVoice = null;
-export let sampleFiles = { th: {}, en: {}, sp: {}, zh: {}, yue: {} };  // lang -> text -> MP3 in data/audio/ (see loadAudioManifest)
+export let sampleFiles = { th: {}, en: {}, sp: {}, zh: {}, yue: {}, km: {} };  // lang -> text -> MP3 in data/audio/ (see loadAudioManifest)
 let sayText = new Map();  // card thai -> what to say instead, from the optional `say` field (e.g. ก -> กอ ไก่)
 export function useRecordings(files, decks) {
   sampleFiles = files;
@@ -354,10 +354,10 @@ export function pickVoices() {
     null;
 }
 
-// An origin's Mandarin and Cantonese: always the recording, as the browser's Thai voice can't read them.
-const isChinese = (lang) => lang === 'zh' || lang === 'yue';
+// An origin's Mandarin, Cantonese and Khmer: always the recording, as the browser's Thai voice can't read them.
+const isForeign = (lang) => ['zh', 'yue', 'km'].includes(lang);
 export function sampleUrl(text, lang) {
-  if (getSettings().audioSource !== 'samples' && !isChinese(lang)) return null;
+  if (getSettings().audioSource !== 'samples' && !isForeign(lang)) return null;
   const file = sampleFiles[lang]?.[text];
   return file ? `data/audio/${file}` : null;
 }
@@ -578,7 +578,7 @@ export async function speakAndWait(text, lang, scale = 1) {
   try {
     const url = sampleUrl(text, lang);
     if (url && await playSample(url, speedFor(lang) * scale)) return;
-    if (isChinese(lang)) return;
+    if (isForeign(lang)) return;
     // A counted phrase (รถสามคัน) from its words' own clips, one after another: the noun, the number,
     // the classifier (2026-12-02, the user: "recordings waste bandwidth and space for users - this app
     // is already heavy… They should all use phrases constructed from multiple samples"). The speakers

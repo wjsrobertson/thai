@@ -341,10 +341,12 @@ function loadOrigins() {
   return originLoad;
 }
 // The Chinese in a line that a voice can say truly, tapped to hear as its Thai is (2026-12-31, the user's request): what the
-// line calls "Chinese" or Mandarin, and Cantonese. Teochew, Hokkien and Old Chinese have no voice, so they stay text. Keep in
-// step with tools/gen_audio.py's origin_chinese(), which records them and leaves a few out.
-function originChinese(line) {
-  return [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+/gu)].map((m) => {
+// line calls "Chinese" or Mandarin, and Cantonese. Teochew, Hokkien and Old Chinese have no voice, so they stay text; nor has
+// Old Khmer, so a line has today's Khmer word too, in its script, and that plays (the user's pick). Keep in
+// step with tools/gen_audio.py's origin_chinese() and KHMER_RUN, which record them and leave a few out.
+function originSpoken(line) {
+  return [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+|[\u1780-\u17ff]+/gu)].map((m) => {
+    if (/[\u1780-\u17ff]/.test(m[0])) return { at: m.index, word: m[0], lang: 'km' };
     const label = line.slice(0, m.index).match(/Old Chinese|Middle Chinese|Teochew|Hokkien|Cantonese|Taishanese|Hakka|Hainanese|Mandarin|Chinese|Japanese/g)?.at(-1);
     return { at: m.index, word: m[0], lang: { Chinese: 'zh', Mandarin: 'zh', Cantonese: 'yue' }[label] };
   }).filter((x) => x.lang);
@@ -356,7 +358,7 @@ function originSection(card) {
   const text = popEl('p');
   const spoken = new Set();
   let done = 0;
-  for (const { at, word, lang } of originChinese(line)) {
+  for (const { at, word, lang } of originSpoken(line)) {
     if (!sampleFiles[lang][word]) continue;
     appendNoteText(text, line.slice(done, at));
     text.append(sayWord(word, lang));

@@ -264,15 +264,15 @@ export function appendNoteText(el, text) {
   });
 }
 
-// A word in a line of text that plays at a tap: Thai, or an origin's Mandarin (zh) or Cantonese (yue).
+// A word in a line of text that plays at a tap: Thai, or an origin's Mandarin (zh), Cantonese (yue) or Khmer (km).
 export function sayWord(part, lang = 'th') {
   const say = document.createElement('span');
   say.className = 'say';
   say.textContent = part;
   say.tabIndex = 0;
   say.setAttribute('role', 'button');
-  say.title = `Play ${part}${{ zh: ' in Mandarin', yue: ' in Cantonese' }[lang] || ''}`;
-  if (lang !== 'th') say.lang = lang === 'zh' ? 'zh-Hant' : 'yue';
+  say.title = `Play ${part}${{ zh: ' in Mandarin', yue: ' in Cantonese', km: ' in Khmer' }[lang] || ''}`;
+  if (lang !== 'th') say.lang = lang === 'zh' ? 'zh-Hant' : lang;
   const play = (e) => {
     e.stopPropagation(); // not a card flip
     e.preventDefault();

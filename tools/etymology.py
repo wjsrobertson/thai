@@ -9,6 +9,8 @@ isn't ผม "hair", nor บน "on" the vow in สินบน.
   sure      sure: a source gives it. likely: the source hedges, or the joining of its parts is ours; the summary says
             "perhaps" where it matters. partial: relatives known (Lao …), not the origin. unknown: none found.
             The app shows sure and likely.
+  khmer     the word in today's Khmer, [script, romanised, what it means if that's worth saying], from Wiktionary too (2026-12-31): Old Khmer has no voice to
+            say it, and today's has. The app's line ends with it (with_khmer), and it plays there.
   source    wiktionary; parts (each part from Wiktionary, that they're these two is ours); own (no source: a plain
             English loan, an exclamation); web (says so in the note); none.
 
@@ -76,8 +78,21 @@ def lines(data):
     return '{\n' + ',\n'.join(f'{j(k)}:{j(data[k])}' for k in sorted(data)) + '\n}\n'
 
 
+def with_khmer(e):
+    """The line with today's Khmer word: in its place where the line has it romanised already, or at the end."""
+    text = e['summary']
+    if 'khmer' not in e:
+        return text
+    word = e['khmer'][0] + (f" ({e['khmer'][1]})" if e['khmer'][1:] else '') + (f', "{e["khmer"][2]}"' if e['khmer'][2:] else '')
+    if e['khmer'][1:]:
+        said = re.compile(r'(?<!Old )(?<!Middle )(?<!Mon-)(Khmer (?:has )?)' + re.escape(e['khmer'][1]) + r'(?![^\W\d_])')
+        if said.search(text):
+            return said.sub(lambda m: m[1] + word, text, count=1)
+    return f'{text} Khmer today: {word}.'
+
+
 def for_app(spec):
-    return {k: e['summary'] for k, e in spec.items() if e['sure'] in SHOWN}
+    return {k: with_khmer(e) for k, e in spec.items() if e['sure'] in SHOWN}
 
 
 def save(spec):
@@ -140,7 +155,7 @@ def add(decks, path, dry=False):
         if note:
             entry['note'] = note
         for k in keys:
-            new[k] = entry
+            new[k] = {**entry, **({'khmer': spec[k]['khmer']} if 'khmer' in spec.get(k, {}) else {})}
     if bad:
         print('Nothing added:', *bad, sep='\n  ')
         return 1

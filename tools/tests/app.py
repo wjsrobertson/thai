@@ -443,7 +443,7 @@ def family_map(open_app):
 
 @test
 def origin_chinese(open_app):
-    """An origin's Chinese: Mandarin and Cantonese play their recordings; Teochew, Hokkien, Old Chinese and Japanese stay text."""
+    """An origin's Chinese and Khmer: Mandarin, Cantonese and today's Khmer play their recordings; Teochew, Hokkien, Old Chinese and Japanese stay text."""
     with open_app() as a:
         def says(thai):
             a.ev(f"loadOrigins().then(() => showWordPop(null, state.cardIndex.get(Object.keys(origins).find((k) => k.startsWith('{thai}::'))).card))")
@@ -455,10 +455,14 @@ def origin_chinese(open_app):
             a.tap('.pop-origin .say[lang]')
             a.ok(f'a tap plays its clip ({source})', a.ev("sampleUrl('馬', 'zh') && sampleAudio.src.length > 0 && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('馬', 'zh')))"), a.ev('sampleAudio.src'))
         a.ok('ฮ่องกง: 香港, in Cantonese', says('ฮ่องกง') == [['香港', 'yue']] and not a.shown('.pop-origin-said'))
+        a.ok("คิด: today's Khmer, beside the Old Khmer it's from", says('คิด') == [['គិត', 'km']] and 'Old Khmer git' in a.text('.pop-origin'))
+        a.tap('.pop-origin .say[lang]')
+        a.ok('and it plays', a.ev("!!sampleUrl('គិត', 'km') && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('គិត', 'km')))"))
+        a.ok('วัด, its two words apart: a temple, to measure', a.ev("['temple', 'to measure'].map((e) => originSpoken(origins[`วัด::${e}`])[0].word)") == ['វត្ត', 'វាស់'])
         for thai in ('ตู้', 'ซวย', 'โตเกียว'):
             a.ok(f'{thai}: not Mandarin or Cantonese, so not to tap', says(thai) == [])
         a.ok('every line reads the same as its data', a.ev("(() => { const el = document.createElement('div'); return Object.entries(origins).filter(([k]) => state.cardIndex.has(k)).every(([k, line]) => { el.replaceChildren(originSection(state.cardIndex.get(k).card)); return el.querySelector('p').textContent.replace(/\\s/g, '') === noteText(popEl('p'), line).textContent.replace(/\\s/g, ''); }); })()"))
-        a.ok('each has its recording, but the two left out', a.ev("[...new Set(Object.values(origins).flatMap((l) => originChinese(l).filter((x) => !sampleFiles[x.lang][x.word]).map((x) => x.word)))].sort().join('')") == '正衰')
+        a.ok('each has its recording, but the two left out', a.ev("[...new Set(Object.values(origins).flatMap((l) => originSpoken(l).filter((x) => !sampleFiles[x.lang][x.word]).map((x) => x.word)))].sort().join('')") == '正衰')
         a.clean('origins')
         return a
 

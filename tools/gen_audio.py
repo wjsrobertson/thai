@@ -50,7 +50,7 @@ FIELDS = {'th': 'thai', 'en': 'english'}
 # Chinese in an origin's line (2026-12-31, the user's request), under manifest sections `zh` (Mandarin) and `yue`
 # (Cantonese): only what a voice can say truly, so what the line calls just "Chinese", Mandarin or Cantonese. Teochew,
 # Hokkien, Old Chinese and the rest have no voice, and Mandarin in their place would hide the likeness (櫥 is du in Teochew,
-# chú in Mandarin). Keep in step with app/word-dialog.js's originChinese().
+# chú in Mandarin). Keep in step with app/word-dialog.js's originSpoken().
 HAN_RUN = re.compile('[\u3400-\u9fff\U00020000-\U0003ffff]+')
 CHINESE_LABEL = re.compile('Old Chinese|Middle Chinese|Teochew|Hokkien|Cantonese|Taishanese|Hakka|Hainanese|Mandarin|Chinese|Japanese')
 CHINESE = {'Chinese': 'zh', 'Mandarin': 'zh', 'Cantonese': 'yue'}
@@ -62,6 +62,10 @@ NOT_SAID = {('zh', '衰'), ('yue', '正')}
 SAID_AS = {'了': '蓼', '地': '第', '干': '甘', '斗': '抖', '燕': '雁', '幾': '己', '答': '達', '剝': '波', '稱': '撐', '熟': '贖', '色': '瑟',
            '片': '騙', '膾': '快', '牿': '故', '鯁': '耿', '鷂': '耀', '漬': '自', '脛': '敬', '枷': '家', '鉗': '前', '掘': '決', '餌': '耳',
            '狹': '霞', '韆鞦': '千秋', '憑': '平', '橫': '恆', '騎': '奇', '烘': '轟', '凳': '鄧', '膿': '農', '指': '紙', '甫': '府', '塗': '圖'}
+
+
+# Today's Khmer, all of it in its script (tools/etymology.py's with_khmer): `km`. Old Khmer is romanised, and not said.
+KHMER_RUN = re.compile('[\u1780-\u17ff]+')
 
 
 def origin_chinese(line):
@@ -216,7 +220,7 @@ async def synth(text, voice, rate, dest, attempts):
 
 def write_manifest(entries, voices, rate):
     manifest = {}
-    for lang in [*FIELDS, 'sp', 'zh', 'yue']:
+    for lang in [*FIELDS, 'sp', 'zh', 'yue', 'km']:
         files = {key: name for (l, key), name in entries.items()
                  if l == lang and (AUDIO_DIR / name).exists()}
         # 'voice' is the language's main voice; see voice_for() for exceptions. sp is Thai.
@@ -236,7 +240,7 @@ async def main():
     ap.add_argument('--attempts', type=int, default=5, help='tries per sample (default: %(default)s)')
     ap.add_argument('--prune', action='store_true', help='delete samples not referenced by any card')
     args = ap.parse_args()
-    voices = {'th': args.th_voice, 'en': args.en_voice, 'zh': 'zh-CN-XiaoxiaoNeural', 'yue': 'zh-HK-WanLungNeural'}
+    voices = {'th': args.th_voice, 'en': args.en_voice, 'zh': 'zh-CN-XiaoxiaoNeural', 'yue': 'zh-HK-WanLungNeural', 'km': 'km-KH-PisethNeural'}
 
     decks = decks_io.load(DECKS)['decks']
     for c in (c for d in decks for c in d['cards']):
@@ -296,7 +300,7 @@ async def main():
             name = sample_name(said, voices['th'], args.rate)
             entries[('th', run)] = name
             samples[name] = (said, voices['th'], False)
-    for lang, word in {x for line in origins for x in origin_chinese(line)}:
+    for lang, word in {x for line in origins for x in [*origin_chinese(line), *(('km', w) for w in KHMER_RUN.findall(line))]}:
         said = SAID_AS.get(word, word) if lang == 'zh' else word
         name = sample_name(said, voices[lang], args.rate)
         entries[(lang, word)] = name
@@ -404,7 +408,7 @@ async def main():
     finally:
         # Written even on Ctrl-C so whatever finished is usable.
         manifest = write_manifest(entries, voices, args.rate)
-        for lang, field in [*FIELDS.items(), ('sp', 'spelling-part'), ('zh', 'Mandarin'), ('yue', 'Cantonese')]:
+        for lang, field in [*FIELDS.items(), ('sp', 'spelling-part'), ('zh', 'Mandarin'), ('yue', 'Cantonese'), ('km', 'Khmer')]:
             total = sum(1 for l, _ in entries if l == lang)
             print(f'manifest {lang}: {len(manifest[lang]["files"])}/{total} {field} strings have samples')
 
