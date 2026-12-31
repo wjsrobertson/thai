@@ -170,7 +170,7 @@ function lightSpokenWord(playing, t) {
 
 export let thaiVoice = null;
 let englishVoice = null;
-export let sampleFiles = { th: {}, en: {}, sp: {}, zh: {}, yue: {}, km: {} };  // lang -> text -> MP3 in data/audio/ (see loadAudioManifest)
+export let sampleFiles = { th: {}, en: {}, sp: {} };  // lang -> text -> MP3 in data/audio/ (see loadAudioManifest)
 let sayText = new Map();  // card thai -> what to say instead, from the optional `say` field (e.g. ก -> กอ ไก่)
 export function useRecordings(files, decks) {
   sampleFiles = files;
@@ -354,8 +354,8 @@ export function pickVoices() {
     null;
 }
 
-// An origin's Mandarin, Cantonese and Khmer: always the recording, as the browser's Thai voice can't read them.
-const isForeign = (lang) => ['zh', 'yue', 'km'].includes(lang);
+// An origin's word in another language: always the recording, as the browser's Thai voice can't read them.
+const isForeign = (lang) => !['th', 'en', 'sp'].includes(lang);
 export function sampleUrl(text, lang) {
   if (getSettings().audioSource !== 'samples' && !isForeign(lang)) return null;
   const file = sampleFiles[lang]?.[text];

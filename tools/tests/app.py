@@ -443,7 +443,7 @@ def family_map(open_app):
 
 @test
 def origin_chinese(open_app):
-    """An origin's Chinese and Khmer: Mandarin, Cantonese and today's Khmer play their recordings; Teochew, Hokkien, Old Chinese and Japanese stay text."""
+    """An origin's Chinese and Khmer: Mandarin, Cantonese and today's Khmer play their recordings, and the living languages'; Teochew, Hokkien and Old Chinese stay text."""
     with open_app() as a:
         def says(thai):
             a.ev(f"loadOrigins().then(() => showWordPop(null, state.cardIndex.get(Object.keys(origins).find((k) => k.startsWith('{thai}::'))).card))")
@@ -459,10 +459,20 @@ def origin_chinese(open_app):
         a.tap('.pop-origin .say[lang]')
         a.ok('and it plays', a.ev("!!sampleUrl('គិត', 'km') && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('គិត', 'km')))"))
         a.ok('วัด, its two words apart: a temple, to measure', a.ev("['temple', 'to measure'].map((e) => originSpoken(origins[`วัด::${e}`])[0].word)") == ['វត្ត', 'វាស់'])
-        for thai in ('ตู้', 'ซวย', 'โตเกียว'):
-            a.ok(f'{thai}: not Mandarin or Cantonese, so not to tap', says(thai) == [])
+        for thai, want in {'กุญแจ': ['kunci', 'ms'], 'กาแฟ': ['café', 'fr'], 'กุหลาบ': ['gulāb', 'fa'], 'โตเกียว': ['東京', 'ja'], 'เมียนมา': ['mranma', 'my'], 'เจมส์': ['James', 'en'], 'รัฐมนตรี': ["Conseiller d'État", 'fr']}.items():
+            got = says(thai)
+            a.ok(f'{thai}: {want[0]} plays', want in got, got)
+        a.ok('English "bass", in the app\'s English voice, not its gloss', says('เบสแน่น') == [['bass', 'en']])
+        lost = a.ev("(() => { const used = {}; for (const l of Object.values(origins)) for (const x of originSpoken(l)) (used[x.lang] ||= new Set()).add(x.word); return Object.entries(sampleFiles).filter(([l]) => !['th', 'en', 'sp'].includes(l)).flatMap(([l, f]) => Object.keys(f).filter((w) => !used[l]?.has(w)).map((w) => `${l} ${w}`)); })()")
+        a.ok('every word recorded is found in a line', lost == [], lost)
+        quoted = a.ev("Object.values(origins).flatMap((l) => [...l.matchAll(/English (?:[a-z]+ )*\"([^\"]+)\"/g)].filter((m) => !originSpoken(l).some((x) => x.lang === 'en' && x.word === m[1] && sampleFiles.en[x.word])).map((m) => m[1]))")
+        a.ok('and every English one', quoted == [], quoted)
+        old = a.ev("[...new Set(Object.values(origins).flatMap((l) => originSpoken(l).filter((x) => x.lang === 'en' && !l.includes(`\"${x.word}\"`)).map((x) => x.word)))].sort()")
+        a.ok('bare English: only names and letters', old == sorted(['Shopee', 'Lazada', 'Grab', 'Bolt', 'LINE MAN', 'James', 'McCartney', 'RoV', 'P', 'X', 'Y']), old)
+        for thai in ('ตู้', 'ซวย'):
+            a.ok(f'{thai}: no voice for it, so not to tap', says(thai) == [])
         a.ok('every line reads the same as its data', a.ev("(() => { const el = document.createElement('div'); return Object.entries(origins).filter(([k]) => state.cardIndex.has(k)).every(([k, line]) => { el.replaceChildren(originSection(state.cardIndex.get(k).card)); return el.querySelector('p').textContent.replace(/\\s/g, '') === noteText(popEl('p'), line).textContent.replace(/\\s/g, ''); }); })()"))
-        a.ok('each has its recording, but the two left out', a.ev("[...new Set(Object.values(origins).flatMap((l) => originSpoken(l).filter((x) => !sampleFiles[x.lang][x.word]).map((x) => x.word)))].sort().join('')") == '正衰')
+        a.ok('each has its recording, but the two left out', a.ev("[...new Set(Object.values(origins).flatMap((l) => originSpoken(l).filter((x) => !sampleFiles[x.lang]?.[x.word]).map((x) => x.word)))].sort().join('')") == '正衰')
         a.clean('origins')
         return a
 

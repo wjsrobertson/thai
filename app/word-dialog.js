@@ -344,12 +344,32 @@ function loadOrigins() {
 // line calls "Chinese" or Mandarin, and Cantonese. Teochew, Hokkien and Old Chinese have no voice, so they stay text; nor has
 // Old Khmer, so a line has today's Khmer word too, in its script, and that plays (the user's pick). Keep in
 // step with tools/gen_audio.py's origin_chinese() and KHMER_RUN, which record them and leave a few out.
+// The rest (2026-12-31, the user's pick) are the words after a language's name, those the manifest has a recording of
+// (tools/specs/origin-words.json; English "in quotes", in the app's English voice). Not after "Old", which is another language.
+const ORIGIN_LANGS = {
+  English: 'en', Malay: 'ms', Javanese: 'jv', French: 'fr', Portuguese: 'pt', Italian: 'it', Dutch: 'nl', Vietnamese: 'vi', Korean: 'ko', Japanese: 'ja',
+  Persian: 'fa', Arabic: 'ar', Hindi: 'hi', Bengali: 'bn', Tamil: 'ta', Burmese: 'my',
+};
+const ORIGIN_NAMED = new RegExp(`(?<!Old )\\b(${Object.keys(ORIGIN_LANGS).join('|')}) ((?:brand name |note name |initials |name of the letter |letter |name,? )?)`, 'g');
 function originSpoken(line) {
-  return [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+|[\u1780-\u17ff]+/gu)].map((m) => {
-    if (/[\u1780-\u17ff]/.test(m[0])) return { at: m.index, word: m[0], lang: 'km' };
-    const label = line.slice(0, m.index).match(/Old Chinese|Middle Chinese|Teochew|Hokkien|Cantonese|Taishanese|Hakka|Hainanese|Mandarin|Chinese|Japanese/g)?.at(-1);
-    return { at: m.index, word: m[0], lang: { Chinese: 'zh', Mandarin: 'zh', Cantonese: 'yue' }[label] };
+  const found = [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+|[\u1780-\u17ff]+/gu)].map((m) => {
+    if (/[\u1780-\u17ff]/.test(m[0])) return { at: m.index, word: m[0], lang: 'km', name: 'Khmer' };
+    const name = line.slice(0, m.index).match(/Old Chinese|Middle Chinese|Teochew|Hokkien|Cantonese|Taishanese|Hakka|Hainanese|Mandarin|Chinese|Japanese/g)?.at(-1);
+    const lang = { Chinese: 'zh', Mandarin: 'zh', Cantonese: 'yue' }[name];
+    return { at: m.index, word: m[0], lang, name: name === 'Chinese' ? 'Mandarin' : name };
   }).filter((x) => x.lang);
+  for (const m of line.matchAll(ORIGIN_NAMED)) {
+    const lang = ORIGIN_LANGS[m[1]];
+    const has = sampleFiles[lang] || {};
+    const at = m.index + m[0].length;
+    const rest = line.slice(at);
+    const quoted = rest.match(/^"([^"]+)"/)?.[1];
+    // Bare, the longest of the next words that has one: Conseiller d'État, not its full stop. A bare English word is only a name's.
+    const next = quoted || (lang === 'en' && !m[2]) ? '' : rest.match(/^\S+(?: \S+)?/)?.[0] || '';
+    const word = quoted ?? [next, next.split(' ')[0]].flatMap((w) => [w, w.slice(0, -1)]).find((w) => w && Object.hasOwn(has, w));
+    if (word) found.push({ at: at + (quoted ? 1 : 0), word, lang, name: m[1] });
+  }
+  return found.sort((a, b) => a.at - b.at);
 }
 function originSection(card) {
   const line = !card.alpha && !card.time && origins?.[cardKey(card)];
@@ -358,10 +378,10 @@ function originSection(card) {
   const text = popEl('p');
   const spoken = new Set();
   let done = 0;
-  for (const { at, word, lang } of originSpoken(line)) {
-    if (!sampleFiles[lang][word]) continue;
+  for (const { at, word, lang, name } of originSpoken(line)) {
+    if (!sampleFiles[lang]?.[word]) continue;
     appendNoteText(text, line.slice(done, at));
-    text.append(sayWord(word, lang));
+    text.append(sayWord(word, lang, name));
     spoken.add(lang);
     done = at + word.length;
   }

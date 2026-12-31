@@ -192,7 +192,7 @@ export function renderSetup() {
 
 // Every clip's size, as Settings → Audio's Download all estimates it, to the 50 MB.
 function setupAllMb() {
-  const clips = ['th', 'en', 'sp', 'zh', 'yue', 'km'].reduce((n, lang) => n + Object.keys(sampleFiles[lang] || {}).length, 0);
+  const clips = Object.values(sampleFiles).reduce((n, files) => n + Object.keys(files).length, 0);
   return Math.round((clips * AVG_CLIP_KB) / 1000 / 50) * 50;
 }
 

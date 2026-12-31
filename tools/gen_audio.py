@@ -79,6 +79,17 @@ def origin_chinese(line):
     return out
 
 
+# The living languages an origin names a word of (2026-12-31, the user's pick): tools/specs/origin-words.json, by manifest
+# section, the word as the line has it -> what the voice reads: its own script (Wiktionary's), as "gulāb" isn't Persian to it.
+# English is every line's English "word", in the app's own English voice, but those listed there, which it would misread.
+ORIGIN_WORDS = json.loads((ROOT / 'tools' / 'specs' / 'origin-words.json').read_text())
+ORIGIN_VOICES = {'ms': 'ms-MY-OsmanNeural', 'jv': 'jv-ID-DimasNeural', 'fr': 'fr-FR-YvesNeural', 'pt': 'pt-PT-DuarteNeural',
+                 'it': 'it-IT-DiegoNeural', 'nl': 'nl-NL-MaartenNeural', 'vi': 'vi-VN-NamMinhNeural', 'ko': 'ko-KR-InJoonNeural',
+                 'ja': 'ja-JP-KeitaNeural', 'fa': 'fa-IR-FaridNeural', 'ar': 'ar-SA-HamedNeural', 'hi': 'hi-IN-MadhurNeural',
+                 'bn': 'bn-IN-BashkarNeural', 'ta': 'ta-IN-ValluvarNeural', 'my': 'my-MM-ThihaNeural'}
+ORIGIN_ENGLISH = re.compile('English (?:[a-z]+ )*"([^"]+)"')
+
+
 THAI_DIGITS = str.maketrans('๐๑๒๓๔๕๖๗๘๙', '0123456789')
 
 # สระ meaning vowel (sà-rà), for spoken_text: not อิสระ, and not the pool or hair-washing (sà).
@@ -220,7 +231,7 @@ async def synth(text, voice, rate, dest, attempts):
 
 def write_manifest(entries, voices, rate):
     manifest = {}
-    for lang in [*FIELDS, 'sp', 'zh', 'yue', 'km']:
+    for lang in [*FIELDS, 'sp', 'zh', 'yue', 'km', *ORIGIN_VOICES]:
         files = {key: name for (l, key), name in entries.items()
                  if l == lang and (AUDIO_DIR / name).exists()}
         # 'voice' is the language's main voice; see voice_for() for exceptions. sp is Thai.
@@ -240,7 +251,7 @@ async def main():
     ap.add_argument('--attempts', type=int, default=5, help='tries per sample (default: %(default)s)')
     ap.add_argument('--prune', action='store_true', help='delete samples not referenced by any card')
     args = ap.parse_args()
-    voices = {'th': args.th_voice, 'en': args.en_voice, 'zh': 'zh-CN-XiaoxiaoNeural', 'yue': 'zh-HK-WanLungNeural', 'km': 'km-KH-PisethNeural'}
+    voices = {'th': args.th_voice, 'en': args.en_voice, 'zh': 'zh-CN-XiaoxiaoNeural', 'yue': 'zh-HK-WanLungNeural', 'km': 'km-KH-PisethNeural', **ORIGIN_VOICES}
 
     decks = decks_io.load(DECKS)['decks']
     for c in (c for d in decks for c in d['cards']):
@@ -305,6 +316,14 @@ async def main():
         name = sample_name(said, voices[lang], args.rate)
         entries[(lang, word)] = name
         samples[name] = (said, voices[lang], False)
+    english = {w: spoken_text(w, 'en') for line in origins for w in ORIGIN_ENGLISH.findall(line)}
+    for lang, words in {**ORIGIN_WORDS, 'en': {**english, **ORIGIN_WORDS['en']}}.items():
+        for word, said in words.items():
+            if (lang, word) in entries and word not in ORIGIN_WORDS['en']:
+                continue # a card's English too
+            name = sample_name(said, voices[lang], args.rate)
+            entries[(lang, word)] = name
+            samples[name] = (said, voices[lang], False)
     # A topic's tiles to tap (its `board`: renderLetterBoard, 2026-10-12): each a Thai string keyed
     # like a card's Thai. One that is a card's Thai keeps that card's sample (a letter says its name).
     for d in decks:
@@ -408,7 +427,7 @@ async def main():
     finally:
         # Written even on Ctrl-C so whatever finished is usable.
         manifest = write_manifest(entries, voices, args.rate)
-        for lang, field in [*FIELDS.items(), ('sp', 'spelling-part'), ('zh', 'Mandarin'), ('yue', 'Cantonese'), ('km', 'Khmer')]:
+        for lang, field in [*FIELDS.items(), ('sp', 'spelling-part'), ('zh', 'Mandarin'), ('yue', 'Cantonese'), ('km', 'Khmer'), *((x, x) for x in ORIGIN_VOICES)]:
             total = sum(1 for l, _ in entries if l == lang)
             print(f'manifest {lang}: {len(manifest[lang]["files"])}/{total} {field} strings have samples')
 

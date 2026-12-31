@@ -244,12 +244,12 @@ export async function loadDecks() {
 
 // Built by tools/gen_audio.py. If it's missing, everything just uses browser TTS.
 export async function loadAudioManifest() {
-  const files = { th: {}, en: {}, sp: {}, zh: {}, yue: {}, km: {} };   // sp: spelling parts (tools/spelling.mjs); zh, yue, km: origins' Chinese and Khmer
+  const files = { th: {}, en: {}, sp: {} };   // sp: spelling parts (tools/spelling.mjs); the rest (zh, km, ms…): origins' words
   try {
     const res = await fetch('data/audio/manifest.json', { cache: 'no-cache' });
     if (!res.ok) return files;
     const m = await res.json();
-    for (const lang of Object.keys(files)) files[lang] = m[lang]?.files || {};
+    for (const lang of new Set([...Object.keys(files), ...Object.keys(m)])) files[lang] = m[lang]?.files || {};
   } catch {
     // fall through with empty maps
   }
