@@ -401,6 +401,12 @@ def family_map(open_app):
         go = f'showFamilyPop({root!r})'
         a.ev(go)
         a.ok('every word is on it', a.js("document.querySelectorAll('.pop-map .wf-word').length") == a.ev(f'kidsOf({root!r}).length') + 1 and dots() > 50, dots())
+        sides = a.ev("""(() => { const m = document.querySelector('.wf-word.middle'); const by = { '-1': [], 1: [] };
+          for (const e of document.querySelectorAll('.wf-word.dot')) { const w = e.querySelector('.wf-th').firstChild.textContent; const s = w.startsWith('ใจ') - w.endsWith('ใจ'); if (s) by[s].push(parseFloat(e.style.left) - parseFloat(m.style.left)); }
+          return Object.values(by).map((l) => l.reduce((x, y) => x + y, 0) / l.length); })()""")  # '1' comes before '-1'
+        a.ok('dots of ใจ… to the right, …ใจ to the left', sides[0] > 60 and sides[1] < -20, sides)
+        a.ok('the eight named are the most used, whatever their side', a.ev(f"(() => {{ const o = webPlaces({root!r}).out.map((x) => x.key); return o.length === 8 && kidsOf({root!r}).slice(0, 8).every((k) => o.includes(k)); }})()"))
+        a.ok('a named word is on its own side while it has room (รถ)', a.ev("(() => { const k = [...kids.keys()].find((x) => x.startsWith('รถ::')); return webPlaces(k).out.filter((o) => sideOf(o.key, k) > 0 && o.x > 50).length === 3; })()"))
         a.ok('the less used, the smaller and fainter', a.js("(() => { const d = [...document.querySelectorAll('.wf-word.dot:not(.known)')]; const [p, q] = [d[0], d.at(-1)].map((e) => getComputedStyle(e)); return parseFloat(p.width) > parseFloat(q.width) + 2 && p.backgroundColor !== q.backgroundColor; })()"))
         a.js("(() => { const e = document.querySelector('.wf-word.dot'); window.__dot = e; const r = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + 5, clientY: r.top + 5 })); })()")
         time.sleep(.5)

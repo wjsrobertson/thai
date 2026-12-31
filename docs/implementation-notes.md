@@ -15000,6 +15000,9 @@ The user: "It is a shame we can't show all the links, but of course there are to
   in as it goes is where every word is named.
 - **The less used, the fainter and smaller its dot** (the user's request, the same day: "so they fade as they move out"), by its place in the family by use (`--far`, 0 to 1). Its line and, once named, its outline fade too, not its words.
   The faintest is still about 3:1 on the page in every theme, so Light, whose accent starts nearer the page, fades less.
+- **Direction** (the user's pick, the same day): the side of a word is where the rest of it is as it's written (`sideOf`). ใจดี, ใจเย็น on ใจ's right; ดีใจ, ตกใจ on its left; with it in the midst, between. Each side's a wedge as wide as it has
+  words (ใจ 59 and 29, ความ 1 and 86), the most used still nearest (`dotSpots`). Of 239 families with more words than places, about 60% have a real split. The named words are the most used whatever their side, on their own side
+  while it has room and anywhere after (`seat`; the user's call, over naming four a side): all eight of ใจ's end in ใจ. The small web's are placed the same.
 - A tap on a dot (or within 40px) goes in to it; then a tap on the word goes to its family. − and + are under the web; two fingers pinch; a computer drags, and zooms with Ctrl and the wheel.
 - **One finger is the dialog's until it's zoomed in** (scroll, swipe to close or back), then it moves the map. ‹ comes back to the same place at the same zoom (`at`).
 - **+2** on a word is how many more words it's in, so you can see which lead on.

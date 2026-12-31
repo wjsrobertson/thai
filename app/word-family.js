@@ -134,7 +134,7 @@ export function familySection(card) {
   const web = popEl('span', 'wf-web wf-small');
   open.append(web, line);
   box.append(open);
-  const out = words.map((k, i) => ({ key: k, x: SMALL[i][0], y: SMALL[i][1] }));
+  const out = seat(words, of, SMALL);
   const draw = () => {
     const node = (k, cls) => wordText(popEl('span', `wf-word${cls}${known(k) ? ' known' : ''}`), cardOf(k), known(k));
     const nodes = [node(of, ' middle'), ...words.map((k) => node(k, k === key ? ' lit' : ''))];
@@ -148,6 +148,31 @@ export function familySection(card) {
 const RING = [[17, 13], [50, 9], [83, 13], [16, 50], [84, 50], [17, 87], [50, 91], [83, 87]];
 const LOW = [[17, 72], [83, 72], [50, 76], [17, 92], [83, 92], [50, 94]];
 
+// Which side of a word one it's in goes on (2026-12-31, the user's pick): where the rest of it is as it's written. ใจดี, "ใจ"
+// then more, on the right, 1; ดีใจ on the left, -1; in the midst of it, or both, 0. The two kinds often mean different
+// things: what someone's like, and feelings; kinds of car, and what's done with one.
+function sideOf(key, root) {
+  const [w, r] = [cardOf(key).thai, cardOf(root).thai];
+  return w.startsWith(r) - w.endsWith(r);
+}
+
+// The named words' places, `spots` being [x, y]s: each on its own side while that has room, the most used first, and the rest
+// wherever's left. They're the most used whatever their side (the user's call: "keep 8 most used, and they can appear
+// anywhere, but an attempt is made at order"): all eight of ใจ's end in it.
+function seat(words, root, spots) {
+  const left = spots.slice(0, words.length);
+  const at = new Map();
+  const take = (k, fits) => {
+    const i = left.findIndex(fits);
+    if (i >= 0) at.set(k, left.splice(i, 1)[0]);
+  };
+  const sides = new Map(words.map((k) => [k, sideOf(k, root)]));
+  for (const k of words) take(k, ([x]) => Math.sign(x - 50) === sides.get(k));
+  for (const k of words) if (!at.has(k)) take(k, ([x]) => x === 50);
+  for (const k of words) if (!at.has(k)) take(k, () => true);
+  return words.map((key) => ({ key, x: at.get(key)[0], y: at.get(key)[1] }));
+}
+
 // Where each word goes, in hundredths of the web: { key, x, y, to: which of them its line goes to, or none for the middle }.
 function webPlaces(key) {
   const parts = partsOf(key);
@@ -156,15 +181,15 @@ function webPlaces(key) {
   const size = !parts.length ? 8 : made.length || parts.length > 2 ? 6 : 2;
   const some = (list) => list.slice(0, size);
   if (size === 8) {
-    some(made).forEach((k, i) => out.push({ key: k, x: RING[i][0], y: RING[i][1] }));
+    out.push(...seat(some(made), key, RING));
   } else if (size === 6) { // made of these, above; goes into those, below
     parts.forEach((k, i) => out.push({ key: k, x: parts.length === 1 ? 50 : parts.length === 2 ? 27 + 46 * i : 15 + 70 * i / (parts.length - 1), y: parts.length > 3 && i % 2 ? 9 : 20 }));
-    some(made).forEach((k, i) => out.push({ key: k, x: LOW[i][0], y: LOW[i][1] }));
+    out.push(...seat(some(made), key, LOW));
   } else { // a word that goes no further: its parts, each with two others it makes, so there's always a way on
     parts.forEach((p, i) => {
       const to = out.push({ key: p, x: 50, y: i ? 74 : 26 }) - 1;
       const others = kidsOf(p).filter((k) => k !== key && !parts.includes(k));
-      some(others).filter((k) => !out.some((o) => o.key === k)).forEach((k, m) => out.push({ key: k, x: m ? 81 : 19, y: i ? 91 : 9, to }));
+      out.push(...seat(some(others).filter((k) => !out.some((o) => o.key === k)), p, [[19, i ? 91 : 9], [81, i ? 91 : 9]]).map((o) => ({ ...o, to })));
     });
   }
   return { out };
@@ -235,11 +260,9 @@ function drawWeb(web, map, key, again = false) {
   const full = els2.map(half);
   els2.forEach((b) => b.classList.add('thai'));
   const thai = els2.map(half);
+  const spots = dotSpots(rest, points, free, [key, ...out.map((o) => o.key)]);
   rest.forEach((r, i) => {
-    const to = points[r.to];
-    let best = 0;
-    free.forEach((f, n) => { if (Math.hypot(f.x - to.x, f.y - to.y) < Math.hypot(free[best].x - to.x, free[best].y - to.y)) best = n; });
-    const [{ x, y }] = free.splice(best, 1);
+    const { x, y } = spots[i];
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     if (!known(r.key)) line.classList.add('new');
     svg.append(line);
@@ -247,6 +270,32 @@ function drawWeb(web, map, key, again = false) {
     points.push({ el: els2[i], x, y, w: full[i][0], h: full[i][1], tw: thai[i][0], th: thai[i][1], to: r.to, line });
   });
   map.show(points, { wide, high });
+}
+
+// Which of the free places each dot has: first those nearest the word its line goes to, turn about when there are two; then
+// those shared between its sides (sideOf), each as wide a wedge as it has words; then, in a wedge, the most used nearest.
+function dotSpots(rest, points, free, keys) {
+  const spots = [];
+  const groups = new Map(); // which word -> { its dots, their places }
+  rest.forEach((r, i) => {
+    const to = points[r.to];
+    const far = (f) => Math.hypot(f.x - to.x, f.y - to.y);
+    let best = 0;
+    free.forEach((f, n) => { if (far(f) < far(free[best])) best = n; });
+    if (!groups.has(r.to)) groups.set(r.to, { mine: [], places: [] });
+    const g = groups.get(r.to);
+    g.mine.push({ i, side: sideOf(r.key, keys[r.to]) });
+    g.places.push(free.splice(best, 1)[0]); // so nearest first
+  });
+  for (const [n, { mine, places }] of groups) {
+    const to = points[n];
+    const round = places.map((p, near) => ({ p, near, turn: Math.abs(Math.atan2(p.y - to.y, to.x - p.x)) })).sort((a, b) => a.turn - b.turn); // from due left to due right
+    for (const side of [-1, 0, 1]) {
+      const dots = mine.filter((d) => d.side === side);
+      round.splice(0, dots.length).sort((a, b) => a.near - b.near).forEach(({ p }, m) => { spots[dots[m].i] = p; });
+    }
+  }
+  return spots;
 }
 
 // The words with no place of their own: { key, to: which of [the middle, ...out] its line goes to, far: how far down its

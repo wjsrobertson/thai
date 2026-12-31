@@ -1,6 +1,6 @@
 {
-  "version": "1.0.885",
-  "date": "2026-12-31T05:57:49Z",
+  "version": "1.0.886",
+  "date": "2026-12-31T06:08:00Z",
   "files": {
     "": "ce6757cdef324d5a",
     "index.html": "ce6757cdef324d5a",
@@ -8,7 +8,7 @@
     "backup.js": "0979c6d175ef3025",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "8f17fa340b627a43",
+    "version.js": "c3137ff40890c51c",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
@@ -71,7 +71,7 @@
     "app/vocab-stories.js": "cf0a01dfd5acf7e6",
     "app/vocab.js": "ab6538136554aea4",
     "app/word-dialog.js": "131fa00cb8aed167",
-    "app/word-family.js": "216634f9b705861e",
+    "app/word-family.js": "b6e9eb4b24f89393",
     "app/word-map.js": "ed6395d80e7717fe",
     "app/wordlist.js": "fd71901dbfaa09e3",
     "app/write.js": "b18a24681501b84d",
