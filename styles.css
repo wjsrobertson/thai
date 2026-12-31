@@ -3562,7 +3562,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-small .middle .wf-th { font-size: calc(23px * var(--fs, 1)); }
 .wf-word.lit { border: 2px solid var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--panel-2); color: var(--ink); font-weight: 600; }
 .wf-chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
-.wf-chips .wf-word { position: static; transform: none; max-width: 100%; }
+.wf-chips .wf-word { position: static; transform: none; max-width: 100%; cursor: inherit; }
 /* Vocabulary's Word families: the word large, what it means, how many you know, and its most used words. */
 .wf-row-th { flex: none; font-size: calc(21px * var(--fs, 1)); font-weight: 600; line-height: 1.45; }
 .wf-row-en { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }

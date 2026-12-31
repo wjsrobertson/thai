@@ -311,7 +311,7 @@ def word_families(open_app):
         show('รถเมล์')
         a.ok('a small family: chips', a.shown('.wf-chips') and 'ป้ายรถเมล์' in words(), words())
         a.tap('.wf-chips .wf-word')
-        a.ok('a chip opens its word', a.text('.pop-word') in ('ป้ายรถเมล์',), a.text('.pop-word'))
+        a.ok("a chip opens the family, as the web's words do", a.text('.pop-map .middle .wf-th') == 'รถเมล์' and not a.shown('.pop-word'), a.text('#word-modal-en'))
         a.tap('#word-modal-back')
         a.ok('and ‹ comes back', a.text('.pop-word') == 'รถเมล์')
         a.ev('hideWordPop()')

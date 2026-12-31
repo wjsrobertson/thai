@@ -70,7 +70,8 @@ const familySize = (keys, look) => `${plural(keys.length, 'word')} · ${keys.len
 // ---------- the way in, from a word's dialog ----------
 // A small web of the family's most used words, under In stories; a tap opens the whole one (2026-12-31, the user: "the some
 // one line link undersells it", then the pick of the ideas). A family of three or fewer, which would look bare, is chips,
-// each opening its word. A word that makes none shows the family it's from, itself lit in it: ใจดี, in ใจ's.
+// opening the family as the web does (each opened its own word till later that day; the user's call: "It should always open
+// the word family dialog"). A word that makes none shows the family it's from, itself lit in it: ใจดี, in ใจ's.
 const FAMILY_WEB = 4; // the fewest words for a web, and for a family on Vocabulary's page
 const SMALL_DOTS = 45; // the most used: all of ใจ's 82 were a solid block at this size
 const SMALL = [[18, 20], [82, 20], [18, 80], [82, 80], [50, 9], [50, 91]];
@@ -122,16 +123,10 @@ export function familySection(card) {
   line.append(whose, lineIcon('arrow-icon', '0 0 16 16', 'M2.5 8h10.5M9 4l4 4-4 4'));
   box.append(popEl('div', 'tones-head', 'Word family'));
   if (all.length < FAMILY_WEB) {
-    const chips = popEl('div', 'wf-chips');
-    chips.append(...words.map((k) => {
-      const b = wordText(popEl('button', 'wf-word' + (known(k) ? ' known' : '')), cardOf(k), known(k));
-      b.type = 'button';
-      b.title = `Open ${cardOf(k).thai}`;
-      b.addEventListener('click', () => showWordPop(null, cardOf(k)));
-      return b;
-    }));
-    open.append(line);
-    box.append(chips, open);
+    const chips = popEl('span', 'wf-chips');
+    chips.append(...words.map((k) => wordText(popEl('span', 'wf-word' + (known(k) ? ' known' : '')), cardOf(k), known(k))));
+    open.append(chips, line);
+    box.append(open);
     return box;
   }
   const web = popEl('span', 'wf-web wf-small');
