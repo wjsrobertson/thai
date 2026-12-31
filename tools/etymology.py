@@ -81,9 +81,10 @@ def lines(data):
 
 
 def with_today(e):
+    # Without Jyutping's tone number, which nothing here explains (2026-12-31, the user of 六 (luk6): "why does the chinese say (luk6)").
     text = with_khmer(e)
     if 'cantonese' in e:
-        text += ' Cantonese today: ' + ' or '.join(f'{w} ({said})' for w, said in e['cantonese']) + '.'
+        text += ' Cantonese today: ' + ' or '.join(f'{w} ({said.rstrip("123456")})' for w, said in e['cantonese']) + '.'
     return text
 
 

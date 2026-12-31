@@ -1,6 +1,6 @@
 {
-  "version": "1.0.899",
-  "date": "2026-12-31T07:25:24Z",
+  "version": "1.0.900",
+  "date": "2026-12-31T07:31:15Z",
   "files": {
     "": "ce6757cdef324d5a",
     "index.html": "ce6757cdef324d5a",
@@ -8,7 +8,7 @@
     "backup.js": "0979c6d175ef3025",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "a3a91ff9f98b3953",
+    "version.js": "02c6b51577a78235",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
@@ -82,7 +82,7 @@
     "data/frequency.json": "20befa44f7e78858",
     "data/compounds.json": "9309c7738d75b53d",
     "data/family-links.json": "3304966272e3f905",
-    "data/etymology.json": "888282b06ec7d119",
+    "data/etymology.json": "2d5579cc9b3b1efd",
     "data/classifiers.json": "e3ed1c02b7be8df7",
     "data/card-history.json": "3994b2d703bda3ea",
     "data/write-model.bin": "3e03d9b24ea99e55",
