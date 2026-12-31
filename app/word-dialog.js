@@ -400,8 +400,9 @@ const wordModalShows = (card) => !els.wordModal.hidden && els.wordModalBody.quer
 // On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
 // leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.
 // One by one, Check new words and the picker too (the picker since 2026-12-24, the user's call: it covered both).
+// Not Word families' (2026-12-31, the user's call): its ‹ sat right over the web's own, and the map wants the room.
 export function placeUnderRow(modal) {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top')].filter((e) => !e.closest('#vocab-families')).map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
   modal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
 }
 export function showWordModal() {

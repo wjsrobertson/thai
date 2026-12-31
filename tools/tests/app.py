@@ -282,6 +282,7 @@ def word_families(open_app):
         a.ok('a root you do not know is found, marked new', root in look_for(root) and a.shown('.wf-row-new'), root)
         look_for('interested')
         a.tap('#vocab-family-rows .vocab-row-main')
+        a.ok('the web covers the page\'s bar: one ‹, not two', a.js("(() => { const r = document.querySelector('#vocab-families-done').getBoundingClientRect(); return !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('#word-modal'); })()"))
         a.key('Escape')
         a.ok('a web from a search closes back to it', page() and len(roots()) < 10 and a.ev('els.vocabFamilySearch.value') == 'interested')
         a.ok('nothing found says so', look_for('zzzzzz') == [] and 'No families' in a.text('#vocab-family-rows'))
