@@ -15073,4 +15073,6 @@ The user: "the 'in stories' examples were all for a different meaning of the wor
   In `stories.py` it's a line's third part; `stories.py senses FILE` sets meanings, on the story's card or the line; `check` fails on one whose card has gone.
 - **A classifier's card** also has the lines with a number before the word (สามร้าน), as their story mostly holds the noun. Not ต่อ, จุด, จบ, คำ, ขีด, ที่, mostly something else there.
 - **About 170 wrong labels put right**, read by hand: แป้ง the person as "flour", แขก "guest" as "Indian", ปั๊มน้ำมัน as "to stamp", ลมพัด as "to change the subject", มีแต่ as "but", ปีหน้า as "face". คาด had only "expected to": a card for fastening a belt. หยอด "to put in drops" is coins too.
+- **20 new stories** (the user: "then add the new stories for the rest") for 80-odd meanings that had no line of their own: `rs-planting-not-diving` (ดำ to plant out, and to dive), `rs-pie-for-mum` (มัน potato, แป้ง flour), `rs-the-trap-in-the-pines` (กับ, ต่อ, สน, ขน, ตีน)…
+  Left without: old, poetic, regional or one-off ones (เนื้อ deer, พยาธิ illness, ขัน funny, หวาน lying, พวง bunch, นม teat, แรง very, เยี่ยว, ไส, อู้, พิซซ่า, มาลี, ไข tallow, ม่าย, รา in the saying, หลาย ๆ in Isan) and 80 classifiers' cards.
 - Meanings with no card of their own are still not told apart; คาด was found by chance. Test: `story_senses`.

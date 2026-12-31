@@ -103,7 +103,7 @@ Edit stories with `tools/stories.py`. After changing cards or stories, run in or
    the research is `tools/specs/etymology.json`, the word dialog's lines `data/etymology.json`. `todo` lists words with none and what
    Wiktionary says, `add FILE` records them. Only what a source says goes in, never an origin from memory; then step 4, as a line's Thai is recorded, and its Chinese where a line calls it Chinese, Mandarin or Cantonese (then `tools/chinese_check.py`, in the aligner env, for its tone), and its Khmer script. An origin's word in today's Khmer goes in its spec entry's `khmer`, not its summary, and an Old Chinese word's today's Cantonese in its `cantonese`. A word of another living language (Malay, French…) goes in `tools/specs/origin-words.json`; English "in quotes" is recorded by itself, and so are Sanskrit and Pali in scholars' spelling (`python3 tools/indic.py` checks them).
 
-A topic holds at most 25 cards, and every word in a story needs a topic card. In a topic of
+A topic holds at most 25 cards, and every word in a story needs a topic card. A story's card for a word says which meaning it has there, and the word dialog's In stories goes by it: `pick` the right one, and give a line `senses` where it differs from the rest (`tools/stories.py senses FILE` corrects them). In a topic of
 phrases, a drill's fill-ins (6 am, two hours, this book) get `"suggest": false`, so Vocabulary
 doesn't offer them as phrases to learn. A slang, rude or regional word is marked in the Dictionary from its
 topic; `"tag"` on a topic or card overrides it (`false`: an ordinary word there; or one of `USAGE_TAGS`). Commit only the new
