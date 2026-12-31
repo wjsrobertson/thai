@@ -4,7 +4,7 @@ Candidates suggested on 2026-12-30, when the user asked for ideas. One is built,
 for in the code and the notes that day and not found; check again before starting one, and update its line here
 when it's built or dropped.
 
-**Built, behind Settings → Update → Dev features:** Word family web (7; 2026-12-30).
+**Built, behind Settings → Update → Dev features:** Word family web (7; 2026-12-30), and Vocabulary → Word families (2026-12-31).
 
 ## First batch
 

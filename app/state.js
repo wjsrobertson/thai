@@ -361,6 +361,11 @@ export const els = {
   clfAnswers: document.getElementById('clf-answers'),
   vocabStoryPanel: document.getElementById('vocab-story-panel'),
   vocabStories: document.getElementById('vocab-stories'),
+  vocabFamilyPanel: document.getElementById('vocab-family-panel'), // Word families (word-family.js, 2026-12-31): its row, then its page
+  vocabFamilies: document.getElementById('vocab-families'),
+  vocabFamiliesDone: document.getElementById('vocab-families-done'),
+  vocabFamilyRows: document.getElementById('vocab-family-rows'),
+  vocabFamilyMore: document.getElementById('vocab-family-more'),
   vocabStoriesDone: document.getElementById('vocab-stories-done'),
   vocabStoryKinds: [...document.querySelectorAll('[data-story-kind]')],
   vocabStoryHelp: document.getElementById('vocab-story-help'),
@@ -574,6 +579,7 @@ export const state = {
   grammarQuiz: null,        // Grammar's Quiz, the kind and chapter last on (nextGrammarQuestion)
   toneQuiz: null,           // Tones' Read or Listen, the one last on (nextToneQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
+  vocabFamilies: 0,         // Word families while its page shows: how many of them (FAMILY_PAGE more with each Show more)
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
   vocabStoryShowDone: false, // the stories already sorted shown too (store.storyChoices)
 };

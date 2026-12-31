@@ -193,12 +193,82 @@ WAYS = {
 
 
 # The word family web's words: any off its edge or over another, over some words of each kind.
+# The same for the small web in a word's dialog, one word in STEP: drawn when it's first laid out, so a frame each.
+SMALL_CLASHES = """(async () => {
+  const all = [...new Set([...Object.entries(compoundParts), ...Object.entries(links)].flatMap(([k, p]) => [k, ...p]))].filter((k) => cardOf(k));
+  const bad = [];
+  showWordPop(null, cardOf(all[0]));
+  for (let i = START; i < Math.min(END, all.length); i += STEP) {
+    const sec = familySection(cardOf(all[i])); // the section alone: a whole dialog searches the stories each time
+    if (!sec?.querySelector('.wf-small')) continue;
+    els.wordModalBody.replaceChildren(sec);
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+    const web = sec.querySelector('.wf-small');
+    const w = web.getBoundingClientRect();
+    const b = [...web.querySelectorAll('.wf-word')].map((e) => e.getBoundingClientRect());
+    if (b.length < 4 || b.some((x) => !x.width || x.left < w.left - 1 || x.right > w.right + 1 || x.top < w.top - 1 || x.bottom > w.bottom + 1)
+      || b.some((x, m) => b.some((y, n) => n < m && x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1))) bad.push(all[i]);
+  }
+  hideWordPop();
+  return bad;
+})()"""
+small_clashes = lambda step, start=0, end=10 ** 6: SMALL_CLASHES.replace('START', str(start)).replace('END', str(end)).replace('STEP', str(step))
 WEB_CLASHES = """(async () => { await loadFamilies(); const all = [...new Set([...Object.entries(compoundParts), ...Object.entries(links)].flatMap(([k, p]) => [k, ...p]))].filter((k) => state.cardIndex.has(k));
   const bad = []; for (let i = START; i < all.length; i += STEP) { showFamilyPop(all[i]); const w = document.querySelector('.wf-web').getBoundingClientRect();
     const b = [...document.querySelectorAll('.wf-word')].map((e) => e.getBoundingClientRect());
     if (!b.length || b.some((r, n) => r.left < w.left - 1 || r.right > w.right + 1 || r.top < w.top - 1 || r.bottom > w.bottom + 1 || b.some((q, m) => m > n && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1))) bad.push(all[i]);
     if (i % 25 === 0) hideWordPop(); }
   hideWordPop(); return bad; })()"""
+
+
+@test
+def word_families(open_app):
+    """Word families from Vocabulary (Dev features), and the small web in a word's dialog: what it shows, where it is, each way out."""
+    with open_app() as a:
+        up = lambda: a.shown('#word-modal')
+        key = lambda w: a.ev(f"[...kids.keys(), ...Object.keys(compoundParts), ...Object.keys(links)].find((k) => k.startsWith('{w}::'))")
+        page = lambda: a.shown('#vocab-families') and not a.shown('#vocab-home')
+        a.ev("goTo('vocab')")
+        a.ok('Dev features off: no Word families', not a.shown('#vocab-family-panel'))
+        a.ev('setSettings({ devFeatures: true }); renderVocab()')
+        a.until("!!document.querySelector('#vocab-family-panel .vocab-phrase-chevron')", 'its row')
+        for way, out in {'‹': lambda: a.tap('#vocab-families-done'), 'Escape': lambda: a.key('Escape')}.items():
+            a.tap('#vocab-family-panel')
+            a.ok('its row opens the page', page() and a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 30)
+            for shut, close in WAYS.items():
+                a.tap('#vocab-family-rows .vocab-row:nth-child(3) .vocab-row-main')
+                a.ok('a family opens its web, with no ‹', up() and a.shown('.wf-word.middle') and not a.shown('#word-modal-back'))
+                close(a)
+                a.ok(f'the web: {shut} goes back to the page', not up() and page())
+            out()
+            a.ok(f'the page: {way} goes back to Vocabulary', a.shown('#vocab-home') and not a.shown('#vocab-families'))
+        a.tap('#vocab-family-panel')
+        a.ok('the biggest first', a.js("(() => { const n = [...document.querySelectorAll('.wf-row-count')].map((e) => +e.textContent.split('/')[1]); return n.every((x, i) => !i || x <= n[i - 1]); })()"))
+        a.ok('no word twice in a row', a.js("[...document.querySelectorAll('.wf-row-some')].every((e) => { const w = e.textContent.split(' · '); return new Set(w).size === w.length; })"))
+        a.tap('#vocab-family-more')
+        a.ok('Show more', a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 60)
+        a.ev('openVocabMarking()')
+        a.ok('marking words from Home leaves it', a.shown('#vocab-home'))
+        show = lambda w: a.ev(f'hideWordPop(); showWordPop(null, state.cardIndex.get({key(w)!r}).card)')
+        words = lambda: a.js("[...document.querySelectorAll('.pop-family .wf-word:not(.middle) .wf-th')].map((e) => e.textContent)")
+        show('ใจ')
+        a.ok('under In stories', a.js("document.querySelector('.pop-context').nextElementSibling.classList.contains('pop-family')"))
+        a.ok('a big family: a small web of six', len(words()) == 6 and a.text('.pop-family .wf-word.middle .wf-th') == 'ใจ', words())
+        show('ใจดี')
+        a.ok("a word that makes none: its part's family, itself lit", a.text('.pop-family .wf-word.middle .wf-th') == 'ใจ' and a.text('.pop-family .wf-word.lit .wf-th') == 'ใจดี', words())
+        a.tap('.pop-family .wf-open')
+        a.ok('it opens that family', a.text('.wf-web:not(.wf-small) .middle .wf-th') == 'ใจ')
+        show('รถเมล์')
+        a.ok('a small family: chips', a.shown('.wf-chips') and 'ป้ายรถเมล์' in words(), words())
+        a.tap('.wf-chips .wf-word')
+        a.ok('a chip opens its word', a.text('.pop-word') in ('ป้ายรถเมล์',), a.text('.pop-word'))
+        a.tap('#word-modal-back')
+        a.ok('and ‹ comes back', a.text('.pop-word') == 'รถเมล์')
+        a.ev('hideWordPop()')
+        bad = a.ev(small_clashes(90))
+        a.ok('no word off a small web or over another', bad == [], bad)
+        a.clean('word families')
+        return a
 
 
 @test

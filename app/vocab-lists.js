@@ -198,6 +198,7 @@ export const madeOf = (p, tap) => p.words.flatMap((w, i) => [...(i ? [' + '] : [
 export function openVocabMarking() {
   state.vocabPhrases = null;
   state.vocabStories = null;
+  state.vocabFamilies = 0;
   goTo('vocab');
 }
 function openVocabPhrases(of, kind) {

@@ -3535,6 +3535,24 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-th { display: block; font-size: calc(19px * var(--fs, 1)); line-height: 1.45; overflow-wrap: anywhere; }
 .wf-word.middle .wf-th { font-size: calc(30px * var(--fs, 1)); font-weight: 700; }
 .wf-en { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: calc(13px * var(--fs, 1)); }
+/* The small one in a word's dialog (familySection, 2026-12-31): one button, its words not buttons of their own, too small to hit.
+   The dialog's own word is lit in another's family; three words or fewer are chips. */
+.wf-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.wf-open .ctx-from { margin: 0; }
+@media (hover: hover) { .wf-open:hover .ctx-from { color: var(--accent); } }
+.wf-small { display: block; margin: 2px 0 0; min-height: 190px; }
+.wf-small .wf-word { cursor: inherit; min-height: 0; }
+.wf-small .wf-th { font-size: calc(17px * var(--fs, 1)); }
+.wf-small .middle { padding: 5px 14px; border-radius: 18px; }
+.wf-small .middle .wf-th { font-size: calc(23px * var(--fs, 1)); }
+.wf-word.lit { border: 2px solid var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--panel-2); color: var(--ink); font-weight: 600; }
+.wf-chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.wf-chips .wf-word { position: static; transform: none; max-width: 100%; }
+/* Vocabulary's Word families: the word large, what it means, how many you know, and its most used words. */
+.wf-row-th { flex: none; font-size: calc(21px * var(--fs, 1)); font-weight: 600; line-height: 1.45; }
+.wf-row-en { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }
+.wf-row-count { flex: none; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.wf-row-some { overflow: hidden; font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
 .wf-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 10px 0 2px; }
 .wf-next { flex: 1; min-height: 44px; }
 .wf-next[hidden] { display: none; }

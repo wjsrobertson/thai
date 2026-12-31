@@ -120,6 +120,7 @@ export function renderStoryPanel(known) {
 export function openVocabStories(kind, { fromHome = false } = {}) { // fromHome: Done goes back to Home
   state.vocabRun = null;
   state.vocabPhrases = null;
+  state.vocabFamilies = 0;
   state.vocabFromHome = fromHome;
   state.vocabStories = kind;
   state.vocabStoryShown = VOCAB_STORY_PAGE;

@@ -14962,3 +14962,16 @@ The user: "add the missing cards like เขา 'mountain'".
 - **Most used leads with the same meanings as before:** ป้าย, ทอด, ดัง, ซอย and แชร์ are pinned in `common-senses-2026-12-30.json`, as the new card would have led. เวร, กระจอก, แรม and ภู aren't
   counted (`NOT_THE_WORD`): the counts are of the insults and of names.
 - Origins for all 46: 21 show a line; the rest have only a relative in Lao, or nothing found. **In no story yet.**
+
+## Word families: a small web in the dialog, and a page in Vocabulary (2026-12-31)
+
+The user: "I think it should go underneath stories though. I also think the some one line link undersells it", then of the ideas, "please try this, no need for a mock up… Word families on Vocabulary sounds good… it is too big a feature to hide way on thw word dialog".
+Both still behind Dev features.
+
+- **In a word's dialog** (`familySection`, word-family.js), under In stories: a small web of its six most used words, new ones in the accent. All of it is one button, as words that small can't be hit; it opens the whole web.
+- **Three words or fewer:** chips, each opening its word, as a web would look bare.
+- **A word that makes none** (4,434 of 7,217) shows the family it's from with itself lit: ใจดี, in ใจ's. Of several parts, the biggest family, but one of meaning before a little word (`LITTLE`: ความรัก shows รัก's, not ความ's).
+  None when its part makes nothing else and Word by word has the parts.
+- **Vocabulary → Word families** (`renderVocabFamilies`): the 676 words that make four or more, the biggest first, 30 at a time: the word, its four most used, a bar and how many you know. A tap opens its web, a close comes back to the page; ‹ and Escape leave it.
+- `placeWeb` draws both sizes. `onWidth` watches a row beside the web, not the web: drawing sets its height, and a watcher that sets itself off makes the browser warn.
+- Checked headless: the `word_families` test, `tools/probes/word_family.py` (which looks for words overlapping in the small webs too). Not on a real iPhone.

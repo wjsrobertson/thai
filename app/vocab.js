@@ -23,16 +23,19 @@ import {
   closeVocabCheck, leaveVocabStories, openVocabCheck, renderStoryPanel, renderVocabStories, VOCAB_STORY_PAGE, VOCAB_STORY_WORDS,
 } from './vocab-stories.js';
 import { hideWordPop, popEnter, popFrom, setVocabPopId, showWordModal, showWordPop, vocabPopId, wordPop } from './word-dialog.js';
+import { FAMILY_PAGE, leaveVocabFamilies, renderFamilyPanel, renderVocabFamilies } from './word-family.js';
 
 export function renderVocab() {
   const run = state.vocabRun;
   const page = run && !run.dialog; // Check new words' run is in its dialog, over the stories' list
   const phrases = !page && !!state.vocabPhrases;
   const stories = !page && !phrases && !!state.vocabStories;
-  els.vocabHome.hidden = !!page || phrases || stories;
+  const families = !page && !phrases && !stories && !!state.vocabFamilies && getSettings().devFeatures;
+  els.vocabHome.hidden = !!page || phrases || stories || families;
   els.vocabRun.hidden = !run;
   els.vocabPhrases.hidden = !phrases;
   els.vocabStories.hidden = !stories;
+  els.vocabFamilies.hidden = !families;
   if (run) renderVocabRun({ say: false }); // coming back to a run: the word, not its sound again
   if (page) return;
   if (phrases) {
@@ -41,6 +44,10 @@ export function renderVocab() {
   }
   if (stories) {
     renderVocabStories();
+    return;
+  }
+  if (families) {
+    renderVocabFamilies();
     return;
   }
   renderVocabHome();
@@ -64,6 +71,7 @@ function renderVocabHome() {
   renderPhrasePanel(known);
   renderStoryPanel(known);
   renderCompoundPanel();
+  renderFamilyPanel();
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, vocabRowButton(vocabPopId), { refresh: true });
 }
 export const vocabRowButton = (id) => els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(id)}"] .vocab-row-main`);
@@ -452,7 +460,7 @@ async function addUnknownWords(src, keys) {
 
 // A row: its name, a bar (known green, not known red, the rest unanswered) and "known/total".
 // A bar: known, then not known, then the rest to go.
-function vocabBar({ yes, answered, total }) {
+export function vocabBar({ yes, answered, total }) {
   const bar = document.createElement('span');
   bar.className = 'vocab-bar';
   bar.setAttribute('role', 'img');
@@ -519,7 +527,7 @@ export async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STO
     return;
   }
   // The page's other parts hidden too: a run started over the phrases' or stories' list showed under it.
-  els.vocabHome.hidden = els.vocabPhrases.hidden = els.vocabStories.hidden = true;
+  els.vocabHome.hidden = els.vocabPhrases.hidden = els.vocabStories.hidden = els.vocabFamilies.hidden = true;
   els.vocabRun.hidden = false;
   window.scrollTo(0, 0);
   renderVocabRun();
@@ -697,6 +705,11 @@ export function handleVocabKey(e) {
     leaveVocabStories();
     return;
   }
+  if (state.vocabFamilies && !state.vocabRun && e.key === 'Escape') {
+    e.preventDefault();
+    leaveVocabFamilies();
+    return;
+  }
   if (!state.vocabRun || e.metaKey || e.ctrlKey || e.altKey) return;
   const key = e.key.toLowerCase();
   const act = { arrowright: () => answerVocab(true), y: () => answerVocab(true), arrowleft: () => answerVocab(false), n: () => answerVocab(false),
@@ -749,6 +762,11 @@ export function bindVocab() {
   els.vocabPhraseMore.addEventListener('click', () => {
     state.vocabPhraseShown += VOCAB_PHRASE_PAGE;
     renderVocabPhrases();
+  });
+  els.vocabFamiliesDone.addEventListener('click', leaveVocabFamilies);
+  els.vocabFamilyMore.addEventListener('click', () => {
+    state.vocabFamilies += FAMILY_PAGE;
+    renderVocabFamilies();
   });
   els.vocabStoriesDone.addEventListener('click', leaveVocabStories);
   els.vocabStoryKinds.forEach((b) => b.addEventListener('click', () => {

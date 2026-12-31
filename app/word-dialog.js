@@ -276,7 +276,8 @@ export function showWordPop(anchor, card) {
   // user's call: at 390 it sat beside them, and jumped under them once known, "✓" making it wider).
   if (!card.alpha && !card.time && !isScriptSpelling(card.thai)) actions.append(Object.assign(document.createElement('div'), { className: 'know-row' }).appendChild(knowButton(card)).parentNode);
   // Under them, the word's tones (tones.js), closed to a row until tapped; then the word in the
-  // stories (contextSection); then its topics (topicsSection, 2026-11-22).
+  // stories (contextSection); its family (word-family.js; 2026-12-31, the user's call: "underneath stories", it was over
+  // them); then its topics (topicsSection, 2026-11-22).
   const tones = toneSection(card, big);
   const context = contextSection(card);
   const topics = topicsSection(card, key);
@@ -289,14 +290,14 @@ export function showWordPop(anchor, card) {
   const made = madeOfSection(card);
   const family = familySection(card);
   const origin = originSection(card);
-  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, family, context, topics, symbolWords, origin].filter(Boolean));
+  els.wordModalBody.replaceChildren(wordBox, actions, ...[clf, tones?.el, made, context, family, topics, symbolWords, origin].filter(Boolean));
   if (!compoundParts && !made && !card.alpha && !card.time) loadCompounds().then(() => { // as the classifiers, below
     const sec = big.isConnected && madeOfSection(card);
     if (sec) (tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
   });
   if (getSettings().devFeatures && !family && !card.alpha && !card.time) loadFamilies().then(() => { // its family (word-family.js)
     const sec = big.isConnected && !els.wordModalBody.querySelector('.pop-family') && familySection(card);
-    if (sec) (els.wordModalBody.querySelector('.pop-words') || tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
+    if (sec) (context || els.wordModalBody.querySelector('.pop-words') || tones?.el || els.wordModalBody.querySelector('.pop-clf') || actions).after(sec);
   });
   if (!origins && !card.alpha && !card.time) loadOrigins().then(() => { // as the compounds, above
     const sec = big.isConnected && originSection(card);

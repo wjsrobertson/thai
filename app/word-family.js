@@ -1,5 +1,5 @@
 // The word family web (2026-12-30, the user's request, from docs/feature-ideas.md and mockups/word-web.html; behind
-// Settings → Update → Dev features): a page of the word dialog. The word in the middle, what it makes (or is made of)
+// Settings → Update → Dev features): a page of the word dialog, reached from a word's dialog and Vocabulary's Word families. The word in the middle, what it makes (or is made of)
 // round it, a tap moving one to the middle; under it the whole family as a list, so nothing is only in the web.
 import { cardKey, cardSay } from './data.js';
 import { knownLook, loadVocabFreq, vocabFreq } from './known.js';
@@ -8,6 +8,7 @@ import { getSettings } from './store.js';
 import { playButton } from './alphabet.js';
 import { reviewButton } from './lists.js';
 import { lineIcon, plural, popEl } from './ui.js';
+import { renderVocab, vocabBar } from './vocab.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
 import { phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
@@ -55,20 +56,89 @@ function furtherOf(key) {
   return out.sort(byUse);
 }
 
+// How many of these you know, and have answered.
+function tally(keys, look = knownLook()) {
+  const said = keys.map((k) => look.card(cardOf(k)));
+  return { yes: said.filter((x) => x === 1).length, answered: said.filter((x) => x !== undefined).length, total: keys.length };
+}
+const familySize = (keys, look) => `${plural(keys.length, 'word')} · ${keys.length - tally(keys, look).yes} new`;
+
 // ---------- the way in, from a word's dialog ----------
-// "In 80 words" or "Made of 2 words", which opens the web. None for a word with no family, or with Dev features off.
+// A small web of the family's most used words, under In stories; a tap opens the whole one (2026-12-31, the user: "the some
+// one line link undersells it", then the pick of the ideas). A family of three or fewer, which would look bare, is chips,
+// each opening its word. A word that makes none shows the family it's from, itself lit in it: ใจดี, in ใจ's.
+const FAMILY_WEB = 4; // the fewest words for a web, and for a family on Vocabulary's page
+const SMALL = [[18, 20], [82, 20], [18, 80], [82, 80], [50, 9], [50, 91]];
+// Words more grammar than meaning: ความรัก shows รัก's family, not ความ's 87.
+const LITTLE = new Set(['การ', 'ความ', 'ผู้', 'นัก', 'ที่', 'น่า', 'เป็น', 'ได้', 'นี้', 'นั้น', 'กัน', 'ของ', 'ว่า', 'ไม่', 'ใน', 'ให้']);
+
+// Each spelling once, where only a few show: ตัวเอง has two cards.
+const oneEach = (keys) => keys.filter((k, i) => keys.findIndex((x) => cardOf(x).thai === cardOf(k).thai) === i);
+
+// Whose family a word's dialog shows, and which words of it.
+function entryOf(key) {
+  const made = kidsOf(key);
+  if (made.length) return { of: key, words: made.length < FAMILY_WEB ? made : oneEach(made).slice(0, SMALL.length) };
+  const little = (k) => LITTLE.has(cardOf(k).thai);
+  const [of] = partsOf(key).sort((a, b) => (kidsOf(a).length < 2) - (kidsOf(b).length < 2) || little(a) - little(b) || kidsOf(b).length - kidsOf(a).length);
+  if (!of) return null;
+  const all = kidsOf(of);
+  if (all.length >= FAMILY_WEB) {
+    const words = oneEach(all).slice(0, SMALL.length);
+    return { of, words: words.includes(key) ? words : [...words.slice(0, -1), key] };
+  }
+  const others = all.filter((k) => k !== key);
+  return !others.length && compoundParts[key] ? null : { of, words: [of, ...others] }; // Word by word has its parts already
+}
+
+function wordText(box, card, known) {
+  const th = popEl('span', 'wf-th', card.thai);
+  th.lang = 'th';
+  box.append(th, popEl('span', 'wf-en', (known ? '✓ ' : '') + brief(card.english)));
+  return box;
+}
+
 export function familySection(card) {
   if (!getSettings().devFeatures || card.alpha || card.time || !kids) return null;
   const key = cardKey(card);
-  const n = kidsOf(key).length;
-  const parts = partsOf(key).length;
-  if (!n && !parts) return null;
+  const entry = entryOf(key);
+  if (!entry) return null;
+  const { of, words } = entry;
+  const look = knownLook();
+  const known = (k) => look.card(cardOf(k)) === 1;
+  const all = kidsOf(of);
   const box = popEl('div', 'pop-topics pop-family');
-  const b = popEl('button', 'ctx-from');
-  b.type = 'button';
-  b.append(n ? `Makes ${plural(n, 'word')}` : `See what its ${parts === 1 ? 'part makes' : 'parts make'}`, lineIcon('arrow-icon', '0 0 16 16', 'M2.5 8h10.5M9 4l4 4-4 4'));
-  b.addEventListener('click', () => showFamilyPop(key));
-  box.append(popEl('div', 'tones-head', 'Word family'), b);
+  const open = popEl('button', 'wf-open');
+  open.type = 'button';
+  const whose = `${of === key ? '' : `${cardOf(of).thai} makes `}${familySize(all, look)}`;
+  open.setAttribute('aria-label', `${cardOf(of).thai}'s word family: ${familySize(all, look)}. Open it`);
+  open.addEventListener('click', () => showFamilyPop(of));
+  const line = popEl('span', 'ctx-from');
+  line.append(whose, lineIcon('arrow-icon', '0 0 16 16', 'M2.5 8h10.5M9 4l4 4-4 4'));
+  box.append(popEl('div', 'tones-head', 'Word family'));
+  if (all.length < FAMILY_WEB) {
+    const chips = popEl('div', 'wf-chips');
+    chips.append(...words.map((k) => {
+      const b = wordText(popEl('button', 'wf-word' + (known(k) ? ' known' : '')), cardOf(k), known(k));
+      b.type = 'button';
+      b.title = `Open ${cardOf(k).thai}`;
+      b.addEventListener('click', () => showWordPop(null, cardOf(k)));
+      return b;
+    }));
+    open.append(line);
+    box.append(chips, open);
+    return box;
+  }
+  const web = popEl('span', 'wf-web wf-small');
+  open.append(web, line);
+  box.append(open);
+  const out = words.map((k, i) => ({ key: k, x: SMALL[i][0], y: SMALL[i][1] }));
+  const draw = () => {
+    const node = (k, cls) => wordText(popEl('span', `wf-word${cls}${known(k) ? ' known' : ''}`), cardOf(k), known(k));
+    const nodes = [node(of, ' middle'), ...words.map((k) => node(k, k === key ? ' lit' : ''))];
+    placeWeb(web, nodes, out, 190 * textScale(), 40, (o) => !known(o.key) || o.key === key);
+  };
+  onWidth(web, box.firstChild, draw); // drawn once it's in the dialog, and again when the phone's turned
   return box;
 }
 
@@ -136,40 +206,57 @@ function drawWeb(web, key, at, again = false) {
     const c = cardOf(k);
     const b = popEl('button', 'wf-word' + (middle ? ' middle' : '') + (known(k) ? ' known' : ''));
     b.type = 'button';
-    const th = popEl('span', 'wf-th', c.thai);
-    th.lang = 'th';
-    b.append(th, popEl('span', 'wf-en', (known(k) ? '✓ ' : '') + brief(c.english)));
+    wordText(b, c, known(k));
     b.title = middle ? `Open ${c.thai}` : `${c.thai}'s family`;
     b.setAttribute('aria-label', `${c.thai}, ${c.english}${known(k) ? ', known' : ', new'}. ${middle ? 'Open the word' : 'Go to its family'}`);
     b.addEventListener('click', () => (middle ? showWordPop(null, c) : showFamilyPop(k, { say: true })));
     return b;
   };
+  const nodes = [node(key, true), ...out.map((o) => node(o.key))];
+  const wide = web.clientWidth;
+  // As tall as the dialog has room for, with the buttons under it; taller when its words need it, and it scrolls.
+  placeWeb(web, nodes, out, Math.round(Math.max(320 * textScale(), Math.min(500, web.dataset.room))), 50, (o) => !known(o.key));
+  if (web.clientWidth !== wide && !again) drawWeb(web, key, at, true); // that height brought a scroll bar
+}
+
+const textScale = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
+
+// The words put where `out` says round the first, and their lines (`lit(o)`: in the accent). `high` is the height to
+// try first, `step` more of it at a time until they fit.
+function placeWeb(web, nodes, out, high, step, lit) {
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');
-  const nodes = [node(key, true), ...out.map((o) => node(o.key))];
   web.replaceChildren(svg, ...nodes);
   const wide = web.clientWidth;
   const sizes = nodes.map((b) => [b.offsetWidth / 2 + 3, b.offsetHeight / 2 + 3]);
-  // As tall as the dialog has room for, with the buttons under it; taller when its words need it, and it scrolls.
-  const fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
-  let high = Math.round(Math.max(320 * fs, Math.min(500, web.dataset.room)));
   let all;
-  for (let tries = 0; tries < 16; tries++, high += 50) {
+  for (let tries = 0; tries < 16; tries++, high += step) {
     all = [[50, 50], ...out.map((o) => [o.x, o.y])].map(([x, y], i) => ({ x: x * wide / 100, y: y * high / 100, w: sizes[i][0], h: sizes[i][1] }));
     if (settle(all, wide, high)) break;
   }
   web.style.height = `${high}px`;
-  if (web.clientWidth !== wide && !again) return drawWeb(web, key, at, true); // that height brought a scroll bar
   all.forEach((p, i) => Object.assign(nodes[i].style, { left: `${p.x}px`, top: `${p.y}px` }));
   out.forEach((o, i) => {
     const from = all[i + 1];
     const to = all[o.to === undefined ? 0 : o.to + 1];
     const line = document.createElementNS(NS, 'line');
     for (const [k, v] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) line.setAttribute(k, v);
-    if (!known(o.key)) line.classList.add('new');
+    if (lit(o)) line.classList.add('new');
     svg.append(line);
   });
+}
+
+// `draw` whenever the web's width is new: the phone turned, the window resized, or it's first shown. Watched by a row
+// beside it (`by`), as drawing sets the web's own height, and the browser warns of a watcher that sets itself off.
+function onWidth(web, by, draw, wide = 0) {
+  let was = false;
+  const seen = new ResizeObserver(() => {
+    if (!web.isConnected) return was && seen.disconnect();
+    was = true;
+    if (web.clientWidth && web.clientWidth !== wide) { wide = web.clientWidth; draw(); }
+  });
+  seen.observe(by);
 }
 
 // A part of the list, 12 at a time: rows as the dialog's Word by word, each opening its word.
@@ -205,12 +292,10 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   const made = kidsOf(key);
   const parts = partsOf(key);
   const further = furtherOf(key);
-  const look = knownLook();
-  const n = made.filter((k) => look.card(cardOf(k)) === 1).length;
   popEnter(() => showFamilyPop(key, { at }), { home: 'family' });
   for (const b of wordPop.back) if (b.home === 'family') b.home = false;
   els.wordModalTr.textContent = 'Word family';
-  els.wordModalEn.textContent = made.length ? `${plural(made.length, 'word')} · ${made.length - n} new` : `${compoundParts[key] ? '' : 'from '}${parts.map((k) => cardOf(k).thai).join(compoundParts[key] ? ' + ' : ', ')}`;
+  els.wordModalEn.textContent = made.length ? familySize(made) : `${compoundParts[key] ? '' : 'from '}${parts.map((k) => cardOf(k).thai).join(compoundParts[key] ? ' + ' : ', ')}`;
   const web = popEl('div', 'wf-web');
   const { pages } = webPlaces(key, 0);
   const next = popEl('button', 'ghost wf-next');
@@ -239,11 +324,64 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   const cs = getComputedStyle(els.wordModal);
   web.dataset.room = els.wordModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - panel.querySelector('.modal-head').offsetHeight - 80;
   drawWeb(web, key, at);
-  let wide = web.clientWidth; // the phone turned, or the window resized
-  const seen = new ResizeObserver(() => {
-    if (!web.isConnected) return seen.disconnect();
-    if (web.clientWidth && web.clientWidth !== wide) { wide = web.clientWidth; drawWeb(web, key, at); }
-  });
-  seen.observe(web);
+  onWidth(web, foot, () => drawWeb(web, key, at), web.clientWidth);
   els.wordModalClose.focus({ preventScroll: true });
+}
+
+// ---------- Vocabulary's Word families ----------
+// Every family of four words or more, the biggest first, each with its most used words and how much of it you know; a tap
+// opens its web (2026-12-31, the user: "it is too big a feature to hide way on thw word dialog"). In place of
+// Vocabulary's page, as the lists from your words are. Behind Dev features, as the rest.
+export const FAMILY_PAGE = 30;
+let families = null;
+const allFamilies = () => (families ||= [...kids.keys()].filter((k) => cardOf(k) && kidsOf(k).length >= FAMILY_WEB).sort((a, b) => kidsOf(b).length - kidsOf(a).length || byUse(a, b)));
+
+// Its row on the page, under Compound words'.
+export function renderFamilyPanel() {
+  const panel = els.vocabFamilyPanel;
+  panel.hidden = !getSettings().devFeatures;
+  if (panel.hidden) return;
+  if (!kids) loadFamilies().then(() => { if (kids && state.view === 'vocab') renderVocab(); });
+  const text = popEl('span', 'vocab-phrase-text');
+  text.append(popEl('span', 'vocab-phrase-title', 'Word families'),
+    popEl('span', 'vocab-phrase-sub', kids ? `${allFamilies().length} words that make others` : '\u00a0'));
+  panel.disabled = !kids;
+  panel.replaceChildren(text, ...(kids ? [popEl('span', 'vocab-phrase-chevron', '›')] : []));
+  panel.onclick = () => {
+    state.vocabFamilies = FAMILY_PAGE;
+    renderVocab();
+    window.scrollTo(0, 0);
+  };
+}
+
+export function leaveVocabFamilies() {
+  state.vocabFamilies = 0;
+  renderVocab();
+  window.scrollTo(0, 0);
+}
+
+export function renderVocabFamilies() {
+  const look = knownLook();
+  const list = allFamilies();
+  els.vocabFamilyRows.replaceChildren(...list.slice(0, state.vocabFamilies).map((key) => {
+    const card = cardOf(key);
+    const made = kidsOf(key);
+    const n = tally(made, look);
+    const row = popEl('div', 'vocab-row');
+    const b = popEl('button', 'vocab-row-main');
+    b.type = 'button';
+    b.setAttribute('aria-label', `${card.thai}, ${card.english}: ${n.yes} of ${plural(n.total, 'word')} known. Open its family`);
+    const top = popEl('span', 'vocab-row-top');
+    const th = popEl('span', 'wf-row-th', card.thai);
+    th.lang = 'th';
+    top.append(th, popEl('span', 'wf-row-en', brief(card.english)), popEl('span', 'wf-row-count', `${n.yes} / ${n.total}`));
+    const some = popEl('span', 'wf-row-some', oneEach(made).slice(0, 4).map((k) => cardOf(k).thai).join(' · '));
+    some.lang = 'th';
+    b.append(top, some, vocabBar(n));
+    b.addEventListener('click', () => showFamilyPop(key));
+    row.append(b);
+    return row;
+  }));
+  els.vocabFamilyMore.hidden = state.vocabFamilies >= list.length;
+  els.vocabFamilyMore.textContent = `Show ${Math.min(FAMILY_PAGE, list.length - state.vocabFamilies)} more`;
 }

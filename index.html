@@ -1551,6 +1551,8 @@
         <!-- Compound words from your words (renderCompoundPanel; 2026-12-23): เสือดาว "leopard" once you know
              เสือ "tiger" and ดาว "star"; its list is the phrases' below. -->
         <button type="button" class="vocab-phrase-link" id="vocab-compound-panel"></button>
+        <!-- Word families (renderFamilyPanel; 2026-12-31), with Dev features on. -->
+        <button type="button" class="vocab-phrase-link" id="vocab-family-panel" hidden></button>
         <!-- A card a list (vocabSourceRow), each opening its dialog (showVocabPop). The help paragraph
              under them went on 2026-11-22 (the run's "Do you know this word?" says it). -->
         <div class="vocab-sources" id="vocab-sources"></div>
@@ -1599,6 +1601,16 @@
         <div class="vocab-story-rows" id="vocab-story-rows"></div>
         <button type="button" class="ghost reading-more" id="vocab-story-more" hidden></button>
         <button type="button" class="ghost vocab-phrase-done" id="vocab-story-done-toggle" hidden></button>
+      </div>
+      <!-- Word families (renderVocabFamilies), in place of the page, as the stories'. -->
+      <div class="vocab-phrases" id="vocab-families" hidden>
+        <div class="vocab-top">
+          <button type="button" class="modal-back vocab-done" id="vocab-families-done" aria-label="Done" title="Done"><svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
+          <span class="vocab-run-name">Word families</span>
+        </div>
+        <p class="vocab-phrase-help">Words that make other words, the biggest families first, with how many of each you know. Tap one to see what it makes.</p>
+        <div class="vocab-sources" id="vocab-family-rows"></div>
+        <button type="button" class="ghost reading-more" id="vocab-family-more" hidden></button>
       </div>
       <div class="vocab-run" id="vocab-run" hidden>
         <div class="vocab-top">

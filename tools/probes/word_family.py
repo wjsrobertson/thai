@@ -18,5 +18,11 @@ with browser.App(url, size=size, theme=theme, store={'settings': {'devFeatures':
         a.ev(f'showFamilyPop({key(w)!r})'); shot(n)
         print('  ', n, a.ev("[els.wordModalEn.textContent, document.querySelector('.wf-web').offsetHeight, els.wordModalBody.clientHeight, els.wordModalBody.scrollWidth - els.wordModalBody.clientWidth].join(' | ')"))
     a.ev(f'showFamilyPop({key("ใจ")!r})'); a.js("[...document.querySelectorAll('.pop-words')].at(-1).scrollIntoView()"); shot('list')
-    a.ev("hideWordPop()"); a.ev(f'showWordPop(null, state.cardIndex.get({key("ใจดี")!r}).card)'); a.js("document.querySelector('.pop-family').scrollIntoView({ block: 'center' })"); shot('entry')
+    for n, w in (('entry-root', 'ใจ'), ('entry-leaf', 'ใจดี'), ('entry-chips', 'รถเมล์'), ('entry-long', 'เครื่อง')):
+        a.ev("hideWordPop()"); a.ev(f'showWordPop(null, state.cardIndex.get({key(w)!r}).card)'); time.sleep(.2)
+        a.js("document.querySelector('.pop-family').scrollIntoView({ block: 'center' })"); shot(n)
+    a.ev("hideWordPop()"); t = time.time(); print('   small webs, clashes:', a.ev(app.small_clashes(int(step))), f'{time.time() - t:.1f} s')
+    a.ev("hideWordPop(); goTo('vocab')"); a.js("document.querySelector('#vocab-family-panel').scrollIntoView({ block: 'center' })"); shot('vocab')
+    a.ev("state.vocabFamilies = 30; renderVocab(); window.scrollTo(0, 0)"); shot('families')
+    print('   sideways:', a.js('document.documentElement.scrollWidth - innerWidth'))
     print('   opening ใจ, ms:', a.ev(f"(() => {{ const t = performance.now(); showFamilyPop({key('ใจ')!r}); return Math.round(performance.now() - t); }})()"), 'errors', a.js('JSON.stringify(__errs)'))
