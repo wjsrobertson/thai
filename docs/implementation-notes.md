@@ -15020,7 +15020,7 @@ The user: "It is a shame we can't show all the links, but of course there are to
 
 The user: "In origins - there are chinse and old khmer words. Can you make them click-playable by creating recordings?" Then the pick of what can be said truly.
 
-- **Mandarin (120 words) and Cantonese (6)**, tapped as an origin's Thai is (`originSpoken`, `sayWord`). What a line calls just "Chinese" is said in Mandarin, and a line under it says so. In the manifest as `zh` and `yue`, in
+- **Mandarin (120 words) and Cantonese (6)**, tapped as an origin's Thai is (`originSpoken`, `sayWord`). What a line calls just "Chinese" is said in Mandarin (a line under it said so till later that day). In the manifest as `zh` and `yue`, in
   Download all audio, and played from the recording even with the browser's voice picked, which can't read them.
 - **Left as text:** Teochew, Hokkien, Hakka, Taishanese and Old Chinese, which have no voice (Mandarin's *chú* for Teochew 櫥 *du*, ตู้, would hide the likeness), and Japanese. Also 衰 (ซวย's line says Hokkien or Teochew) and Cantonese 正 (*zeng* "awesome", read *zing* alone).
 - **The right reading:** characters with two, and rare ones, are read as another character with only the one meant (`SAID_AS`: 干 as 甘, *gān*). `tools/chinese_check.py` (aligner env) measures each clip's tone against its reading's:
@@ -15034,5 +15034,5 @@ The user: "In origins - there are chinse and old khmer words. Can you make them 
   In it too, the English a voice would misread (*do*, *re*; "present", the verb). In the app a word after a language's name plays if the manifest has it (`ORIGIN_LANGS`). *bass*, *bow* and *live* were measured against sound-alikes: said right.
   Mon has no voice, nor has Proto-Tai, which was never written.
 - **Sanskrit and Pali** (the user's request, the same day): 334 and 256 words, with the parts a line gives after a + or a colon (rāja + vaṃśa). Neither has a voice, so `tools/indic.py` writes them in Kannada's script, letter for letter, for a Kannada voice
-  (kn-IN-SapnaNeural), and checks each written back. The line under says whose voice it is. The choice was measured: does *-a* sound nearer *-ā* than nothing? In 45 of 45 words tried it was that or longer than the word cut short.
+  (kn-IN-SapnaNeural), and checks each written back. A line under each origin said whose voice it was, as one did for today's Mandarin; both went the same day (the user's call: "we don't need the notes"). The choice was measured: does *-a* sound nearer *-ā* than nothing? In 45 of 45 words tried it was that or longer than the word cut short.
   Sri Lanka's Sinhala voices, tried first for Pali, say magga, maggā and magg the same; a Hindi one says guṇa as "gun". Vedic accents (samudrá) are left off for the voice.

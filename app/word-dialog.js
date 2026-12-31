@@ -388,24 +388,16 @@ function originSection(card) {
   if (!line) return null;
   const box = popEl('div', 'pop-origin');
   const text = popEl('p');
-  const spoken = new Set();
   let done = 0;
   for (const { at, word, lang, name } of originSpoken(line)) {
     if (!sampleFiles[lang]?.[word]) continue;
     appendNoteText(text, line.slice(done, at));
     text.append(sayWord(word, lang, name));
-    spoken.add(lang);
     done = at + word.length;
   }
   appendNoteText(text, line.slice(done));
   box.append(popEl('div', 'tones-head', 'Origin'), text);
-  // Whose voice it is, where the line doesn't say: today's Mandarin, not what Thai heard centuries ago; and Sanskrit and Pali,
-  // which have no voice of their own, by a Kannada one, which keeps their last vowels (tools/indic.py).
-  const said = [
-    spoken.has('zh') && !line.includes('Mandarin') && 'The Chinese is said in today\u2019s Mandarin.',
-    (spoken.has('sa') || spoken.has('pi')) && `The ${[spoken.has('sa') && 'Sanskrit', spoken.has('pi') && 'Pali'].filter(Boolean).join(' and ')} ${spoken.has('sa') && spoken.has('pi') ? 'are' : 'is'} said by a south Indian voice.`,
-  ].filter(Boolean);
-  if (said.length) box.append(popEl('p', 'pop-origin-said', said.join(' ')));
+  // No line saying whose voice it is (today's Mandarin, a south Indian one): the user's call, 2026-12-31.
   return box;
 }
 

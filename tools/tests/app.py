@@ -467,10 +467,10 @@ def origin_chinese(open_app):
             return a.js("[...document.querySelectorAll('.pop-origin .say[lang]')].map((e) => [e.textContent, e.lang])")
         for source in ('samples', 'browser'):  # the browser's Thai voice can't read it: the recording either way
             a.ev(f"setSettings({{ audioSource: '{source}' }})")
-            a.ok(f'ม้า: 馬, in Mandarin, and it says so ({source})', says('ม้า') == [['馬', 'zh-Hant']] and 'Mandarin' in a.text('.pop-origin-said'))
+            a.ok(f'ม้า: 馬, in Mandarin ({source})', says('ม้า') == [['馬', 'zh-Hant']])
             a.tap('.pop-origin .say[lang]')
             a.ok(f'a tap plays its clip ({source})', a.ev("sampleUrl('馬', 'zh') && sampleAudio.src.length > 0 && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('馬', 'zh')))"), a.ev('sampleAudio.src'))
-        a.ok('ฮ่องกง: 香港, in Cantonese', says('ฮ่องกง') == [['香港', 'yue']] and not a.shown('.pop-origin-said'))
+        a.ok('ฮ่องกง: 香港, in Cantonese', says('ฮ่องกง') == [['香港', 'yue']])
         a.ok("คิด: today's Khmer, beside the Old Khmer it's from", says('คิด') == [['គិត', 'km']] and 'Old Khmer git' in a.text('.pop-origin'))
         a.tap('.pop-origin .say[lang]')
         a.ok('and it plays', a.ev("!!sampleUrl('គិត', 'km') && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('គិត', 'km')))"))
@@ -485,8 +485,8 @@ def origin_chinese(open_app):
         a.ok('and every English one', quoted == [], quoted)
         old = a.ev("[...new Set(Object.values(origins).flatMap((l) => originSpoken(l).filter((x) => x.lang === 'en' && !l.includes(`\"${x.word}\"`)).map((x) => x.word)))].sort()")
         a.ok('bare English: only names and letters', old == sorted(['Shopee', 'Lazada', 'Grab', 'Bolt', 'LINE MAN', 'James', 'McCartney', 'RoV', 'P', 'X', 'Y']), old)
-        a.ok("ราชวงศ์: Sanskrit's word and its two parts, and whose voice", says('ราชวงศ์') == [['rājavaṃśa', 'sa'], ['rāja', 'sa'], ['vaṃśa', 'sa']] and 'south Indian' in a.text('.pop-origin-said'), says('ราชวงศ์'))
-        a.ok('เศรษฐกิจ: Sanskrit, then Pali', says('เศรษฐกิจ') == [['śreṣṭha', 'sa'], ['kicca', 'pi']] and 'Sanskrit and Pali are said' in a.text('.pop-origin-said'), says('เศรษฐกิจ'))
+        a.ok("ราชวงศ์: Sanskrit's word and its two parts", says('ราชวงศ์') == [['rājavaṃśa', 'sa'], ['rāja', 'sa'], ['vaṃśa', 'sa']], says('ราชวงศ์'))
+        a.ok('เศรษฐกิจ: Sanskrit, then Pali', says('เศรษฐกิจ') == [['śreṣṭha', 'sa'], ['kicca', 'pi']], says('เศรษฐกิจ'))
         for thai in ('ตู้', 'ซวย'):
             a.ok(f'{thai}: no voice for it, so not to tap', says(thai) == [])
         a.ok('every line reads the same as its data', a.ev("(() => { const el = document.createElement('div'); return Object.entries(origins).filter(([k]) => state.cardIndex.has(k)).every(([k, line]) => { el.replaceChildren(originSection(state.cardIndex.get(k).card)); return el.querySelector('p').textContent.replace(/\\s/g, '') === noteText(popEl('p'), line).textContent.replace(/\\s/g, ''); }); })()"))
