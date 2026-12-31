@@ -25,7 +25,7 @@ export function dotRoom(boxes, count, wide, high) {
 }
 
 // `at` is where it's been moved to, kept by the caller so ‹ comes back to the same place: { z, x, y }, x and y what's in the
-// middle of the view, as parts of the whole. `changed` is told of each move.
+// middle of the view, as parts of the whole; `cameBack` till it's moved, when ‹ has just come back to it. `changed` is told of each move.
 export function wordMap(web, at, changed) {
   let points = []; // { el, x, y, w, h, tw, th, named, to, line }, the first to be named first; w, h half its size, tw, th without its meaning
   let wide = 1;
@@ -88,6 +88,7 @@ export function wordMap(web, at, changed) {
     draw();
   };
   const go = (to) => {
+    at.cameBack = false;
     cancelAnimationFrame(moving);
     if (SCROLL_BEHAVIOR() !== 'smooth') return set(to);
     const from = { ...at };
@@ -132,7 +133,10 @@ export function wordMap(web, at, changed) {
   });
 
   // Two fingers zoom, at any time. One moves the map once it's zoomed in; with all of it in view there's nowhere to move, so
-  // one finger is the dialog's as ever: it scrolls, and closes or goes back by a swipe (bindDialogSwipe).
+  // one finger is the dialog's as ever: it scrolls, and closes or goes back by a swipe (bindDialogSwipe). Zoomed in, a swipe
+  // right is still back when the map has just been come back to, or has no more to its left (2026-12-31, the user, swiping
+  // back along the words: "it does not swipe - it just moves the page").
+  const backStill = () => at.cameBack || offsets(at).ox >= Math.min(70, (at.z - 1) * 70) - 1;
   let g = null;
   const hold = (touches) => {
     cancelAnimationFrame(moving);
@@ -144,16 +148,22 @@ export function wordMap(web, at, changed) {
   web.addEventListener('touchstart', (e) => {
     if (!points.length) return;
     if (e.touches.length === 1 && (at.z === 1 || (atEdge(e.touches[0]) && isInstalled()))) { g = null; return; } // the screen's edge is always back
-    if (e.touches.length === 1) e.stopPropagation(); // not the dialog's swipe
+    const back = e.touches.length === 1 && backStill();
+    if (e.touches.length === 1 && !back) e.stopPropagation(); // not the dialog's swipe
     hold(e.touches);
+    g.back = back;
   }, { passive: true });
   web.addEventListener('touchmove', (e) => {
     if (!g) return;
-    e.preventDefault();
     const [a, b = a] = [...e.touches].slice(0, 2).map(spot);
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    if (!g.moved && Math.hypot(mid[0] - g.start[0], mid[1] - g.start[1]) < 8) return;
+    const [dx, dy] = [mid[0] - g.start[0], mid[1] - g.start[1]];
+    if (!g.moved && g.back && dx > Math.abs(dy) && Math.hypot(dx, dy) >= 8) { g = null; return; } // the dialog's: it goes back
+    e.preventDefault();
+    if (!g.moved && Math.hypot(dx, dy) < 8) return;
+    e.stopPropagation();
     g.moved = true;
+    at.cameBack = false;
     set(keeping(g.w, ...mid, g.fingers > 1 ? g.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / g.apart : at.z));
   }, { passive: false });
   const lift = (e) => {
@@ -180,6 +190,7 @@ export function wordMap(web, at, changed) {
     if (!m.moved && Math.hypot(p[0] - m.start[0], p[1] - m.start[1]) < 5) return;
     if (!m.moved) web.setPointerCapture(e.pointerId);
     m.moved = true;
+    at.cameBack = false;
     set(keeping(m.w, ...p, at.z));
   });
   web.addEventListener('pointerup', () => {

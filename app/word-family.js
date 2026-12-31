@@ -408,7 +408,7 @@ export function showFamilyPop(key, { say = false, at = { z: 1, x: 0.5, y: 0.5 } 
   const made = kidsOf(key);
   const parts = partsOf(key);
   const further = furtherOf(key);
-  popEnter(() => showFamilyPop(key, { at }), { home: 'family' });
+  popEnter(() => showFamilyPop(key, { at: Object.assign(at, { cameBack: true }) }), { home: 'family' });
   for (const b of wordPop.back) if (b.home === 'family') b.home = false;
   // Its title is the word, and what the count counts (2026-12-31, the user's points: it was "Word family 5 words · 5 new",
   // over a web of eight, the word itself and the two it's made of among them).
