@@ -51,7 +51,7 @@ import {
 import { handleTypingKey, onTyInput, openTypingWord, setTypingPage } from './typing-page.js';
 import { closeConfirm, confirmDialog, holdToast, keyboardField, PHONE_LAYOUT, SCROLL_BEHAVIOR, speakerIcon, syncKeyboardUp, toast, TOUCH_SCREEN } from './ui.js';
 import { bindVocab, handleVocabKey, leaveVocabRun, resetVocab } from './vocab.js';
-import { bindDialogSwipe, bindSettingsSwipe, bindSheetSwipe, closeWordPop, hideWordPop, popBack, showWordPop, wordPop } from './word-dialog.js';
+import { bindDialogSwipe, bindPageSwipe, bindSettingsSwipe, bindSheetSwipe, closeWordPop, hideWordPop, popBack, showWordPop, wordPop } from './word-dialog.js';
 import { renderWordlist, stopReadAloud, toggleReadAloud, WORD_PAGE } from './wordlist.js';
 import { bindWritePad } from './write.js';
 
@@ -576,6 +576,7 @@ export function bindEvents() {
   els.wordModalBack.addEventListener('click', popBack);
   bindDialogSwipe();
   bindSettingsSwipe();
+  bindPageSwipe();
   bindSheetSwipe(els.deckPicker, closeDeckPicker);
   bindSheetSwipe(els.settingsModal, closeSettings);
   bindSheetSwipe(els.moveModal, closeMoveWords);

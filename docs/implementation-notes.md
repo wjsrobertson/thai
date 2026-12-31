@@ -15050,3 +15050,13 @@ The user: "searching for body gives the uncommon one first. How is dictionary or
 - **As near a match, by Most used** (frequency.json). A count is a spelling's, so only its everyday card has it whole: ฉัน "to eat (of a monk)" is 3,000 places behind "I". No count (most phrases): last, the shortest first. Known words don't come first here, as they do in Word families.
 - **No meaning is just that?** Then it's likelier Thai, and words that sound it come before a mention: "mai" gives ไม่, not Chiang Mai.
 - A letter's list is still in dictionary order.
+
+## A swipe right goes back, wherever there's a ‹ (2026-12-31)
+
+The user: "if there is a back arrow on the page I think swipe … should go back, unless it would conflict with current page somehow". The word dialog and Settings had it; now the pages do (`bindPageSwipe`, word-dialog.js): Vocabulary's Phrases, Compound words, Stories, Word families and marking words, a Dictionary letter, a Grammar section's quiz.
+
+- **From the screen's left edge (24 px), always back**, even over a row (right is Add) or marking's card (right is Yes). **From further in**, those keep their own, and so do a search box and anything that scrolls across.
+- **In a Safari tab the edge is Safari's own**, and does nothing here. The word dialog ignored the edge when installed too, where a thumb most naturally starts: it takes it now, over a zoomed word map as well.
+- It follows the finger, goes back past 80 px (its ‹ is clicked, so it lands where that does) and springs back short of it. E-ink: it doesn't move.
+- Not the ‹ › of Cards, the clock and the calendar: that's "previous", and they swipe already. A new page with a ‹ goes in `PAGE_BACKS`.
+- Test: `swipe_back`, with touches, as installed and in a tab. A real iPhone's edge isn't tried.

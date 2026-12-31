@@ -14,7 +14,7 @@ import { els, state } from './state.js';
 import { getSettings } from './store.js';
 import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
-import { appendNoteText, cardNote, lineIcon, noteText, PHONE_LAYOUT, popEl, sayWord, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
+import { appendNoteText, cardNote, EINK, lineIcon, noteText, PHONE_LAYOUT, popEl, sayWord, setModalOpen, speakerIcon, spellIcon, STILL, swallowClicks } from './ui.js';
 import { knowButton } from './vocab.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
 import { familySection, loadFamilies } from './word-family.js';
@@ -74,9 +74,10 @@ export function popBack() {
 // The word dialog (a word's, a phrase's, a story's, a Vocabulary list's) swipes on a touch screen
 // (2026-11-28, the user's pick): down to close, when it's scrolled to its top (else it scrolls); right
 // to go back, while ‹ shows. It follows the finger, then closes or goes back past DIALOG_SWIPE px, or
-// springs back short of it. Not from the screen's left edge: Safari's own back swipe starts there.
+// springs back short of it. Not from the screen's left edge in a Safari tab, whose own back swipe starts there.
 // Touch events, not pointer ones: the body scrolls (pan-y), so a pointer's drag down is cancelled.
 const DIALOG_SWIPE = 80;
+export const atEdge = (t) => t.clientX < 24; // the left edge of the screen
 export function bindDialogSwipe() {
   const panel = els.wordModal.querySelector('.modal-panel');
   let g = null;
@@ -88,7 +89,7 @@ export function bindDialogSwipe() {
     g = null;
     if (e.touches.length !== 1 || !wordPop) return;
     const t = e.touches[0];
-    if (t.clientX < 24) return;
+    if (atEdge(t) && !isInstalled()) return;
     g = { x: t.clientX, y: t.clientY, mode: null, d: 0, top: els.wordModalBody.scrollTop <= 0 };
   }, { passive: true });
   panel.addEventListener('touchmove', (e) => {
@@ -141,7 +142,7 @@ export function bindSettingsSwipe() {
     g = null;
     if (e.touches.length !== 1 || !els.settingsModal.classList.contains('in-cat')) return;
     const t = e.touches[0];
-    if (t.clientX < 24 && !isInstalled()) return;
+    if (atEdge(t) && !isInstalled()) return;
     g = { x: t.clientX, y: t.clientY, mode: null, d: 0 };
   }, { passive: true });
   panel.addEventListener('touchmove', (e) => {
@@ -173,6 +174,77 @@ export function bindSettingsSwipe() {
   };
   panel.addEventListener('touchend', end);
   panel.addEventListener('touchcancel', end);
+}
+
+// A page with a ‹ swipes right to go back too (2026-12-31, the user's request: "if there is a back arrow on the page I
+// think swipe … should go back"): what the ‹ goes back from moves with the finger. From the screen's left edge it's always
+// back, over a row or a card with a swipe of its own (app/row-swipe.js, bindYesNoSwipe); from further in, those keep theirs.
+// In a Safari tab the edge is Safari's. Each ‹, and what moves; not the ‹ › of Cards, the clock and the calendar, which is "previous".
+const PAGE_BACKS = [
+  ['#vocab-phrases-done', '#vocab-phrases'], ['#vocab-stories-done', '#vocab-stories'], ['#vocab-families-done', '#vocab-families'], ['#vocab-done', '#vocab-run'],
+  ['#dict-back', '#dict-head, #dict-table'], ['.gr-run-back', '#grammar-quiz'],
+];
+const OWN_SWIPES = '#vocab-phrase-rows, #vocab-story-rows, #vocab-card, #dict-table tbody, input, textarea, select';
+export function bindPageSwipe() {
+  const root = document.documentElement;
+  const pageBack = () => {
+    if (root.classList.contains('modal-open') || root.classList.contains('kb')) return null;
+    for (const [sel, moves] of PAGE_BACKS) {
+      const button = document.querySelector(sel);
+      if (button?.getClientRects().length) return { button, moves: [...document.querySelectorAll(moves)] };
+    }
+    return null;
+  };
+  const scrollsAcross = (el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return true;
+    return false;
+  };
+  const edgeBack = (t) => (atEdge(t) && isInstalled() ? pageBack() : null);
+  let g = null;
+  const move = (d, ease = false) => {
+    for (const el of g.moves) {
+      el.style.transition = ease && !STILL() ? 'transform .2s' : 'none';
+      el.style.transform = d ? `translateX(${d}px)` : '';
+    }
+  };
+  // Before the row or the card under it hears of it: Vocabulary's card goes by pointers, rows by touches.
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && edgeBack(e)) e.stopPropagation(); }, { capture: true });
+  document.addEventListener('touchstart', (e) => {
+    if (g?.back) { move(0); root.classList.remove('page-swiping'); } // a second finger
+    g = null;
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const edge = edgeBack(t);
+    if (edge) e.stopPropagation();
+    else if (atEdge(t) || e.target.closest(OWN_SWIPES) || scrollsAcross(e.target)) return;
+    const page = edge || pageBack();
+    if (page) g = { ...page, x: t.clientX, y: t.clientY, back: false, d: 0 };
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!g) return;
+    const dx = e.touches[0].clientX - g.x;
+    const dy = e.touches[0].clientY - g.y;
+    if (!g.back) {
+      if (Math.hypot(dx, dy) < 10) return;
+      if (dx <= Math.abs(dy)) { g = null; return; } // it scrolls
+      g.back = true;
+      root.classList.add('page-swiping');
+    }
+    if (e.cancelable) e.preventDefault();
+    g.d = Math.max(0, dx);
+    if (!EINK()) move(g.d);
+  }, { passive: false });
+  const end = (e) => {
+    if (!g?.back) { g = null; return; }
+    const go = e.type === 'touchend' && g.d >= DIALOG_SWIPE;
+    move(0, !go);
+    if (go) g.button.click();
+    root.classList.remove('page-swiping');
+    g = null;
+    swallowClicks(300); // not a tap on what was under the finger
+  };
+  document.addEventListener('touchend', end);
+  document.addEventListener('touchcancel', end);
 }
 
 // The topic picker, Settings and the list chooser close by a swipe down too (2026-12-28, the user's pick), as the word

@@ -505,6 +505,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   outline: none;
   border-color: var(--accent);
 }
+html.page-swiping .stage { overflow-x: clip; } /* a page swiped back (bindPageSwipe) goes off the side, not wider */
 /* Page behind an open modal doesn't scroll; scrolls inside the sheet don't chain to it. */
 html.modal-open,
 html.modal-open body {

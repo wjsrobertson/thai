@@ -868,6 +868,80 @@ def search(open_app):
 
 
 @test
+def swipe_back(open_app):
+    """A page with a ‹ goes back by a swipe right (bindPageSwipe): from the middle, and from the edge over a row or card, once installed."""
+    with open_app() as a:
+        a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
+        a.ev(USED)
+        a.ev("setSettings({ devFeatures: true }); loadFamilies()")
+        installed = lambda on: a.js(f"Object.defineProperty(navigator, 'standalone', {{ value: {'true' if on else 'false'}, configurable: true }})")
+
+        def drag(x, y, dx, dy=4, half=None):
+            touch = lambda kind, *p: a.ws.call('Input.dispatchTouchEvent', type=kind, touchPoints=[{'x': p[0], 'y': p[1]}] if p else [])
+            touch('touchStart', x, y)
+            for i in range(1, 9):
+                touch('touchMove', x + dx * i / 8, y + dy * i / 8)
+                time.sleep(.015)
+            got = a.js(half) if half else None
+            touch('touchEnd')
+            time.sleep(.32)  # a click is swallowed for 300 ms after
+            return got
+
+        def mid(sel):
+            a.js(f"document.querySelector({sel!r}).scrollIntoView({{ block: 'center' }})")
+            time.sleep(.2)
+            return a.js(f"(() => {{ const r = document.querySelector({sel!r}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
+        gone = lambda: a.js("[...document.querySelectorAll('[style*=translateX]')].length") == 0 and not a.js("document.documentElement.classList.contains('page-swiping')")
+        # Each page: how it's opened, whether it's up, somewhere on it with no swipe of its own, and something that has one.
+        a.ev("goTo('vocab')")
+        a.until("!!document.querySelector('#vocab-family-panel .vocab-phrase-chevron')", 'families')
+        pages = {
+            'Word families': ("goTo('vocab'); els.vocabFamilyPanel.click()", '#vocab-families', '#vocab-family-help', None),
+            'Phrases': ("goTo('vocab'); els.vocabPhrasePanel.click(); if (!document.querySelector('#vocab-phrase-rows tr[data-key]')) els.vocabPhraseExpand.click()", '#vocab-phrases', '#vocab-phrase-help', '#vocab-phrase-rows tr[data-key]'),
+            'Marking words': ("goTo('vocab'); startVocabRun(VOCAB_MOST_USED)", '#vocab-run', None, '#vocab-card'),
+            "A Grammar section's quiz": ("goTo('grammar'); goGrammarPage('learn'); (() => { const ch = grammarChapter(); startGrammarRun(ch, ch.sections.find((x) => grammarRun(ch, x).length >= 3)); })()", '.gr-run-back', '.gr-run-back', None),
+            'A Dictionary letter': ("goTo('dictionary'); state.dictLetter = 'ก'; renderDictionary()", '#dict-table', '#dict-head', '#dict-table tr[data-key]'),
+        }
+        for name, (go, up, plain, own) in pages.items():
+            for app in (True, False):
+                installed(app)
+                where = 'installed' if app else 'in a tab'
+                a.ev(go)
+                a.until(f"!!document.querySelector({up!r}).getClientRects().length", name)
+                if plain:
+                    x, y = mid(plain)
+                    for way, dx, dy in (('short', 45, 4), ('down', 20, 90), ('left', -150, 4)) if app else ():
+                        drag(x, y, dx, dy)
+                        a.ok(f'{name}: a swipe {way} stays, in place', a.shown(up) and gone())
+                        x, y = mid(plain)
+                    wide = drag(x, y, 150, half='document.documentElement.scrollWidth <= innerWidth')
+                    a.ok(f'{name}, {where}: a swipe right goes back, the page no wider on the way', not a.shown(up) and gone() and wide, wide)
+                    a.ev(go)
+                    a.until(f"!!document.querySelector({up!r}).getClientRects().length", name)
+                if own:
+                    y = mid(own)[1]
+                    was = a.js(f"document.querySelector({own!r}).textContent")
+                    drag(8, y, 200)
+                    a.ok(f'{name}, {where}: from the edge over its own swipe: ' + ('back' if app else "Safari's, so nothing"), a.shown(up) != app and gone())
+                    if not app and own != '#vocab-card':
+                        x, y = mid(own)
+                        drag(x - 60, y, 160)
+                        a.ok(f'{name}: a row swiped from the middle keeps its own', a.shown(up) and a.js("!!document.querySelector('.swipe-acts')"), a.js("document.querySelector('.swipe-acts')?.offsetWidth ?? document.querySelector('.toast')?.textContent"))
+                        a.ev("document.body.click()")
+        # The word dialog's ‹ from the edge, its map zoomed in too.
+        for app in (True, False):
+            installed(app)
+            a.ev("hideWordPop(); goTo('home')")
+            a.ev("(() => { const k = [...kids.keys()].find((x) => x.startsWith('ใจ::')); showWordPop(null, cardOf(k)); showFamilyPop(k); })()")
+            a.js("document.querySelectorAll('.wf-zoom button')[1].click()")
+            time.sleep(.6)
+            drag(8, 350, 200)
+            a.ok('a zoomed map, from the edge: ' + ('back to the word' if app else "Safari's"), a.shown('.pop-word') == app)
+        a.clean('swiping back')
+        return a
+
+
+@test
 def picker_tabs(open_app):
     """Changing a picker's tab keeps what's in its search and applies it there, in every picker (2026-12-24, the user's call)."""
     with open_app() as a:

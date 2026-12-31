@@ -2,7 +2,9 @@
 // it, we can revert"): every word is on it, the most used named and the rest dots, and a dot opens into its word as zooming in
 // makes the room. Only the distances grow; the words stay the size they're read at. word-family.js says what goes where at
 // the start, all of it in view; this moves about in it, and decides which are named.
+import { isInstalled } from './offline.js';
 import { SCROLL_BEHAVIOR, swallowClicks } from './ui.js';
+import { atEdge } from './word-dialog.js';
 
 export const DOT = 6; // half a dot, with a little air
 
@@ -141,7 +143,7 @@ export function wordMap(web, at, changed) {
   };
   web.addEventListener('touchstart', (e) => {
     if (!points.length) return;
-    if (e.touches.length === 1 && at.z === 1) { g = null; return; }
+    if (e.touches.length === 1 && (at.z === 1 || (atEdge(e.touches[0]) && isInstalled()))) { g = null; return; } // the screen's edge is always back
     if (e.touches.length === 1) e.stopPropagation(); // not the dialog's swipe
     hold(e.touches);
   }, { passive: true });
