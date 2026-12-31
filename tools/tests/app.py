@@ -231,7 +231,10 @@ def word_families(open_app):
         a.ev("goTo('vocab')")
         a.ok('Dev features off: no Word families', not a.shown('#vocab-family-panel'))
         a.ev('setSettings({ devFeatures: true }); renderVocab()')
-        a.until("!!document.querySelector('#vocab-family-panel .vocab-phrase-chevron')", 'its row')
+        a.until("document.querySelector('#vocab-family-panel').textContent.includes('None yet')", 'its row')
+        a.ok('no words known: it says so, and does not open', a.js("document.querySelector('#vocab-family-panel').disabled"))
+        a.ev(USED)
+        a.ev('renderVocab()')
         for way, out in {'‹': lambda: a.tap('#vocab-families-done'), 'Escape': lambda: a.key('Escape')}.items():
             a.tap('#vocab-family-panel')
             a.ok('its row opens the page', page() and a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 30)
@@ -245,6 +248,11 @@ def word_families(open_app):
         a.tap('#vocab-family-panel')
         a.ok('the biggest first', a.js("(() => { const n = [...document.querySelectorAll('.wf-row-count')].map((e) => +e.textContent.split('/')[1]); return n.every((x, i) => !i || x <= n[i - 1]); })()"))
         a.ok('no word twice in a row', a.js("[...document.querySelectorAll('.wf-row-some')].every((e) => { const w = e.textContent.split(' · '); return new Set(w).size === w.length; })"))
+        roots = lambda: a.js("[...document.querySelectorAll('.wf-row-th')].map((e) => e.textContent)")
+        a.ok('only the words you know', a.ev("yourFamilies().length < allFamilies().length && yourFamilies().every((k) => partKnown(cardOf(k), knownLook()))"))
+        gone = roots()[0]
+        a.ev('setKnown(cardOf(yourFamilies()[0]), false)')
+        a.ok('one said not to be known leaves it', gone not in roots(), gone)
         a.tap('#vocab-family-more')
         a.ok('Show more', a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 60)
         a.ev('openVocabMarking()')

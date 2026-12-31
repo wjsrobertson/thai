@@ -9,7 +9,7 @@ import { playButton } from './alphabet.js';
 import { reviewButton } from './lists.js';
 import { lineIcon, plural, popEl } from './ui.js';
 import { renderVocab, vocabBar } from './vocab.js';
-import { compoundParts, loadCompounds } from './vocab-lists.js';
+import { compoundParts, loadCompounds, partKnown } from './vocab-lists.js';
 import { phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
 // ---------- who's related ----------
@@ -329,24 +329,28 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
 }
 
 // ---------- Vocabulary's Word families ----------
-// Every family of four words or more, the biggest first, each with its most used words and how much of it you know; a tap
+// The families of the words you know (2026-12-31, the user's call: "only have root words that the user knows... the tree can
+// have all words though"; it was every family), of four words or more, the biggest first, each with its most used words and how much of it you know; a tap
 // opens its web (2026-12-31, the user: "it is too big a feature to hide way on thw word dialog"). In place of
 // Vocabulary's page, as the lists from your words are. Behind Dev features, as the rest.
 export const FAMILY_PAGE = 30;
 let families = null;
 const allFamilies = () => (families ||= [...kids.keys()].filter((k) => cardOf(k) && kidsOf(k).length >= FAMILY_WEB).sort((a, b) => kidsOf(b).length - kidsOf(a).length || byUse(a, b)));
 
-// Its row on the page, under Compound words'.
+const yourFamilies = (look = knownLook()) => allFamilies().filter((k) => partKnown(cardOf(k), look));
+
+// Its row on the page, under Compound words'. With none, it says what fills it and doesn't open, as theirs.
 export function renderFamilyPanel() {
   const panel = els.vocabFamilyPanel;
   panel.hidden = !getSettings().devFeatures;
   if (panel.hidden) return;
   if (!kids) loadFamilies().then(() => { if (kids && state.view === 'vocab') renderVocab(); });
+  const n = kids ? yourFamilies().length : 0;
   const text = popEl('span', 'vocab-phrase-text');
   text.append(popEl('span', 'vocab-phrase-title', 'Word families'),
-    popEl('span', 'vocab-phrase-sub', kids ? `${allFamilies().length} words that make others` : '\u00a0'));
-  panel.disabled = !kids;
-  panel.replaceChildren(text, ...(kids ? [popEl('span', 'vocab-phrase-chevron', '›')] : []));
+    popEl('span', 'vocab-phrase-sub', !kids ? '\u00a0' : n ? `${n} from words you know` : 'None yet: mark more words you know'));
+  panel.disabled = !n;
+  panel.replaceChildren(text, ...(n ? [popEl('span', 'vocab-phrase-chevron', '›')] : []));
   panel.onclick = () => {
     state.vocabFamilies = FAMILY_PAGE;
     renderVocab();
@@ -362,7 +366,7 @@ export function leaveVocabFamilies() {
 
 export function renderVocabFamilies() {
   const look = knownLook();
-  const list = allFamilies();
+  const list = yourFamilies(look);
   els.vocabFamilyRows.replaceChildren(...list.slice(0, state.vocabFamilies).map((key) => {
     const card = cardOf(key);
     const made = kidsOf(key);

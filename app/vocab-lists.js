@@ -140,7 +140,7 @@ export function loadCompounds() {
 export const isClfCard = (c) => c.english.startsWith('(classifier)');
 export const countedThings = (c) => glossParts(c.english.replace(/\([^)]*\)/g, ''))
   .map((m) => m.replace(/^(an?|to) /, '').replace(/ies$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/([^s])s$/, '$1'));
-function partKnown(c, look) {
+export function partKnown(c, look) {
   const own = look.card(c);
   if (own !== undefined || !look.split(c.thai)) return own === 1;
   const things = countedThings(c);

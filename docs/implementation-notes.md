@@ -14972,6 +14972,7 @@ Both still behind Dev features.
 - **Three words or fewer:** chips, each opening its word, as a web would look bare.
 - **A word that makes none** (4,434 of 7,217) shows the family it's from with itself lit: ใจดี, in ใจ's. Of several parts, the biggest family, but one of meaning before a little word (`LITTLE`: ความรัก shows รัก's, not ความ's).
   None when its part makes nothing else and Word by word has the parts.
-- **Vocabulary → Word families** (`renderVocabFamilies`): the 676 words that make four or more, the biggest first, 30 at a time: the word, its four most used, a bar and how many you know. A tap opens its web, a close comes back to the page; ‹ and Escape leave it.
+- **Vocabulary → Word families** (`renderVocabFamilies`): the words you know that make four or more (of 676), the biggest first, 30 at a time (the user's call, the same day; it was all
+  676: "only have root words that the user knows... the tree can have all words though"). Known as Compound words' parts are (`partKnown`). Each has the word, its four most used, a bar and how many you know. A tap opens its web, a close comes back to the page; ‹ and Escape leave it.
 - `placeWeb` draws both sizes. `onWidth` watches a row beside the web, not the web: drawing sets its height, and a watcher that sets itself off makes the browser warn.
 - Checked headless: the `word_families` test, `tools/probes/word_family.py` (which looks for words overlapping in the small webs too). Not on a real iPhone.
