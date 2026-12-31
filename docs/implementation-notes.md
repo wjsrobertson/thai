@@ -15060,3 +15060,5 @@ The user: "if there is a back arrow on the page I think swipe … should go back
 - It follows the finger, goes back past 80 px (its ‹ is clicked, so it lands where that does) and springs back short of it. E-ink: it doesn't move.
 - Not the ‹ › of Cards, the clock and the calendar: that's "previous", and they swipe already. A new page with a ‹ goes in `PAGE_BACKS`.
 - Test: `swipe_back`, with touches, as installed and in a tab. A real iPhone's edge isn't tried.
+- **With only a ✕, it closes** (the user, the same day: "IF there is a close button and it does not conflict, should right swipe close the page? e.g. word dialog"): a swipe right is one step back, and with nothing to go back to the dialog closes. The word dialog (`bindDialogSwipe`),
+  the topic picker, Settings' list and the list chooser (`bindSheetSwipe`), scrolled or not. Not One by one and Check new words (right is Add or Yes), a confirm box or Link devices.

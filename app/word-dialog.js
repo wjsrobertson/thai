@@ -73,10 +73,13 @@ export function popBack() {
 
 // The word dialog (a word's, a phrase's, a story's, a Vocabulary list's) swipes on a touch screen
 // (2026-11-28, the user's pick): down to close, when it's scrolled to its top (else it scrolls); right
-// to go back, while ‹ shows. It follows the finger, then closes or goes back past DIALOG_SWIPE px, or
+// to go back while ‹ shows, and with nothing to go back to, to close (2026-12-31, the user's request).
+// It follows the finger, then closes or goes back past DIALOG_SWIPE px, or
 // springs back short of it. Not from the screen's left edge in a Safari tab, whose own back swipe starts there.
 // Touch events, not pointer ones: the body scrolls (pan-y), so a pointer's drag down is cancelled.
 const DIALOG_SWIPE = 80;
+// A drag across it is its own: a slider, or a box being typed in (its cursor).
+const dragsAcross = (el) => !!el.closest('input[type=range]') || (el === document.activeElement && el.matches('input, textarea'));
 export const atEdge = (t) => t.clientX < 24; // the left edge of the screen
 export function bindDialogSwipe() {
   const panel = els.wordModal.querySelector('.modal-panel');
@@ -90,7 +93,7 @@ export function bindDialogSwipe() {
     if (e.touches.length !== 1 || !wordPop) return;
     const t = e.touches[0];
     if (atEdge(t) && !isInstalled()) return;
-    g = { x: t.clientX, y: t.clientY, mode: null, d: 0, top: els.wordModalBody.scrollTop <= 0 };
+    g = { x: t.clientX, y: t.clientY, mode: null, d: 0, top: els.wordModalBody.scrollTop <= 0, own: dragsAcross(e.target) };
   }, { passive: true });
   panel.addEventListener('touchmove', (e) => {
     if (!g) return;
@@ -100,7 +103,7 @@ export function bindDialogSwipe() {
     if (!g.mode) {
       if (Math.hypot(dx, dy) < 10) return;
       if (Math.abs(dy) > Math.abs(dx)) g.mode = dy > 0 && g.top ? 'down' : 'none';
-      else g.mode = dx > 0 && wordPop?.back.length ? 'back' : 'none';
+      else g.mode = dx > 0 && wordPop && !g.own ? 'back' : 'none';
       if (g.mode !== 'none') panel.classList.add('dragging');
     }
     if (g.mode === 'none') return;
@@ -108,21 +111,21 @@ export function bindDialogSwipe() {
     g.d = Math.max(0, g.mode === 'down' ? dy : dx);
     panel.style.transform = g.mode === 'down' ? `translateY(${g.d}px)` : `translateX(${g.d}px)`;
   }, { passive: false });
-  const end = () => {
+  const end = (e) => {
     if (!g) return;
     const { mode, d } = g;
     g = null;
     if (!mode || mode === 'none') return;
     swallowClicks(300); // not a tap on what was under the finger
-    const go = d >= DIALOG_SWIPE;
+    const go = e.type === 'touchend' && d >= DIALOG_SWIPE;
     if (go) panel.style.transform = ''; // closed or the one before shown, in place
     panel.classList.remove('dragging');
     if (!go) {
       panel.style.transform = ''; // eases back (.modal-panel's transition)
       return;
     }
-    if (mode === 'down') closeWordPop();
-    else popBack();
+    if (mode === 'back' && wordPop?.back.length) popBack();
+    else closeWordPop();
   };
   panel.addEventListener('touchend', end);
   panel.addEventListener('touchcancel', end);
@@ -250,7 +253,8 @@ export function bindPageSwipe() {
 // The topic picker, Settings and the list chooser close by a swipe down too (2026-12-28, the user's pick), as the word
 // dialog does: `close` is their ✕'s. From anywhere on them with nothing scrolled under the finger, so a long list scrolls to
 // its top first, and from the title or the search box at any time. Settings closes whole, from a section's page as well: ‹
-// and the swipe right are the way back to its list. With the keyboard up a drag only puts that away (dragClosesKeyboard).
+// and the swipe right are the way back to its list. By a swipe right too (2026-12-31, the user's request), scrolled or not,
+// but on a section's page of Settings, where that's back. With the keyboard up a drag only puts that away (dragClosesKeyboard).
 export function bindSheetSwipe(modal, close) {
   const panel = modal.querySelector('.modal-panel');
   panel.classList.add('sheet');
@@ -262,27 +266,29 @@ export function bindSheetSwipe(modal, close) {
   panel.addEventListener('touchstart', (e) => {
     g = null;
     if (e.touches.length !== 1 || document.documentElement.classList.contains('kb') || e.target.closest('input[type=range]')) return;
-    if (!atTop(e.target)) return;
-    g = { x: e.touches[0].clientX, y: e.touches[0].clientY, down: false, d: 0 };
+    const t = e.touches[0];
+    const across = !modal.classList.contains('in-cat') && !dragsAcross(e.target) && (!atEdge(t) || isInstalled());
+    g = { x: t.clientX, y: t.clientY, mode: null, d: 0, top: atTop(e.target), across };
   }, { passive: true });
   panel.addEventListener('touchmove', (e) => {
     if (!g) return;
     const dx = e.touches[0].clientX - g.x;
     const dy = e.touches[0].clientY - g.y;
-    if (!g.down) {
+    if (!g.mode) {
       if (Math.hypot(dx, dy) < 10) return;
-      if (dy <= Math.abs(dx)) { g = null; return; } // up scrolls; across is another's (bindSettingsSwipe)
-      g.down = true;
+      if (g.top && dy > Math.abs(dx)) g.mode = 'down';
+      else if (g.across && dx > Math.abs(dy)) g.mode = 'right';
+      else { g = null; return; } // it scrolls, or it's bindSettingsSwipe's
       panel.classList.add('dragging');
     }
     e.preventDefault();
-    g.d = Math.max(0, dy);
-    panel.style.transform = `translateY(${g.d}px)`;
+    g.d = Math.max(0, g.mode === 'down' ? dy : dx);
+    panel.style.transform = g.mode === 'down' ? `translateY(${g.d}px)` : `translateX(${g.d}px)`;
   }, { passive: false });
   const end = (e) => {
     const was = g;
     g = null;
-    if (!was?.down) return;
+    if (!was?.mode) return;
     swallowClicks(300); // not a tap on what was under the finger
     panel.classList.remove('dragging');
     panel.style.transform = ''; // eases back, or in place for the next time it opens

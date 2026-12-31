@@ -867,6 +867,24 @@ def search(open_app):
         return a
 
 
+def swiping(a):
+    """For the swipe tests: say whether the app's installed, drag a finger, and whether everything's back in place."""
+    installed = lambda on: a.js(f"Object.defineProperty(navigator, 'standalone', {{ value: {'true' if on else 'false'}, configurable: true }})")
+
+    def drag(x, y, dx, dy=4, half=None):
+        touch = lambda kind, *p: a.ws.call('Input.dispatchTouchEvent', type=kind, touchPoints=[{'x': p[0], 'y': p[1]}] if p else [])
+        touch('touchStart', x, y)
+        for i in range(1, 9):
+            touch('touchMove', x + dx * i / 8, y + dy * i / 8)
+            time.sleep(.015)
+        got = a.js(half) if half else None
+        touch('touchEnd')
+        time.sleep(.32)  # a click is swallowed for 300 ms after
+        return got
+    gone = lambda: a.js("[...document.querySelectorAll('[style*=translateX]')].length") == 0 and not a.js("document.documentElement.classList.contains('page-swiping')")
+    return installed, drag, gone
+
+
 @test
 def swipe_back(open_app):
     """A page with a ‹ goes back by a swipe right (bindPageSwipe): from the middle, and from the edge over a row or card, once installed."""
@@ -874,24 +892,12 @@ def swipe_back(open_app):
         a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
         a.ev(USED)
         a.ev("setSettings({ devFeatures: true }); loadFamilies()")
-        installed = lambda on: a.js(f"Object.defineProperty(navigator, 'standalone', {{ value: {'true' if on else 'false'}, configurable: true }})")
-
-        def drag(x, y, dx, dy=4, half=None):
-            touch = lambda kind, *p: a.ws.call('Input.dispatchTouchEvent', type=kind, touchPoints=[{'x': p[0], 'y': p[1]}] if p else [])
-            touch('touchStart', x, y)
-            for i in range(1, 9):
-                touch('touchMove', x + dx * i / 8, y + dy * i / 8)
-                time.sleep(.015)
-            got = a.js(half) if half else None
-            touch('touchEnd')
-            time.sleep(.32)  # a click is swallowed for 300 ms after
-            return got
+        installed, drag, gone = swiping(a)
 
         def mid(sel):
             a.js(f"document.querySelector({sel!r}).scrollIntoView({{ block: 'center' }})")
             time.sleep(.2)
             return a.js(f"(() => {{ const r = document.querySelector({sel!r}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
-        gone = lambda: a.js("[...document.querySelectorAll('[style*=translateX]')].length") == 0 and not a.js("document.documentElement.classList.contains('page-swiping')")
         # Each page: how it's opened, whether it's up, somewhere on it with no swipe of its own, and something that has one.
         a.ev("goTo('vocab')")
         a.until("!!document.querySelector('#vocab-family-panel .vocab-phrase-chevron')", 'families')
@@ -938,6 +944,52 @@ def swipe_back(open_app):
             drag(8, 350, 200)
             a.ok('a zoomed map, from the edge: ' + ('back to the word' if app else "Safari's"), a.shown('.pop-word') == app)
         a.clean('swiping back')
+        return a
+
+
+@test
+def swipe_close(open_app):
+    """A dialog with only a ✕ closes by a swipe right; one with a ‹ goes back a step first."""
+    with open_app() as a:
+        a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
+        a.ev("setSettings({ devFeatures: true }); loadFamilies()")
+        installed, drag, gone = swiping(a)
+        # A dialog with nothing to go back to closes by it; with a ‹, one step at a time; the ones answered by a swipe don't.
+        installed(True)
+        word = "showWordPop(null, state.cardIndex.get([...kids.keys()].find((x) => x.startsWith('ใจ::'))).card)"
+        closing = {
+            'a word': (f"hideWordPop(); goTo('home'); {word}", '#word-modal'),
+            'the topic picker': ("setView('wordlist', { section: 'words' }); openDeckPicker()", '#deck-picker'),
+            'Settings': ('openSettings()', '#settings-modal'),
+            'the list chooser': ("createList('One'); createList('Two'); openMoveWords([...kids.keys()].slice(0, 1), 'x', null)", '#move-modal'),
+        }
+        for name, (go, up) in closing.items():
+            for x in (195, 8):
+                a.ev(go)
+                a.until(f"!!document.querySelector({up!r}).getClientRects().length", name)
+                time.sleep(.25)
+                y = a.js(f"(() => {{ const r = document.querySelector('{up} .modal-panel').getBoundingClientRect(); return r.top + r.height / 2; }})()")
+                drag(max(x, a.js(f"document.querySelector('{up} .modal-panel').getBoundingClientRect().left") + 5), y, 40)
+                a.ok(f'{name}: a short swipe right stays, in place', a.shown(up) and gone())
+                drag(max(x, a.js(f"document.querySelector('{up} .modal-panel').getBoundingClientRect().left") + 5), y, 160)
+                a.ok(f"{name}: a swipe right closes it, from {'the edge' if x == 8 else 'the middle'}, the page unlocked", not a.shown(up) and gone() and not a.js("document.documentElement.classList.contains('modal-open')"))
+        a.ev(f"goTo('home'); {word}; showFamilyPop([...kids.keys()].find((x) => x.startsWith('ใจ::')))")
+        drag(195, 90, 160)
+        a.ok('a word and its web: the first swipe is back', a.shown('#word-modal') and a.shown('.pop-word'))
+        drag(195, 90, 160)
+        a.ok('the second closes it', not a.shown('#word-modal'))
+        a.ev("showStoryPop(null, state.decks.find((d) => d.passage))")
+        a.ev(word)
+        drag(195, 300, 160)
+        a.ok('a word over a story: back to the story', a.shown('#word-modal') and not a.shown('.pop-word'))
+        a.ev('hideWordPop()')
+        a.ev("openSettings()")
+        a.js("document.querySelector('#settings-section .settings-cat > summary').click()")
+        time.sleep(.3)
+        drag(195, 300, 160)
+        a.ok("Settings, a section: back to its list, not closed", a.shown('#settings-modal') and not a.js("document.querySelector('#settings-modal').classList.contains('in-cat')"))
+        a.ev('closeSettings()')
+        a.clean('swiping dialogs closed')
         return a
 
 

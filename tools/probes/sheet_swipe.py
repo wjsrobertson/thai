@@ -40,7 +40,7 @@ exec(head + r'''
         top = ev("document.getElementById('deck-picker-tree').scrollTop")
         if top > 0: drag(MID, 0, 150); ok('scrolled: the list scrolls, it stays', shut('deck-picker'), False)
         else: print('     (the picker has nothing to scroll)')
-        js(ws, "document.getElementById('deck-picker-tree').scrollTop = 0"); drag(MID, 150, 20); ok('across: nothing', shut('deck-picker'), False)
+        js(ws, "document.getElementById('deck-picker-tree').scrollTop = 0"); drag(MID, 150, 20); ok('right: closed', shut('deck-picker')); ok('opens once more', opened())
         drag(at('#deck-picker-title'), 0, 170); ok('from its title: closed', shut('deck-picker'))
         mod("(await import('./app/settings.js')).openSettings()"); ok('Settings open', shut('settings-modal'), False)
         js(ws, "document.getElementById('settings-section').scrollTop = 150"); can = ev("document.getElementById('settings-section').scrollTop") > 0
