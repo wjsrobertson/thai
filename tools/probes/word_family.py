@@ -23,6 +23,10 @@ with browser.App(url, size=size, theme=theme, store={'settings': {'devFeatures':
         a.js("document.querySelector('.pop-family').scrollIntoView({ block: 'center' })"); shot(n)
     a.ev("hideWordPop()"); t = time.time(); print('   small webs, clashes:', a.ev(app.small_clashes(int(step))), f'{time.time() - t:.1f} s')
     a.ev("hideWordPop(); goTo('vocab')"); a.js("document.querySelector('#vocab-family-panel').scrollIntoView({ block: 'center' })"); shot('vocab')
-    a.ev("state.vocabFamilies = 30; renderVocab(); window.scrollTo(0, 0)"); shot('families')
+    a.js("document.querySelector('#vocab-family-panel').click()"); shot('families')
+    a.js("document.querySelector('#vocab-family-more').click(); document.querySelectorAll('.wf-page-head')[1].scrollIntoView({ block: 'center' })"); shot('families-all')
+    for n, q in (('search-word', 'interested'), ('search-root', 'nam')):
+        a.ev(f"els.vocabFamilySearch.value = '{q}'; renderVocabFamilies(); window.scrollTo(0, 0)"); shot(n)
+    print('   ms, picks and a search:', a.ev("(() => { const t = performance.now(); els.vocabFamilySearch.value = ''; renderVocabFamilies(); const u = performance.now(); els.vocabFamilySearch.value = 'nam'; renderVocabFamilies(); return [u - t, performance.now() - u].map(Math.round).join(', '); })()"))
     print('   sideways:', a.js('document.documentElement.scrollWidth - innerWidth'))
     print('   opening ใจ, ms:', a.ev(f"(() => {{ const t = performance.now(); showFamilyPop({key('ใจ')!r}); return Math.round(performance.now() - t); }})()"), 'errors', a.js('JSON.stringify(__errs)'))

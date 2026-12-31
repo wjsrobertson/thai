@@ -2,11 +2,12 @@
 // Settings → Update → Dev features): a page of the word dialog, reached from a word's dialog and Vocabulary's Word families. The word in the middle, what it makes (or is made of)
 // round it, a tap moving one to the middle; under it the whole family as a list, so nothing is only in the web.
 import { cardKey, cardSay } from './data.js';
-import { knownLook, loadVocabFreq, vocabFreq } from './known.js';
+import { knownLook, loadVocabFreq, vocabFreq, vocabWordCard } from './known.js';
 import { els, state } from './state.js';
 import { getSettings } from './store.js';
 import { playButton } from './alphabet.js';
 import { reviewButton } from './lists.js';
+import { wordSearch } from './search.js';
 import { lineIcon, plural, popEl } from './ui.js';
 import { renderVocab, vocabBar } from './vocab.js';
 import { compoundParts, loadCompounds, partKnown } from './vocab-lists.js';
@@ -171,7 +172,7 @@ function webPlaces(key, page) {
 }
 
 // A meaning in short, for a word in the web; the list and its dialog have the whole.
-const brief = (en) => en.replace(/\s*\([^)]*\)/g, '').split(/\s*[;/,]\s/)[0].trim() || en;
+const brief = (en) => en.replace(/\s*\([^)]*\)/g, '').split(/\s*[;/,](?:\s|$)/)[0].trim() || en;
 
 // None off the edge or over another: each pushed clear, up or down, whichever is nearer. The middle stays. False if they
 // don't fit at this height.
@@ -330,7 +331,7 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
 
 // ---------- Vocabulary's Word families ----------
 // The families of the words you know (2026-12-31, the user's call: "only have root words that the user knows... the tree can
-// have all words though"; it was every family), of four words or more, the biggest first, each with its most used words and how much of it you know; a tap
+// have all words though"; it was every family), of four words or more, each with some of its words and how much of it you know; a tap
 // opens its web (2026-12-31, the user: "it is too big a feature to hide way on thw word dialog"). In place of
 // Vocabulary's page, as the lists from your words are. Behind Dev features, as the rest.
 export const FAMILY_PAGE = 30;
@@ -353,6 +354,8 @@ export function renderFamilyPanel() {
   panel.replaceChildren(text, ...(n ? [popEl('span', 'vocab-phrase-chevron', '›')] : []));
   panel.onclick = () => {
     state.vocabFamilies = FAMILY_PAGE;
+    state.vocabFamilyAll = false;
+    els.vocabFamilySearch.value = '';
     renderVocab();
     window.scrollTo(0, 0);
   };
@@ -364,28 +367,105 @@ export function leaveVocabFamilies() {
   window.scrollTo(0, 0);
 }
 
+// Good to explore now (2026-12-31, the user's pick of the ideas, for a list too long to browse): the families with the
+// most to give, by how much their words you don't know are used, added up (the user's call: "it should weight them by most
+// commonly used as well"). Each by the square root of its count, so one word said all the time (พวกเรา, ทั้งหมด) doesn't put a
+// family of two new words over one of twenty. A family drops down as its words are learnt. Not a little word's (LITTLE).
+const FAMILY_PICKS = 10;
+let uses = null; // Thai -> how often it's said, in the subtitles
+// A count is a spelling's, so it's only the everyday meaning's: not a rarer card spelt the same.
+const useOf = (k) => { const { thai } = cardOf(k); return vocabWordCard(thai)?.card === cardOf(k) ? uses.get(thai) || 0 : 0; };
+function familyPicks(list, look) {
+  uses ||= new Map((vocabFreq?.words || []).map((w, i) => [w, vocabFreq.counts[i]]));
+  return list.filter((k) => !LITTLE.has(cardOf(k).thai)).map((key) => {
+    const fresh = oneEach(kidsOf(key).filter((k) => look.card(cardOf(k)) !== 1 && useOf(k)));
+    return { key, fresh, worth: fresh.reduce((n, k) => n + Math.sqrt(useOf(k)), 0) };
+  }).filter((x) => x.worth).sort((a, b) => b.worth - a.worth).slice(0, FAMILY_PICKS);
+}
+
+// The Dictionary's search, over every family: by its root, or by any word in it, which its row then names (สนใจ, or
+// "interested", finds ใจ). One whose root you don't know is there too, marked new: looked for, it would seem missing.
+const FAMILY_HITS = 40;
+function familySearch(q) {
+  const thai = /[฀-๿]/.test(q);
+  const { hits } = wordSearch(q, { limit: 400, keep: (w) => !!cardOf(w.key) && (kidsOf(w.key).length > 0 || partsOf(w.key).length > 0) });
+  hits.sort((a, b) => a.score - b.score || kidsOf(b.key).length - kidsOf(a.key).length); // as near, the bigger family: น้ำ, then นำ
+  const found = new Map(); // family -> the word that found it, or null for its root
+  const go = (loose) => {
+    for (const h of hits) {
+      if (kidsOf(h.key).length && !found.has(h.key)) found.set(h.key, null);
+      if (!loose && h.score >= (thai ? 2 : 2.2)) continue; // ใจ would list ดี for ใจดี, and all its others' families
+      for (const p of partsOf(h.key)) if (!found.has(p)) found.set(p, h.key);
+    }
+  };
+  go(false);
+  if (!found.size) go(true);
+  return [...found].map(([key, via]) => ({ key, via }));
+}
+
+// A family's row: the word, how many of its words you know, and some of them: `fresh` new ones, or its most used.
+function familyRow({ key, fresh = null, via = null }, look) {
+  const card = cardOf(key);
+  const made = kidsOf(key);
+  const n = tally(made, look);
+  const row = popEl('div', 'vocab-row');
+  const b = popEl('button', 'vocab-row-main');
+  b.type = 'button';
+  const isNew = !partKnown(card, look);
+  b.setAttribute('aria-label', `${card.thai}, ${card.english}${isNew ? ', new' : ''}: ${n.yes} of ${plural(n.total, 'word')} known. ${via ? `Has ${cardOf(via).thai}, ${brief(cardOf(via).english)}. ` : ''}Open its family`);
+  const top = popEl('span', 'vocab-row-top');
+  const th = popEl('span', 'wf-row-th', card.thai);
+  th.lang = 'th';
+  top.append(th, popEl('span', 'wf-row-en', brief(card.english)), ...(isNew ? [popEl('span', 'wf-row-new', 'new')] : []), popEl('span', 'wf-row-count', `${n.yes} / ${n.total}`));
+  const some = popEl('span', `wf-row-some${fresh ? ' fresh' : ''}`);
+  if (via) {
+    const w = popEl('span', '', cardOf(via).thai);
+    w.lang = 'th';
+    some.append(w, popEl('span', 'wf-row-via', ` ${brief(cardOf(via).english)}`));
+  } else {
+    some.lang = 'th';
+    some.textContent = (fresh || oneEach(made)).slice(0, 4).map((k) => cardOf(k).thai).join(' · ');
+  }
+  b.append(top, some, vocabBar(n));
+  b.addEventListener('click', () => showFamilyPop(key));
+  row.append(b);
+  return row;
+}
+
+// The page: a search box; Good to explore now; then every family of a word you know, the biggest first, once asked for
+// ("Show all 390"). A search shows its matches in their place.
 export function renderVocabFamilies() {
   const look = knownLook();
+  const q = els.vocabFamilySearch.value.trim();
+  const more = els.vocabFamilyMore;
+  const put = (heading, rows) => [...(heading ? [popEl('h3', 'wf-page-head', heading)] : []), ...rows.map((x) => familyRow(x, look))];
+  if (q) {
+    const found = familySearch(q);
+    els.vocabFamilyHelp.hidden = true;
+    els.vocabFamilyRows.replaceChildren(...put(!found.length ? 'No families found' : found.length > FAMILY_HITS ? `The first ${FAMILY_HITS} of ${found.length} families` : found.length === 1 ? '1 family' : `${found.length} families`, found.slice(0, FAMILY_HITS)));
+    more.hidden = true;
+    return;
+  }
   const list = yourFamilies(look);
-  els.vocabFamilyRows.replaceChildren(...list.slice(0, state.vocabFamilies).map((key) => {
-    const card = cardOf(key);
-    const made = kidsOf(key);
-    const n = tally(made, look);
-    const row = popEl('div', 'vocab-row');
-    const b = popEl('button', 'vocab-row-main');
-    b.type = 'button';
-    b.setAttribute('aria-label', `${card.thai}, ${card.english}: ${n.yes} of ${plural(n.total, 'word')} known. Open its family`);
-    const top = popEl('span', 'vocab-row-top');
-    const th = popEl('span', 'wf-row-th', card.thai);
-    th.lang = 'th';
-    top.append(th, popEl('span', 'wf-row-en', brief(card.english)), popEl('span', 'wf-row-count', `${n.yes} / ${n.total}`));
-    const some = popEl('span', 'wf-row-some', oneEach(made).slice(0, 4).map((k) => cardOf(k).thai).join(' · '));
-    some.lang = 'th';
-    b.append(top, some, vocabBar(n));
-    b.addEventListener('click', () => showFamilyPop(key));
-    row.append(b);
-    return row;
-  }));
-  els.vocabFamilyMore.hidden = state.vocabFamilies >= list.length;
-  els.vocabFamilyMore.textContent = `Show ${Math.min(FAMILY_PAGE, list.length - state.vocabFamilies)} more`;
+  const picks = familyPicks(list, look);
+  const all = state.vocabFamilyAll || !picks.length;
+  els.vocabFamilyHelp.hidden = false;
+  els.vocabFamilyRows.replaceChildren(...put(picks.length ? 'Good to explore now' : '', picks),
+    ...(all ? put(`All ${list.length}, the biggest first`, list.slice(0, state.vocabFamilies).map((key) => ({ key }))) : []));
+  more.hidden = all && state.vocabFamilies >= list.length;
+  more.textContent = all ? `Show ${Math.min(FAMILY_PAGE, list.length - state.vocabFamilies)} more` : `Show all ${list.length}`;
+}
+
+export function bindVocabFamilies() {
+  els.vocabFamiliesDone.addEventListener('click', leaveVocabFamilies);
+  els.vocabFamilyMore.addEventListener('click', () => {
+    if (state.vocabFamilyAll) state.vocabFamilies += FAMILY_PAGE;
+    state.vocabFamilyAll = true;
+    renderVocabFamilies();
+  });
+  let typing = null;
+  els.vocabFamilySearch.addEventListener('input', () => { // as the Dictionary's
+    clearTimeout(typing);
+    typing = setTimeout(renderVocabFamilies, 150);
+  });
 }

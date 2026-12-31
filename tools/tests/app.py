@@ -3,6 +3,7 @@ the app (`open_app(size=…, theme=…, store=…)`), and runs beside the others
 like: pages open, answers are saved, dialogs close to where they were opened from. Where things sit is tools/check_layout.py's
 and the probes' (tools/probes). A bug worth keeping out gets a check here, in the function it belongs to."""
 import re
+import time
 
 TESTS = {}
 
@@ -237,24 +238,49 @@ def word_families(open_app):
         a.ev('renderVocab()')
         for way, out in {'‹': lambda: a.tap('#vocab-families-done'), 'Escape': lambda: a.key('Escape')}.items():
             a.tap('#vocab-family-panel')
-            a.ok('its row opens the page', page() and a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 30)
+            a.ok('its row opens the page', page() and a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 10)
             for shut, close in WAYS.items():
-                a.tap('#vocab-family-rows .vocab-row:nth-child(3) .vocab-row-main')
+                a.tap('#vocab-family-rows .vocab-row:nth-child(4) .vocab-row-main')
                 a.ok('a family opens its web, with no ‹', up() and a.shown('.wf-word.middle') and not a.shown('#word-modal-back'))
                 close(a)
                 a.ok(f'the web: {shut} goes back to the page', not up() and page())
             out()
             a.ok(f'the page: {way} goes back to Vocabulary', a.shown('#vocab-home') and not a.shown('#vocab-families'))
         a.tap('#vocab-family-panel')
-        a.ok('the biggest first', a.js("(() => { const n = [...document.querySelectorAll('.wf-row-count')].map((e) => +e.textContent.split('/')[1]); return n.every((x, i) => !i || x <= n[i - 1]); })()"))
-        a.ok('no word twice in a row', a.js("[...document.querySelectorAll('.wf-row-some')].every((e) => { const w = e.textContent.split(' · '); return new Set(w).size === w.length; })"))
         roots = lambda: a.js("[...document.querySelectorAll('.wf-row-th')].map((e) => e.textContent)")
+        a.ok('picks: worth the most first, none a little word, only new words named', a.ev("""(() => { const look = knownLook(); const p = familyPicks(yourFamilies(look), look);
+          return p.length === 10 && p.every((x, i) => (!i || x.worth <= p[i - 1].worth) && !LITTLE.has(cardOf(x.key).thai) && x.fresh.every((k) => look.card(cardOf(k)) !== 1)); })()"""))
         a.ok('only the words you know', a.ev("yourFamilies().length < allFamilies().length && yourFamilies().every((k) => partKnown(cardOf(k), knownLook()))"))
         gone = roots()[0]
-        a.ev('setKnown(cardOf(yourFamilies()[0]), false)')
+        a.ev('setKnown(cardOf(familyPicks(yourFamilies(), knownLook())[0].key), false)')
         a.ok('one said not to be known leaves it', gone not in roots(), gone)
         a.tap('#vocab-family-more')
-        a.ok('Show more', a.js("document.querySelectorAll('#vocab-family-rows .vocab-row').length") == 60)
+        a.ok('Show all: the picks, then the first 30 of all', len(roots()) == 40, len(roots()))
+        a.ok('all, the biggest first', a.js("(() => { const n = [...document.querySelectorAll('.wf-row-count')].slice(10).map((e) => +e.textContent.split('/')[1]); return n.every((x, i) => !i || x <= n[i - 1]); })()"))
+        a.ok('no word twice in a row', a.js("[...document.querySelectorAll('.wf-row-some')].every((e) => { const w = e.textContent.split(' · '); return new Set(w).size === w.length; })"))
+        a.tap('#vocab-family-more')
+        a.ok('Show more', len(roots()) == 70, len(roots()))
+
+        def look_for(q):
+            a.js(f"(() => {{ const e = document.querySelector('#vocab-family-search'); e.value = {q!r}; e.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()")
+            time.sleep(.3)
+            return roots()
+        for q, want in {'ใจ': 'ใจ', 'heart': 'ใจ', 'jai': 'ใจ', 'สนใจ': 'ใจ', 'interested': 'ใจ', 'ไจ': 'ใจ', 'nam': 'น้ำ', 'rot fai': 'รถ', 'krueang': 'เครื่อง'}.items():
+            got = look_for(q)
+            a.ok(f'search {q}: finds {want}', want in got[:4], got[:8])
+        a.ok('as near a match, the bigger family first (nam: น้ำ)', look_for('nam')[0] == 'น้ำ', roots()[:3])
+        a.ok('its word is named', look_for('interested') and 'สนใจ' in a.text('.wf-row-some'))
+        root = a.ev("cardOf(allFamilies().find((k) => !partKnown(cardOf(k), knownLook()) && !yourFamilies().some((y) => cardOf(y).thai === cardOf(k).thai))).thai")
+        a.ok('a root you do not know is found, marked new', root in look_for(root) and a.shown('.wf-row-new'), root)
+        look_for('interested')
+        a.tap('#vocab-family-rows .vocab-row-main')
+        a.key('Escape')
+        a.ok('a web from a search closes back to it', page() and len(roots()) < 10 and a.ev('els.vocabFamilySearch.value') == 'interested')
+        a.ok('nothing found says so', look_for('zzzzzz') == [] and 'No families' in a.text('#vocab-family-rows'))
+        a.ok('cleared: the list again', len(look_for('')) == 70)
+        a.tap('#vocab-families-done')
+        a.tap('#vocab-family-panel')
+        a.ok('opened again: just the picks, no search', len(roots()) == 10)
         a.ev('openVocabMarking()')
         a.ok('marking words from Home leaves it', a.shown('#vocab-home'))
         show = lambda w: a.ev(f'hideWordPop(); showWordPop(null, state.cardIndex.get({key(w)!r}).card)')

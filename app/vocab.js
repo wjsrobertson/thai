@@ -23,7 +23,7 @@ import {
   closeVocabCheck, leaveVocabStories, openVocabCheck, renderStoryPanel, renderVocabStories, VOCAB_STORY_PAGE, VOCAB_STORY_WORDS,
 } from './vocab-stories.js';
 import { hideWordPop, popEnter, popFrom, setVocabPopId, showWordModal, showWordPop, vocabPopId, wordPop } from './word-dialog.js';
-import { FAMILY_PAGE, leaveVocabFamilies, renderFamilyPanel, renderVocabFamilies } from './word-family.js';
+import { bindVocabFamilies, leaveVocabFamilies, renderFamilyPanel, renderVocabFamilies } from './word-family.js';
 
 export function renderVocab() {
   const run = state.vocabRun;
@@ -763,11 +763,7 @@ export function bindVocab() {
     state.vocabPhraseShown += VOCAB_PHRASE_PAGE;
     renderVocabPhrases();
   });
-  els.vocabFamiliesDone.addEventListener('click', leaveVocabFamilies);
-  els.vocabFamilyMore.addEventListener('click', () => {
-    state.vocabFamilies += FAMILY_PAGE;
-    renderVocabFamilies();
-  });
+  bindVocabFamilies();
   els.vocabStoriesDone.addEventListener('click', leaveVocabStories);
   els.vocabStoryKinds.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.storyKind === state.vocabStories) return;

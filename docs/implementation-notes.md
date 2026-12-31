@@ -14976,3 +14976,14 @@ Both still behind Dev features.
   676: "only have root words that the user knows... the tree can have all words though"). Known as Compound words' parts are (`partKnown`). Each has the word, its four most used, a bar and how many you know. A tap opens its web, a close comes back to the page; ‹ and Escape leave it.
 - `placeWeb` draws both sizes. `onWidth` watches a row beside the web, not the web: drawing sets its height, and a watcher that sets itself off makes the browser warn.
 - Checked headless: the `word_families` test, `tools/probes/word_family.py` (which looks for words overlapping in the small webs too). Not on a real iPhone.
+
+### Finding a family: search, and Good to explore now (2026-12-31)
+
+The user: the page "relies on browsing through all the words you know. with hundred or thousands, this becomes impossible", then of the suggestions, a search and picks: "OK go ahead". (243 families for the 500 commonest words, 390 for 1,000, 676 at most.)
+
+- **Search** (`familySearch`): the Dictionary's own (`wordSearch`), so Thai, English, transliteration and near misses. By a root or by any word in a family, which its row then names: สนใจ or "interested" finds ใจ. A word's
+  families only for a close match, or ใจ would list ดี for ใจดี. Roots you don't know are found too, marked "new": looked for, they'd seem missing. As near a match, the bigger family first.
+- **Good to explore now** (`familyPicks`): ten families by the words in them you don't know, each worth the square root of how often it's said (the user: "weight them by most commonly used as well"). Plain counts put หมด second for ทั้งหมด alone.
+  Its rows name the new words, in the accent. No little words (`LITTLE`). A count is a spelling's, so only its everyday meaning gets it.
+- **Show all** puts every family of a word you know under the picks, the biggest first, 30 at a time.
+- Grouping by topic was looked at and left: over half are Grammar, Spoken Thai, Basics or Core Words.

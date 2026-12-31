@@ -364,6 +364,8 @@ export const els = {
   vocabFamilyPanel: document.getElementById('vocab-family-panel'), // Word families (word-family.js, 2026-12-31): its row, then its page
   vocabFamilies: document.getElementById('vocab-families'),
   vocabFamiliesDone: document.getElementById('vocab-families-done'),
+  vocabFamilySearch: document.getElementById('vocab-family-search'),
+  vocabFamilyHelp: document.getElementById('vocab-family-help'),
   vocabFamilyRows: document.getElementById('vocab-family-rows'),
   vocabFamilyMore: document.getElementById('vocab-family-more'),
   vocabStoriesDone: document.getElementById('vocab-stories-done'),
@@ -579,7 +581,8 @@ export const state = {
   grammarQuiz: null,        // Grammar's Quiz, the kind and chapter last on (nextGrammarQuestion)
   toneQuiz: null,           // Tones' Read or Listen, the one last on (nextToneQuestion)
   vocabStories: null,       // Stories from your words while its list shows: 'ready' | 'almost' (renderVocabStories)
-  vocabFamilies: 0,         // Word families while its page shows: how many of them (FAMILY_PAGE more with each Show more)
+  vocabFamilies: 0,         // Word families while its page shows: how many of the full list (FAMILY_PAGE more with each Show more)
+  vocabFamilyAll: false,    // and whether that list shows, under Good to explore now
   vocabStoryShown: 20,      // how many of it show (VOCAB_STORY_PAGE more with each Show more)
   vocabStoryShowDone: false, // the stories already sorted shown too (store.storyChoices)
 };

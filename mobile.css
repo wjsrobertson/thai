@@ -10,6 +10,7 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 /* iOS Safari zooms the page into any focused input smaller than 16px. */
 #deck-picker-search,
 #dict-search,
+#vocab-family-search,
 #wordlist-search,
 #settings-search,
 .setting-row select,

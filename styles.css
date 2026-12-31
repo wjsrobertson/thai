@@ -3552,6 +3552,10 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-row-th { flex: none; font-size: calc(21px * var(--fs, 1)); font-weight: 600; line-height: 1.45; }
 .wf-row-en { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }
 .wf-row-count { flex: none; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.wf-page-head { margin: 6px 0 0; color: var(--muted); font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
+.wf-row-new { flex: none; color: var(--accent); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+.wf-row-some.fresh { color: var(--accent); } /* words you don't know, as in the web */
+.wf-row-via { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .wf-row-some { overflow: hidden; font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
 .wf-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 10px 0 2px; }
 .wf-next { flex: 1; min-height: 44px; }
