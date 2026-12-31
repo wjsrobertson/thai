@@ -47,6 +47,34 @@ LEARN_PHRASES = ROOT / 'data' / 'learn-phrases.json'
 FIELDS = {'th': 'thai', 'en': 'english'}
 
 
+# Chinese in an origin's line (2026-12-31, the user's request), under manifest sections `zh` (Mandarin) and `yue`
+# (Cantonese): only what a voice can say truly, so what the line calls just "Chinese", Mandarin or Cantonese. Teochew,
+# Hokkien, Old Chinese and the rest have no voice, and Mandarin in their place would hide the likeness (櫥 is du in Teochew,
+# chú in Mandarin). Keep in step with app/word-dialog.js's originChinese().
+HAN_RUN = re.compile('[\u3400-\u9fff\U00020000-\U0003ffff]+')
+CHINESE_LABEL = re.compile('Old Chinese|Middle Chinese|Teochew|Hokkien|Cantonese|Taishanese|Hakka|Hainanese|Mandarin|Chinese|Japanese')
+CHINESE = {'Chinese': 'zh', 'Mandarin': 'zh', 'Cantonese': 'yue'}
+# Not said: 衰 (ซวย's own line says it's Hokkien or Teochew), and 正 "awesome", zeng, which alone is read zing.
+NOT_SAID = {('zh', '衰'), ('yue', '正')}
+# A character with two readings, or a rare one, is read as another that has only the reading meant: 了 as liǎo "finished",
+# not le. tools/chinese_check.py measures each
+# clip's tone against its reading's (瞭 for 了 came out liào).
+SAID_AS = {'了': '蓼', '地': '第', '干': '甘', '斗': '抖', '燕': '雁', '幾': '己', '答': '達', '剝': '波', '稱': '撐', '熟': '贖', '色': '瑟',
+           '片': '騙', '膾': '快', '牿': '故', '鯁': '耿', '鷂': '耀', '漬': '自', '脛': '敬', '枷': '家', '鉗': '前', '掘': '決', '餌': '耳',
+           '狹': '霞', '韆鞦': '千秋', '憑': '平', '橫': '恆', '騎': '奇', '烘': '轟', '凳': '鄧', '膿': '農', '指': '紙', '甫': '府', '塗': '圖'}
+
+
+def origin_chinese(line):
+    """The Chinese in an origin's line that's recorded: (manifest section, word)s."""
+    out = []
+    for m in HAN_RUN.finditer(line):
+        labels = CHINESE_LABEL.findall(line[:m.start()])
+        lang = CHINESE.get(labels[-1]) if labels else None
+        if lang and (lang, m[0]) not in NOT_SAID:
+            out.append((lang, m[0]))
+    return out
+
+
 THAI_DIGITS = str.maketrans('๐๑๒๓๔๕๖๗๘๙', '0123456789')
 
 # สระ meaning vowel (sà-rà), for spoken_text: not อิสระ, and not the pool or hair-washing (sà).
@@ -188,7 +216,7 @@ async def synth(text, voice, rate, dest, attempts):
 
 def write_manifest(entries, voices, rate):
     manifest = {}
-    for lang in [*FIELDS, 'sp']:
+    for lang in [*FIELDS, 'sp', 'zh', 'yue']:
         files = {key: name for (l, key), name in entries.items()
                  if l == lang and (AUDIO_DIR / name).exists()}
         # 'voice' is the language's main voice; see voice_for() for exceptions. sp is Thai.
@@ -208,7 +236,7 @@ async def main():
     ap.add_argument('--attempts', type=int, default=5, help='tries per sample (default: %(default)s)')
     ap.add_argument('--prune', action='store_true', help='delete samples not referenced by any card')
     args = ap.parse_args()
-    voices = {'th': args.th_voice, 'en': args.en_voice}
+    voices = {'th': args.th_voice, 'en': args.en_voice, 'zh': 'zh-CN-XiaoxiaoNeural', 'yue': 'zh-HK-WanLungNeural'}
 
     decks = decks_io.load(DECKS)['decks']
     for c in (c for d in decks for c in d['cards']):
@@ -268,6 +296,11 @@ async def main():
             name = sample_name(said, voices['th'], args.rate)
             entries[('th', run)] = name
             samples[name] = (said, voices['th'], False)
+    for lang, word in {x for line in origins for x in origin_chinese(line)}:
+        said = SAID_AS.get(word, word) if lang == 'zh' else word
+        name = sample_name(said, voices[lang], args.rate)
+        entries[(lang, word)] = name
+        samples[name] = (said, voices[lang], False)
     # A topic's tiles to tap (its `board`: renderLetterBoard, 2026-10-12): each a Thai string keyed
     # like a card's Thai. One that is a card's Thai keeps that card's sample (a letter says its name).
     for d in decks:
@@ -371,7 +404,7 @@ async def main():
     finally:
         # Written even on Ctrl-C so whatever finished is usable.
         manifest = write_manifest(entries, voices, args.rate)
-        for lang, field in [*FIELDS.items(), ('sp', 'spelling-part')]:
+        for lang, field in [*FIELDS.items(), ('sp', 'spelling-part'), ('zh', 'Mandarin'), ('yue', 'Cantonese')]:
             total = sum(1 for l, _ in entries if l == lang)
             print(f'manifest {lang}: {len(manifest[lang]["files"])}/{total} {field} strings have samples')
 

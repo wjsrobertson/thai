@@ -260,23 +260,29 @@ export function appendNoteText(el, text) {
       appendWithArrows(el, part);
       return;
     }
-    const say = document.createElement('span');
-    say.className = 'say';
-    say.textContent = part;
-    say.tabIndex = 0;
-    say.setAttribute('role', 'button');
-    say.title = `Play ${part}`;
-    const play = (e) => {
-      e.stopPropagation(); // not a card flip
-      e.preventDefault();
-      stopAudio();
-      say.classList.add('playing');
-      speakAndWait(part, 'th').finally(() => say.classList.remove('playing'));
-    };
-    say.addEventListener('click', play);
-    say.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') play(e); });
-    el.append(say);
+    el.append(sayWord(part));
   });
+}
+
+// A word in a line of text that plays at a tap: Thai, or an origin's Mandarin (zh) or Cantonese (yue).
+export function sayWord(part, lang = 'th') {
+  const say = document.createElement('span');
+  say.className = 'say';
+  say.textContent = part;
+  say.tabIndex = 0;
+  say.setAttribute('role', 'button');
+  say.title = `Play ${part}${{ zh: ' in Mandarin', yue: ' in Cantonese' }[lang] || ''}`;
+  if (lang !== 'th') say.lang = lang === 'zh' ? 'zh-Hant' : 'yue';
+  const play = (e) => {
+    e.stopPropagation(); // not a card flip
+    e.preventDefault();
+    stopAudio();
+    say.classList.add('playing');
+    speakAndWait(part, lang).finally(() => say.classList.remove('playing'));
+  };
+  say.addEventListener('click', play);
+  say.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') play(e); });
+  return say;
 }
 
 // A line icon: an SVG path stroked in the text colour (styled by `cls`). With a `label` screen

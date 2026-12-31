@@ -223,7 +223,7 @@ export function renderInstall() {
 }
 
 function allAudioFiles() {
-  return [...new Set([...Object.values(sampleFiles.th), ...Object.values(sampleFiles.en), ...Object.values(sampleFiles.sp)])];
+  return [...new Set(Object.values(sampleFiles).flatMap((files) => Object.values(files)))];
 }
 
 // Read the saved clips' file names afresh (one read at a time; callers share it), then redraw

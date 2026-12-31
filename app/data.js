@@ -244,7 +244,7 @@ export async function loadDecks() {
 
 // Built by tools/gen_audio.py. If it's missing, everything just uses browser TTS.
 export async function loadAudioManifest() {
-  const files = { th: {}, en: {}, sp: {} };   // sp: spelling parts (tools/spelling.mjs)
+  const files = { th: {}, en: {}, sp: {}, zh: {}, yue: {} };   // sp: spelling parts (tools/spelling.mjs); zh, yue: origins' Chinese
   try {
     const res = await fetch('data/audio/manifest.json', { cache: 'no-cache' });
     if (!res.ok) return files;

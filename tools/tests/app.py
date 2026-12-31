@@ -442,6 +442,28 @@ def family_map(open_app):
 
 
 @test
+def origin_chinese(open_app):
+    """An origin's Chinese: Mandarin and Cantonese play their recordings; Teochew, Hokkien, Old Chinese and Japanese stay text."""
+    with open_app() as a:
+        def says(thai):
+            a.ev(f"loadOrigins().then(() => showWordPop(null, state.cardIndex.get(Object.keys(origins).find((k) => k.startsWith('{thai}::'))).card))")
+            a.until("!!document.querySelector('.pop-origin')", f"{thai}'s origin")
+            return a.js("[...document.querySelectorAll('.pop-origin .say[lang]')].map((e) => [e.textContent, e.lang])")
+        for source in ('samples', 'browser'):  # the browser's Thai voice can't read it: the recording either way
+            a.ev(f"setSettings({{ audioSource: '{source}' }})")
+            a.ok(f'ม้า: 馬, in Mandarin, and it says so ({source})', says('ม้า') == [['馬', 'zh-Hant']] and 'Mandarin' in a.text('.pop-origin-said'))
+            a.tap('.pop-origin .say[lang]')
+            a.ok(f'a tap plays its clip ({source})', a.ev("sampleUrl('馬', 'zh') && sampleAudio.src.length > 0 && (sampleAudio.src.startsWith('blob:') || sampleAudio.src.endsWith(sampleUrl('馬', 'zh')))"), a.ev('sampleAudio.src'))
+        a.ok('ฮ่องกง: 香港, in Cantonese', says('ฮ่องกง') == [['香港', 'yue']] and not a.shown('.pop-origin-said'))
+        for thai in ('ตู้', 'ซวย', 'โตเกียว'):
+            a.ok(f'{thai}: not Mandarin or Cantonese, so not to tap', says(thai) == [])
+        a.ok('every line reads the same as its data', a.ev("(() => { const el = document.createElement('div'); return Object.entries(origins).filter(([k]) => state.cardIndex.has(k)).every(([k, line]) => { el.replaceChildren(originSection(state.cardIndex.get(k).card)); return el.querySelector('p').textContent.replace(/\\s/g, '') === noteText(popEl('p'), line).textContent.replace(/\\s/g, ''); }); })()"))
+        a.ok('each has its recording, but the two left out', a.ev("[...new Set(Object.values(origins).flatMap((l) => originChinese(l).filter((x) => !sampleFiles[x.lang][x.word]).map((x) => x.word)))].sort().join('')") == '正衰')
+        a.clean('origins')
+        return a
+
+
+@test
 def dialogs(open_app):
     """Where a close returns to (CLAUDE.md): a word closes to what it was opened over, ‹ goes back one."""
     with open_app() as a:

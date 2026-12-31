@@ -1,6 +1,6 @@
 // The word and phrase dialog: ‹ and every way out of it, and the word in the stories.
 import { alphaSaveButton, alphaSets, playButton } from './alphabet.js';
-import { loadWordTimings, sayingNow, speak, speakerPress, speakSpelling, spellingFor } from './audio.js';
+import { loadWordTimings, sampleFiles, sayingNow, speak, speakerPress, speakSpelling, spellingFor } from './audio.js';
 import { clfData, clfLink, clfPlay, clfThai, loadClf, preloadClf, showClfPop } from './classifiers.js';
 import { cardKey, cardSay, listedTopic } from './data.js';
 import { glyphMatchers, glyphWordsSection } from './letter-dialogs.js';
@@ -14,7 +14,7 @@ import { els, state } from './state.js';
 import { getSettings } from './store.js';
 import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
-import { cardNote, lineIcon, noteText, PHONE_LAYOUT, popEl, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
+import { appendNoteText, cardNote, lineIcon, noteText, PHONE_LAYOUT, popEl, sayWord, setModalOpen, speakerIcon, spellIcon, swallowClicks } from './ui.js';
 import { knowButton } from './vocab.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
 import { familySection, loadFamilies } from './word-family.js';
@@ -340,11 +340,33 @@ function loadOrigins() {
     .catch(() => { originLoad = null; }); // tried again with the next word
   return originLoad;
 }
+// The Chinese in a line that a voice can say truly, tapped to hear as its Thai is (2026-12-31, the user's request): what the
+// line calls "Chinese" or Mandarin, and Cantonese. Teochew, Hokkien and Old Chinese have no voice, so they stay text. Keep in
+// step with tools/gen_audio.py's origin_chinese(), which records them and leaves a few out.
+function originChinese(line) {
+  return [...line.matchAll(/[\u3400-\u9fff\u{20000}-\u{3ffff}]+/gu)].map((m) => {
+    const label = line.slice(0, m.index).match(/Old Chinese|Middle Chinese|Teochew|Hokkien|Cantonese|Taishanese|Hakka|Hainanese|Mandarin|Chinese|Japanese/g)?.at(-1);
+    return { at: m.index, word: m[0], lang: { Chinese: 'zh', Mandarin: 'zh', Cantonese: 'yue' }[label] };
+  }).filter((x) => x.lang);
+}
 function originSection(card) {
   const line = !card.alpha && !card.time && origins?.[cardKey(card)];
   if (!line) return null;
   const box = popEl('div', 'pop-origin');
-  box.append(popEl('div', 'tones-head', 'Origin'), noteText(popEl('p'), line));
+  const text = popEl('p');
+  const spoken = new Set();
+  let done = 0;
+  for (const { at, word, lang } of originChinese(line)) {
+    if (!sampleFiles[lang][word]) continue;
+    appendNoteText(text, line.slice(done, at));
+    text.append(sayWord(word, lang));
+    spoken.add(lang);
+    done = at + word.length;
+  }
+  appendNoteText(text, line.slice(done));
+  box.append(popEl('div', 'tones-head', 'Origin'), text);
+  // Which Chinese it's said in, where the line doesn't: today's Mandarin, not what Thai heard centuries ago.
+  if (spoken.has('zh') && !line.includes('Mandarin')) box.append(popEl('p', 'pop-origin-said', 'The Chinese is said in today\u2019s Mandarin.'));
   return box;
 }
 

@@ -101,7 +101,7 @@ Edit stories with `tools/stories.py`. After changing cards or stories, run in or
    `--write` follows renamed keys, and step 1 fails on one whose card has gone.
 7. `python3 -u tools/etymology.py --write`, if a card with an origin was renamed or removed (step 1 says so). Where words come from:
    the research is `tools/specs/etymology.json`, the word dialog's lines `data/etymology.json`. `todo` lists words with none and what
-   Wiktionary says, `add FILE` records them. Only what a source says goes in, never an origin from memory; then step 4, as a line's Thai is recorded.
+   Wiktionary says, `add FILE` records them. Only what a source says goes in, never an origin from memory; then step 4, as a line's Thai is recorded, and its Chinese where a line calls it Chinese, Mandarin or Cantonese (then `tools/chinese_check.py`, in the aligner env, for its tone).
 
 A topic holds at most 25 cards, and every word in a story needs a topic card. In a topic of
 phrases, a drill's fill-ins (6 am, two hours, this book) get `"suggest": false`, so Vocabulary

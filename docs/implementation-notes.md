@@ -15011,3 +15011,14 @@ The user: "It is a shame we can't show all the links, but of course there are to
 - **+2** on a word is how many more words it's in, so you can see which lead on.
 - A family with no more words than places (eight or fewer) is as it was: no dots, no zoom.
 - Checked by `family_map` in tools/tests/app.py (touches included) and `MAP_CHECK`, at 390x664, 430x844, 1280x800 and text size 2.
+
+## Origins' Chinese can be heard (2026-12-31)
+
+The user: "In origins - there are chinse and old khmer words. Can you make them click-playable by creating recordings?" Then the pick of what can be said truly.
+
+- **Mandarin (120 words) and Cantonese (6)**, tapped as an origin's Thai is (`originChinese`, `sayWord`). What a line calls just "Chinese" is said in Mandarin, and a line under it says so. In the manifest as `zh` and `yue`, in
+  Download all audio, and played from the recording even with the browser's voice picked, which can't read them.
+- **Left as text:** Teochew, Hokkien, Hakka, Taishanese and Old Chinese, which have no voice (Mandarin's *chú* for Teochew 櫥 *du*, ตู้, would hide the likeness), and Japanese. Also 衰 (ซวย's line says Hokkien or Teochew) and Cantonese 正 (*zeng* "awesome", read *zing* alone).
+- **The right reading:** characters with two, and rare ones, are read as another character with only the one meant (`SAID_AS`: 干 as 甘, *gān*). `tools/chinese_check.py` (aligner env) measures each clip's tone against its reading's:
+  it caught 了 said *liào*. Xiaoxiao, as Yunyang clipped single characters to a creaky quarter second.
+- Khmer isn't done. Old Khmer (about 320 lines) has no voice; modern Khmer has, but reads only Khmer script, which the lines don't have.
