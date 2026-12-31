@@ -436,7 +436,7 @@ function familyRow({ key, fresh = null, via = null }, look) {
   }
   b.append(top, some, vocabBar(n));
   b.addEventListener('click', () => showFamilyPop(key));
-  row.append(b);
+  row.append(b, ...playButton(cardSay(card), `Play ${card.thai}`).children); // ▶ beside it (2026-12-31, the user's request)
   return row;
 }
 

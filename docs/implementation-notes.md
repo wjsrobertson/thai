@@ -14986,5 +14986,6 @@ The user: the page "relies on browsing through all the words you know. with hund
   In order: how near the match, one of several meanings as good as the only one; a root's own match before a member's; roots you know; the biggest (the user: for "body", "the one I know, and the most useful one is last", ตัว after ร่างกาย, ร่าง and กาย).
 - **Good to explore now** (`familyPicks`): ten families by the words in them you don't know, each worth the square root of how often it's said (the user: "weight them by most commonly used as well"). Plain counts put หมด second for ทั้งหมด alone.
   Its rows name the new words, in the accent. No little words (`LITTLE`). A count is a spelling's, so only its everyday meaning gets it.
+- Each row has Play, for its word (the user's request, the same day).
 - **Show all** puts every family of a word you know under the picks, the biggest first, 30 at a time.
 - Grouping by topic was looked at and left: over half are Grammar, Spoken Thai, Basics or Core Words.

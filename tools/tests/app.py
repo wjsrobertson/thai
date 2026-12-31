@@ -273,6 +273,10 @@ def word_families(open_app):
         a.ev("setKnown(cardOf([...kids.keys()].find((k) => k.startsWith('เนื้อ::'))), true)")
         a.ok('as near, one you know first', look_for('body')[0] == 'เนื้อ', roots()[:4])
         a.ok('go: ไป', look_for('go')[0] == 'ไป', roots()[:4])
+        look_for('body')
+        a.tap('#vocab-family-rows .vocab-row .row-speak')
+        a.ok('a row has Play, which says it and opens nothing', not up() and a.js("document.querySelector('#vocab-family-rows .row-speak').dataset.say") == roots()[0]
+             and a.js("document.querySelectorAll('#vocab-family-rows .row-speak').length") == len(roots()))
         a.ok('its word is named', look_for('interested') and 'สนใจ' in a.text('.wf-row-some'))
         root = a.ev("cardOf(allFamilies().find((k) => !partKnown(cardOf(k), knownLook()) && !yourFamilies().some((y) => cardOf(y).thai === cardOf(k).thai))).thai")
         a.ok('a root you do not know is found, marked new', root in look_for(root) and a.shown('.wf-row-new'), root)

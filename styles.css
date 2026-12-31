@@ -3553,6 +3553,11 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-row-en { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--muted); font-size: calc(15px * var(--fs, 1)); text-overflow: ellipsis; white-space: nowrap; }
 .wf-row-count { flex: none; color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
 .wf-page-head { margin: 6px 0 0; color: var(--muted); font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
+/* Its Play, as the word lists' (.wordtable .row-speak): 44, no outline. */
+#vocab-family-rows .row-speak { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+#vocab-family-rows .row-speak.playing { color: var(--accent); }
+#vocab-family-rows .row-speak .speaker-icon { width: 30px; height: 30px; }
+@media (hover: hover) { #vocab-family-rows .row-speak:hover { color: var(--accent); background: var(--panel-2); } }
 .wf-row-new { flex: none; color: var(--accent); font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
 .wf-row-some.fresh { color: var(--accent); } /* words you don't know, as in the web */
 .wf-row-via { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
