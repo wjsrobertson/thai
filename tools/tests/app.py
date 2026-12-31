@@ -3,6 +3,7 @@ the app (`open_app(size=…, theme=…, store=…)`), and runs beside the others
 like: pages open, answers are saved, dialogs close to where they were opened from. Where things sit is tools/check_layout.py's
 and the probes' (tools/probes). A bug worth keeping out gets a check here, in the function it belongs to."""
 import re
+import json
 import time
 
 TESTS = {}
@@ -1026,6 +1027,31 @@ def swipe_close(open_app):
         a.ok("Settings, a section: back to its list, not closed", a.shown('#settings-modal') and not a.js("document.querySelector('#settings-modal').classList.contains('in-cat')"))
         a.ev('closeSettings()')
         a.clean('swiping dialogs closed')
+        return a
+
+
+@test
+def story_senses(open_app):
+    """In stories shows the card's own meaning (lineHasSense), a classifier's where it counts something, and none if there's none; Read's words open it too."""
+    with open_app() as a:
+        ens = lambda key: json.loads(a.ev(f"JSON.stringify(storyExamples(state.cardIndex.get({key!r}).card).map((x) => [x.d.id, x.line.th, x.line.en]))"))
+        for key, right, wrong in (('เขา::hill / mountain', 'mountain', ' he '), ('แขก::guest, visitor', 'guest', 'Indian'), ('คาด::to fasten, wear (a belt)', 'belt', 'expect'), ('ปั๊ม::petrol station (casual)', 'petrol station', 'cuts keys')):
+            got = ens(key)
+            a.ok(f'{key}: its own lines', got and any(right in e for _, _, e in got) and not any(wrong in e for _, _, e in got), got[:4])
+        a.ok('a classifier: only where a number is before it', ens('ร้าน::(classifier) shops, stalls') and all('|ร้าน' in th for _, th, _ in ens('ร้าน::(classifier) shops, stalls')), ens('ร้าน::(classifier) shops, stalls')[:3])
+        a.ok('one meaning only: as ever', len(ens('เตียง::bed')) >= 12)
+        # Every line shown says its meaning, by the story's card, its own `senses` or a number before it.
+        a.ok('a line of one meaning is no line of another', a.ev("""(() => { const seen = new Map(); for (const [k, e] of state.cardIndex) { if (k.includes('(classifier)') || !e.deckIds.some((id) => listedTopic(deckOfId(id)))) continue;
+          const t = e.card.thai; if (!['ตา', 'หน้า', 'แต่', 'ชา', 'สาย', 'หก'].includes(t)) continue;
+          for (const x of storyExamples(e.card)) { const at = t + x.say; if (seen.has(at)) return false; seen.set(at, k); } } return seen.size > 100; })()"""))
+        a.ev("showWordPop(null, state.cardIndex.get('พยาธิ::illness (medical)').card)")
+        a.ok('none in its meaning: no In stories', not a.js("!!document.querySelector('.pop-context')"))
+        a.ev('hideWordPop()')
+        a.ev("showStoryPop(null, state.decks.find((d) => d.id === 'rs-bird-watching'))")
+        a.js("[...document.querySelectorAll('.reader-line')].find((r) => r.dataset.say.includes('มีแต่')).querySelectorAll('.rw').forEach((w) => { if (w.textContent === 'แต่') w.click(); })")
+        time.sleep(.3)
+        a.ok('a word tapped in a story opens its meaning in that line', 'nothing but' in a.text('#word-modal'), a.text('#word-modal')[:200])
+        a.clean('story senses')
         return a
 
 

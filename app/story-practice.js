@@ -8,7 +8,7 @@ import { currentScope, resolveScope } from './scopes.js';
 import { looseTranslit, soundTranslit } from './search.js';
 import { els, state } from './state.js';
 import { autoNextOn, getPreferences, getSettings, loadStore, saveStore, setPreferences } from './store.js';
-import { listedStories, READING_COMMON, renderReading, sentenceText, showStoryPop, stopReadStories, storyRunOn } from './stories.js';
+import { lineCard, listedStories, READING_COMMON, renderReading, sentenceText, showStoryPop, stopReadStories, storyRunOn } from './stories.js';
 import { storyById } from './story-lists.js';
 import { typedSlip, typeThaiKey } from './type-mode.js';
 import { noteTypedKeys } from './typing-page.js';
@@ -89,7 +89,7 @@ function practiceThai(d, line, { gap = -1, fill = null } = {}) {
       p.append(popEl('span', 'sp-gap' + (fill ? ' filled' : ''), fill || '?'));
       return;
     }
-    const card = own.get(t.w);
+    const card = lineCard(line, t.w, own);
     if (card && !t.label) {
       const s = popEl('span', 'rw', t.w);
       s.tabIndex = 0;
@@ -109,7 +109,7 @@ export function practiceTranslit(d, line) {
   const own = new Map(d.cards.map((c) => [c.thai, c]));
   const tr = [];
   for (const t of lineTokens(line.th)) {
-    const card = own.get(t.w);
+    const card = lineCard(line, t.w, own);
     tr.push((t.w === 'ๆ' && tr.length ? tr[tr.length - 1] : card?.translit || t.w) + (t.label ? ':' : ''));
   }
   return tr.join(' ');

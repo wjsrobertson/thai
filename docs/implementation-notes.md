@@ -15063,3 +15063,14 @@ The user: "if there is a back arrow on the page I think swipe … should go back
 - **With only a ✕, it closes** (the user, the same day: "IF there is a close button and it does not conflict, should right swipe close the page? e.g. word dialog"): a swipe right is one step back, and with nothing to go back to the dialog closes. The word dialog (`bindDialogSwipe`),
   the topic picker, Settings' list and the list chooser (`bindSheetSwipe`), scrolled or not. Not One by one and Check new words (right is Add or Yes), a confirm box or Link devices.
 - **A zoomed word map** took every one-finger drag, which stopped you part way back along the words (the user's screenshot, the same day). A swipe right is back there too when the map has just been come back to and not moved since (`cameBack`), or has no more to its left (`backStill`, word-map.js); else it moves the map. Other ways always move it.
+
+## In stories goes by meaning (2026-12-31)
+
+The user: "the 'in stories' examples were all for a different meaning of the word". The word dialog matched by spelling, so เขา "hill" had lines of เขา "he": 202 spellings with more than one meaning, 167 cards with three wrong lines first.
+
+- **A line is for the card its story holds** (`lineHasSense`, word-dialog.js). No line in the card's meaning: no In stories, rather than wrong ones.
+- **A line's `senses`** (`{word: English}`), where one line's meaning differs from the rest of its story (แต่เช้า "since" in a story of แต่ "but"). A story still has one card a word. Read, Listen and Build open the word by it too (`lineCard`, stories.js).
+  In `stories.py` it's a line's third part; `stories.py senses FILE` sets meanings, on the story's card or the line; `check` fails on one whose card has gone.
+- **A classifier's card** also has the lines with a number before the word (สามร้าน), as their story mostly holds the noun. Not ต่อ, จุด, จบ, คำ, ขีด, ที่, mostly something else there.
+- **About 170 wrong labels put right**, read by hand: แป้ง the person as "flour", แขก "guest" as "Indian", ปั๊มน้ำมัน as "to stamp", ลมพัด as "to change the subject", มีแต่ as "but", ปีหน้า as "face". คาด had only "expected to": a card for fastening a belt. หยอด "to put in drops" is coins too.
+- Meanings with no card of their own are still not told apart; คาด was found by chance. Test: `story_senses`.

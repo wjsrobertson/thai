@@ -749,6 +749,10 @@ function topicsSection(card, key = cardKey(card)) {
 // story before a second from any. Not a speaker's label ("คนขับ:"). The Southern, Isan and Northern
 // stories only for their own words, so a standard word isn't shown among dialect ones.
 // A phrase (พูดช้า ๆ ได้ไหม) is a run of a line's words; a word is a whole one (ไป, not in ไปรษณีย์).
+// And only in the card's own meaning (2026-12-31, the user: "the 'in stories' examples were all for a different meaning of
+// the word"; it was by spelling, so เขา "hill" had lines of เขา "he"). A story's cards say which meaning each word has, a
+// line's `senses` where that one line's differs. None in that meaning: no In stories. A classifier's card also has the
+// lines where a number comes before it (สามร้าน), as their story mostly holds the noun's.
 const CONTEXT_FIRST = 3;
 const CONTEXT_MORE = 5;
 export const DIALECT_CATEGORIES = new Set(['Southern Thai', 'Isan Thai', 'Northern Thai']);
@@ -789,6 +793,17 @@ function allStoryLines() {
   return storyLines;
 }
 
+const COUNTS = /^(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|.*สิบ.*|.*(ร้อย|พัน|หมื่น|แสน|ล้าน)|กี่|หลาย|ทุก|แต่ละ|บาง|ครึ่ง|[\d,.]+)$/;
+// After a number these are mostly something else: สองต่อหนึ่ง, สามจุดห้า, ยกที่สามจบ, สามคำ (words), สองขีด (lines), ทุ่มครึ่งที่ร้าน.
+const NOT_COUNTED = new Set(['ต่อ', 'จุด', 'จบ', 'คำ', 'ขีด', 'ที่']);
+export function lineHasSense(l, hits, card) {
+  const now = l.line.senses?.[card.thai] ?? l.d.cards.find((c) => c.thai === card.thai)?.english;
+  if (now === undefined || now === card.english) return true; // or a phrase the line only happens to have
+  if (!(state.cardIndex.get(cardKey(card))?.deckIds || []).some((id) => listedTopic(deckOfId(id)))) return true; // a Thai Script example
+  if (!card.english.startsWith('(classifier)') || NOT_COUNTED.has(card.thai)) return false;
+  return [...hits].some((i) => i && !l.words[i].space && COUNTS.test(l.words[i - 1].w));
+}
+
 // The lines with the word (or phrase), in the order to show them, each with where it is in the line.
 function storyExamples(card) {
   const target = card.thai.replace(/ /g, '');
@@ -806,7 +821,7 @@ function storyExamples(card) {
         if (run === target) for (let k = i; k <= j; k++) hits.add(k);
       }
     });
-    if (!hits.size) continue;
+    if (!hits.size || !lineHasSense(l, hits, card)) continue;
     seen.add(l.say);
     found.push({ ...l, hits });
   }

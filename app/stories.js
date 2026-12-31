@@ -23,6 +23,9 @@ import { hideWordPop, popEnter, popFrom, popInPlace, popReturning, showWordModal
 
 // A passage line as it's said: the word breaks joined up, a speaker's label left off. Keep in step
 // with sentence_text() in tools/gen_audio.py.
+// A word's card in a line: the line's own `senses` where its meaning differs there from the rest of the story (2026-12-31).
+export const lineCard = (line, w, own) => state.cardIndex.get(`${w}::${line.senses?.[w]}`)?.card || own.get(w);
+
 export function sentenceText(th) {
   return th.replace(/^[^ ]+: /, '').replace(/\|/g, '').replace(/_/g, ' ');
 }
@@ -403,7 +406,7 @@ function renderReader(topic) {
         if (j) th.append(Object.assign(document.createElement('span'), { className: 'rw-gap', textContent: ' ' }));
         const label = tok.endsWith(':');
         const w = (label ? tok.slice(0, -1) : tok).replace(/_/g, ' '); // _ is a space inside a word (จริง_ๆ)
-        const card = own.get(w);
+        const card = lineCard(line, w, own);
         const c = label ? -1 : sentence.indexOf(w, at);
         if (c >= 0) at = c + w.length;
         if (card) {

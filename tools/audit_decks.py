@@ -184,7 +184,7 @@ def audit(decks):
             errors['bad passage'].append(dk['name'])
             continue
         for line in lines:
-            if not isinstance(line, dict) or set(line) != {'th', 'en'} or not line['th'] or not line['en']:
+            if not isinstance(line, dict) or set(line) - {'senses'} != {'th', 'en'} or not line['th'] or not line['en']:
                 errors['bad passage line'].append(f"{dk['name']}: {line!r}")
                 continue
             if re.search(r'\|\||^\||\|$|\| | \||  ', line['th']):

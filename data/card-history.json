@@ -260,6 +260,7 @@
   "หมอนวด::massage therapist": {"to": "หมอนวด::masseur, masseuse", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "หมายถึง::to mean": {"to": "หมายถึง::to mean / refer to", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "หมู::pig / fatso": {"to": "หมู::fatso (lit. pig)", "on": "2026-12-28", "why": "one card a meaning (duplicates of a meaning merged or cut)"},
+  "หยอด::to put in drops": {"to": "หยอด::to put in (drops, a coin)", "on": "2026-12-31", "why": "its lines are coins, too"},
   "หรอก::(softens a \"no\")": {"to": "หรอก::particle softening denials", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "หรือ::or": {"to": "หรือ::or / (question tag)", "on": "2026-10-13", "why": "merged across topics (the old CARD_RENAMES)"},
   "หลัง::after": {"to": "หลัง::behind / after", "on": "2026-12-28", "why": "one card a meaning (duplicates of a meaning merged or cut)"},

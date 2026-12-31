@@ -7,6 +7,7 @@ how well they cover the topics' words.
     python3 -u tools/stories.py coverage [--list N] # topic words in stories; topics with few stories
     python3 -u tools/stories.py show ID             # a story's lines and the cards its words use
     python3 -u tools/stories.py export ID [ID…]     # stories as `add` source (to edit, then add back)
+    python3 -u tools/stories.py senses FILE [--dry-run]  # which meaning a word has: rows of [story, word, start of its English, part of the line's Thai]
 
 data/decks.json is the source of truth: a story is a topic with a `passage` (category Reading,
 group Little Stories, Easy, Medium or Harder). Each passage line's `th` has its words split with |
@@ -26,6 +27,8 @@ A file for `add` is a JSON list of stories:
       "picks": {"ร้อง": "to call, cry (any animal)"}}]
 A word with several cards takes the one in `picks`, or else the sense other stories use most (it
 says which, so you can pin another); Thai Script spelling examples only when there's nothing else.
+A line may have a third part, {word: English}, for a word that has another meaning in that line than in the rest of the story
+(แต่เช้า "since", in a story of แต่ "but"): the line's `senses`, which In stories and the reader go by (2026-12-31).
 A word with no card is an error: add the card to a topic first (every story word has a topic card).
 A new story goes at the end of its group; one with an existing id replaces it in place. To change a
 story, `export` it (its phrases joined up again and every word's sense pinned in `picks`), edit the
@@ -110,6 +113,11 @@ def check(data, quiet=False):
                 problems.append(f'{sid}: {key(c)} is in no topic (run sync)')
         used = set()
         for line in t['passage']:
+            for w, en in line.get('senses', {}).items():
+                if not ix.by_key.get(f'{w}::{en}'):
+                    problems.append(f'{sid}: the sense {w}::{en} is no topic card')
+                if w not in [x for _, x in words_of(line['th'])]:
+                    problems.append(f'{sid}: a sense for {w}, not in its line')
             for _, w in words_of(line['th']):
                 if not THAI.search(w):
                     continue
@@ -168,7 +176,7 @@ def build_story(src, ix):
         return chosen.get(w)
 
     passage = []
-    for th, en in src['lines']:
+    for th, en, *more in src['lines']:
         runs = []
         for run in th.split(' '):
             toks = []
@@ -207,7 +215,7 @@ def build_story(src, ix):
                     add(k)
                     toks.append(tok)
             runs.append('|'.join(toks))
-        passage.append({'th': ' '.join(runs), 'en': en})
+        passage.append({'th': ' '.join(runs), 'en': en, **({'senses': more[0]} if more else {})})
     # One card per word: two senses of one word in a story would clash in the reader.
     by_thai = Counter(c['thai'] for c in cards)
     for w, n in by_thai.items():
@@ -257,6 +265,7 @@ def add_stories(data, sources):
 def coverage(data, show=0):
     decks = data['decks']
     in_stories = {key(c) for t in decks if is_story(t) for c in t['cards']}
+    in_stories |= {f'{w}::{en}' for t in decks if is_story(t) for l in t['passage'] for w, en in l.get('senses', {}).items()}
     topic_keys = {key(c) for t in decks if not is_story(t) and t['category'] != 'Thai Script' for c in t['cards']}
     covered = topic_keys & in_stories
     print(f'cards outside Thai Script in a story: {len(covered)}/{len(topic_keys)} = {100 * len(covered) / len(topic_keys):.2f}%')
@@ -276,6 +285,37 @@ def coverage(data, show=0):
     for n, name in sorted(few)[:show or 10]:
         print(f'   {n}  {name}')
     return missing
+
+
+def set_senses(data, rows):
+    """Give words the meaning they have. Each row is [story id, word, the start of the card's English] and, for one line, part
+    of its Thai. The story's card changes if every line with the word is then in that meaning, else those lines get `senses`."""
+    ix = Index(data)
+    stories = {t['id']: t for t in data['decks'] if is_story(t)}
+    bad = []
+    for sid, w, start, *part in rows:
+        t = stories.get(sid)
+        keys = [k for k in ix.senses(w) if k.split('::', 1)[1].startswith(start)]
+        if not t or len(keys) != 1:
+            bad.append(f'{sid} {w} {start}: {"no such story" if not t else f"{len(keys)} cards"}')
+            continue
+        en = keys[0].split('::', 1)[1]
+        has = [l for l in t['passage'] if w in [x for _, x in words_of(l['th'])]]
+        mine = [l for l in has if not part or part[0] in l['th'].replace('|', '')]
+        if not mine:
+            bad.append(f'{sid} {w}: in no line{" with " + part[0] if part else ""}')
+            continue
+        for l in mine:
+            l['senses'] = {**l.get('senses', {}), w: en}
+        if all(l.get('senses', {}).get(w) == en for l in has):
+            t['cards'] = [ix.copy_for(keys[0]) if c['thai'] == w else c for c in t['cards']]
+        own = next(c['english'] for c in t['cards'] if c['thai'] == w)
+        for l in has:
+            if l.get('senses', {}).get(w) == own:
+                del l['senses'][w]
+                if not l['senses']:
+                    del l['senses']
+    return bad
 
 
 def export_story(t):
@@ -305,7 +345,7 @@ def export_story(t):
                     out.append(toks[i])
                     i += 1
             runs.append('|'.join(out))
-        lines.append([' '.join(runs), line['en']])
+        lines.append([' '.join(runs), line['en'], *([line['senses']] if line.get('senses') else [])])
     picks = {c['thai']: c['english'] for c in t['cards']}
     return {'id': t['id'], 'group': t['group'], 'name': t['name'], 'description': t['description'],
             'lines': lines, 'picks': picks}
@@ -355,6 +395,17 @@ def main(argv):
         for p in problems:
             print(p)
         if problems:
+            print('not written')
+            return 1
+        if not dry:
+            decks_io.save(data)
+            print('written')
+        return 0
+    if cmd == 'senses':
+        bad = set_senses(data, json.loads(open(args[0]).read())) + check(data)
+        for b in bad:
+            print(b)
+        if bad:
             print('not written')
             return 1
         if not dry:
