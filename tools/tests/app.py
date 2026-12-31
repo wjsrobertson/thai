@@ -330,7 +330,7 @@ def word_family(open_app):
             a.ev(go)
             a.tap('.pop-family .ctx-from')
             a.ok('the web opens on the word', mid() == 'ใจ', mid())
-            first = a.js("document.querySelector('.wf-word:not(.middle) .wf-th').textContent")
+            first = a.js("document.querySelector('.wf-word:not(.middle) .wf-th').firstChild.textContent")
             a.tap('.wf-word:not(.middle)')
             a.ok('a word tapped is in the middle', mid() == first, [mid(), first])
             a.ok('its Add and Play are there', a.shown('.wf-foot .row-review') and a.shown('.wf-foot .row-speak'))
@@ -356,6 +356,77 @@ def word_family(open_app):
         bad = a.ev(WEB_CLASHES.replace('START', '0').replace('STEP', '60'))
         a.ok('no word off the web or over another', bad == [], bad)
         a.clean('the word family web')
+        return a
+
+
+# The map: over one word in STEP that has dots, whether the web has every word of its family; at each zoom, whether a word is
+# over a dot or another word; and, furthest in, whether every word is named.
+MAP_CHECK = """(async () => { await loadFamilies(); const bad = []; let seen = 0; const all = [...kids.keys()].filter((k) => cardOf(k) && kidsOf(k).length > 8);
+  const frames = () => new Promise((r) => setTimeout(r, 330));
+  for (let i = START; i < all.length; i += STEP) { showFamilyPop(all[i]); seen++;
+    const els = () => [...document.querySelectorAll('.pop-map .wf-word')];
+    if (els().length < kidsOf(all[i]).length + 1) bad.push([all[i], 'missing']);
+    const plus = document.querySelectorAll('.wf-zoom button')[1];
+    for (let n = 0; n < 5; n++) {
+      const b = els().map((e) => [e.getBoundingClientRect(), e.matches('.dot')]);
+      if (b.some(([r, d], x) => !d && b.some(([q], y) => y !== x && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1))) bad.push([all[i], 'over', n]);
+      if (plus.disabled) break;
+      plus.click(); await frames();
+    }
+    if (!plus.disabled || els().some((e) => e.matches('.dot'))) bad.push([all[i], 'not named']);
+    hideWordPop(); }
+  return [seen, bad]; })()"""
+
+
+@test
+def family_map(open_app):
+    """The word family web as a map (word-map.js): every word on it, dots opened by a tap, + or a pinch, a drag, and the dialog's own swipes."""
+    with open_app() as a:
+        up = lambda: a.shown('#word-modal')
+        mid = lambda: a.js("document.querySelector('.wf-word.middle .wf-th')?.textContent || ''")
+        dots = lambda: a.js("document.querySelectorAll('.wf-word.dot').length")
+        where = lambda: a.js("(() => { const e = document.querySelector('.wf-word.middle'); return [parseFloat(e.style.left), parseFloat(e.style.top)].map(Math.round); })()")
+        zoomed = lambda: a.js("document.querySelector('.pop-map').classList.contains('zoomed')")
+
+        def touch(*steps):  # each a list of fingers, from the map's middle
+            x, y = a.js("(() => { const r = document.querySelector('.pop-map').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
+            for i, fingers in enumerate(steps):
+                a.ws.call('Input.dispatchTouchEvent', type='touchMove' if i else 'touchStart', touchPoints=[{'x': x + dx, 'y': y + dy, 'id': n} for n, (dx, dy) in enumerate(fingers)])
+                time.sleep(.03)
+            a.ws.call('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+            time.sleep(.45)
+        a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
+        a.ev("setSettings({ devFeatures: true }); loadFamilies()")
+        root = a.ev("[...kids.keys()].find((k) => k.startsWith('ใจ::'))")
+        go = f'showFamilyPop({root!r})'
+        a.ev(go)
+        a.ok('every word is on it', a.js("document.querySelectorAll('.pop-map .wf-word').length") == a.ev(f'kidsOf({root!r}).length') + 1 and dots() > 50, dots())
+        a.js("(() => { const e = document.querySelector('.wf-word.dot'); window.__dot = e; const r = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + 5, clientY: r.top + 5 })); })()")
+        time.sleep(.5)
+        a.ok('a tap on a dot goes in to it, named, and stays on the web', mid() == 'ใจ' and a.js("!__dot.matches('.dot, .thai')"))
+        was = where()
+        a.js('__dot.click()')
+        a.ok('a tap on it now opens its family', mid() not in ('', 'ใจ'), mid())
+        a.tap('#word-modal-back')
+        a.ok('‹ comes back to the same place on the map', mid() == 'ใจ' and all(abs(x - y) < 3 for x, y in zip(where(), was)), [where(), was])
+        touch([(0, 60)], [(40, 100)], [(80, 160)], [(100, 200)])
+        a.ok('zoomed in, a finger moves the map and does not close it', up() and where() != was, [where(), was])
+        for _ in range(4):
+            a.js("document.querySelector('.wf-zoom button').click()")
+            time.sleep(.35)
+        a.ok('− ends at the whole', not zoomed() and a.js("document.querySelector('.wf-zoom button').disabled"))
+        touch([(-20, 60), (20, 60)], [(-40, 60), (40, 60)], [(-70, 60), (70, 60)])
+        a.ok('a pinch zooms in', up() and mid() == 'ใจ' and zoomed())
+        touch([(-70, 60), (70, 60)], [(-40, 60), (40, 60)], [(-10, 60), (10, 60)])
+        a.ok('and out', up() and not zoomed() and a.js("!document.querySelector('.word-panel').style.transform"))
+        touch([(0, 60)], [(0, 90)], [(0, 130)], [(0, 200)])
+        a.ok('the whole in view: a swipe down closes, as ever', not up())
+        a.ev("showFamilyPop([...kids.keys()].find((k) => cardOf(k) && !partsOf(k).length && kidsOf(k).length === 5))")
+        a.ok('a small family: no dots, no zoom', dots() == 0 and not a.shown('.wf-zoom'))
+        a.ev('hideWordPop()')
+        seen, bad = a.ev(MAP_CHECK.replace('START', '0').replace('STEP', '40'))
+        a.ok('over some families: nothing hidden at any zoom, every word named furthest in', seen > 3 and bad == [], bad)
+        a.clean('the family map')
         return a
 
 

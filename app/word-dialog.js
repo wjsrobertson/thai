@@ -81,6 +81,10 @@ export function bindDialogSwipe() {
   const panel = els.wordModal.querySelector('.modal-panel');
   let g = null;
   panel.addEventListener('touchstart', (e) => {
+    if (g?.mode && g.mode !== 'none') { // a second finger, part way through a swipe (a pinch on a word's web): back in place
+      panel.classList.remove('dragging');
+      panel.style.transform = '';
+    }
     g = null;
     if (e.touches.length !== 1 || !wordPop) return;
     const t = e.touches[0];

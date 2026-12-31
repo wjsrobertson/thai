@@ -11,6 +11,7 @@ import { wordSearch } from './search.js';
 import { lineIcon, plural, popEl } from './ui.js';
 import { renderVocab, vocabBar } from './vocab.js';
 import { compoundParts, loadCompounds, partKnown } from './vocab-lists.js';
+import { dotRoom, wordMap } from './word-map.js';
 import { phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
 // ---------- who's related ----------
@@ -148,13 +149,12 @@ const RING = [[17, 13], [50, 9], [83, 13], [16, 50], [84, 50], [17, 87], [50, 91
 const LOW = [[17, 72], [83, 72], [50, 76], [17, 92], [83, 92], [50, 94]];
 
 // Where each word goes, in hundredths of the web: { key, x, y, to: which of them its line goes to, or none for the middle }.
-function webPlaces(key, page) {
+function webPlaces(key) {
   const parts = partsOf(key);
   const made = kidsOf(key);
   const out = [];
   const size = !parts.length ? 8 : made.length || parts.length > 2 ? 6 : 2;
-  let most = made.length;
-  const some = (list) => list.slice(page * size, (page + 1) * size);
+  const some = (list) => list.slice(0, size);
   if (size === 8) {
     some(made).forEach((k, i) => out.push({ key: k, x: RING[i][0], y: RING[i][1] }));
   } else if (size === 6) { // made of these, above; goes into those, below
@@ -164,11 +164,10 @@ function webPlaces(key, page) {
     parts.forEach((p, i) => {
       const to = out.push({ key: p, x: 50, y: i ? 74 : 26 }) - 1;
       const others = kidsOf(p).filter((k) => k !== key && !parts.includes(k));
-      most = Math.max(most, others.length);
       some(others).filter((k) => !out.some((o) => o.key === k)).forEach((k, m) => out.push({ key: k, x: m ? 81 : 19, y: i ? 91 : 9, to }));
     });
   }
-  return { out, pages: Math.max(1, Math.ceil(most / size)) };
+  return { out };
 }
 
 // A meaning in short, for a word in the web; the list and its dialog have the whole.
@@ -199,8 +198,10 @@ function settle(all, wide, high) {
   return false;
 }
 
-function drawWeb(web, key, at, again = false) {
-  const { out } = webPlaces(key, at.page);
+// The words named from the start are `webPlaces`' (up to eight); every other is a dot among them, near the word its line
+// goes to, the most used nearest, and the map names them as it's zoomed (word-map.js).
+function drawWeb(web, map, key, again = false) {
+  const { out } = webPlaces(key);
   const look = knownLook();
   const known = (k) => look.card(cardOf(k)) === 1;
   const node = (k, middle) => {
@@ -208,16 +209,60 @@ function drawWeb(web, key, at, again = false) {
     const b = popEl('button', 'wf-word' + (middle ? ' middle' : '') + (known(k) ? ' known' : ''));
     b.type = 'button';
     wordText(b, c, known(k));
+    const on = middle ? 0 : kidsOf(k).filter((x) => x !== key).length; // where it leads (2026-12-31): สนใจ +2
+    if (on) b.firstChild.append(popEl('span', 'wf-on', `+${on}`));
     b.title = middle ? `Open ${c.thai}` : `${c.thai}'s family`;
-    b.setAttribute('aria-label', `${c.thai}, ${c.english}${known(k) ? ', known' : ', new'}. ${middle ? 'Open the word' : 'Go to its family'}`);
-    b.addEventListener('click', () => (middle ? showWordPop(null, c) : showFamilyPop(k, { say: true })));
+    b.setAttribute('aria-label', `${c.thai}, ${c.english}${known(k) ? ', known' : ', new'}. ${on ? `In ${plural(on, 'more word')}. ` : ''}${middle ? 'Open the word' : 'Go to its family'}`);
+    b.addEventListener('click', () => {
+      if (b.classList.contains('dot')) return; // the map's: it goes in to it
+      if (middle) showWordPop(null, c); else showFamilyPop(k, { say: true });
+    });
     return b;
   };
   const nodes = [node(key, true), ...out.map((o) => node(o.key))];
   const wide = web.clientWidth;
   // As tall as the dialog has room for, with the buttons under it; taller when its words need it, and it scrolls.
-  placeWeb(web, nodes, out, Math.round(Math.max(320 * textScale(), Math.min(500, web.dataset.room))), 50, (o) => !known(o.key));
-  if (web.clientWidth !== wide && !again) drawWeb(web, key, at, true); // that height brought a scroll bar
+  const { all, lines, high } = placeWeb(web, nodes, out, Math.round(Math.max(320 * textScale(), Math.min(500, web.dataset.room))), 50, (o) => !known(o.key));
+  if (web.clientWidth !== wide && !again) return drawWeb(web, map, key, true); // that height brought a scroll bar
+  const rest = restOf(key, out);
+  if (!rest.length) return map.show([], { wide, high });
+  const svg = web.querySelector('svg');
+  const free = dotRoom(all, rest.length, wide, high);
+  const points = all.map((p, i) => ({ el: nodes[i], ...p, named: true, to: i ? (out[i - 1].to ?? -1) + 1 : 0, line: lines[i - 1] }));
+  const els2 = rest.map((r) => node(r.key));
+  web.append(...els2);
+  const half = (b) => [b.offsetWidth / 2 + 3, b.offsetHeight / 2 + 3];
+  const full = els2.map(half);
+  els2.forEach((b) => b.classList.add('thai'));
+  const thai = els2.map(half);
+  rest.forEach((r, i) => {
+    const to = points[r.to];
+    let best = 0;
+    free.forEach((f, n) => { if (Math.hypot(f.x - to.x, f.y - to.y) < Math.hypot(free[best].x - to.x, free[best].y - to.y)) best = n; });
+    const [{ x, y }] = free.splice(best, 1);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    if (!known(r.key)) line.classList.add('new');
+    svg.append(line);
+    points.push({ el: els2[i], x, y, w: full[i][0], h: full[i][1], tw: thai[i][0], th: thai[i][1], to: r.to, line });
+  });
+  map.show(points, { wide, high });
+}
+
+// The words with no place of their own: { key, to: which of [the middle, ...out] its line goes to }. For a word that makes
+// none, its parts' others, turn about, so each part has its most used near it.
+function restOf(key, out) {
+  const has = new Set([key, ...out.map((o) => o.key)]);
+  const made = kidsOf(key);
+  const from = made.length ? [[0, made]] : partsOf(key).length > 2 ? [] : partsOf(key).map((p) => [out.findIndex((o) => o.key === p) + 1, kidsOf(p)]);
+  const rest = [];
+  for (let i = 0; from.some(([, list]) => i < list.length); i++) {
+    for (const [to, list] of from) {
+      if (i >= list.length || has.has(list[i])) continue;
+      has.add(list[i]);
+      rest.push({ key: list[i], to });
+    }
+  }
+  return rest;
 }
 
 const textScale = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
@@ -238,14 +283,16 @@ function placeWeb(web, nodes, out, high, step, lit) {
   }
   web.style.height = `${high}px`;
   all.forEach((p, i) => Object.assign(nodes[i].style, { left: `${p.x}px`, top: `${p.y}px` }));
-  out.forEach((o, i) => {
+  const lines = out.map((o, i) => {
     const from = all[i + 1];
     const to = all[o.to === undefined ? 0 : o.to + 1];
     const line = document.createElementNS(NS, 'line');
     for (const [k, v] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) line.setAttribute(k, v);
     if (lit(o)) line.classList.add('new');
     svg.append(line);
+    return line;
   });
+  return { all, lines, high };
 }
 
 // `draw` whenever the web's width is new: the phone turned, the window resized, or it's first shown. Watched by a row
@@ -285,7 +332,7 @@ function familyList(title, keys, note) {
 
 // Each word gone to is a page of the dialog, so ‹ walks back the way you came. A word opened from the web closes back to
 // it (`home`); a close from the web goes to what the dialog was opened over, not back through the words walked.
-export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
+export function showFamilyPop(key, { say = false, at = { z: 1, x: 0.5, y: 0.5 } } = {}) {
   const card = cardOf(key);
   if (!card || !kids) return;
   if (say) popSay(cardSay(card));
@@ -297,23 +344,33 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   for (const b of wordPop.back) if (b.home === 'family') b.home = false;
   els.wordModalTr.textContent = 'Word family';
   els.wordModalEn.textContent = made.length ? familySize(made) : `${compoundParts[key] ? '' : 'from '}${parts.map((k) => cardOf(k).thai).join(compoundParts[key] ? ' + ' : ', ')}`;
-  const web = popEl('div', 'wf-web');
-  const { pages } = webPlaces(key, 0);
-  const next = popEl('button', 'ghost wf-next');
-  next.type = 'button';
-  next.hidden = pages < 2;
-  const label = () => { next.textContent = `Next few (${at.page + 1} of ${pages})`; };
-  next.addEventListener('click', () => {
-    at.page = (at.page + 1) % pages;
-    label();
-    drawWeb(web, key, at);
+  const web = popEl('div', 'wf-web pop-map');
+  // − and + for the map, and what to do with it (in place of Next few, 2026-12-31), when it has dots to open.
+  const zoom = popEl('div', 'wf-zoom');
+  const button = (name, path, by) => {
+    const b = popEl('button', '');
+    b.type = 'button';
+    b.title = name;
+    b.setAttribute('aria-label', name);
+    b.append(lineIcon('zoom-icon', '0 0 24 24', path));
+    b.addEventListener('click', () => map.zoom(by));
+    return b;
+  };
+  const less = button('Zoom out', 'M5 12h14', -1);
+  const closer = button('Zoom in', 'M5 12h14M12 5v14', 1);
+  const hint = popEl('span', 'wf-hint');
+  zoom.append(less, closer, hint);
+  const map = wordMap(web, at, ({ all, most }) => {
+    less.disabled = all;
+    closer.disabled = most;
+    hint.textContent = all ? 'Tap a dot for its word' : 'Drag to look round';
   });
-  label();
+  zoom.hidden = !restOf(key, webPlaces(key).out).length;
   // The middle word's Add and Play, beside Next few: it's a place to find new words (2026-12-30, the user's call).
   const foot = popEl('div', 'wf-foot');
   const acts = popEl('span', 'pw-actions');
   acts.append(reviewButton(key, card.thai), ...playButton(cardSay(card), `Play ${card.thai}`).children);
-  foot.append(next, acts);
+  foot.append(zoom, acts);
   els.wordModalBody.replaceChildren(web, foot, ...[
     familyList(compoundParts[key] ? 'Made of' : 'From', parts),
     familyList('Makes', made, made.length > 1 ? 'The most used first.' : ''),
@@ -324,8 +381,8 @@ export function showFamilyPop(key, { say = false, at = { page: 0 } } = {}) {
   const panel = els.wordModal.querySelector('.modal-panel');
   const cs = getComputedStyle(els.wordModal);
   web.dataset.room = els.wordModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - panel.querySelector('.modal-head').offsetHeight - 80;
-  drawWeb(web, key, at);
-  onWidth(web, foot, () => drawWeb(web, key, at), web.clientWidth);
+  drawWeb(web, map, key);
+  onWidth(web, foot, () => drawWeb(web, map, key), web.clientWidth);
   els.wordModalClose.focus({ preventScroll: true });
 }
 

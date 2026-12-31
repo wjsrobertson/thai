@@ -14921,7 +14921,7 @@ this feature behind it - then add it please".
 - **The web** (`app/word-family.js`, `showFamilyPop`) is a page of the word dialog. The word is in the middle with eight of the words it
   makes round it, the most used first, known or not (the user's call). New ones stand out in the accent, and
   ones you know are quiet, with a ✓; the title counts the new ("80 words · 78 new"). It was the other way round at first (the user, the same
-  day: "I think this would vbe better as a place to find new words"). The middle word's Add and Play are beside Next few.
+  day: "I think this would vbe better as a place to find new words"). The middle word's Add and Play are beside Next few (now − and +: "The web as a map", below).
   A compound has its parts above and what it makes below; one that makes nothing has its two parts, each with two others they make.
   A tap moves a word to the middle and says it; the middle one opens its dialog. **Next few** goes through the rest.
 - **Under it, the whole family as a list,** 12 at a time, so nothing is only in the web (the user: "how do we know we arent' mssing
@@ -14989,3 +14989,17 @@ The user: the page "relies on browsing through all the words you know. with hund
 - Each row has Play, for its word (the user's request, the same day).
 - **Show all** puts every family of a word you know under the picks, the biggest first, 30 at a time.
 - Grouping by topic was looked at and left: over half are Grammar, Spoken Thai, Basics or Core Words.
+
+### The web as a map: every word on it (2026-12-31)
+
+The user: "It is a shame we can't show all the links, but of course there are too many", then of the ideas "just go ahead and do it, we can revert if it doesn't work well". It's one commit, for that. In place of Next few, which swapped eight words for eight others.
+
+- **Every word is on the web from the start.** Up to eight are named, in the places they had (`webPlaces`); the rest are dots, on a staggered grid as wide as there's room for (`dotRoom`), the most used nearest. A word that makes none
+  has its parts' other words as dots round each part (ใจดี: ใจ's and ดี's), where it had two each. One made of three or more has only its parts, as before.
+- **Zooming in names them** (`word-map.js`). Distances grow and words stay the size they're read at. A dot becomes its Thai, then its Thai and meaning, once that covers no other word or dot, so nothing is hidden at any zoom. As far
+  in as it goes is where every word is named.
+- A tap on a dot (or within 40px) goes in to it; then a tap on the word goes to its family. − and + are under the web; two fingers pinch; a computer drags, and zooms with Ctrl and the wheel.
+- **One finger is the dialog's until it's zoomed in** (scroll, swipe to close or back), then it moves the map. ‹ comes back to the same place at the same zoom (`at`).
+- **+2** on a word is how many more words it's in, so you can see which lead on.
+- A family with no more words than places (eight or fewer) is as it was: no dots, no zoom.
+- Checked by `family_map` in tools/tests/app.py (touches included) and `MAP_CHECK`, at 390x664, 430x844, 1280x800 and text size 2.

@@ -3535,6 +3535,16 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-th { display: block; font-size: calc(19px * var(--fs, 1)); line-height: 1.45; overflow-wrap: anywhere; }
 .wf-word.middle .wf-th { font-size: calc(30px * var(--fs, 1)); font-weight: 700; }
 .wf-en { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: calc(13px * var(--fs, 1)); }
+/* The map (word-map.js, 2026-12-31): a word with no room yet is a dot, then its Thai alone, then with its meaning. One finger
+   scrolls the dialog until it's zoomed in, then moves the map. */
+.pop-map { overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pop-map.zoomed { touch-action: none; cursor: grab; }
+.pop-map line.far { stroke-width: 1; opacity: .4; }
+.wf-word.thai { min-height: 36px; }
+.wf-word.thai .wf-en, .wf-word.dot > * { display: none; }
+.wf-word.dot { width: 10px; height: 10px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--accent); }
+.wf-word.dot.known { background: var(--muted); }
+.wf-on { margin-left: 5px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-weight: 400; white-space: nowrap; } /* the words it's in, in turn */
 /* The small one in a word's dialog (familySection, 2026-12-31): one button, its words not buttons of their own, too small to hit.
    The dialog's own word is lit in another's family; three words or fewer are chips. */
 .wf-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -3563,8 +3573,12 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-row-via { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .wf-row-some { overflow: hidden; font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
 .wf-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 10px 0 2px; }
-.wf-next { flex: 1; min-height: 44px; }
-.wf-next[hidden] { display: none; }
+.wf-zoom { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
+.wf-zoom[hidden] { display: none; }
+.wf-zoom button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--control-border); border-radius: 50%; background: var(--panel-2); color: var(--ink); cursor: pointer; }
+.wf-zoom button:disabled { opacity: .4; cursor: default; }
+.zoom-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.wf-hint { min-width: 0; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.3; }
 .wf-note { margin: 0; padding: 0 2px 4px; color: var(--muted); }
 /* Where the word comes from, at the foot (2026-12-29). */
 .pop-origin { margin: 12px 0 0; border-top: 1px solid var(--border); }
