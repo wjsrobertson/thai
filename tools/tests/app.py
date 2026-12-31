@@ -407,6 +407,7 @@ def family_map(open_app):
         a.ok('dots of ใจ… to the right, …ใจ to the left', sides[0] > 60 and sides[1] < -20, sides)
         a.ok('the eight named are the most used, whatever their side', a.ev(f"(() => {{ const o = webPlaces({root!r}).out.map((x) => x.key); return o.length === 8 && kidsOf({root!r}).slice(0, 8).every((k) => o.includes(k)); }})()"))
         a.ok('a named word is on its own side while it has room (รถ)', a.ev("(() => { const k = [...kids.keys()].find((x) => x.startsWith('รถ::')); return webPlaces(k).out.filter((o) => sideOf(o.key, k) > 0 && o.x > 50).length === 3; })()"))
+        a.ok('its title is the word, and what it makes', a.text('#word-modal-en').startswith('ใจ makes '), a.text('#word-modal-en'))
         a.ok('the less used, the smaller and fainter', a.js("(() => { const d = [...document.querySelectorAll('.wf-word.dot:not(.known)')]; const [p, q] = [d[0], d.at(-1)].map((e) => getComputedStyle(e)); return parseFloat(p.width) > parseFloat(q.width) + 2 && p.backgroundColor !== q.backgroundColor; })()"))
         a.js("(() => { const e = document.querySelector('.wf-word.dot'); window.__dot = e; const r = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + 5, clientY: r.top + 5 })); })()")
         time.sleep(.5)

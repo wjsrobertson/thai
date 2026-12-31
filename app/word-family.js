@@ -393,8 +393,12 @@ export function showFamilyPop(key, { say = false, at = { z: 1, x: 0.5, y: 0.5 } 
   const further = furtherOf(key);
   popEnter(() => showFamilyPop(key, { at }), { home: 'family' });
   for (const b of wordPop.back) if (b.home === 'family') b.home = false;
-  els.wordModalTr.textContent = 'Word family';
-  els.wordModalEn.textContent = made.length ? familySize(made) : `${compoundParts[key] ? '' : 'from '}${parts.map((k) => cardOf(k).thai).join(compoundParts[key] ? ' + ' : ', ')}`;
+  // Its title is the word, and what the count counts (2026-12-31, the user's points: it was "Word family 5 words · 5 new",
+  // over a web of eight, the word itself and the two it's made of among them).
+  els.wordModalTr.textContent = '';
+  const name = popEl('span', 'wf-title', card.thai);
+  name.lang = 'th';
+  els.wordModalEn.replaceChildren(name, made.length ? ` makes ${familySize(made)}` : ` ${compoundParts[key] ? 'is' : 'is from'} ${parts.map((k) => cardOf(k).thai).join(compoundParts[key] ? ' + ' : ', ')}`);
   const web = popEl('div', 'wf-web pop-map');
   // − and + for the map, and what to do with it (in place of Next few, 2026-12-31), when it has dots to open.
   const zoom = popEl('div', 'wf-zoom');

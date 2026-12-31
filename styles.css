@@ -3577,6 +3577,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-row-via { color: var(--muted); font-size: calc(15px * var(--fs, 1)); }
 .wf-row-some { overflow: hidden; font-size: calc(16px * var(--fs, 1)); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
 .wf-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 10px 0 2px; }
+.wf-title { color: var(--accent); font-size: calc(22px * var(--fs, 1)); font-weight: 700; }
 .wf-zoom { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
 .wf-zoom[hidden] { display: none; }
 .wf-zoom button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--control-border); border-radius: 50%; background: var(--panel-2); color: var(--ink); cursor: pointer; }
