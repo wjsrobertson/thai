@@ -15101,3 +15101,6 @@ The user, of a word opened from the Dictionary: "(or any other location) - I thi
 - **No conflict found:** a tap on the row only closed the dialog and changed the page; ✕, Escape and a swipe down or right still close it, as does the tab bar.
 - **As they were:** the picker, One by one and Check new words, under the row (`placeUnderRow`; the picker by the user's call of 2026-12-24). A word opened over one covers the row, and closes back to it.
 - Its heading keeps clear of the status bar (`safe-area-inset-top`), should the page ever reach under it.
+- **Nor two ways out, one over the other** (the user, the same day, of ความ opened from Phrases from your words: "there are two rows with a back button. the top one is redundant"). The word
+  dialog's was put right by the above. One by one and Check new words, opened from Phrases and Stories from your words, had the page's ‹ over their ✕: they cover it now too, as would
+  the picker. That row (`.vocab-top`) is a title and ‹, not a menu. Where the row is a menu (Learn | List | Cards), they still start under it.

@@ -49,7 +49,7 @@ exec(head.split("    def fit(")[0].replace('9421', str(PORT_OWN)).replace('learn
     ok('a word over the wizard', top() == 'word-modal', top()); touch('.tabs button'); ok('one tap closes both; the Add kept', clear() and n == 1 == ev("targetWords('words').size"), [top(), n])
     # The pinned row above it does what it says.
     reset(); start("a topic's words"); hit = touch('.section-bar [data-study-page=flashcards]'); ok('Cards in the pinned row: Cards, no wizard', hit is True and clear() and ev("state.view") == 'flashcards', [hit, ev("[!!phraseSort, state.view]")])
-    reset(); start('Phrases from your words'); hit = touch('#vocab-phrases-done'); ok('‹ on the phrases: the Vocabulary page', hit is True and clear() and ev("!state.vocabPhrases"), [hit, top(), ev("state.vocabPhrases")])
+    reset(); start('Phrases from your words'); hit = touch('#vocab-phrases-done'); ok("the phrases' ‹ is covered: one way out, not two", hit is not True and top() == 'phrase-sort', [hit, top()])
     # Change's dialog, over the wizard: what a tap on the tab bar reaches.
     reset(); start("a topic's words"); tap('#ps-change'); hit = touch('.tabs button'); print('     with Change open, the tab bar:', hit, '| on top', top(), '| wizard', ev("!!phraseSort"))
     # And ✕ from a Vocabulary list still goes back to its dialog.

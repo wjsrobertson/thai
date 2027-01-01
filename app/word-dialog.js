@@ -530,9 +530,10 @@ const wordModalShows = (card) => !els.wordModal.hidden && els.wordModalBody.quer
 // On a phone One by one, Check new words and the picker sit between the pinned top row and the tab bar (mobile.css), leaving
 // both in sight and in reach: they start where the row ends (the picker since 2026-12-24, the user's call: it covered both).
 // The word dialog did from 2026-10-14; since 2027-01-01 it covers the top row, wherever it's opened (the user's call).
-// The Dictionary's row is its Thai | English (.dict-pin), not its search.
+// The Dictionary's row is its Thai | English (.dict-pin), not its search. Vocabulary's pages' (.vocab-top) is no menu, only a
+// title and ‹, so it's covered: its ‹ sat right over the dialog's own way out (2027-01-01, the user's report).
 export function placeUnderRow(modal) {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-pin, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-pin, .time-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
   modal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
 }
 export function showWordModal() {

@@ -559,7 +559,8 @@ html.settings-open .tab-more { color: var(--accent); }
    under it from 2026-10-14). One by one, Check new words and the picker (2026-12-24, the user's call) do start under the
    row: its foot is --modal-top, set by placeUnderRow. */
 :is(.modal.word-modal, #deck-picker) { top: var(--modal-top, 0px); bottom: calc(var(--tabbar-h) + var(--foot)); }
-#word-modal .word-head { padding-top: calc(12px + env(safe-area-inset-top, 0px)); } /* clear of the status bar, should the page reach under it */
+/* Clear of the status bar, should the page reach under it, where there's no row over it. */
+:is(.word-modal .word-head, #deck-picker .modal-head) { padding-top: calc(12px + max(0px, env(safe-area-inset-top, 0px) - var(--modal-top, 0px))); }
 /* The page is still locked behind it by html's overflow: hidden, but body's `hidden` made body a
    scroll box, and the pinned row then stuck to it, not the screen: scrolled away, it was gone from
    above the dialog. `clip` makes no scroll box. */
