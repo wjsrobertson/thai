@@ -673,6 +673,66 @@ def stories(open_app):
 
 
 @test
+def tile_drag(open_app):
+    """Build's and Put in order's tiles dragged, by a finger and a mouse: into the line, along it, after a miss, and off it."""
+    with open_app(size='390x763') as a:
+        def drag(frm, to, mouse=False, end=True):
+            """From a tile's middle to `to`: [selector, 'before' | 'after' | 'mid']; `end` False leaves it held."""
+            at = lambda sel, side: a.js(f"(() => {{ const r = [...document.querySelectorAll({json.dumps(sel[0])})][{sel[1]}].getBoundingClientRect(); return [{{ before: r.left + 2, after: r.right - 2, mid: r.left + r.width / 2 }}[{json.dumps(side)}], r.top + r.height / 2]; }})()")
+            (x, y), (p, q) = at(frm, 'mid'), at(to[0], to[1])
+            for k in range(8):
+                px, py = x + (p - x) * k / 7, y + (q - y) * k / 7
+                if mouse:
+                    a.ws.call('Input.dispatchMouseEvent', type='mousePressed' if not k else 'mouseMoved', x=px, y=py, button='left', buttons=1, clickCount=1)
+                else:
+                    a.ws.call('Input.dispatchTouchEvent', type='touchStart' if not k else 'touchMove', touchPoints=[{'x': px, 'y': py}])
+            if not end:
+                return
+            if mouse:
+                a.ws.call('Input.dispatchMouseEvent', type='mouseReleased', x=p, y=q, button='left', clickCount=1)
+            else:
+                a.ws.call('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+            a.until('performance.now() > swallowClickUntil', 'the drag to be over')
+        a.ev("practiseStory('build', state.decks.find((d) => d.passage && practiceLines('build', d).length > 2))")
+        places = {
+            'Build': ('#story-practice', 'state.storyPractice', 'run.q.tiles.length', 'renderStoryPractice()', 'buildCheck()'),
+            'Put in order': ('#grammar-quiz', 'state.grammarQuiz', 'run.tiles.length', 'renderGrammarQuiz()', 'checkGrammarOrder()'),
+        }
+        for name, (box, run, count, draw, check) in places.items():
+            if name == 'Put in order':
+                a.ev("goTo('grammar'); setPreferences({ grammarQuizKind: 'order' }); goGrammarPage('quiz')")
+                a.ev("document.querySelectorAll('#grammar-quiz [role=radio]')[1].click()")
+            a.until(f'!!{run}?.q && !!document.querySelector("{box} .sp-pool .sp-tile")', name)
+            pos = a.ev(f'{run}.pos ?? 0')
+            for mouse in (False, True):
+                how = f"{name}, {'a mouse' if mouse else 'a finger'}"
+                placed = lambda: a.ev(f'{run}.placed')
+                a.ev(f'(() => {{ const run = {run}; run.placed = []; run.marks = null; {draw}; }})()')
+                pool, line = f'{box} .sp-pool .sp-tile', f'{box} .sp-slots .sp-tile[data-tile]'
+                first, second = (a.js(f"+document.querySelectorAll({json.dumps(pool)})[{k}].dataset.tile") for k in (0, 1))
+                drag((pool, 0), ((f'{box} .sp-slots', 0), 'mid'), mouse)
+                a.ok(f'{how}: into an empty line', placed() == [first], placed())
+                drag((pool, 0), ((line, 0), 'before'), mouse)
+                a.ok(f'{how}: in front of another', placed() == [second, first], placed())
+                drag((line, 0), ((line, 1), 'after'), mouse)
+                a.ok(f'{how}: along the line', placed() == [first, second], placed())
+                drag((line, 0), ((pool, 0), 'mid'), mouse)
+                a.ok(f'{how}: off the line', placed() == [second], placed())
+                a.ev(f'(() => {{ const run = {run}; const words = (t) => (run.q.tiles ? run.q.tiles[t] : run.q.words[t]); run.placed = Array.from({{ length: {count} }}, (_, i) => i); if (run.placed.every((t, k) => words(t) === run.q.words[k])) run.placed.reverse(); {draw}; {check}; }})()')
+                was = placed()
+                a.ok(f'{how}: a miss is marked', a.ev(f'!!{run}.marks'))
+                drag((line, 0), ((line, 1), 'after'), mouse)
+                a.ok(f'{how}: after a miss, only the one dragged moves', placed() == [was[1], was[0], *was[2:]] and a.ev(f'!{run}.marks'), [was, placed()])
+                a.ok(f'{how}: nothing left behind', not a.shown('.sp-tile.dragging') and not a.shown('.sp-drop'))
+                n = len(placed())
+                a.tap(line)
+                a.ok(f'{how}: a tap still takes one off', len(placed()) == n - 1)
+            a.ok(f'{name}: still on the same line', a.ev(f'{run}.pos ?? 0') == pos)
+        a.clean('dragging tiles')
+        return a
+
+
+@test
 def vocabulary(open_app):
     """Going through the most used words: Yes and No saved, Undo, and Home's share follows."""
     with open_app() as a:

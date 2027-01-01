@@ -15122,3 +15122,15 @@ word dialog was offered too; the user's call: "just step 1 please. add desciptio
 
 The user, of Stories → Build with two words marked out of place: "I could not press the check button for some reason". It could be pressed, but checked the same order again and drew the same
 screen. Once a Check has marked words wrong the button is **Try again**, and sends those back to the tiles, as a tap on a tile did and still does; then Check once all are placed. Enter too. Grammar's Put in order was the same, and has it too.
+
+### Tiles can be dragged (2027-01-01)
+
+The user: "Can you add drag/drop to the word buttons here - it is a bit painful redoing long sentences where the mistake is early". A word out of place early on puts
+all after it out too, and a tap, or Try again, took every one of those off.
+
+- **`bindTileDrag`** (tile-drag.js), for Build and Grammar's Put in order: a tile goes from the pool into the line at any place, along the line, or off it (let go more than 28px from the line). Only the one
+  dragged moves, after a miss too, whose marks then go. A copy follows the finger and an accent bar shows where it'd land; the tiles stay put till it's let go, as a line that wrapped again with every move would
+  be hard to aim at. Never before who's speaking.
+- **Taps do what they did**, so nothing needs a drag (WCAG 2.5.7). A press is a drag after 8px.
+- **A tile isn't the card's:** a drag from one doesn't scroll (`touch-action: none`), change the line (Build's swipe) or go back (a Grammar section's quiz). Elsewhere on the card those work as before.
+- Checked by the `tile-drag` test, with touches and a mouse. Not on a real iPhone.

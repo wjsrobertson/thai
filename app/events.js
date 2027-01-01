@@ -11,7 +11,7 @@ import { cardSay } from './data.js';
 import { answerDate, bindDateSwipe, dateCard, dateQuizDir, nextDateQuestion, setDate, stepMonth, todayParts } from './date-page.js';
 import { bindProgress } from './day-log.js';
 import { renderDictionary, setDictLang } from './dictionary.js';
-import { goGrammarPage, handleGrammarKey, onGrammar, toggleGrammarMenu } from './grammar-page.js';
+import { dragGrammarTile, goGrammarPage, handleGrammarKey, onGrammar, toggleGrammarMenu } from './grammar-page.js';
 import { leaveLesson } from './lessons.js';
 import {
   addingFrom, closeMoveWords, doneAdding, kindNoun, listScopeId, openAddWords, setInTarget, targetList, targetName, targetWords,
@@ -35,9 +35,10 @@ import { setupSpeaking } from './speaking.js';
 import { els, state } from './state.js';
 import { getPreferences, setPreferences } from './store.js';
 import { applyReaderToggles, pauseReadStories, readStories, renderReadingList, runStoryId, stopReadStories, storyRunOn } from './stories.js';
-import { goStoryPage, handleStoryPracticeKey, holdPracticeNext, nextChev, storyPage } from './story-practice.js';
+import { buildDrag, goStoryPage, handleStoryPracticeKey, holdPracticeNext, nextChev, storyPage } from './story-practice.js';
 import { goStudyLearn } from './study-learn.js';
 import { closeSync, syncOpen } from './sync-page.js';
+import { bindTileDrag } from './tile-drag.js';
 import {
   answerTime, bindTimeSwipe, goTimePage, nextTimeQuestion, renderTimeSection, stepTime, timeCard, timeKind, timePage, timeQuizDir,
 } from './time-page.js';
@@ -255,6 +256,8 @@ export function bindEvents() {
   // A press in the card or on an answer, once answered, holds the move to the next word (answerTone).
   const holdToneNext = () => { if (state.toneQuiz?.picked != null) clearTimeout(toneStepTimer); };
   [els.tlPlay.closest('.tl-q'), els.tlAnswers].forEach((el) => el.addEventListener('pointerdown', holdToneNext));
+  bindTileDrag(els.storyPractice, buildDrag);
+  bindTileDrag(els.grammarQuiz, dragGrammarTile);
   els.storyPractice.addEventListener('pointerdown', (e) => { if (e.target.closest('.sp-card')) holdPracticeNext(); }); // practiceAutoNext
   els.tlNext.append(nextChev());
   els.tlNext.addEventListener('click', () => nextToneQuestion());

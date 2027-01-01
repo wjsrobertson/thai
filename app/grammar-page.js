@@ -16,6 +16,7 @@ import { els, state } from './state.js';
 import { autoNextOn, getPreferences, getSettings, loadStore, saveStore, setPreferences } from './store.js';
 import { sentenceText } from './stories.js';
 import { nextChev, practiceTranslit } from './story-practice.js';
+import { movedTile } from './tile-drag.js';
 import { cap, fmtCount, noteText, popEl, shuffled, speakerIcon, TOUCH_SCREEN } from './ui.js';
 
 // ---------- Grammar (grammar.js, 2026-12-16) ----------
@@ -483,6 +484,13 @@ function takeBackWrong(quiz) {
   quiz.placed = quiz.placed.filter((_, k) => quiz.marks[k]);
   quiz.marks = null;
 }
+export function dragGrammarTile(tile, at) { // as buildDrag
+  const quiz = state.grammarQuiz;
+  const placed = quiz?.tiles && !quiz.done && movedTile(quiz.placed, tile, at);
+  if (!placed) return;
+  Object.assign(quiz, { placed, marks: null, msg: '' });
+  renderGrammarQuiz();
+}
 // After a miss, Try again: the wrong ones back (as buildCheck, 2027-01-01).
 function checkGrammarOrder() {
   const quiz = state.grammarQuiz;
@@ -500,7 +508,7 @@ function checkGrammarOrder() {
   if (wrong) {
     if (quiz.ok === null) quiz.ok = false;
     quiz.marks = marks;
-    quiz.msg = `${fmtCount(wrong)} words are out of place. Tap one to fix it.`;
+    quiz.msg = `${fmtCount(wrong)} words are out of place. Drag or tap to fix it.`;
     renderGrammarQuiz();
     return;
   }
@@ -564,6 +572,7 @@ function renderGrammarQuiz() {
   const slots = kind === 'order' ? popEl('div', 'sp-slots gr-slots') : null;
   const tileOf = (t, className, tap) => {
     const b = Object.assign(popEl('button', `sp-tile${className}`, q.words[t]), { type: 'button', lang: 'th' });
+    b.dataset.tile = t;
     b.addEventListener('click', tap);
     return b;
   };

@@ -186,7 +186,7 @@ const PAGE_BACKS = [
   ['#vocab-phrases-done', '#vocab-phrases'], ['#vocab-stories-done', '#vocab-stories'], ['#vocab-families-done', '#vocab-families'], ['#vocab-done', '#vocab-run'],
   ['#dict-back', '#dict-head, #dict-table'], ['.gr-run-back', '#grammar-quiz'],
 ];
-const OWN_SWIPES = '#vocab-phrase-rows, #vocab-story-rows, #vocab-card, #dict-table tbody, input, textarea, select';
+const OWN_SWIPES = '#vocab-phrase-rows, #vocab-story-rows, #vocab-card, #dict-table tbody, .sp-tile[data-tile]:not(:disabled), input, textarea, select';
 export function bindPageSwipe() {
   const root = document.documentElement;
   const pageBack = () => {

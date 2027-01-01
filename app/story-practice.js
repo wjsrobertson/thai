@@ -12,6 +12,7 @@ import { lineCard, listedStories, READING_COMMON, renderReading, sentenceText, s
 import { storyById } from './story-lists.js';
 import { typedSlip, typeThaiKey } from './type-mode.js';
 import { noteTypedKeys } from './typing-page.js';
+import { movedTile } from './tile-drag.js';
 import { fmtCount, lineIcon, popEl, SCROLL_BEHAVIOR, shuffled, speakerIcon, swallowClicks, toast } from './ui.js';
 import { hideWordPop, popEnter, popFrom, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
@@ -496,7 +497,7 @@ export function renderStoryPractice() {
   if (!box.dataset.swipe) { // a swipe across the card: the next line, or the one before (2026-12-02)
     box.dataset.swipe = '1';
     let from = null;
-    box.addEventListener('touchstart', (e) => { from = e.target.closest('.sp-card') && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    box.addEventListener('touchstart', (e) => { from = e.target.closest('.sp-card') && !e.target.closest('.sp-tile[data-tile]:not(:disabled)') && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
     box.addEventListener('touchend', (e) => {
       if (!from) return;
       const t = e.changedTouches[0];
@@ -777,6 +778,7 @@ function buildCard(run, d) {
     const b = popEl('button', 'sp-tile' + (run.marks ? (run.marks[k] ? ' ok' : ' bad') : run.done ? ' ok' : ''), run.q.tiles[t]);
     b.type = 'button';
     b.lang = 'th';
+    b.dataset.tile = t;
     b.disabled = run.done;
     b.addEventListener('click', () => buildTap('placed', k));
     slots.append(b);
@@ -795,6 +797,7 @@ function buildCard(run, d) {
     const b = popEl('button', 'sp-tile', w);
     b.type = 'button';
     b.lang = 'th';
+    b.dataset.tile = t;
     b.addEventListener('click', () => buildTap('pool', t));
     pool.append(b);
   });
@@ -838,6 +841,15 @@ function takeBackWrong(run) {
   run.msg = '';
 }
 
+// A tile dragged (tile-drag.js): only it moves, after a Check too, so one wrong word early on is one drag.
+export function buildDrag(tile, at) {
+  const run = state.storyPractice;
+  const placed = run && !run.done && run.kind === 'build' && movedTile(run.placed, tile, at);
+  if (!placed) return;
+  Object.assign(run, { placed, marks: null, msg: '' });
+  renderStoryPractice();
+}
+
 // After a miss the button is Try again, and sends the wrong ones back. It stayed Check, and checked the same order again
 // with nothing to see for it (2027-01-01, the user's report: "I could not press the check button").
 function buildCheck() {
@@ -861,7 +873,7 @@ function buildCheck() {
   }
   run.ok = false;
   run.marks = marks;
-  run.msg = `${wrong === 1 ? 'One word is' : `${fmtCount(wrong)} words are`} out of place. Tap a tile to fix it.`;
+  run.msg = `${wrong === 1 ? 'One word is' : `${fmtCount(wrong)} words are`} out of place. Drag or tap to fix it.`;
   renderStoryPractice();
 }
 
