@@ -532,12 +532,12 @@
         <div class="reader-tools">
           <div class="reader-toggles" role="group" aria-label="Show under each line">
             <span class="reader-show">Show</span>
-            <button type="button" class="reader-toggle" id="reader-translit" aria-pressed="false">Transliteration</button>
+            <button type="button" class="reader-toggle" id="reader-translit" aria-pressed="false" aria-label="Transliteration (abc)" title="Transliteration"><span class="rt-full">Transliteration</span><span class="rt-short rt-tr">abc</span></button>
             <button type="button" class="reader-toggle" id="reader-english" aria-pressed="false">English</button>
           </div>
           <!-- Spacing changes the Thai line itself, so it isn't one of the "Show" options. -->
           <button type="button" class="reader-toggle reader-spaces" id="reader-spaces" aria-pressed="false"
-            aria-label="Spaces between words" title="Spaces between words">Word gaps</button>
+            aria-label="Word gaps (ก ข): spaces between words" title="Spaces between words"><span class="rt-full">Word gaps</span><span class="rt-short" lang="th">ก ข</span></button>
         </div>
         <div class="reader-lines" id="reader-lines"></div>
       </section>

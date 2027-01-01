@@ -640,18 +640,24 @@ html.modal-open body { overflow: clip; }
 /* Reader: drop the "Show" label (screen readers keep the group's "Show under each line") so
    Transliteration, English and Word gaps fit one row at the Larger text size. */
 .reader-show { display: none; }
-/* A story's dialog at a large text size was a jumble (2026-11-30, the user's screenshot): Read short
-   with the bookmark beside it, the toggles at their own widths and Word gaps alone at the right on a
-   row of its own. Now Read takes the row, the bookmark at its end; the three toggles share their rows,
-   each growing from its own width (all three on one row when they fit; else Transliteration and
-   English, and Word gaps across under them), so every row is filled edge to edge. */
-.story-actions #reading-read { flex: 1 1 auto; justify-content: center; }
-/* Its new words share the row with Read (2027-01-01); at a large text size that's tighter than Read's own least width. */
-.story-actions .story-new { flex: 1 1 auto; min-height: 44px; padding-inline: 8px; }
-.story-actions:has(.story-new) #reading-read { min-width: 0; padding-inline: 8px; }
+/* A story's dialog, sized by use (2027-01-01, the user: "the buttons sizes are not proportional to their usefulness or
+   likelyhood of a user pressing them"; Word gaps had a row to itself at a large text size). Read has the width that's left,
+   its new words their own ("9 new words" in full, the user's call), the bookmark at the end. Under them the three toggles,
+   one row at every text size: alike, short-named, and drawn smaller than the 44 they're pressed by. */
+.story-actions { gap: 8px; margin-bottom: 2px; }
+.story-actions #reading-read { flex: 1 1 auto; min-width: 0; min-height: 44px; padding-inline: 8px; justify-content: center; }
+.story-actions .story-new { flex: none; min-height: 44px; padding-inline: 10px; }
 .reader-toggles { display: contents; }
-.reader-tools { gap: 8px; }
-.reader-tools .reader-toggle { flex: 1 1 auto; margin-left: 0; }
+.reader-tools { flex-wrap: nowrap; gap: 8px; }
+.word-modal .reader-tools { padding-bottom: 2px; }
+.reader-tools .reader-toggle { position: relative; z-index: 0; flex: 1 1 0; min-height: 44px; margin-left: 0; padding: 0; border: 0; background: none; }
+.reader-tools .reader-toggle::before { content: ""; position: absolute; z-index: -1; inset: 6px 0; border: 1px solid var(--border); border-radius: 999px; }
+.reader-tools .reader-toggle[aria-pressed="true"]::before { border-color: var(--accent); background: var(--panel-2); }
+:root[data-theme="eink"] .reader-tools .reader-toggle[aria-pressed="true"] { border: 0; background: none; color: var(--on-accent); }
+:root[data-theme="eink"] .reader-tools .reader-toggle[aria-pressed="true"]::before { background: var(--ink); } /* black, as what's on is there */
+.rt-full { display: none; }
+.rt-short { display: inline; }
+.rt-tr { font-style: italic; } /* as transliteration is */
 
 /* The Alphabet's Write: its foot 18 over the tab bar, as Cards' (the pad is sized for it); with the page's own 24 it
    scrolled 6 px at every height (2026-12-16). */

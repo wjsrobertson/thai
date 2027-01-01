@@ -2293,6 +2293,9 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .story-actions { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .story-actions #reading-read { margin: 0; }
 .story-actions #reading-read[hidden] { display: none; }
+/* Read is what the dialog's for, so it's the filled one (2027-01-01, the user: "the buttons sizes are not proportional to their
+   usefulness"); reading, or paused, it's outlined as any Read is. */
+.story-actions #reading-read:not(.playing, .paused) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .story-new { white-space: nowrap; } /* its new words, as a list (storyNewButton) */
 .story-new .list-action-icon { width: 18px; height: 18px; margin-right: 0.4em; vertical-align: -0.2em; }
 .top-strip { display: none; } /* a phone's only (mobile.css) */
@@ -2375,6 +2378,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
   font-size: calc(13px * var(--fs, 1));
   cursor: pointer;
 }
+.rt-short { display: none; } /* a phone's (mobile.css) */
 @media (hover: hover) { .reader-toggle:hover { color: var(--ink); } }
 .reader-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel-2); }
 .reader-line { display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); }

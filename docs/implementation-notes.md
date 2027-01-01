@@ -15145,3 +15145,12 @@ home page? User could then add them to wordlists etc."
 - **New is what Stories from your words calls new** (`storyKnows`): no Yes in Vocabulary or from a word's dialog. Not answered counts; being solid on Cards doesn't make it known, as the user asked for "marked".
 - Counted each time the story's drawn, so marking a word known from it and coming back takes one off. All known: no button.
 - Checked by the `story-new-words` test.
+
+### The story dialog's buttons, sized by use (2027-01-01)
+
+The user (a screenshot at a large text size: Word gaps across a row of its own, Read among the smallest): "the buttons sizes are not proportional to their usefulness or likelyhood of a user pressing them do you have
+any ideas to remedy this?" Of the ideas, the two rows, with "9 new words" in full ("9 new" wouldn't say new what).
+
+- **Read is filled,** in the accent, and on a phone takes the width that's left; while reading or paused it's outlined, as before. Then the new words, as wide as their text, and the bookmark.
+- **On a phone the three toggles are one row at every text size,** equal and quieter: *abc*, English, ก ข. Drawn 32 tall, pressed by 44. A wider screen keeps their full names, and
+  a screen reader has them everywhere. An "Aa" button holding them was the other idea: English would be two taps.
