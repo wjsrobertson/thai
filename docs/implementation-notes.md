@@ -15241,3 +15241,14 @@ The user: "might be better it took into account other words in the story you kno
 - **Of lines with as many,** one a story before a second from any, then easiest story, then shortest, as before. A second line you can read comes before another story's that you can't.
 - **With nothing known,** the order is as it was.
 - About 6 ms for บ้าน, one of the words with most lines. Test: `story_lines_known`.
+
+## Stories with fewer new words (2027-01-01)
+
+The user: "The stories seem quite dense with words, which makes reading a new story require learning 4 or 5 words sometimes. What would be a good scoring and weighting system … adjust some stories and add a few new ones to get some quick wins". For most learners, not one person's words (the user's call).
+
+- **The score** is `tools/story_score.py`: a story's new words for someone who knows the 500, 750, 1,000, 1,500, 2,000 or 3,000 most used words (and what every beginner's topics teach: numbers, days, family, colours…, which subtitles have few of). Readable is 0 or 1 new, as Vocabulary's Ready. `edits` ranks the swaps by how many levels they make a story readable at; `try` scores an `add` file before it's written.
+- **What it found:** a median of about 30 words a story, over 80% of them said once. Knowing 1,000, a story had 10 new words in the median, and 33 of 1,833 were readable.
+- **36 stories edited,** a word or two each (Two Brothers' เท่ากัน, I'm Not Well's ไข้). Left where the word is the story's point (Beach Tomorrow's ว่ายน้ำ) or its line is a Grammar example (The Bus's ไม่มีที่นั่ง, What's This Called?'s จดไว้ก่อนนะ).
+- **21 new Little Stories** of five or six lines, most with one new word said again and again (Where's the Key?, The Same Amount, Two Big Fish).
+- **Readable now:** 500: 4 to 22, 750: 17 to 44, 1,000: 33 to 70, 1,500: 70 to 118, 2,000: 105 to 150, 3,000: 219 to 251.
+- No word is left in no story, and no topic fell below five. Three Grammar examples follow their changed lines.

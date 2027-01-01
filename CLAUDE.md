@@ -81,6 +81,8 @@ The user's calls (2026-12-24), after some stories were found unsuitable. They ho
 - **A real scene, not a string of target words** (2026-12-04), with Thai checked against docs/thai-writing.md.
 - **Changing a story keeps its words:** same id, and any word it drops goes elsewhere in that story or into another, so no
   word is left in none and no topic falls below five stories (`python3 -u tools/stories.py coverage`).
+- **Few new words** (2027-01-01): `python3 -u tools/story_score.py try FILE` says how many a story asks of learners at each level. An
+  Easy or Little one should be readable (0 or 1 new) by someone who knows the 1,000 most used; say its new word three times or so.
 - If an existing story seems unsuitable, list it with a suggestion; the user decides whether it changes.
 
 ## Data (data/decks.json)
