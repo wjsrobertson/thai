@@ -1591,6 +1591,14 @@ def topic_names(open_app):
                   n += 1; if (box(known).top < box(name).bottom - 1 || !/^\\d+\\/\\d+ known/.test(known.textContent) || name.scrollWidth > name.clientWidth || r.querySelector('.deck-row-count').checkVisibility()) bad.push(r.innerText); }
                 return [n, bad.slice(0, 5)]; })()""")
             a.ok(f'{kind}: every count under its name, clear of All, no name cut', lines[0] > 50 and not lines[1], lines)
+            steps = a.js("""(() => { const left = (e) => e.getBoundingClientRect().left, by = { cat: [], sub: [], topic: [], deep: [] };
+                for (const e of document.querySelectorAll('#deck-picker-tree .cat-name')) by.cat.push(left(e));
+                for (const e of document.querySelectorAll('#deck-picker-tree .sub-name')) by.sub.push(left(e));
+                for (const e of document.querySelectorAll('#deck-picker-tree .deck-row:not(.current) .deck-row-name')) by[e.closest('.sub-decks') ? 'deep' : 'topic'].push(left(e));
+                return Object.fromEntries(Object.entries(by).map(([k, v]) => [k, [...new Set(v.map(Math.round))]])); })()""")
+            one = {k: v[0] for k, v in steps.items() if len(v) == 1}
+            a.ok(f'{kind}: each level in from the one over it, a topic level with a group', all(len(v) <= 1 for v in steps.values()) and one['topic'] - one['cat'] >= 16
+                 and one.get('sub', one['topic']) == one['topic'] and one.get('deep', 999) - one['topic'] >= 16, steps)
             seen = [(r['over'], r['name']) for r in rows]
             a.ok(f'{kind}: no two alike under a heading', len(set(seen)) == len(seen), [x for x in seen if seen.count(x) > 1])
         a.ev('closeDeckPicker()')

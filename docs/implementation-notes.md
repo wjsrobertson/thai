@@ -15207,3 +15207,12 @@ The user, with a screenshot at a large text size: "this is a bit cramped. Perhap
 - **Categories aren't in capitals:** "TALKING ABOUT LANGUAGE" took three lines. In ink, semibold, a size over a group's.
 - **A topic's name isn't cut short** on a phone: it has the whole row, and two lines if it needs them. The row's class is `pick-topic` (`topic-row` is the page's bar).
 - Checked by the `topic-names` test, at the largest text size.
+
+## The topic picker's levels (2027-01-01)
+
+The user, with a screenshot: "it is not very apparent that Classifiers is a subsection of Grammar - this is even worse when nested 3 levels deep", and of the arrows, "they just look like dots to me".
+
+- **Each level is 16 further in** than the one over it, from a line under its parent's chevron: a category, its groups, their topics. A phone had a group level with its category. A topic in no group is level with the groups beside it. The same on every screen size.
+- **Names step down too:** category 17 semibold, group 16 semibold, topic 16 regular (it was 17, over its group's 16).
+- **The arrows stay,** as they say which rows open and which choose, but drawn: a 16px chevron in place of a 10px ▾.
+- Checked by the `topic-names` test.

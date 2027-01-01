@@ -584,8 +584,6 @@ html.modal-open body { overflow: clip; }
 .pick-topic .deck-row-desc { display: block; margin-top: 1px; }
 .pick-topic .deck-row-name { line-height: 1.25; white-space: normal; }
 .ty-pick-head, .ty-pick-note { margin-inline: 11px; } /* on the rows' text */
-.cat-decks { padding-left: 0; }
-.sub-decks { margin-left: 10px; }
 
 /* A board's grouped tiles (renderLetterBoard): five to a line at 375px and up, a group of five
    (the tone sets and chants) on one line down to 320px. */

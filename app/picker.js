@@ -378,7 +378,7 @@ function pickerHeader(prefix, name, countText, container, q, openSet, key) {
   const header = document.createElement('button');
   header.type = 'button';
   header.className = `${prefix}-header`;
-  header.innerHTML = `<span class="${prefix}-caret" aria-hidden="true">▾</span><span class="pick-head-text"><span class="${prefix}-name"></span><span class="${prefix}-count"></span></span>`;
+  header.innerHTML = `<span class="${prefix}-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 5.5l5 5 5-5"/></svg></span><span class="pick-head-text"><span class="${prefix}-name"></span><span class="${prefix}-count"></span></span>`;
   header.querySelector(`.${prefix}-name`).textContent = name;
   header.querySelector(`.${prefix}-count`).textContent = countText;
   header.addEventListener('click', () => {

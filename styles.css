@@ -558,7 +558,7 @@ html.modal-open body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 8px 12px 8px 4px;
   background: transparent;
   border: 0;
   width: 100%;
@@ -570,11 +570,11 @@ html.modal-open body {
   cursor: pointer;
 }
 @media (hover: hover) { .cat-header:hover { color: var(--ink); background: var(--panel-2); } }
-.cat-caret {
-  font-size: 10px;
-  width: 10px;
-  transition: transform .15s;
-}
+/* The tree's levels (2027-01-01, the user: "not very apparent that Classifiers is a subsection of Grammar"): each
+   16 further in than the last, from a line under its parent's chevron. A topic's name is level with a group's beside
+   it. The chevron is drawn: as a 10px ▾ it looked like a dot. */
+.cat-caret, .sub-caret { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .15s; }
+:is(.cat-caret, .sub-caret) svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cat-group.collapsed .cat-caret { transform: rotate(-90deg); }
 .cat-group.collapsed .cat-decks { display: none; }
 .cat-count {
@@ -588,35 +588,34 @@ html.modal-open body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 2px 0 8px 8px;
+  margin: 0 0 8px 11px;
+  padding: 2px 0 2px 6px;
+  border-left: 1px solid var(--control-border);
 }
+.cat-decks .deck-row { padding-left: 25px; }
+.cat-decks .sub-decks .deck-row { padding-left: 23px; }
+.cat-decks .deck-row-name { font-size: calc(16px * var(--fs, 1)); font-weight: 400; } /* under a group's, which was the smaller */
 
 /* Deck groups: a collapsible level between category and deck (deck.group in decks.json). */
 .sub-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  padding: 10px 14px;
+  padding: 10px 14px 10px 3px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
   text-align: left;
   color: var(--ink);
   font-size: calc(16px * var(--fs, 1));
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 @media (hover: hover) { .sub-header:hover {
   background: var(--panel-2);
   border-color: var(--border);
 } }
-.sub-caret {
-  font-size: 10px;
-  width: 10px;
-  color: var(--muted);
-  transition: transform .15s;
-}
 .sub-group.collapsed .sub-caret { transform: rotate(-90deg); }
 .sub-group.collapsed .sub-decks { display: none; }
 .sub-count {
@@ -629,9 +628,9 @@ html.modal-open body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-left: 18px;
-  padding: 2px 0 6px 8px;
-  border-left: 1px solid var(--border);
+  margin: 0 0 6px 11px;
+  padding: 2px 0 2px 6px;
+  border-left: 1px solid var(--control-border);
 }
 
 .deck-row {
