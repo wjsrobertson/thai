@@ -673,6 +673,38 @@ def stories(open_app):
 
 
 @test
+def story_new_words(open_app):
+    """A story's new words from its dialog, as a list for now: the ones not marked known, in its order, to add to a list."""
+    with open_app() as a:
+        a.ev("loadVocabFreq()")
+        a.ev(USED)
+        pick = "state.decks.find((d) => d.passage && storyWordsOf(d).filter((w) => !storyKnows(d, w, knownMap(), knownLook())).length > 6)"
+        a.ev(f"goTo('stories'); showStoryPop(null, {pick})")
+        fresh = a.ev(f"(() => {{ const d = {pick}; return storyWordsOf(d).filter((w) => !storyKnows(d, w, knownMap(), knownLook())); }})()")
+        a.ok('it says how many', a.text('.story-new').strip() == f'{len(fresh)} new words', a.text('.story-new'))
+        a.ev(f"(() => {{ const d = {pick}; showWordPop(null, storyNewCard(d, {fresh[0]!r})); }})()")
+        a.js("[...document.querySelectorAll('#word-modal button')].find((b) => b.textContent.includes('I know this word')).click()")
+        a.tap('#word-modal-close')
+        a.ok('a word marked known from it is no longer one', a.text('.story-new').strip() == f'{len(fresh) - 1} new words', a.text('.story-new'))
+        a.tap('.story-new')
+        rows = a.js("[...document.querySelectorAll('#wordlist-section td.col-thai')].filter((e) => e.checkVisibility()).map((e) => e.textContent.trim())")
+        a.ok('a list of them, the dialog closed', not a.shown('#word-modal') and a.ev("[state.view, state.kind]") == ['wordlist', 'words'] and rows == fresh[1:], [rows, fresh])
+        a.ok("with a topic's buttons", a.shown('.wordlist-select') and a.shown('.wordlist-add-all'))
+        n = a.ev("targetWords('words').size")
+        a.js("[...document.querySelectorAll('.wordlist-add-all')].find((b) => b.checkVisibility()).click()")
+        a.until("!els.confirmModal.hidden", 'it asks')
+        a.ev('closeConfirm(true)')
+        a.until(f"targetWords('words').size > {n}", 'Add all to list')
+        a.reload()
+        a.ev("goTo('words'); setView('wordlist', { section: 'words' })")
+        a.ok('still there after a reload', a.ev('currentScope()?.id') == 'try:story-new' and a.js("[...document.querySelectorAll('#wordlist-section td.col-thai')].filter((e) => e.checkVisibility()).length") == len(rows))
+        a.ev(f"(() => {{ const d = {pick}; const st = loadStore(); storyWordsOf(d).forEach((w) => {{ st.known[w] = 1; }}); st.knownCards = {{}}; saveStore(st); showStoryPop(null, d); }})()")
+        a.ok('all known: no button', a.shown('#reading-read') and not a.shown('.story-new'))
+        a.clean('a story\'s new words')
+        return a
+
+
+@test
 def tile_drag(open_app):
     """Build's and Put in order's tiles dragged, by a finger and a mouse: into the line, along it, after a miss, and off it."""
     with open_app(size='390x763') as a:

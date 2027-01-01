@@ -15134,3 +15134,14 @@ all after it out too, and a tap, or Try again, took every one of those off.
 - **Taps do what they did**, so nothing needs a drag (WCAG 2.5.7). A press is a drag after 8px.
 - **A tile isn't the card's:** a drag from one doesn't scroll (`touch-action: none`), change the line (Build's swipe) or go back (a Grammar section's quiz). Elsewhere on the card those work as before.
 - Checked by the `tile-drag` test, with touches and a mouse. Not on a real iPhone.
+
+## A story's new words, as a list for now (2027-01-01)
+
+The user: "In the story dialog - can we add a button that opens all words in the story that the user has not marked as known in a temporary list, a bit like some of those that open from the
+home page? User could then add them to wordlists etc."
+
+- **"12 new words", beside Read** (`storyNewButton`, stories.js). It closes the story and opens them on Words' List, in the story's order, each in the meaning it has there, with a topic's Select into list, Add all to
+  list and Read all; Learn and Cards go by it too. One of Try next's sets (`try:story-new`), so it isn't among your lists, and the next story's takes its place. No store change.
+- **New is what Stories from your words calls new** (`storyKnows`): no Yes in Vocabulary or from a word's dialog. Not answered counts; being solid on Cards doesn't make it known, as the user asked for "marked".
+- Counted each time the story's drawn, so marking a word known from it and coming back takes one off. All known: no button.
+- Checked by the `story-new-words` test.

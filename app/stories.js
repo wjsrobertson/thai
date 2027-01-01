@@ -1,5 +1,6 @@
 // Stories: the list, a story's dialog, and reading it aloud.
 import { loadWordTimings, speakAndWait, speakerPress, stopAudio } from './audio.js';
+import { cardKey } from './data.js';
 import { markStoryRead, watchStoryEnd } from './day-log.js';
 import { knownLook, knownMap } from './known.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
@@ -10,8 +11,9 @@ import { els, state } from './state.js';
 import { getPreferences, getSettings } from './store.js';
 import { changeStoryList, createStoryList, setStoryTarget, storyById, storySaveButton, storyTarget } from './story-lists.js';
 import { paintStorySwitch, renderStoryPractice, storyPage } from './story-practice.js';
-import { confirmDialog, fmtCount, lineIcon, PAGE_ICONS, PHONE_LAYOUT, popEl, readAllIcon, SCROLL_BEHAVIOR, speakerIcon, toast, wait } from './ui.js';
-import { storyKnows, storyWordsOf } from './vocab-stories.js';
+import { openTrySet } from './try-next.js';
+import { confirmDialog, fmtCount, lineIcon, PAGE_ICONS, PHONE_LAYOUT, plural, popEl, readAllIcon, SCROLL_BEHAVIOR, speakerIcon, toast, wait } from './ui.js';
+import { storyKnows, storyNewCard, storyWordsOf } from './vocab-stories.js';
 import { hideWordPop, popEnter, popFrom, popInPlace, popReturning, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
 // ---------- reading practice ----------
@@ -336,7 +338,8 @@ export function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   watchStoryEnd(d.id);
   const actions = popEl('div', 'story-actions');
   els.readingRead.hidden = false;
-  actions.append(els.readingRead, storySaveButton(d));
+  const fresh = storyNewButton(d);
+  actions.append(els.readingRead, ...(fresh ? [fresh] : []), storySaveButton(d));
   // No Listen and Build buttons here (2026-12-21, the user's call: "user can navigate fine with submenu"; they were
   // under Read from 2026-12-01). Read | Listen | Build over the page does it; Home's Try next still opens one story's.
   els.reader.hidden = false;
@@ -363,6 +366,24 @@ export function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
     setTimeout(() => spans.forEach((w) => w.classList.remove('found')), 2500);
   }
   els.wordModalClose.focus({ preventScroll: true });
+}
+
+// Beside Read: the story's words you haven't marked known, as a list for now on Words' List, in the story's order, to put into
+// a list, hear or learn (2027-01-01, the user's request: "in a temporary list, a bit like some of those that open from the home
+// page"). Counted each time the story's drawn, so a word marked known from it has gone. None when you know them all.
+function storyNewButton(d) {
+  const [known, look] = [knownMap(), knownLook()];
+  const fresh = storyWordsOf(d).filter((w) => !storyKnows(d, w, known, look));
+  if (!fresh.length) return null;
+  const b = popEl('button', 'ghost story-new');
+  b.type = 'button';
+  b.title = 'The words in it you haven’t marked known, as a list';
+  b.append(lineIcon('page-icon list-action-icon', '0 0 24 24', PAGE_ICONS.topics), popEl('span', '', plural(fresh.length, 'new word')));
+  b.addEventListener('click', () => {
+    hideWordPop();
+    openTrySet('story-new', `New in “${d.name}”`, [...new Set(fresh.map((w) => cardKey(storyNewCard(d, w))))], 'words', 'wordlist');
+  });
+  return b;
 }
 
 // Whether the dialog shows a story (its reader), and the story a Read is on.

@@ -646,6 +646,9 @@ html.modal-open body { overflow: clip; }
    each growing from its own width (all three on one row when they fit; else Transliteration and
    English, and Word gaps across under them), so every row is filled edge to edge. */
 .story-actions #reading-read { flex: 1 1 auto; justify-content: center; }
+/* Its new words share the row with Read (2027-01-01); at a large text size that's tighter than Read's own least width. */
+.story-actions .story-new { flex: 1 1 auto; min-height: 44px; padding-inline: 8px; }
+.story-actions:has(.story-new) #reading-read { min-width: 0; padding-inline: 8px; }
 .reader-toggles { display: contents; }
 .reader-tools { gap: 8px; }
 .reader-tools .reader-toggle { flex: 1 1 auto; margin-left: 0; }
