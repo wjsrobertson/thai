@@ -3,7 +3,7 @@
 // (`folder`, and `foldered`, when it was last put in or taken out, for merging backups); the folders are store.folders. A list whose
 // folder is gone is just in none. Everywhere else (Change's dialog, Vocabulary's Your lists) lists are as they were.
 import { askListName, listTime, openListChooser } from './lists.js';
-import { ICON_DELETE, ICON_RENAME, renderDeckPicker, rowMenu } from './picker.js';
+import { ICON_DELETE, ICON_MOVE, ICON_RENAME, renderDeckPicker, rowMenu } from './picker.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore, saveStore, setPreferences } from './store.js';
 import { confirmDialog, lineIcon, PAGE_ICONS, plural, popEl, swallowClicks, toast } from './ui.js';
@@ -91,14 +91,14 @@ export function putInFolder(listId, of, folderId, { undo = false } = {}) {
 // toast"), by its row: a list's right, the folder one was last put in by name and Other folder, as a word's Move has, or To folder…
 // alone; left, Delete, which doesn't ask, as it can be undone. A folder has Delete only: folders don't go in folders.
 export const rowSwipes = new WeakMap();
-const gone = (run) => ({ label: 'Delete', tone: 'remove', leaves: true, run: async () => { await run({ ask: false }); redraw(); } });
+const gone = (run) => ({ label: 'Delete', icon: ICON_DELETE, tone: 'remove', leaves: true, run: async () => { await run({ ask: false }); redraw(); } });
 export function listSwipes(l, of, del) {
   const last = foldersOf(of).find((f) => f.id === getPreferences().lastFolder?.[of] && f.id !== l.folder);
   const choose = () => chooseFolder(l, of);
   return {
     left: [gone(del)],
-    right: last ? [{ label: last.name, tone: 'go', say: `Move to the folder '${last.name}'`, leaves: true, run: () => putInFolder(l.id, of, last.id) }, { label: 'Other folder', tone: 'other', say: 'Move to another folder', run: choose }]
-      : [{ label: 'To folder…', tone: 'go', say: 'Move to a folder', run: choose }],
+    right: last ? [{ label: last.name, icon: ICON_MOVE, tone: 'go', say: `Move to the folder '${last.name}'`, leaves: true, run: () => putInFolder(l.id, of, last.id) }, { label: 'Other', icon: PAGE_ICONS.group, tone: 'other', say: 'Move to another folder', run: choose }]
+      : [{ label: 'To folder…', icon: PAGE_ICONS.group, tone: 'go', say: 'Move to a folder', run: choose }],
   };
 }
 

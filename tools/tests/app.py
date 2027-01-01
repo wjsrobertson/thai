@@ -829,7 +829,7 @@ def list_swipes(open_app):
         was = lists()
         got = swipe(row(0), 90, labels)
         a.ok('a list, right: To folder…, left open, the picker where it was', got == ['To folder…'] and a.shown('.swipe-act') and a.js("document.querySelector('#deck-picker .modal-panel').style.transform") == '', got)
-        a.ok('it fits its block', a.js("(() => { const b = document.querySelector('.swipe-act').getBoundingClientRect(), l = document.querySelector('.swipe-label').getBoundingClientRect(); return l.top >= b.top && l.bottom <= b.bottom && document.getElementById('deck-picker-tree').scrollLeft === 0; })()"))
+        a.ok('it fits its block', a.js("(() => { const b = document.querySelector('.swipe-act').getBoundingClientRect(), l = document.querySelector('.swipe-label').getBoundingClientRect(), i = document.querySelector('.swipe-act svg').getBoundingClientRect(); return i.top >= b.top && i.bottom <= l.top && l.bottom <= b.bottom && document.getElementById('deck-picker-tree').scrollLeft === 0; })()"))
         a.tap('.swipe-act')
         time.sleep(.3)
         a.ok('tapped: the folders', a.shown('#move-modal') and a.js("document.querySelector('#move-lists .move-name').textContent") == 'Trip')
@@ -837,8 +837,8 @@ def list_swipes(open_app):
         a.ok('in it', inside(0) == 'fa')
         undo()
         a.ok('a move undone', inside(0) is None and lists() == was)
-        got = swipe(row(1), 90, labels)
-        a.ok('the next: that folder by name, and Other folder', got == ['Trip', 'Other folder'], got)
+        got = swipe(row(1), 130, labels)
+        a.ok('the next: that folder by name, and Other', got == ['Trip', 'Other'] and a.js("document.querySelectorAll('.swipe-act svg').length") == 2, got)
         a.tap('#deck-picker-search')
         time.sleep(.3)
         a.ok('a tap elsewhere closes it', not a.shown('.swipe-act') and a.ev('state.pickerOpen'))
@@ -1496,6 +1496,7 @@ def list_order(open_app):
                    'Letters': ("goAlphaPage('letters'); openDeckPicker({ letters: true })", 'a'), 'Classifiers': ("goTo('classifiers'); openClfPicker()", 'c')}
         def show(go):
             a.ev(f"(() => {{ if (state.pickerOpen) closeDeckPicker(); {go}; }})()")
+            a.until('state.pickerOpen', 'the picker')  # Classifiers' waits for its data the first time
             a.tap('[data-picker-tab=mine]')
             return a.js(rows)
         o, e, p, n = ['Old', ' · 1'], ['Edited', ' · 2'], ['Opened', ' · 3'], [long, ' · 4']

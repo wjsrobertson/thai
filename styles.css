@@ -2344,6 +2344,10 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .swipe-clip .reading-item { border-radius: 0; }
 #deck-picker-tree.swipe-clip { overflow: hidden auto; clip-path: none; } /* still scrolls */
 #deck-picker-tree .swipe-acts { border-radius: 10px; }
+/* Its rows are 44 tall: a smaller icon over a name of one line (the user's request, 2027-01-01; names alone at first). */
+#deck-picker-tree .swipe-act { gap: 1px; font-size: calc(13px * var(--fs, 1)); }
+#deck-picker-tree .swipe-act .page-icon { width: 20px; height: 20px; }
+#deck-picker-tree .swipe-label { display: block; padding: 0 4px; text-overflow: ellipsis; white-space: nowrap; }
 .swipe-row { position: relative; }
 .swipe-row.easing { transition: transform .2s ease-out; }
 .swipe-row.easing .swipe-acts { transition: width .2s ease-out; }
