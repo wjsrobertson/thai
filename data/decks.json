@@ -4854,6 +4854,546 @@
       "cards": ["น้อง::younger sibling; you (to someone younger)", "แม่::mother / mum", "รัก::to love", "ใคร::who", "มากกว่า::more than", "คะ::polite particle (female, question)", "บอก::to tell / say", "ว่า::that (reporting) / to say", "เท่ากัน::equal / the same amount", "จริง::true / real", "เหรอ::really? / is that so?", "จ้ะ::casual yes / soft polite (to someone younger or close)", "งั้น::like that / then / in that case", "ขนม::snack / sweet", "ของ::of / belonging to", "เรา::we / us / I (casual)", "ก็::then / also / well…", "ต้อง::must / have to", "ค่ะ::polite particle (female, statement)", "พี่::older sibling; you, I (to or from someone older)", "มี::to have / there is", "สาม::3 — three", "อัน::(classifier) small things, generic", "หนู::I / me (girl or young woman, to elders)", "สอง::2 — two"]
     },
     {
+      "id": "rs-i-didnt-order-this",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "I Didn't Order This",
+      "description": "One order, three plates.",
+      "passage": [{"th": "ผม|สั่ง|ข้าว|หนึ่ง|อย่าง", "en": "I order one rice dish."}, {"th": "แต่|ป้า|เอา|มา|ให้|สาม|อย่าง", "en": "But the lady brings me three."}, {"th": "ผม: อัน|นี้|ผม|ไม่|ได้|สั่ง|ครับ", "en": "Me: \"I didn't order this one.\""}, {"th": "ผม: อัน|นี้|ก็|ไม่|ได้|สั่ง|ครับ", "en": "Me: \"I didn't order this one either.\""}, {"th": "ป้า: รู้|ค่ะ แต่|เห็น|คุณ|มา|คน|เดียว", "en": "The lady: \"I know. But I saw you'd come on your own.\""}, {"th": "ป้า: ป้า|ให้ ไม่|ต้อง|จ่าย|เงิน", "en": "The lady: \"They're from me. You don't have to pay.\""}],
+      "cards": ["ผม::I / me (male)", "สั่ง::to order", "ข้าว::rice", "หนึ่ง::1 — one", "อย่าง::kind / like / as", "แต่::but", "ป้า::aunt (older than your parent) / any older woman", "เอา::to take / want (a thing)", "มา::to come", "ให้::to give / let / for", "สาม::3 — three", "อัน::(classifier) small things, generic", "นี้::this (after a noun)", "ไม่::not / no", "ได้::can / get / did", "ครับ::polite particle (male)", "ก็::then / also / well…", "รู้::to know (information)", "ค่ะ::polite particle (female, statement)", "เห็น::to see / think (opinion)", "คุณ::you (polite)", "คน::person / people", "เดียว::single / alone / one", "ต้อง::must / have to", "จ่าย::to pay", "เงิน::money / silver"]
+    },
+    {
+      "id": "rs-are-you-angry",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Are You Angry?",
+      "description": "She says she isn't.",
+      "passage": [{"th": "ผม: โกรธ|เหรอ|ครับ", "en": "Me: \"Are you angry?\""}, {"th": "แฟน: ไม่|ได้|โกรธ|ค่ะ", "en": "My girlfriend: \"I'm not angry.\""}, {"th": "ผม: แน่ใจ|นะ|ครับ", "en": "Me: \"Are you sure?\""}, {"th": "แฟน: ก็|บอก|ว่า|ไม่|ได้|โกรธ|ไง|คะ", "en": "My girlfriend: \"I told you, I'm not angry.\""}, {"th": "แล้ว|เธอ|ก็|ไม่|คุย|กับ|ผม|ทั้ง|วัน", "en": "Then she doesn't talk to me all day."}, {"th": "ตอนนี้|ผม|แน่ใจ|แล้ว|ว่า เธอ|โกรธ", "en": "Now I'm sure she's angry."}],
+      "cards": ["ผม::I / me (male)", "โกรธ::angry", "เหรอ::really? / is that so?", "ครับ::polite particle (male)", "แฟน::boyfriend / girlfriend / partner", "ไม่::not / no", "ได้::can / get / did", "ค่ะ::polite particle (female, statement)", "แน่ใจ::sure (of a person)", "นะ::softener / \"you know?\"", "ก็::then / also / well…", "บอก::to tell / say", "ว่า::that (reporting) / to say", "ไง::how / so? / you know / hey", "คะ::polite particle (female, question)", "แล้ว::already / and then", "เธอ::you (intimate) / she", "คุย::to chat / talk", "กับ::with / and", "ทั้ง::both / all / entire", "วัน::day", "ตอนนี้::now"]
+    },
+    {
+      "id": "rs-it-hurts-everywhere",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "It Hurts Everywhere",
+      "description": "The doctor finds the real problem.",
+      "passage": [{"th": "หมอ: เจ็บ|ตรง|ไหน|ครับ", "en": "The doctor: \"Where does it hurt?\""}, {"th": "ผม: จับ|หัว|ก็|เจ็บ|ครับ", "en": "Me: \"When I touch my head, it hurts.\""}, {"th": "ผม: จับ|หน้า|ก็|เจ็บ|ครับ", "en": "Me: \"When I touch my face, it hurts.\""}, {"th": "ผม: จับ|ตรง|ไหน|ก็|เจ็บ|ครับ", "en": "Me: \"It hurts wherever I touch.\""}, {"th": "หมอ: ขอ|ดู|มือ|หน่อย|ครับ", "en": "The doctor: \"Let me see your hand.\""}, {"th": "หมอ: หัว|คุณ|ไม่|ได้|เป็น|อะไร|ครับ", "en": "The doctor: \"There's nothing wrong with your head.\""}, {"th": "หมอ: คุณ|เจ็บ|มือ|ครับ", "en": "The doctor: \"It's your hand that hurts.\""}],
+      "cards": ["หมอ::doctor", "เจ็บ::to hurt / be in pain", "ตรง::straight / exactly / at", "ไหน::where / which", "ครับ::polite particle (male)", "ผม::I / me (male)", "จับ::to catch / hold / arrest", "หัว::head", "ก็::then / also / well…", "หน้า::face / front", "ขอ::to ask for / may I", "ดู::to look / to watch", "มือ::hand", "หน่อย::a little / please (softener for requests)", "คุณ::you (polite)", "ไม่::not / no", "ได้::can / get / did", "เป็น::to be (a…) / can (a skill)", "อะไร::what"]
+    },
+    {
+      "id": "rs-dads-funny-story",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Dad's Funny Story",
+      "description": "Dad will tell it until you laugh.",
+      "passage": [{"th": "พ่อ|ชอบ|เล่า|เรื่อง|ตลก", "en": "Dad likes telling funny stories."}, {"th": "แต่|เรื่อง|ของ|พ่อ|ไม่|ตลก|เลย", "en": "But Dad's stories aren't funny at all."}, {"th": "พ่อ: ตลก|ไหม|ลูก", "en": "Dad: \"Was that funny?\""}, {"th": "ฉัน: ไม่|ตลก|ค่ะ|พ่อ", "en": "Me: \"No, Dad, it wasn't.\""}, {"th": "พ่อ: งั้น|พ่อ|เล่า|ให้|ฟัง|อีก|ครั้ง|นะ", "en": "Dad: \"Then I'll tell it to you again.\""}, {"th": "ฉัน: ตลก|แล้ว|ค่ะ ตลก|มาก|เลย", "en": "Me: \"It's funny now! It's very funny!\""}],
+      "cards": ["พ่อ::father / dad", "ชอบ::to like", "เล่า::to tell (a story)", "เรื่อง::story / matter / about", "ตลก::funny", "แต่::but", "ของ::of / belonging to", "ไม่::not / no", "เลย::at all / really / right away / so (then)", "ไหม::yes/no question particle", "ลูก::child / kid (one's own)", "ฉัน::I / me (female, informal)", "ค่ะ::polite particle (female, statement)", "งั้น::like that / then / in that case", "ให้::to give / let / for", "ฟัง::to listen", "อีก::again / more / another", "ครั้ง::(classifier) times / occurrences", "นะ::softener / \"you know?\"", "แล้ว::already / and then", "มาก::very / a lot"]
+    },
+    {
+      "id": "rs-five-minutes-outside",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Five Minutes Outside",
+      "description": "Mum knows how to cool me down.",
+      "passage": [{"th": "ผม: วันนี้|ร้อน|จัง|ครับ|แม่", "en": "Me: \"It's so hot today, Mum.\""}, {"th": "แม่: ร้อน|ก็|ดื่ม|น้ำ|สิ|ลูก", "en": "Mum: \"If you're hot, drink some water.\""}, {"th": "ผม|ดื่ม|น้ำ|แล้ว แต่|ก็|ยัง|ร้อน|อยู่", "en": "I drink some water, but I'm still hot."}, {"th": "แม่: งั้น|ออกไป|เดิน|ข้างนอก|สัก|ห้า|นาที", "en": "Mum: \"Then go for a walk outside for five minutes.\""}, {"th": "ข้างนอก|ร้อน|กว่า|ใน|บ้าน|อีก", "en": "It's even hotter outside than in the house."}, {"th": "ผม|รีบ|กลับ|เข้า|บ้าน", "en": "I hurry back into the house."}, {"th": "แม่: เป็น|ไง ใน|บ้าน|ไม่|ร้อน|แล้ว|ใช่|ไหม", "en": "Mum: \"Well? It's not hot in the house any more, is it?\""}],
+      "cards": ["ผม::I / me (male)", "วันนี้::today", "ร้อน::hot", "จัง::so / really (casual)", "ครับ::polite particle (male)", "แม่::mother / mum", "ก็::then / also / well…", "ดื่ม::to drink", "น้ำ::water", "สิ::emphatic / \"do it\"", "ลูก::child / kid (one's own)", "แล้ว::already / and then", "แต่::but", "ยัง::still / yet / not yet", "อยู่::ongoing (after verb)", "งั้น::like that / then / in that case", "ออกไป::get out!", "เดิน::to walk", "ข้างนอก::outside", "สัก::just (one) / about", "ห้า::5 — five", "นาที::minute", "กว่า::more … than (comparative)", "ใน::in / inside", "บ้าน::house / home", "อีก::again / more / another", "รีบ::to hurry", "กลับ::to return / go back", "เข้า::to enter / go in", "เป็น::to be (a…) / can (a skill)", "ไง::how / so? / you know / hey", "ไม่::not / no", "ใช่::yes / that's right", "ไหม::yes/no question particle"]
+    },
+    {
+      "id": "rs-the-baby-wont-stop",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Baby Won't Stop",
+      "description": "Dad tries everything.",
+      "passage": [{"th": "ลูก|ร้องไห้|อีก|แล้ว", "en": "The baby's crying again."}, {"th": "พ่อ|เล่น|กับ|ลูก แต่|ลูก|ก็|ยัง|ร้องไห้", "en": "Dad plays with the baby, but the baby still cries."}, {"th": "พ่อ|พา|ลูก|เดิน|รอบ|บ้าน ลูก|ก็|ยัง|ร้องไห้", "en": "Dad walks the baby round the house, and the baby still cries."}, {"th": "แล้ว|แม่|ก็|กลับ|มา|ถึง|บ้าน", "en": "Then Mum gets home."}, {"th": "พอ|เห็น|แม่ ลูก|ก็|หยุด|ร้องไห้", "en": "As soon as the baby sees Mum, the crying stops."}, {"th": "ตอนนี้|คน|ที่|อยาก|ร้องไห้|คือ|พ่อ", "en": "Now it's Dad who wants to cry."}],
+      "cards": ["ลูก::child / kid (one's own)", "ร้องไห้::to cry", "อีก::again / more / another", "แล้ว::already / and then", "พ่อ::father / dad", "เล่น::to play", "กับ::with / and", "แต่::but", "ก็::then / also / well…", "ยัง::still / yet / not yet", "พา::to take (someone) / lead", "เดิน::to walk", "รอบ::round / around", "บ้าน::house / home", "แม่::mother / mum", "กลับ::to return / go back", "มา::to come", "ถึง::to arrive / reach / until", "พอ::enough / as soon as", "เห็น::to see / think (opinion)", "หยุด::to stop", "ตอนนี้::now", "คน::person / people", "ที่::that / which / at / place", "อยาก::to want (to do)", "คือ::is / namely / I mean"]
+    },
+    {
+      "id": "rs-whats-so-funny",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "What's So Funny?",
+      "description": "My new dress makes everyone laugh.",
+      "passage": [{"th": "วันนี้|ฉัน|ใส่|ชุด|ใหม่", "en": "Today I'm wearing a new dress."}, {"th": "พอ|น้อง|เห็น น้อง|ก็|หัวเราะ", "en": "When my little sister sees it, she laughs."}, {"th": "ฉัน: หัวเราะ|อะไร", "en": "Me: \"What are you laughing at?\""}, {"th": "พอ|แม่|เห็น แม่|ก็|หัวเราะ", "en": "When Mum sees it, she laughs too."}, {"th": "ฉัน: แม่|หัวเราะ|ทำไม|คะ", "en": "Me: \"Mum, why are you laughing?\""}, {"th": "แม่: ลูก|ใส่|กลับ|หน้า|กลับ|หลัง", "en": "Mum: \"You've got it on back to front.\""}, {"th": "ฉัน|เลย|หัวเราะ|ไป|ด้วย", "en": "So I laugh along with them."}],
+      "cards": ["วันนี้::today", "ฉัน::I / me (female, informal)", "ใส่::to put in / wear / put on", "ชุด::outfit / dress / set", "ใหม่::new / again", "พอ::enough / as soon as", "น้อง::younger sibling; you (to someone younger)", "เห็น::to see / think (opinion)", "ก็::then / also / well…", "หัวเราะ::to laugh", "อะไร::what", "แม่::mother / mum", "ทำไม::why", "คะ::polite particle (female, question)", "ลูก::child / kid (one's own)", "กลับ::to return / go back", "หน้า::face / front", "หลัง::back", "เลย::at all / really / right away / so (then)", "ไป::to go", "ด้วย::too / also / with / please"]
+    },
+    {
+      "id": "rs-are-you-asleep",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Are You Asleep?",
+      "description": "One of us can't sleep.",
+      "passage": [{"th": "แฟน: หลับ|หรือ|ยัง|คะ", "en": "My girlfriend: \"Are you asleep yet?\""}, {"th": "ผม: หลับ|แล้ว|ครับ", "en": "Me: \"Yes, I'm asleep.\""}, {"th": "แฟน: ฉัน|นอน|ไม่|หลับ|ค่ะ คุย|กัน|หน่อย|สิ|คะ", "en": "My girlfriend: \"I can't sleep. Talk to me for a bit.\""}, {"th": "เรา|คุย|กัน|ได้|สอง|นาที", "en": "We talk for two minutes."}, {"th": "แล้ว|เธอ|ก็|หลับ", "en": "Then she falls asleep."}, {"th": "ตอนนี้|ผม|นอน|ไม่|หลับ|แล้ว", "en": "Now I can't sleep."}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "หลับ::to fall asleep / be asleep", "หรือ::or / (question tag)", "ยัง::still / yet / not yet", "คะ::polite particle (female, question)", "ผม::I / me (male)", "แล้ว::already / and then", "ครับ::polite particle (male)", "ฉัน::I / me (female, informal)", "นอน::to sleep / lie down", "ไม่::not / no", "ค่ะ::polite particle (female, statement)", "คุย::to chat / talk", "กัน::together / each other", "หน่อย::a little / please (softener for requests)", "สิ::emphatic / \"do it\"", "เรา::we / us / I (casual)", "ได้::can / get / did", "สอง::2 — two", "นาที::minute", "เธอ::you (intimate) / she", "ก็::then / also / well…", "ตอนนี้::now"]
+    },
+    {
+      "id": "rs-a-million-baht",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "A Million Baht",
+      "description": "A good dream, with one thing missing.",
+      "passage": [{"th": "ผม: เมื่อคืน|ผม|ฝัน|ว่า มี|เงิน|หนึ่ง|ล้าน|บาท", "en": "Me: \"Last night I dreamt I had a million baht.\""}, {"th": "แฟน: ใน|ฝัน|คุณ|ซื้อ|อะไร|คะ", "en": "My girlfriend: \"What did you buy in your dream?\""}, {"th": "ผม: ซื้อ|บ้าน|ใหม่ แล้ว|ก็|รถ|ใหม่|ครับ", "en": "Me: \"A new house, and a new car.\""}, {"th": "แฟน: แล้ว|ซื้อ|อะไร|ให้|ฉัน|คะ", "en": "My girlfriend: \"And what did you buy for me?\""}, {"th": "ผม: เอ่อ ผม|ไม่|ได้|ฝัน|ถึง|คุณ|ครับ", "en": "Me: \"Er… you weren't in my dream.\""}, {"th": "แฟน: งั้น|คืนนี้|ฝัน|ใหม่|นะ|คะ", "en": "My girlfriend: \"Then dream it again tonight.\""}],
+      "cards": ["ผม::I / me (male)", "เมื่อคืน::last night", "ฝัน::to dream / a dream", "ว่า::that (reporting) / to say", "มี::to have / there is", "เงิน::money / silver", "หนึ่ง::1 — one", "ล้าน::1,000,000 — million", "บาท::baht (currency)", "แฟน::boyfriend / girlfriend / partner", "ใน::in / inside", "คุณ::you (polite)", "ซื้อ::to buy", "อะไร::what", "คะ::polite particle (female, question)", "บ้าน::house / home", "ใหม่::new / again", "แล้ว::already / and then", "ก็::then / also / well…", "รถ::car / vehicle", "ครับ::polite particle (male)", "ให้::to give / let / for", "ฉัน::I / me (female, informal)", "เอ่อ::uh… / er…", "ไม่::not / no", "ได้::can / get / did", "ถึง::to arrive / reach / until", "งั้น::like that / then / in that case", "คืนนี้::tonight", "นะ::softener / \"you know?\""]
+    },
+    {
+      "id": "rs-too-quiet",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Too Quiet",
+      "description": "Why aren't the children making any noise?",
+      "passage": [{"th": "บ้าน|เรา|มี|เด็ก|สอง|คน ไม่|เคย|เงียบ|เลย", "en": "We have two children in our house. It's never quiet."}, {"th": "แต่|วันนี้|บ้าน|เงียบ|มาก", "en": "But today the house is very quiet."}, {"th": "แม่: ทำไม|เงียบ|จัง", "en": "Mum: \"Why is it so quiet?\""}, {"th": "แม่|เปิด|ประตู|ห้อง|ลูก", "en": "Mum opens the door of the children's room."}, {"th": "ห้อง|สี|ขาว|กลายเป็น|สี|แดง|แล้ว", "en": "The white room has turned red."}, {"th": "ลูก: สวย|ไหม|ครับ|แม่", "en": "Her son: \"Isn't it pretty, Mum?\""}, {"th": "แม่|รู้|แล้ว|ว่า|ทำไม|เงียบ", "en": "Now Mum knows why it was quiet."}],
+      "cards": ["บ้าน::house / home", "เรา::we / us / I (casual)", "มี::to have / there is", "เด็ก::child / kid", "สอง::2 — two", "คน::person / people", "ไม่::not / no", "เคย::have ever / used to (do)", "เงียบ::quiet / silent", "เลย::at all / really / right away / so (then)", "แต่::but", "วันนี้::today", "มาก::very / a lot", "แม่::mother / mum", "ทำไม::why", "จัง::so / really (casual)", "เปิด::to open / turn on", "ประตู::door", "ห้อง::room", "ลูก::child / kid (one's own)", "สีขาว::white (the colour)", "สี::colour", "ขาว::white", "กลายเป็น::to become / turn into", "สีแดง::red (the colour)", "แดง::red", "แล้ว::already / and then", "สวย::beautiful / pretty", "ไหม::yes/no question particle", "ครับ::polite particle (male)", "รู้::to know (information)", "ว่า::that (reporting) / to say"]
+    },
+    {
+      "id": "rs-is-it-good",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Is It Good?",
+      "description": "My girlfriend cooks for me for the first time.",
+      "passage": [{"th": "แฟน|ทำ|อาหาร|ให้|ผม|ครั้งแรก", "en": "My girlfriend cooks for me for the first time."}, {"th": "แฟน: อร่อย|ไหม|คะ", "en": "My girlfriend: \"Is it good?\""}, {"th": "ผม: อร่อย|มาก|ครับ", "en": "Me: \"It's delicious.\""}, {"th": "แล้ว|เธอ|ก็|ลอง|กิน|เอง", "en": "Then she tries it herself."}, {"th": "แฟน: ไม่|อร่อย|เลย คุณ|โกหก|เหรอ|คะ", "en": "My girlfriend: \"It's not good at all! Were you lying?\""}, {"th": "ผม: ผม|กลัว|คุณ|เสียใจ|ครับ", "en": "Me: \"I was afraid you'd be upset.\""}, {"th": "แฟน: งั้น|ไป|กิน|ที่|ร้าน|กัน|เถอะ|ค่ะ", "en": "My girlfriend: \"Then let's go and eat at a restaurant.\""}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "ทำ::to do / to make", "อาหาร::food", "ให้::to give / let / for", "ผม::I / me (male)", "ครั้งแรก::the first time", "อร่อย::delicious", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "มาก::very / a lot", "ครับ::polite particle (male)", "แล้ว::already / and then", "เธอ::you (intimate) / she", "ก็::then / also / well…", "ลอง::to try (out)", "กิน::to eat", "เอง::self / just / only", "ไม่::not / no", "เลย::at all / really / right away / so (then)", "คุณ::you (polite)", "โกหก::to lie", "เหรอ::really? / is that so?", "กลัว::to be afraid / scared", "เสียใจ::sorry / sad", "งั้น::like that / then / in that case", "ไป::to go", "ที่::that / which / at / place", "ร้าน::shop / store", "กัน::together / each other", "เถอะ::let's / go ahead and (suggestion)", "ค่ะ::polite particle (female, statement)"]
+    },
+    {
+      "id": "rs-why-grandpa-keeps-his-car",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Why Grandpa Keeps His Car",
+      "description": "It's old, but he won't buy a new one.",
+      "passage": [{"th": "รถ|ของ|ปู่|เก่า|มาก", "en": "Grandpa's car is very old."}, {"th": "ผม: รถ|เก่า|แล้ว ซื้อ|ใหม่|เถอะ|ครับ|ปู่", "en": "Me: \"It's an old car. Buy a new one, Grandpa.\""}, {"th": "ปู่: เก่า|แต่|ยัง|ดี|อยู่", "en": "Grandpa: \"It's old, but it's still good.\""}, {"th": "ปู่: วัน|แต่งงาน ปู่|ใช้|มัน|ไป|รับ|ย่า", "en": "Grandpa: \"On our wedding day, I picked your grandma up in it.\""}, {"th": "ผม|เข้าใจ|ปู่|แล้ว", "en": "Now I understand Grandpa."}, {"th": "ของ|เก่า|บาง|อย่าง ซื้อ|ใหม่|ไม่|ได้", "en": "Some old things can't be replaced with new ones.", "senses": {"ของ": "thing, stuff"}}],
+      "cards": ["รถ::car / vehicle", "ของ::of / belonging to", "ปู่::grandfather (paternal)", "เก่า::old (things)", "มาก::very / a lot", "ผม::I / me (male)", "แล้ว::already / and then", "ซื้อ::to buy", "ใหม่::new / again", "เถอะ::let's / go ahead and (suggestion)", "ครับ::polite particle (male)", "แต่::but", "ยัง::still / yet / not yet", "ดี::good", "อยู่::ongoing (after verb)", "วัน::day", "แต่งงาน::to marry", "ใช้::to use", "มัน::it / (rude) he, she", "ไป::to go", "รับ::to receive / pick up / accept", "ย่า::grandmother (paternal)", "เข้าใจ::to understand", "บาง::some", "อย่าง::kind / like / as", "ไม่::not / no", "ได้::can / get / did"]
+    },
+    {
+      "id": "rs-its-not-far",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "It's Not Far",
+      "description": "Everyone says five more minutes.",
+      "passage": [{"th": "ผม: ร้าน|อยู่|ไกล|ไหม|ครับ", "en": "Me: \"Is the shop far?\""}, {"th": "ลุง: ไม่|ไกล|ครับ เดิน|ห้า|นาที", "en": "A man: \"No, it's not far. Five minutes on foot.\""}, {"th": "ผม|เดิน|มา|ยี่สิบ|นาที|แล้ว ก็|ยัง|ไม่|ถึง", "en": "I've been walking for twenty minutes, and I'm still not there."}, {"th": "ผม: ขอโทษ|ครับ ร้าน|อยู่|ไกล|ไหม|ครับ", "en": "Me: \"Excuse me, is the shop far?\""}, {"th": "ป้า: ไม่|ไกล|หรอก|ค่ะ อีก|ห้า|นาที", "en": "A woman: \"No, not far at all. Another five minutes.\""}, {"th": "คน|ที่|นี่|คิด|ว่า ไม่|มี|ที่|ไหน|ไกล", "en": "People here think nowhere is far."}],
+      "cards": ["ผม::I / me (male)", "ร้าน::shop / store", "อยู่::to be at / stay / live", "ไกล::far (from)", "ไหม::yes/no question particle", "ครับ::polite particle (male)", "ลุง::uncle (older than your parent) / any older man", "ไม่::not / no", "เดิน::to walk", "ห้า::5 — five", "นาที::minute", "มา::to come", "ยี่สิบ::20 — twenty", "แล้ว::already / and then", "ก็::then / also / well…", "ยัง::still / yet / not yet", "ถึง::to arrive / reach / until", "ขอโทษ::sorry / excuse me", "ป้า::aunt (older than your parent) / any older woman", "หรอก::particle softening denials", "ค่ะ::polite particle (female, statement)", "อีก::again / more / another", "คน::person / people", "ที่::that / which / at / place", "นี่::this (here) / hey, look", "คิด::to think", "ว่า::that (reporting) / to say", "มี::to have / there is", "ไหน::where / which"]
+    },
+    {
+      "id": "rs-one-quick-answer",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "One Quick Answer",
+      "description": "My son doesn't hear me. Or does he?",
+      "passage": [{"th": "แม่: ลูก ทำ|อะไร|อยู่", "en": "Mum: \"What are you doing?\""}, {"th": "ลูก|ไม่|ตอบ", "en": "Her son doesn't answer."}, {"th": "แม่: ลูก|ได้ยิน|แม่|ไหม", "en": "Mum: \"Can you hear me?\""}, {"th": "ลูก|ก็|ยัง|ไม่|ตอบ", "en": "He still doesn't answer."}, {"th": "แม่: อยาก|ได้|เงิน|ไหม", "en": "Mum: \"Do you want some money?\""}, {"th": "ลูก: อยาก|ได้|ครับ", "en": "Her son: \"Yes, please!\""}, {"th": "แม่: เรื่อง|เงิน ตอบ|เร็ว|จัง|นะ", "en": "Mum: \"You answer fast when it's about money.\""}],
+      "cards": ["แม่::mother / mum", "ลูก::child / kid (one's own)", "ทำ::to do / to make", "อะไร::what", "อยู่::ongoing (after verb)", "ไม่::not / no", "ตอบ::to answer", "ได้ยิน::to hear", "ไหม::yes/no question particle", "ก็::then / also / well…", "ยัง::still / yet / not yet", "อยาก::to want (to do)", "ได้::can / get / did", "เงิน::money / silver", "ครับ::polite particle (male)", "เรื่อง::story / matter / about", "เร็ว::fast / quick", "จัง::so / really (casual)", "นะ::softener / \"you know?\""]
+    },
+    {
+      "id": "rs-no-need-for-a-present",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "No Need for a Present",
+      "description": "Dad made this mistake once.",
+      "passage": [{"th": "พรุ่งนี้|แม่|จะ|อายุ|ห้าสิบ|แล้ว", "en": "Mum turns fifty tomorrow."}, {"th": "ฉัน: แม่|อยาก|ได้|ของขวัญ|อะไร|คะ", "en": "Me: \"Mum, what present would you like?\""}, {"th": "แม่: ไม่|ต้อง|ซื้อ|ของขวัญ|หรอก|ลูก", "en": "Mum: \"You don't need to buy me a present.\""}, {"th": "พ่อ: พ่อ|เคย|เชื่อ|แม่|ครั้ง|หนึ่ง", "en": "Dad: \"I believed her once.\""}, {"th": "พ่อ: ปี|นั้น|พ่อ|ไม่|ได้|ซื้อ|ของขวัญ", "en": "Dad: \"I didn't buy her a present that year.\""}, {"th": "พ่อ: แม่|ไม่|คุย|กับ|พ่อ|สาม|วัน", "en": "Dad: \"She didn't talk to me for three days.\""}, {"th": "ฉัน|รีบ|ไป|ซื้อ|ของขวัญ|เลย", "en": "I hurry off to buy a present."}],
+      "cards": ["พรุ่งนี้::tomorrow", "แม่::mother / mum", "จะ::will / going to", "อายุ::age", "ห้าสิบ::50 — fifty", "แล้ว::already / and then", "ฉัน::I / me (female, informal)", "อยาก::to want (to do)", "ได้::can / get / did", "ของขวัญ::gift", "อะไร::what", "คะ::polite particle (female, question)", "ไม่::not / no", "ต้อง::must / have to", "ซื้อ::to buy", "หรอก::particle softening denials", "ลูก::child / kid (one's own)", "พ่อ::father / dad", "เคย::have ever / used to (do)", "เชื่อ::to believe", "ครั้ง::(classifier) times / occurrences", "หนึ่ง::1 — one", "ปี::year", "นั้น::that (after a noun)", "คุย::to chat / talk", "กับ::with / and", "สาม::3 — three", "วัน::day", "รีบ::to hurry", "ไป::to go", "เลย::at all / really / right away / so (then)"]
+    },
+    {
+      "id": "rs-a-little-thai",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "A Little Thai",
+      "description": "It's not quite enough.",
+      "passage": [{"th": "ผม|พูด|ภาษาไทย|ได้|นิดหน่อย", "en": "I can speak a little Thai."}, {"th": "ป้า: พูด|ไทย|ได้|ไหม|คะ", "en": "A woman: \"Can you speak Thai?\""}, {"th": "ผม: ได้|นิดหน่อย|ครับ", "en": "Me: \"A little.\""}, {"th": "ป้า|ดีใจ|มาก แล้ว|ก็|พูด|เร็ว|มาก", "en": "She's delighted, and starts talking very fast."}, {"th": "ป้า: เข้าใจ|ไหม|คะ", "en": "The woman: \"Do you understand?\""}, {"th": "ผม: เข้าใจ|นิดหน่อย|ครับ", "en": "Me: \"A little.\""}, {"th": "จริง_ๆ|แล้ว ผม|ไม่|เข้าใจ|เลย", "en": "Actually, I don't understand at all."}],
+      "cards": ["ผม::I / me (male)", "พูด::to speak / say", "ภาษาไทย::Thai (subject)", "ได้::can / get / did", "นิดหน่อย::a little bit", "ป้า::aunt (older than your parent) / any older woman", "ไทย::Thai", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "ครับ::polite particle (male)", "ดีใจ::happy / glad", "มาก::very / a lot", "แล้ว::already / and then", "ก็::then / also / well…", "เร็ว::fast / quick", "เข้าใจ::to understand", "จริง ๆ::really / truly", "ไม่::not / no", "เลย::at all / really / right away / so (then)"]
+    },
+    {
+      "id": "rs-my-dog-listens",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "My Dog Listens",
+      "description": "But only to one thing.",
+      "passage": [{"th": "หมา|ของ|ฉัน|ไม่ค่อย|ฟัง|ฉัน|เลย", "en": "My dog doesn't really listen to me."}, {"th": "ฉัน|เรียก|มัน มัน|ก็|ไม่|มา", "en": "I call it, and it doesn't come."}, {"th": "ฉัน|บอก|ให้|นั่ง มัน|ก็|ไม่|นั่ง", "en": "I tell it to sit, and it doesn't sit."}, {"th": "แม่|เอา|ข้าว|หมา|มา|วาง", "en": "Mum puts the dog's food down."}, {"th": "หมา|รีบ|วิ่ง|มา|นั่ง|เลย", "en": "The dog comes running and sits straight down."}, {"th": "แม่: หมา|ตัว|นี้|เก่ง|นะ", "en": "Mum: \"This dog's clever.\""}],
+      "cards": ["หมา::dog (casual)", "ของ::of / belonging to", "ฉัน::I / me (female, informal)", "ไม่ค่อย::not really / not often / hardly", "ฟัง::to listen", "เลย::at all / really / right away / so (then)", "เรียก::to call (a name / summon)", "มัน::it / (rude) he, she", "ก็::then / also / well…", "ไม่::not / no", "มา::to come", "บอก::to tell / say", "ให้::to give / let / for", "นั่ง::to sit / ride (as a passenger)", "แม่::mother / mum", "เอา::to take / want (a thing)", "ข้าว::rice", "วาง::to put down", "รีบ::to hurry", "วิ่ง::to run", "ตัว::(classifier) animals, clothing, furniture", "นี้::this (after a noun)", "เก่ง::good at / clever", "นะ::softener / \"you know?\""]
+    },
+    {
+      "id": "rs-you-decide",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "You Decide",
+      "description": "There's too much to choose from.",
+      "passage": [{"th": "ร้าน|นี้|มี|อาหาร|เยอะ|มาก แฟน|ตัดสินใจ|ไม่|ได้", "en": "This place has so many dishes that my girlfriend can't decide."}, {"th": "แฟน: คุณ|ตัดสินใจ|ให้|หน่อย|สิ|คะ", "en": "My girlfriend: \"You decide for me.\""}, {"th": "ผม: งั้น|เอา|อัน|นี้|ไหม|ครับ", "en": "Me: \"How about this one, then?\""}, {"th": "แฟน: ไม่|เอา|ค่ะ", "en": "My girlfriend: \"No, not that.\""}, {"th": "ผม: แล้ว|อัน|นี้|ล่ะ|ครับ", "en": "Me: \"And this one?\""}, {"th": "แฟน: ก็|ไม่|เอา|ค่ะ คุณ|ตัดสินใจ|เลย", "en": "My girlfriend: \"Not that either. Just decide.\""}, {"th": "ร้าน|จะ|ปิด|แล้ว เรา|ยัง|ตัดสินใจ|ไม่|ได้", "en": "The place is about to close, and we still can't decide."}],
+      "cards": ["ร้าน::shop / store", "นี้::this (after a noun)", "มี::to have / there is", "อาหาร::food", "เยอะ::a lot / lots (casual)", "มาก::very / a lot", "แฟน::boyfriend / girlfriend / partner", "ตัดสินใจ::to decide", "ไม่::not / no", "ได้::can / get / did", "คุณ::you (polite)", "ให้::to give / let / for", "หน่อย::a little / please (softener for requests)", "สิ::emphatic / \"do it\"", "คะ::polite particle (female, question)", "ผม::I / me (male)", "งั้น::like that / then / in that case", "เอา::to take / want (a thing)", "อัน::(classifier) small things, generic", "ไหม::yes/no question particle", "ครับ::polite particle (male)", "ค่ะ::polite particle (female, statement)", "แล้ว::already / and then", "ล่ะ::\"so?\" / \"and what about?\"", "ก็::then / also / well…", "เลย::at all / really / right away / so (then)", "จะ::will / going to", "ปิด::to close / turn off", "เรา::we / us / I (casual)", "ยัง::still / yet / not yet"]
+    },
+    {
+      "id": "rs-he-didnt-dare",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "He Didn't Dare",
+      "description": "My friend likes a girl, but won't tell her.",
+      "passage": [{"th": "เพื่อน|ผม|ชอบ|ผู้หญิง|คน|หนึ่ง แต่|ไม่|กล้า|บอก", "en": "My friend likes a girl, but he doesn't dare tell her."}, {"th": "ผม: ทำไม|ไม่|กล้า|ล่ะ", "en": "Me: \"Why don't you dare?\""}, {"th": "เพื่อน: กลัว|เธอ|ไม่|ชอบ|เรา", "en": "My friend: \"I'm afraid she doesn't like me.\""}, {"th": "วัน|หนึ่ง เธอ|เดิน|มา|หา|เขา", "en": "One day she walks up to him."}, {"th": "ผู้หญิง: เรา|ชอบ|นาย|นะ", "en": "The girl: \"I like you.\""}, {"th": "ผู้หญิง: รอ|ให้|นาย|บอก|ก่อน แต่|นาย|ไม่|กล้า|เลย", "en": "The girl: \"I was waiting for you to say it first, but you never dared.\""}],
+      "cards": ["เพื่อน::friend", "ผม::I / me (male)", "ชอบ::to like", "ผู้หญิง::woman", "คน::person / people", "หนึ่ง::1 — one", "แต่::but", "ไม่::not / no", "กล้า::to dare / brave", "บอก::to tell / say", "ทำไม::why", "ล่ะ::\"so?\" / \"and what about?\"", "กลัว::to be afraid / scared", "เธอ::you (intimate) / she", "เรา::we / us / I (casual)", "วัน::day", "เดิน::to walk", "มา::to come", "หา::to look for", "เขา::he / she / they", "นาย::you (to a man, casual) / boss", "นะ::softener / \"you know?\"", "รอ::to wait", "ให้::to give / let / for", "ก่อน::before / first", "เลย::at all / really / right away / so (then)"]
+    },
+    {
+      "id": "rs-my-little-room",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "My Little Room",
+      "description": "A small room has one big advantage.",
+      "passage": [{"th": "ห้อง|ของ|ผม|เล็ก|มาก", "en": "My room is very small."}, {"th": "เพื่อน: ห้อง|เล็ก|จัง อยู่|ได้|ยังไง", "en": "My friend: \"It's so small! How can you live here?\""}, {"th": "ผม: เล็ก|แต่|ใกล้|ที่|ทำงาน เดิน|ห้า|นาที", "en": "Me: \"It's small, but it's near work. It's a five-minute walk.\""}, {"th": "เพื่อน: ห้อง|เรา|ใหญ่ แต่|ไป|ทำงาน|สอง|ชั่วโมง", "en": "My friend: \"My room's big, but it takes me two hours to get to work.\""}, {"th": "เพื่อน: คืนนี้|ขอ|นอน|ที่|นี่|ได้|ไหม", "en": "My friend: \"Can I sleep here tonight?\""}, {"th": "พอ|นอน|สอง|คน ห้อง|ก็|เล็ก|กว่า|ตอน|แรก|อีก", "en": "With two of us sleeping in it, the room is even smaller than before."}],
+      "cards": ["ห้อง::room", "ของ::of / belonging to", "ผม::I / me (male)", "เล็ก::small", "มาก::very / a lot", "เพื่อน::friend", "จัง::so / really (casual)", "อยู่::to be at / stay / live", "ได้::can / get / did", "ยังไง::how (casual)", "แต่::but", "ใกล้::near", "ที่::that / which / at / place", "ทำงาน::to work", "เดิน::to walk", "ห้า::5 — five", "นาที::minute", "เรา::we / us / I (casual)", "ใหญ่::big", "ไป::to go", "สอง::2 — two", "ชั่วโมง::hour", "คืนนี้::tonight", "ขอ::to ask for / may I", "นอน::to sleep / lie down", "นี่::this (here) / hey, look", "ไหม::yes/no question particle", "พอ::enough / as soon as", "คน::person / people", "ก็::then / also / well…", "กว่า::more … than (comparative)", "ตอน::when / during / part", "แรก::first", "อีก::again / more / another"]
+    },
+    {
+      "id": "rs-our-table",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Our Table",
+      "description": "Someone's sitting in our place.",
+      "passage": [{"th": "เรา|ไป|กิน|ข้าว|ร้าน|เดิม|ทุก|วันศุกร์", "en": "We eat at the same place every Friday."}, {"th": "เรา|นั่ง|โต๊ะ|เดิม|ทุก|ครั้ง", "en": "We sit at the same table every time."}, {"th": "แต่|วันนี้|มี|คน|นั่ง|โต๊ะ|เรา", "en": "But today there's someone at our table."}, {"th": "แฟน: ไม่|เป็น|ไร|ค่ะ นั่ง|โต๊ะ|อื่น|ก็ได้", "en": "My girlfriend: \"Never mind. We can sit at another table.\""}, {"th": "แล้ว|ผู้ชาย|คน|นั้น|ก็|ลุก|ขึ้น", "en": "Then the man gets up."}, {"th": "ผู้ชาย: โต๊ะ|คุณ|ใช่|ไหม|ครับ ผม|เห็น|คุณ|ที่|นี่|ทุก|อาทิตย์", "en": "The man: \"This is your table, isn't it? I see you here every week.\""}],
+      "cards": ["เรา::we / us / I (casual)", "ไป::to go", "กิน::to eat", "ข้าว::rice", "ร้าน::shop / store", "เดิม::usual / same as before", "ทุก::every", "วันศุกร์::Friday", "นั่ง::to sit / ride (as a passenger)", "โต๊ะ::table / desk", "ครั้ง::(classifier) times / occurrences", "แต่::but", "วันนี้::today", "มี::to have / there is", "คน::person / people", "แฟน::boyfriend / girlfriend / partner", "ไม่เป็นไร::never mind / it's fine", "ไม่::not / no", "เป็น::to be (a…) / can (a skill)", "ไร::what (spoken short form)", "ค่ะ::polite particle (female, statement)", "อื่น::other / else", "ก็ได้::that's fine too / whatever", "แล้ว::already / and then", "ผู้ชาย::man", "นั้น::that (after a noun)", "ก็::then / also / well…", "ลุก::to get up / rise", "ขึ้น::to go up / get on", "คุณ::you (polite)", "ใช่::yes / that's right", "ไหม::yes/no question particle", "ครับ::polite particle (male)", "ผม::I / me (male)", "เห็น::to see / think (opinion)", "ที่::that / which / at / place", "นี่::this (here) / hey, look", "อาทิตย์::week / sun / Sunday"]
+    },
+    {
+      "id": "rs-grandmas-tea",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Grandma's Tea",
+      "description": "It's too hot to drink, so we talk.",
+      "passage": [{"th": "ยาย|ดื่ม|ชา|ทุก|เช้า", "en": "Grandma drinks tea every morning."}, {"th": "ยาย: ดื่ม|ชา|ด้วยกัน|ไหม|ลูก", "en": "Grandma: \"Will you have some tea with me?\""}, {"th": "ผม: ชา|ยัง|ร้อน|อยู่|เลย|ครับ|ยาย", "en": "Me: \"The tea's still hot, Grandma.\""}, {"th": "ยาย: งั้น|รอ|ก่อน เดี๋ยว|ยาย|เล่า|เรื่อง|ให้|ฟัง", "en": "Grandma: \"Then wait a while. I'll tell you a story.\""}, {"th": "ยาย|เล่า|เรื่อง|ตอน|ยาย|ยัง|เป็น|เด็ก", "en": "Grandma tells me about when she was still a child."}, {"th": "ตอนนี้|ชา|ไม่|ร้อน|แล้ว แต่|เรา|ยัง|คุย|กัน|อยู่", "en": "The tea isn't hot any more, but we're still talking."}],
+      "cards": ["ยาย::grandmother (maternal)", "ดื่ม::to drink", "ชา::tea", "ทุก::every", "เช้า::morning", "ด้วยกัน::together", "ไหม::yes/no question particle", "ลูก::child / kid (one's own)", "ผม::I / me (male)", "ยัง::still / yet / not yet", "ร้อน::hot", "อยู่::ongoing (after verb)", "เลย::at all / really / right away / so (then)", "ครับ::polite particle (male)", "งั้น::like that / then / in that case", "รอ::to wait", "ก่อน::before / first", "เดี๋ยว::in a moment / wait", "เล่า::to tell (a story)", "เรื่อง::story / matter / about", "ให้::to give / let / for", "ฟัง::to listen", "ตอน::when / during / part", "เป็น::to be (a…) / can (a skill)", "เด็ก::child / kid", "ตอนนี้::now", "ไม่::not / no", "แล้ว::already / and then", "แต่::but", "เรา::we / us / I (casual)", "คุย::to chat / talk", "กัน::together / each other"]
+    },
+    {
+      "id": "rs-very-safe-driving",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Very Safe Driving",
+      "description": "Dad teaches me to drive.",
+      "passage": [{"th": "วันนี้|พ่อ|สอน|ผม|ขับรถ", "en": "Today Dad's teaching me to drive."}, {"th": "พ่อ: ขับรถ|ไม่|ยาก|หรอก", "en": "Dad: \"Driving isn't hard.\""}, {"th": "พ่อ: แต่|ช้า|หน่อย|นะ|ลูก ช้า|กว่า|นี้|อีก", "en": "Dad: \"But go slowly. Slower than this.\""}, {"th": "คน|ที่|เดิน|อยู่ เร็ว|กว่า|เรา|แล้ว", "en": "The people walking are faster than us now."}, {"th": "พ่อ: ดี|มาก ขับรถ|แบบ|นี้|ปลอดภัย", "en": "Dad: \"Very good. It's safe to drive like this.\""}, {"th": "แม่|ลง|จาก|รถ แล้ว|เดิน|กลับ|บ้าน|เอง", "en": "Mum gets out of the car and walks home."}],
+      "cards": ["วันนี้::today", "พ่อ::father / dad", "สอน::to teach", "ผม::I / me (male)", "ขับรถ::to drive (a car)", "ไม่::not / no", "ยาก::difficult", "หรอก::particle softening denials", "แต่::but", "ช้า::slow", "หน่อย::a little / please (softener for requests)", "นะ::softener / \"you know?\"", "ลูก::child / kid (one's own)", "กว่า::more … than (comparative)", "นี้::this (after a noun)", "อีก::again / more / another", "คน::person / people", "ที่::that / which / at / place", "เดิน::to walk", "อยู่::ongoing (after verb)", "เร็ว::fast / quick", "เรา::we / us / I (casual)", "แล้ว::already / and then", "ดี::good", "มาก::very / a lot", "แบบ::kind / style / like…", "ปลอดภัย::safe", "แม่::mother / mum", "ลง::to go down / get off", "จาก::from", "รถ::car / vehicle", "กลับ::to return / go back", "บ้าน::house / home", "เอง::self / just / only"]
+    },
+    {
+      "id": "rs-whos-cooking",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Who's Cooking?",
+      "description": "We're both too tired.",
+      "passage": [{"th": "วันนี้|ฉัน|ทำงาน|ทั้ง|วัน เหนื่อย|มาก", "en": "I've worked all day today. I'm very tired."}, {"th": "แฟน: ผม|ก็|เหนื่อย|ครับ ใคร|จะ|ทำ|อาหาร|ดี", "en": "My husband: \"I'm tired too. Who's going to cook?\""}, {"th": "เรา|นั่ง|มอง|หน้า|กัน", "en": "We sit looking at each other."}, {"th": "แล้ว|แม่|ก็|โทร|มา", "en": "Then Mum calls."}, {"th": "แม่: แม่|ทำ|อาหาร|ไว้|เยอะ|เลย มา|กิน|ไหม", "en": "Mum: \"I've cooked a lot of food. Do you want to come and eat?\""}, {"th": "เรา|หาย|เหนื่อย|เลย", "en": "Suddenly we're not tired any more."}],
+      "cards": ["วันนี้::today", "ฉัน::I / me (female, informal)", "ทำงาน::to work", "ทั้ง::both / all / entire", "วัน::day", "เหนื่อย::tired", "มาก::very / a lot", "แฟน::boyfriend / girlfriend / partner", "ผม::I / me (male)", "ก็::then / also / well…", "ครับ::polite particle (male)", "ใคร::who", "จะ::will / going to", "ทำ::to do / to make", "อาหาร::food", "ดี::good", "เรา::we / us / I (casual)", "นั่ง::to sit / ride (as a passenger)", "มอง::to look at / gaze", "หน้า::face / front", "กัน::together / each other", "แล้ว::already / and then", "แม่::mother / mum", "โทร::to call (phone)", "มา::to come", "ไว้::(keep / for later)", "เยอะ::a lot / lots (casual)", "เลย::at all / really / right away / so (then)", "กิน::to eat", "ไหม::yes/no question particle", "หาย::to disappear / get better / be lost"]
+    },
+    {
+      "id": "rs-too-ill-for-school",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Too Ill for School",
+      "description": "A very short illness.",
+      "passage": [{"th": "ลูก: วันนี้|ผม|ป่วย|ครับ|แม่ ไป|โรงเรียน|ไม่|ไหว", "en": "My son: \"I'm ill today, Mum. I can't go to school.\""}, {"th": "แม่: งั้น|ก็|นอน|พัก|ที่|บ้าน|นะ", "en": "Me: \"Then stay at home and rest.\""}, {"th": "แม่: แม่|จะ|โทร|บอก|ครู|ว่า|ลูก|ป่วย", "en": "Me: \"I'll call your teacher and say you're ill.\""}, {"th": "แม่: แต่|วันนี้|ที่|โรงเรียน|มี|ปาร์ตี้|นะ", "en": "Me: \"But there's a party at school today, you know.\""}, {"th": "ลูก: ผม|ไป|ไหว|แล้ว|ครับ", "en": "My son: \"I can go now.\""}, {"th": "แม่: เมื่อกี้|ยัง|ป่วย|อยู่|เลย", "en": "Me: \"You were ill a moment ago.\""}],
+      "cards": ["ลูก::child / kid (one's own)", "วันนี้::today", "ผม::I / me (male)", "ป่วย::sick / ill", "ครับ::polite particle (male)", "แม่::mother / mum", "ไป::to go", "โรงเรียน::school", "ไม่::not / no", "ไหว::able to cope / manage", "งั้น::like that / then / in that case", "ก็::then / also / well…", "นอน::to sleep / lie down", "พัก::to rest / stay", "ที่::that / which / at / place", "บ้าน::house / home", "นะ::softener / \"you know?\"", "จะ::will / going to", "โทร::to call (phone)", "บอก::to tell / say", "ครู::teacher / coach", "ว่า::that (reporting) / to say", "แต่::but", "มี::to have / there is", "ปาร์ตี้::party", "แล้ว::already / and then", "เมื่อกี้::just now / a moment ago", "ยัง::still / yet / not yet", "อยู่::ongoing (after verb)", "เลย::at all / really / right away / so (then)"]
+    },
+    {
+      "id": "rs-the-full-bag",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Full Bag",
+      "description": "Whose bag has room?",
+      "passage": [{"th": "แฟน: กระเป๋า|ฉัน|เต็ม|แล้ว|ค่ะ", "en": "My girlfriend: \"My bag's full.\""}, {"th": "แฟน: ขอ|ใส่|กระเป๋า|คุณ|ได้|ไหม|คะ", "en": "My girlfriend: \"Can I put some things in yours?\""}, {"th": "ผม: กระเป๋า|ผม|ก็|เต็ม|ครับ", "en": "Me: \"My bag's full too.\""}, {"th": "เธอ|เปิด|กระเป๋า|ผม|ดู", "en": "She opens my bag to look."}, {"th": "แฟน: เต็ม|ที่ไหน|คะ มี|เสื้อ|แค่|สอง|ตัว", "en": "My girlfriend: \"That's not full! There are only two shirts in it.\""}, {"th": "ตอนนี้|กระเป๋า|ผม|เต็ม|แล้ว|จริง_ๆ", "en": "Now my bag really is full."}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "กระเป๋า::bag", "ฉัน::I / me (female, informal)", "เต็ม::full", "แล้ว::already / and then", "ค่ะ::polite particle (female, statement)", "ขอ::to ask for / may I", "ใส่::to put in / wear / put on", "คุณ::you (polite)", "ได้::can / get / did", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "ผม::I / me (male)", "ก็::then / also / well…", "ครับ::polite particle (male)", "เธอ::you (intimate) / she", "เปิด::to open / turn on", "ดู::to look / to watch", "ที่ไหน::where", "มี::to have / there is", "เสื้อ::shirt / top", "แค่::only / just", "สอง::2 — two", "ตัว::(classifier) animals, clothing, furniture", "ตอนนี้::now", "จริง ๆ::really / truly"]
+    },
+    {
+      "id": "rs-little-lights",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Little Lights",
+      "description": "The lights go out, and Dad takes us outside.",
+      "passage": [{"th": "คืนนี้|ที่|บ้าน|ไม่|มี|ไฟ ใน|บ้าน|มืด|มาก", "en": "There's no power at home tonight. It's very dark in the house."}, {"th": "ลูก: หนู|กลัว|มืด|ค่ะ|พ่อ", "en": "His daughter: \"I'm scared of the dark, Dad.\""}, {"th": "พ่อ|พา|ลูก|ออกไป|ข้างนอก ข้างนอก|ก็|มืด", "en": "Dad takes her outside. It's dark there too."}, {"th": "พ่อ: ลอง|มอง|บน|ฟ้า|สิ|ลูก", "en": "Dad: \"Try looking up at the sky.\""}, {"th": "ลูก: มี|ไฟ|เล็ก_ๆ|เยอะ|เลย|ค่ะ สวย|จัง", "en": "His daughter: \"There are lots of little lights! They're so pretty.\""}, {"th": "พ่อ: ต้อง|มืด|ก่อน ถึง|จะ|เห็น", "en": "Dad: \"It has to be dark before you can see them.\""}],
+      "cards": ["คืนนี้::tonight", "ที่::that / which / at / place", "บ้าน::house / home", "ไม่::not / no", "มี::to have / there is", "ไฟ::light / fire / electricity", "ใน::in / inside", "มืด::dark", "มาก::very / a lot", "ลูก::child / kid (one's own)", "หนู::I / me (girl or young woman, to elders)", "กลัว::to be afraid / scared", "ค่ะ::polite particle (female, statement)", "พ่อ::father / dad", "พา::to take (someone) / lead", "ออกไป::get out!", "ข้างนอก::outside", "ก็::then / also / well…", "ลอง::to try (out)", "มอง::to look at / gaze", "บน::on / on top of / above", "ฟ้า::sky / light blue", "สิ::emphatic / \"do it\"", "เล็ก ๆ::little / smallish", "เยอะ::a lot / lots (casual)", "เลย::at all / really / right away / so (then)", "สวย::beautiful / pretty", "จัง::so / really (casual)", "ต้อง::must / have to", "ก่อน::before / first", "ถึง::to arrive / reach / until", "จะ::will / going to", "เห็น::to see / think (opinion)"]
+    },
+    {
+      "id": "rs-the-cold-office",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Cold Office",
+      "description": "Nobody likes it this cold.",
+      "passage": [{"th": "ข้างนอก|ร้อน|มาก แต่|ใน|บริษัท|หนาว", "en": "It's very hot outside, but it's cold in the office."}, {"th": "ฉัน: คุณ|หนาว|ไหม|คะ", "en": "Me: \"Are you cold?\""}, {"th": "เพื่อน: หนาว|ค่ะ แต่|หัวหน้า|ชอบ|แบบ|นี้", "en": "My friend: \"Yes, but the boss likes it like this.\""}, {"th": "ฉัน|เลย|ไป|ถาม|หัวหน้า", "en": "So I go and ask the boss."}, {"th": "หัวหน้า: ผม|ก็|หนาว|ครับ แต่|คิด|ว่า|ทุกคน|ชอบ", "en": "The boss: \"I'm cold too, but I thought everyone liked it.\""}, {"th": "ไม่|มี|ใคร|ชอบ แต่|ก็|ไม่|มี|ใคร|กล้า|บอก", "en": "Nobody liked it, but nobody dared to say so."}],
+      "cards": ["ข้างนอก::outside", "ร้อน::hot", "มาก::very / a lot", "แต่::but", "ใน::in / inside", "บริษัท::company", "หนาว::cold", "ฉัน::I / me (female, informal)", "คุณ::you (polite)", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "เพื่อน::friend", "ค่ะ::polite particle (female, statement)", "หัวหน้า::head / chief / boss", "ชอบ::to like", "แบบ::kind / style / like…", "นี้::this (after a noun)", "เลย::at all / really / right away / so (then)", "ไป::to go", "ถาม::to ask", "ผม::I / me (male)", "ก็::then / also / well…", "ครับ::polite particle (male)", "คิด::to think", "ว่า::that (reporting) / to say", "ทุกคน::everyone", "ไม่::not / no", "มี::to have / there is", "ใคร::who", "กล้า::to dare / brave", "บอก::to tell / say"]
+    },
+    {
+      "id": "rs-the-wrong-shoes",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Wrong Shoes",
+      "description": "Dad's friends go home.",
+      "passage": [{"th": "หน้า|บ้าน|มี|รองเท้า|หลาย|คู่", "en": "There are lots of pairs of shoes outside our house."}, {"th": "ฉัน: รองเท้า|ใคร|คะ|แม่", "en": "Me: \"Whose shoes are those, Mum?\""}, {"th": "แม่: รองเท้า|เพื่อน|พ่อ|ลูก", "en": "Mum: \"They're your dad's friends'.\""}, {"th": "ตอน|ค่ำ เพื่อน|พ่อ|กลับ|บ้าน|กัน|หมด|แล้ว", "en": "In the evening, Dad's friends have all gone home."}, {"th": "เหลือ|รองเท้า|อยู่|หนึ่ง|คู่ แต่|ไม่|ใช่|ของ|พ่อ", "en": "There's one pair of shoes left, but it isn't Dad's.", "senses": {"อยู่": "ongoing (after verb)"}}, {"th": "พ่อ: แล้ว|รองเท้า|พ่อ|อยู่|ไหน", "en": "Dad: \"So where are my shoes?\""}, {"th": "แม่: คง|กลับ|บ้าน|ไป|กับ|เพื่อน|แล้ว|ค่ะ", "en": "Mum: \"They must have gone home with your friend.\""}],
+      "cards": ["หน้า::in front of", "บ้าน::house / home", "มี::to have / there is", "รองเท้า::shoes", "หลาย::many / several", "คู่::(classifier) pairs", "ฉัน::I / me (female, informal)", "ใคร::who", "คะ::polite particle (female, question)", "แม่::mother / mum", "เพื่อน::friend", "พ่อ::father / dad", "ลูก::child / kid (one's own)", "ตอน::when / during / part", "ค่ำ::early night (6–10 pm)", "กลับ::to return / go back", "กัน::together / each other", "หมด::all gone / used up", "แล้ว::already / and then", "เหลือ::left over / remain", "อยู่::to be at / stay / live", "หนึ่ง::1 — one", "แต่::but", "ไม่::not / no", "ใช่::yes / that's right", "ของ::of / belonging to", "ไหน::where / which", "คง::probably / surely", "ไป::to go", "กับ::with / and", "ค่ะ::polite particle (female, statement)"]
+    },
+    {
+      "id": "rs-just-kidding",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Just Kidding",
+      "description": "You never know with my friend.",
+      "passage": [{"th": "เพื่อน: เรา|จะ|ย้าย|ไป|อยู่|อังกฤษ|นะ", "en": "My friend: \"I'm moving to England.\""}, {"th": "ผม: จริง|เหรอ", "en": "Me: \"Really?\""}, {"th": "เพื่อน: ล้อเล่น", "en": "My friend: \"Just kidding.\""}, {"th": "เพื่อน: เรา|จะ|แต่งงาน|แล้ว|นะ", "en": "My friend: \"I'm getting married.\""}, {"th": "ผม: ล้อเล่น|อีก|แล้ว|ใช่|ไหม", "en": "Me: \"You're kidding again, aren't you?\""}, {"th": "เพื่อน: ครั้ง|นี้|ไม่|ได้|ล้อเล่น", "en": "My friend: \"I'm not kidding this time.\""}, {"th": "แล้ว|ผู้หญิง|คน|หนึ่ง|ก็|เดิน|มา|จับ|มือ|เขา", "en": "Then a woman walks up and takes his hand."}],
+      "cards": ["เพื่อน::friend", "เรา::we / us / I (casual)", "จะ::will / going to", "ย้าย::to move (house)", "ไป::to go", "อยู่::to be at / stay / live", "อังกฤษ::England, the UK", "นะ::softener / \"you know?\"", "ผม::I / me (male)", "จริง::true / real", "เหรอ::really? / is that so?", "ล้อเล่น::just kidding", "แต่งงาน::to marry", "แล้ว::already / and then", "อีก::again / more / another", "ใช่::yes / that's right", "ไหม::yes/no question particle", "ครั้ง::(classifier) times / occurrences", "นี้::this (after a noun)", "ไม่::not / no", "ได้::can / get / did", "ผู้หญิง::woman", "คน::person / people", "หนึ่ง::1 — one", "ก็::then / also / well…", "เดิน::to walk", "มา::to come", "จับ::to catch / hold / arrest", "มือ::hand", "เขา::he / she / they"]
+    },
+    {
+      "id": "rs-that-smell",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "That Smell",
+      "description": "Something in the car is not right.",
+      "passage": [{"th": "แฟน: กลิ่น|อะไร|คะ", "en": "My girlfriend: \"What's that smell?\""}, {"th": "ใน|รถ|ผม|มี|กลิ่น|แปลก|มาก", "en": "There's a very strange smell in my car."}, {"th": "ผม: ไม่|ใช่|กลิ่น|ผม|นะ|ครับ", "en": "Me: \"It's not me!\""}, {"th": "เรา|ช่วย|กัน|หา|ทั่ว|รถ", "en": "We search the whole car together."}, {"th": "ใต้|ที่|นั่ง มี|ข้าว|ของ|อาทิตย์|ที่แล้ว", "en": "Under the seat there's some rice from last week."}, {"th": "แฟน: ข้าว|ใคร|คะ", "en": "My girlfriend: \"Whose rice is it?\""}, {"th": "ผม: ของ|ผม|ครับ หา|อยู่|ตั้ง|นาน", "en": "Me: \"Mine. I looked for it for ages.\""}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "กลิ่น::smell", "อะไร::what", "คะ::polite particle (female, question)", "ใน::in / inside", "รถ::car / vehicle", "ผม::I / me (male)", "มี::to have / there is", "แปลก::strange", "มาก::very / a lot", "ไม่::not / no", "ใช่::yes / that's right", "นะ::softener / \"you know?\"", "ครับ::polite particle (male)", "เรา::we / us / I (casual)", "ช่วย::to help / please (do)", "กัน::together / each other", "หา::to look for", "ทั่ว::all over / throughout", "ใต้::under / beneath", "ที่::that / which / at / place", "นั่ง::to sit / ride (as a passenger)", "ข้าว::rice", "ของ::of / belonging to", "อาทิตย์ที่แล้ว::last week", "อาทิตย์::week / sun / Sunday", "ที่แล้ว::last, previous (week, year…)", "ใคร::who", "อยู่::ongoing (after verb)", "ตั้ง::to set up / place / a whole lot of", "นาน::for a long time"]
+    },
+    {
+      "id": "rs-dont-open-it-yet",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Don't Open It Yet",
+      "description": "Mum sends me a big box.",
+      "passage": [{"th": "แม่|ส่ง|กล่อง|ใหญ่|มา|ให้|ฉัน", "en": "Mum sends me a big box."}, {"th": "บน|กล่อง|แม่|เขียน|ว่า อย่า|เพิ่ง|เปิด", "en": "On the box Mum has written \"Don't open it yet.\""}, {"th": "ฉัน: ใน|กล่อง|มี|อะไร|คะ|แม่", "en": "Me: \"What's in the box, Mum?\""}, {"th": "แม่: รอ|ถึง|วันเสาร์|นะ|ลูก", "en": "Mum: \"Wait until Saturday.\""}, {"th": "วันเสาร์ ฉัน|เปิด|กล่อง ข้างใน|มี|ของขวัญ", "en": "On Saturday I open the box. There's a present inside."}, {"th": "ฉัน|ลืม|ไป|เลย|ว่า วันนี้|ฉัน|อายุ|สามสิบ|แล้ว", "en": "I'd completely forgotten that I turned thirty today."}],
+      "cards": ["แม่::mother / mum", "ส่ง::to send", "กล่อง::box", "ใหญ่::big", "มา::to come", "ให้::to give / let / for", "ฉัน::I / me (female, informal)", "บน::on / on top of / above", "เขียน::to write", "ว่า::that (reporting) / to say", "อย่า::don't", "เพิ่ง::just (recently)", "เปิด::to open / turn on", "ใน::in / inside", "มี::to have / there is", "อะไร::what", "คะ::polite particle (female, question)", "รอ::to wait", "ถึง::to arrive / reach / until", "วันเสาร์::Saturday", "นะ::softener / \"you know?\"", "ลูก::child / kid (one's own)", "ข้างใน::inside (the inside part)", "ของขวัญ::gift", "ลืม::to forget", "ไป::to go", "เลย::at all / really / right away / so (then)", "วันนี้::today", "อายุ::age", "สามสิบ::30 — thirty", "แล้ว::already / and then"]
+    },
+    {
+      "id": "rs-a-letter-from-me",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "A Letter from Me",
+      "description": "It took ten years to arrive.",
+      "passage": [{"th": "ตอน|เป็น|นักเรียน ครู|ให้|เรา|เขียน|จดหมาย|ถึง|ตัวเอง", "en": "When I was at school, our teacher had us write a letter to ourselves."}, {"th": "ครู|เก็บ|จดหมาย|ไว้|สิบ|ปี แล้ว|ส่ง|มา|ให้|เรา", "en": "She kept the letters for ten years, then sent them to us."}, {"th": "วันนี้|ผม|ได้รับ|จดหมาย|ของ|ผม", "en": "Today I got mine."}, {"th": "ใน|จดหมาย|ผม|ถาม|ว่า ตอนนี้|มี|เงิน|เยอะ|หรือยัง", "en": "In it I ask, \"Have you got lots of money yet?\""}, {"th": "ผม|หัวเราะ ยัง|ไม่|มี|เลย", "en": "I laugh. Not yet!"}, {"th": "แต่|ผม|มี|ความสุข|มาก", "en": "But I'm very happy."}],
+      "cards": ["ตอน::when / during / part", "เป็น::to be (a…) / can (a skill)", "นักเรียน::student, pupil", "ครู::teacher / coach", "ให้::to give / let / for", "เรา::we / us / I (casual)", "เขียน::to write", "จดหมาย::letter", "ถึง::to arrive / reach / until", "ตัวเอง::oneself", "เก็บ::to keep / collect / tidy", "ไว้::(keep / for later)", "สิบ::10 — ten", "ปี::year", "แล้ว::already / and then", "ส่ง::to send", "มา::to come", "วันนี้::today", "ผม::I / me (male)", "ได้รับ::to receive", "ของ::of / belonging to", "ใน::in / inside", "ถาม::to ask", "ว่า::that (reporting) / to say", "ตอนนี้::now", "มี::to have / there is", "เงิน::money / silver", "เยอะ::a lot / lots (casual)", "หรือยัง::… yet? (question tag)", "หัวเราะ::to laugh", "ยัง::still / yet / not yet", "ไม่::not / no", "เลย::at all / really / right away / so (then)", "แต่::but", "ความสุข::happiness", "มาก::very / a lot"]
+    },
+    {
+      "id": "rs-an-ordinary-day",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "An Ordinary Day",
+      "description": "Nothing special happened, except one thing.",
+      "passage": [{"th": "แฟน: วันนี้|เป็น|ยังไง|บ้าง|คะ", "en": "My girlfriend: \"How was your day?\""}, {"th": "ผม: วัน|ธรรมดา|ครับ", "en": "Me: \"Just an ordinary day.\""}, {"th": "ผม: งาน|ก็|ธรรมดา ข้าว|ก็|ธรรมดา|ครับ", "en": "Me: \"Work was ordinary, and lunch was ordinary.\""}, {"th": "แฟน: แล้ว|ตอน|กลับ|มา|เจอ|ฉัน|ล่ะ|คะ", "en": "My girlfriend: \"And coming home to me?\""}, {"th": "ผม: อัน|นั้น|ไม่|ธรรมดา|ครับ พิเศษ|ที่สุด|เลย", "en": "Me: \"That's not ordinary. That's the best part.\""}, {"th": "เธอ|หัวเราะ แล้ว|ให้|ข้าว|ผม|เพิ่ม", "en": "She laughs, and gives me more rice."}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "วันนี้::today", "เป็น::to be (a…) / can (a skill)", "ยังไง::how (casual)", "บ้าง::some / any (at all)", "คะ::polite particle (female, question)", "ผม::I / me (male)", "วัน::day", "ธรรมดา::ordinary, normal", "ครับ::polite particle (male)", "งาน::work / job / event", "ก็::then / also / well…", "ข้าว::rice", "แล้ว::already / and then", "ตอน::when / during / part", "กลับ::to return / go back", "มา::to come", "เจอ::to meet / find / run into", "ฉัน::I / me (female, informal)", "ล่ะ::\"so?\" / \"and what about?\"", "อัน::(classifier) small things, generic", "นั้น::that (after a noun)", "ไม่::not / no", "พิเศษ::special / extra", "ที่สุด::the most … (superlative)", "เลย::at all / really / right away / so (then)", "เธอ::you (intimate) / she", "หัวเราะ::to laugh", "ให้::to give / let / for", "เพิ่ม::to add / increase"]
+    },
+    {
+      "id": "rs-my-long-name",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "My Long Name",
+      "description": "Somebody's name is being called.",
+      "passage": [{"th": "ชื่อ|จริง|ของ|ผม|ยาว|มาก", "en": "My real name is very long."}, {"th": "มัน|ยาว|จน|เพื่อน|จำ|ไม่|ได้ ทุกคน|เลย|เรียก|ผม|ว่า ก้อง", "en": "It's so long that my friends can't remember it, so everyone calls me Kong."}, {"th": "วันนี้|ผม|ไป|โรงพยาบาล แล้ว|นั่ง|รอ|หมอ", "en": "Today I go to the hospital and sit waiting for the doctor."}, {"th": "มี|คน|เรียก|ชื่อ|ใคร|ก็|ไม่|รู้ ยาว|มาก", "en": "They call somebody's name. It's very long."}, {"th": "ไม่|มี|ใคร|ตอบ|เลย", "en": "Nobody answers."}, {"th": "ผ่าน|ไป|ห้า|นาที ผม|ถึง|รู้|ว่า นั่น|ชื่อ|ผม|เอง", "en": "It's five minutes before I realise that it's my own name."}],
+      "cards": ["ชื่อ::name / to be called", "จริง::true / real", "ของ::of / belonging to", "ผม::I / me (male)", "ยาว::long", "มาก::very / a lot", "มัน::it / (rude) he, she", "จน::until / poor", "เพื่อน::friend", "จำ::to remember", "ไม่::not / no", "ได้::can / get / did", "ทุกคน::everyone", "เลย::at all / really / right away / so (then)", "เรียก::to call (a name / summon)", "ว่า::that (reporting) / to say", "ก้อง::Kong (nickname; lit. to echo)", "วันนี้::today", "ไป::to go", "โรงพยาบาล::hospital", "แล้ว::already / and then", "นั่ง::to sit / ride (as a passenger)", "รอ::to wait", "หมอ::doctor", "มี::to have / there is", "คน::person / people", "ใคร::who", "ก็::then / also / well…", "รู้::to know (information)", "ตอบ::to answer", "ผ่าน::to pass / through / via", "ห้า::5 — five", "นาที::minute", "ถึง::to arrive / reach / until", "นั่น::that (over there)", "เอง::self / just / only"]
+    },
+    {
+      "id": "rs-too-excited-to-sleep",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Too Excited to Sleep",
+      "description": "We leave early tomorrow.",
+      "passage": [{"th": "พรุ่งนี้|ครอบครัว|เรา|จะ|ไป|เชียงใหม่", "en": "Our family's going to Chiang Mai tomorrow."}, {"th": "ลูก: หนู|ตื่นเต้น|มาก|เลย|ค่ะ|แม่", "en": "My daughter: \"I'm so excited, Mum!\""}, {"th": "แม่: นอน|ได้|แล้ว|ลูก พรุ่งนี้|ต้อง|ไป|แต่|เช้า", "en": "Me: \"Go to sleep now. We have to leave early tomorrow.\"", "senses": {"แต่": "since, from (short form)"}}, {"th": "ลูก: หนู|ตื่นเต้น|จน|นอน|ไม่|หลับ|ค่ะ", "en": "My daughter: \"I'm too excited to sleep.\""}, {"th": "ตอน|เช้า พ่อ|กับ|แม่|พร้อม|แล้ว", "en": "In the morning, her dad and I are ready."}, {"th": "แต่|คน|ที่|ตื่นเต้น|ที่สุด ยัง|ไม่|ตื่น|เลย", "en": "But the most excited one of all still isn't awake."}],
+      "cards": ["พรุ่งนี้::tomorrow", "ครอบครัว::family", "เรา::we / us / I (casual)", "จะ::will / going to", "ไป::to go", "เชียงใหม่::Chiang Mai", "ลูก::child / kid (one's own)", "หนู::I / me (girl or young woman, to elders)", "ตื่นเต้น::excited", "มาก::very / a lot", "เลย::at all / really / right away / so (then)", "ค่ะ::polite particle (female, statement)", "แม่::mother / mum", "นอน::to sleep / lie down", "ได้::can / get / did", "แล้ว::already / and then", "ต้อง::must / have to", "แต่::but", "เช้า::morning", "จน::until / poor", "ไม่::not / no", "หลับ::to fall asleep / be asleep", "ตอน::when / during / part", "พ่อ::father / dad", "กับ::with / and", "พร้อม::ready / together with", "คน::person / people", "ที่::that / which / at / place", "ที่สุด::the most … (superlative)", "ยัง::still / yet / not yet", "ตื่น::to wake up"]
+    },
+    {
+      "id": "rs-on-the-right",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "On the Right",
+      "description": "My friend's here, but I can't see him.",
+      "passage": [{"th": "ผม|นัด|เพื่อน|ไว้|ที่|หน้า|โรงแรม", "en": "I've arranged to meet a friend outside the hotel."}, {"th": "เพื่อน: ถึง|แล้ว เรา|อยู่|ทาง|ขวา|นะ", "en": "My friend: \"I'm here. I'm on the right.\""}, {"th": "ผม|มอง|ไป|ทาง|ขวา แต่|ไม่|เห็น|ใคร|เลย", "en": "I look to the right, but I don't see anyone."}, {"th": "เพื่อน: ไม่|ใช่|ขวา|ของ|นาย ขวา|ของ|เรา", "en": "My friend: \"Not your right. My right.\""}, {"th": "ผม: แล้ว|นาย|อยู่|ตรง|ไหน|ล่ะ", "en": "Me: \"So where are you?\""}, {"th": "เพื่อน: ใน|โรงแรม", "en": "My friend: \"Inside the hotel.\""}],
+      "cards": ["ผม::I / me (male)", "นัด::appointment / to set a time", "เพื่อน::friend", "ไว้::(keep / for later)", "ที่::that / which / at / place", "หน้า::in front of", "โรงแรม::hotel", "ถึง::to arrive / reach / until", "แล้ว::already / and then", "เรา::we / us / I (casual)", "อยู่::to be at / stay / live", "ทาง::way / path / direction", "ขวา::right", "นะ::softener / \"you know?\"", "มอง::to look at / gaze", "ไป::to go", "แต่::but", "ไม่::not / no", "เห็น::to see / think (opinion)", "ใคร::who", "เลย::at all / really / right away / so (then)", "ใช่::yes / that's right", "ของ::of / belonging to", "นาย::you (to a man, casual) / boss", "ตรง::straight / exactly / at", "ไหน::where / which", "ล่ะ::\"so?\" / \"and what about?\"", "ใน::in / inside"]
+    },
+    {
+      "id": "rs-it-broke-by-itself",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "It Broke by Itself",
+      "description": "What happened to the door?",
+      "passage": [{"th": "ลูก: พ่อ|ครับ ประตู|พัง|ครับ", "en": "His son: \"Dad, the door's broken.\""}, {"th": "พ่อ: พัง|ได้|ยังไง|ลูก", "en": "Dad: \"How did it break?\""}, {"th": "ลูก: มัน|พัง|เอง|ครับ", "en": "His son: \"It broke by itself.\""}, {"th": "พ่อ|มอง|หน้า|ลูก แต่|ไม่|พูด|อะไร", "en": "Dad looks at him, but doesn't say anything."}, {"th": "ลูก: ผม|วิ่ง|เร็ว|เกินไป|ครับ ขอโทษ|ครับ", "en": "His son: \"I was running too fast. I'm sorry.\""}, {"th": "พ่อ: ขอบใจ|ที่|บอก|ความจริง มา ช่วย|พ่อ|ทำ|ประตู|ใหม่", "en": "Dad: \"Thank you for telling the truth. Come on, help me make a new door.\""}],
+      "cards": ["ลูก::child / kid (one's own)", "พ่อ::father / dad", "ครับ::polite particle (male)", "ประตู::door", "พัง::broken / not working", "ได้::can / get / did", "ยังไง::how (casual)", "มัน::it / (rude) he, she", "เอง::self / just / only", "มอง::to look at / gaze", "หน้า::face / front", "แต่::but", "ไม่::not / no", "พูด::to speak / say", "อะไร::what", "ผม::I / me (male)", "วิ่ง::to run", "เร็ว::fast / quick", "เกินไป::too (much)", "ขอโทษ::sorry / excuse me", "ขอบใจ::thanks (to a junior / friend)", "ที่::that / which / at / place", "บอก::to tell / say", "ความจริง::truth / actually", "มา::to come", "ช่วย::to help / please (do)", "ทำ::to do / to make", "ใหม่::new / again"]
+    },
+    {
+      "id": "rs-only-i-can-do-that",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Only I Can Do That",
+      "description": "My big brother's always teasing me.",
+      "passage": [{"th": "พี่|ชอบ|แกล้ง|ผม", "en": "My big brother likes teasing me."}, {"th": "วันนี้|พี่|เอา|กระเป๋า|ผม|ไป|ซ่อน", "en": "Today he hid my bag."}, {"th": "ผม: แม่|ครับ พี่|แกล้ง|ผม|อีก|แล้ว", "en": "Me: \"Mum, he's teasing me again!\""}, {"th": "ที่|โรงเรียน มี|เด็ก|โต|มา|แกล้ง|ผม", "en": "At school, a bigger boy starts picking on me."}, {"th": "พี่|เห็น พี่|ก็|รีบ|วิ่ง|มา", "en": "My brother sees it and comes running."}, {"th": "พี่: นี่|น้อง|เรา คน|ที่|แกล้ง|ได้|มี|แค่|เรา", "en": "My brother: \"This is my little brother. I'm the only one who's allowed to tease him.\""}],
+      "cards": ["พี่::older sibling; you, I (to or from someone older)", "ชอบ::to like", "แกล้ง::to tease / bully / pretend", "ผม::I / me (male)", "วันนี้::today", "เอา::to take / want (a thing)", "กระเป๋า::bag", "ไป::to go", "ซ่อน::to hide", "แม่::mother / mum", "ครับ::polite particle (male)", "อีก::again / more / another", "แล้ว::already / and then", "ที่::that / which / at / place", "โรงเรียน::school", "มี::to have / there is", "เด็ก::child / kid", "โต::big / to grow up", "มา::to come", "เห็น::to see / think (opinion)", "ก็::then / also / well…", "รีบ::to hurry", "วิ่ง::to run", "นี่::this (here) / hey, look", "น้อง::younger sibling; you (to someone younger)", "เรา::we / us / I (casual)", "คน::person / people", "ได้::can / get / did", "แค่::only / just"]
+    },
+    {
+      "id": "rs-dad-sings-in-the-car",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Dad Sings in the Car",
+      "description": "He isn't very good at it.",
+      "passage": [{"th": "พ่อ|ชอบ|ร้องเพลง|ใน|รถ", "en": "Dad likes singing in the car."}, {"th": "แต่|พ่อ|ร้องเพลง|ไม่|เก่ง|เลย", "en": "But he's not good at singing at all."}, {"th": "แม่: คุณ|คะ เงียบ|สัก|ห้า|นาที|ได้|ไหม|คะ", "en": "Mum: \"Dear, could you be quiet for five minutes?\""}, {"th": "พ่อ|เลย|ไม่|ร้องเพลง|ต่อ ใน|รถ|เงียบ|มาก", "en": "So Dad stops singing. It's very quiet in the car."}, {"th": "ผ่าน|ไป|สอง|นาที แม่|ก็|เริ่ม|ร้องเพลง|เอง", "en": "Two minutes later, Mum starts singing herself."}, {"th": "แม่|ก็|ร้อง|ไม่|เก่ง", "en": "She's not good at it either."}],
+      "cards": ["พ่อ::father / dad", "ชอบ::to like", "ร้องเพลง::to sing", "ใน::in / inside", "รถ::car / vehicle", "แต่::but", "ไม่::not / no", "เก่ง::good at / clever", "เลย::at all / really / right away / so (then)", "แม่::mother / mum", "คุณ::you (polite)", "คะ::polite particle (female, question)", "เงียบ::quiet / silent", "สัก::just (one) / about", "ห้า::5 — five", "นาที::minute", "ได้::can / get / did", "ไหม::yes/no question particle", "ต่อ::to continue / connect / per", "มาก::very / a lot", "ผ่าน::to pass / through / via", "ไป::to go", "สอง::2 — two", "ก็::then / also / well…", "เริ่ม::to start / begin", "เอง::self / just / only", "ร้อง::to cry out, shout; to sing (a song)"]
+    },
+    {
+      "id": "rs-wholl-wash-the-glasses",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Who'll Wash the Glasses?",
+      "description": "We play a game for it.",
+      "passage": [{"th": "แฟน: วันนี้|ใคร|จะ|ล้าง|แก้ว|คะ", "en": "My girlfriend: \"Who's washing the glasses today?\""}, {"th": "ผม: เมื่อวาน|ผม|ล้าง|แล้ว|ครับ", "en": "Me: \"I washed them yesterday.\""}, {"th": "แฟน: เมื่อวานซืน|ฉัน|ก็|ล้าง|ค่ะ", "en": "My girlfriend: \"And I washed them the day before.\""}, {"th": "ผม: งั้น|มา|เล่น|เกม|กัน ใคร|แพ้|ต้อง|ล้าง", "en": "Me: \"Then let's play a game. The loser washes them.\""}, {"th": "ผม|แพ้", "en": "I lose."}, {"th": "แต่|เธอ|ก็|มา|ช่วย|ผม|ล้าง", "en": "But she comes and helps me wash them anyway."}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "วันนี้::today", "ใคร::who", "จะ::will / going to", "ล้าง::to wash", "แก้ว::glass (the material)", "คะ::polite particle (female, question)", "ผม::I / me (male)", "เมื่อวาน::yesterday", "แล้ว::already / and then", "ครับ::polite particle (male)", "เมื่อวานซืน::the day before yesterday", "ฉัน::I / me (female, informal)", "ก็::then / also / well…", "ค่ะ::polite particle (female, statement)", "งั้น::like that / then / in that case", "มา::to come", "เล่น::to play", "เกม::game", "กัน::together / each other", "แพ้::to lose / be defeated", "ต้อง::must / have to", "แต่::but", "เธอ::you (intimate) / she", "ช่วย::to help / please (do)"]
+    },
+    {
+      "id": "rs-dad-fixes-the-phone",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Dad Fixes the Phone",
+      "description": "It was only a little bit broken.",
+      "passage": [{"th": "โทรศัพท์|แม่|เสีย พ่อ|บอก|ว่า พ่อ|ซ่อม|ได้", "en": "Mum's phone isn't working. Dad says he can fix it."}, {"th": "พ่อ|นั่ง|ซ่อม|ทั้ง|วัน", "en": "Dad sits fixing it all day."}, {"th": "แม่: ซ่อม|ได้|ไหม|คะ", "en": "Mum: \"Can you fix it?\""}, {"th": "พ่อ: เกือบ|เสร็จ|แล้ว", "en": "Dad: \"Nearly done.\""}, {"th": "ตอน|ค่ำ โทรศัพท์|พัง|กว่า|เดิม|อีก", "en": "By the evening, the phone's more broken than before."}, {"th": "แม่: ไม่|เป็น|ไร|ค่ะ พรุ่งนี้|เอา|ไป|ซ่อม|ที่|ร้าน|กัน", "en": "Mum: \"Never mind. Let's take it to the shop to be fixed tomorrow.\""}],
+      "cards": ["โทรศัพท์::telephone / phone", "แม่::mother / mum", "เสีย::broken / spoiled / to lose", "พ่อ::father / dad", "บอก::to tell / say", "ว่า::that (reporting) / to say", "ซ่อม::to repair", "ได้::can / get / did", "นั่ง::to sit / ride (as a passenger)", "ทั้ง::both / all / entire", "วัน::day", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "เกือบ::almost / nearly", "เสร็จ::finished / done", "แล้ว::already / and then", "ตอน::when / during / part", "ค่ำ::early night (6–10 pm)", "พัง::broken / not working", "กว่า::more … than (comparative)", "เดิม::usual / same as before", "อีก::again / more / another", "ไม่เป็นไร::never mind / it's fine", "ไม่::not / no", "เป็น::to be (a…) / can (a skill)", "ไร::what (spoken short form)", "ค่ะ::polite particle (female, statement)", "พรุ่งนี้::tomorrow", "เอา::to take / want (a thing)", "ไป::to go", "ที่::that / which / at / place", "ร้าน::shop / store", "กัน::together / each other"]
+    },
+    {
+      "id": "rs-is-this-the-toilet",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Is This the Toilet?",
+      "description": "Ten people are waiting.",
+      "passage": [{"th": "ผม: ขอโทษ|ครับ ห้องน้ำ|อยู่|ที่ไหน|ครับ", "en": "Me: \"Excuse me, where's the toilet?\""}, {"th": "ป้า: เดิน|ตรง|ไป แล้ว|ไป|ทาง|ขวา|ค่ะ", "en": "A woman: \"Go straight on, then right.\""}, {"th": "ทาง|ขวา|มี|คน|ยืน|รอ|อยู่|สิบ|คน ผม|ก็|เลย|ไป|ยืน|รอ|ด้วย", "en": "On the right, ten people are standing waiting, so I stand and wait too.", "senses": {"อยู่": "ongoing (after verb)"}}, {"th": "ผม: ห้องน้ำ|มี|ห้อง|เดียว|เหรอ|ครับ", "en": "Me: \"Is there only one toilet?\""}, {"th": "ผู้ชาย: นี่|ไม่|ใช่|ห้องน้ำ|ครับ เรา|รอ|ซื้อ|กาแฟ", "en": "A man: \"This isn't the toilet. We're waiting to buy coffee.\""}, {"th": "ผู้ชาย: ห้องน้ำ|อยู่|ข้าง|หลัง|คุณ|ครับ", "en": "The man: \"The toilet's behind you.\""}],
+      "cards": ["ผม::I / me (male)", "ขอโทษ::sorry / excuse me", "ครับ::polite particle (male)", "ห้องน้ำ::bathroom / toilet", "อยู่::to be at / stay / live", "ที่ไหน::where", "ป้า::aunt (older than your parent) / any older woman", "เดิน::to walk", "ตรง::straight / exactly / at", "ไป::to go", "แล้ว::already / and then", "ทาง::way / path / direction", "ขวา::right", "ค่ะ::polite particle (female, statement)", "มี::to have / there is", "คน::person / people", "ยืน::to stand", "รอ::to wait", "สิบ::10 — ten", "ก็::then / also / well…", "เลย::at all / really / right away / so (then)", "ด้วย::too / also / with / please", "ห้อง::room", "เดียว::single / alone / one", "เหรอ::really? / is that so?", "ผู้ชาย::man", "นี่::this (here) / hey, look", "ไม่::not / no", "ใช่::yes / that's right", "เรา::we / us / I (casual)", "ซื้อ::to buy", "กาแฟ::coffee", "ข้าง::side / beside / next to", "หลัง::behind / after", "คุณ::you (polite)"]
+    },
+    {
+      "id": "rs-the-slow-train",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Slow Train",
+      "description": "A plane is faster, but is it better?",
+      "passage": [{"th": "เพื่อน: ไป|เชียงใหม่ ทำไม|ไม่|นั่ง|เครื่องบิน|ล่ะ รถไฟ|ช้า|นะ", "en": "My friend: \"Why don't you fly to Chiang Mai? The train's slow.\""}, {"th": "ผม: รถไฟ|ช้า แต่|ผม|ชอบ", "en": "Me: \"The train's slow, but I like it.\""}, {"th": "บน|รถไฟ มี|ยาย|คน|หนึ่ง|นั่ง|ข้าง|ผม", "en": "On the train, an old lady's sitting next to me."}, {"th": "ยาย|ให้|ผม|กิน|ข้าว|ด้วย แล้ว|ก็|เล่า|เรื่อง|หลาน", "en": "She gives me some of her food, and tells me about her grandchildren."}, {"th": "เรา|คุย|กัน|จน|ถึง|เชียงใหม่", "en": "We talk all the way to Chiang Mai."}, {"th": "รถไฟ|ถึง|เร็ว|เกินไป|ด้วยซ้ำ", "en": "The train even gets there too soon."}],
+      "cards": ["เพื่อน::friend", "ไป::to go", "เชียงใหม่::Chiang Mai", "ทำไม::why", "ไม่::not / no", "นั่ง::to sit / ride (as a passenger)", "เครื่องบิน::airplane", "ล่ะ::\"so?\" / \"and what about?\"", "รถไฟ::train", "ช้า::slow", "นะ::softener / \"you know?\"", "ผม::I / me (male)", "แต่::but", "ชอบ::to like", "บน::on / on top of / above", "มี::to have / there is", "ยาย::granny (any old woman)", "คน::person / people", "หนึ่ง::1 — one", "ข้าง::side / beside / next to", "ให้::to give / let / for", "กิน::to eat", "ข้าว::rice", "ด้วย::too / also / with / please", "แล้ว::already / and then", "ก็::then / also / well…", "เล่า::to tell (a story)", "เรื่อง::story / matter / about", "หลาน::nephew / niece / grandchild", "เรา::we / us / I (casual)", "คุย::to chat / talk", "กัน::together / each other", "จน::until / poor", "ถึง::to arrive / reach / until", "เร็ว::fast / quick", "เกินไป::too (much)", "ด้วยซ้ำ::even (for stress)"]
+    },
+    {
+      "id": "rs-flowers-on-an-ordinary-day",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Flowers on an Ordinary Day",
+      "description": "She wonders what I've done.",
+      "passage": [{"th": "ผม|ซื้อ|ดอกไม้|ให้|แฟน", "en": "I buy flowers for my girlfriend."}, {"th": "แฟน: วันนี้|วัน|อะไร|คะ", "en": "My girlfriend: \"What day is it today?\""}, {"th": "ผม: วัน|ธรรมดา|ครับ เห็น|ดอกไม้|แล้ว|คิดถึง|คุณ", "en": "Me: \"Just an ordinary day. I saw the flowers and thought of you.\""}, {"th": "แฟน: คุณ|ทำ|อะไร|ผิด|มา|หรือเปล่า|คะ", "en": "My girlfriend: \"Have you done something wrong?\""}, {"th": "ผม: ไม่|มี|ครับ", "en": "Me: \"No, nothing.\""}, {"th": "เธอ|ยัง|ไม่|เชื่อ แต่|ก็|เอา|ดอกไม้|ใส่|แก้ว|ไว้|บน|โต๊ะ", "en": "She still doesn't believe me, but she puts the flowers in a glass on the table."}],
+      "cards": ["ผม::I / me (male)", "ซื้อ::to buy", "ดอกไม้::flower", "ให้::to give / let / for", "แฟน::boyfriend / girlfriend / partner", "วันนี้::today", "วัน::day", "อะไร::what", "คะ::polite particle (female, question)", "ธรรมดา::ordinary, normal", "ครับ::polite particle (male)", "เห็น::to see / think (opinion)", "แล้ว::already / and then", "คิดถึง::to miss (someone)", "คุณ::you (polite)", "ทำ::to do / to make", "ผิด::wrong", "มา::to come", "หรือเปล่า::…or not? (question tag)", "ไม่::not / no", "มี::to have / there is", "เธอ::you (intimate) / she", "ยัง::still / yet / not yet", "เชื่อ::to believe", "แต่::but", "ก็::then / also / well…", "เอา::to take / want (a thing)", "ใส่::to put in / wear / put on", "แก้ว::glass (the material)", "ไว้::(keep / for later)", "บน::on / on top of / above", "โต๊ะ::table / desk"]
+    },
+    {
+      "id": "rs-surprise",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Surprise!",
+      "description": "Everyone's hiding in my house.",
+      "passage": [{"th": "ผม|กลับ|ถึง|บ้าน ใน|บ้าน|มืด|มาก", "en": "I get home. It's very dark in the house."}, {"th": "พอ|ผม|เปิด|ไฟ ก็|เห็น|เพื่อน|เต็ม|บ้าน ผม|ตกใจ|มาก", "en": "When I turn on the light, the house is full of friends. I get such a fright."}, {"th": "แฟน: ตกใจ|ไหม|คะ วันนี้|วันเกิด|คุณ", "en": "My girlfriend: \"Did we surprise you? It's your birthday!\""}, {"th": "ผม: วันเกิด|ผม|เดือน|หน้า|ครับ", "en": "Me: \"My birthday's next month.\""}, {"th": "ตอนนี้|ทุกคน|ตกใจ|กว่า|ผม|อีก", "en": "Now everyone's more shocked than I am."}],
+      "cards": ["ผม::I / me (male)", "กลับ::to return / go back", "ถึง::to arrive / reach / until", "บ้าน::house / home", "ใน::in / inside", "มืด::dark", "มาก::very / a lot", "พอ::enough / as soon as", "เปิด::to open / turn on", "ไฟ::light / fire / electricity", "ก็::then / also / well…", "เห็น::to see / think (opinion)", "เพื่อน::friend", "เต็ม::full", "ตกใจ::startled / shocked", "แฟน::boyfriend / girlfriend / partner", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "วันนี้::today", "วันเกิด::birthday", "คุณ::you (polite)", "เดือน::month", "หน้า::next (week, month, year)", "ครับ::polite particle (male)", "ตอนนี้::now", "ทุกคน::everyone", "กว่า::more … than (comparative)", "อีก::again / more / another"]
+    },
+    {
+      "id": "rs-i-booked-a-table",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "I Booked a Table",
+      "description": "I did. Just not for tonight.",
+      "passage": [{"th": "แฟน: คุณ|จอง|โต๊ะ|แล้ว|ใช่|ไหม|คะ", "en": "My girlfriend: \"You've booked a table, haven't you?\""}, {"th": "ผม: จอง|แล้ว|ครับ ไม่|ต้อง|ห่วง", "en": "Me: \"Yes, I have. Don't worry.\""}, {"th": "แต่|ที่|ร้าน|ไม่|มี|ชื่อ|ผม", "en": "But they don't have my name at the restaurant."}, {"th": "เจ้าของ: คุณ|จอง|วัน|ไหน|ครับ", "en": "The owner: \"Which day did you book for?\""}, {"th": "ผม|ดู|ใน|โทรศัพท์ ผม|จอง|ไว้|พรุ่งนี้", "en": "I look at my phone. I booked it for tomorrow."}, {"th": "แฟน: งั้น|พรุ่งนี้|เรา|มา|ใหม่|นะ|คะ", "en": "My girlfriend: \"Then we'll come back tomorrow.\""}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "คุณ::you (polite)", "จอง::to book / reserve", "โต๊ะ::table / desk", "แล้ว::already / and then", "ใช่::yes / that's right", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "ผม::I / me (male)", "ครับ::polite particle (male)", "ไม่::not / no", "ต้อง::must / have to", "ห่วง::to worry about (someone)", "แต่::but", "ที่::that / which / at / place", "ร้าน::shop / store", "มี::to have / there is", "ชื่อ::name / to be called", "เจ้าของ::owner", "วัน::day", "ไหน::where / which", "ดู::to look / to watch", "ใน::in / inside", "โทรศัพท์::telephone / phone", "ไว้::(keep / for later)", "พรุ่งนี้::tomorrow", "งั้น::like that / then / in that case", "เรา::we / us / I (casual)", "มา::to come", "ใหม่::new / again", "นะ::softener / \"you know?\""]
+    },
+    {
+      "id": "rs-three-steps",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Three Steps",
+      "description": "How to get a better price.",
+      "passage": [{"th": "ผม: เสื้อ|ตัว|นี้|เท่าไหร่|ครับ", "en": "Me: \"How much is this shirt?\""}, {"th": "ป้า: สาม|ร้อย|ค่ะ", "en": "The seller: \"Three hundred.\""}, {"th": "ผม: ลด|ได้|ไหม|ครับ", "en": "Me: \"Could you lower the price?\""}, {"th": "ป้า: ลด|ไม่|ได้|ค่ะ", "en": "The seller: \"No, I can't.\""}, {"th": "ผม|เดิน|ออกไป|ได้|สาม|ก้าว", "en": "I walk away. I've gone three steps."}, {"th": "ป้า: ลด|ให้|ก็ได้ สอง|ร้อย|ค่ะ", "en": "The seller: \"All right, I'll lower it. Two hundred.\""}, {"th": "ผม: ถ้า|เอา|สอง|ตัว ลด|อีก|ได้|ไหม|ครับ", "en": "Me: \"If I take two, could you go lower?\""}],
+      "cards": ["ผม::I / me (male)", "เสื้อ::shirt / top", "ตัว::(classifier) animals, clothing, furniture", "นี้::this (after a noun)", "เท่าไหร่::how much / how many", "ครับ::polite particle (male)", "ป้า::aunt (older than your parent) / any older woman", "สาม::3 — three", "ร้อย::100 — hundred", "ค่ะ::polite particle (female, statement)", "ลด::to reduce / give a discount", "ได้::can / get / did", "ไหม::yes/no question particle", "ไม่::not / no", "เดิน::to walk", "ออกไป::get out!", "ก้าว::to step / a step", "ให้::to give / let / for", "ก็ได้::that's fine too / whatever", "สอง::2 — two", "ถ้า::if", "เอา::to take / want (a thing)", "อีก::again / more / another"]
+    },
+    {
+      "id": "rs-im-bored",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "I'm Bored",
+      "description": "Mum knows the cure.",
+      "passage": [{"th": "ลูก: หนู|เบื่อ|ค่ะ|แม่", "en": "My daughter: \"I'm bored, Mum.\""}, {"th": "แม่: เบื่อ|ก็|อ่าน|หนังสือ|สิ|ลูก", "en": "Me: \"If you're bored, read a book.\""}, {"th": "ลูก: หนังสือ|ก็|เบื่อ|แล้ว|ค่ะ", "en": "My daughter: \"I'm bored of books too.\""}, {"th": "แม่: งั้น|มา|ช่วย|แม่|ทำ|งาน|บ้าน|ไหม", "en": "Me: \"Then do you want to help me with the housework?\""}, {"th": "ลูก: หนู|หาย|เบื่อ|แล้ว|ค่ะ", "en": "My daughter: \"I'm not bored any more.\""}, {"th": "แล้ว|ลูก|ก็|รีบ|ไป|อ่าน|หนังสือ", "en": "And off she hurries to read a book."}],
+      "cards": ["ลูก::child / kid (one's own)", "หนู::I / me (girl or young woman, to elders)", "เบื่อ::bored / sick of", "ค่ะ::polite particle (female, statement)", "แม่::mother / mum", "ก็::then / also / well…", "อ่าน::to read", "หนังสือ::book", "สิ::emphatic / \"do it\"", "แล้ว::already / and then", "งั้น::like that / then / in that case", "มา::to come", "ช่วย::to help / please (do)", "ทำ::to do / to make", "งาน::work / job / event", "บ้าน::house / home", "ไหม::yes/no question particle", "หาย::to disappear / get better / be lost", "รีบ::to hurry", "ไป::to go"]
+    },
+    {
+      "id": "rs-theyre-not-arguing",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "They're Not Arguing",
+      "description": "Mum and Dad can't agree on where to eat.",
+      "passage": [{"th": "พ่อ|กับ|แม่|ทะเลาะ|กัน|อีก|แล้ว", "en": "Mum and Dad are arguing again."}, {"th": "พ่อ|อยาก|ไป|ร้าน|เก่า แม่|อยาก|ไป|ร้าน|ใหม่", "en": "Dad wants to go to the old place. Mum wants to go to the new one."}, {"th": "ผม: เลิก|ทะเลาะ|กัน|เถอะ|ครับ ผม|หิว|แล้ว", "en": "Me: \"Please stop arguing. I'm hungry.\""}, {"th": "แม่: พ่อ|กับ|แม่|ไม่|ได้|ทะเลาะ|กัน เรา|คุย|กัน", "en": "Mum: \"We're not arguing. We're talking.\""}, {"th": "สุดท้าย|เรา|ก็|กิน|ข้าว|ที่|บ้าน", "en": "In the end, we eat at home."}, {"th": "อร่อย|กว่า|ทั้ง|สอง|ร้าน|อีก", "en": "It's better than either of those places."}],
+      "cards": ["พ่อ::father / dad", "กับ::with / and", "แม่::mother / mum", "ทะเลาะ::to argue", "กัน::together / each other", "อีก::again / more / another", "แล้ว::already / and then", "อยาก::to want (to do)", "ไป::to go", "ร้าน::shop / store", "เก่า::old (things)", "ใหม่::new / again", "ผม::I / me (male)", "เลิก::to stop / quit / break up", "เถอะ::let's / go ahead and (suggestion)", "ครับ::polite particle (male)", "หิว::hungry", "ไม่::not / no", "ได้::can / get / did", "เรา::we / us / I (casual)", "คุย::to chat / talk", "สุดท้าย::last / final", "ก็::then / also / well…", "กิน::to eat", "ข้าว::rice", "ที่::that / which / at / place", "บ้าน::house / home", "อร่อย::delicious", "กว่า::more … than (comparative)", "ทั้ง::both / all / entire", "สอง::2 — two"]
+    },
+    {
+      "id": "rs-the-window-seat",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Window Seat",
+      "description": "There's a little girl in my place.",
+      "passage": [{"th": "ฉัน|ชอบ|นั่ง|ติด|หน้าต่าง", "en": "I like sitting by the window."}, {"th": "แต่|วันนี้|บน|เครื่องบิน มี|เด็ก|นั่ง|ที่|ของ|ฉัน", "en": "But on the plane today, there's a little girl in my seat."}, {"th": "เด็ก: หนู|ขอ|นั่ง|ติด|หน้าต่าง|ได้|ไหม|คะ", "en": "The girl: \"Can I sit by the window, please?\""}, {"th": "เด็ก: หนู|นั่ง|เครื่องบิน|ครั้งแรก|ค่ะ", "en": "The girl: \"It's my first time on a plane.\""}, {"th": "ฉัน: ได้|จ้ะ", "en": "Me: \"Of course.\""}, {"th": "เธอ|มอง|ออกไป|นอก|หน้าต่าง|ตลอด|ทาง", "en": "She looks out of the window the whole way."}, {"th": "ฉัน|ไม่|เห็น|ฟ้า แต่|เห็น|เด็ก|ที่|มี|ความสุข|มาก", "en": "I don't see the sky, but I see a very happy child."}],
+      "cards": ["ฉัน::I / me (female, informal)", "ชอบ::to like", "นั่ง::to sit / ride (as a passenger)", "ติด::to stick / be stuck / hooked", "หน้าต่าง::window", "แต่::but", "วันนี้::today", "บน::on / on top of / above", "เครื่องบิน::airplane", "มี::to have / there is", "เด็ก::child / kid", "ที่::that / which / at / place", "ของ::of / belonging to", "หนู::I / me (girl or young woman, to elders)", "ขอ::to ask for / may I", "ได้::can / get / did", "ไหม::yes/no question particle", "คะ::polite particle (female, question)", "ครั้งแรก::the first time", "ค่ะ::polite particle (female, statement)", "จ้ะ::casual yes / soft polite (to someone younger or close)", "เธอ::you (intimate) / she", "มอง::to look at / gaze", "ออกไป::get out!", "นอก::out of / beyond", "ตลอด::always / throughout / all the time", "ทาง::way / path / direction", "ไม่::not / no", "เห็น::to see / think (opinion)", "ฟ้า::sky / light blue", "ความสุข::happiness", "มาก::very / a lot"]
+    },
+    {
+      "id": "rs-were-not-lost",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "We're Not Lost",
+      "description": "I know the way. I think.",
+      "passage": [{"th": "แฟน: เรา|หลง|ทาง|หรือเปล่า|คะ", "en": "My girlfriend: \"Are we lost?\""}, {"th": "ผม: ไม่|หลง|ครับ ผม|รู้|ทาง", "en": "Me: \"No, we're not lost. I know the way.\""}, {"th": "ผ่าน|ไป|หนึ่ง|ชั่วโมง", "en": "An hour goes by."}, {"th": "แฟน: เรา|ผ่าน|ร้าน|นี้|สาม|ครั้ง|แล้ว|นะ|คะ", "en": "My girlfriend: \"That's the third time we've passed this shop.\""}, {"th": "ผม: ก็ได้|ครับ เดี๋ยว|ผม|ไป|ถาม|ทาง", "en": "Me: \"All right. I'll go and ask the way.\""}, {"th": "ผม: ขอโทษ|ครับ ผม|หลง|ทาง", "en": "Me: \"Excuse me, I'm lost.\""}, {"th": "ลุง: ผม|ก็|หลง|ทาง|ครับ", "en": "A man: \"So am I.\""}],
+      "cards": ["แฟน::boyfriend / girlfriend / partner", "เรา::we / us / I (casual)", "หลง::to be lost / infatuated", "ทาง::way / path / direction", "หรือเปล่า::…or not? (question tag)", "คะ::polite particle (female, question)", "ผม::I / me (male)", "ไม่::not / no", "ครับ::polite particle (male)", "รู้::to know (information)", "ผ่าน::to pass / through / via", "ไป::to go", "หนึ่ง::1 — one", "ชั่วโมง::hour", "ร้าน::shop / store", "นี้::this (after a noun)", "สาม::3 — three", "ครั้ง::(classifier) times / occurrences", "แล้ว::already / and then", "นะ::softener / \"you know?\"", "ก็ได้::that's fine too / whatever", "เดี๋ยว::in a moment / wait", "ถาม::to ask", "ขอโทษ::sorry / excuse me", "ลุง::uncle (older than your parent) / any older man", "ก็::then / also / well…"]
+    },
+    {
+      "id": "rs-one-ticket-left",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "One Ticket Left",
+      "description": "I want to go to a film with Prae.",
+      "passage": [{"th": "ผม|ซื้อ|ตั๋ว|หนัง|มา|สอง|ใบ อยาก|ไป|ดู|กับ|แพร", "en": "I buy two film tickets. I want to go with Prae."}, {"th": "ผม: วันเสาร์|ว่าง|ไหม|ครับ", "en": "Me: \"Are you free on Saturday?\""}, {"th": "แพร: ไม่|ว่าง|ค่ะ แพร|นัด|เพื่อน|ไว้|แล้ว", "en": "Prae: \"No, I'm seeing a friend.\""}, {"th": "ผม|เลย|ให้|ตั๋ว|น้อง|ไป|ทั้ง|สอง|ใบ", "en": "So I give both tickets to my little brother."}, {"th": "เช้า|วันเสาร์ แพร|โทร|มา", "en": "On Saturday morning, Prae calls."}, {"th": "แพร: เพื่อน|ป่วย|ค่ะ แพร|มี|ตั๋ว|หนัง|เหลือ|ใบ|หนึ่ง ไป|ด้วยกัน|ไหม|คะ", "en": "Prae: \"My friend's ill. I've got a film ticket left. Do you want to come with me?\""}],
+      "cards": ["ผม::I / me (male)", "ซื้อ::to buy", "ตั๋ว::ticket", "หนัง::movie / film", "มา::to come", "สอง::2 — two", "ใบ::(classifier) leaves, tickets, sheets, bowls, hats", "อยาก::to want (to do)", "ไป::to go", "ดู::to look / to watch", "กับ::with / and", "แพร::Prae (nickname; lit. fine silk)", "วันเสาร์::Saturday", "ว่าง::empty / free / available", "ไหม::yes/no question particle", "ครับ::polite particle (male)", "ไม่::not / no", "ค่ะ::polite particle (female, statement)", "นัด::appointment / to set a time", "เพื่อน::friend", "ไว้::(keep / for later)", "แล้ว::already / and then", "เลย::at all / really / right away / so (then)", "ให้::to give / let / for", "น้อง::younger sibling; you (to someone younger)", "ทั้ง::both / all / entire", "เช้า::morning", "โทร::to call (phone)", "ป่วย::sick / ill", "มี::to have / there is", "เหลือ::left over / remain", "หนึ่ง::1 — one", "ด้วยกัน::together", "คะ::polite particle (female, question)"]
+    },
+    {
+      "id": "rs-the-dogs-bath",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Dog's Bath",
+      "description": "It knows that word.",
+      "passage": [{"th": "ผม: วันนี้|ต้อง|อาบน้ำ|ให้|หมา|แล้ว", "en": "Me: \"The dog needs a bath today.\""}, {"th": "พอ|ได้ยิน|คำ|ว่า|อาบน้ำ หมา|ก็|หาย|ไป|เลย", "en": "As soon as it hears the word \"bath\", the dog disappears."}, {"th": "ผม|หา|ทั่ว|บ้าน มัน|ซ่อน|อยู่|ใต้|เตียง", "en": "I search the whole house. It's hiding under the bed."}, {"th": "ผม|ใช้|เวลา|อาบน้ำ|ให้|มัน|หนึ่ง|ชั่วโมง", "en": "It takes me an hour to bath it."}, {"th": "หมา|อาบน้ำ|เสร็จ|แล้ว แต่|น้ำ|เต็ม|ตัว|ผม", "en": "The dog's bath is done, but there's water all over me."}, {"th": "ตอนนี้|คน|ที่|ต้อง|อาบน้ำ|คือ|ผม", "en": "Now I'm the one who needs a bath."}],
+      "cards": ["ผม::I / me (male)", "วันนี้::today", "ต้อง::must / have to", "อาบน้ำ::to shower / bathe", "ให้::to give / let / for", "หมา::dog (casual)", "แล้ว::already / and then", "พอ::enough / as soon as", "ได้ยิน::to hear", "คำ::word", "ว่า::that (reporting) / to say", "ก็::then / also / well…", "หาย::to disappear / get better / be lost", "ไป::to go", "เลย::at all / really / right away / so (then)", "หา::to look for", "ทั่ว::all over / throughout", "บ้าน::house / home", "มัน::it / (rude) he, she", "ซ่อน::to hide", "อยู่::ongoing (after verb)", "ใต้::under / beneath", "เตียง::bed", "ใช้::to use", "เวลา::time / when", "หนึ่ง::1 — one", "ชั่วโมง::hour", "เสร็จ::finished / done", "แต่::but", "น้ำ::water", "เต็ม::full", "ตัว::body / self / (classifier for animals)", "ตอนนี้::now", "คน::person / people", "ที่::that / which / at / place", "คือ::is / namely / I mean"]
+    },
+    {
+      "id": "rs-a-hug-at-the-airport",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "A Hug at the Airport",
+      "description": "I'm going to work abroad.",
+      "passage": [{"th": "ตอน|เป็น|เด็ก ฉัน|กอด|แม่|ทุก|วัน", "en": "When I was a child, I hugged Mum every day."}, {"th": "พอ|โต|ขึ้น ฉัน|ก็|ไม่ค่อย|ได้|กอด|แม่", "en": "When I grew up, I didn't hug her much."}, {"th": "วันนี้|ฉัน|ต้อง|ไป|ทำงาน|ที่|อเมริกา แม่|มา|ส่ง", "en": "Today I have to go to America for work. Mum's come to see me off."}, {"th": "ฉัน|กอด|แม่|นาน|มาก", "en": "I hug Mum for a long time."}, {"th": "แม่: โต|แล้ว|นะ ยัง|กอด|แม่|อีก|เหรอ", "en": "Mum: \"You're a grown-up now. Still hugging your mum?\""}, {"th": "แต่|แม่|ก็|ไม่|ยอม|ปล่อย|ฉัน", "en": "But she doesn't want to let me go."}],
+      "cards": ["ตอน::when / during / part", "เป็น::to be (a…) / can (a skill)", "เด็ก::child / kid", "ฉัน::I / me (female, informal)", "กอด::to hug", "แม่::mother / mum", "ทุก::every", "วัน::day", "พอ::enough / as soon as", "โต::big / to grow up", "ขึ้น::to go up / get on", "ก็::then / also / well…", "ไม่ค่อย::not really / not often / hardly", "ได้::can / get / did", "วันนี้::today", "ต้อง::must / have to", "ไป::to go", "ทำงาน::to work", "ที่::that / which / at / place", "อเมริกา::America", "มา::to come", "ส่ง::to send", "นาน::for a long time", "มาก::very / a lot", "แล้ว::already / and then", "นะ::softener / \"you know?\"", "ยัง::still / yet / not yet", "อีก::again / more / another", "เหรอ::really? / is that so?", "แต่::but", "ไม่::not / no", "ยอม::to give in / allow", "ปล่อย::to let go / release"]
+    },
+    {
+      "id": "rs-trying-not-to-wake-her",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Trying Not to Wake Her",
+      "description": "I get home very late.",
+      "passage": [{"th": "คืนนี้|ผม|กลับ|บ้าน|ดึก|มาก", "en": "I get home very late tonight."}, {"th": "ผม|ถอด|รองเท้า|ก่อน|เข้า|ห้อง เพราะ|กลัว|แฟน|ตื่น", "en": "I take off my shoes before I go in, because I'm afraid of waking my girlfriend."}, {"th": "แฟน: ทำไม|กลับ|ดึก|จัง|คะ", "en": "My girlfriend: \"Why are you back so late?\""}, {"th": "ผม: ไม่|ดึก|หรอก|ครับ นอน|ต่อ|เถอะ", "en": "Me: \"It's not that late. Go back to sleep.\""}, {"th": "แฟน: นอน|ต่อ|ไม่|ได้|ค่ะ ต้อง|ไป|ทำงาน|แล้ว", "en": "My girlfriend: \"I can't. It's time for me to go to work.\""}],
+      "cards": ["คืนนี้::tonight", "ผม::I / me (male)", "กลับ::to return / go back", "บ้าน::house / home", "ดึก::late at night", "มาก::very / a lot", "ถอด::to take off", "รองเท้า::shoes", "ก่อน::before / first", "เข้า::to enter / go in", "ห้อง::room", "เพราะ::because", "กลัว::to be afraid / scared", "แฟน::boyfriend / girlfriend / partner", "ตื่น::to wake up", "ทำไม::why", "จัง::so / really (casual)", "คะ::polite particle (female, question)", "ไม่::not / no", "หรอก::particle softening denials", "ครับ::polite particle (male)", "นอน::to sleep / lie down", "ต่อ::to continue / connect / per", "เถอะ::let's / go ahead and (suggestion)", "ได้::can / get / did", "ค่ะ::polite particle (female, statement)", "ต้อง::must / have to", "ไป::to go", "ทำงาน::to work", "แล้ว::already / and then"]
+    },
+    {
+      "id": "rs-share-it-fairly",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "Share It Fairly",
+      "description": "Two brothers and a hundred baht.",
+      "passage": [{"th": "แม่: นี่|หนึ่ง|ร้อย|บาท แบ่ง|กัน|นะ|ลูก", "en": "Mum: \"Here's a hundred baht. Share it between you.\""}, {"th": "พี่: พี่|แบ่ง|เอง พี่|ได้|หกสิบ น้อง|ได้|สี่สิบ", "en": "The older boy: \"I'll share it out. I get sixty, and you get forty.\""}, {"th": "น้อง: ทำไม|พี่|ได้|มากกว่า|ล่ะ", "en": "The younger boy: \"Why do you get more?\""}, {"th": "พี่: เพราะ|พี่|โต|กว่า", "en": "The older boy: \"Because I'm bigger.\""}, {"th": "น้อง: งั้น|ผม|ต้อง|ได้|มากกว่า|สิ ผม|ยัง|ต้อง|โต|อีก|เยอะ", "en": "The younger boy: \"Then I should get more! I've still got a lot of growing to do.\""}, {"th": "แม่|หัวเราะ แล้ว|แบ่ง|ให้|คน|ละ|ห้าสิบ", "en": "Mum laughs, and shares it out: fifty each."}],
+      "cards": ["แม่::mother / mum", "นี่::this (here) / hey, look", "หนึ่ง::1 — one", "ร้อย::100 — hundred", "บาท::baht (currency)", "แบ่ง::to divide / share", "กัน::together / each other", "นะ::softener / \"you know?\"", "ลูก::child / kid (one's own)", "พี่::older sibling; you, I (to or from someone older)", "เอง::self / just / only", "ได้::can / get / did", "หกสิบ::60 — sixty", "น้อง::younger sibling; you (to someone younger)", "สี่สิบ::40 — forty", "ทำไม::why", "มากกว่า::more than", "ล่ะ::\"so?\" / \"and what about?\"", "เพราะ::because", "โต::big / to grow up", "กว่า::more … than (comparative)", "งั้น::like that / then / in that case", "ผม::I / me (male)", "ต้อง::must / have to", "สิ::emphatic / \"do it\"", "ยัง::still / yet / not yet", "อีก::again / more / another", "เยอะ::a lot / lots (casual)", "หัวเราะ::to laugh", "แล้ว::already / and then", "ให้::to give / let / for", "คน::person / people", "ละ::per / each", "ห้าสิบ::50 — fifty"]
+    },
+    {
+      "id": "rs-i-only-invited-four",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "I Only Invited Four",
+      "description": "How many are coming to dinner?",
+      "passage": [{"th": "ฉัน|ชวน|เพื่อน|สี่|คน|มา|กิน|ข้าว|ที่|บ้าน", "en": "I invite four friends to dinner at my house."}, {"th": "เพื่อน|ก็|ชวน|แฟน แฟน|ก็|ชวน|น้อง", "en": "My friends invite their partners, and their partners invite their brothers and sisters."}, {"th": "สุดท้าย|มี|คน|มา|สิบสอง|คน", "en": "In the end, twelve people come."}, {"th": "ฉัน: ทำ|ยังไง|ดี|คะ|แม่ ข้าว|ไม่|พอ", "en": "Me: \"What should I do, Mum? There isn't enough food.\""}, {"th": "แล้ว|ทุกคน|ก็|เปิด|กระเป๋า", "en": "Then everyone opens their bags."}, {"th": "ทุกคน|เอา|อาหาร|มา|ด้วย เรา|กิน|กัน|ไม่|หมด|เลย", "en": "They've all brought food. We can't finish it all."}],
+      "cards": ["ฉัน::I / me (female, informal)", "ชวน::to invite (someone along)", "เพื่อน::friend", "สี่::4 — four", "คน::person / people", "มา::to come", "กิน::to eat", "ข้าว::rice", "ที่::that / which / at / place", "บ้าน::house / home", "ก็::then / also / well…", "แฟน::boyfriend / girlfriend / partner", "น้อง::younger sibling; you (to someone younger)", "สุดท้าย::last / final", "มี::to have / there is", "สิบสอง::12 — twelve", "ทำ::to do / to make", "ยังไง::how (casual)", "ดี::good", "คะ::polite particle (female, question)", "แม่::mother / mum", "ไม่::not / no", "พอ::enough / as soon as", "แล้ว::already / and then", "ทุกคน::everyone", "เปิด::to open / turn on", "กระเป๋า::bag", "เอา::to take / want (a thing)", "อาหาร::food", "ด้วย::too / also / with / please", "เรา::we / us / I (casual)", "กัน::together / each other", "หมด::all gone / used up", "เลย::at all / really / right away / so (then)"]
+    },
+    {
+      "id": "rs-my-plant-wont-grow",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "My Plant Won't Grow",
+      "description": "I water it every day.",
+      "passage": [{"th": "ผม|ซื้อ|ต้นไม้|เล็ก_ๆ|มา|จาก|ร้าน", "en": "I buy a little plant from a shop."}, {"th": "ผม|ให้|น้ำ|ต้นไม้|ทุก|เช้า แต่|มัน|ไม่|โต|เลย", "en": "I water it every morning, but it doesn't grow at all."}, {"th": "ผม|เลย|ถาม|แม่ เพราะ|แม่|เก่ง|เรื่อง|ต้นไม้", "en": "So I ask Mum, because she's good with plants."}, {"th": "แม่|จับ|ใบ|มัน แล้ว|ก็|หัวเราะ", "en": "Mum touches its leaves, and laughs."}, {"th": "แม่: ลูก ต้นไม้|นี้|ไม่|ใช่|ของ|จริง", "en": "Mum: \"This isn't a real plant.\""}],
+      "cards": ["ผม::I / me (male)", "ซื้อ::to buy", "ต้นไม้::tree / plant", "เล็ก ๆ::little / smallish", "มา::to come", "จาก::from", "ร้าน::shop / store", "ให้::to give / let / for", "น้ำ::water", "ทุก::every", "เช้า::morning", "แต่::but", "มัน::it / (rude) he, she", "ไม่::not / no", "โต::big / to grow up", "เลย::at all / really / right away / so (then)", "ถาม::to ask", "แม่::mother / mum", "เพราะ::because", "เก่ง::good at / clever", "เรื่อง::story / matter / about", "จับ::to catch / hold / arrest", "ใบ::leaf / sheet", "แล้ว::already / and then", "ก็::then / also / well…", "หัวเราะ::to laugh", "ลูก::child / kid (one's own)", "นี้::this (after a noun)", "ใช่::yes / that's right", "ของ::thing, stuff", "จริง::true / real"]
+    },
+    {
+      "id": "rs-the-password",
+      "category": "Reading",
+      "group": "Little Stories",
+      "name": "The Password",
+      "description": "I can't get into my phone.",
+      "passage": [{"th": "ฉัน|จำ|รหัส|โทรศัพท์|ไม่|ได้", "en": "I can't remember the password for my phone."}, {"th": "ฉัน|ลอง|ใส่|วันเกิด|ฉัน ไม่|ใช่", "en": "I try my birthday. That's not it."}, {"th": "แฟน: ลอง|ใส่|วันเกิด|ผม|สิ|ครับ", "en": "My boyfriend: \"Try my birthday.\""}, {"th": "ก็|ไม่|ใช่ แต่|ฉัน|จำ|รหัส|ได้|แล้ว", "en": "That's not it either. But now I remember the password."}, {"th": "แฟน: รหัส|คือ|อะไร|ครับ", "en": "My boyfriend: \"What's the password?\""}, {"th": "ฉัน|ไม่|กล้า|บอก|เขา", "en": "I don't dare tell him."}, {"th": "รหัส|คือ|วันเกิด|หมา", "en": "The password's the dog's birthday."}],
+      "cards": ["ฉัน::I / me (female, informal)", "จำ::to remember", "รหัส::code; password", "โทรศัพท์::telephone / phone", "ไม่::not / no", "ได้::can / get / did", "ลอง::to try (out)", "ใส่::to put in / wear / put on", "วันเกิด::birthday", "ใช่::yes / that's right", "แฟน::boyfriend / girlfriend / partner", "ผม::I / me (male)", "สิ::emphatic / \"do it\"", "ครับ::polite particle (male)", "ก็::then / also / well…", "แต่::but", "แล้ว::already / and then", "คือ::is / namely / I mean", "อะไร::what", "กล้า::to dare / brave", "บอก::to tell / say", "เขา::he / she / they", "หมา::dog (casual)"]
+    },
+    {
       "id": "read-signs",
       "category": "Reading",
       "group": "Easy",

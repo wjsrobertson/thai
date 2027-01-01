@@ -15263,3 +15263,13 @@ can be quite hard to learn words… only suggest if it would help with reading n
 - **"Learn 10 words to read 22 more stories"** (Try next, `story-openers`; `storyOpeners`, vocab-stories.js): at most ten words, all needed, that make two or more stories Ready (0 or 1 new). Only stories not read nor turned down count, so with none
   to open it isn't offered. Words already started on Cards lead, so it keeps to the same ones till they're known. None that only a dialect's or slang's topics have. It opens them on Cards, as Try next's other sets.
 - Checked by the `story-openers` test (its stories do come to Ready once the words are marked known) and by eye at 390x844.
+
+## Sixty short stories, each for one common word (2027-01-01)
+
+The user turned down series of linked stories ("nah, I don't think this is the way. What can we get by just adding more carefully planned standalone stories"), then, of the plan: "Just write 60 pretty decent ones according to this plan".
+
+- **Why:** the readable stories seldom taught what a learner needs next. Of the 236 words after the 500 most used, 3 were the one new word of a story readable at 500; of the 236 after 750, 7; of the 473 after 1,000, 12.
+- **The plan for each:** one everyday word from just past the level (โกรธ, สั่ง, เจ็บ; not the films' "hunt" or "mission"), said three times or more, every other word within the level, a real scene with a turn at its end. Twenty each for 500 to 750,
+  750 to 1,000 and 1,000 to 1,500. All Little Stories, of five to seven lines. A person's name isn't counted.
+- **Readable now:** 500: 22 to 46, 750: 44 to 88, 1,000: 70 to 130, 1,500: 118 to 178, 2,000: 159 to 219, 3,000: 267 to 327.
+- **Check ids before `add`:** three titles were already stories' (Grandpa's Old Car, Dad Can Fix It, Home Late), and `add` replaces a story with the same id. They were renamed.
