@@ -93,26 +93,25 @@ export function vocabPhraseSets(known = knownMap()) {
 
 // The page's row, under the count (2026-11-22; a panel at the foot, a See for each, till then): how
 // many of each, opening the list with phrases in it. Not shown until there's a phrase in one.
+// Each of the page's four, a small tile since 2027-01-01 (the user's request; a row each till then, "Phrases from your words"):
+// its name, then how many are ready and almost (the user: "need to have the almost count too"), the second under the first where
+// they don't fit. With none, it doesn't open.
+export function fromWordsTile(tile, name, counts, open) {
+  const sub = popEl('span', 'vocab-tile-sub');
+  counts.forEach((c, i) => sub.append(...(i ? [' '] : []), popEl('span', '', c + (i < counts.length - 1 ? ' ·' : ''))));
+  tile.disabled = !open;
+  tile.title = open || !counts[0].trim() ? '' : 'Mark more words you know';
+  tile.replaceChildren(popEl('span', 'vocab-tile-name', name), sub);
+  tile.onclick = open;
+}
 export function renderPhrasePanel(known) {
   const sets = vocabPhraseSets(known);
-  els.vocabPhrasePanel.hidden = !sets.known.length && !sets.short.length; // gone through or not: the page can show them
-  if (els.vocabPhrasePanel.hidden) return;
   const n = (k) => vocabPhraseList(k, { of: 'phrases', sets }).length; // not gone through one by one
-  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  const text = el('span', 'vocab-phrase-text');
-  // "Phrases from your words", "16 ready · 107 one word short" (the user's pick, 2026-11-28: two lines
-  // on a phone, not four). "Phrases from your known vocabulary", "16 with all words known · 107 with
-  // one word short" from 2026-11-26 (the user's wording; "Phrases from your words", "all known" before).
-  text.append(el('span', 'vocab-phrase-title', 'Phrases from your words'),
-    // "129 ready · 379 almost", almost being one or two words short, as Stories' row (2026-11-29, the user's
-    // pick: with Two words short, "…220 one word short · 159 two words short" wrapped on a phone).
-    el('span', 'vocab-phrase-sub', `${fmtCount(n('known'))} ready · ${fmtCount(n('short') + n('short2'))} almost`));
-  // With none in either (all sorted), it says so but doesn't open: no ›, disabled (the user's call,
-  // 2026-11-26: "if there are 0 then this should not even be clickable").
-  const none = !n('known') && !n('short') && !n('short2');
-  els.vocabPhrasePanel.disabled = none;
-  els.vocabPhrasePanel.replaceChildren(text, ...(none ? [] : [el('span', 'vocab-phrase-chevron', '›')]));
-  els.vocabPhrasePanel.onclick = () => openVocabPhrases('phrases', 'known'); // always All words known, even empty (the user's call, 2026-11-26)
+  const [ready, almost] = [n('known'), n('short') + n('short2')]; // almost: one or two words short, as Stories'
+  const some = sets.known.length || sets.short.length;
+  // None in either (all sorted): it says so but doesn't open (the user's call, 2026-11-26: "if there are 0 then this should
+  // not even be clickable"). It opens on All words known, even empty (the user's call, the same day).
+  fromWordsTile(els.vocabPhrasePanel, 'Phrases', some ? [`${fmtCount(ready)} ready`, `${fmtCount(almost)} almost`] : ['None yet'], some && (ready || almost) ? () => openVocabPhrases('phrases', 'known') : null);
 }
 
 // ---------- Compound words from your words (2026-12-23) ----------
@@ -178,13 +177,8 @@ export function renderCompoundPanel() {
   const sets = vocabCompoundSets();
   const n = (k) => vocabPhraseList(k, { of: 'words', sets }).length;
   const empty = !sets.known.length && !sets.short.length;
-  const none = !n('known') && !n('short');
-  const text = popEl('span', 'vocab-phrase-text');
-  text.append(popEl('span', 'vocab-phrase-title', FROM_WORDS.words.name),
-    popEl('span', 'vocab-phrase-sub', !compoundParts ? '\u00a0' : empty ? 'None yet: mark more words you know' : `${fmtCount(n('known'))} ready · ${fmtCount(n('short'))} almost`));
-  els.vocabCompoundPanel.disabled = none;
-  els.vocabCompoundPanel.replaceChildren(text, ...(none ? [] : [popEl('span', 'vocab-phrase-chevron', '›')]));
-  els.vocabCompoundPanel.onclick = () => openVocabPhrases('words', 'known');
+  fromWordsTile(els.vocabCompoundPanel, 'Compound words', !compoundParts ? ['\u00a0'] : empty ? ['None yet'] : [`${fmtCount(n('known'))} ready`, `${fmtCount(n('short'))} almost`],
+    n('known') || n('short') ? () => openVocabPhrases('words', 'known') : null);
 }
 
 // What it's made of, under it in its row and on Select into's card: "เสือ tiger + ดาว star", each part opening

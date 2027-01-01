@@ -25,7 +25,7 @@ exec(head.split("    def fit(")[0].replace('9421', str(PORT_OWN)).replace('learn
     ok('nothing known: the row says so and is off', q(PANEL, 'disabled') is True and 'None yet' in q(PANEL), q(PANEL))
     know('เสือ', 'ดาว'); time.sleep(.3)
     ok('its row: 1 ready', '1 ready' in q(PANEL) and q(PANEL, 'disabled') is False, q(PANEL)); snap('home')
-    order = js(ws, "[...document.querySelectorAll('.vocab-home > button:not([hidden]) .vocab-phrase-title')].map((e) => e.textContent)")
+    order = js(ws, "[...document.querySelectorAll('.vocab-tiles .vocab-tile-name')].map((e) => e.textContent)")
     ok('third, after Stories', order[-2:] == ['Stories from your words', 'Compound words from your words'], order)
     tap(PANEL)
     ok('the page is named for it', q('#vocab-phrases-name') == 'Compound words from your words' and js(ws, "document.querySelector('#vocab-phrases-name').scrollWidth - document.querySelector('#vocab-phrases-name').clientWidth") <= 0, q('#vocab-phrases-name'))

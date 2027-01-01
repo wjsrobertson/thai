@@ -834,6 +834,7 @@ html.scrolled .time-top:has(.sub-switch) { box-shadow: 0 1px 0 var(--border); }
 .stage[data-view="vocab"] { display: flex; flex-direction: column; padding-bottom: 18px; }
 .stage[data-view="vocab"] .vocab { flex: 1 0 auto; width: 100%; gap: 10px; }
 .vocab-home { padding-top: 12px; gap: 12px; }
+.vocab-row.now { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px 14px; }
 .vocab-run { flex: 1 0 auto; gap: 10px; }
 .vocab-card { flex: 1 0 auto; min-height: 0; }
 .vocab-answers { gap: 8px; }

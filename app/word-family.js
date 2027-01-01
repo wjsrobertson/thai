@@ -12,7 +12,7 @@ import { reviewButton } from './lists.js';
 import { wordSearch } from './search.js';
 import { lineIcon, PHONE_LAYOUT, plural, popEl } from './ui.js';
 import { renderVocab, vocabBar } from './vocab.js';
-import { compoundParts, loadCompounds, partKnown } from './vocab-lists.js';
+import { compoundParts, fromWordsTile, loadCompounds, partKnown } from './vocab-lists.js';
 import { dotRoom, wordMap } from './word-map.js';
 import { phraseWordList, popEnter, popFrom, popSay, showWordModal, showWordPop, wordPop } from './word-dialog.js';
 
@@ -501,22 +501,15 @@ const yourFamilies = (look = knownLook()) => allFamilies().filter((k) => partKno
 
 // Its row on the page, under Compound words'. With none, it says what fills it and doesn't open, as theirs.
 export function renderFamilyPanel() {
-  const panel = els.vocabFamilyPanel;
-  panel.hidden = false;
   if (!kids) loadFamilies().then(() => { if (kids && state.view === 'vocab') renderVocab(); });
   const n = kids ? yourFamilies().length : 0;
-  const text = popEl('span', 'vocab-phrase-text');
-  text.append(popEl('span', 'vocab-phrase-title', 'Word families'),
-    popEl('span', 'vocab-phrase-sub', !kids ? '\u00a0' : n ? `${n} from words you know` : 'None yet: mark more words you know'));
-  panel.disabled = !n;
-  panel.replaceChildren(text, ...(n ? [popEl('span', 'vocab-phrase-chevron', '›')] : []));
-  panel.onclick = () => {
+  fromWordsTile(els.vocabFamilyPanel, 'Word families', [!kids ? '\u00a0' : n ? `${n} to explore` : 'None yet'], n ? () => {
     state.vocabFamilies = FAMILY_PAGE;
     state.vocabFamilyAll = false;
     els.vocabFamilySearch.value = '';
     renderVocab();
     window.scrollTo(0, 0);
-  };
+  } : null);
 }
 
 export function leaveVocabFamilies() {

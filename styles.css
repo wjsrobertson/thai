@@ -2489,14 +2489,25 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 }
 .vocab { max-width: var(--page-width); margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 .vocab-home, .vocab-run, .vocab-phrases { display: flex; flex-direction: column; gap: 14px; }
-.vocab-home[hidden], .vocab-run[hidden], .vocab-phrases[hidden], .vocab-phrase-link[hidden] { display: none; }
+.vocab-home[hidden], .vocab-run[hidden], .vocab-phrases[hidden] { display: none; }
 /* The page: "You know 18 words", a line of plain text (2026-11-26, the user's call; the count was 48 px
    over two lines till then), ＋ Add beside it, Phrases from your words, then a card a list (2026-11-28). */
 .vocab-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 /* The page's heading, as a topic's name on Words (.wordlist-title), and ＋ Add at its right (2026-11-28). */
 .vocab-total { margin: 0; color: var(--ink); font-size: calc(19px * var(--fs, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .vocab-add { flex: none; min-height: 44px; padding: 6px 14px; color: var(--accent); font-size: 16px; }
-.vocab-phrase-link { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.vocab-sub-head { margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
+/* The list you're on, first: its Continue in the accent (2027-01-01); on a phone, across under it (mobile.css). */
+.vocab-row.now .vocab-row-name { font-size: calc(18px * var(--fs, 1)); }
+.vocab-row.now .vocab-go { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+/* Phrases, Stories, Compound words and Word families from your words, two by two (fromWordsTile). */
+.vocab-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: -4px; }
+.vocab-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 52px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.vocab-tile:disabled { color: var(--muted); opacity: 1; cursor: default; } /* none yet: doesn't open */
+@media (hover: hover) { .vocab-tile:not(:disabled):hover { border-color: var(--accent); } }
+.vocab-tile-name { font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
+.vocab-tile-sub { color: var(--muted); font-size: calc(13px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.vocab-tile-sub span { white-space: nowrap; }
 /* A card a list, as Stories' rows are (2026-11-28, the user's call; it was one panel of rows, the
    open one's bands and buttons under it): 8 apart, the accent outline on hover and while its dialog
    is open (.on, popAnchor), as a story's row has. */
@@ -2556,13 +2567,6 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* Phrases from your words (2026-11-22): the page's row under the count, its two counts, opening a
    list in place of the page: Every word known | One word short, a line on it, Add all, List's rows. In a
    phrase one word short, the word to learn is in the accent, underlined (a tap opens it). */
-.vocab-phrase-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; color: var(--ink); text-align: left; }
-@media (hover: hover) { .vocab-phrase-link:not(:disabled):hover { background: var(--panel-2); } }
-.vocab-phrase-link:disabled { cursor: default; color: var(--ink); opacity: 1; } /* none to see: says so, doesn't open (2026-11-26) */
-.vocab-phrase-text { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
-.vocab-phrase-title { font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
-.vocab-phrase-sub { color: var(--muted); font-size: calc(14px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
-.vocab-phrase-chevron { flex: none; color: var(--muted); font-size: 22px; line-height: 1; }
 .vocab-phrase-kinds { display: flex; }
 /* Each kind's name, and its count on a line of its own under it (2026-12-04). */
 .vocab-phrase-kinds .seg-kind-name, .vocab-phrase-kinds .seg-kind-count { display: block; }

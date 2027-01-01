@@ -705,6 +705,44 @@ def story_new_words(open_app):
 
 
 @test
+def vocabulary_page(open_app):
+    """Vocabulary's page: the list you're on first, then the four tiles with their counts, then the rest."""
+    with open_app(size='390x664') as a:
+        now = lambda: a.js("document.querySelector('#vocab-now .vocab-row')?.dataset.id")
+        below = lambda: a.js("[...document.querySelectorAll('#vocab-sources .vocab-row')].map((e) => e.dataset.id)")
+        again = lambda: a.ev("goTo('home'); goTo('vocab')")
+        a.ev("goTo('vocab')")
+        a.until("!!document.querySelector('#vocab-now .vocab-row')", 'Most used')
+        a.ok('new: what the page is for, and Most used first', a.shown('#vocab-intro') and now() == 'most-used' and below() == [], [now(), below()])
+        a.ok('its button in view', a.js("document.querySelector('#vocab-now .vocab-go').getBoundingClientRect().bottom < 400"))
+        a.ok('the four there, none open', a.js("[...document.querySelectorAll('.vocab-tile')].every((e) => e.disabled && e.textContent.includes('None yet'))"))
+        a.ev('loadFamilies()')
+        a.ev(USED)
+        again()
+        a.ok('words known: no intro', not a.shown('#vocab-intro'))
+        tiles = a.js("Object.fromEntries([...document.querySelectorAll('.vocab-tile')].map((e) => [e.id, e.querySelector('.vocab-tile-sub').textContent]))")
+        a.ok('ready and almost on the tiles', all(re.fullmatch(r'[\d,]+ ready · [\d,]+ almost', tiles[f'vocab-{k}-panel']) for k in ('phrase', 'compound')), tiles)
+        topic = a.ev("state.decks.filter((d) => listedTopic(d) && !d.phrases).at(-1).id")
+        a.ev(f"startVocabRun({topic!r}); leaveVocabRun(); setPreferences({{ vocabOpen: [] }})")
+        again()
+        a.ok('a topic gone through is first, Most used below', now() == topic and below() == ['most-used'], [now(), below()])
+        a.tap('#vocab-now .vocab-row-main')
+        a.ok('a tap opens it', a.shown('.vocab-pop'))
+        a.key('Escape')
+        a.ok('and closes back to the page', a.shown('#vocab-now') and not a.shown('#word-modal'))
+        a.ev("startVocabRun(VOCAB_MOST_USED); leaveVocabRun()")
+        again()
+        a.ok('Most used gone through: it is', now() == 'most-used' and 'most-used' not in below(), [now(), below()])
+        a.ev(f"startVocabRun({topic!r}); leaveVocabRun(); setPreferences({{ vocabRecent: [] }})")
+        again()
+        a.ok('a topic taken off the page: Most used', now() == 'most-used', now())
+        a.tap('#vocab-now .vocab-go')
+        a.ok('Continue goes on with it', a.shown('#vocab-run') and a.ev('state.vocabRun.id') == 'most-used')
+        a.clean("Vocabulary's page")
+        return a
+
+
+@test
 def tile_drag(open_app):
     """Build's and Put in order's tiles dragged, by a finger and a mouse: into the line, along it, after a miss, and off it."""
     with open_app(size='390x763') as a:
@@ -1092,7 +1130,7 @@ def swipe_back(open_app):
             return a.js(f"(() => {{ const r = document.querySelector({sel!r}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
         # Each page: how it's opened, whether it's up, somewhere on it with no swipe of its own, and something that has one.
         a.ev("goTo('vocab')")
-        a.until("!!document.querySelector('#vocab-family-panel .vocab-phrase-chevron')", 'families')
+        a.until("!!document.querySelector('#vocab-family-panel:not(:disabled)')", 'families')
         pages = {
             'Word families': ("goTo('vocab'); els.vocabFamilyPanel.click()", '#vocab-families', '#vocab-family-help', None),
             'Phrases': ("goTo('vocab'); els.vocabPhrasePanel.click(); if (!document.querySelector('#vocab-phrase-rows tr[data-key]')) els.vocabPhraseExpand.click()", '#vocab-phrases', '#vocab-phrase-help', '#vocab-phrase-rows tr[data-key]'),

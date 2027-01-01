@@ -1524,29 +1524,30 @@
       <div class="vocab-home" id="vocab-home">
         <!-- "You know 18 words": one line of plain text (the user's call, 2026-11-26; it was the count in
              48 px over "words you know" and "22 answered"). -->
-        <!-- With ＋ Add at its right, one row (2026-11-28, the user's pick: the count is the page's heading,
-             as a topic's name is on Words; ＋ Add was a card of its own, "＋ Another topic or list"). -->
+        <!-- Marking words first, the list you're on with its Continue; then what the app makes of the words, four small tiles;
+             then the rest of your topics and lists, ＋ Add list at their head (2027-01-01, the user: "the four large buttons …
+             obscure the important function of 'Top 100 words' and other topics. Also the 'add list' button is a little out of
+             place"). The four were a row each over the lists, and ＋ Add list beside the count. -->
+        <div class="vocab-head"><h2 class="vocab-total" id="vocab-total"></h2></div>
+        <!-- What the page is for (2026-12-19, the user's call: "the vocab seciton needs a one or two sentence
+             description on the page - it is not as intuative as other sections"), till you know VOCAB_INTRO_WORDS. -->
+        <p class="vocab-phrase-help" id="vocab-intro">Go through lists and say which words you know. The app counts them, and finds phrases, stories and compound words made of words you know.</p>
+        <div id="vocab-now"></div>
+        <h3 class="vocab-sub-head" id="vocab-from-head">From your words</h3>
+        <!-- How many are ready and almost (fromWordsTile): Phrases from your words (renderPhrasePanel; 2026-11-22), Stories
+             (renderStoryPanel; 2026-11-29), Compound words (renderCompoundPanel; 2026-12-23): เสือดาว "leopard" once you know เสือ
+             "tiger" and ดาว "star"; and Word families (renderFamilyPanel; 2026-12-31). -->
+        <div class="vocab-tiles" role="group" aria-labelledby="vocab-from-head">
+          <button type="button" class="vocab-tile" id="vocab-phrase-panel"></button>
+          <button type="button" class="vocab-tile" id="vocab-story-panel"></button>
+          <button type="button" class="vocab-tile" id="vocab-compound-panel"></button>
+          <button type="button" class="vocab-tile" id="vocab-family-panel"></button>
+        </div>
         <div class="vocab-head">
-          <h2 class="vocab-total" id="vocab-total"></h2>
+          <h3 class="vocab-sub-head">Topics and lists</h3>
           <button type="button" class="ghost vocab-add" id="vocab-choose" aria-label="Add another topic or list" title="Add another topic or list">＋ Add list</button>
         </div>
-        <!-- What the page is for (2026-12-19, the user's call: "the vocab seciton needs a one or two sentence
-             description on the page - it is not as intuative as other sections"). A help paragraph at the
-             foot went on 2026-11-22; this one is under the heading, where it's read first. -->
-        <p class="vocab-phrase-help" id="vocab-intro">Go through lists and say which words you know. The app counts them, and finds phrases, stories and compound words made of words you know.</p>
-        <!-- Phrases from your words (renderPhrasePanel; 2026-11-22): how many use only words you know,
-             and how many are one word short, opening their list. -->
-        <button type="button" class="vocab-phrase-link" id="vocab-phrase-panel" hidden></button>
-        <!-- Stories from your words (renderStoryPanel; 2026-11-29): how many are ready (0 or 1 new word)
-             and almost (2 or 3), opening their list. -->
-        <button type="button" class="vocab-phrase-link" id="vocab-story-panel" hidden></button>
-        <!-- Compound words from your words (renderCompoundPanel; 2026-12-23): เสือดาว "leopard" once you know
-             เสือ "tiger" and ดาว "star"; its list is the phrases' below. -->
-        <button type="button" class="vocab-phrase-link" id="vocab-compound-panel"></button>
-        <!-- Word families (renderFamilyPanel; 2026-12-31). -->
-        <button type="button" class="vocab-phrase-link" id="vocab-family-panel" hidden></button>
-        <!-- A card a list (vocabSourceRow), each opening its dialog (showVocabPop). The help paragraph
-             under them went on 2026-11-22 (the run's "Do you know this word?" says it). -->
+        <!-- A card a list (vocabSourceRow), each opening its dialog (showVocabPop). -->
         <div class="vocab-sources" id="vocab-sources"></div>
       </div>
       <!-- A list of Phrases, or Compound words, from your words (renderVocabPhrases), in place of the page. -->

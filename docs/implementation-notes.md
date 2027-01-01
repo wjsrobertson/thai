@@ -15154,3 +15154,16 @@ any ideas to remedy this?" Of the ideas, the two rows, with "9 new words" in ful
 - **Read is filled,** in the accent, and on a phone takes the width that's left; while reading or paused it's outlined, as before. Then the new words, as wide as their text, and the bookmark.
 - **On a phone the three toggles are one row at every text size,** equal and quieter: *abc*, English, ก ข. Drawn 32 tall, pressed by 44. A wider screen keeps their full names, and
   a screen reader has them everywhere. An "Aa" button holding them was the other idea: English would be two taps.
+
+## Vocabulary's page: marking words first (2027-01-01)
+
+The user: "vocab section is insanely useful, but the four large buttons - 'Phrases from your words'... 'Word famillies' kind of obscure the important function of 'Top 100 words' and other topics. Also the 'add
+list' button is a little out of place. Any ideas", then of the layout below "sounds great, but the smaller buttons need to have the almost count too". Top 500 words began 417 down a 763 screen; it's at 46 now.
+
+- **The list you're on is first** (`#vocab-now`, `vocabNowId`), its Continue in the accent, across under it on a phone: the last one gone through (`prefs.vocabLast`, this device's), or Most used if that's all answered, has been taken off the page, or there's been none.
+  A topic is in its place in the tree below too, so nothing there comes and goes; Most used is in one or the other.
+- **The four are small tiles, two by two,** under "From your words" (`fromWordsTile`): "132 ready · 616 almost", the second under the first at a large text size; Word families "126 to explore", as it has no almost. None yet: muted, and it doesn't open.
+  They're over the topics, not under, as those grow.
+- **＋ Add list heads "Topics and lists"**, what it adds to; it was beside the count.
+- **What the page is for** goes once you know 50 words.
+- Checked by the `vocabulary-page` test, and by eye at 390 in dark, light and e-ink, at the largest text size, and at 1280.

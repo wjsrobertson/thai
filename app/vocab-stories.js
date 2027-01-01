@@ -10,6 +10,7 @@ import { loadStore, saveStore } from './store.js';
 import { showStoryPop } from './stories.js';
 import { changeStoryList, createStoryList, storySaveButton, storyTarget } from './story-lists.js';
 import { confirmDialog, fmtCount, plural, popEl, reviewIcon, setModalOpen, toast } from './ui.js';
+import { fromWordsTile } from './vocab-lists.js';
 import { renderVocab, setVocabPass, startVocabRun } from './vocab.js';
 import { placeUnderRow, showWordPop } from './word-dialog.js';
 
@@ -100,19 +101,12 @@ function vocabStoryList(kind, sets = vocabStorySets(), { done = false } = {}) {
 // The page's row, under the phrases': as theirs, hidden till a story is in either list.
 export function renderStoryPanel(known) {
   const sets = vocabStorySets(known);
-  // Always shown (2026-11-29, the user couldn't find it: hidden till a story was within 3 new words,
-  // which takes about 500 words known); with none yet, it says what fills it, and doesn't open.
-  els.vocabStoryPanel.hidden = false;
+  // Always shown (2026-11-29, the user couldn't find it: hidden till a story was within 3 new words, which takes about 500
+  // words known); with none yet, it doesn't open.
   const n = (k) => vocabStoryList(k, sets).length; // not sorted yet
-  const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  const text = el('span', 'vocab-phrase-text');
   const empty = !sets.ready.length && !sets.almost.length;
-  text.append(el('span', 'vocab-phrase-title', 'Stories from your words'),
-    el('span', 'vocab-phrase-sub', empty ? 'None yet: mark more words you know' : `${fmtCount(n('ready'))} ready · ${fmtCount(n('almost'))} almost`));
-  const none = !n('ready') && !n('almost');
-  els.vocabStoryPanel.disabled = none;
-  els.vocabStoryPanel.replaceChildren(text, ...(none ? [] : [el('span', 'vocab-phrase-chevron', '›')]));
-  els.vocabStoryPanel.onclick = () => openVocabStories('ready');
+  fromWordsTile(els.vocabStoryPanel, 'Stories', empty ? ['None yet'] : [`${fmtCount(n('ready'))} ready`, `${fmtCount(n('almost'))} almost`],
+    n('ready') || n('almost') ? () => openVocabStories('ready') : null);
 }
 
 // Over a run left part-way or the phrases' list, both of which showed instead when it was opened from Home (till

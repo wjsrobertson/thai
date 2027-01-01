@@ -66,15 +66,27 @@ function renderVocabHome() {
   const t = vocabTotals();
   // One line (the user's call, 2026-11-26: "this massive title is not needed… 'you know 18 words'").
   els.vocabTotal.textContent = `You know ${plural(t.words, 'word')}`; // words only, not phrases (the user's call, the same day)
+  els.vocabIntro.hidden = t.words >= VOCAB_INTRO_WORDS;
   const look = knownLook();
-  els.vocabSources.replaceChildren(...[vocabSourceRow(VOCAB_MOST_USED, look), ...vocabTree(look)].filter(Boolean));
+  const now = vocabNowId(look);
+  els.vocabNow.replaceChildren(...[vocabSourceRow(now, look, { now: true })].filter(Boolean));
+  els.vocabSources.replaceChildren(...[now === VOCAB_MOST_USED ? null : vocabSourceRow(VOCAB_MOST_USED, look), ...vocabTree(look)].filter(Boolean));
+  if (!els.vocabSources.childElementCount) els.vocabSources.append(Object.assign(document.createElement('p'), { className: 'vocab-phrase-help', textContent: 'Go through any topic, or a list of yours, too.' }));
   renderPhrasePanel(known);
   renderStoryPanel(known);
   renderCompoundPanel();
   renderFamilyPanel();
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, vocabRowButton(vocabPopId), { refresh: true });
 }
-export const vocabRowButton = (id) => els.vocabSources.querySelector(`.vocab-row[data-id="${CSS.escape(id)}"] .vocab-row-main`);
+const VOCAB_INTRO_WORDS = 50; // known: what the page is for has been seen by then
+// The list at the top, to carry on with (2027-01-01): the last gone through; once that's all answered, Most used. It's in its
+// place among the topics below too, so nothing there comes and goes, but for Most used, which is in one or the other.
+function vocabNowId(look) {
+  const id = getPreferences().vocabLast;
+  const info = vocabRecent().includes(id) && vocabRowInfo(id, look); // not one taken off the page since
+  return info && info.goText !== 'See' ? id : VOCAB_MOST_USED;
+}
+export const vocabRowButton = (id) => els.vocabHome.querySelector(`.vocab-row[data-id="${CSS.escape(id)}"] .vocab-row-main`);
 
 // The rest of the page in a tree (2026-11-30, the user's call: "the vocabulary page gets unwieldy when
 // you have lots of topics added… keep the 'Top xxx words' row but make the rest some kind of expanding
@@ -280,14 +292,14 @@ function vocabGoButton(id, { src, goText }) {
 
 const vocabPassLine = ({ pass, left }) => Object.assign(document.createElement('span'), { className: 'vocab-row-sub', textContent: `Again: ${fmtCount(left)} of ${fmtCount(pass.total)} to go` }); // which (Didn't know or All) wrapped on a phone
 
-function vocabSourceRow(id, look) {
+function vocabSourceRow(id, look, { now = false } = {}) {
   const info = vocabRowInfo(id, look);
   if (!info) return null;
   const { band } = info;
   const topic = state.decks.find((d) => d.id === id);
-  const title = topic ? nameUnder(topic, 'category') : info.title; // under its category's heading, without what that says
+  const title = topic && !now ? nameUnder(topic, 'category') : info.title; // under its category's heading, without what that says
   const el = (tag, className, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  const row = el('div', 'vocab-row');
+  const row = el('div', 'vocab-row' + (now ? ' now' : ''));
   row.dataset.id = id;
   const main = el('button', 'vocab-row-main');
   main.type = 'button';
@@ -513,6 +525,7 @@ export async function startVocabRun(id, mode = null, { dialog = id === VOCAB_STO
   listOpened(id);
   if (!dialog) closeVocabCheck();
   state.vocabRun = { id, src, history: [], thai: null, card: null, dialog };
+  if (![VOCAB_STORY_WORDS, VOCAB_CHECK_KNOWN].includes(id)) setPreferences({ vocabLast: id }); // the page's top one (vocabNowId)
   if (![VOCAB_MOST_USED, VOCAB_STORY_WORDS, VOCAB_CHECK_KNOWN].includes(id)) { // Check new words isn't a list to come back to
     const recent = (getPreferences().vocabRecent || []).filter((x) => x !== id);
     setPreferences({ vocabRecent: [id, ...recent], vocabOpen: [...new Set([...(getPreferences().vocabOpen || []), vocabTreeCat(id)])] }); // its category open, to come back to
