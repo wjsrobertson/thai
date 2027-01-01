@@ -15197,3 +15197,13 @@ The user: "Can we add a folders feature to the lists? '+ New list' button curren
 - **Kept:** `store.folders` ({ id, name, of, changed, named }) and `foldersGone`; a list's own `folder` and `foldered` (when it was last moved). `changed` isn't touched by a move, so a list keeps its place. Which are closed is `prefs.foldersShut`.
   In backups a section of its own, `folders`, held by an app from before it; the later move wins. No migration: with none, all is as it was. Golden file `v2-2027-01-01-folders.json`.
 - Checked by the `list-folders` test (real touch and mouse drags, all five kinds) and `backup_check.mjs`.
+
+## The topic picker less cramped (2027-01-01)
+
+The user, with a screenshot at a large text size: "this is a bit cramped. Perhaps we can put the '25 topics · 7/500' and '27 topics' type summaries in small text underneath each row. Or perhaps you have some other ideas".
+
+- **Counts under the names,** small: a category "27 topics · 563 words", a group "25 topics · 7/500 known", a topic "0/18 known" and then its description, if any. On a wide screen a topic keeps its bar and count at the right. "known" says what 7/500 is.
+- **The pill is just All**; its number's in the line (and its label for a screen reader).
+- **Categories aren't in capitals:** "TALKING ABOUT LANGUAGE" took three lines. In ink, semibold, a size over a group's.
+- **A topic's name isn't cut short** on a phone: it has the whole row, and two lines if it needs them. The row's class is `pick-topic` (`topic-row` is the page's bar).
+- Checked by the `topic-names` test, at the largest text size.

@@ -349,7 +349,9 @@ function renderStoryListsPane() {
   els.deckPickerTree.replaceChildren(...rows);
 }
 
-// A category or group heading: the collapsible header and, on its right, "All N" to pick all of it.
+// A category or group heading: the collapsible header, its counts small under its name, and on its right All, to pick all of it.
+// (2027-01-01, the user: "this is a bit cramped. Perhaps we can put the '25 topics · 7/500' and '27 topics' type summaries in small
+// text underneath each row"; they were beside the name, and the pill said "All 563".)
 function pickerHead(prefix, name, countText, container, q, openSet, key, scopeId) {
   const row = document.createElement('div');
   row.className = `${prefix}-head`;
@@ -359,10 +361,11 @@ function pickerHead(prefix, name, countText, container, q, openSet, key, scopeId
   const words = (state.pickerFor === 'vocab' ? vocabSource(scopeId)?.words : resolveScope(scopeId)?.cards)?.length || 0; // Vocabulary's: no phrase topics
   // Stories' (2026-11-22): the stories that use all of its words, not a count of words.
   const stories = state.pickerOf === 'stories';
-  all.textContent = stories ? 'All' : `All ${words}`;
+  all.textContent = 'All';
   all.title = stories ? `The stories for all of ${name}` : `All of ${name}: ${words} words`;
   all.setAttribute('aria-label', all.title);
   all.addEventListener('click', () => pickScope(scopeId));
+  if (prefix === 'cat' && !stories) countText += ` · ${fmtCount(words)} ${kindNoun(pickerKind(), words)}`; // a group's says how many are known
   row.append(pickerHeader(prefix, name, countText, container, q, openSet, key), all);
   return row;
 }
@@ -375,7 +378,7 @@ function pickerHeader(prefix, name, countText, container, q, openSet, key) {
   const header = document.createElement('button');
   header.type = 'button';
   header.className = `${prefix}-header`;
-  header.innerHTML = `<span class="${prefix}-caret">▾</span><span class="${prefix}-name"></span><span class="${prefix}-count"></span>`;
+  header.innerHTML = `<span class="${prefix}-caret" aria-hidden="true">▾</span><span class="pick-head-text"><span class="${prefix}-name"></span><span class="${prefix}-count"></span></span>`;
   header.querySelector(`.${prefix}-name`).textContent = name;
   header.querySelector(`.${prefix}-count`).textContent = countText;
   header.addEventListener('click', () => {
@@ -398,14 +401,14 @@ function pickerHeader(prefix, name, countText, container, q, openSet, key) {
 }
 
 // A topic's row: its name and description, and how many of its words are known (deckProgress) as a
-// bar and "known/total". A list's leaves those out (`progress` false; the user's call, 2026-10-20):
+// bar and "known/total"; on a phone, under the name instead, before the description (2027-01-01). A list's leaves those out (`progress` false; the user's call, 2026-10-20):
 // its description already says "N words", and the count read as a puzzle.
 function pickerDeckRow(d, { progress = true } = {}) {
   const { known, total: cards } = deckProgress(d.id, d);
   const pct = cards === 0 ? 0 : Math.round((known / cards) * 100);
   const row = document.createElement('button');
   row.type = 'button';
-  row.className = 'deck-row' + (d.id === pickerSelectedId() ? ' current' : '');
+  row.className = `deck-row${progress ? ' pick-topic' : ''}${d.description ? '' : ' no-desc'}${d.id === pickerSelectedId() ? ' current' : ''}`;
   row.innerHTML = `
     <span class="deck-row-main">
       <span class="deck-row-name"></span>
@@ -416,7 +419,9 @@ function pickerDeckRow(d, { progress = true } = {}) {
   const name = nameUnder(d); // without what the heading over it says
   row.querySelector('.deck-row-name').textContent = name;
   if (name !== d.name) row.title = d.name;
-  textWithArrows(row.querySelector('.deck-row-desc'), d.description || '');
+  const desc = row.querySelector('.deck-row-desc');
+  textWithArrows(desc, d.description || '');
+  if (progress) desc.prepend(popEl('span', 'deck-row-known', `${known}/${cards} known${d.description ? ' · ' : ''}`));
   row.addEventListener('click', () => pickScope(d.id));
   return row;
 }
@@ -445,7 +450,7 @@ function pickerGroup(g, q, cat) {
   }
   // Stories' rows leave out how many words you know (2026-11-22): the choice is of stories there.
   const stories = state.pickerOf === 'stories';
-  const count = `${g.decks.length} topic${g.decks.length === 1 ? '' : 's'}${stories ? '' : ` · ${known}/${cards}`}`;
+  const count = `${g.decks.length} topic${g.decks.length === 1 ? '' : 's'}${stories ? '' : ` · ${fmtCount(known)}/${fmtCount(cards)} known`}`;
   wrap.appendChild(pickerHead('sub', g.name, count, wrap, q, state.expandedGroups, g.key, groupScopeId(cat, g.name, pickerKind() === 'phrases')));
   const list = document.createElement('div');
   list.className = 'sub-decks';

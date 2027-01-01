@@ -1584,6 +1584,13 @@ def topic_names(open_app):
                   cat: r.closest('.cat-group').querySelector('.cat-name').textContent }; })""")
             idioms = [r for r in rows if r['cat'] == 'Idioms & Proverbs']
             a.ok(f'{kind}: the idioms topics, none cut short', len(idioms) >= 7 and not [r for r in idioms if r['cut'] or 'Idioms & ' in r['name']], idioms)
+            lines = a.js("""(() => { const box = (e) => e.getBoundingClientRect(), bad = []; let n = 0;
+                for (const h of document.querySelectorAll('#deck-picker-tree :is(.cat-head, .sub-head)')) { const [name, count, all] = ['-name', '-count'].map((c) => box(h.querySelector(`[class$="${c}"]`))).concat(box(h.querySelector('.scope-all')));
+                  n += 1; if (count.top < name.bottom - 1 || Math.abs(count.left - name.left) > 1 || count.right > all.left || all.width < 43.5 || all.height < 43.5) bad.push(h.innerText); }
+                for (const r of document.querySelectorAll('#deck-picker-tree .pick-topic')) { const name = r.querySelector('.deck-row-name'), known = r.querySelector('.deck-row-known');
+                  n += 1; if (box(known).top < box(name).bottom - 1 || !/^\\d+\\/\\d+ known/.test(known.textContent) || name.scrollWidth > name.clientWidth || r.querySelector('.deck-row-count').checkVisibility()) bad.push(r.innerText); }
+                return [n, bad.slice(0, 5)]; })()""")
+            a.ok(f'{kind}: every count under its name, clear of All, no name cut', lines[0] > 50 and not lines[1], lines)
             seen = [(r['over'], r['name']) for r in rows]
             a.ok(f'{kind}: no two alike under a heading', len(set(seen)) == len(seen), [x for x in seen if seen.count(x) > 1])
         a.ev('closeDeckPicker()')

@@ -369,7 +369,7 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
    the segmented rows, the reader's toggles and the picker's "All of" buttons), the everyday buttons
    16px. Their icons are em-sized, so they grow with it. */
 .deck-picker-bar .seg-btn { font-size: calc(15px * var(--fs, 1)); }
-.reader-toggle, .scope-all, .cat-header { font-size: calc(15px * var(--fs, 1)); }
+.reader-toggle, .scope-all { font-size: calc(15px * var(--fs, 1)); }
 /* With Text size since 2026-12-04 (the user: "Select into list, Read all buttons etc. It would be great
    if these could get larger too"); 16px fixed till then. */
 .ghost, .deck-button { font-size: calc(16px * var(--fs, 1)); }
@@ -577,6 +577,12 @@ html.modal-open body { overflow: clip; }
 /* Deck picker: drop the progress bar, keep the count. */
 .deck-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px; }
 .deck-row-bar { display: none; }
+/* A topic's count under its name, which then has the row, over two lines if it needs them (2027-01-01). */
+.deck-row.pick-topic { grid-template-columns: 1fr; padding-block: 7px; }
+.pick-topic .deck-row-count { display: none; }
+.pick-topic .deck-row-known { display: inline; }
+.pick-topic .deck-row-desc { display: block; margin-top: 1px; }
+.pick-topic .deck-row-name { line-height: 1.25; white-space: normal; }
 .ty-pick-head, .ty-pick-note { margin-inline: 11px; } /* on the rows' text */
 .cat-decks { padding-left: 0; }
 .sub-decks { margin-left: 10px; }

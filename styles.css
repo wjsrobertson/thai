@@ -528,9 +528,10 @@ html.modal-open body {
 /* A category or group heading: the collapsible header, then "All N" to pick all of it. */
 .cat-head, .sub-head { display: flex; align-items: center; gap: 6px; }
 .cat-head .cat-header, .sub-head .sub-header { flex: 1; min-width: 0; }
-.cat-count, .sub-count { white-space: nowrap; } /* a long name wraps instead */
+.pick-head-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .scope-all {
   flex: none;
+  min-width: 48px;
   padding: 4px 10px;
   border: 1px solid var(--control-border);
   border-radius: 999px;
@@ -562,11 +563,9 @@ html.modal-open body {
   border: 0;
   width: 100%;
   text-align: left;
-  color: var(--muted);
-  font-size: calc(14px * var(--fs, 1));
+  color: var(--ink);
+  font-size: calc(17px * var(--fs, 1));
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -579,9 +578,9 @@ html.modal-open body {
 .cat-group.collapsed .cat-caret { transform: rotate(-90deg); }
 .cat-group.collapsed .cat-decks { display: none; }
 .cat-count {
-  margin-left: auto;
   color: var(--muted);
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   font-size: calc(13px * var(--fs, 1));
 }
 
@@ -621,7 +620,6 @@ html.modal-open body {
 .sub-group.collapsed .sub-caret { transform: rotate(-90deg); }
 .sub-group.collapsed .sub-decks { display: none; }
 .sub-count {
-  margin-left: auto;
   color: var(--muted);
   font-size: calc(14px * var(--fs, 1));
   font-weight: 400;
@@ -686,6 +684,7 @@ html.modal-open body {
 }
 .deck-row.section-row { grid-template-columns: 1fr auto; } /* a section in place of topics it took over (2026-12-16) */
 .section-row-go { color: var(--accent); font-size: calc(22px * var(--fs, 1)); line-height: 1; }
+.deck-row-known, .no-desc .deck-row-desc { display: none; } /* a phone's (mobile.css) */
 .deck-row-desc:empty { display: none; } /* a list's row: its name alone (2026-11-27) */
 .deck-row-bar {
   height: 6px;
