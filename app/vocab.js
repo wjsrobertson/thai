@@ -66,7 +66,6 @@ function renderVocabHome() {
   const t = vocabTotals();
   // One line (the user's call, 2026-11-26: "this massive title is not needed… 'you know 18 words'").
   els.vocabTotal.textContent = `You know ${plural(t.words, 'word')}`; // words only, not phrases (the user's call, the same day)
-  els.vocabIntro.hidden = t.words >= VOCAB_INTRO_WORDS;
   const look = knownLook();
   const now = vocabNowId(look);
   els.vocabNow.replaceChildren(...[vocabSourceRow(now, look, { now: true })].filter(Boolean));
@@ -78,7 +77,6 @@ function renderVocabHome() {
   renderFamilyPanel();
   if (vocabPopId && wordPop) showVocabPop(vocabPopId, vocabRowButton(vocabPopId), { refresh: true });
 }
-const VOCAB_INTRO_WORDS = 50; // known: what the page is for has been seen by then
 // The list at the top, to carry on with (2027-01-01): the last gone through; once that's all answered, Most used. It's in its
 // place among the topics below too, so nothing there comes and goes, but for Most used, which is in one or the other.
 function vocabNowId(look) {

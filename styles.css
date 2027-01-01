@@ -2496,6 +2496,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 /* The page's heading, as a topic's name on Words (.wordlist-title), and ＋ Add at its right (2026-11-28). */
 .vocab-total { margin: 0; color: var(--ink); font-size: calc(19px * var(--fs, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .vocab-add { flex: none; min-height: 44px; padding: 6px 14px; color: var(--accent); font-size: 16px; }
+#vocab-intro { margin-top: -8px; } /* close under the count */
 .vocab-sub-head { margin: 0; color: var(--muted); font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
 /* The list you're on, first: its Continue in the accent (2027-01-01); on a phone, across under it (mobile.css). */
 .vocab-row.now .vocab-row-name { font-size: calc(18px * var(--fs, 1)); }

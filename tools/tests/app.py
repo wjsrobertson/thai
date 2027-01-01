@@ -719,7 +719,7 @@ def vocabulary_page(open_app):
         a.ev('loadFamilies()')
         a.ev(USED)
         again()
-        a.ok('words known: no intro', not a.shown('#vocab-intro'))
+        a.ok('what to do still said', a.text('#vocab-intro') == 'Mark which words you know, one list at a time.')
         tiles = a.js("Object.fromEntries([...document.querySelectorAll('.vocab-tile')].map((e) => [e.id, e.querySelector('.vocab-tile-sub').textContent]))")
         a.ok('ready and almost on the tiles', all(re.fullmatch(r'[\d,]+ ready · [\d,]+ almost', tiles[f'vocab-{k}-panel']) for k in ('phrase', 'compound')), tiles)
         topic = a.ev("state.decks.filter((d) => listedTopic(d) && !d.phrases).at(-1).id")

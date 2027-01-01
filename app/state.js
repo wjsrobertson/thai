@@ -176,7 +176,6 @@ export const els = {
   vocabSection: document.getElementById('vocab-section'),
   vocabHome: document.getElementById('vocab-home'),
   vocabTotal: document.getElementById('vocab-total'), // "You know 18 words
-  vocabIntro: document.getElementById('vocab-intro'),
   vocabNow: document.getElementById('vocab-now'), // the list you're on
   vocabSources: document.getElementById('vocab-sources'),
   vocabChoose: document.getElementById('vocab-choose'),
