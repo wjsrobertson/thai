@@ -2,7 +2,7 @@
 import { syncReviewOnly } from './cards.js';
 import { renderDictionary } from './dictionary.js';
 import { setView } from './nav.js';
-import { openDeckPicker } from './picker.js';
+import { openDeckPicker, renderDeckPicker } from './picker.js';
 import { currentScope, renderDeckButton, scopeCache, selectDeck } from './scopes.js';
 import { els, state } from './state.js';
 import { cachedListsOf, getPreferences, loadStore, saveStore, setPreferences } from './store.js';
@@ -157,6 +157,27 @@ export const listGone = (store, id) => { // a deleted list, for merging
   (store.listsGone ||= {})[id] = Date.now();
   delete store.prefs?.listOpened?.[id];
 };
+
+// Undo for a deleted list (2027-01-01, the user's request), of any kind: called before it goes, with store's name for its kind and
+// the pref that says where adds go. What it returns shows the toast; `back` redraws what showed it. The list goes back where it
+// was, no longer recorded as deleted.
+export function undoableDelete(field, id, targetPref) {
+  const store = loadStore();
+  const at = store[field].findIndex((l) => l.id === id);
+  const list = structuredClone(store[field][at]);
+  const opened = getPreferences().listOpened?.[id];
+  const target = getPreferences()[targetPref];
+  return (back) => toast(`Deleted '${list.name}'`, { action: { label: 'Undo', fn: () => {
+    const now = loadStore();
+    if ((now[field] || []).some((l) => l.id === id)) return;
+    (now[field] ||= []).splice(at, 0, list);
+    delete now.listsGone?.[id];
+    saveStore(now);
+    setPreferences({ [targetPref]: target, ...(opened ? { listOpened: { ...(getPreferences().listOpened || {}), [id]: opened } } : {}) });
+    back();
+    if (state.pickerOpen) renderDeckPicker();
+  } } });
+}
 
 export function changeList(id, change) {
   const store = loadStore();
@@ -446,18 +467,21 @@ export async function renameList(id) {
   changeList(id, (l) => { l.name = name; });
 }
 
-export async function deleteList(id) {
+// `ask` false: a swipe's, which its Undo stands in for. So with the other kinds'.
+export async function deleteList(id, { ask = true } = {}) {
   const list = listById(id);
   if (!list) return;
   const kind = listKind(list);
   const n = list.words.length;
-  const ok = await confirmDialog({
+  const ok = !ask || await confirmDialog({
     title: `Delete '${list.name}'?`,
     message: `${n ? `Its ${n} ${kindNoun(kind, n)} stay in their topics, and your progress on them is kept.` : `It has no ${kindNoun(kind)}.`}`,
     confirmLabel: 'Delete',
     danger: true,
   });
   if (!ok) return;
+  const deleted = undoableDelete('lists', id, TARGET_PREF[kind]);
+  const showing = state.currentDeckId === listScopeId(id);
   const store = loadStore();
   store.lists = (store.lists || []).filter((l) => l.id !== id);
   listGone(store, id);
@@ -467,11 +491,14 @@ export async function deleteList(id) {
   if (getPreferences()[TARGET_PREF[kind]] === id) setPreferences({ [TARGET_PREF[kind]]: next?.id || null });
   if (state.addingTo === id) state.addingTo = null;
   // Showing it: the next list of its kind, or the first topic of its kind.
-  if (state.currentDeckId === listScopeId(id)) {
+  if (showing) {
     selectDeck(next ? listScopeId(next.id) : state.decks.find((d) => !d.passage && !!d.phrases === (kind === 'phrases')).id);
     window.scrollTo(0, 0); // the new choice at its top, as the picker's (pickScope; the user's call, 2026-10-26)
   }
-  toast(`Deleted '${list.name}'`);
+  deleted(() => {
+    if (showing) selectDeck(listScopeId(id));
+    listsChanged(id);
+  });
 }
 
 // The List page's Add words: the picker, to choose a topic or another list to add from, then One by

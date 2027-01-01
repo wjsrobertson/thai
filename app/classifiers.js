@@ -7,7 +7,7 @@ import {
   buildLesson, leaveLesson, lessonChip, lessonChips, lessonEl, lessonPractise, lessonRow, lessonSub, lessonText, lessonTop, setLessonBack,
 } from './lessons.js';
 import { folderedRows, inFolderNamed, newListButtons } from './list-folders.js';
-import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList } from './lists.js';
+import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList, undoableDelete } from './lists.js';
 import { closeMore, sectionEngines, setView } from './nav.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
 import { closeDeckPicker, ICON_MOVE, ICON_REMOVE, listRowTools, openDeckPicker } from './picker.js';
@@ -519,26 +519,32 @@ async function renameClfList(id) {
   if (state.view === 'classifiers') renderClf();
 }
 
-async function deleteClfList(id) {
+async function deleteClfList(id, { ask = true } = {}) {
   const list = clfListById(id);
   if (!list) return;
   const n = list.clfs.length;
-  const ok = await confirmDialog({
+  const ok = !ask || await confirmDialog({
     title: `Delete '${list.name}'?`,
     message: n ? `Its ${plural(n, 'classifier')} stay in their sets, and your progress on them is kept.` : 'It has no classifiers.',
     confirmLabel: 'Delete',
     danger: true,
   });
   if (!ok) return;
+  const deleted = undoableDelete('clfLists', id, 'clfTargetId');
+  const showing = getPreferences().clfSet === `list:${id}`;
   const store = loadStore();
   store.clfLists = (store.clfLists || []).filter((l) => l.id !== id);
   listGone(store, id);
   saveStore(store);
   if (getPreferences().clfTargetId === id) setClfTarget(recentFirst(store.clfLists)[0]?.id || null);
-  if (getPreferences().clfSet === `list:${id}`) applyClfSet('everyday'); // showing it: Everyday
+  if (showing) applyClfSet('everyday'); // showing it: Everyday
   clfListsChanged();
   if (state.view === 'classifiers') renderClf();
-  toast(`Deleted '${list.name}'`);
+  deleted(() => {
+    if (showing) applyClfSet(`list:${id}`);
+    clfListsChanged();
+    if (state.view === 'classifiers') renderClf();
+  });
 }
 
 // The picker's My Classifiers (renderDeckPicker, pane 'mine'): your lists, a row each with Rename and
@@ -557,7 +563,7 @@ export function renderClfListsPane() {
     b.querySelector('.deck-row-name').textContent = l.name;
     b.firstElementChild.append(listCount(clfListClfs(l).length));
     b.addEventListener('click', () => pickClfSet(`list:${l.id}`));
-    return adding ? b : listRowTools(b, l.name, () => renameClfList(l.id), () => deleteClfList(l.id), { l, of: 'clfs' });
+    return adding ? b : listRowTools(b, l.name, () => renameClfList(l.id), (o) => deleteClfList(l.id, o), { l, of: 'clfs' });
   }, q);
   if (!lists.length) {
     const empty = document.createElement('div');

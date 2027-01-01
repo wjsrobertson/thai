@@ -10,7 +10,7 @@ import { setView } from './nav.js';
 import { sortIntoList, sortStoriesIntoList } from './one-by-one.js';
 import { itemKeyOf } from './review.js';
 import { catScopeId, groupScopeId, renderDeckButton, resolveScope, selectDeck, storiesScopeId } from './scopes.js';
-import { canArrange, chooseFolder, folderedRows, foldersOf, inFolderNamed, newListButtons } from './list-folders.js';
+import { canArrange, chooseFolder, folderedRows, foldersOf, inFolderNamed, listSwipes, newListButtons, rowSwipes } from './list-folders.js';
 import { wordHitsSection, wordSearch } from './search.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore } from './store.js';
@@ -230,7 +230,7 @@ function renderListsPane(kind) {
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
     row.firstElementChild.append(listCount(scope.cards.length));
-    return listRowTools(row, l.name, () => renameList(l.id), () => deleteList(l.id), { l, of: listKind(l) });
+    return listRowTools(row, l.name, () => renameList(l.id), (o) => deleteList(l.id, o), { l, of: listKind(l) });
   };
   const under = (title, of) => {
     const own = lists.filter((l) => listKind(l) === of);
@@ -312,8 +312,9 @@ export function listRowTools(row, name, rename, del, { l, of }) {
   wrap.append(row, rowMenu(name, 'list', [
     [PAGE_ICONS.group, 'Move to folder', folder ? `Now in '${folder.name}'` : 'Not in a folder', () => chooseFolder(l, of)],
     [ICON_RENAME, 'Rename', '', rename],
-    [ICON_DELETE, 'Delete list', `Its ${KIND_NOUN[of]} stay in the app`, del, true],
+    [ICON_DELETE, 'Delete list', `Its ${KIND_NOUN[of]} stay in the app`, () => del(), true],
   ]));
+  rowSwipes.set(wrap, () => listSwipes(l, of, del));
   return wrap;
 }
 
@@ -329,7 +330,7 @@ function renderStoryListsPane() {
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
     row.firstElementChild.append(listCount(savedStories(l).length));
-    return listRowTools(row, l.name, () => renameStoryList(l.id), () => deleteStoryList(l.id), { l, of: 'stories' });
+    return listRowTools(row, l.name, () => renameStoryList(l.id), (o) => deleteStoryList(l.id, o), { l, of: 'stories' });
   }, q);
   if (!lists.length) {
     const empty = document.createElement('div');

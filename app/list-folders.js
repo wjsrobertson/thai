@@ -36,10 +36,10 @@ async function renameFolder(f) {
   saveStore(store);
 }
 
-// The folder only: its lists are kept, in none.
-async function deleteFolder(f) {
+// The folder only: its lists are kept, in none. `ask` false: a swipe's, which its Undo stands in for.
+async function deleteFolder(f, { ask = true } = {}) {
   const n = listsIn(loadStore(), f.of).filter((l) => l.folder === f.id).length;
-  const ok = await confirmDialog({
+  const ok = !ask || await confirmDialog({
     title: `Delete the folder '${f.name}'?`,
     message: n ? `Its ${plural(n, 'list')} ${n === 1 ? 'is' : 'are'} kept, out of the folder.` : 'It has no lists in it.',
     confirmLabel: 'Delete', danger: true,
@@ -47,15 +47,26 @@ async function deleteFolder(f) {
   if (!ok) return;
   const store = loadStore();
   const now = Date.now();
-  for (const l of listsIn(store, f.of)) if (l.folder === f.id) { delete l.folder; l.foldered = now; }
-  store.folders = (store.folders || []).filter((x) => x.id !== f.id);
+  const at = store.folders.findIndex((x) => x.id === f.id);
+  if (at < 0) return;
+  const [folder] = store.folders.splice(at, 1);
+  const had = listsIn(store, f.of).filter((l) => l.folder === f.id).map((l) => l.id);
+  for (const l of listsIn(store, f.of)) if (had.includes(l.id)) { delete l.folder; l.foldered = now; }
   (store.foldersGone ||= {})[f.id] = now;
   saveStore(store);
-  toast(`Deleted the folder '${f.name}'`);
+  toast(`Deleted the folder '${f.name}'${n ? `, not its ${n === 1 ? 'list' : 'lists'}` : ''}`, { action: { label: 'Undo', fn: () => {
+    const back = loadStore();
+    if ((back.folders || []).some((x) => x.id === f.id)) return;
+    (back.folders ||= []).splice(at, 0, folder);
+    delete back.foldersGone?.[f.id];
+    for (const l of listsIn(back, f.of)) if (had.includes(l.id) && !l.folder) { l.folder = f.id; l.foldered = Date.now(); } // not one put elsewhere since
+    saveStore(back);
+    redraw();
+  } } });
 }
 
-// Into a folder, or out of any (null). Not a change to the list itself (`changed`), so it keeps its place among the others.
-export function putInFolder(listId, of, folderId) {
+// Into a folder, or out of any (null), with Undo. Not a change to the list itself (`changed`), so it keeps its place among the others.
+export function putInFolder(listId, of, folderId, { undo = false } = {}) {
   const store = loadStore();
   const list = listsIn(store, of).find((l) => l.id === listId);
   const folder = (store.folders || []).find((f) => f.id === folderId) || null;
@@ -65,9 +76,30 @@ export function putInFolder(listId, of, folderId) {
   else delete list.folder;
   list.foldered = Date.now();
   saveStore(store);
-  if (folder) setShut(folder.id, false); // seen to have gone in
-  toast(folder ? `✓ '${list.name}' is in '${folder.name}'` : `✓ '${list.name}' is out of '${was.name}'`, { tone: 'good' });
+  if (folder && !undo) {
+    setShut(folder.id, false); // seen to have gone in
+    setPreferences({ lastFolder: { ...getPreferences().lastFolder, [of]: folder.id } });
+  }
+  if (!undo) {
+    toast(folder ? `✓ '${list.name}' is in '${folder.name}'` : `✓ '${list.name}' is out of '${was.name}'`,
+      { tone: 'good', action: { label: 'Undo', fn: () => putInFolder(listId, of, was?.id || null, { undo: true }) } });
+  }
   redraw();
+}
+
+// What a row's swipe brings out (row-swipe.js; 2027-01-01, the user: "right swipe move folder, left swipe delete. both with undo
+// toast"), by its row: a list's right, the folder one was last put in by name and Other folder, as a word's Move has, or To folder…
+// alone; left, Delete, which doesn't ask, as it can be undone. A folder has Delete only: folders don't go in folders.
+export const rowSwipes = new WeakMap();
+const gone = (run) => ({ label: 'Delete', tone: 'remove', leaves: true, run: async () => { await run({ ask: false }); redraw(); } });
+export function listSwipes(l, of, del) {
+  const last = foldersOf(of).find((f) => f.id === getPreferences().lastFolder?.[of] && f.id !== l.folder);
+  const choose = () => chooseFolder(l, of);
+  return {
+    left: [gone(del)],
+    right: last ? [{ label: last.name, tone: 'go', say: `Move to the folder '${last.name}'`, leaves: true, run: () => putInFolder(l.id, of, last.id) }, { label: 'Other folder', tone: 'other', say: 'Move to another folder', run: choose }]
+      : [{ label: 'To folder…', tone: 'go', say: 'Move to a folder', run: choose }],
+  };
 }
 
 // Which are closed is this device's, as Vocabulary's open categories are.
@@ -106,6 +138,7 @@ export function folderedRows(lists, of, rowOf, q = '') {
       [ICON_DELETE, 'Delete folder', 'Its lists are kept', () => deleteFolder(f), true],
     ]));
     box.append(top);
+    if (arrange) rowSwipes.set(top, () => ({ left: [gone((o) => deleteFolder(f, o))], right: null }));
     if (open) {
       const rows = popEl('div', 'list-folder-rows');
       if (own.length) rows.append(...own.map(rowOf));

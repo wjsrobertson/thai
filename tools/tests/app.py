@@ -808,6 +808,76 @@ def list_folders(open_app):
 
 
 @test
+def list_swipes(open_app):
+    """The picker's lists and folders swiped: right, to a folder; left, Delete; each undone by its toast. Every kind's Delete undone."""
+    with open_app(size='390x763') as a:
+        a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
+        installed, drag, gone = swiping(a)
+        installed(True)
+        ids = a.ev("['Food', 'Travel', 'Work'].map((n) => createList(n).id)")
+        a.ev("(() => { const s = loadStore(); s.folders = [{ id: 'fa', name: 'Trip', of: 'words', changed: 1 }, { id: 'fb', name: 'Home', of: 'words', changed: 2 }]; saveStore(s); goTo('words'); selectDeck(listScopeId(getLists()[0].id)); openDeckPicker({}); pickPickerTab('mine'); })()")
+        row = lambda i: f'.list-row-wrap[data-list="{ids[i]}"]'
+        y = lambda sel: a.js(f"(() => {{ const e = document.querySelector({sel!r}); e.scrollIntoView({{ block: 'nearest' }}); const r = e.getBoundingClientRect(); return r.top + r.height / 2; }})()")
+        def swipe(sel, dx, half=None):
+            got = drag(70 if dx > 0 else 320, y(sel), dx, 3, half)
+            time.sleep(.3)
+            return got
+        lists = lambda: a.ev("JSON.stringify([loadStore().lists, loadStore().folders, loadStore().listsGone || {}, loadStore().foldersGone || {}].map((x) => Array.isArray(x) ? x.map(({ foldered, ...l }) => l) : x))")
+        labels = "[...document.querySelectorAll('.swipe-label')].map((e) => e.textContent)"
+        inside = lambda i: a.ev(f"loadStore().lists.find((l) => l.id === {ids[i]!r})?.folder ?? null")
+        undo = lambda: (a.ok('Undo offered', a.text('#toast .toast-action') == 'Undo'), a.tap('#toast .toast-action'), time.sleep(.1))
+        was = lists()
+        got = swipe(row(0), 90, labels)
+        a.ok('a list, right: To folder…, left open, the picker where it was', got == ['To folder…'] and a.shown('.swipe-act') and a.js("document.querySelector('#deck-picker .modal-panel').style.transform") == '', got)
+        a.ok('it fits its block', a.js("(() => { const b = document.querySelector('.swipe-act').getBoundingClientRect(), l = document.querySelector('.swipe-label').getBoundingClientRect(); return l.top >= b.top && l.bottom <= b.bottom && document.getElementById('deck-picker-tree').scrollLeft === 0; })()"))
+        a.tap('.swipe-act')
+        time.sleep(.3)
+        a.ok('tapped: the folders', a.shown('#move-modal') and a.js("document.querySelector('#move-lists .move-name').textContent") == 'Trip')
+        a.tap('#move-lists .move-row')
+        a.ok('in it', inside(0) == 'fa')
+        undo()
+        a.ok('a move undone', inside(0) is None and lists() == was)
+        got = swipe(row(1), 90, labels)
+        a.ok('the next: that folder by name, and Other folder', got == ['Trip', 'Other folder'], got)
+        a.tap('#deck-picker-search')
+        time.sleep(.3)
+        a.ok('a tap elsewhere closes it', not a.shown('.swipe-act') and a.ev('state.pickerOpen'))
+        swipe(row(1), 290)
+        a.ok('a long swipe right: straight in', inside(1) == 'fa' and a.ev('state.pickerOpen'), inside(1))
+        undo()
+        a.ok('undone', inside(1) is None)
+        swipe(row(0), -290)
+        a.ok('a long swipe left: deleted without asking, and the page off it', a.ev('loadStore().lists.length') == 2 and not a.shown('#confirm-modal') and not a.shown(row(0)) and a.ev('state.currentDeckId') != f'list:{ids[0]}')
+        undo()
+        a.ok('a delete undone: back as it was, and shown again', lists() == was and a.shown(row(0)) and a.ev('state.currentDeckId') == f'list:{ids[0]}', [lists(), was])
+        a.ev(f"(() => {{ putInFolder({ids[0]!r}, 'words', 'fa'); putInFolder({ids[2]!r}, 'words', 'fa'); }})()")
+        was = lists()
+        top = '[data-folder="fa"] .list-folder-top'
+        swipe(top, 150)
+        a.ok('a folder, right: nothing, and the picker stays', a.ev('state.pickerOpen') and a.shown('#deck-picker') and gone() and lists() == was)
+        got = swipe(top, -90, labels)
+        a.ok('a folder, left: Delete', got == ['Delete'], got)
+        a.tap('.swipe-act')
+        time.sleep(.35)
+        a.ok('tapped: the folder gone, its lists kept', a.ev('loadStore().folders.length') == 1 and a.ev('loadStore().lists.length') == 3 and inside(0) is None)
+        undo()
+        a.ok('undone: its lists in it again', lists() == was and a.shown(f'[data-folder="fa"] {row(2)}'), [lists(), was])
+        a.js("document.querySelector('#deck-picker-tree').scrollTop = 0")
+        drag(195, a.js("document.querySelector('.new-list-row').getBoundingClientRect().top - 90"), 200)
+        a.ok('a swipe right off the rows still closes the picker', not a.ev('state.pickerOpen'))
+        for name, make, page, opts, field in (('phrases', "createList('P', { kind: 'phrases' })", 'phrases', '{}', 'lists'), ('stories', "createStoryList('S')", 'stories', '{}', 'storyLists'), ('letters', "createAlphaList('L')", 'alphabet', '{ letters: true }', 'alphaLists'), ('clfs', "createClfList('C')", 'classifiers', '{ clf: true }', 'clfLists')):
+            a.ev(f"(() => {{ {make}; goTo({page!r}); openDeckPicker({opts}); pickPickerTab('mine'); }})()")
+            was = a.ev(f"JSON.stringify(loadStore().{field})")
+            swipe('#deck-picker-tree .list-row-wrap', -290)
+            less = a.ev(f"JSON.stringify(loadStore().{field})")
+            undo()
+            a.ok(f'{name}: deleted, and undone', less != was and a.ev(f"JSON.stringify(loadStore().{field})") == was and a.shown('#deck-picker-tree .list-row-wrap'), [less, was])
+            a.ev('closeDeckPicker()')
+        a.clean('Lists swiped')
+        return a
+
+
+@test
 def tab_bar(open_app):
     """A phone's tab bar stays at the foot as the page scrolls, with nothing round it that iOS could move it by."""
     with open_app(size='390x664') as a:

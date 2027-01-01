@@ -8,7 +8,7 @@ import { fitCardText, toneOfTranslit } from './cards.js';
 import { cardKey, cardSay } from './data.js';
 import { showLetterPop, showMarkPop, showVowelPop } from './letter-dialogs.js';
 import { folderedRows, inFolderNamed, newListButtons } from './list-folders.js';
-import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList } from './lists.js';
+import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList, undoableDelete } from './lists.js';
 import { sectionEngines } from './nav.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
 import { closeDeckPicker, ICON_MOVE, ICON_REMOVE, listRowTools, openDeckPicker } from './picker.js';
@@ -278,17 +278,18 @@ async function renameAlphaList(id) {
   changeAlphaList(id, (l) => { l.name = name; });
   renderDeckButton();
 }
-async function deleteAlphaList(id) {
+async function deleteAlphaList(id, { ask = true } = {}) {
   const list = alphaListById(id);
   if (!list) return;
   const n = list.letters.length;
-  const ok = await confirmDialog({
+  const ok = !ask || await confirmDialog({
     title: `Delete '${list.name}'?`,
     message: n ? `Its ${plural(n, 'letter')} stay in the Alphabet, and your progress on them is kept.` : 'It has no letters.',
     confirmLabel: 'Delete',
     danger: true,
   });
   if (!ok) return;
+  const deleted = undoableDelete('alphaLists', id, 'alphaTargetId');
   const showing = alphaListNow()?.id === id;
   const store = loadStore();
   store.alphaLists = (store.alphaLists || []).filter((l) => l.id !== id);
@@ -297,7 +298,10 @@ async function deleteAlphaList(id) {
   if (getPreferences().alphaTargetId === id) setAlphaTarget(recentFirst(store.alphaLists)[0]?.id || null);
   if (showing) setAlphaSet(alphaBaseSet());
   alphaListsChanged();
-  toast(`Deleted '${list.name}'`);
+  deleted(() => {
+    if (showing) setAlphaSet(`list:${id}`);
+    alphaListsChanged();
+  });
 }
 
 const alphaBaseSet = () => (ALPHA_SETS[getPreferences().alphaBase] ? getPreferences().alphaBase : 'consonants'); // the set last on
@@ -410,7 +414,7 @@ export function renderAlphaListsPane() {
     main.append(popEl('span', 'deck-row-name', l.name), listCount(alphaListCards(l).length));
     b.append(main);
     b.addEventListener('click', () => pickAlphaSet(`list:${l.id}`));
-    return adding ? b : listRowTools(b, l.name, () => renameAlphaList(l.id), () => deleteAlphaList(l.id), { l, of: 'letters' });
+    return adding ? b : listRowTools(b, l.name, () => renameAlphaList(l.id), (o) => deleteAlphaList(l.id, o), { l, of: 'letters' });
   }, q);
   if (!lists.length) {
     rows.push(popEl('div', 'modal-empty', q ? `No list matches "${state.pickerFilter.trim()}".` : adding ? 'No other lists yet.'

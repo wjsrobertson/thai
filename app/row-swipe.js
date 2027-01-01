@@ -1,6 +1,7 @@
 // A list row swiped sideways, for what its bookmark, Move items and Remove items do.
 import { ALPHA_LISTS, alphaListNow, alphaTarget, toggleAlphaSaved } from './alphabet.js';
 import { CLF_LISTS, clfByThai, clfSet, clfTarget, toggleClfSaved } from './classifiers.js';
+import { rowSwipes } from './list-folders.js';
 import { addingFrom, DEFAULT_LIST, keyKind, lastMovedTo, LIST_KINDS, openListChooser, putInList, targetList, toggleInTarget } from './lists.js';
 import { isInstalled } from './offline.js';
 import { SORT_CHOICES } from './one-by-one.js';
@@ -21,6 +22,7 @@ import { renderVocab, takeOffVocab } from './vocab.js';
 //   - A topic, a set of letters, the Dictionary: right, Add to your list; or left, Remove, when it's in it.
 //   - Vocabulary's Phrases, Compound words and Stories from your words, which are suggestions: right, the list an Add goes to
 //     by name, and Other list (the user, 2026-12-29: as a word list's Move); left, Don't suggest ("No" till then: "very ambiguous"). Select into list's two answers (sortOne). Its page's topics and lists: left, Remove.
+//   - The picker's rows of your lists and folders: listSwipes (list-folders.js, 2027-01-01).
 // A short swipe leaves the blocks open to tap; a long one (past half the row) does the main one on letting go, which
 // fills the space from then on, so it's seen first. A tap elsewhere, a scroll or a swipe back closes it. A shortcut
 // only: the bookmark and the list's buttons do all of it (style guide §2), so the blocks aren't tab stops.
@@ -36,6 +38,7 @@ let open = null; // the row moved: { row, mover, clip, box, blocks, side, d }
 // yours), the list a bookmark saves to, and that bookmark's toggle.
 // A suggestion of Vocabulary's has `of` instead of a list (SORT_CHOICES' kind); a row of its page, `source`.
 function rowItem(row) {
+  if (rowSwipes.has(row)) return { acts: rowSwipes.get(row)() }; // one of your lists, or a folder, in the picker
   if (row.classList.contains('vocab-row')) return { source: row.dataset.id };
   if (row.classList.contains('vs-entry')) {
     const d = storyById(row.dataset.id);
@@ -68,6 +71,7 @@ function rowItem(row) {
 
 // The blocks a swipe to each side brings out, the main one first: { left, right }, null for none.
 function rowActions(item) {
+  if (item.acts) return item.acts;
   if (item.source) return { left: [{ label: 'Remove', icon: ICON_REMOVE, tone: 'remove', leaves: true, run: () => takeOffVocab(item.source) }], right: null };
   if (item.of) {
     const has = item.target?.[item.kind.key].includes(item.key);
@@ -167,7 +171,7 @@ function moveTo(o, d) {
 
 function start(row, side, acts) {
   const mover = row.querySelector('.vs-body, .reading-head') || row;
-  const clip = row.closest('table, .vocab-cat') || row;
+  const clip = row.closest('table, .vocab-cat, #deck-picker-tree') || row;
   const box = document.createElement('div');
   box.className = `swipe-acts ${side}`;
   const o = { row, mover, clip, box, side, acts, d: 0, openW: acts.length > 1 ? BLOCK_W * acts.length : ONE_W };
@@ -233,6 +237,8 @@ function bindRows(container, selector) {
     g = { row, x: t.clientX, y: t.clientY, o: open?.row === row ? open : null, from: open?.row === row ? open.d : 0, moved: false };
   }, { passive: true });
   container.addEventListener('touchmove', (e) => {
+    if (container.classList.contains('list-dragging')) g = null; // held first: it's being dragged (bindListDrag)
+    if (g?.kept) e.stopPropagation(); // in the picker, which a swipe right closes: not one that started as a row's
     if (!g || g.off || (g.moved && g.o !== open)) return; // closed under the finger, by a scroll
     const t = e.touches[0];
     const dx = t.clientX - g.x;
@@ -244,12 +250,15 @@ function bindRows(container, selector) {
       else if (!g.o) {
         const item = rowItem(g.row);
         const acts = item && rowActions(item)[side];
+        g.kept = !!item?.acts;
         if (!acts) g.off = true;
         else {
           close(); // another row's
           open = g.o = start(g.row, side, acts);
         }
       }
+      else g.kept = rowSwipes.has(g.row); // open already
+      if (g.kept) e.stopPropagation();
       if (g.off) return;
       g.moved = true;
       g.x = t.clientX; // from here, so it doesn't jump the 10 px
@@ -291,6 +300,8 @@ export function bindRowSwipes() {
   bindRows(els.vocabPhraseRows, 'tr[data-key]');
   bindRows(els.vocabStoryRows, '.vs-entry');
   bindRows(els.vocabSources, '.vocab-cat .vocab-row'); // not Most used, which stays
+  bindRows(els.deckPickerTree, '.list-row-wrap[data-list], .list-folder-top');
+  els.deckPickerTree.addEventListener('scroll', () => close(), { passive: true });
   // A tap anywhere but its blocks only closes it, as in Mail; the message's own button still works.
   document.addEventListener('click', (e) => {
     if (!open || open.box.contains(e.target) || e.target.closest?.('.toast')) return;

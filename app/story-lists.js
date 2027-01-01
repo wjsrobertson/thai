@@ -1,5 +1,5 @@
 // Your lists of stories.
-import { askListName, listGone, listNames, newListId, openMoveWords, recentFirst, stampList, vocabListsChanged } from './lists.js';
+import { askListName, listGone, listNames, newListId, openMoveWords, recentFirst, stampList, undoableDelete, vocabListsChanged } from './lists.js';
 import { currentScope, renderDeckButton, scopeCache, selectDeck, storiesScopeId } from './scopes.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore, saveStore, setPreferences } from './store.js';
@@ -125,17 +125,19 @@ export async function renameStoryList(id) {
   if (state.view === 'reading') renderReadingList(); // its name on Read's actions and empty line
 }
 
-export async function deleteStoryList(id) {
+export async function deleteStoryList(id, { ask = true } = {}) {
   const list = storyListById(id);
   if (!list) return;
   const n = savedStories(list).length;
-  const ok = await confirmDialog({
+  const ok = !ask || await confirmDialog({
     title: `Delete '${list.name}'?`,
     message: n ? `Its ${n} ${n === 1 ? 'story stays' : 'stories stay'} on Read, under their topics, and your progress on the words is kept.` : 'It has no stories.',
     confirmLabel: 'Delete',
     danger: true,
   });
   if (!ok) return;
+  const deleted = undoableDelete('storyLists', id, 'storyTargetId');
+  const showing = state.currentDeckId === storiesScopeId(id);
   const store = loadStore();
   store.storyLists = (store.storyLists || []).filter((l) => l.id !== id);
   listGone(store, id);
@@ -144,11 +146,15 @@ export async function deleteStoryList(id) {
   if (getPreferences().storyTargetId === id) setStoryTarget(next?.id || null);
   for (const k of [...scopeCache.keys()]) if (k.startsWith('stories:')) scopeCache.delete(k);
   // Showing it: the next story list, or the first topic, as a word list's Delete does.
-  if (state.currentDeckId === storiesScopeId(id)) {
+  if (showing) {
     if (storyRunOn()) stopReadStories();
     selectDeck(next ? storiesScopeId(next.id) : state.kindScopes.words || state.decks.find((d) => !d.passage && !d.phrases).id);
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('.story-save').forEach((b) => b.paint?.());
-  toast(`Deleted '${list.name}'`);
+  deleted(() => {
+    for (const k of [...scopeCache.keys()]) if (k.startsWith('stories:')) scopeCache.delete(k);
+    if (showing) selectDeck(storiesScopeId(id));
+    document.querySelectorAll('.story-save').forEach((b) => b.paint?.());
+  });
 }
