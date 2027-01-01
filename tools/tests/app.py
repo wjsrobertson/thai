@@ -705,6 +705,23 @@ def story_new_words(open_app):
 
 
 @test
+def tab_bar(open_app):
+    """A phone's tab bar stays at the foot as the page scrolls, with nothing round it that iOS could move it by."""
+    with open_app(size='390x664') as a:
+        a.ev(USED)
+        for view in ('home', 'words', 'stories', 'vocab', 'dictionary'):
+            a.ev(f"goTo({view!r})")
+            time.sleep(.2)
+            at = a.js("[0, 40, 400, 99999].map((y) => { scrollTo(0, y); return Math.round(document.querySelector('.tabs').getBoundingClientRect().bottom - innerHeight); })")
+            a.ok(f'{view}: at the foot however far down', at == [0, 0, 0, 0], at)
+        round_it = a.js("""(() => { const bad = []; for (let e = document.querySelector('.tabs').parentElement; e; e = e.parentElement) { const c = getComputedStyle(e);
+            if (['sticky', 'fixed'].includes(c.position) || [c.transform, c.filter, c.backdropFilter, c.perspective].some((x) => x && x !== 'none')) bad.push(e.className || e.tagName); } return bad; })()""")
+        a.ok('in nothing sticky, moved or filtered (WebKit bug 198788)', round_it == [], round_it)
+        a.clean('The tab bar')
+        return a
+
+
+@test
 def vocabulary_page(open_app):
     """Vocabulary's page: the list you're on first, then the four tiles with their counts, then the rest."""
     with open_app(size='390x664') as a:

@@ -28,9 +28,13 @@ button { touch-action: manipulation; } /* no double-tap zoom, no tap delay */
 .topbar {
   padding: 0;
   border: 0;
+  /* Not sticky, as a wider screen's is (2027-01-01, the user's report: on Home "the bottom menu was scrolling as if it was part of
+     the page"): iOS can lose a fixed bar that's inside a sticky one (WebKit bug 198788). Empty, it has nothing to hold. */
+  position: static;
   /* No backdrop-filter: it would pin the fixed tab bar inside it to the top bar, not the screen. */
   backdrop-filter: none;
 }
+:root[data-theme="eink"] .topbar { border: 0; } /* its line, with no bar to be under (2027-01-01) */
 .topbar h1, .topbar .controls { display: none; }
 /* With no top bar, the page itself keeps clear of the status bar, should it reach under it. */
 body { padding-top: env(safe-area-inset-top, 0px); }

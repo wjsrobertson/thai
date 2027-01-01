@@ -15167,3 +15167,13 @@ list' button is a little out of place. Any ideas", then of the layout below "sou
 - **＋ Add list heads "Topics and lists"**, what it adds to; it was beside the count.
 - **What the page is for** is one line under the count, always there: "Mark which words you know, one list at a time." (the user's wording; the three lines there were went once you knew 50 words, for an hour).
 - Checked by the `vocabulary-page` test, and by eye at 390 in dark, light and e-ink, at the largest text size, and at 1280.
+
+## The tab bar scrolling with the page (2027-01-01)
+
+The user, on the iPhone: "I was on home page, scrolled down and the bottom menu was scrolling as if it was part of the page… I do not have steps to reproduce". Not reproduced: in Chromium it stays at the foot on every page tried.
+
+- **Likeliest cause:** the bar (`.tabs`, fixed) is inside `.topbar`, which was still sticky on a phone though empty there. WebKit has a bug for just that, fixed inside sticky while scrolling
+  ([198788](https://bugs.webkit.org/show_bug.cgi?id=198788)). On a phone `.topbar` is now `position: static`; it keeps its z-index, as a flex item, so nothing is drawn differently,
+  but for E-ink's 2 px line under the bar, which showed across the top of a phone's screen with no bar over it: gone there.
+- **If it comes back:** iOS 26 also has one where fixed things are left out of place once a keyboard has closed ([Apple's forum](https://developer.apple.com/forums/thread/800125)). Ask whether something had been typed just before.
+- The `tab-bar` test: at the foot however far down on five pages, and inside nothing sticky, transformed or filtered.
