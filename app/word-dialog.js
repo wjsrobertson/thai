@@ -527,17 +527,15 @@ function clfSection(card) {
 // The word dialog still on this card (an async addition's check).
 const wordModalShows = (card) => !els.wordModal.hidden && els.wordModalBody.querySelector('.pop-word')?.textContent === card.thai && !els.wordModalBody.querySelector('.pop-clf');
 
-// On a phone the word (and letter) dialog sits between the pinned top row and the tab bar (mobile.css),
-// leaving both in sight and in reach (the user's call, 2026-10-14): it starts where the row ends.
-// One by one, Check new words and the picker too (the picker since 2026-12-24, the user's call: it covered both).
-// Not Word families' (2026-12-31, the user's call): its ‹ sat right over the web's own, and the map wants the room.
-// The Dictionary's is its Thai | English (.dict-pin): its search is covered, as it was only in the way (the user's report, the same day).
+// On a phone One by one, Check new words and the picker sit between the pinned top row and the tab bar (mobile.css), leaving
+// both in sight and in reach: they start where the row ends (the picker since 2026-12-24, the user's call: it covered both).
+// The word dialog did from 2026-10-14; since 2027-01-01 it covers the top row, wherever it's opened (the user's call).
+// The Dictionary's row is its Thai | English (.dict-pin), not its search.
 export function placeUnderRow(modal) {
-  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-pin, .time-top, .vocab-top')].filter((e) => !e.closest('#vocab-families')).map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
+  const rows = PHONE_LAYOUT.matches ? [...document.querySelectorAll('.section-bar, .dict-pin, .time-top, .vocab-top')].map((e) => e.getBoundingClientRect()).filter((r) => r.height) : [];
   modal.style.setProperty('--modal-top', `${Math.round(Math.max(0, ...rows.map((r) => r.bottom)))}px`);
 }
 export function showWordModal() {
-  placeUnderRow(els.wordModal);
   els.wordModal.hidden = false;
   setModalOpen(true);
 }

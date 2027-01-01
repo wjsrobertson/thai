@@ -15091,3 +15091,13 @@ add the line, and take it out of dev features".
   What was shown is `prefs.homeFamily` (this device's); what was opened is `tryDone['family:<card key>']`, which backups and Link devices already carry and merge by the later time. No store change.
 - Home now fetches compounds.json and family-links.json with frequency.json; both are in the service worker's list. Without them, no line.
 - Test: `home_family`. Seen at 390×664 (Largest), 390×844 and 1280×800. Not yet tried on the iPhone.
+
+## The word dialog covers the top menu on a phone (2027-01-01)
+
+The user, of a word opened from the Dictionary: "(or any other location) - I think it should cover the top menu. Is there any conflict here?"
+
+- **`#word-modal` starts at the top of the screen**, on every page, and still ends at the tab bar: words, phrases, letters, stories and the family web, as they're all
+  pages of it. It had started under the pinned row since 2026-10-14 (the user's call then), but for Word families' own page.
+- **No conflict found:** a tap on the row only closed the dialog and changed the page; ✕, Escape and a swipe down or right still close it, as does the tab bar.
+- **As they were:** the picker, One by one and Check new words, under the row (`placeUnderRow`; the picker by the user's call of 2026-12-24). A word opened over one covers the row, and closes back to it.
+- Its heading keeps clear of the status bar (`safe-area-inset-top`), should the page ever reach under it.

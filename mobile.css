@@ -555,10 +555,11 @@ html.settings-open .tab-more { color: var(--accent); }
 /* The word dialog: a sheet from the top of the screen, as Review's on Everything is, with no gap above
    it (the user's call, 2026-10-12; it was a card 6vh down). */
 .modal.word-modal { padding: 0; }
-/* …from under the pinned top row (its foot, --modal-top, set by placeUnderRow) to the tab bar, so
-   neither is covered (the user's call, 2026-10-14); a tap on either closes it. The picker too (the
-   user's call, 2026-12-24): it covered the whole screen. */
+/* …to the tab bar, a tap on which closes it. It covers the page's pinned top row (2027-01-01, the user's call; it started
+   under it from 2026-10-14). One by one, Check new words and the picker (2026-12-24, the user's call) do start under the
+   row: its foot is --modal-top, set by placeUnderRow. */
 :is(.modal.word-modal, #deck-picker) { top: var(--modal-top, 0px); bottom: calc(var(--tabbar-h) + var(--foot)); }
+#word-modal .word-head { padding-top: calc(12px + env(safe-area-inset-top, 0px)); } /* clear of the status bar, should the page reach under it */
 /* The page is still locked behind it by html's overflow: hidden, but body's `hidden` made body a
    scroll box, and the pinned row then stuck to it, not the screen: scrolled away, it was gone from
    above the dialog. `clip` makes no scroll box. */

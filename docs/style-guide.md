@@ -113,8 +113,8 @@ The phone page, top to bottom, at 390 × 664:
   band (one hairline under both). `scroll-padding` keeps a row scrolled to from under them
   ([MDN: position](https://developer.mozilla.org/en-US/docs/Web/CSS/position),
   [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior)).
-- **Dialogs on a phone** are pages between the pinned row and the tab bar (both still in reach), in
-  the page's colour, no border; Settings is a page too. On desktop they're centred dialogs.
+- **Dialogs on a phone** are pages in the page's colour, no border, down to the tab bar (still in reach). The word
+  dialog (words, phrases, letters, stories) covers the pinned row (2027-01-01); the picker, One by one and Check new words start under it; Settings is a page too. On desktop they're centred dialogs.
 - **Consistent navigation:** the tab bar is four sections and More, the same on every page: Words · Phrases ·
   Stories · Vocab unless Settings → Menu says otherwise (2026-12-16; index.html's MENU), More always last.
   Text shouldn't say where a section is ("in More"), as it may not be. Each section remembers its last page. ([WCAG 3.2.3](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html))

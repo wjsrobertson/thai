@@ -225,7 +225,7 @@ export function bindEvents() {
   markScrolled();
   nudgeTopEdge(); // the page the app opens on (see goTo)
   els.settingsSection.addEventListener('scroll', markSettingsScrolled, { passive: true });
-  // A tap on the tab bar or the pinned row, left uncovered by the word dialog on a phone, closes it and
+  // A tap on the tab bar, left uncovered by the word dialog on a phone (the pinned row was too till 2027-01-01), closes it and
   // then does what it does (on pointerdown, before a tapped search box takes the focus). Time's row
   // too (2026-10-25, the user's report: Quiz tapped with Explore's time in the dialog left it open).
   for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top')) {

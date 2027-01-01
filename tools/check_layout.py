@@ -170,8 +170,8 @@ def checks(ws, size):
     C('Topics: no line under the top row at rest', not js(ws, "document.documentElement.classList.contains('scrolled')"))
     tap(ws, '#wordlist-section td.col-thai', wait=1.0)
     m, bar, tabs = R(ws, '#word-modal'), R(ws, '.section-bar'), R(ws, '.tabs')
-    C('Topics: the word dialog between the top row and the tab bar, covering neither',
-      m and near(m['t'], bar['b'], 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
+    C('Topics: the word dialog from the top of the screen, over the top row, to the tab bar',
+      m and near(m['t'], 0, 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
     snap('topics-dialog')
     tap(ws, '#word-modal-close')
     tap(ws, '#deck-button', wait=0.6)
@@ -202,8 +202,8 @@ def checks(ws, size):
     js(ws, 'window.scrollTo(0, 0)'); time.sleep(0.4)
     tap(ws, '#dict-table td.col-thai', wait=1.0)
     m, bar, tabs = R(ws, '#word-modal'), R(ws, '.dict-top'), R(ws, '.tabs')
-    C('Dictionary: the word dialog between the search and the tab bar',
-      m and near(m['t'], bar['b'], 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
+    C('Dictionary: the word dialog from the top of the screen, over the top row, to the tab bar',
+      m and near(m['t'], 0, 1.5) and near(m['b'], tabs['t'], 1.5), f"dialog {m and m['t']:.0f}–{m and m['b']:.0f}, row ends {bar['b']:.0f}, tabs from {tabs['t']:.0f}")
     tap(ws, '#word-modal-close')
 
     # The bar: Words, Phrases, Stories, Vocabulary, More; Home, Alphabet, Dictionary, Time and Settings

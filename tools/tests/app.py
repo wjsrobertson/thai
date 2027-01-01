@@ -337,7 +337,7 @@ def word_family(open_app):
         a.ev(go)
         a.ev("hideWordPop(); goTo('dictionary')")
         a.ev(go)
-        a.ok("over the Dictionary, its search is covered, its Thai | English isn't", a.js("(() => { const at = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); }; return !!at('#dict-search').closest('#word-modal') && !!at('.dict-switch').closest('.dict-pin'); })()"))
+        a.ok("over the Dictionary, its Thai | English and its search are covered", a.js("(() => { const at = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); }; return !!at('#dict-search').closest('#word-modal') && !!at('.dict-switch').closest('#word-modal'); })()"))
         a.ev("hideWordPop()")
         for way, out in WAYS.items():
             a.ev(go)
