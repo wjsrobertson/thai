@@ -717,7 +717,7 @@ html.modal-open body {
 .list-tool .page-icon { width: 20px; height: 20px; }
 :root .list-tool.list-more { border-color: transparent; background: none; } /* ⋯ (rowMenu) */
 .list-more .page-icon { width: 24px; height: 24px; stroke-width: 3; }
-.row-menu-item { gap: 14px; min-height: 56px; }
+.move-row.row-menu-item { flex: none; gap: 14px; min-height: 60px; padding-block: 6px; } /* one height, a line under the name or not; over .move-row, which comes later (2027-01-01) */
 .row-menu-item .page-icon { flex: none; width: 22px; height: 22px; color: var(--muted); }
 .row-menu-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .row-menu-sub { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
@@ -4222,9 +4222,9 @@ html.dialog-kb .modal.confirm-modal {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  margin: 0 -12px; /* the rows' text under the title, their hover wider */
+  margin: 0 -20px; /* the line edge to edge, as a dialog's head has (2027-01-01) */
   border-top: 1px solid var(--border);
-  padding-top: 8px;
+  padding: 8px 8px 0; /* the rows' text under the title, their hover wider */
 }
 .move-row {
   display: flex;

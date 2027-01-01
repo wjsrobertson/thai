@@ -15216,3 +15216,11 @@ The user, with a screenshot: "it is not very apparent that Classifiers is a subs
 - **Names step down too:** category 17 semibold, group 16 semibold, topic 16 regular (it was 17, over its group's 16).
 - **The arrows stay,** as they say which rows open and which choose, but drawn: a 16px chevron in place of a 10px ▾.
 - Checked by the `topic-names` test.
+
+## The ⋯ menu tidied (2027-01-01)
+
+The user, with a screenshot of a folder's: "this looks a bit messy". Its rows' own height and gap never applied: `.move-row`, later in styles.css, won.
+
+- **Rows are all 60 tall,** with or without a line under the name, and 14 from icon to name.
+- **The line under the title runs edge to edge,** in this dialog's other uses too (Move to folder, which list). It stopped 8 short of each side, level with nothing.
+- Checked by the `list-folders` test.

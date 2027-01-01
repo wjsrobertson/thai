@@ -761,6 +761,10 @@ def list_folders(open_app):
             a.key(out) if out == 'Escape' else a.tap(out)
             a.ok(f'{out}: back to the picker, on ⋯', a.ev('state.pickerOpen') and not a.shown('#move-modal') and a.js("document.activeElement.matches('.list-more')"))
         a.tap(f'{row(1)} .list-more')
+        fit = a.js("""(() => { const box = (q) => document.querySelector(q).getBoundingClientRect(), panel = box('#move-modal .modal-panel'), lists = box('#move-lists');
+            return { heights: [...new Set([...document.querySelectorAll('#move-lists .row-menu-item')].map((e) => Math.round(e.getBoundingClientRect().height)))],
+              edge: [lists.left - panel.left, panel.right - lists.right].map(Math.round), icon: Math.round(box('#move-lists .page-icon').left - box('#move-title').left) }; })()""")
+        a.ok('its rows one height, icons under the title, the line edge to edge', len(fit['heights']) == 1 and fit['heights'][0] >= 56 and max(fit['edge']) <= 1 and abs(fit['icon']) <= 1, fit)
         a.tap('#move-lists .row-menu-item:nth-child(2)')
         a.js("document.getElementById('confirm-input').value = 'Travelling'")
         a.ev('closeConfirm(true)')
