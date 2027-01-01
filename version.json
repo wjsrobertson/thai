@@ -1,6 +1,6 @@
 {
-  "version": "1.0.924",
-  "date": "2027-01-01T07:15:56Z",
+  "version": "1.0.925",
+  "date": "2027-01-01T07:18:31Z",
   "files": {
     "": "41420018982a1072",
     "index.html": "41420018982a1072",
@@ -8,7 +8,7 @@
     "backup.js": "f3b99e3f9f2d8b96",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "c2820117ddb7d759",
+    "version.js": "a5d97ef8692282be",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
@@ -19,7 +19,7 @@
     "grammar.js": "b5d50f4b61f380c7",
     "speak.js": "be0a91508c162698",
     "styles.css": "4bbac63071e89a98",
-    "mobile.css": "dd3ecffaf28df9fc",
+    "mobile.css": "e941970c5e136b93",
     "app.webmanifest": "f9151c350f39e368",
     "app/alphabet-learn.js": "f508542c2851ce63",
     "app/alphabet-quiz.js": "24c5d9c3fc088424",

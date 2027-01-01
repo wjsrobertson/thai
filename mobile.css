@@ -378,6 +378,8 @@ html.type-kb #card .type-hint { bottom: 8px; max-width: calc(100% - 136px); }
 /* A list's or a topic's row of buttons (Select into, Add all, Read all…): 16px, 15px in Stories' bar on a
    desktop; as the others here. */
 :is(.list-actions, .reading-bar-right .list-actions) .ghost { font-size: calc(16px * var(--fs, 1)); }
+/* The picker's ＋ New list and ＋ New folder too (2027-01-01, the user: "small compared to buttons like 'Read all'"). */
+.new-list-row > button { font-size: calc(16px * var(--fs, 1)); }
 /* Their icons with the text, one size (2026-12-04, the user: "the bookmark is different sizes in select
    into and add all to list buttons"): Select into's and Stories' were 18px fixed, Add all's and Read
    all's em-sized on Words, so they parted at Largest. 18px at 16px, as before at Normal. */

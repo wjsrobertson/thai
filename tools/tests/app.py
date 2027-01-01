@@ -801,6 +801,11 @@ def list_folders(open_app):
             a.ev(f"(() => {{ {make}; goTo({page!r}); }})()")
             a.ev({'letters': "openDeckPicker({ letters: true })", 'clfs': "openDeckPicker({ clf: true })"}.get(name, 'openDeckPicker({})'))
             a.ev("pickPickerTab('mine')")
+            a.js("document.documentElement.style.setProperty('--fs', '1.3')")
+            new = a.js("""[...document.querySelectorAll('.new-list-row > button')].map((b) => { const r = document.createRange(); r.selectNodeContents(b);
+                return [parseFloat(getComputedStyle(b).fontSize), parseFloat(getComputedStyle(document.getElementById('list-read-all')).fontSize), r.getClientRects().length, b.scrollWidth - b.clientWidth, Math.round(b.getBoundingClientRect().height)]; })""")
+            a.js("document.documentElement.style.removeProperty('--fs')")
+            a.ok(f"{name}: ＋ New list and ＋ New folder in Read all's size with Text size, on one line", len(new) == 2 and all(n[0] == n[1] > 16 and n[2] == 1 and n[3] <= 0 for n in new), new)
             folder('Box')
             a.tap('.list-row-wrap .list-more')
             a.tap('#move-lists .row-menu-item')

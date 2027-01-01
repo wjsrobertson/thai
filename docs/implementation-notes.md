@@ -15224,3 +15224,7 @@ The user, with a screenshot of a folder's: "this looks a bit messy". Its rows' o
 - **Rows are all 60 tall,** with or without a line under the name, and 14 from icon to name.
 - **The line under the title runs edge to edge,** in this dialog's other uses too (Move to folder, which list). It stopped 8 short of each side, level with nothing.
 - Checked by the `list-folders` test.
+
+## ＋ New list and ＋ New folder with Text size (2027-01-01)
+
+The user: their text "seems small compared to buttons like 'Read all' and 'Remove items' in an actual list page". They were 16px fixed; on a phone they're now 16px with Text size, as those are (20.8 at Largest, still on one line). Checked by the `list-folders` test.
