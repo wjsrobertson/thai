@@ -42,6 +42,7 @@ export function listOpened(id) {
 }
 // How many are in it, after its name on a picker's row: "Weather · 2" (2026-12-25, the user's request; the "11 words" line
 // under it went on 2026-11-27). Its own element, so a long name is cut short and the count isn't.
+export const listTime = (l) => listUsed(l, getPreferences().listOpened || {}); // a folder's place goes by its lists' (list-folders.js)
 export const listCount = (n) => Object.assign(document.createElement('span'), { className: 'list-row-count', textContent: ` · ${fmtCount(n)}` });
 export const newListId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -340,7 +341,7 @@ export function openMoveWords(keys, what, fromId, kind = WORD_LISTS) {
 // ("Add phrases to"), your lists of `kind` with `current` ticked, ＋ New list; a tap closes it and
 // calls `pick(id)`. Without "Add new … there too": choosing is the point. `newName`, if given, asks a
 // new list's name in its place (the confirm dialog's Change, whose own dialog askListName reuses).
-export function openListChooser({ title, kind, current, pick, newName = null, exclude = null }) {
+export function openListChooser({ title, kind, current, pick, newName = null, exclude = null, newLabel = '＋ New list' }) {
   state.moving = { lastFocus: document.activeElement };
   els.moveTitle.textContent = title;
   els.moveDefault.checked = false;
@@ -367,7 +368,7 @@ export function openListChooser({ title, kind, current, pick, newName = null, ex
   const add = document.createElement('button');
   add.type = 'button';
   add.className = 'move-row move-new';
-  add.textContent = '＋ New list';
+  add.textContent = newLabel;
   add.addEventListener('click', async () => {
     closeMoveWords();
     const name = await (newName || (() => askListName('New list', '', 'Make list')))();

@@ -10,6 +10,7 @@ import { setView } from './nav.js';
 import { sortIntoList, sortStoriesIntoList } from './one-by-one.js';
 import { itemKeyOf } from './review.js';
 import { catScopeId, groupScopeId, renderDeckButton, resolveScope, selectDeck, storiesScopeId } from './scopes.js';
+import { canArrange, folderedRows, folderTool, foldersOf, inFolderNamed, newListButtons } from './list-folders.js';
 import { wordHitsSection, wordSearch } from './search.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore } from './store.js';
@@ -221,7 +222,7 @@ const pickerKind = () => (state.pickerOf === 'phrases' ? 'phrases' : 'words');
 function renderListsPane(kind) {
   const q = state.pickerFilter.trim();
   const lists = recentFirst(kind === 'all' ? getLists() : listsOfKind(kind)).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo)
-    && (!q || l.name.toLowerCase().includes(q.toLowerCase()) || resolveScope(listScopeId(l.id)).cards.some((c) => wordMatches(c, q))));
+    && (!q || l.name.toLowerCase().includes(q.toLowerCase()) || inFolderNamed(l, listKind(l), q) || resolveScope(listScopeId(l.id)).cards.some((c) => wordMatches(c, q))));
   const listRow = (l) => {
     const id = listScopeId(l.id);
     const scope = resolveScope(id);
@@ -229,13 +230,13 @@ function renderListsPane(kind) {
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
     row.firstElementChild.append(listCount(scope.cards.length));
-    return listRowTools(row, l.name, () => renameList(l.id), () => deleteList(l.id));
+    return listRowTools(row, l.name, () => renameList(l.id), () => deleteList(l.id), { l, of: listKind(l) });
   };
   const under = (title, of) => {
     const own = lists.filter((l) => listKind(l) === of);
-    return own.length ? [pEl('h3', 'ty-pick-head', title), ...own.map(listRow)] : [];
+    return own.length ? [pEl('h3', 'ty-pick-head', title), ...folderedRows(own, of, listRow, q)] : [];
   };
-  const rows = kind === 'all' ? [...under('Words', 'words'), ...under('Phrases', 'phrases')] : lists.map(listRow);
+  const rows = kind === 'all' ? [...under('Words', 'words'), ...under('Phrases', 'phrases')] : folderedRows(lists, kind, listRow, q);
   if (!lists.length) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
@@ -245,19 +246,14 @@ function renderListsPane(kind) {
     rows.push(empty);
   }
   if (state.pickerFor === 'study') {
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.className = 'ghost new-list';
-    add.textContent = '＋ New list';
-    add.addEventListener('click', async () => {
+    rows.unshift(newListButtons(kind, async () => {
       const name = await askListName('New list', '', 'Make list');
       if (!name) return;
       const list = createList(name, { kind });
       pickScope(listScopeId(list.id));
       // On its List page, to add words to it, from Cards, Read or Home too (the user's call, 2026-10-22).
       if (state.view !== 'wordlist') setView('wordlist');
-    });
-    rows.unshift(add);
+    }));
   }
   els.deckPickerTree.replaceChildren(...rows);
 }
@@ -269,28 +265,31 @@ function renderListsPane(kind) {
 // row and they share a .list-row-wrap). Only when choosing what to study: Add words' and Vocabulary's
 // pickers are for picking. The picker stays open, drawn again after (askListName and confirmDialog
 // sit over it, as ＋ New list's does).
-const ICON_RENAME = 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4';
+export const ICON_RENAME = 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4';
 // Move items' and Remove items' icons (2026-11-27, the user's call), as in index.html's #list-move and
 // #list-remove: an arrow to a line, and a minus in a circle.
 export const ICON_MOVE = 'M3 12h13M11 7l5 5-5 5M20 5v14';
 export const ICON_REMOVE = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h8';
-const ICON_DELETE = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6';
-export function listRowTools(row, name, rename, del) {
-  if (!['study', 'clf', 'letters'].includes(state.pickerFor)) return row; // Classifiers' lists and the Alphabet's have them too
+export const ICON_DELETE = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6';
+// Each of a row's buttons; the picker's drawn again after what it does.
+export function rowTool(cls, d, label, fn) {
+  const b = popEl('button', `ghost list-tool ${cls}`);
+  b.type = 'button';
+  b.title = label;
+  b.setAttribute('aria-label', label);
+  b.append(lineIcon('page-icon', '0 0 24 24', d));
+  b.addEventListener('click', async () => {
+    if (await fn() === false) return; // it opened something that draws it again itself
+    if (state.pickerOpen) renderDeckPicker();
+  });
+  return b;
+}
+// `l` and `of`, the list and its kind: once there's a folder of the kind, a button to put it in one (2027-01-01).
+export function listRowTools(row, name, rename, del, { l, of }) {
+  if (!canArrange()) return row; // Classifiers' lists and the Alphabet's have them too
   const wrap = popEl('div', 'list-row-wrap');
-  const tool = (cls, d, label, fn) => {
-    const b = popEl('button', `ghost list-tool ${cls}`);
-    b.type = 'button';
-    b.title = label;
-    b.setAttribute('aria-label', label);
-    b.append(lineIcon('page-icon', '0 0 24 24', d));
-    b.addEventListener('click', async () => {
-      await fn();
-      if (state.pickerOpen) renderDeckPicker();
-    });
-    return b;
-  };
-  wrap.append(row, tool('list-rename', ICON_RENAME, `Rename '${name}'`, rename), tool('list-delete danger', ICON_DELETE, `Delete '${name}'`, del));
+  Object.assign(wrap.dataset, { list: l.id, of }); // for a drag (bindListDrag)
+  wrap.append(row, ...(foldersOf(of).length ? [folderTool(l, of)] : []), rowTool('list-rename', ICON_RENAME, `Rename '${name}'`, rename), rowTool('list-delete danger', ICON_DELETE, `Delete '${name}'`, del));
   return wrap;
 }
 
@@ -298,16 +297,16 @@ export function listRowTools(row, name, rename, del) {
 // A search finds one by its name or a story's title in it.
 function renderStoryListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
-  const lists = recentFirst(getStoryLists()).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo) && (!q || l.name.toLowerCase().includes(q) || savedStories(l).some((d) => d.name.toLowerCase().includes(q))));
-  const rows = lists.map((l) => {
+  const lists = recentFirst(getStoryLists()).filter((l) => (state.pickerFor !== 'add' || l.id !== state.addTo) && (!q || l.name.toLowerCase().includes(q) || inFolderNamed(l, 'stories', q) || savedStories(l).some((d) => d.name.toLowerCase().includes(q))));
+  const rows = folderedRows(lists, 'stories', (l) => {
     const id = storiesScopeId(l.id);
     const scope = resolveScope(id);
     // No "11 words" under the name (2026-11-27, the user's call, with the row's Rename and Delete icons).
     const row = pickerDeckRow({ id, name: l.name, description: '', cards: scope.cards }, { progress: false });
     row.classList.add('list-row');
     row.firstElementChild.append(listCount(savedStories(l).length));
-    return listRowTools(row, l.name, () => renameStoryList(l.id), () => deleteStoryList(l.id));
-  });
+    return listRowTools(row, l.name, () => renameStoryList(l.id), () => deleteStoryList(l.id), { l, of: 'stories' });
+  }, q);
   if (!lists.length) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
@@ -315,17 +314,12 @@ function renderStoryListsPane() {
     rows.push(empty);
   }
   if (state.pickerFor === 'study') {
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.className = 'ghost new-list';
-    add.textContent = '＋ New list';
-    add.addEventListener('click', async () => {
+    rows.unshift(newListButtons('stories', async () => {
       const name = await askListName('New list', '', 'Make list');
       if (!name) return;
       pickScope(storiesScopeId(createStoryList(name).id));
       if (state.view !== 'reading') setView('reading'); // where its stories are saved
-    });
-    rows.unshift(add);
+    }));
   }
   els.deckPickerTree.replaceChildren(...rows);
 }

@@ -7,6 +7,7 @@ import { sayingNow, speak, speakerPress } from './audio.js';
 import { fitCardText, toneOfTranslit } from './cards.js';
 import { cardKey, cardSay } from './data.js';
 import { showLetterPop, showMarkPop, showVowelPop } from './letter-dialogs.js';
+import { folderedRows, inFolderNamed, newListButtons } from './list-folders.js';
 import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList } from './lists.js';
 import { sectionEngines } from './nav.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
@@ -400,30 +401,28 @@ export function renderAlphaListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const adding = !!state.addTo;
   const on = alphaListNow()?.id;
-  const rows = recentFirst(getAlphaLists()).filter((l) => (!adding || l.id !== state.addTo)
-    && (!q || l.name.toLowerCase().includes(q) || alphaListCards(l).some((c) => alphaMatches(c, q)))).map((l) => {
+  const lists = recentFirst(getAlphaLists()).filter((l) => (!adding || l.id !== state.addTo)
+    && (!q || l.name.toLowerCase().includes(q) || inFolderNamed(l, 'letters', q) || alphaListCards(l).some((c) => alphaMatches(c, q))));
+  const rows = folderedRows(lists, 'letters', (l) => {
     const b = popEl('button', `deck-row list-row${!adding && l.id === on ? ' current' : ''}`);
     b.type = 'button';
     const main = popEl('span', 'deck-row-main');
     main.append(popEl('span', 'deck-row-name', l.name), listCount(alphaListCards(l).length));
     b.append(main);
     b.addEventListener('click', () => pickAlphaSet(`list:${l.id}`));
-    return adding ? b : listRowTools(b, l.name, () => renameAlphaList(l.id), () => deleteAlphaList(l.id));
-  });
-  if (!rows.length) {
+    return adding ? b : listRowTools(b, l.name, () => renameAlphaList(l.id), () => deleteAlphaList(l.id), { l, of: 'letters' });
+  }, q);
+  if (!lists.length) {
     rows.push(popEl('div', 'modal-empty', q ? `No list matches "${state.pickerFilter.trim()}".` : adding ? 'No other lists yet.'
       : 'No lists yet. Make one, then add letters to it from a set, or with a letter\'s bookmark.'));
   }
   if (!adding) {
-    const add = popEl('button', 'ghost new-list', '＋ New list');
-    add.type = 'button';
-    add.addEventListener('click', async () => {
+    rows.unshift(newListButtons('letters', async () => {
       const name = await askListName('New list', '', 'Make list', 'Name, e.g. This week');
       if (!name) return;
       pickAlphaSet(`list:${createAlphaList(name).id}`);
       if (state.view !== 'alphabet' || alphaPageNow() !== 'letters') goAlphaPage('letters'); // to add letters to it
-    });
-    rows.unshift(add);
+    }));
   }
   els.deckPickerTree.replaceChildren(...rows);
 }

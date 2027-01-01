@@ -38,6 +38,7 @@ import { applyReaderToggles, pauseReadStories, readStories, renderReadingList, r
 import { buildDrag, goStoryPage, handleStoryPracticeKey, holdPracticeNext, nextChev, storyPage } from './story-practice.js';
 import { goStudyLearn } from './study-learn.js';
 import { closeSync, syncOpen } from './sync-page.js';
+import { bindListDrag } from './list-folders.js';
 import { bindTileDrag } from './tile-drag.js';
 import {
   answerTime, bindTimeSwipe, goTimePage, nextTimeQuestion, renderTimeSection, stepTime, timeCard, timeKind, timePage, timeQuizDir,
@@ -580,6 +581,7 @@ export function bindEvents() {
   bindDialogSwipe();
   bindSettingsSwipe();
   bindPageSwipe();
+  bindListDrag();
   bindSheetSwipe(els.deckPicker, closeDeckPicker);
   bindSheetSwipe(els.settingsModal, closeSettings);
   bindSheetSwipe(els.moveModal, closeMoveWords);

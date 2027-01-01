@@ -15177,3 +15177,16 @@ The user, on the iPhone: "I was on home page, scrolled down and the bottom menu 
   but for E-ink's 2 px line under the bar, which showed across the top of a phone's screen with no bar over it: gone there.
 - **If it comes back:** iOS 26 also has one where fixed things are left out of place once a keyboard has closed ([Apple's forum](https://developer.apple.com/forums/thread/800125)). Ask whether something had been typed just before.
 - The `tab-bar` test: at the foot however far down on five pages, and inside nothing sticky, transformed or filtered.
+
+## Folders for your lists (2027-01-01)
+
+The user: "Can we add a folders feature to the lists? '+ New list' button currently exists - we could have '+ New folder'. We could drag and drop rows into / out of folders perhaps."
+
+- **In the pickers' own-lists tabs** (My Words, My Phrases, My Stories, My Letters, My Classifiers), all drawn by `app/list-folders.js`: ＋ New folder beside ＋ New list; a folder is a row (opens and closes, Rename, Delete), its lists in
+  from a line under it. One level, one kind of list each. Folders first, by the latest used of their lists, then the lists in none. They were boxes at first; the buttons ran into the corners.
+- **Dragged:** a finger holds a list 0.35 s first, as a drag straight off scrolls; a mouse just drags. The folder it'd go into is outlined, or the whole pane for out of one. Near the top or foot the lists scroll under it.
+- **Or its folder button,** there once there's a folder of the kind (a drag is never the only way: style guide §2): the list chooser with the folders, No folder and ＋ New folder.
+- **Deleting a folder keeps its lists.** A search for a folder's name finds its lists. Vocabulary's, Typing's and Add words' pickers show the folders but don't change them. Change's and Move's dialogs and Vocabulary's page are flat, as before.
+- **Kept:** `store.folders` ({ id, name, of, changed, named }) and `foldersGone`; a list's own `folder` and `foldered` (when it was last moved). `changed` isn't touched by a move, so a list keeps its place. Which are closed is `prefs.foldersShut`.
+  In backups a section of its own, `folders`, held by an app from before it; the later move wins. No migration: with none, all is as it was. Golden file `v2-2027-01-01-folders.json`.
+- Checked by the `list-folders` test (real touch and mouse drags, all five kinds) and `backup_check.mjs`.

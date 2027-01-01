@@ -37,6 +37,7 @@ summed up at the end), so this is built as the first half of sync rather than a 
   - `items`: progress per card and direction, keyed `thai::english##th-en`;
   - `known` and `knownAt`: Vocabulary's answers, keyed by Thai;
   - `lists`, `storyLists` and `clfLists`: your lists of card keys, story ids and classifiers (and since 2026-12-16 `alphaLists`, of letters);
+  - `folders` and `foldersGone`: the folders those lists are in (2027-01-01; a list says which by its `folder`, and when it was put there by `foldered`);
   - `daily`: the day logs, keyed `2026-12-3`;
   - `storiesRead` and `storyPractice`;
   - `wordChoices`, `phraseChoices` and `storyChoices`;

@@ -12,9 +12,9 @@ exec(head.split("    def fit(")[0].replace('9421', str(PORT_OWN)).replace('learn
         global bad; bad += not cond; print('ok ' if cond else 'BAD', name, '' if cond else detail); return cond
     def tap(sel, wait=.12): js(ws, f"document.querySelector({json.dumps(sel)}).click()"); time.sleep(wait)
     def look(): return js(ws, """(() => { const t = document.getElementById('deck-picker-tree'); t.scrollTop = 0; const all = t.querySelectorAll('.new-list'), b = all[0]; if (!b) return { n: 0 };
-      const r = b.getBoundingClientRect(), s = document.querySelector('#deck-picker .modal-search').getBoundingClientRect(), next = b.nextElementSibling?.getBoundingClientRect();
+      const r = b.getBoundingClientRect(), s = document.querySelector('#deck-picker .modal-search').getBoundingClientRect(), next = b.parentElement.nextElementSibling?.getBoundingClientRect(); // in a row with ＋ New folder (2027-01-01)
       const on = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-      return { n: all.length, first: t.firstElementChild === b, under: Math.round(r.top - s.bottom), gap: next ? Math.round(next.top - r.bottom) : null, h: Math.round(r.height), hit: on === b,
+      return { n: all.length, first: t.firstElementChild.firstElementChild === b, under: Math.round(r.top - s.bottom), gap: next ? Math.round(next.top - r.bottom) : null, h: Math.round(r.height), hit: on === b,
         rows: t.querySelectorAll('.list-row').length, over: t.scrollHeight > t.clientHeight, sideways: t.scrollWidth > t.clientWidth }; })()""")
     def search(q): js(ws, "(() => { const i = document.getElementById('deck-picker-search'); i.value = " + json.dumps(q) + "; i.dispatchEvent(new Event('input', { bubbles: true })); })()"); time.sleep(.3)
     kinds = {

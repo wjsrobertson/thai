@@ -705,6 +705,92 @@ def story_new_words(open_app):
 
 
 @test
+def list_folders(open_app):
+    """Folders of lists in the picker: made, closed, a list put in and out by its button, a finger and a mouse, deleted; each kind has them."""
+    with open_app(size='390x763') as a:
+        mid = lambda sel: a.js(f"(() => {{ const r = document.querySelector({sel!r}).getBoundingClientRect(); return [r.left + r.width / 3, r.top + r.height / 2]; }})()")
+        def drag(frm, to, mouse=False, hold=.5, end=True):
+            (x, y), (p, q) = mid(frm), to if isinstance(to, tuple) else mid(to)
+            for k in range(8):
+                px, py = x + (p - x) * k / 7, y + (q - y) * k / 7
+                if mouse:
+                    a.ws.call('Input.dispatchMouseEvent', type='mousePressed' if not k else 'mouseMoved', x=px, y=py, button='left', buttons=1, clickCount=1)
+                else:
+                    a.ws.call('Input.dispatchTouchEvent', type='touchStart' if not k else 'touchMove', touchPoints=[{'x': px, 'y': py}])
+                    if not k:
+                        time.sleep(hold)
+            if not end:
+                return
+            if mouse:
+                a.ws.call('Input.dispatchMouseEvent', type='mouseReleased', x=p, y=q, button='left', clickCount=1)
+            else:
+                a.ws.call('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+            a.until('performance.now() > swallowClickUntil', 'the drag to be over')
+        def folder(name):
+            a.tap('#deck-picker-tree .new-folder')
+            a.js(f"document.getElementById('confirm-input').value = {name!r}")
+            a.ev('closeConfirm(true)')
+            a.until(f"[...document.querySelectorAll('.list-folder-name')].some((e) => e.textContent === {name!r})", 'the folder')
+        ids = a.ev("['Food', 'Travel', 'Work'].map((n) => createList(n).id)")
+        row = lambda i: f'.list-row-wrap[data-list="{ids[i]}"]'
+        inside = lambda i: a.ev(f"(() => {{ const s = loadStore(); return s.folders.find((f) => f.id === s.lists.find((l) => l.id === {ids[i]!r}).folder)?.name ?? null; }})()")
+        a.ev("(() => { goTo('words'); openDeckPicker({}); pickPickerTab('mine'); })()")
+        a.ok('no folders: the rows as they were', not a.js("!!document.querySelector('.list-move-folder, .list-folder')"))
+        drag(row(0), row(1))
+        a.ok('nor anything to drag', a.ev('state.pickerOpen') and a.ev("!loadStore().lists.some((l) => l.folder)"))
+        folder('Trip')
+        box = '.list-folder'
+        a.ok('made: a box over the lists, empty', a.js("document.querySelector('.new-list-row').nextElementSibling.matches('.list-folder') && !!document.querySelector('.list-folder-none')"))
+        for mouse in (False, True):
+            how = 'a mouse' if mouse else 'a finger'
+            drag(row(0), box, mouse, end=False)
+            a.ok(f'{how}: the folder outlined, nothing moved yet', a.js("!!document.querySelector('.list-folder.drop-in') && !!document.querySelector('.list-row-wrap.dragging')") and inside(0) is None)
+            a.ws.call(*(['Input.dispatchMouseEvent'] if mouse else ['Input.dispatchTouchEvent']), **(dict(type='mouseReleased', x=mid(box)[0], y=mid(box)[1], button='left', clickCount=1) if mouse else dict(type='touchEnd', touchPoints=[])))
+            a.until('performance.now() > swallowClickUntil', 'the drag to be over')
+            a.ok(f'{how}: into it, the picker still open on the same list', inside(0) == 'Trip' and a.shown(f'{box} {row(0)}') and a.ev('state.pickerOpen'), inside(0))
+            drag(f'{box} {row(0)}', row(1), mouse)
+            a.ok(f'{how}: out of it', inside(0) is None and not a.js("!!document.querySelector('.dragging, .dragged, .drop-in, .drop-out')"), inside(0))
+        drag(row(0), box, hold=0)
+        a.ok('a finger that does not hold scrolls', inside(0) is None)
+        if not a.ev('state.pickerOpen'):
+            a.ev("(() => { openDeckPicker({}); pickPickerTab('mine'); })()")
+        a.js(f"document.querySelector({(row(1) + ' .list-move-folder')!r}).focus()")
+        a.tap(f'{row(1)} .list-move-folder')
+        a.ok('its button: the folders, and none ticked', a.js("[...document.querySelectorAll('#move-lists .move-name')].map((e) => e.textContent)") == ['Trip', 'No folder'] and a.js("document.querySelector('#move-lists [aria-current] .move-name').textContent") == 'No folder')
+        a.key('Escape')
+        a.ok('Escape: back to the picker, on the button', a.ev('state.pickerOpen') and a.js("document.activeElement.matches('.list-move-folder')"))
+        a.tap(f'{row(1)} .list-move-folder')
+        a.tap('#move-lists .move-row')
+        a.ok('in by it', inside(1) == 'Trip' and a.ev('state.pickerOpen'))
+        a.tap('.list-folder-head')
+        a.ok('closed', not a.shown(row(1)) and a.js("document.querySelector('.list-folder-head').getAttribute('aria-expanded')") == 'false')
+        a.ev("(() => { state.pickerFilter = 'trip'; renderDeckPicker(); })()")
+        a.ok("a search for its name finds its lists", a.shown(row(1)) and not a.shown(row(0)))
+        a.ev("(() => { state.pickerFilter = ''; renderDeckPicker(); })()")
+        drag(row(0), box)
+        a.ok('dropped on a closed one: in, and it opens', inside(0) == 'Trip' and a.shown(row(0)))
+        a.ev("(() => { closeDeckPicker(); openDeckPicker({ vocab: true }); pickPickerTab('mine'); })()")
+        a.ok("Vocabulary's picker: the folder, without buttons", a.shown('.list-folder') and not a.js("!!document.querySelector('#deck-picker-tree :is(.list-tool, .new-folder)')"))
+        a.ev("(() => { closeDeckPicker(); openDeckPicker({}); pickPickerTab('mine'); })()")
+        a.tap('.list-folder-top .list-delete')
+        a.ev('closeConfirm(true)')
+        a.until("!document.querySelector('.list-folder')", 'it to go')
+        a.ok('deleted: its lists kept, in none', a.ev('loadStore().lists.length') == 3 and a.ev("loadStore().lists.every((l) => !l.folder)") and a.shown(row(0)))
+        a.ev('closeDeckPicker()')
+        for name, make, page in (('phrases', "createList('P', { kind: 'phrases' })", 'phrases'), ('stories', "createStoryList('S')", 'stories'), ('letters', "createAlphaList('L')", 'alphabet'), ('clfs', "createClfList('C')", 'classifiers')):
+            a.ev(f"(() => {{ {make}; goTo({page!r}); }})()")
+            a.ev({'letters': "openDeckPicker({ letters: true })", 'clfs': "openDeckPicker({ clf: true })"}.get(name, 'openDeckPicker({})'))
+            a.ev("pickPickerTab('mine')")
+            folder('Box')
+            a.tap('.list-row-wrap .list-move-folder')
+            a.tap('#move-lists .move-row')
+            a.ok(f'{name}: into a folder of its own kind', a.shown('.list-folder .list-row-wrap') and a.ev(f"loadStore().folders.at(-1).of") == name)
+            a.ev('closeDeckPicker()')
+        a.clean('Folders of lists')
+        return a
+
+
+@test
 def tab_bar(open_app):
     """A phone's tab bar stays at the foot as the page scrolls, with nothing round it that iOS could move it by."""
     with open_app(size='390x664') as a:

@@ -197,6 +197,27 @@ for (let i = 0; i < good.length; i++) {
   check('a list changed after it was deleted elsewhere comes back', load(d, toFile(c)).store.lists.length === 1);
 }
 
+// Folders of lists (2027-01-01).
+{
+  const toFile = (s) => JSON.stringify(Backup.exportFrom(s, ctxFor('d-other')));
+  const st = (l, folders, more = {}) => ({ lists: [{ id: 'L', name: 'Mine', words: [], changed: 100, ...l }], folders, ...more });
+  const F = { id: 'F', name: 'Trip', of: 'words', changed: 100 }, G = { id: 'G', name: 'Work', of: 'words', changed: 100 };
+  const both = (a, b) => [load(a, toFile(b)).store, load(b, toFile(a)).store];
+  const agree = (name, a, b, ok) => check(`folders: ${name}, either way round`, both(a, b).every(ok), JSON.stringify(both(a, b).map((s) => [s.lists, s.folders])));
+  agree('the later move wins', st({ folder: 'F', foldered: 200 }, [F]), st({ folder: 'G', foldered: 300 }, [G]), (s) => s.lists[0].folder === 'G' && s.folders.length === 2);
+  agree('taken out later stays out', st({ folder: 'F', foldered: 200 }, [F]), st({ foldered: 300 }, [F]), (s) => !s.lists[0].folder);
+  agree('a device with none yet takes them', st({}, undefined), st({ folder: 'F', foldered: 200 }, [F]), (s) => s.lists[0].folder === 'F' && s.folders[0].name === 'Trip');
+  agree('the later name', st({}, [F]), st({}, [{ ...F, name: 'Holiday', named: 200, changed: 200 }]), (s) => s.folders.length === 1 && s.folders[0].name === 'Holiday');
+  agree('one deleted stays deleted, its lists kept', st({ folder: 'F', foldered: 90 }, [F]), st({ foldered: 200 }, [], { foldersGone: { F: 200 } }), (s) => !s.folders.length && s.lists.length === 1 && !s.lists[0].folder);
+  const one = st({ folder: 'F', foldered: 200 }, [F]);
+  const old = JSON.parse(toFile(one));
+  old.sections.futureFolders = old.sections.folders; delete old.sections.folders;
+  const o = load({}, JSON.stringify(old));
+  check('folders: an app from before them holds them, and the list keeps its folder', o.report.held.includes('futureFolders') && o.store.lists[0].folder === 'F');
+  const released = Backup.releaseHeld({ ...st({ folder: 'F', foldered: 200 }, undefined), held: { sections: { folders: { v: 1, folders: [F] } } } }, ctx);
+  check('folders: and has them once it knows them', released?.folders?.[0].name === 'Trip' && released.lists[0].folder === 'F');
+}
+
 // Your own lists of letters (2026-12-16), and a section held until the app knows it.
 {
   const list = (letters, changed, more = {}) => ({ alphaLists: [{ id: 'L1', name: 'This week', letters, changed, at: Object.fromEntries(letters.map((k) => [k, changed])), ...more }] });

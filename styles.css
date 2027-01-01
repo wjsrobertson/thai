@@ -550,7 +550,8 @@ html.modal-open body {
 .review-by .segmented { display: flex; }
 .review-by .seg-btn { flex: 1; }
 /* My lists: New list over the lists (renderListsPane), under them till 2026-12-24. */
-.new-list { display: block; width: calc(100% - 16px); min-height: 44px; margin: 8px; font-size: 16px; }
+.new-list-row { display: flex; gap: 8px; margin: 8px; }
+.new-list-row > button { flex: 1 1 0; min-width: 0; min-height: 44px; padding-inline: 6px; font-size: 16px; }
 .review-by-help { margin: 8px 2px 4px; color: var(--muted); font-size: calc(13px * var(--fs, 1)); }
 .cat-header {
   display: flex;
@@ -716,6 +717,24 @@ html.modal-open body {
 .list-row-count { flex: none; white-space: pre; color: var(--muted); font-size: calc(17px * var(--fs, 1)); font-variant-numeric: tabular-nums; } /* " · 2" after the name, never cut (listCount) */
 .list-tool { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
 .list-tool .page-icon { width: 20px; height: 20px; }
+/* A folder of lists (2027-01-01, list-folders.js): a row as a list's, then its lists, in from a line; every row's buttons in one column. */
+.list-folder { margin: 0 8px 8px; border-radius: 10px; }
+.list-folder-top { display: flex; align-items: center; gap: 4px; }
+.list-folder-head { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 44px; margin-right: 4px; padding: 0 0 0 6px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.list-folder-head .vp-caret { width: 12px; }
+.list-folder-head .page-icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.list-folder-name { min-width: 0; overflow: hidden; font-size: calc(17px * var(--fs, 1)); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.list-folder-head .list-row-count { margin-left: -4px; }
+.list-folder-rows { position: relative; padding: 8px 0 0 20px; }
+.list-folder-rows::before { content: ""; position: absolute; top: 4px; bottom: 0; left: 11px; width: 1px; background: var(--border); }
+.list-folder .list-row-wrap { padding: 0; }
+.list-folder-none { margin: 0; padding: 0 8px 4px 16px; color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.4; }
+/* A list held and dragged: its copy under the finger, its row faint, and where it'd go outlined. */
+.list-row-wrap { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.list-row-wrap.dragging { position: fixed; z-index: 60; margin: 0 !important; border: 1px solid var(--accent); border-radius: 12px; background: var(--panel-2); pointer-events: none; }
+.list-row-wrap.dragged { opacity: .35; }
+.list-folder.drop-in { outline: 2px solid var(--accent); outline-offset: 2px; background: var(--panel-2); }
+#deck-picker-tree.drop-out { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* Word search results, below the matching topics (wordHitsSection). */
 .word-hits { margin-top: 6px; }

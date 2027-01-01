@@ -33,6 +33,8 @@ const SECTIONS = {
   lists: { v: 1, parts: ['lists', 'storyLists', 'clfLists', 'listsGone', 'phraseListsMoved'] },
   // Your own lists of letters (2026-12-16): a section of its own, as knownSince is, so an older app still merges `lists`.
   letters: { v: 1, parts: ['alphaLists'] },
+  // Folders your lists are in (2027-01-01); which one is on the list itself (`folder`, `foldered`). Its own section, as letters is.
+  folders: { v: 1, parts: ['folders', 'foldersGone'] },
   days: { v: 1, parts: ['daily', 'dailyOthers'] },
   stories: { v: 1, parts: ['storiesRead', 'storyPractice', 'storyChoices'] },
   choices: { v: 1, parts: ['wordChoices', 'phraseChoices', 'trySets', 'tryDone', 'reviewWords'] },
@@ -332,6 +334,9 @@ function mergeList(mine, theirs, field, mapKey) {
   if (Object.keys(at).length) out.at = at; else delete out.at;
   if (Object.keys(gone).length) out.gone = gone; else delete out.gone;
   if ((theirs.named || 0) > (mine.named || 0)) { out.name = theirs.name; out.named = theirs.named; }
+  // The folder it's in, or none: whichever was chosen later (app/list-folders.js).
+  const place = (theirs.foldered || 0) > (mine.foldered || 0) ? theirs : mine;
+  for (const k of ['folder', 'foldered']) if (place[k]) out[k] = place[k]; else delete out[k];
   out.changed = Math.max(mine.changed || 0, theirs.changed || 0);
   if (!out.changed) delete out.changed;
   return out;
@@ -445,6 +450,20 @@ export function mergeInto(storeIn, read, ctx, { mode = 'merge', takeSettings = m
   if (!store.alphaLists.length && !storeIn.alphaLists && !s.letters?.alphaLists) delete store.alphaLists;
   for (const p of ['storyLists', 'clfLists']) if (!store[p].length && !storeIn[p] && !s.lists?.[p]) delete store[p];
   if (s.lists?.phraseListsMoved || storeIn.phraseListsMoved) store.phraseListsMoved = 1;
+
+  // Folders: both devices', the later name; one deleted after its last change stays deleted, and its lists are then in none.
+  const foldersGone = { ...(s.folders?.foldersGone || {}) };
+  for (const [id, t] of Object.entries(store.foldersGone || {})) foldersGone[id] = Math.max(foldersGone[id] || 0, t);
+  if (Object.keys(foldersGone).length) store.foldersGone = foldersGone;
+  if (store.folders || s.folders?.folders) {
+    const byId = new Map((store.folders || []).map((f) => [f.id, f]));
+    for (const f of s.folders?.folders || []) {
+      const mine = byId.get(f.id);
+      if (!mine) byId.set(f.id, clone(f));
+      else if ((f.changed || 0) > (mine.changed || 0)) byId.set(f.id, { ...mine, ...clone(f) });
+    }
+    store.folders = [...byId.values()].filter((f) => !(foldersGone[f.id] >= (f.changed || 0)));
+  }
 
   // Days: by device.
   for (const [d, log] of Object.entries(s.days?.byDevice || {})) {

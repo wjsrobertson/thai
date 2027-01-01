@@ -6,6 +6,7 @@ import { vocabIndex } from './known.js';
 import {
   buildLesson, leaveLesson, lessonChip, lessonChips, lessonEl, lessonPractise, lessonRow, lessonSub, lessonText, lessonTop, setLessonBack,
 } from './lessons.js';
+import { folderedRows, inFolderNamed, newListButtons } from './list-folders.js';
 import { askListName, listCount, listGone, listNames, listOpened, newListId, openMoveWords, recentFirst, stampList } from './lists.js';
 import { closeMore, sectionEngines, setView } from './nav.js';
 import { ofCount, ofTargetName, openMoveItems, openRemoveItems, openSort } from './one-by-one.js';
@@ -546,9 +547,9 @@ export function renderClfListsPane() {
   const q = state.pickerFilter.trim().toLowerCase();
   const adding = !!state.addTo;
   const lists = recentFirst(getClfLists()).filter((l) => (!adding || l.id !== state.addTo)
-    && (!q || l.name.toLowerCase().includes(q) || clfListClfs(l).some((c) => clfMatches(c, q))));
+    && (!q || l.name.toLowerCase().includes(q) || inFolderNamed(l, 'clfs', q) || clfListClfs(l).some((c) => clfMatches(c, q))));
   const set = clfSet();
-  const rows = lists.map((l) => {
+  const rows = folderedRows(lists, 'clfs', (l) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'deck-row list-row' + (!adding && set === `list:${l.id}` ? ' current' : '');
@@ -556,8 +557,8 @@ export function renderClfListsPane() {
     b.querySelector('.deck-row-name').textContent = l.name;
     b.firstElementChild.append(listCount(clfListClfs(l).length));
     b.addEventListener('click', () => pickClfSet(`list:${l.id}`));
-    return adding ? b : listRowTools(b, l.name, () => renameClfList(l.id), () => deleteClfList(l.id));
-  });
+    return adding ? b : listRowTools(b, l.name, () => renameClfList(l.id), () => deleteClfList(l.id), { l, of: 'clfs' });
+  }, q);
   if (!lists.length) {
     const empty = document.createElement('div');
     empty.className = 'modal-empty';
@@ -566,11 +567,7 @@ export function renderClfListsPane() {
     rows.push(empty);
   }
   if (!adding) {
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.className = 'ghost new-list';
-    add.textContent = '＋ New list';
-    add.addEventListener('click', async () => {
+    rows.unshift(newListButtons('clfs', async () => {
       const name = await askListName('New list', '', 'Make list');
       if (!name) return;
       pickClfSet(`list:${createClfList(name).id}`);
@@ -578,8 +575,7 @@ export function renderClfListsPane() {
         setPreferences({ clfPage: 'list' });
         renderClf();
       }
-    });
-    rows.unshift(add);
+    }));
   }
   els.deckPickerTree.replaceChildren(...rows);
 }
