@@ -802,8 +802,8 @@ function buildCard(run, d) {
   msg.setAttribute('role', 'status');
   const btns = popEl('div', 'sp-btns sp-btns-play'); // the app's speaker, where "Hear it" was (2026-12-02)
   btns.append(practicePlayButton());
-  const check = popEl('button', 'sp-next sp-check', 'Check');
-  check.append(nextChev());
+  const check = popEl('button', 'sp-next sp-check', run.marks ? 'Try again' : 'Check');
+  if (!run.marks) check.append(nextChev());
   check.type = 'button';
   check.disabled = run.placed.length < run.q.tiles.length;
   check.addEventListener('click', buildCheck);
@@ -819,9 +819,7 @@ function buildTap(from, i) {
   if (!run || run.done) return;
   if (run.marks) {
     const moving = from === 'placed' ? run.placed[i] : null;
-    run.placed = run.placed.filter((_, k) => run.marks[k]);
-    run.marks = null;
-    run.msg = '';
+    takeBackWrong(run);
     if (from === 'placed') {
       if (run.placed.includes(moving)) run.placed.splice(run.placed.indexOf(moving), 1);
       renderStoryPractice();
@@ -834,9 +832,22 @@ function buildTap(from, i) {
   renderStoryPractice();
 }
 
+function takeBackWrong(run) {
+  run.placed = run.placed.filter((_, k) => run.marks[k]);
+  run.marks = null;
+  run.msg = '';
+}
+
+// After a miss the button is Try again, and sends the wrong ones back. It stayed Check, and checked the same order again
+// with nothing to see for it (2027-01-01, the user's report: "I could not press the check button").
 function buildCheck() {
   const run = state.storyPractice;
   if (!run || run.done || run.placed.length < run.q.tiles.length) return;
+  if (run.marks) {
+    takeBackWrong(run);
+    renderStoryPractice();
+    return;
+  }
   // By the word, so two the same can go either way round.
   const marks = run.placed.map((t, k) => run.q.tiles[t] === run.q.words[k]);
   const wrong = marks.filter((m) => !m).length;

@@ -657,6 +657,14 @@ def stories(open_app):
             if kind == 'listen':
                 a.ev(f"(() => {{ const r = {run}; const line = storyById(r.ids[r.idx]).passage[r.lines[r.pos]]; listenPick(r.q.meaning.indexOf(line.en)); }})()")
             else:
+                a.ev(f"(() => {{ const r = {run}; r.placed = r.q.tiles.map((_, i) => i); if (r.placed.every((t, k) => r.q.tiles[t] === r.q.words[k])) r.placed.reverse(); renderStoryPractice(); }})()")
+                button = lambda: a.text('.sp-check').replace('›', '').strip()
+                a.until('performance.now() > swallowClickUntil', "Listen's answer to stop swallowing clicks")
+                a.tap('.sp-check')
+                a.ok('a wrong line: Try again', button() == 'Try again' and a.ev(f'{run}.marks.includes(false)'), button())
+                a.tap('.sp-check')
+                a.ok('which sends the wrong ones back', button() == 'Check' and a.ev(f'!{run}.marks && {run}.placed.length < {run}.q.tiles.length'), button())
+                a.ev(f"(() => {{ const r = {run}; r.ok = null; r.placed = []; }})()")
                 a.ev(f"(() => {{ const r = {run}; const left = r.q.tiles.map((w, i) => [w, i]); for (const w of r.q.words) {{ const at = left.findIndex((x) => x[0] === w); buildTap('pool', left.splice(at, 1)[0][1]); }} buildCheck(); }})()")
             a.ok(f'{kind}: right is right', a.ev(f'[{run}.done, {run}.ok]') == [True, True], a.ev(f'({{ q: {run}.q, placed: {run}.placed, ok: {run}.ok }})'))
             a.until(f'{run}.pos === 1', f"{kind}'s next line")
@@ -860,6 +868,12 @@ def quizzes(open_app):
         for k in a.ev('GRAMMAR_QUIZ_KINDS.map((x) => x.id ?? x[0])'):
             a.ev(f"goGrammarPage('quiz'); setGrammarQuizKind({k!r})")
             a.until('!!state.grammarQuiz?.q', f'grammar {k}')
+            if a.ev('!!state.grammarQuiz.tiles'):
+                a.ev("(() => { const z = state.grammarQuiz; z.placed = z.q.words.map((_, i) => i).reverse(); checkGrammarOrder(); })()")
+                a.ok('a wrong order: Try again', a.text('.gr-order .sp-next').startswith('Try again'), a.text('.gr-order .sp-next'))
+                a.tap('.gr-order .sp-next')
+                a.ok('which sends the wrong ones back', a.ev('!state.grammarQuiz.marks && state.grammarQuiz.placed.length < state.grammarQuiz.tiles.length'))
+                a.ev('state.grammarQuiz.ok = null; state.grammarQuiz.placed = []')
             a.ev("(() => { const z = state.grammarQuiz; if (z.options) return answerGrammar(z.options.indexOf(z.q.options[0])); for (const w of z.q.orders[0]) tapGrammarTile('pool', z.tiles.find((i) => z.q.words[i] === w && !z.placed.includes(i))); checkGrammarOrder(); })()")
             a.ok(f'grammar {k}: right is right', a.ev('state.grammarQuiz.ok') is True, a.ev('state.grammarQuiz'))
         a.clean('numbers and grammar')

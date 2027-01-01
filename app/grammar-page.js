@@ -473,18 +473,26 @@ function tapGrammarTile(from, i) {
   const quiz = state.grammarQuiz;
   if (!quiz || quiz.done) return;
   const tile = from === 'placed' ? quiz.placed[i] : i;
-  if (quiz.marks) {
-    quiz.placed = quiz.placed.filter((_, k) => quiz.marks[k]);
-    quiz.marks = null;
-  }
+  if (quiz.marks) takeBackWrong(quiz);
   if (from === 'placed') quiz.placed = quiz.placed.filter((t) => t !== tile);
   else quiz.placed.push(tile);
   quiz.msg = '';
   renderGrammarQuiz();
 }
+function takeBackWrong(quiz) {
+  quiz.placed = quiz.placed.filter((_, k) => quiz.marks[k]);
+  quiz.marks = null;
+}
+// After a miss, Try again: the wrong ones back (as buildCheck, 2027-01-01).
 function checkGrammarOrder() {
   const quiz = state.grammarQuiz;
   if (!quiz?.tiles || quiz.done || quiz.placed.length < quiz.tiles.length) return;
+  if (quiz.marks) {
+    takeBackWrong(quiz);
+    quiz.msg = '';
+    renderGrammarQuiz();
+    return;
+  }
   const said = quiz.placed.map((t) => quiz.q.words[t]);
   // Against the right order it's nearest to: a time word can go first or last.
   const marks = quiz.q.orders.map((o) => o.map((w, k) => w === said[k])).reduce((a, b) => (b.filter(Boolean).length > a.filter(Boolean).length ? b : a));
@@ -585,7 +593,7 @@ function renderGrammarQuiz() {
   if (kind === 'order') {
     const pool = popEl('div', 'sp-pool');
     pool.append(...quiz.tiles.filter((t) => !quiz.placed.includes(t)).map((t) => tileOf(t, '', () => tapGrammarTile('pool', t))));
-    const go = Object.assign(popEl('button', 'sp-next', done ? 'Next' : 'Check'), { type: 'button', disabled: !done && quiz.placed.length < quiz.tiles.length });
+    const go = Object.assign(popEl('button', 'sp-next', done ? 'Next' : quiz.marks ? 'Try again' : 'Check'), { type: 'button', disabled: !done && quiz.placed.length < quiz.tiles.length });
     go.append(nextChev());
     go.addEventListener('click', done ? nextGrammarQuestion : checkGrammarOrder);
     foot.append(done ? reveal : pool, go);

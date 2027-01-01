@@ -15117,3 +15117,8 @@ word dialog was offered too; the user's call: "just step 1 please. add desciptio
   "(more formal)", "to lounge around (sitting)". The plainer of a set is often left as it was. They show everywhere, not only in the web. Each is in `data/card-history.json`.
   พระอาทิตย์'s note called it formal; it's the everyday word, so that went.
 - **A new card** whose meaning is the same as another's in its family needs a few words too: the `word-family` test lists any.
+
+## Build: Try again after a miss (2027-01-01)
+
+The user, of Stories → Build with two words marked out of place: "I could not press the check button for some reason". It could be pressed, but checked the same order again and drew the same
+screen. Once a Check has marked words wrong the button is **Try again**, and sends those back to the tiles, as a tap on a tile did and still does; then Check once all are placed. Enter too. Grammar's Put in order was the same, and has it too.
