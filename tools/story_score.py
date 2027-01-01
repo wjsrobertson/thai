@@ -16,6 +16,7 @@ written as digits there). A story can be read with 0 or 1 new words, as Vocabula
   Only a word used once in the story is offered, and one whose card another story has too, so no word is left in none.
   It can't see what a story is about: The Concert needs its คอนเสิร์ต. Read each one."""
 import json
+import re
 import sys
 from collections import Counter
 
@@ -30,6 +31,7 @@ EARLY = {'greetings', 'numbers', 'numbers-numbers-21-999', 'numbers-big-numbers-
 EARLY_WORDS = {'ภาษาไทย', 'ภาษาอังกฤษ', 'ข้าว', 'ไทย', 'อังกฤษ', 'กรุงเทพ', 'กรุงเทพฯ', 'เชียงใหม่', 'บาท', 'ๆ'}
 EARLY_AT = 500
 UNRANKED = 10 ** 6
+NAME = re.compile(r"\(nickname[;,)]|\(a (wo)?man's name\)")  # isPersonName, app/dictionary.js
 
 
 class Ranks:
@@ -45,8 +47,8 @@ class Ranks:
 
 
 def tokens(t):
-    """A story's words with a card of its own, and how often each comes (a name or a digit has none)."""
-    own = {c['thai'] for c in t['cards']}
+    """A story's words with a card of its own, and how often each comes (a digit has none; a person's name isn't one to learn)."""
+    own = {c['thai'] for c in t['cards'] if not NAME.search(c['english'])}
     return Counter(w for line in t['passage'] for _, w in words_of(line['th']) if THAI.search(w) and w in own)
 
 

@@ -1458,6 +1458,47 @@ def swipe_close(open_app):
 
 
 @test
+def story_openers(open_app):
+    """A person's name isn't a new word; Home's words that open stories: ten at most, only for stories not read, and true to what it says."""
+    with open_app() as a:
+        named = "state.decks.find((d) => d.passage && storyWordsOf(d).some((w) => isPersonName(d.cards.find((c) => c.thai === w))))"
+        who = a.ev(f"(() => {{ const d = {named}; return storyWordsOf(d).filter((w) => isPersonName(d.cards.find((c) => c.thai === w))); }})()")
+        n = a.ev(f"(() => {{ const d = {named}; return storyWordsOf(d).length; }})()")
+        a.ev(f"goTo('stories'); showStoryPop(null, {named})")
+        a.ok("a story's new words: all but its names", a.text('.story-new').strip() == f'{n - len(who)} new words', [a.text('.story-new'), n, who])
+        a.ev('hideWordPop()')
+        a.ev("loadVocabFreq()")
+        offer = "trySuggestions(progressKnown()).find((x) => x.kind === 'story-openers')"
+        a.ok('nothing known: not offered', not a.ev(f"!!{offer}"))
+        for top in (300, 1000, 2000):
+            a.ev(f"(() => {{ const st = loadStore(); st.known = {{}}; st.knownAt = {{}}; st.knownCards = {{}}; vocabFreq.words.slice(0, {top}).forEach((w) => {{ st.known[w] = 1; st.knownAt[w] = Date.now(); }}); saveStore(st); reconcileKnownNow(); }})()")
+            got = a.ev("""(() => { const sets = vocabStorySets(knownMap()); const t = performance.now(); const o = storyOpeners(sets); const ms = performance.now() - t;
+              if (!o) return null;
+              const learnt = new Set(o.cards.map(cardKey));
+              const then = [...sets.almost, ...sets.far].filter((x) => x.missing.filter((w) => !learnt.has(cardKey(storyNewCard(x.story, w)))).length <= 1).map((x) => x.story.id);
+              return { ms, n: o.cards.length, words: o.cards.map((c) => c.thai), names: o.stories.map((d) => d.name), ids: o.stories.map((d) => d.id), then, title: OFFER?.title, ready: sets.ready.length }; })()""".replace('OFFER', offer))
+            a.ok(f'top {top}: ten words at most, for two stories or more', got and 1 <= got['n'] <= 10 and len(got['ids']) >= 2, got)
+            a.ok(f'top {top}: each of them then readable', set(got['ids']) <= set(got['then']), got)
+            a.ok(f'top {top}: Home says so', got['title'] == f"Learn {got['n']} word{'s' * (got['n'] > 1)} to read {len(got['ids'])} more stories", got['title'])
+        ready = lambda: a.ev("vocabStorySets(knownMap()).ready.map((x) => x.story.id)")
+        # Learnt: marked known from each word's dialog, the stories come to Ready.
+        a.ev("goTo('home'); renderProgress()")
+        a.ev(f"{offer}.go()")
+        rows = a.ev('currentScope().cards.map(cardKey)')
+        a.ok('opens on Cards, those words', a.ev('[state.view, state.kind, currentScope().id]') == ['flashcards', 'words', 'try:story-openers'] and len(rows) == got['n'], rows)
+        for k in rows:
+            a.ev(f"showWordPop(null, state.cardIndex.get({json.dumps(k)}).card)")
+            a.js("[...document.querySelectorAll('#word-modal button')].find((b) => b.textContent.includes('I know this word')).click()")
+            a.ev('hideWordPop()')
+        a.ok('learnt: its stories are Ready', set(got['ids']) <= set(ready()), set(got['ids']) - set(ready()))
+        # Every story read: nothing to open.
+        a.ev("(() => { const st = loadStore(); st.storiesRead = Object.fromEntries(state.decks.filter((d) => d.passage).map((d) => [d.id, Date.now()])); saveStore(st); })()")
+        a.ok('all read: not offered', not a.ev(f"!!{offer}"))
+        a.clean('words that open stories')
+        return a
+
+
+@test
 def story_lines_known(open_app):
     """In stories puts the lines with the fewest other words you don't know first (lineNewWords), of as many one a story first."""
     order = "storyExamples(state.cardIndex.get(KEY).card).map((x) => ({ id: x.d.id, say: x.say, rank: x.rank, fresh: x.fresh, words: x.words.filter((w) => !w.label && w.w !== 'บ้าน').map((w) => w.w), own: x.d.cards.map((c) => c.thai) }))"
@@ -1477,8 +1518,9 @@ def story_lines_known(open_app):
         a.ok('a word known in another meaning is new: เย็น "cool", not its "evening"', new[0]['say'] != far['say'] or 'เย็น' not in known or new[0]['fresh'] == 1, new[0])
         a.ok('fewest new words first', [x['fresh'] for x in new] == sorted(x['fresh'] for x in new) and new[-1]['fresh'] > 0)
         several = set(a.ev(f"{json.dumps(list(known))}.filter((w) => knownLook().split(w))"))  # known in one meaning: new where it has another
+        names = set(a.ev("state.decks.filter((d) => d.passage).flatMap((d) => d.cards).filter(isPersonName).map((c) => c.thai)"))  # never new
         def off(x):
-            own = {w for w in x['words'] if w in x['own']}
+            own = {w for w in x['words'] if w in x['own']} - names
             return not len(own - set(known)) <= x['fresh'] <= len(own - (set(known) - several))
         a.ok('counted right, not the word itself nor a name', not [x for x in new if off(x)], [x for x in new if off(x)][:2])
         runs = {}

@@ -56,6 +56,8 @@ export const isScaleNote = (c) => /^(do|re|mi|fa|sol|la|ti) \([A-G]\)$/.test(c.e
 // "bird"); a drill's fill-ins (7 am, the 21st, two rooms), as Vocabulary goes by (phraseSuggested), but for a few that
 // are entries of their own; and numbers made of others (14, 30, 200), not the odd ones (11, 20, 21) or the units.
 export const isNickname = (c) => /\(nickname[;,)]/.test(c.english);
+// Anyone's name on a card: those, and มาลี "Malee (a woman's name)". In a story it's who it's about, not a word to learn (wordKnown).
+export const isPersonName = (c) => isNickname(c) || /\(a (wo)?man's name\)/.test(c.english);
 const DICT_KEPT_FILL_INS = new Set(['ไม่ใช่', 'สองยาม', 'บ่ายโมง']);
 const isFillIn = (d, c) => !phraseSuggested(d, c) && !DICT_KEPT_FILL_INS.has(c.thai);
 const DICT_MADE_NUMBERS = new Set(('สิบสอง สิบสี่ สิบห้า สิบเก้า ยี่สิบห้า สามสิบ สี่สิบ ห้าสิบ หกสิบ เจ็ดสิบ แปดสิบ เก้าสิบ เก้าสิบเก้า '

@@ -15252,3 +15252,14 @@ The user: "The stories seem quite dense with words, which makes reading a new st
 - **21 new Little Stories** of five or six lines, most with one new word said again and again (Where's the Key?, The Same Amount, Two Big Fish).
 - **Readable now:** 500: 4 to 22, 750: 17 to 44, 1,000: 33 to 70, 1,500: 70 to 118, 2,000: 105 to 150, 3,000: 219 to 251.
 - No word is left in no story, and no topic fell below five. Three Grammar examples follow their changed lines.
+
+## Names aren't new words, and words that open stories (2027-01-01)
+
+Asked what else could be done about how dense the stories are, the user picked two of five ideas: "Names only, no action on compounds, they can still be hard to learn", and a suggestion "from the home page only… only suggest learning <= 10 words as it
+can be quite hard to learn words… only suggest if it would help with reading new stories". Not now: how hard a story is on its row, and help while reading it (new words lit everywhere, glosses).
+
+- **A person's name is never new** (`isPersonName`, dictionary.js; asked in `wordKnown`): the 15 nicknames with cards and มาลี. By the meaning a story gives it, so นก the bird still is. Everywhere new words are counted: the dialog's "12 new words",
+  Stories from your words, Home's, In stories' order; and `tools/story_score.py`. Readable at 2,000: 150 to 159; at 3,000: 251 to 267; under that, no different.
+- **"Learn 10 words to read 22 more stories"** (Try next, `story-openers`; `storyOpeners`, vocab-stories.js): at most ten words, all needed, that make two or more stories Ready (0 or 1 new). Only stories not read nor turned down count, so with none
+  to open it isn't offered. Words already started on Cards lead, so it keeps to the same ones till they're known. None that only a dialect's or slang's topics have. It opens them on Cards, as Try next's other sets.
+- Checked by the `story-openers` test (its stories do come to Ready once the words are marked known) and by eye at 390x844.

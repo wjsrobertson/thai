@@ -22,7 +22,7 @@ import { toneEar, toneFactDecks } from './tones-page.js';
 import { chooseTyping, startTyping, typingNextStage } from './typing-page.js';
 import { fmtCount, plural } from './ui.js';
 import { vocabPhraseSets } from './vocab-lists.js';
-import { storyNewCard, vocabStorySets } from './vocab-stories.js';
+import { storyNewCard, storyOpeners, vocabStorySets } from './vocab-stories.js';
 import { checkKnown, KNOWN_CHECK_MIN, knownToCheck, startVocabRun } from './vocab.js';
 import { isPhraseCard } from './word-dialog.js';
 
@@ -211,6 +211,14 @@ export function trySuggestions(known) {
   if (almost) add('story-words', 'stories', 52, {
     title: `Learn ${plural(almost.missing.length, 'word')} for “${almost.story.name}”`, why: `${names(almost.missing.map((w) => storyNewCard(almost.story, w)))}: then you’ll know all its words.`,
     label: 'Learn them', go: () => openTrySet('story-words', `Words for “${almost.story.name}”`, almost.missing.map((w) => cardKey(storyNewCard(almost.story, w)))),
+  });
+
+  // Ten words at most that would make several more stories readable (2027-01-01, the user's OK, "from the home page only").
+  const openers = storyOpeners(sets, { wanted: (d) => !readIds[d.id] && wanted(d), learning: (c) => started(cardKey(c)) });
+  if (openers) add('story-openers', 'stories', 54, {
+    title: `Learn ${plural(openers.cards.length, 'word')} to read ${openers.stories.length} more stories`,
+    why: `${names(openers.cards)}${openers.cards.length > 3 ? '…' : ''}: then you’ll know all the words in each, or all but one.`,
+    label: 'Learn them', go: () => openTrySet('story-openers', `Words for ${openers.stories.length} more stories`, openers.cards.map(cardKey)),
   });
 
   // A story you've read but not listened to (2026-12-01, with Stories' Listen); one read or heard but not

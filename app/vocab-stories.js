@@ -1,10 +1,12 @@
 // Vocabulary: stories you can read with the words you know.
 import { cardKey } from './data.js';
 import { PROGRESS_SOLID } from './day-log.js';
-import { knownLook, knownMap, multiCard, vocabWordCard } from './known.js';
+import { isPersonName } from './dictionary.js';
+import { knownLook, knownMap, multiCard, VOCAB_ASIDE, vocabWordCard } from './known.js';
 import { goTo } from './nav.js';
 import { ofCount, ofTargetName, openSort } from './one-by-one.js';
 import { itemKeyOf } from './review.js';
+import { deckOfId } from './scopes.js';
 import { els, state } from './state.js';
 import { loadStore, saveStore } from './store.js';
 import { showStoryPop } from './stories.js';
@@ -28,6 +30,8 @@ import { placeUnderRow, showWordPop } from './word-dialog.js';
 export const VOCAB_STORY_PAGE = 20;
 const VOCAB_STORY_READY = 1;  // new words at most, for Ready
 const VOCAB_STORY_ALMOST = 3; // and for Almost
+const STORY_OPENERS = 10;     // words at most in Home's "words that open stories"
+const STORY_OPENERS_MIN = 2;  // and the stories they must open for it to be offered
 let storyWordCache = null; // story id -> its words' Thai, each once, in the order they come
 let storyWordCard = null;  // Thai -> a story's card for it, for a word with no topic card shown (vocabWordCard)
 let storyOwnCards = null;  // story id -> Thai -> its own card for the word: the meaning it has there (2026-12-21)
@@ -67,7 +71,9 @@ export function storyKnows(d, t, known, look, solid = false) {
   return wordKnown(t, storyOwnCards?.get(d.id)?.get(t), known, look, solid);
 }
 // The same of a word and the card that says its meaning (a line's: storyExamples, word-dialog.js).
+// A person's name is never new (2027-01-01, the user's call: "Names only"): แนน "Nan (nickname)" counted as a word to learn.
 export function wordKnown(t, card, known, look, solid = false) {
+  if (card && isPersonName(card)) return true;
   if (known[t] !== 1) return false;
   const c = look.split(t) && card;
   if (!c || look.card(c) === 1) return true;
@@ -79,16 +85,65 @@ export const storyNewCard = (d, t) => (multiCard(t) && storyOwnCards?.get(d.id)?
 export function vocabStorySets(known = knownMap(), { solid = false } = {}) {
   const ready = [];
   const almost = [];
+  const far = []; // too many new for either, but within reach of a few words (storyOpeners)
   const look = knownLook();
   for (const d of state.decks) {
     if (!d.passage) continue;
     const words = storyWordsOf(d);
     const missing = words.filter((t) => !storyKnows(d, t, known, look, solid));
-    if (missing.length > VOCAB_STORY_ALMOST) continue;
-    (missing.length <= VOCAB_STORY_READY ? ready : almost).push({ story: d, words, missing });
+    if (missing.length > VOCAB_STORY_READY + STORY_OPENERS) continue;
+    (missing.length <= VOCAB_STORY_READY ? ready : missing.length <= VOCAB_STORY_ALMOST ? almost : far).push({ story: d, words, missing });
   }
   const order = (a, b) => a.missing.length - b.missing.length || a.words.length - b.words.length || a.story.name.localeCompare(b.story.name);
-  return { ready: ready.sort(order), almost: almost.sort(order) };
+  return { ready: ready.sort(order), almost: almost.sort(order), far };
+}
+
+// The few words that would make the most more stories Ready (2027-01-01, the user: "only suggest learning <= 10 words as it can
+// be quite hard to learn words… only suggest if it would help with reading new stories"), for Home's Try next: { cards, stories },
+// or null. `sets` is vocabStorySets', `wanted` which stories count (not read, not turned down), `learning` whether a card's been
+// started: those lead, so the words suggested are kept to until they're known, rather than new ones each day.
+// One at a time, the word in most stories, one nearly Ready counting far more than one with many to go; then any that turned
+// out to open nothing is dropped. Not the best set there is, but quick (10 to 30 ms on a desktop). Knowing the most used 1,000, 50 chosen so took the
+// Ready stories from 70 to 124, and the next 50 most used to 77.
+export function storyOpeners(sets, { wanted = () => true, learning = () => false } = {}) {
+  const cards = new Map(); // key -> card
+  const aside = new Set(); // keys of those not to suggest
+  const left = [...sets.almost, ...sets.far].filter((x) => wanted(x.story)).map(({ story, missing }) => ({
+    story, need: new Set(missing.map((t) => {
+      const card = storyNewCard(story, t);
+      const key = cardKey(card);
+      if (!cards.has(key) && (!state.cardIndex.has(key) || setAside(card))) aside.add(key);
+      cards.set(key, card);
+      return key;
+    })),
+  })).filter((x) => ![...x.need].some((k) => aside.has(k)));
+  const rests = left.map((x) => new Set(x.need)); // what's still new in each, as words are picked
+  const opened = (picked) => left.filter((x) => [...x.need].filter((k) => !picked.has(k)).length <= VOCAB_STORY_READY);
+  const picked = new Set();
+  while (picked.size < STORY_OPENERS) {
+    const worth = new Map();
+    for (const rest of rests) {
+      const over = rest.size - VOCAB_STORY_READY;
+      if (over < 1 || over > STORY_OPENERS - picked.size) continue; // Ready already, or out of reach
+      for (const k of rest) worth.set(k, (worth.get(k) || 0) + (learning(cards.get(k)) ? 1.5 : 1) / over ** 2);
+    }
+    if (!worth.size) break;
+    const best = [...worth].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+    picked.add(best);
+    for (const rest of rests) rest.delete(best);
+  }
+  let stories = opened(picked);
+  for (const k of [...picked].reverse()) {
+    picked.delete(k);
+    if (opened(picked).length < stories.length) picked.add(k);
+  }
+  stories = opened(picked).map((x) => x.story);
+  return stories.length >= STORY_OPENERS_MIN ? { cards: [...picked].map((k) => cards.get(k)), stories } : null;
+}
+// A word only a dialect's or slang's topics have: not one to suggest to everyone, as Most used doesn't.
+function setAside(card) {
+  const topics = (state.cardIndex.get(cardKey(card))?.deckIds || []).map(deckOfId).filter((d) => d && !d.passage);
+  return topics.length > 0 && topics.every((d) => VOCAB_ASIDE.has(d.category) || d.category === 'Slang & Swearing');
 }
 
 const storyChoices = () => loadStore().storyChoices || {};
