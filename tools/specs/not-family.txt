@@ -13,7 +13,7 @@
 กระเทียม::garlic	เทียม
 กระโปรงหน้า::bonnet, hood	น้า
 กระโปรงหลัง::boot, trunk	ลัง
-กริยา::verb	ยา
+กริยา::verb (short form)	ยา
 กลุ่มตัวอย่าง::sample	ย่าง
 กล่องพัสดุ::parcel box	ดุ
 กองกำลัง::armed force, troops	ลัง
@@ -74,7 +74,7 @@
 กำไล::bracelet, bangle	กำ
 กิริยา::manners, bearing; verb (grammar)	ยา
 กุมภาพันธ์::February	กุม
-กุหลาบ::rose	ลาบ
+กุหลาบ::rose (short form)	ลาบ
 ก่อนหน้า::before, previous	น้า
 ก้าวร้าว::aggressive	ก้าว
 ก้าวร้าว::aggressive	ร้าว
@@ -99,7 +99,7 @@
 ข้างหน้า::in front / ahead	น้า
 ข้างหลัง::behind / at the back	ลัง
 ข้าวซอย::khao soi (northern curry noodles)	ซอย
-ข้าวปลาอาหาร::food	หาร
+ข้าวปลาอาหาร::food (of all kinds)	หาร
 ข้าวสาร::Khao San Road	สาร
 ข้าวสาร::uncooked rice	สาร
 ข้าวเหนียวมะม่วง::mango sticky rice	ม่วง
@@ -128,7 +128,7 @@
 ความสงบ::peace, calm	งบ
 ความหนา::thickness	นา
 ความหวัง::hope	วัง
-ความเชื่อมั่น::confidence	ความเชื่อ
+ความเชื่อมั่น::confidence (in someone or something)	ความเชื่อ
 ความแม่นยำ::accuracy / precision	ยำ
 ความไม่สงบ::unrest	งบ
 คอนโด::condo	โด
@@ -192,7 +192,7 @@
 งดงาม::lovely, graceful (refined beauty)	งด
 งอแง::fussy / whiny	งอ
 งานประจำ::permanent job	จำ
-งูหลาม::python	ลาม
+งูหลาม::python (Burmese)	ลาม
 จงใจ::to do on purpose	จง
 จนกระทั่ง::until, till	ทั่ง
 จะงอยปาก::beak	จะ
@@ -259,10 +259,10 @@
 ชลประทาน::irrigation	ทาน
 ชอบมาพากล::proper, above board (in one set phrase)	กล
 ชอบมาพากล::proper, above board (in one set phrase)	ชอบ
-ชะตา::fate, destiny	ตา
+ชะตา::fate, destiny (short form)	ตา
 ชะมัด::damn (…), so	มัด
 ชัยชนะ::victory	นะ
-ชั่งน้ำหนัก::to weigh	นัก
+ชั่งน้ำหนัก::to weigh (longer form)	นัก
 ชาติหน้า::next life	น้า
 ชานมไข่มุก::bubble tea	มุก
 ชาบู::shabu (hotpot)	ชา
@@ -379,7 +379,7 @@
 ทรยศ::to betray / traitor	ยศ
 ทวงหนี้::to collect a debt (often with threats)	นี้
 ทศนิยม::decimal	นิยม
-ทองคำ::gold	คำ
+ทองคำ::gold (the metal)	คำ
 ทอดสมอ::to drop anchor	มอ
 ทะลาย::(classifier) bunches of coconuts, areca nuts, oil-palm fruit	ลาย
 ทักทาย::to greet	ทาย
@@ -417,7 +417,7 @@
 ที่หนึ่ง::first / 1st	นึ่ง
 ทุกข์::suffering; unhappy	ทุก
 ทุกข์ทรมาน::to suffer, be in agony	ทุก
-ทุกสิ่งทุกอย่าง::everything	ย่าง
+ทุกสิ่งทุกอย่าง::everything (stronger)	ย่าง
 ทุจริต::corruption / dishonesty (formal)	จริต
 ทุเรียน::durian	เรียน
 ทุ่มเท::to dedicate yourself, put everything in	ทุ่ม
@@ -589,7 +589,7 @@
 พยัญชนะ::consonant	ชนะ
 พยัญชนะ::consonant	นะ
 พยายาม::to try	ยาม
-พรมแดน::border	พรม
+พรมแดน::border (the line itself)	พรม
 พระบรมเดชานุภาพ::royal majesty	ภาพ
 พระราชสำนัก::the royal court	นัก
 พระราชา::the king (in folk tales)	ชา
@@ -625,7 +625,7 @@
 พิลึก::weird	ลึก
 พิเศษ::large (portion)	เศษ
 พิเศษ::special / extra	เศษ
-พุทธศาสนา::Buddhism	นา
+พุทธศาสนา::Buddhism (more formal)	นา
 พูม่า::puma (short form)	พู
 พ่อมด::wizard	มด
 พ่อสามี::father-in-law (husband's father)	มี
@@ -645,7 +645,7 @@
 ภาวนา::to pray, meditate	นา
 ภาวะ::state, condition	วะ
 ภูบาล::king (lit. "protector of the land")	ภู
-ภูมิภาค::region	ภู
+ภูมิภาค::region (of a country or the world)	ภู
 ภูมิศาสตร์::geography	ภู
 ภูมิอากาศ::climate	ภู
 ภูเก็ต::Phuket	ภู
@@ -670,7 +670,7 @@
 มะรู้::dunno	มะ
 มะละกอ::papaya	กอ
 มะละกอ::papaya	มะ
-มะลิ::jasmine	มะ
+มะลิ::jasmine (short form)	มะ
 มะเขือ::aubergine	มะ
 มะเขือเทศ::tomato	มะ
 มะเฟือง::star fruit	มะ
@@ -737,7 +737,7 @@
 ย้อนหลัง::going back, looking back (in time)	ลัง
 รถขยะ::rubbish lorry	ยะ
 รถบรรทุก::lorry, truck	ทุก
-รถแท็กซี่::taxi	ซี่
+รถแท็กซี่::taxi (longer form)	ซี่
 รบกวน::sorry to trouble you, could you…	รบ
 รสชาติ::how something tastes	ชาติ
 รองทรง::short back and sides	รอง
@@ -943,7 +943,7 @@
 สาขา::major, department	ขา
 สาบาน::to swear an oath	บาน
 สามี::husband	มี
-สามเณร::novice monk	สาม
+สามเณร::novice monk (more formal)	สาม
 สารคดี::documentary; non-fiction	คดี
 สารคดี::documentary; non-fiction	ดี
 สารคดี::documentary; non-fiction	สาร
@@ -1062,7 +1062,7 @@
 อันดับ::rank, place (in order)	อัน
 อันตราย::dangerous / danger	ราย
 อันตราย::dangerous / danger	อัน
-อันที่จริง::actually, in fact	อัน
+อันที่จริง::actually, in fact (more formal)	อัน
 อัปโหลด::to upload	ลด
 อัลโต::alto	โต
 อัศวิน::knight	วิน
@@ -1222,7 +1222,7 @@
 เมาส์::mouse (computer)	เมา
 เมียนมา::Myanmar (official name)	มา
 เมืองหลวง::capital city	ลวง
-เมื่อคืนนี้::last night	คืนนี้
+เมื่อคืนนี้::last night (longer form)	คืนนี้
 เมื่อวาน::yesterday	วาน
 เยอรมัน::German	มัน
 เยาวชน::young people, youth (formal)	ชน

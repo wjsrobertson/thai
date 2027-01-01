@@ -15104,3 +15104,16 @@ The user, of a word opened from the Dictionary: "(or any other location) - I thi
 - **Nor two ways out, one over the other** (the user, the same day, of ความ opened from Phrases from your words: "there are two rows with a back button. the top one is redundant"). The word
   dialog's was put right by the above. One by one and Check new words, opened from Phrases and Stories from your words, had the page's ‹ over their ✕: they cover it now too, as would
   the picker. That row (`.vocab-top`) is a title and ‹, not a menu. Where the row is a menu (Learn | List | Cards), they still start under it.
+
+## Words that looked the same in a family web (2027-01-01)
+
+The user, of เคล็ดลับ's web: "Why are there two words for secret. Others like this too. The app makes no mention of which to actually use". A "Which to use" line in the
+word dialog was offered too; the user's call: "just step 1 please. add desciptions where needed".
+
+- **The web says more where it has to** (`meaningsOf`, word-family.js): a word there is called by its card's meaning in short (`brief`), which drops brackets and all after the first
+  comma. Where two spellings in one family come out the same, each is given as much as tells them apart: first with its brackets, then whole. Up to four lines (`.wf-word.full`). The
+  small web and the chips too.
+- **110 cards reworded**, where the whole meanings were the same as well (83 sets: ความลับ and ลับ, both "secret"), with a few words in brackets as others had: "secret (that you keep)", "(short form)",
+  "(more formal)", "to lounge around (sitting)". The plainer of a set is often left as it was. They show everywhere, not only in the web. Each is in `data/card-history.json`.
+  พระอาทิตย์'s note called it formal; it's the everyday word, so that went.
+- **A new card** whose meaning is the same as another's in its family needs a few words too: the `word-family` test lists any.

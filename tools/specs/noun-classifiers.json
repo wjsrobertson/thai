@@ -407,7 +407,7 @@
   "phrase": "กริชเก้าเล่ม",
   "phrase_en": "nine krises"
  },
- "กริยา::verb": {
+ "กริยา::verb (short form)": {
   "clf": "คำ",
   "english": "verbs",
   "phrase": "กริยาสี่คำ",
@@ -1069,7 +1069,7 @@
   "phrase": "กุมารแพทย์สองคน",
   "phrase_en": "two paediatricians"
  },
- "กุหลาบ::rose": {
+ "กุหลาบ::rose (short form)": {
   "clf": "ดอก",
   "english": "roses",
   "phrase": "กุหลาบสิบดอก",
@@ -1691,13 +1691,13 @@
   "phrase": "คนกัมพูชาสองคน",
   "phrase_en": "two Cambodians"
  },
- "คนขับ::driver": {
+ "คนขับ::driver (of any vehicle)": {
   "clf": "คน",
   "english": "drivers",
   "phrase": "คนขับหกคน",
   "phrase_en": "six drivers"
  },
- "คนขับรถ::driver": {
+ "คนขับรถ::driver (of a car, a bus)": {
   "clf": "คน",
   "english": "drivers",
   "phrase": "คนขับรถสองคน",
@@ -2157,7 +2157,7 @@
   "phrase": "ความรู้สึกแปดอย่าง",
   "phrase_en": "eight feelings"
  },
- "ความลับ::secret": {
+ "ความลับ::secret (that you keep)": {
   "clf": "เรื่อง",
   "english": "secrets",
   "phrase": "ความลับเจ็ดเรื่อง",
@@ -2991,7 +2991,7 @@
   "phrase": "งานเลี้ยงสี่งาน",
   "phrase_en": "four parties"
  },
- "งานแต่ง::wedding": {
+ "งานแต่ง::wedding (short form)": {
   "clf": "งาน",
   "english": "weddings",
   "phrase": "งานแต่งสามงาน",
@@ -3021,13 +3021,13 @@
   "phrase": "งูบองหลาสามตัว",
   "phrase_en": "three king cobras"
  },
- "งูหลาม::python": {
+ "งูหลาม::python (Burmese)": {
   "clf": "ตัว",
   "english": "pythons",
   "phrase": "งูหลามสี่ตัว",
   "phrase_en": "four pythons"
  },
- "งูเหลือม::python": {
+ "งูเหลือม::python (reticulated)": {
   "clf": "ตัว",
   "english": "pythons",
   "phrase": "งูเหลือมสี่ตัว",
@@ -3609,7 +3609,7 @@
   "phrase": "ชายเลนห้าแห่ง",
   "phrase_en": "five mudflats"
  },
- "ชายแดน::border": {
+ "ชายแดน::border (the area along it)": {
   "clf": "ด้าน",
   "english": "borders",
   "phrase": "ชายแดนสองด้าน",
@@ -4147,7 +4147,7 @@
   "clf": null,
   "why": "abstract; not counted"
  },
- "ดวงจันทร์::the moon": {
+ "ดวงจันทร์::the moon (more formal)": {
   "clf": "ดวง",
   "english": "moons",
   "phrase": "ดวงจันทร์สองดวง",
@@ -4177,7 +4177,7 @@
   "phrase": "ดวงตาสองข้าง",
   "phrase_en": "two eyes"
  },
- "ดวงอาทิตย์::the sun": {
+ "ดวงอาทิตย์::the sun (more formal)": {
   "clf": "ดวง",
   "english": "suns",
   "phrase": "ดวงอาทิตย์สามดวง",
@@ -4833,7 +4833,7 @@
   "phrase": "ตัวเลขหกตัว",
   "phrase_en": "six numbers, digits"
  },
- "ตัวเลือก::option, choice": {
+ "ตัวเลือก::option, choice (on a list)": {
   "clf": "self",
   "english": "options",
   "phrase": "สามตัวเลือก",
@@ -5227,7 +5227,7 @@
   "phrase": "ต้นสนสี่ต้น",
   "phrase_en": "four pine trees"
  },
- "ต้นสัก::teak": {
+ "ต้นสัก::teak (the tree)": {
   "clf": "ต้น",
   "english": "teak trees",
   "phrase": "ต้นสักหกต้น",
@@ -5727,7 +5727,7 @@
   "phrase": "ทางเบี่ยงแปดจุด",
   "phrase_en": "eight detours"
  },
- "ทางเลือก::option, choice": {
+ "ทางเลือก::option, choice (a way to go); alternative": {
   "clf": "ทาง",
   "english": "options",
   "phrase": "ทางเลือกสองทาง",
@@ -7655,7 +7655,7 @@
   "phrase": "ปลายทางสามแห่ง",
   "phrase_en": "three destinations"
  },
- "ปลาวาฬ::whale": {
+ "ปลาวาฬ::whale (everyday)": {
   "clf": "ตัว",
   "english": "whales",
   "phrase": "ปลาวาฬสี่ตัว",
@@ -7679,7 +7679,7 @@
   "phrase": "ปลาหมึกยักษ์แปดตัว",
   "phrase_en": "eight octopuses"
  },
- "ปลาแซลมอน::salmon": {
+ "ปลาแซลมอน::salmon (longer form)": {
   "clf": "ตัว",
   "english": "salmon",
   "phrase": "ปลาแซลมอนสองตัว",
@@ -8819,13 +8819,13 @@
   "phrase": "พรมแปดผืน",
   "phrase_en": "eight rugs"
  },
- "พรมแดน::border": {
+ "พรมแดน::border (the line itself)": {
   "clf": "ด้าน",
   "english": "borders",
   "phrase": "พรมแดนหกด้าน",
   "phrase_en": "six borders"
  },
- "พรรค::political party": {
+ "พรรค::political party (short form)": {
   "clf": "self",
   "english": "political parties",
   "phrase": "สองพรรค",
@@ -8843,7 +8843,7 @@
   "phrase": "สิบพรรษา",
   "phrase_en": "ten years in robes"
  },
- "พระจันทร์::the moon": {
+ "พระจันทร์::the moon (everyday)": {
   "clf": "ดวง",
   "english": "moons",
   "phrase": "พระจันทร์เจ็ดดวง",
@@ -8909,7 +8909,7 @@
   "phrase": "พระอาจารย์แปดรูป",
   "phrase_en": "eight teacher monks"
  },
- "พระอาทิตย์::the sun": {
+ "พระอาทิตย์::the sun (everyday)": {
   "clf": "ดวง",
   "english": "suns",
   "phrase": "พระอาทิตย์สองดวง",
@@ -9567,7 +9567,7 @@
   "phrase": "ภัยแล้งสองครั้ง",
   "phrase_en": "two droughts"
  },
- "ภาค::region": {
+ "ภาค::region (of Thailand: the North, the South)": {
   "clf": "self",
   "english": "regions",
   "phrase": "สามภาค",
@@ -9661,7 +9661,7 @@
   "clf": null,
   "why": "poetic; not counted"
  },
- "ภูมิภาค::region": {
+ "ภูมิภาค::region (of a country or the world)": {
   "clf": "self",
   "english": "regions",
   "phrase": "หกภูมิภาค",
@@ -9801,7 +9801,7 @@
   "phrase": "มะละกอสองลูก",
   "phrase_en": "two papayas"
  },
- "มะลิ::jasmine": {
+ "มะลิ::jasmine (short form)": {
   "clf": "ดอก",
   "english": "jasmine flowers",
   "phrase": "มะลิสี่ดอก",
@@ -10531,7 +10531,7 @@
   "phrase": "รถเอสยูวีเก้าคัน",
   "phrase_en": "nine SUVs"
  },
- "รถแท็กซี่::taxi": {
+ "รถแท็กซี่::taxi (longer form)": {
   "clf": "คัน",
   "english": "taxis",
   "phrase": "รถแท็กซี่สี่คัน",
@@ -11059,7 +11059,7 @@
   "phrase": "รุ่นพี่สามคน",
   "phrase_en": "three seniors"
  },
- "รุ้ง::rainbow": {
+ "รุ้ง::rainbow (short form)": {
   "clf": "ตัว",
   "english": "rainbows",
   "phrase": "รุ้งสองตัว",
@@ -11265,7 +11265,7 @@
   "phrase": "ร้านแว่นสองแห่ง",
   "phrase_en": "two optician's shops"
  },
- "ฤกษ์ดี::auspicious time": {
+ "ฤกษ์ดี::auspicious time (a good one)": {
   "clf": "ฤกษ์",
   "english": "auspicious times",
   "phrase": "ฤกษ์ดีสามฤกษ์",
@@ -11637,7 +11637,7 @@
   "phrase": "ลูกตาสองข้าง",
   "phrase_en": "two eyeballs"
  },
- "ลูกธนู::arrow": {
+ "ลูกธนู::arrow (for a bow)": {
   "clf": "ดอก",
   "english": "arrows",
   "phrase": "ลูกธนูเก้าดอก",
@@ -11715,7 +11715,7 @@
   "phrase": "ลูกวัวหกตัว",
   "phrase_en": "six calves"
  },
- "ลูกศร::arrow": {
+ "ลูกศร::arrow (the sign)": {
   "clf": "ดอก",
   "english": "arrows",
   "phrase": "ลูกศรสองดอก",
@@ -11977,7 +11977,7 @@
   "phrase": "วงเวียนสี่แห่ง",
   "phrase_en": "four roundabouts"
  },
- "วงแหวน::ring": {
+ "วงแหวน::ring (ring-shaped thing)": {
   "clf": "วง",
   "english": "rings",
   "phrase": "วงแหวนหกวง",
@@ -12197,7 +12197,7 @@
   "phrase": "แปดวิชา",
   "phrase_en": "eight subjects"
  },
- "วิญญาณ::spirit / soul": {
+ "วิญญาณ::spirit / soul (of the dead)": {
   "clf": "ดวง",
   "english": "spirits",
   "phrase": "วิญญาณสี่ดวง",
@@ -12967,7 +12967,7 @@
   "phrase": "สะโพกสองข้าง",
   "phrase_en": "two hips"
  },
- "สัก::teak": {
+ "สัก::teak (short form)": {
   "clf": "ต้น",
   "english": "teaks",
   "phrase": "สักสองต้น",
@@ -13171,7 +13171,7 @@
   "phrase": "สามีสี่คน",
   "phrase_en": "four husbands"
  },
- "สามเณร::novice monk": {
+ "สามเณร::novice monk (more formal)": {
   "clf": "รูป",
   "english": "novice monks",
   "phrase": "สามเณรห้ารูป",
@@ -14693,7 +14693,7 @@
   "phrase": "ห่วงสามอัน",
   "phrase_en": "three rings"
  },
- "ห่วงโซ่::chain": {
+ "ห่วงโซ่::chain (of linked things: food chain)": {
   "clf": "self",
   "english": "chains",
   "phrase": "สามห่วงโซ่",
@@ -14729,7 +14729,7 @@
   "phrase": "ห้องขังเก้าห้อง",
   "phrase_en": "nine holding cells"
  },
- "ห้องครัว::kitchen": {
+ "ห้องครัว::kitchen (the room)": {
   "clf": "ห้อง",
   "english": "kitchens",
   "phrase": "ห้องครัวสองห้อง",
@@ -14861,7 +14861,7 @@
   "phrase": "ห้าเหลี่ยมหกรูป",
   "phrase_en": "six pentagons"
  },
- "อก::chest": {
+ "อก::chest (short form)": {
   "clf": null,
   "why": "unsure: Thai rarely counts the chest"
  },
@@ -17175,7 +17175,7 @@
   "phrase": "เมรุสองหลัง",
   "phrase_en": "two crematoria"
  },
- "เมล::email": {
+ "เมล::email (short form)": {
   "clf": "ฉบับ",
   "english": "emails",
   "phrase": "เมลสามฉบับ",
@@ -18275,7 +18275,7 @@
   "phrase": "แตงกวาแปดลูก",
   "phrase_en": "eight cucumbers"
  },
- "แตงจีน::watermelon": {
+ "แตงจีน::watermelon (Southern)": {
   "clf": "ลูก",
   "english": "watermelons",
   "phrase": "แตงจีนสองลูก",
@@ -18813,7 +18813,7 @@
   "phrase": "แรงงานเจ็ดคน",
   "phrase_en": "seven workers"
  },
- "แรงดัน::pressure": {
+ "แรงดัน::pressure (force: of water, electricity)": {
   "clf": null,
   "why": "measured, not counted"
  },
@@ -19609,7 +19609,7 @@
   "phrase": "ใบนัดเจ็ดใบ",
   "phrase_en": "seven appointment cards"
  },
- "ใบประกาศ::certificate": {
+ "ใบประกาศ::certificate (an award, a course)": {
   "clf": "ใบ",
   "english": "certificates",
   "phrase": "ใบประกาศหกใบ",
@@ -19627,7 +19627,7 @@
   "phrase": "ใบมะกรูดสองใบ",
   "phrase_en": "two kaffir lime leaves"
  },
- "ใบรับรอง::certificate": {
+ "ใบรับรอง::certificate (that something is so)": {
   "clf": "ใบ",
   "english": "certificates",
   "phrase": "ใบรับรองห้าใบ",

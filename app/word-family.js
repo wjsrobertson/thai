@@ -98,10 +98,11 @@ function entryOf(key) {
   return !others.length && compoundParts[key] ? null : { of, words: [of, ...others] }; // Word by word has its parts already
 }
 
-function wordText(box, card, known) {
+function wordText(box, card, known, means = brief(card.english)) {
   const th = popEl('span', 'wf-th', card.thai);
   th.lang = 'th';
-  box.append(th, popEl('span', 'wf-en', (known ? '✓ ' : '') + brief(card.english)));
+  box.append(th, popEl('span', 'wf-en', (known ? '✓ ' : '') + means));
+  if (means !== brief(card.english)) box.classList.add('full');
   return box;
 }
 
@@ -125,7 +126,8 @@ export function familySection(card) {
   box.append(popEl('div', 'tones-head', 'Word family'));
   if (all.length < FAMILY_WEB) {
     const chips = popEl('span', 'wf-chips');
-    chips.append(...words.map((k) => wordText(popEl('span', 'wf-word' + (known(k) ? ' known' : '')), cardOf(k), known(k))));
+    const means = meaningsOf([key, ...words]);
+    chips.append(...words.map((k) => wordText(popEl('span', 'wf-word' + (known(k) ? ' known' : '')), cardOf(k), known(k), means.get(k))));
     open.append(chips, line);
     box.append(open);
     return box;
@@ -134,8 +136,9 @@ export function familySection(card) {
   open.append(web, line);
   box.append(open);
   const out = seat(words, of, SMALL);
+  const means = meaningsOf([of, ...words]);
   const draw = () => {
-    const node = (k, cls) => wordText(popEl('span', `wf-word${cls}${known(k) ? ' known' : ''}`), cardOf(k), known(k));
+    const node = (k, cls) => wordText(popEl('span', `wf-word${cls}${known(k) ? ' known' : ''}`), cardOf(k), known(k), means.get(k));
     const nodes = [node(of, of === key ? ' middle' : ' middle from'), ...words.map((k) => node(k, k === key ? ' lit' : ''))];
     const { all: at, high } = placeWeb(web, nodes, out, 190 * textScale(), 40, (o) => !known(o.key) || o.key === key);
     // The rest of the family as dots among them, as on the map it opens (2026-12-31, the user's request); only to look at here.
@@ -210,6 +213,27 @@ function webPlaces(key) {
 // A meaning in short, for a word in the web; the list and its dialog have the whole.
 const brief = (en) => en.replace(/\s*\([^)]*\)/g, '').split(/\s*[;/,](?:\s|$)/)[0].trim() || en;
 
+// What each of these is called on one web: in short, unless another has the same, when those say more, as much as tells them
+// apart: first what's in brackets, then the whole meaning (2027-01-01, the user: "Why are there two words for secret", of
+// ความลับ, เคล็ดลับ and ลับ, whose cards did say).
+function meaningsOf(keys) {
+  const en = (k) => cardOf(k).english;
+  const ways = [brief, (e) => e.match(/^(?:\([^)]*\)|[^(;/,]|[;/,](?!\s|$))+/)?.[0].trim() || e, (e) => e];
+  const out = new Map();
+  let left = [...new Set(keys)];
+  for (const [i, way] of ways.entries()) {
+    const thais = new Map(); // what it'd be called -> the spellings called that
+    for (const k of left) {
+      const said = way(en(k)).toLowerCase();
+      if (!thais.has(said)) thais.set(said, new Set());
+      thais.get(said).add(cardOf(k).thai);
+    }
+    for (const k of left) if (i === ways.length - 1 || thais.get(way(en(k)).toLowerCase()).size === 1) out.set(k, way(en(k)));
+    left = left.filter((k) => !out.has(k));
+  }
+  return out;
+}
+
 // None off the edge or over another: each pushed clear, up or down, whichever is nearer. The middle stays. False if they
 // don't fit at this height.
 function settle(all, wide, high) {
@@ -239,13 +263,15 @@ function settle(all, wide, high) {
 // goes to, the most used nearest, and the map names them as it's zoomed (word-map.js).
 function drawWeb(web, map, key, again = false) {
   const { out } = webPlaces(key);
+  const rest = restOf(key, out);
+  const means = meaningsOf([key, ...out.map((o) => o.key), ...rest.map((r) => r.key)]);
   const look = knownLook();
   const known = (k) => look.card(cardOf(k)) === 1;
   const node = (k, middle) => {
     const c = cardOf(k);
     const b = popEl('button', 'wf-word' + (middle ? ' middle' : '') + (known(k) ? ' known' : ''));
     b.type = 'button';
-    wordText(b, c, known(k));
+    wordText(b, c, known(k), means.get(k));
     const on = middle ? 0 : kidsOf(k).filter((x) => x !== key).length; // where it leads (2026-12-31): สนใจ +2
     if (on) b.firstChild.append(popEl('span', 'wf-on', `+${on}`));
     b.title = middle ? `Open ${c.thai}` : `${c.thai}'s family`;
@@ -262,7 +288,6 @@ function drawWeb(web, map, key, again = false) {
   // that's all of it, the lists a scroll away (2026-12-31, the user's request; it stopped at 500, as a computer's does).
   const { all, lines, high } = placeWeb(web, nodes, out, Math.round(Math.max(320 * textScale(), Math.min(PHONE_LAYOUT.matches ? Infinity : 500, web.dataset.room))), 50, (o) => !known(o.key));
   if (web.clientWidth !== wide && !again) return drawWeb(web, map, key, true); // that height brought a scroll bar
-  const rest = restOf(key, out);
   if (!rest.length) return map.show([], { wide, high });
   const svg = web.querySelector('svg');
   const free = dotRoom(all, rest.length, wide, high);

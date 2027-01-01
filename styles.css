@@ -3536,6 +3536,7 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-th { display: block; font-size: calc(19px * var(--fs, 1)); line-height: 1.45; overflow-wrap: anywhere; }
 .wf-word.middle .wf-th { font-size: calc(30px * var(--fs, 1)); font-weight: 700; }
 .wf-en { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: calc(13px * var(--fs, 1)); }
+.wf-word.full .wf-en { -webkit-line-clamp: 4; } /* said in full, as another here has the same short meaning (meaningsOf) */
 /* The map (word-map.js, 2026-12-31): a word with no room yet is a dot, then its Thai alone, then with its meaning. One finger
    scrolls the dialog until it's zoomed in, then moves the map. */
 .pop-map { overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; }

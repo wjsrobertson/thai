@@ -193,7 +193,7 @@
 ทรงพระเจริญ::long live the King
 ทรงพลัง::powerful
 ทศนิยมสองตำแหน่ง::two decimal places
-ทองคำ::gold
+ทองคำ::gold (the metal)
 ทอดพระเนตร::to look (royal)
 ทอดมัน::fish cakes
 ทักทาย::to greet
@@ -216,7 +216,7 @@
 ที่หนึ่ง::first / 1st
 ทุกตัว::every one of them (animals, things)
 ทุกตัว::for all (∀)
-ทุกสิ่งทุกอย่าง::everything
+ทุกสิ่งทุกอย่าง::everything (stronger)
 ทุนนิยม::capitalism
 ท่องเที่ยว::to travel; tourism
 ท้อแท้::discouraged
@@ -294,7 +294,7 @@
 ฝึกหมา::to train a dog
 ฝ่าบาท::Your Highness
 ฝ่ามือ::palm (of the hand)
-พรมแดน::border
+พรมแดน::border (the line itself)
 พระองค์::(classifier) kings, senior royals and the Buddha
 พระเครื่อง::amulet
 พริกน้ำส้ม::chillies in vinegar (for noodles)
@@ -321,7 +321,7 @@
 ภาษาบาลีสันสกฤต::Pali and Sanskrit
 ภูผา::mountain, rocky hill (poetic)
 ภูมิคุ้มกัน::immunity
-ภูมิภาค::region
+ภูมิภาค::region (of a country or the world)
 ภูมิศาสตร์::geography
 ภูมิอากาศ::climate
 ภูมิแพ้::allergy
@@ -456,7 +456,7 @@
 สามจุดห้า::3.5 — three point five
 สามสิบ::30 — thirty
 สามสิบบาทรักษาทุกโรค::"30 baht treats every disease"
-สามเณร::novice monk
+สามเณร::novice monk (more formal)
 สายไม่ว่าง::the line is busy
 สารคดี::documentary; non-fiction
 สารพัด::all sorts of, every kind of
@@ -484,7 +484,7 @@
 ส่งข้อความ::to send a text
 ส่งต่างประเทศ::to send abroad
 ส่งเงินให้ทางบ้าน::to send money home
-หกล้ม::to fall over
+หกล้ม::to fall over (trip or slip)
 หกสิบ::60 — sixty
 หกใส่::to spill on
 หงส์แดง::Liverpool (lit. red swans)
@@ -534,7 +534,7 @@
 อะไรเงี้ย::and stuff, that kind of thing
 อะไหล่::spare parts
 อันดับ::rank, place (in order)
-อันที่จริง::actually, in fact
+อันที่จริง::actually, in fact (more formal)
 อันเดียว::just one
 อาการ::symptom / condition
 อาข่า::Akha (their own name)
