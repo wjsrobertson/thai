@@ -303,8 +303,12 @@ def word_families(open_app):
         show('ใจ')
         a.ok('under In stories', a.js("document.querySelector('.pop-context').nextElementSibling.classList.contains('pop-family')"))
         a.ok('a big family: a small web of six', len(words()) == 6 and a.text('.pop-family .wf-word.middle .wf-th') == 'ใจ', words())
+        fills = lambda: a.js("['middle', 'lit'].map((c) => { const e = document.querySelector('.wf-small .' + c); return e && getComputedStyle(e).backgroundColor; })")
+        accent = fills()[0]
+        a.ok('its own word, in the middle, is the one filled', fills()[1] is None and not a.js("!!document.querySelector('.wf-small .from')"), fills())
         show('ใจดี')
         a.ok("a word that makes none: its part's family, itself lit", a.text('.pop-family .wf-word.middle .wf-th') == 'ใจ' and a.text('.pop-family .wf-word.lit .wf-th') == 'ใจดี', words())
+        a.ok('and the one filled, not the word whose family it is', fills()[1] == accent != fills()[0], fills())
         a.tap('.pop-family .wf-open')
         a.ok('it opens that family', a.text('.wf-web:not(.wf-small) .middle .wf-th') == 'ใจ')
         show('รถเมล์')

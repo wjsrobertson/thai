@@ -3561,7 +3561,10 @@ button.gr-tile { border-color: var(--control-border); cursor: pointer; }
 .wf-small .wf-th { font-size: calc(17px * var(--fs, 1)); }
 .wf-small .middle { padding: 5px 14px; border-radius: 18px; }
 .wf-small .middle .wf-th { font-size: calc(23px * var(--fs, 1)); }
-.wf-word.lit { border: 2px solid var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--panel-2); color: var(--ink); font-weight: 600; }
+.wf-word.lit { border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+/* The word whose family it is, when that's not the dialog's own: outlined, so the dialog's is the one filled (2027-01-01, the
+   user's report: รังนก's dialog had นก highlighted). */
+.wf-small .middle.from { border: 2px solid var(--muted); background: var(--panel-2); color: var(--ink); }
 .wf-chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
 .wf-chips .wf-word { position: static; transform: none; max-width: 100%; cursor: inherit; }
 /* Vocabulary's Word families: the word large, what it means, how many you know, and its most used words. */

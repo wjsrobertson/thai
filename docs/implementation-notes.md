@@ -15015,6 +15015,7 @@ The user: "It is a shame we can't show all the links, but of course there are to
   what another word is made of, and their own dialogs show the family they came from, without them.
 - **A small family's chips open the family too**, as anywhere on the small web does (the user's call: "It should always open the word familly dialog"); each had opened its own word.
 - **Dots in the small web too** (the user's request): the 45 most used after the named ones, smaller than the map's. All of ใจ's 82 were a solid block at that size. Only to look at: the whole web is one button.
+- **The small web fills the dialog's own word**, not the word whose family it is, which is outlined (`.middle.from`; the user's report, 2027-01-01: รังนก "bird's nest" had นก highlighted, itself only tinted).
 - **Over the Dictionary** (the user's report), a dialog starts under Thai | English, not under the search, which it covers (`placeUnderRow`); the picker and One by one too.
 
 ## Origins' Chinese can be heard (2026-12-31)

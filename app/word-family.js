@@ -136,7 +136,7 @@ export function familySection(card) {
   const out = seat(words, of, SMALL);
   const draw = () => {
     const node = (k, cls) => wordText(popEl('span', `wf-word${cls}${known(k) ? ' known' : ''}`), cardOf(k), known(k));
-    const nodes = [node(of, ' middle'), ...words.map((k) => node(k, k === key ? ' lit' : ''))];
+    const nodes = [node(of, of === key ? ' middle' : ' middle from'), ...words.map((k) => node(k, k === key ? ' lit' : ''))];
     const { all: at, high } = placeWeb(web, nodes, out, 190 * textScale(), 40, (o) => !known(o.key) || o.key === key);
     // The rest of the family as dots among them, as on the map it opens (2026-12-31, the user's request); only to look at here.
     const rest = restOf(of, out).slice(0, SMALL_DOTS);
