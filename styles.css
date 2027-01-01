@@ -4243,6 +4243,12 @@ html.dialog-kb .modal.confirm-modal {
 }
 @media (hover: hover) { .move-row:hover { background: var(--panel-2); } }
 .move-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A folder in it (folderChoices): its lists in from a line, as the picker's. */
+.move-folder { display: flex; flex-direction: column; }
+.move-folder-head .vp-caret { width: 12px; }
+.move-folder-head .page-icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.move-folder-rows { display: flex; flex-direction: column; margin-left: 17px; padding-left: 9px; border-left: 1px solid var(--border); }
+.move-folder-rows[hidden] { display: none; }
 .move-tick { color: var(--good); font-weight: 700; }
 .move-count { margin-left: auto; color: var(--muted); font-size: calc(14px * var(--fs, 1)); white-space: nowrap; }
 .move-new { color: var(--accent); font-weight: 600; }

@@ -1,6 +1,7 @@
 // Your lists of words and phrases.
 import { syncReviewOnly } from './cards.js';
 import { renderDictionary } from './dictionary.js';
+import { folderChoices } from './list-folders.js';
 import { setView } from './nav.js';
 import { openDeckPicker, renderDeckPicker } from './picker.js';
 import { currentScope, renderDeckButton, scopeCache, selectDeck } from './scopes.js';
@@ -312,11 +313,11 @@ export function listNames(lists) {
 // `kind`: word lists, or story lists (STORY_LISTS, 2026-11-22: a saved story's Change and Move).
 const WORD_LISTS = {
   lists: () => recentFirst(listsOfKind('words')), change: (id, fn) => changeList(id, fn), create: (name, o) => createList(name, o),
-  setTarget: (id) => setTarget(id), key: 'words', one: 'word', many: 'words', also: 'Add new words there too',
+  setTarget: (id) => setTarget(id), key: 'words', one: 'word', many: 'words', of: 'words', also: 'Add new words there too',
 };
 const PHRASE_LISTS = {
   lists: () => recentFirst(listsOfKind('phrases')), change: (id, fn) => changeList(id, fn), create: (name, o) => createList(name, { ...o, kind: 'phrases' }),
-  setTarget: (id) => setTarget(id), key: 'words', one: 'phrase', many: 'phrases', also: 'Add new phrases there too',
+  setTarget: (id) => setTarget(id), key: 'words', one: 'phrase', many: 'phrases', of: 'phrases', also: 'Add new phrases there too',
 };
 export const LIST_KINDS = { words: WORD_LISTS, phrases: PHRASE_LISTS };
 export function openMoveWords(keys, what, fromId, kind = WORD_LISTS) {
@@ -325,7 +326,7 @@ export function openMoveWords(keys, what, fromId, kind = WORD_LISTS) {
   els.moveDefault.checked = false;
   els.moveDefault.closest('label').hidden = false; // openListChooser hides it
   els.moveDefaultLabel.textContent = kind.also;
-  const rows = kind.lists().map((l) => {
+  const rows = folderChoices(kind.of, kind.lists(), fromId, (l) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'move-row';
@@ -371,7 +372,7 @@ export function openListChooser({ title, kind, current, pick, newName = null, ex
     closeMoveWords();
     pick(id);
   };
-  const rows = kind.lists().filter((l) => l.id !== exclude).map((l) => { // exclude: Move items' own list
+  const rows = folderChoices(kind.of, kind.lists().filter((l) => l.id !== exclude), current ?? exclude, (l) => { // exclude: Move items' own list
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'move-row';

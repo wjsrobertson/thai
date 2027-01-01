@@ -224,7 +224,7 @@ function changeAlphaList(id, change) {
 }
 export const ALPHA_LISTS = {
   lists: () => recentFirst(getAlphaLists()), change: changeAlphaList, create: createAlphaList, setTarget: setAlphaTarget,
-  key: 'letters', one: 'letter', many: 'letters', also: 'Add new letters there too',
+  key: 'letters', one: 'letter', many: 'letters', of: 'letters', also: 'Add new letters there too',
 };
 // After a change: the bookmarks; Cards made again when next opened; on the list's own page a letter taken out stays,
 // faded, to put back (as a classifier's does).

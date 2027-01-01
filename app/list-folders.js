@@ -1,7 +1,7 @@
 // Folders for your lists, in the pickers' own-lists tabs (2027-01-01, the user: "Can we add a folders feature to the lists? … We
 // could drag and drop rows into / out of folders perhaps"). One level, each of one kind of list. A list says which it's in
 // (`folder`, and `foldered`, when it was last put in or taken out, for merging backups); the folders are store.folders. A list whose
-// folder is gone is just in none. Everywhere else (Change's dialog, Vocabulary's Your lists) lists are as they were.
+// folder is gone is just in none. The dialogs that ask which list show them too (folderChoices); Vocabulary's Your lists doesn't.
 import { askListName, listTime, openListChooser } from './lists.js';
 import { ICON_DELETE, ICON_MOVE, ICON_RENAME, renderDeckPicker, rowMenu } from './picker.js';
 import { els, state } from './state.js';
@@ -145,6 +145,38 @@ export function folderedRows(lists, of, rowOf, q = '') {
       else rows.append(popEl('p', 'list-folder-none', "Empty. Hold a list and drag it here, or tap its ⋯."));
       box.append(rows);
     }
+    return box;
+  });
+  return [...boxes, ...lists.filter((l) => !ids.has(l.folder)).map(rowOf)];
+}
+
+// The same in the dialogs that ask which list (Put … in, Move to, Add to; 2027-01-01, the user: "it should display folders. if
+// current list is in a folder, it should be open by default"): a folder is a row that opens in place, all closed but the one
+// `near`, the list it's about, is in. What's opened here isn't kept, nor does the picker's go by it. `of` undefined: no lists
+// (Move to folder's choice of folders).
+export function folderChoices(of, lists, near, rowOf) {
+  const time = (f) => Math.max(f.changed || 0, ...lists.filter((l) => l.folder === f.id).map(listTime));
+  const shown = of ? foldersOf(of).filter((f) => lists.some((l) => l.folder === f.id)).sort((a, b) => time(b) - time(a)) : [];
+  const ids = new Set(shown.map((f) => f.id));
+  const home = of && listsIn(loadStore(), of).find((l) => l.id === near)?.folder;
+  const boxes = shown.map((f) => {
+    const own = lists.filter((l) => l.folder === f.id);
+    const box = popEl('div', 'move-folder');
+    const head = popEl('button', 'move-row move-folder-head');
+    head.type = 'button';
+    const caret = popEl('span', 'vp-caret');
+    caret.setAttribute('aria-hidden', 'true');
+    head.append(caret, lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.group), popEl('span', 'list-folder-name', f.name), popEl('span', 'move-count', plural(own.length, 'list')));
+    const rows = popEl('div', 'move-folder-rows');
+    rows.append(...own.map(rowOf));
+    const show = (open) => {
+      rows.hidden = !open;
+      caret.textContent = open ? '▾' : '▸';
+      head.setAttribute('aria-expanded', String(open));
+    };
+    show(f.id === home);
+    head.addEventListener('click', () => show(rows.hidden));
+    box.append(head, rows);
     return box;
   });
   return [...boxes, ...lists.filter((l) => !ids.has(l.folder)).map(rowOf)];

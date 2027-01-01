@@ -808,6 +808,40 @@ def list_folders(open_app):
 
 
 @test
+def folders_in_dialogs(open_app):
+    """The dialogs that ask which list show folders: closed but for the one the list it's about is in."""
+    with open_app(size='390x664') as a:
+        ids = a.ev("['Food', 'Travel', 'Work', 'Loose'].map((n) => createList(n).id)")
+        a.ev(f"(() => {{ const s = loadStore(); s.folders = [{{ id: 'fa', name: 'Trip', of: 'words', changed: 1 }}, {{ id: 'fb', name: 'Home', of: 'words', changed: 2 }}, {{ id: 'fc', name: 'Empty', of: 'words', changed: 3 }}, {{ id: 'fp', name: 'Phrases only', of: 'phrases', changed: 3 }}]; for (const [i, f] of [[0, 'fa'], [1, 'fa'], [2, 'fb']]) s.lists.find((l) => l.id === {json.dumps(ids)}[i]).folder = f; saveStore(s); }})()")
+        look = lambda: a.js("""[...document.querySelectorAll('#move-lists .move-folder')].map((f) => [f.querySelector('.list-folder-name').textContent, f.querySelector('.move-folder-head').getAttribute('aria-expanded') === 'true', f.querySelector('.move-folder-rows').checkVisibility()]).sort()""")
+        names = lambda: sorted(a.js("[...document.querySelectorAll('#move-lists .move-row:not(.move-new) .move-name')].filter((e) => e.checkVisibility()).map((e) => e.textContent)"))
+        key = a.ev("cardKey(state.decks.find((d) => listedTopic(d) && !d.phrases).cards[0])")
+        a.ev(f"(() => {{ changeList({ids[0]!r}, (l) => {{ l.words.push({key!r}); }}); openMoveWords([{key!r}], 'x', {ids[0]!r}); }})()")
+        a.ok("Put in: its list's folder open, the other closed, none empty", look() == [['Home', False, False], ['Trip', True, True]], look())
+        a.ok('and the list ticked, in view, with the focus', a.js("document.activeElement.querySelector('.move-tick')?.textContent") == '✓' and names() == ['Food', 'Loose', 'Travel'], names())
+        a.js("[...document.querySelectorAll('.move-folder-head')].find((e) => e.textContent.includes('Home')).click()")
+        a.ok('a tap opens another, the dialog still there', look() == [['Home', True, True], ['Trip', True, True]] and a.shown('#move-modal') and 'Work' in names(), look())
+        a.js("[...document.querySelectorAll('#move-lists .move-row')].find((e) => e.querySelector('.move-name')?.textContent === 'Work').click()")
+        a.ok('a list in it picked: moved there', a.ev(f"listById({ids[2]!r}).words.length") == 1 and a.ev(f"listById({ids[0]!r}).words.length") == 0 and not a.shown('#move-modal'))
+        pick = lambda **o: a.ev(f"openListChooser({{ title: 'Add words to', kind: listKindsOf('words'), pick() {{}}, current: {json.dumps(o.get('current'))}, exclude: {json.dumps(o.get('exclude'))} }})")
+        pick(current=ids[2])
+        a.ok("Add to: the current list's folder open", look() == [['Home', True, True], ['Trip', False, False]], look())
+        a.ev('closeMoveWords()')
+        pick(current=ids[3])
+        a.ok('current in none: all closed', look() == [['Home', False, False], ['Trip', False, False]] and names() == ['Loose'], look())
+        a.ev('closeMoveWords()')
+        pick(exclude=ids[0])
+        a.ok('Move from a list: its folder open, without it', look() == [['Home', False, False], ['Trip', True, True]] and names() == ['Loose', 'Travel'], names())
+        a.ev('closeMoveWords()')
+        pick(exclude=ids[2])
+        a.ok('a folder with only the list left out: not shown', look() == [['Trip', False, False]], look())
+        a.key('Escape')
+        a.ok('Escape closes it', not a.shown('#move-modal'))
+        a.clean('Folders in dialogs')
+        return a
+
+
+@test
 def list_swipes(open_app):
     """The picker's lists and folders swiped: right, to a folder; left, Delete; each undone by its toast. Every kind's Delete undone."""
     with open_app(size='390x763') as a:

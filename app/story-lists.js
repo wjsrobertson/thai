@@ -49,7 +49,7 @@ export function changeStoryList(id, change) {
 
 export const STORY_LISTS = {
   lists: () => recentFirst(getStoryLists()), change: changeStoryList, create: createStoryList, setTarget: setStoryTarget,
-  key: 'stories', one: 'story', many: 'stories', also: 'Save new stories there too',
+  key: 'stories', one: 'story', many: 'stories', of: 'stories', also: 'Save new stories there too',
 };
 
 // After a change: the lists' scopes rebuilt, the bookmarks repainted, the topic button. Read isn't redrawn, so a story read aloud carries on, and one taken out

@@ -456,7 +456,7 @@ export function changeClfList(id, change) {
 
 export const CLF_LISTS = {
   lists: () => recentFirst(getClfLists()), change: changeClfList, create: createClfList, setTarget: setClfTarget,
-  key: 'clfs', one: 'classifier', many: 'classifiers', also: 'Add new classifiers there too',
+  key: 'clfs', one: 'classifier', many: 'classifiers', of: 'clfs', also: 'Add new classifiers there too',
 };
 
 // A list's classifiers, newest added first, those still in the data.
