@@ -380,6 +380,17 @@ export function openListChooser({ title, kind, current, pick, newName = null, ex
   (els.moveLists.querySelector('[aria-current]') || els.moveLists.firstChild).focus();
 }
 
+// The same dialog with a list's own actions, from its ⋯ in the picker (rowMenu).
+export function openRowMenu(title, rows) {
+  state.moving = { lastFocus: document.activeElement };
+  els.moveTitle.textContent = title;
+  els.moveDefault.closest('label').hidden = true;
+  els.moveLists.replaceChildren(...rows);
+  els.moveModal.hidden = false;
+  setModalOpen(true);
+  rows[0].focus();
+}
+
 export function closeMoveWords() {
   const m = state.moving;
   if (!m) return;

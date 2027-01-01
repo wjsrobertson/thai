@@ -717,6 +717,13 @@ html.modal-open body {
 .list-row-count { flex: none; white-space: pre; color: var(--muted); font-size: calc(17px * var(--fs, 1)); font-variant-numeric: tabular-nums; } /* " · 2" after the name, never cut (listCount) */
 .list-tool { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
 .list-tool .page-icon { width: 20px; height: 20px; }
+:root .list-tool.list-more { border-color: transparent; background: none; } /* ⋯ (rowMenu) */
+.list-more .page-icon { width: 24px; height: 24px; stroke-width: 3; }
+.row-menu-item { gap: 14px; min-height: 56px; }
+.row-menu-item .page-icon { flex: none; width: 22px; height: 22px; color: var(--muted); }
+.row-menu-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row-menu-sub { color: var(--muted); font-size: calc(14px * var(--fs, 1)); }
+.row-menu-item.danger :is(.row-menu-name, .page-icon) { color: var(--again); }
 /* A folder of lists (2027-01-01, list-folders.js): a row as a list's, then its lists, in from a line; every row's buttons in one column. */
 .list-folder { margin: 0 8px 8px; border-radius: 10px; }
 .list-folder-top { display: flex; align-items: center; gap: 4px; }

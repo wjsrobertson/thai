@@ -3,7 +3,7 @@
 // (`folder`, and `foldered`, when it was last put in or taken out, for merging backups); the folders are store.folders. A list whose
 // folder is gone is just in none. Everywhere else (Change's dialog, Vocabulary's Your lists) lists are as they were.
 import { askListName, listTime, openListChooser } from './lists.js';
-import { ICON_DELETE, ICON_RENAME, renderDeckPicker, rowTool } from './picker.js';
+import { ICON_DELETE, ICON_RENAME, renderDeckPicker, rowMenu } from './picker.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore, saveStore, setPreferences } from './store.js';
 import { confirmDialog, lineIcon, PAGE_ICONS, plural, popEl, swallowClicks, toast } from './ui.js';
@@ -101,12 +101,15 @@ export function folderedRows(lists, of, rowOf, q = '') {
     });
     const top = popEl('div', 'list-folder-top');
     top.append(head);
-    if (arrange) top.append(rowTool('list-rename', ICON_RENAME, `Rename the folder '${f.name}'`, () => renameFolder(f)), rowTool('list-delete danger', ICON_DELETE, `Delete the folder '${f.name}'`, () => deleteFolder(f)));
+    if (arrange) top.append(rowMenu(f.name, 'folder', [
+      [ICON_RENAME, 'Rename', '', () => renameFolder(f)],
+      [ICON_DELETE, 'Delete folder', 'Its lists are kept', () => deleteFolder(f), true],
+    ]));
     box.append(top);
     if (open) {
       const rows = popEl('div', 'list-folder-rows');
       if (own.length) rows.append(...own.map(rowOf));
-      else rows.append(popEl('p', 'list-folder-none', "Empty. Hold a list and drag it here, or tap its folder button."));
+      else rows.append(popEl('p', 'list-folder-none', "Empty. Hold a list and drag it here, or tap its ⋯."));
       box.append(rows);
     }
     return box;
@@ -133,28 +136,26 @@ export function newListButtons(of, newList) {
   return box;
 }
 
-// A list's folder button, once there's a folder: which one, or none, or a new one. What the drag does, by taps.
-export function folderTool(l, of) {
-  return rowTool('list-move-folder', PAGE_ICONS.group, `Put '${l.name}' in a folder`, () => {
-    const all = listsIn(loadStore(), of);
-    const ids = new Set(foldersOf(of).map((f) => f.id));
-    openListChooser({
-      title: `Put '${l.name}' in`,
-      kind: {
-        key: 'lists', one: 'list', many: 'lists',
-        lists: () => [...foldersOf(of).map((f) => ({ id: f.id, name: f.name, lists: all.filter((x) => x.folder === f.id) })), { id: '', name: 'No folder', lists: all.filter((x) => !ids.has(x.folder)) }],
-        create: (name) => createFolder(name, of),
-      },
-      current: ids.has(l.folder) ? l.folder : '',
-      newLabel: '＋ New folder',
-      newName: () => askListName('New folder', '', 'Make folder', 'Name, e.g. Lessons'),
-      pick: (id) => {
-        putInFolder(l.id, of, id || null);
-        els.deckPickerTree.querySelector(`[data-list="${CSS.escape(l.id)}"] .list-move-folder`)?.focus({ preventScroll: true });
-      },
-    });
-    return false;
+// ⋯'s Move to folder: which one, or none, or a new one. What the drag does, by taps.
+export function chooseFolder(l, of) {
+  const all = listsIn(loadStore(), of);
+  const ids = new Set(foldersOf(of).map((f) => f.id));
+  openListChooser({
+    title: `Put '${l.name}' in`,
+    kind: {
+      key: 'lists', one: 'list', many: 'lists',
+      lists: () => [...foldersOf(of).map((f) => ({ id: f.id, name: f.name, lists: all.filter((x) => x.folder === f.id) })), { id: '', name: 'No folder', lists: all.filter((x) => !ids.has(x.folder)) }],
+      create: (name) => createFolder(name, of),
+    },
+    current: ids.has(l.folder) ? l.folder : '',
+    newLabel: '＋ New folder',
+    newName: () => askListName('New folder', '', 'Make folder', 'Name, e.g. Lessons'),
+    pick: (id) => {
+      putInFolder(l.id, of, id || null);
+      els.deckPickerTree.querySelector(`[data-list="${CSS.escape(l.id)}"] .list-more`)?.focus({ preventScroll: true });
+    },
   });
+  return false;
 }
 
 // A list dragged into a folder or out of one. A finger holds it first, as a drag straight off scrolls; a mouse just drags. A copy

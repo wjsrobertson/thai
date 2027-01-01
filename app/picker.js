@@ -4,13 +4,13 @@ import { clfListById, clfSet, renderClfListsPane, renderClfPicker } from './clas
 import { cardKey, nameUnder, openSectionLink, SECTION_LINKS } from './data.js';
 import { vocabSource } from './known.js';
 import {
-  askListName, createList, deleteList, getLists, kindNoun, listById, listCount, listKind, listOpened, listScopeId, listsOfKind, recentFirst, renameList, setTarget,
+  askListName, closeMoveWords, createList, deleteList, getLists, kindNoun, listById, listCount, listKind, listOpened, listScopeId, listsOfKind, openRowMenu, recentFirst, renameList, setTarget,
 } from './lists.js';
 import { setView } from './nav.js';
 import { sortIntoList, sortStoriesIntoList } from './one-by-one.js';
 import { itemKeyOf } from './review.js';
 import { catScopeId, groupScopeId, renderDeckButton, resolveScope, selectDeck, storiesScopeId } from './scopes.js';
-import { canArrange, folderedRows, folderTool, foldersOf, inFolderNamed, newListButtons } from './list-folders.js';
+import { canArrange, chooseFolder, folderedRows, foldersOf, inFolderNamed, newListButtons } from './list-folders.js';
 import { wordHitsSection, wordSearch } from './search.js';
 import { els, state } from './state.js';
 import { getPreferences, loadStore } from './store.js';
@@ -18,7 +18,7 @@ import { renderReading, showStoryPop } from './stories.js';
 import { createStoryList, deleteStoryList, getStoryLists, renameStoryList, savedStories, setStoryTarget } from './story-lists.js';
 import { onSoloStory } from './story-practice.js';
 import { renderTypingPickerPane, startTypingScope } from './typing-page.js';
-import { addToName, fmtCount, lineIcon, pEl, popEl, setModalOpen, textWithArrows, TOUCH_SCREEN } from './ui.js';
+import { addToName, fmtCount, lineIcon, PAGE_ICONS, pEl, popEl, setModalOpen, textWithArrows, TOUCH_SCREEN } from './ui.js';
 import { startVocabRun } from './vocab.js';
 import { isPhraseCard, placeUnderRow } from './word-dialog.js';
 import { freshListCards, renderWordlist, wordMatches } from './wordlist.js';
@@ -271,25 +271,49 @@ export const ICON_RENAME = 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4';
 export const ICON_MOVE = 'M3 12h13M11 7l5 5-5 5M20 5v14';
 export const ICON_REMOVE = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h8';
 export const ICON_DELETE = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6';
-// Each of a row's buttons; the picker's drawn again after what it does.
-export function rowTool(cls, d, label, fn) {
-  const b = popEl('button', `ghost list-tool ${cls}`);
+// Behind one ⋯ since 2027-01-01, named (the user: "the icons take up too much space now. they can be given names/descriptions
+// too"; with folders there were three to a row). `name` heads its dialog; `actions`: [icon, name, what to say under it, what it
+// does, danger]. The picker's drawn again after, unless it returns false, having opened something that does so itself.
+const ICON_MORE = 'M5 12h.01M12 12h.01M19 12h.01';
+export function rowMenu(name, what, actions) {
+  const b = popEl('button', 'ghost list-tool list-more');
   b.type = 'button';
-  b.title = label;
-  b.setAttribute('aria-label', label);
-  b.append(lineIcon('page-icon', '0 0 24 24', d));
-  b.addEventListener('click', async () => {
-    if (await fn() === false) return; // it opened something that draws it again itself
-    if (state.pickerOpen) renderDeckPicker();
+  b.title = `Rename, delete… '${name}'`;
+  b.setAttribute('aria-label', `More for the ${what} '${name}'`);
+  b.setAttribute('aria-haspopup', 'dialog');
+  b.append(lineIcon('page-icon', '0 0 24 24', ICON_MORE));
+  b.addEventListener('click', () => {
+    b.focus({ preventScroll: true }); // to come back to: Safari gives a tapped button none
+    openRowMenu(name, actions.map(([icon, label, sub, fn, danger]) => {
+      const row = popEl('button', `move-row row-menu-item${danger ? ' danger' : ''}`);
+      row.type = 'button';
+      const text = popEl('span', 'row-menu-text');
+      text.append(popEl('span', 'row-menu-name', label), ...(sub ? [popEl('span', 'row-menu-sub', sub)] : []));
+      row.append(lineIcon('page-icon', '0 0 24 24', icon), text);
+      row.addEventListener('click', async () => {
+        closeMoveWords();
+        if (await fn() === false || !state.pickerOpen) return;
+        const at = b.closest('[data-list], [data-folder]')?.dataset;
+        renderDeckPicker();
+        if (at) els.deckPickerTree.querySelector(`${at.list ? `[data-list="${CSS.escape(at.list)}"]` : `[data-folder="${CSS.escape(at.folder)}"] .list-folder-top`} .list-more`)?.focus({ preventScroll: true });
+      });
+      return row;
+    }));
   });
   return b;
 }
-// `l` and `of`, the list and its kind: once there's a folder of the kind, a button to put it in one (2027-01-01).
+// `l` and `of`, the list and its kind.
+const KIND_NOUN = { words: 'words', phrases: 'phrases', stories: 'stories', letters: 'letters', clfs: 'classifiers' };
 export function listRowTools(row, name, rename, del, { l, of }) {
   if (!canArrange()) return row; // Classifiers' lists and the Alphabet's have them too
   const wrap = popEl('div', 'list-row-wrap');
   Object.assign(wrap.dataset, { list: l.id, of }); // for a drag (bindListDrag)
-  wrap.append(row, ...(foldersOf(of).length ? [folderTool(l, of)] : []), rowTool('list-rename', ICON_RENAME, `Rename '${name}'`, rename), rowTool('list-delete danger', ICON_DELETE, `Delete '${name}'`, del));
+  const folder = foldersOf(of).find((f) => f.id === l.folder);
+  wrap.append(row, rowMenu(name, 'list', [
+    [PAGE_ICONS.group, 'Move to folder', folder ? `Now in '${folder.name}'` : 'Not in a folder', () => chooseFolder(l, of)],
+    [ICON_RENAME, 'Rename', '', rename],
+    [ICON_DELETE, 'Delete list', `Its ${KIND_NOUN[of]} stay in the app`, del, true],
+  ]));
   return wrap;
 }
 

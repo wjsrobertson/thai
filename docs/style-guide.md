@@ -67,7 +67,7 @@ beside a ▾, nor a ▾ turned on its side: they can't be told apart.
 **Known small targets:** words in a story's lines and the Thai in notes (inline text, which WCAG
 exempts) and the topic picker's "All of" rows (44 tall, narrower than 44 when short).
 
-**Gestures:** every action is a tap. A page with a ‹ also goes back by a swipe right, from the left edge always, and a dialog with only a ✕ closes by it (2026-12-31). A list row's swipe (Remove, Move, Add; 2026-12-28) is a shortcut for its bookmark and the list's buttons; in Vocabulary (Add to a list, Don't suggest, Remove), for Select into list and the dialog's Remove. A list held and dragged into a folder or out (2027-01-01) does what its folder button does. The long press on a letter tile opens what Details › opens, so
+**Gestures:** every action is a tap. A page with a ‹ also goes back by a swipe right, from the left edge always, and a dialog with only a ✕ closes by it (2026-12-31). A list row's swipe (Remove, Move, Add; 2026-12-28) is a shortcut for its bookmark and the list's buttons; in Vocabulary (Add to a list, Don't suggest, Remove), for Select into list and the dialog's Remove. A list held and dragged into a folder or out (2027-01-01) does what its ⋯ → Move to folder does. The long press on a letter tile opens what Details › opens, so
 the hold is a shortcut, never the only way. It fires on hold and swallows the release, so a slip
 doesn't trigger anything else. ([WCAG 2.5.1 Pointer Gestures](https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html),
 [2.5.2 Pointer Cancellation](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html))
