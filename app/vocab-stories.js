@@ -64,8 +64,12 @@ export function storyWordsOf(d) {
 // in a story about houses though its "back" is known. `known` is by spelling (any meaning; Try next's and Home's
 // count a card solid on Flashcards too, `solid`); where the spelling's answers are by card, the story's own decides.
 export function storyKnows(d, t, known, look, solid = false) {
+  return wordKnown(t, storyOwnCards?.get(d.id)?.get(t), known, look, solid);
+}
+// The same of a word and the card that says its meaning (a line's: storyExamples, word-dialog.js).
+export function wordKnown(t, card, known, look, solid = false) {
   if (known[t] !== 1) return false;
-  const c = look.split(t) && storyOwnCards?.get(d.id)?.get(t);
+  const c = look.split(t) && card;
   if (!c || look.card(c) === 1) return true;
   return solid && (loadStore().items?.[itemKeyOf(cardKey(c), 'th-en')]?.s || 0) >= PROGRESS_SOLID;
 }

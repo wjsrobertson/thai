@@ -3,19 +3,21 @@ import { alphaSaveButton, alphaSets, playButton } from './alphabet.js';
 import { loadWordTimings, sampleFiles, sayingNow, speak, speakerPress, speakSpelling, spellingFor } from './audio.js';
 import { clfData, clfLink, clfPlay, clfThai, loadClf, preloadClf, showClfPop } from './classifiers.js';
 import { cardKey, cardSay, listedTopic } from './data.js';
+import { progressKnown } from './day-log.js';
 import { glyphMatchers, glyphWordsSection } from './letter-dialogs.js';
-import { isScriptSpelling } from './known.js';
+import { isScriptSpelling, knownLook } from './known.js';
 import { reviewButton } from './lists.js';
 import { isInstalled } from './offline.js';
 import { deckOfId } from './scopes.js';
 import { showWordInTopic } from './search.js';
 import { closeSettingsCat } from './settings.js';
 import { els, state } from './state.js';
-import { openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
+import { lineCard, openReading, pauseReadStories, sentenceText, stopReadStories, storyRunOn } from './stories.js';
 import { fitPopWord, flashPart, lightParts, partAt, phraseSpans, phraseWords, tappedPart, toneSection } from './tone-view.js';
 import { appendNoteText, cardNote, EINK, lineIcon, noteText, PHONE_LAYOUT, popEl, sayWord, setModalOpen, speakerIcon, spellIcon, STILL, swallowClicks } from './ui.js';
 import { knowButton } from './vocab.js';
 import { compoundParts, loadCompounds } from './vocab-lists.js';
+import { wordKnown } from './vocab-stories.js';
 import { familySection, loadFamilies } from './word-family.js';
 import { englishMarked } from './wordlist.js';
 
@@ -743,8 +745,9 @@ function topicsSection(card, key = cardKey(card)) {
 // it, the word picked out, with its ▶ (the words lit as it plays, as on Read) and the story's name,
 // which opens it there with the word lit (openReading). Three to start, five more a press.
 // Which lines: whole sentences (not the end of one carried over from the line before, whose English
-// starts in lower case or the line's ends in a comma), easiest stories first, then shortest, one a
-// story before a second from any. Not a speaker's label ("คนขับ:"). The Southern, Isan and Northern
+// starts in lower case or the line's ends in a comma), fewest new words first (lineNewWords; 2027-01-01, the user: "ones you
+// are more likely to know the other words in first"); of those with as many, one a story before a second from any, then
+// easiest stories first, then shortest. Not a speaker's label ("คนขับ:"). The Southern, Isan and Northern
 // stories only for their own words, so a standard word isn't shown among dialect ones.
 // A phrase (พูดช้า ๆ ได้ไหม) is a run of a line's words; a word is a whole one (ไป, not in ไปรษณีย์).
 // And only in the card's own meaning (2026-12-31, the user: "the 'in stories' examples were all for a different meaning of
@@ -802,12 +805,29 @@ export function lineHasSense(l, hits, card) {
   return [...hits].some((i) => i && !l.words[i].space && COUNTS.test(l.words[i - 1].w));
 }
 
+// How many of a line's other words you don't know: each once, in its meaning there, known as Home's stories count it (a Yes
+// in Vocabulary, or solid on Flashcards). A name or label isn't counted. With nothing known yet, all 0: no line is a better fit.
+function lineNewWords() {
+  const known = Object.fromEntries([...progressKnown().keys()].map((t) => [t, 1]));
+  if (!Object.keys(known).length) return () => 0;
+  const look = knownLook();
+  const cards = new Map(); // story -> Thai -> its card
+  return (l, hits) => {
+    if (!cards.has(l.d)) cards.set(l.d, new Map(l.d.cards.map((c) => [c.thai, c])));
+    const own = cards.get(l.d);
+    const target = new Set([...hits].map((i) => l.words[i].w));
+    const others = new Set(l.words.filter((x) => !x.label && !target.has(x.w) && own.has(x.w)).map((x) => x.w));
+    return [...others].filter((w) => !wordKnown(w, lineCard(l.line, w, own), known, look, true)).length;
+  };
+}
+
 // The lines with the word (or phrase), in the order to show them, each with where it is in the line.
 function storyExamples(card) {
   const target = card.thai.replace(/ /g, '');
   const dialectOk = dialectOnly(card);
   const found = [];
   const seen = new Set();
+  const newWords = lineNewWords();
   for (const l of allStoryLines()) {
     if ((l.dialect && !dialectOk) || seen.has(l.say) || !l.say.replace(/ /g, '').includes(target)) continue;
     const hits = new Set();
@@ -821,12 +841,16 @@ function storyExamples(card) {
     });
     if (!hits.size || !lineHasSense(l, hits, card)) continue;
     seen.add(l.say);
-    found.push({ ...l, hits });
+    found.push({ ...l, hits, fresh: newWords(l, hits) });
   }
-  found.sort((a, b) => a.rank - b.rank || a.say.length - b.say.length);
-  const first = new Set();
-  const lead = found.filter((x) => !first.has(x.d.id) && first.add(x.d.id));
-  return [...lead, ...found.filter((x) => !lead.includes(x))];
+  found.sort((a, b) => a.fresh - b.fresh || a.rank - b.rank || a.say.length - b.say.length);
+  const first = new Set(); // a story's best line of each count
+  for (const x of found) {
+    const k = `${x.fresh} ${x.d.id}`;
+    x.again = first.has(k);
+    first.add(k);
+  }
+  return found.sort((a, b) => a.fresh - b.fresh || a.again - b.again); // the rest as sorted
 }
 
 function contextSection(card) {

@@ -15232,3 +15232,12 @@ The user: their text "seems small compared to buttons like 'Read all' and 'Remov
 ## Folders' arrows as the topics' (2027-01-01)
 
 The user, offered it: "yes swap it pls". A folder in My Words (and the other kinds' lists), and in the dialogs that ask which list, has the topics' drawn 16px chevron (`folder-caret`, turned by `aria-expanded`) in place of ▸ / ▾, its line under the middle of it. Vocabulary's categories still have the glyphs (`vp-caret`).
+
+## In stories by the words you know (2027-01-01)
+
+The user: "might be better it took into account other words in the story you know, and displays ones you are more likely to know the other words in first". It was easiest story, then shortest line, whoever was looking.
+
+- **Fewest new words first** (`lineNewWords`, word-dialog.js): a line's other words that you don't know, each once, in the meaning it has in that line (`lineCard`): เย็น "evening" is new though you know its "cool". Known is as Home's stories have it: a Yes in Vocabulary, or solid on Flashcards (`progressKnown`, `wordKnown`). Names and speakers' labels don't count.
+- **Of lines with as many,** one a story before a second from any, then easiest story, then shortest, as before. A second line you can read comes before another story's that you can't.
+- **With nothing known,** the order is as it was.
+- About 6 ms for บ้าน, one of the words with most lines. Test: `story_lines_known`.

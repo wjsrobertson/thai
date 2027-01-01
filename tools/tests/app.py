@@ -1458,6 +1458,39 @@ def swipe_close(open_app):
 
 
 @test
+def story_lines_known(open_app):
+    """In stories puts the lines with the fewest other words you don't know first (lineNewWords), of as many one a story first."""
+    order = "storyExamples(state.cardIndex.get(KEY).card).map((x) => ({ id: x.d.id, say: x.say, rank: x.rank, fresh: x.fresh, words: x.words.filter((w) => !w.label && w.w !== 'บ้าน').map((w) => w.w), own: x.d.cards.map((c) => c.thai) }))"
+    with open_app() as a:
+        key = a.ev("[...state.cardIndex.keys()].find((k) => k.startsWith('บ้าน::') && storyExamples(state.cardIndex.get(k).card).length > 20)")
+        get = lambda: json.loads(a.ev(f"JSON.stringify({order.replace('KEY', json.dumps(key))})"))
+        old = get()
+        seen = set()
+        lead = [x for x in old if not (x['id'] in seen or seen.add(x['id']))]
+        a.ok('nothing known: easiest, then shortest, one a story first', old[:len(lead)] == lead and [(x['rank'], len(x['say'])) for x in lead] == sorted((x['rank'], len(x['say'])) for x in lead), old[:3])
+        far = next(x for x in reversed(old) if len(set(x['words'])) > 5)
+    known = {w: 1 for w in far['words']}
+    with open_app(store={'prefs': {'setupDone': True}, 'known': known, 'knownAt': {w: 1 for w in known}}) as a:
+        new = get()
+        a.ok('the same lines, in another order', sorted(x['say'] for x in new) == sorted(x['say'] for x in old) and new != old)
+        a.ok('a line whose other words you know, far down before: now in the first three', far['say'] in [x['say'] for x in new[:3]], [far['say'], new[:2]])
+        a.ok('a word known in another meaning is new: เย็น "cool", not its "evening"', new[0]['say'] != far['say'] or 'เย็น' not in known or new[0]['fresh'] == 1, new[0])
+        a.ok('fewest new words first', [x['fresh'] for x in new] == sorted(x['fresh'] for x in new) and new[-1]['fresh'] > 0)
+        several = set(a.ev(f"{json.dumps(list(known))}.filter((w) => knownLook().split(w))"))  # known in one meaning: new where it has another
+        def off(x):
+            own = {w for w in x['words'] if w in x['own']}
+            return not len(own - set(known)) <= x['fresh'] <= len(own - (set(known) - several))
+        a.ok('counted right, not the word itself nor a name', not [x for x in new if off(x)], [x for x in new if off(x)][:2])
+        runs = {}
+        for x in new: runs.setdefault(x['fresh'], []).append(x['id'])
+        a.ok('of as many, one a story first', all(len(set(ids[:len(set(ids))])) == len(set(ids)) for ids in runs.values()))
+        a.ev(f"showWordPop(null, state.cardIndex.get({json.dumps(key)}).card)")
+        a.ok('so shown', a.js("[...document.querySelectorAll('.ctx-line')].map((e) => e.dataset.say)") == [x['say'] for x in new[:3]])
+        a.clean('In stories by what you know')
+        return a
+
+
+@test
 def story_senses(open_app):
     """In stories shows the card's own meaning (lineHasSense), a classifier's where it counts something, and none if there's none; Read's words open it too."""
     with open_app() as a:
