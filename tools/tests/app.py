@@ -781,6 +781,7 @@ def list_folders(open_app):
         a.tap('#move-lists .move-row')
         a.ok('in by it', inside(1) == 'Trip' and a.ev('state.pickerOpen'))
         a.tap('.list-folder-head')
+        a.ok('its chevron turned', a.js("getComputedStyle(document.querySelector('.list-folder-head .folder-caret')).transform !== 'none'"))
         a.ok('closed', not a.shown(row(1)) and a.js("document.querySelector('.list-folder-head').getAttribute('aria-expanded')") == 'false')
         a.ev("(() => { state.pickerFilter = 'trip'; renderDeckPicker(); })()")
         a.ok("a search for its name finds its lists", a.shown(row(1)) and not a.shown(row(0)))

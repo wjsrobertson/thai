@@ -8,6 +8,7 @@ import { els, state } from './state.js';
 import { getPreferences, loadStore, saveStore, setPreferences } from './store.js';
 import { confirmDialog, lineIcon, PAGE_ICONS, plural, popEl, swallowClicks, toast } from './ui.js';
 
+const CARET = 'M3 5.5l5 5 5-5'; // the topics' chevron (pickerHeader), turned by aria-expanded
 const FIELD = { words: 'lists', phrases: 'lists', stories: 'storyLists', clfs: 'clfLists', letters: 'alphaLists' };
 const listsIn = (store, of) => (store[FIELD[of]] || []).filter((l) => FIELD[of] !== 'lists' || (l.kind === 'phrases') === (of === 'phrases'));
 export const foldersOf = (of) => (loadStore().folders || []).filter((f) => f.of === of);
@@ -122,9 +123,7 @@ export function folderedRows(lists, of, rowOf, q = '') {
     const head = popEl('button', 'list-folder-head');
     head.type = 'button';
     head.setAttribute('aria-expanded', String(open));
-    const caret = popEl('span', 'vp-caret', open ? '▾' : '▸');
-    caret.setAttribute('aria-hidden', 'true');
-    head.append(caret, lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.group), popEl('span', 'list-folder-name', f.name), popEl('span', 'list-row-count', `· ${own.length}`));
+    head.append(lineIcon('folder-caret', '0 0 16 16', CARET), lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.group), popEl('span', 'list-folder-name', f.name), popEl('span', 'list-row-count', `· ${own.length}`));
     head.addEventListener('click', () => {
       if (q) return; // a search's are all open
       setShut(f.id, open);
@@ -164,14 +163,11 @@ export function folderChoices(of, lists, near, rowOf) {
     const box = popEl('div', 'move-folder');
     const head = popEl('button', 'move-row move-folder-head');
     head.type = 'button';
-    const caret = popEl('span', 'vp-caret');
-    caret.setAttribute('aria-hidden', 'true');
-    head.append(caret, lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.group), popEl('span', 'list-folder-name', f.name), popEl('span', 'move-count', plural(own.length, 'list')));
+    head.append(lineIcon('folder-caret', '0 0 16 16', CARET), lineIcon('page-icon', '0 0 24 24', PAGE_ICONS.group), popEl('span', 'list-folder-name', f.name), popEl('span', 'move-count', plural(own.length, 'list')));
     const rows = popEl('div', 'move-folder-rows');
     rows.append(...own.map(rowOf));
     const show = (open) => {
       rows.hidden = !open;
-      caret.textContent = open ? '▾' : '▸';
       head.setAttribute('aria-expanded', String(open));
     };
     show(f.id === home);

@@ -15228,3 +15228,7 @@ The user, with a screenshot of a folder's: "this looks a bit messy". Its rows' o
 ## ＋ New list and ＋ New folder with Text size (2027-01-01)
 
 The user: their text "seems small compared to buttons like 'Read all' and 'Remove items' in an actual list page". They were 16px fixed; on a phone they're now 16px with Text size, as those are (20.8 at Largest, still on one line). Checked by the `list-folders` test.
+
+## Folders' arrows as the topics' (2027-01-01)
+
+The user, offered it: "yes swap it pls". A folder in My Words (and the other kinds' lists), and in the dialogs that ask which list, has the topics' drawn 16px chevron (`folder-caret`, turned by `aria-expanded`) in place of ▸ / ▾, its line under the middle of it. Vocabulary's categories still have the glyphs (`vp-caret`).

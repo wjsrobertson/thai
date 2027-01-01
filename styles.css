@@ -573,9 +573,10 @@ html.modal-open body {
 /* The tree's levels (2027-01-01, the user: "not very apparent that Classifiers is a subsection of Grammar"): each
    16 further in than the last, from a line under its parent's chevron. A topic's name is level with a group's beside
    it. The chevron is drawn: as a 10px ▾ it looked like a dot. */
-.cat-caret, .sub-caret { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .15s; }
-:is(.cat-caret, .sub-caret) svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cat-group.collapsed .cat-caret { transform: rotate(-90deg); }
+.cat-caret, .sub-caret, .folder-caret { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .15s; }
+:is(.cat-caret, .sub-caret) svg { display: block; width: 100%; height: 100%; }
+:is(.cat-caret, .sub-caret) svg, .folder-caret { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cat-group.collapsed .cat-caret, [aria-expanded="false"] > .folder-caret { transform: rotate(-90deg); }
 .cat-group.collapsed .cat-decks { display: none; }
 .cat-count {
   color: var(--muted);
@@ -725,8 +726,7 @@ html.modal-open body {
 /* A folder of lists (2027-01-01, list-folders.js): a row as a list's, then its lists, in from a line; every row's buttons in one column. */
 .list-folder { margin: 0 8px 8px; border-radius: 10px; }
 .list-folder-top { display: flex; align-items: center; gap: 4px; }
-.list-folder-head { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 44px; margin-right: 4px; padding: 0 0 0 6px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.list-folder-head .vp-caret { width: 12px; }
+.list-folder-head { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 44px; margin-right: 4px; padding: 0 0 0 4px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .list-folder-head .page-icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
 .list-folder-name { min-width: 0; overflow: hidden; font-size: calc(17px * var(--fs, 1)); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .list-folder-head .list-row-count { margin-left: -4px; }
@@ -4243,9 +4243,8 @@ html.dialog-kb .modal.confirm-modal {
 .move-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* A folder in it (folderChoices): its lists in from a line, as the picker's. */
 .move-folder { display: flex; flex-direction: column; }
-.move-folder-head .vp-caret { width: 12px; }
 .move-folder-head .page-icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
-.move-folder-rows { display: flex; flex-direction: column; margin-left: 17px; padding-left: 9px; border-left: 1px solid var(--border); }
+.move-folder-rows { display: flex; flex-direction: column; margin-left: 19px; padding-left: 7px; border-left: 1px solid var(--border); }
 .move-folder-rows[hidden] { display: none; }
 .move-tick { color: var(--good); font-weight: 700; }
 .move-count { margin-left: auto; color: var(--muted); font-size: calc(14px * var(--fs, 1)); white-space: nowrap; }
