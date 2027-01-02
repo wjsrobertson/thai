@@ -5,6 +5,7 @@ import {
   sentence as grammarSentence,
 } from '../grammar.js';
 import { phraseGaps, phraseParts, queuePageAudio, sampleUrl, sayingNow, speak, speakerPress, stopAudio } from './audio.js';
+import { placeChanging } from './back-forward.js';
 import { fitCardText } from './cards.js';
 import { allDecks, cardKey, cardSay } from './data.js';
 import { bumpDay } from './day-log.js';
@@ -41,6 +42,7 @@ export function paintGrammarSwitch() {
   els.grammarPageButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.grammarPage === page)));
 }
 export function goGrammarPage(page, run = null) {
+  placeChanging(); // a section's quiz is a place of its own (app/back-forward.js)
   toggleGrammarMenu(false);
   if (run || state.grammarQuiz?.run) state.grammarQuiz = run; // a section's quiz ends on leaving it
   if (page !== 'learn') leaveLesson();
@@ -526,7 +528,7 @@ function grammarRunBar(quiz) {
   back.addEventListener('click', () => goGrammarPage('learn'));
   const all = Object.assign(popEl('button', 'ghost', 'Whole chapter'), { type: 'button' });
   all.addEventListener('click', () => goGrammarPage('quiz'));
-  bar.append(back, all);
+  bar.append(back, popEl('span', 'gr-run-title gr-run-name', quiz.run.section.title), all); // its name alone with ← at the top (html.trail-on)
   return bar;
 }
 function renderGrammarRunEnd(quiz) {
@@ -535,8 +537,10 @@ function renderGrammarRunEnd(quiz) {
   card.append(popEl('p', 'gr-run-score', `${fmtCount(quiz.right)} of ${fmtCount(total)}`),
     popEl('p', 'gr-run-said', quiz.right === total ? 'All right first time.' : 'Right first time, and you’ve been over the rest.'));
   els.grammarQuiz.dataset.kind = 'end';
+  const toSection = lessonPractise('Back to the section', () => goGrammarPage('learn'));
+  toSection.classList.add('goes-back'); // (app/back-forward.js)
   els.grammarQuiz.replaceChildren(grammarRunBar(quiz), card,
-    grammarAids([lessonPractise('Back to the section', () => goGrammarPage('learn')), lessonPractise('Again', () => startGrammarRun(grammarChapter(), section))]));
+    grammarAids([toSection, lessonPractise('Again', () => startGrammarRun(grammarChapter(), section))]));
 }
 function renderGrammarQuiz() {
   const quiz = state.grammarQuiz;

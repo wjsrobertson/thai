@@ -291,6 +291,14 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .trail-on .topbar h1 { display: flex; align-items: center; gap: 4px; }
 .trail-on .topbar .trail-btn { display: inline-flex; }
 .trail-on .topbar .home-link { margin-right: 4px; }
+/* With them, the pages' own ‹ aren't needed (2027-01-02, the user: "'check words you know' and many others don't need the back buttons
+   any more"): a list for now's, Vocabulary's pages', the Dictionary's ‹ All letters and a Grammar section's quiz's, whose name stays.
+   Not a dialog's, which is over them, nor Settings' on a wider screen, where it's one too (a phone's: mobile.css). They're only
+   hidden: a swipe right on those pages goes by them (bindPageSwipe), and with Dev features off they're back. */
+.trail-on :is(.list-back, .vocab-done, .dict-back, .gr-run-back) { display: none; }
+.trail-on .dict-head:not(:has(.dict-heading:not(:empty))) { display: none; } /* a letter's, which had only that */
+.gr-run-name { display: none; }
+.trail-on .gr-run-name { display: block; align-self: center; font-size: min(calc(16px * var(--fs, 1)), 18px); font-weight: 600; }
 .tab[aria-selected="true"] {
   background: var(--panel-2);
   color: var(--ink);

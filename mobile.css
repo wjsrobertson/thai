@@ -186,21 +186,31 @@ html.kb .tabs { display: none; }
 .page-switch .seg-icon.seg-icon { width: 24px; height: 24px; }
 .page-switch .seg-icon.seg-glyph { font-size: 22px; line-height: 24px; } /* the Dictionary's ก and A */
 /* Back and forward at its ends (app/back-forward.js; 2027-01-02, with Dev features on), 44 wide and as tall as it, over the
-   switch's own bar, whose pages share what's left. Home and Vocabulary have no switch: a row the same with their name. */
+   switch's own bar, whose pages share what's left. Home, Vocabulary and its pages, and Settings have no switch: a row the same
+   with their name (a run's with its count under it), in place of Vocabulary's ‹ and name, and of Settings'. */
 .trail-on .topbar h1 { display: none; } /* as without them: a phone has no top bar */
 .trail-on .stage .segmented.page-switch { padding-left: 44px; padding-right: 44px; }
-.trail-on .stage .trail-btn { display: flex; position: absolute; top: 4px; z-index: 1; width: 44px; height: 57px; }
+.trail-on .trail-btn { display: flex; position: absolute; bottom: 0; z-index: 1; width: 44px; height: 57px; }
+.trail-on .dict-top > .trail-btn { top: 4px; bottom: auto; } /* its row has the search under it */
+.trail-on .time-top:has(.sub-switch) > .trail-btn { top: 4px; bottom: auto; } /* and Time's its Time | Date */
 .trail-on .trail-back { left: 0; }
 .trail-on .trail-forward { right: 0; }
-.trail-on .stage:is([data-view="home"], [data-view="vocab"]) .page-top {
-  display: flex; align-items: center; justify-content: center; position: sticky; top: 0; z-index: 9;
-  height: var(--pinned-h); margin: 0 -12px 12px; padding-top: 4px; background: var(--panel); border-bottom: 1px solid var(--border);
+.trail-on .stage:is([data-view="home"], [data-view="vocab"]) :is(.page-top, .vocab-top), .trail-on #settings-modal .settings-head.settings-head {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: sticky; top: 0; z-index: 9;
+  height: var(--pinned-h); margin: 0 -12px; padding: 4px 48px 0; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: none; text-align: center;
 }
+.trail-on .stage[data-view] .page-top { margin-bottom: 12px; }
+.trail-on .stage[data-view="vocab"]:has(.vocab-home[hidden]) .page-top { display: none; } /* one of its pages: that has the row */
+.trail-on #settings-modal .settings-head.settings-head { position: relative; flex: none; height: calc(var(--pinned-h) + env(safe-area-inset-top, 0px)); margin: 0; padding-top: calc(4px + env(safe-area-inset-top, 0px)); }
+.trail-on #settings-modal #settings-back { display: none; }
+.trail-on :is(.page-top-name, .vocab-top .vocab-run-name, .settings-head h2) {
+  flex: none; max-width: 100%; margin: 0; color: var(--ink); font-size: min(calc(16px * var(--fs, 1)), 17px); font-weight: 600; line-height: 1.15;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal;
+}
+.trail-on .vocab-top .vocab-run-count { font-size: 13px; line-height: 1.15; }
 .trail-on .stage[data-view="home"] { padding-top: 0; }
 .trail-on .stage[data-view="home"]:has(#setup-section:not([hidden])) .page-top { display: none; } /* nowhere to go till it's done */
-.page-top-name { font-weight: 600; }
-.trail-on .vocab-top { top: var(--pinned-h); }
-html.trail-on:has(.stage[data-view="vocab"]) { scroll-padding-top: calc(var(--pinned-h) + 88px); }
+html.trail-on:has(.stage[data-view="vocab"]) { scroll-padding-top: calc(var(--pinned-h) + 12px); }
 /* The Dictionary's Thai | English across the screen, the search the row under it, both pinned (2026-12-16,
    the user: "Time and Dictionary need the same treatment", then "keep the dictionary search pinned too";
    the two shared one row till then). */

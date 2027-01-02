@@ -3,7 +3,7 @@ import { goAlphaPage } from './alphabet-learn.js';
 import { alphaQuizTimer, handleAlphaQuizKey, nextAlphaQuestion, onAlphaQuiz, toggleAlphaQuizMenu } from './alphabet-quiz.js';
 import { alphaListNow, onAlphabet, onTones, openAddLetters, ownSection, setAlphaLayout } from './alphabet.js';
 import { pickVoices, speak, speakerPress, speakSpelling, stopAudio } from './audio.js';
-import { bindBackForward } from './back-forward.js';
+import { bindBackForward, toFront } from './back-forward.js';
 import {
   currentCard, fitCardText, flipCard, goNext, goPrev, goRandom, renderAutoBadges, setDirection, setOrderMode, setTypingFrom,
 } from './cards.js';
@@ -89,11 +89,8 @@ export function bindEvents() {
     t.addEventListener('click', () => {
       closeMore();
       // From the phone's Settings page: leave it, for the page the tab is, the one under it or not.
-      if (state.settingsOpen) {
-        closeSettings();
-        if (t.dataset.view === pageNow()) return;
-      }
-      if (t.dataset.view === pageNow()) return; // already there: to its top (bindTapToTop)
+      if (state.settingsOpen) closeSettings();
+      if (!toFront(t.dataset.view) && t.dataset.view === pageNow()) return; // already there: to its top (bindTapToTop)
       goTo(t.dataset.view);
     });
   });

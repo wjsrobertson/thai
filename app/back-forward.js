@@ -1,16 +1,20 @@
 // Back and forward through the places you've been (Settings → Install & Update → Dev features; 2027-01-02).
+import { stopAudio } from './audio.js';
 import { closeLessons, lessonsOpen, setLessonBack } from './lessons.js';
+import { renderGrammar } from './grammar-page.js';
 import { nudgeTopEdge, pageNow, sectionEngines, setView, STUDY_KINDS } from './nav.js';
 import { goClfPage, clfData } from './classifiers.js';
 import { fitCardText, startQuiet } from './cards.js';
 import { isInstalled } from './offline.js';
 import { foldTryNext, tryNextShown } from './progress.js';
 import { reloadFlashcards, resolveScope, selectDeck } from './scopes.js';
+import { closeSettings, settingsPlace, showSettingsPlace } from './settings.js';
 import { els, state } from './state.js';
 import { getPreferences, getSettings, setPreferences } from './store.js';
 import { onSoloStory } from './story-practice.js';
 import { putTrySet, trySetNow } from './try-next.js';
 import { lineIcon } from './ui.js';
+import { setVocabPass } from './vocab.js';
 import { backButtons, hideWordPop, popPlace, popRestore, wordPop } from './word-dialog.js';
 import { renderWordlist } from './wordlist.js';
 
@@ -18,7 +22,7 @@ import { renderWordlist } from './wordlist.js';
 // a better place for it", and behind Dev features first. ← and → at the ends of a phone's top row (Home and Vocabulary, which
 // have none, get one with their name), beside Home on a wider screen.
 //
-// A step is a page, a topic (a list, an Alphabet set, a Grammar chapter…), or a story or word opened over it. Learn | List |
+// A step is a page, a topic (a list, an Alphabet set, a Grammar chapter…), or a story, a word or Settings opened over it. Learn | List |
 // Cards isn't one, nor is flipping a card, an answer or a setting: a place remembers which of its pages it was on, how
 // far down, and what was open over it. Closing a dialog, or a page's own ‹, is a step back, so → has it again.
 //
@@ -28,9 +32,15 @@ import { renderWordlist } from './wordlist.js';
 //
 // In a browser each place is an entry in its history too, so its own back button, Alt+← and a Safari tab's edge swipe do the
 // same; till now Back left the app. Not once installed: there are no such buttons there, and iOS might add a swipe of its own.
-// Places are this visit's. After a reload the browser still has its entries: those open the page, without what was over it.
+// Places are this visit's: ← starts with nowhere to go (`base`). After a reload the browser still has its entries, for its own
+// back button: those open the page, without what was over it.
+//
+// With it on, the pages' own ‹ are gone (styles.css, .trail-on; the user, 2027-01-02: "'check words you know' and many others don't
+// need the back buttons any more"), but for a swipe right, which was theirs (bindPageSwipe). Some were also the only way to a
+// section's front page, once you'd left and come back: its tab is that now (toFront).
 let trail = [];       // the places, the browser's history entries by number (after a reload, none before `at`)
 let at = -1;          // the one showing; -1 while it's off
+let base = 0;         // the first ← goes back to: where this visit began
 let timer = 0;        // a move under way, to look at once it's over (settle)
 let moving = false;   // a place being put back: no step of its own
 let closing = false;  // the press that started it was a ‹ or Escape
@@ -53,32 +63,35 @@ function placeNow() {
   const page = pageNow();
   const p = {
     page, view: state.view, section: state.section, kind: state.kind, scroll: window.scrollY,
-    prefs: pick(getPreferences(), PREFS[page] || []), lessons: [...lessonsOpen], pop: popPlace(),
+    prefs: pick(getPreferences(), PREFS[page] || []), lessons: [...lessonsOpen], pop: popPlace(), settings: settingsPlace(),
   };
   if (STUDY_KINDS.includes(page)) Object.assign(p, { scope: state.currentDeckId, trySet: trySetNow(), wordShown: state.wordShown });
   if (page === 'stories') Object.assign(p, { run: state.storyPractice, solo: onSoloStory() ? state.storyPractice.ids[0] : null });
   if (page === 'home') p.shown = tryNextShown();
   if (page === 'dictionary') p.dict = pick(state, ['dictLang', 'dictLetter', 'dictQuery']);
+  if (page === 'grammar' && state.view === 'grammar' && state.grammarQuiz?.run) p.quiz = state.grammarQuiz; // a section's quiz
   if (page === 'typing') p.run = state.typingRun?.fromKeys ? null : state.typingRun;
   if (page === 'vocab') {
     p.vocab = pick(state, VOCAB);
     if (p.vocab.vocabRun?.dialog) p.vocab.vocabRun = null; // Check new words, a dialog over the stories' list
+    p.pass = getPreferences().vocabPasses?.[p.vocab.vocabRun?.id] || null; // going through a list again
   }
   return p;
 }
 
 // The place under any dialog, by what makes it another; and which of its pages and all that's on it, which doesn't.
 const vocabPart = (v) => (!v ? '' : v.vocabRun ? `run ${v.vocabRun.id}` : v.vocabPhrases ? `of ${v.vocabPhraseOf}` : v.vocabStories ? 'stories' : v.vocabFamilies ? 'families' : '');
-const pageId = (p) => JSON.stringify([p.page, p.scope, p.trySet?.set, p.solo, p.dict?.dictLetter, vocabPart(p.vocab), ...SETS.map((k) => p.prefs[k])]);
+const pageId = (p) => JSON.stringify([p.page, p.scope, p.trySet?.set, p.solo, p.dict?.dictLetter, vocabPart(p.vocab), p.quiz?.run.section.title, ...SETS.map((k) => p.prefs[k])]);
 const partId = (p) => JSON.stringify([p.view, p.prefs, p.dict, p.vocab && [p.vocab.vocabPhrases, p.vocab.vocabStories, p.vocab.vocabFamilies]]);
-const popIds = (p) => (p.pop || []).map((x) => x.id);
-const same = (a, b) => !!a && !!b && pageId(a) === pageId(b) && popIds(a).join() === popIds(b).join();
+// What's over it, a layer each: Settings and its section, or the word dialog's pages.
+const layers = (p) => [...(p.settings ? ['settings', ...(p.settings.cat ? [`settings ${p.settings.cat}`] : [])] : []), ...(p.pop || []).map((x) => x.id)];
+const same = (a, b) => !!a && !!b && pageId(a) === pageId(b) && layers(a).join() === layers(b).join();
 // A list deleted since, or a topic left out of the app
 const gone = (p) => !!p?.scope && !p.trySet && !resolveScope(p.scope);
 
 // A dialog closed, or the one before shown again: the same page, its pages on top fewer.
 function closed(was, now) {
-  const [a, b] = [popIds(was), popIds(now)];
+  const [a, b] = [layers(was), layers(now)];
   return pageId(was) === pageId(now) && partId(was) === partId(now) && b.length < a.length && b.every((id, i) => id === a[i]);
 }
 
@@ -133,16 +146,30 @@ function settle() {
 // What the browser keeps of a place: plain data, for after a reload.
 const entry = (p) => ({ trail: at, place: { ...pick(p, ['page', 'view', 'section', 'kind', 'scope', 'prefs', 'dict']), scroll: 0, lessons: [], pop: null } });
 
-// Something over the page that isn't the word dialog: Back closes that.
-const overlaid = () => !wordPop && (state.moreOpen || !els.grammarMenu.hidden || !els.toneDeckMenu.hidden || !!document.querySelector('.modal:not([hidden])'));
+// Something over the page that isn't a place (the word dialog, Settings): Back closes that.
+const overlaid = () => !wordPop && (state.moreOpen || !els.grammarMenu.hidden || !els.toneDeckMenu.hidden || !!document.querySelector('.modal:not([hidden], #settings-modal)'));
 
 function step(by) {
   if (timer) { clearTimeout(timer); settle(); }
   let i = at + by;
   while (gone(trail[i])) i += by;
-  if (i < 0 || i >= trail.length) return;
+  if (i < base || i >= trail.length) return false;
   if (inBrowser()) history.go(i - at);
   else show(i, trail[i]);
+  return true;
+}
+// A swipe right on a page that had a ‹; false where there's nowhere to go back to (or it's off), for the ‹'s own way.
+export const stepBack = () => at > base && step(-1);
+
+// A tab, or More's row: the section's front page, not the run, list or letter it was left on, which ← has (the ‹ that went there
+// is gone). True if there was one.
+export function toFront(view) {
+  const inside = at >= 0 && ((view === 'vocab' && !!vocabPart(state)) || (view === 'dictionary' && !!state.dictLetter));
+  if (!inside) return false;
+  stopAudio();
+  if (view === 'vocab') Object.assign(state, VOCAB_HOME); // a list gone through again is paused, its row says
+  else state.dictLetter = null;
+  return true;
 }
 
 function onPop(e) {
@@ -157,8 +184,16 @@ function onPop(e) {
   }
   clearTimeout(timer);
   timer = 0;
-  if (same(placeNow(), trail[at])) trail[at] = placeNow();
-  show(i, trail[i] || e.state.place);
+  const now = placeNow();
+  if (same(now, trail[at])) trail[at] = now;
+  const from = at;
+  if (i < base) base = 0; // the browser's own button, to before the reload: on from there
+  const old = trail[i] ? null : e.state.place; // from before it
+  show(i, trail[i] || old);
+  if (old && i !== 0 && same(now, old)) { // Home as it opened, over an older Home: nothing would seem to happen
+    going = performance.now();
+    history.go(Math.sign(i - from));
+  }
 }
 
 // A place put back. Its choices first, then the page, then what was over it.
@@ -167,8 +202,14 @@ function show(i, place) {
   const back = i < at;
   moving = true;
   try {
+    const other = pageId(now) !== pageId(place) || partId(now) !== partId(place);
     hideWordPop();
-    if (pageId(now) !== pageId(place) || partId(now) !== partId(place)) showPage(now, place, back);
+    if (now.settings && (other || !place.settings)) {
+      closeSettings();
+      if (state.settingsOpen) return; // its topics changed: the app's reloading
+    }
+    if (other) showPage(now, place, back);
+    if (place.settings) showSettingsPlace(place.settings);
     if (place.pop) popRestore(place.pop);
   } finally {
     moving = false;
@@ -182,12 +223,16 @@ function show(i, place) {
 function showPage(now, place, back) {
   const { page, scope } = place;
   startQuiet();
+  stopAudio();
   // Left by ←, as by its own ‹: a list for now gives Words back its topic, Vocabulary's pages close.
   if (back && page !== now.page) {
     const own = now.scope?.startsWith('try:') && getPreferences().tryFrom?.[now.kind];
     if (own) selectDeck(own);
     if (now.page === 'vocab') Object.assign(state, VOCAB_HOME);
   }
+  // A list being gone through again ends there, as by its ‹ (the user's call, 2026-11-26); → takes it up again.
+  if (back && now.pass && vocabPart(now.vocab) !== vocabPart(place.vocab)) setVocabPass(now.vocab.vocabRun.id, null);
+  if (place.pass) setVocabPass(place.vocab.vocabRun.id, place.pass);
   const p = getPreferences();
   const otherSet = SETS.some((k) => k in place.prefs && place.prefs[k] !== p[k]);
   setPreferences(place.prefs);
@@ -214,6 +259,10 @@ function showPage(now, place, back) {
   choose();
   if (otherSet && state.section === page && state.view === 'flashcards') { reloadFlashcards(); fitCardText(); }
   if (page === 'vocab') state.vocabFromHome = !!place.vocab?.vocabFromHome;
+  if (page === 'grammar' && state.grammarQuiz !== (place.quiz || null) && (place.quiz || state.grammarQuiz?.run)) { // after setView, which ends a section's
+    state.grammarQuiz = place.quiz || null;
+    if (state.view === 'grammar') renderGrammar();
+  }
   if (place.view === 'wordlist' && place.wordShown > state.wordShown) {
     state.wordShown = place.wordShown;
     renderWordlist();
@@ -235,18 +284,15 @@ function arrow(way) {
 }
 function build() {
   if (document.querySelector('.trail-btn')) return;
-  for (const row of document.querySelectorAll('.section-bar, .dict-top, .time-top')) {
+  for (const row of document.querySelectorAll('.section-bar, .dict-top, .time-top, .vocab-top, .settings-head, .page-top')) {
     row.prepend(arrow('back'));
     row.append(arrow('forward'));
   }
   document.querySelector('.topbar h1').append(arrow('back'), arrow('forward'));
-  const top = els.pageTop;
-  top.prepend(arrow('back'));
-  top.append(arrow('forward'));
 }
 function paint() {
   const page = pageNow();
-  document.querySelectorAll('.trail-back').forEach((b) => { b.disabled = at <= 0; });
+  document.querySelectorAll('.trail-back').forEach((b) => { b.disabled = at <= base; });
   document.querySelectorAll('.trail-forward').forEach((b) => { b.disabled = at >= trail.length - 1; });
   els.pageTopName.textContent = document.querySelector(`.tab[data-view="${page}"] .tab-label`)?.textContent || '';
 }
@@ -263,7 +309,7 @@ export function applyBackForward() {
   if (inBrowser()) history.scrollRestoration = on ? 'manual' : 'auto'; // show() puts each place where it was
   if (!on) return;
   build();
-  at = inBrowser() ? history.state?.trail ?? 0 : 0; // reloaded: its entry, and those before it, are still the browser's
+  at = base = inBrowser() ? history.state?.trail ?? 0 : 0; // reloaded: its entry, and those before it, are still the browser's
   trail[at] = placeNow();
   if (inBrowser()) history.replaceState(entry(trail[at]), '');
   paint();

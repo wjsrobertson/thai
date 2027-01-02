@@ -1676,10 +1676,15 @@ def back_forward_installed(open_app):
     return back_forward_way(open_app, 'installed')
 
 
+OWN_BACKS = '#list-back, .vocab-done, #dict-back, .gr-run-back'
+
+
 @test
 def back_forward_ways(open_app):
-    """A page's own ‹ is a step back; a story's Listen, an open lesson, a list deleted, and presses faster than the browser's history."""
-    where = "JSON.stringify([placeAt(), pageNow(), vocabPart(pick(state, VOCAB)), state.dictLetter, storyPage(), state.readingId, getPreferences().grammarChapter || null])"
+    """The pages that had a ‹ of their own: none with the arrows on, and ← or a swipe right is a step back; a tab is its section's front
+    page; a list gone through again ends; a story's Listen, an open lesson, a list deleted, and presses faster than the browser's history."""
+    where = "JSON.stringify([placeAt(), pageNow(), vocabPart(pick(state, VOCAB)), state.dictLetter, storyPage(), state.readingId, getPreferences().grammarChapter || null, state.grammarQuiz?.run?.section.title || null])"
+    vocab = "document.querySelector('.tab[data-view=vocab]').click()"
     with open_app(store={'settings': {'devFeatures': True}}) as a:
         a.ev(USED)
         a.ev("goTo('words'); goTo('home')")
@@ -1696,45 +1701,81 @@ def back_forward_ways(open_app):
             a.tap(sel)
             rest()
 
-        def there_and_back(what, out, way):
-            """Into it by `out`, out by its ‹, in again by →: where it was each time."""
-            before = a.ev(where)
-            a.js(out)
+        def click(how):
+            a.js(how)
             rest()
+
+        def swipe():
+            x, y = 120, a.h / 2
+            a.ws.call('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}])
+            for i in range(1, 9):
+                a.ws.call('Input.dispatchTouchEvent', type='touchMove', touchPoints=[{'x': x + 20 * i, 'y': y + i / 2}])
+                time.sleep(.015)
+            a.ws.call('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+            time.sleep(.32)  # a click is swallowed for 300 ms after
+            rest()
+
+        def there_and_back(what, out, swipes=True):
+            """Into it by `out`; out by ← and by a swipe, in again by → each time."""
+            before = a.ev(where)
+            click(out)
             inside = a.ev(where)
-            tap(way)
-            a.ok(f'{what}: its ‹ is a step back', a.ev(where) == before != inside, [before, inside, a.ev(where)])
-            tap('.trail-forward')
-            a.ok(f'{what}: → has it again', a.ev(where) == inside, [inside, a.ev(where)])
+            a.ok(f'{what}: no ‹ of its own, one ←', not a.shown(OWN_BACKS) and a.js("[...document.querySelectorAll('.trail-back')].filter((e) => e.checkVisibility()).length") == 1)
+            for how, go in (('←', lambda: tap('.trail-back')), ('a swipe right', swipe)):
+                if how != '←' and not swipes:
+                    continue
+                go()
+                a.ok(f'{what}: {how} is a step back', a.ev(where) == before != inside, [before, inside, a.ev(where)])
+                tap('.trail-forward')
+                a.ok(f'{what}: → has it again', a.ev(where) == inside, [inside, a.ev(where)])
 
         rest()
-        do("goTo('vocab')")
+        click(vocab)
         a.until('!!compoundParts', 'the compounds')
-        row = "[...document.querySelectorAll('#vocab-home button')].find((b) => /%s/.test(b.innerText)).click()"
-        for name, way in (('Phrases', '#vocab-phrases-done'), ('Word families', '#vocab-families-done')):
-            there_and_back(name, row % name, way)
-            tap('.trail-back')
-        a.js("[...document.querySelectorAll('#vocab-home .vocab-go, #vocab-home button')].find((b) => /Continue|Start/.test(b.innerText)).click()")
-        rest()
-        tap('#vocab-done')
-        a.ok('a run ended by Done: the page, → to the run', a.shown('#vocab-home') and a.js("!document.querySelector('.trail-forward').disabled"))
-        do("goTo('dictionary')")
-        there_and_back('a letter', "document.querySelector('.dict-letter:not(:disabled)').click()", '#dict-back')
-        # A lesson's open section, over a change of chapter.
-        do("goGrammarPage('learn')")
-        a.js("document.querySelector('#grammar-section .lesson-head').click()")
-        rest()
-        do("document.getElementById('deck-button').click()")
-        a.js("document.querySelectorAll('#grammar-menu button')[2].click()")
-        rest()
+        panel = "document.getElementById('vocab-%s-panel').click()"
+        for name, swipes in (('phrase', False), ('compound', False), ('family', True)):  # the middle of the first two is their rows, whose swipe is their own
+            there_and_back(name, panel % name, swipes)
+            click(vocab)
+            a.ok(f"{name}: Vocabulary's tab is its front page", a.shown('#vocab-home') and a.js('scrollY') == 0, a.ev(where))
+        # A run: left for another page, the tab is the front page, ← the run. Going through again ends by ←, and → takes it up.
+        do("startVocabRun(VOCAB_MOST_USED, 'all', { fromHome: true })")
+        a.ok('a run: its name and count in the one row', a.text('.vocab-run-name#vocab-run-name') and a.text('#vocab-run-count').startswith('1 /') and not a.shown('.page-top') and not a.shown(OWN_BACKS))
+        run = a.ev('state.vocabRun.thai')
+        click("document.querySelector('.tab[data-view=words]').click()")
+        click(vocab)
+        a.ok('its tab, come back to: the front page, the run paused', a.shown('#vocab-home') and not a.shown('#vocab-run') and a.ev('!!getPreferences().vocabPasses[VOCAB_MOST_USED]'))
         tap('.trail-back')
-        a.ok('the chapter before, its section still open', a.js("[...document.querySelectorAll('#grammar-section .lesson-body')].filter((e) => e.checkVisibility()).length") == 1)
+        tap('.trail-back')
+        a.ok('← twice: the run where it was', a.ev('state.vocabRun?.thai') == run)
+        tap('.trail-back')
+        a.ok('← from it: going through again has ended', a.shown('#vocab-home') and not a.ev('getPreferences().vocabPasses?.[VOCAB_MOST_USED]'))
+        tap('.trail-forward')
+        a.ok('→ takes it up again', a.ev('state.vocabRun?.thai') == run and a.ev('getPreferences().vocabPasses[VOCAB_MOST_USED].mode') == 'all')
+        do("goTo('dictionary')")
+        there_and_back('a letter', "document.querySelector('.dict-letter:not(:disabled)').click()", False)
+        do("goTo('words')")
+        do("pickMore(document.querySelector('.more-item[data-view=dictionary]'))")
+        a.ok('the Dictionary from More: all its letters', a.shown('#dict-grid') and a.ev('state.dictLetter') is None)
+        # A Grammar section's quiz, and the section it's of still open; then a change of chapter.
+        do("goGrammarPage('learn')")
+        a.js("document.querySelectorAll('#grammar-section .lesson-head')[1].click()")
+        rest()
+        opened = "[...document.querySelectorAll('#grammar-section .lesson-body')].filter((e) => e.checkVisibility()).length"
+        there_and_back("a section's quiz", "[...document.querySelectorAll('#grammar-section .lesson-body button')].find((b) => b.checkVisibility() && /Quiz/.test(b.innerText)).click()", False)
+        a.ok("a section's quiz says whose it is", a.shown('.gr-run-name') and a.ev('state.grammarQuiz.run.section.title') == a.text('.gr-run-name'))
+        tap('.trail-back')
+        a.ok('its section still open', a.js(opened) == 1)
+        do("document.getElementById('deck-button').click()")
+        click("document.querySelectorAll('#grammar-menu button')[2].click()")
+        tap('.trail-back')
+        a.ok('the chapter before, its section still open', a.js(opened) == 1)
         # Listen from a story: ← is the story, not the list.
         do("goTo('stories'); showStoryPop(null, state.decks.filter((d) => d.passage)[5])")
         story = a.ev('state.readingId')
         do("practiseStory('listen', storyById(state.readingId))")
         tap('.trail-back')
         a.ok('← from its Listen is the story', a.ev('[state.readingId, storyPage(), !!wordPop]') == [story, 'read', True], a.ev('[state.readingId, storyPage(), !!wordPop]'))
+        a.ok("a dialog over the arrows keeps its own ways out", a.shown('#word-modal-close'))
         a.ev('hideWordPop()')
         rest()
         # One closed and another opened while the browser's history is still moving; then ← four times at once.
@@ -1744,7 +1785,7 @@ def back_forward_ways(open_app):
         a.js("document.getElementById('word-modal-close').click()")
         a.ev(f'new Promise((r) => setTimeout(r, 2)).then(() => showStoryPop(null, {ds}[1]))')
         a.ev('new Promise((r) => setTimeout(r, 400))')
-        a.ok('the second story stays open, in the first one\'s place', a.ev('placeAt()') == was and a.ev(f'state.readingId === {ds}[1].id'), [was, a.ev(where)])
+        a.ok("the second story stays open, in the first one's place", a.ev('placeAt()') == was and a.ev(f'state.readingId === {ds}[1].id'), [was, a.ev(where)])
         a.js("for (let i = 0; i < 4; i++) [...document.querySelectorAll('.trail-back')].find((e) => e.checkVisibility())?.click()")
         a.until(f'placeAt() === {was - 4}', 'four quick steps back')
         # A list deleted: from elsewhere it's passed over; while it's showing, what replaces it takes its place.
@@ -1763,6 +1804,72 @@ def back_forward_ways(open_app):
         a.ok("one deleted while it's showing isn't left behind", a.ev('placeAt()') == at + 1, [at, a.ev(where)])
         a.clean('the other ways')
         return a
+
+
+@test
+def back_forward_settings(open_app):
+    """Settings and its sections are places: ← from a section is the list, from that the page; → and a tab's ← have them again. One ←
+    on a phone; on a wider screen, where Settings is a dialog over the arrows, its own ‹ and ✕."""
+    at = "JSON.stringify([placeAt(), pageNow(), state.settingsOpen, els.settingsModal.classList.contains('in-cat') && els.settingsTitle.textContent, Math.round(els.settingsSection.scrollTop), Math.round(scrollY)])"
+    for size in ('390x664', '1280x800'):
+        phone = size == '390x664'
+        with open_app(size=size, store={'settings': {'devFeatures': True}}) as a:
+            a.ev(USED)
+
+            def rest():
+                a.ev('new Promise((r) => setTimeout(r, 120))')
+                a.until('!nudgingTop', 'the page to settle')
+
+            def click(sel):
+                a.js(f'document.querySelector({json.dumps(sel)}).click()')
+                rest()
+
+            def back():
+                a.tap('#settings-modal .trail-back' if phone else '#settings-back, #settings-modal .modal-close')
+                rest()
+
+            rest()
+            click('.tab[data-view=words]')
+            a.js('window.scrollTo(0, 200)')
+            rest()
+            page = a.ev(at)
+            click('.more-item[data-action=settings]' if phone else '#settings-button')
+            a.js("document.getElementById('settings-section').scrollTop = 60")
+            rest()
+            down = a.ev(at)
+            a.ok(f'{size}: Settings is a step', json.loads(down)[0] == json.loads(page)[0] + 1, [page, down])
+            one = a.js("['.trail-back', '#settings-back', '#settings-modal .modal-close'].map((s) => [...document.querySelectorAll('#settings-modal ' + s.replace('#settings-modal ', ''))].filter((e) => e.checkVisibility()).length).join()")
+            a.ok(f'{size}: {"one way back at the top" if phone else "its ✕"}', one == ('1,0,0' if phone else '0,0,1'), one)
+            click('.settings-cat[data-cat=update] > summary')
+            inside = a.ev(at)
+            a.ok(f'{size}: a section is a step', json.loads(inside)[0] == json.loads(page)[0] + 2 and a.text('#settings-modal-title') == 'Install & Update', inside)
+            one = a.js("[...document.querySelectorAll('#settings-modal :is(.trail-back, #settings-back)')].filter((e) => e.checkVisibility()).length")
+            a.ok(f'{size}: one way back from it', one == 1, one)
+            back()
+            a.ok(f'{size}: back is the list, as far down', a.ev(at) == down, [down, a.ev(at)])
+            back()
+            a.ok(f'{size}: then the page, as far down', a.ev(at) == page, [page, a.ev(at)])
+            a.tap('.trail-forward')
+            rest()
+            a.ok(f'{size}: → Settings again', a.ev(at) == down, [down, a.ev(at)])
+            a.js('history.forward()')
+            rest()
+            a.ok(f'{size}: → its section', a.ev(at) == inside, [inside, a.ev(at)])
+            if phone:  # another tab leaves it, and ← has it again
+                click('.tab[data-view=vocab]')
+                a.ok('a tab leaves it', not a.ev('state.settingsOpen') and a.ev('pageNow()') == 'vocab')
+                a.tap('.trail-back')
+                rest()
+                a.ok('← has its section again', a.ev(at) == inside, [inside, a.ev(at)])
+            click('#setting-dev-features')
+            a.ok(f'{size}: off: no arrows, ‹ back', not a.shown('.trail-btn') and a.shown('#settings-back'))
+            a.tap('#settings-back')
+            a.ev('closeSettings()')
+            a.ev("startVocabRun(VOCAB_MOST_USED)")
+            a.until('!!state.vocabRun', 'a run')
+            a.ok(f"{size}: off: Vocabulary's ‹ too", a.shown('#vocab-done') and not a.shown('.page-top'))
+            a.clean(f'{size}: Settings')
+    return a
 
 
 def back_forward_way(open_app, way):
@@ -1873,7 +1980,7 @@ def back_forward_way(open_app, way):
         a.ok(f'{way}: ← from a list for now gives Words its topic', not a.ev('state.kindScopes.words').startswith('try:'), a.ev('state.kindScopes.words'))
         move(1)
         a.ok(f'{way}: → the list', a.ev('state.currentDeckId') == 'try:fading')
-        a.tap('#list-back')
+        a.js("document.getElementById('list-back').click()")  # hidden, but what a swipe right falls back on
         a.until(f'placeAt() === {was - 1}', f'{way}: ‹ is a step back')
         a.ok(f'{way}: ‹: on Home, → has the list', a.ev('state.view') == 'home' and a.js(ends) == '[true,true]')
         # A story from Home opens over Stories: closed, ← is Home, not the story again.
@@ -1907,10 +2014,20 @@ def back_forward_way(open_app, way):
             a.ev("goTo('numbers')")
             rest()
             a.reload()
-            a.ok('reloaded: Home, with what came before still there', a.ev('state.view') == 'home' and a.js(ends) == '[true,false]')
+            a.ok('reloaded: Home, with nowhere to go back to', a.ev('state.view') == 'home' and a.js(ends) == '[false,false]')
             a.js('history.back()')
             a.until("pageNow() === 'words'", "the page before, from the browser's own entry")
-            a.ok('reloaded: on its topic', a.ev('currentScope().name') == name, [name, a.ev('currentScope().name')])
+            a.ok('reloaded: on its topic, and ← goes on from there', a.ev('currentScope().name') == name and a.js(ends) == '[true,true]', [name, a.ev('currentScope().name'), a.js(ends)])
+            # Home as it opens, over an older Home: the browser's back isn't spent on it.
+            a.ev("goTo('words')")
+            rest()
+            a.ev("goTo('home')")
+            rest()
+            a.ev("goTo('numbers')")
+            rest()
+            a.reload()
+            a.js('history.back()')
+            a.until("pageNow() === 'words'", 'the page before the older Home')
         a.clean(f'{way}: the rest')
     return a
 

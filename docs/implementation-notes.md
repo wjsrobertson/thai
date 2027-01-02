@@ -15339,6 +15339,19 @@ be a better place for it"; then "go ahead, under Dev features first". **Settings
 - **The browser's history** has the same places, so Firefox's back button and Alt+← work (Back used to leave the app), and a Safari tab's edge swipe should.
   Not installed: no buttons there, and iOS might add a swipe of its own. Back over Settings or the picker closes that. After a reload the
   entries before it still open their page, without what was over it. Alt or ⌘ with an arrow is no longer the clock's or the card's key.
-- **Left as they are till it's out of Dev features:** the ‹ on lists for now and on Vocabulary's pages, which ← would replace (two ways back, one over the
-  other, is what the user has disliked before).
-- **Tests:** `back-forward`, `back-forward-browser`, `back-forward-installed` (24 places, all the way back and forward), `back-forward-ways`. Not tried on a real iPhone.
+- **Each visit starts with nowhere to go back to** (`base`), the same day (the user: "loading app - home page back button is highlighted and pushing it
+  goes nowhere"): after a reload the browser still had the last visit's entries, so ← was lit and went from Home to an older Home. They're still the
+  browser's own back button's, which goes past a Home it would seem to do nothing on.
+- **Settings is a place** (the user, the same day: "settings page has no way back"), and so is each of its sections: on a phone both have the row,
+  ← and the name, as the other pages (`.settings-head`).
+- **The pages' own ‹ are gone while it's on** (the user, the same day: "pages like 'check words you know' and many others don't need the back buttons any
+  more - they should be carefully removed after a little audit"). Only hidden (`.trail-on`, styles.css), so they're all there with Dev features off.
+  - Gone: Vocabulary's runs, Phrases, Compound words, Stories and Word families (their name, and a run's count, are in the top row now, in place of
+    "Vocab" over a second row); lists for now; the Dictionary's ‹ All letters; a Grammar section's quiz (its name stays); a Settings section's, on a phone.
+  - Kept: a dialog's ‹ and ✕ (a story, a word), which is over the arrows, as Settings is on a wider screen; Done and Back to the section at an end.
+  - What they also did: a swipe right on those pages still goes back (`bindPageSwipe`, `stepBack`); a list being gone through again ends by ←, as
+    it did by ‹, and → takes it up; a Grammar section's quiz became a step. Two were the only way to a front page once you'd left and come
+    back (a run, a Dictionary letter), so **a tab, or More's row, opens Vocabulary and the Dictionary at their front page** (`toFront`), and ← has the run.
+- **Tests:** `back-forward`, `back-forward-browser`, `back-forward-installed` (24 places, all the way back and forward), `back-forward-ways`,
+  `back-forward-settings`. Not tried on a real iPhone.
+- **When it comes out of Dev features:** take out the hidden ‹s' markup and styles, `leaveTrySet` with its `tryBacks`, and the `.trail-on` in the rules.

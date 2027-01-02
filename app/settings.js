@@ -1,7 +1,7 @@
 // Settings: the dialog, each setting, the menu's order, and the resets.
 import { APP_VERSION } from '../version.js';
 import { audioSourceHelpText, preloadDeckAudio, recordingsText, renderSpelling, speak, stopAudio } from './audio.js';
-import { applyBackForward } from './back-forward.js';
+import { applyBackForward, placeChanging } from './back-forward.js';
 import { exportBackup, loadBackup, renderBackupRow, undoLastLoad } from './backup-page.js';
 import { answeringMode, currentCard, fitCardText, rebuildCurrentQueue, syncReviewOnly } from './cards.js';
 import { applyTopicsIfChanged, cardSay, renderTopicBoxes } from './data.js';
@@ -30,6 +30,7 @@ import { WRITE_CHECK } from './write.js';
 // whose Settings is lit (html.settings-open), and another tab leaves it (bindEvents). A dialog on
 // wider screens. (For a day it was in More's list, which is kept, hidden.)
 export function openSettings() {
+  placeChanging(); // for back and forward (app/back-forward.js), as the three below
   state.settingsOpen = true;
   document.documentElement.classList.add('settings-open');
   state.lastFocus = document.activeElement;
@@ -51,6 +52,7 @@ export function markSettingsScrolled() {
 }
 
 export function closeSettings() {
+  placeChanging();
   if (applyTopicsIfChanged()) return; // Topics changed: the app reloads with them
   state.settingsOpen = false;
   document.documentElement.classList.remove('settings-open');
@@ -559,6 +561,7 @@ export function bindSettings() {
 // Until then a section opened in place, in an accordion, scrolled to the top (2026-12-03).
 let settingsListTop = 0;
 function openSettingsCat(cat) {
+  placeChanging();
   settingsListTop = els.settingsSection.scrollTop;
   for (const c of els.settingsSection.querySelectorAll('.settings-cat')) c.open = c === cat; // Audio's toggle counts the saved clips
   els.settingsModal.classList.add('in-cat');
@@ -571,6 +574,7 @@ function openSettingsCat(cat) {
 
 export function closeSettingsCat({ focus = true } = {}) {
   if (!els.settingsModal.classList.contains('in-cat')) return;
+  placeChanging();
   const cat = els.settingsSection.querySelector('.settings-cat[open]');
   if (cat) cat.open = false;
   els.settingsModal.classList.remove('in-cat');
@@ -579,6 +583,25 @@ export function closeSettingsCat({ focus = true } = {}) {
   els.settingsSection.scrollTop = settingsListTop;
   markSettingsScrolled();
   if (focus && cat) (cat.dataset.cat === 'menu' ? els.menuOpen : cat.querySelector('summary')).focus({ preventScroll: true });
+}
+
+// Settings as back and forward keep it, and put it back: its section, how far down it and the list were, and a search.
+export function settingsPlace() {
+  if (!state.settingsOpen) return null;
+  const cat = els.settingsModal.classList.contains('in-cat') ? els.settingsSection.querySelector('.settings-cat[open]')?.dataset.cat : null;
+  return { cat, scroll: els.settingsSection.scrollTop, listTop: settingsListTop, query: els.settingsSearch.value };
+}
+export function showSettingsPlace({ cat, scroll, listTop, query }) {
+  if (!state.settingsOpen) openSettings();
+  else closeSettingsCat({ focus: false });
+  els.settingsSearch.value = query;
+  filterSettings(query);
+  if (cat) {
+    els.settingsSection.scrollTop = listTop;
+    openSettingsCat(els.settingsSection.querySelector(`.settings-cat[data-cat="${cat}"]`));
+  }
+  els.settingsSection.scrollTop = scroll;
+  markSettingsScrolled();
 }
 
 function filterSettings(q) {

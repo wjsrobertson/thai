@@ -1,7 +1,7 @@
 // The word and phrase dialog: ‹ and every way out of it, and the word in the stories.
 import { alphaSaveButton, alphaSets, playButton } from './alphabet.js';
 import { loadWordTimings, sampleFiles, sayingNow, speak, speakerPress, speakSpelling, spellingFor } from './audio.js';
-import { placeChanging } from './back-forward.js';
+import { placeChanging, stepBack } from './back-forward.js';
 import { clfData, clfLink, clfPlay, clfThai, loadClf, preloadClf, showClfPop } from './classifiers.js';
 import { cardKey, cardSay, listedTopic } from './data.js';
 import { progressKnown } from './day-log.js';
@@ -203,15 +203,18 @@ const PAGE_BACKS = [
   ['#dict-back', '#dict-head, #dict-table'], ['.gr-run-back', '#grammar-quiz'],
   ['#list-back', '.topic-row, .bar-rest, #wordlist-section, .card-wrap'], // a list for now
 ];
-export const backButtons = () => PAGE_BACKS.map(([sel]) => sel).join(); // for app/back-forward.js
+// These, and a button at an end that goes back (Done, Back to the section): what app/back-forward.js takes for a step back.
+export const backButtons = () => [...PAGE_BACKS.map(([sel]) => sel), '#settings-back', '.goes-back'].join();
 const OWN_SWIPES = '#wordtable-body, .card-wrap, #vocab-phrase-rows, #vocab-story-rows, #vocab-card, #dict-table tbody, .sp-tile[data-tile]:not(:disabled), input, textarea, select';
 export function bindPageSwipe() {
   const root = document.documentElement;
   const pageBack = () => {
     if (root.classList.contains('modal-open') || root.classList.contains('kb')) return null;
     for (const [sel, moves] of PAGE_BACKS) {
+      // By what it goes back from, as the ‹ itself isn't drawn with ← at the top (html.trail-on).
       const button = document.querySelector(sel);
-      if (button?.getClientRects().length) return { button, moves: [...document.querySelectorAll(moves)] };
+      const parts = [...document.querySelectorAll(moves)];
+      if (button && !button.hidden && parts.some((el) => el.getClientRects().length)) return { button, moves: parts };
     }
     return null;
   };
@@ -258,7 +261,7 @@ export function bindPageSwipe() {
     if (!g?.back) { g = null; return; }
     const go = e.type === 'touchend' && g.d >= DIALOG_SWIPE;
     move(0, !go);
-    if (go) g.button.click();
+    if (go && !stepBack()) g.button.click();
     root.classList.remove('page-swiping');
     g = null;
     swallowClicks(300); // not a tap on what was under the finger

@@ -2,7 +2,7 @@
 import { alphaPageNow } from './alphabet-learn.js';
 import { ownSection, renderAlphabet, SECTION_PREFS, sectionHasDirection, sectionHasMode } from './alphabet.js';
 import { stopAudio } from './audio.js';
-import { placeChanging } from './back-forward.js';
+import { placeChanging, toFront } from './back-forward.js';
 import {
   advance, answeringMode, currentCard, fitCardText, ORDER_MODES, rebuildCurrentQueue, renderCard, renderReviewOnly, reviewOnlySignature,
   startQuiet,
@@ -128,6 +128,7 @@ export function pickMore(b) {
     return;
   }
   if (state.settingsOpen) closeSettings();
+  if (toFront(b.dataset.view) && b.dataset.view === pageNow()) window.scrollTo(0, 0);
   goTo(b.dataset.view);
 }
 

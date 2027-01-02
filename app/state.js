@@ -6,8 +6,7 @@ export const els = {
   tabs: document.querySelectorAll('.tab[data-view]'), // not the phone's More (tabMore)
   deckButton: document.getElementById('deck-button'),
   deckButtonLabel: document.getElementById('deck-button-label'),
-  pageTop: document.getElementById('page-top'), // Home's and Vocabulary's top row on a phone, for back and forward (app/back-forward.js)
-  pageTopName: document.getElementById('page-top-name'),
+  pageTopName: document.getElementById('page-top-name'), // Home's and Vocabulary's top row on a phone, for back and forward (app/back-forward.js)
   setDevFeatures: document.getElementById('setting-dev-features'),
   listBack: document.getElementById('list-back'), // a list for now's ‹ (leaveTrySet)
   deckButtonIcon: document.querySelector('#deck-button .deck-button-icon'),
