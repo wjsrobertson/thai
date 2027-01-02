@@ -34,7 +34,7 @@ import { renderSetup, setupPending, stepSetup } from './setup.js';
 import { setupSpeaking } from './speaking.js';
 import { els, state } from './state.js';
 import { getPreferences, setPreferences } from './store.js';
-import { applyReaderToggles, pauseReadStories, readStories, renderReadingList, runStoryId, stopReadStories, storyRunOn } from './stories.js';
+import { applyReaderToggles, keepStoryPlace, pauseReadStories, readStories, renderReadingList, runStoryId, stopReadStories, storyRunOn } from './stories.js';
 import { buildDrag, goStoryPage, handleStoryPracticeKey, holdPracticeNext, nextChev, storyPage } from './story-practice.js';
 import { goStudyLearn } from './study-learn.js';
 import { closeSync, syncOpen } from './sync-page.js';
@@ -278,7 +278,7 @@ export function bindEvents() {
   [[els.readerTranslit, 'readerTranslit'], [els.readerEnglish, 'readerEnglish'], [els.readerSpaces, 'readerSpaces']].forEach(([btn, key]) => {
     btn.addEventListener('click', () => {
       setPreferences({ [key]: !getPreferences()[key] });
-      applyReaderToggles(); // in the story's dialog (2026-11-22), which stays open; it closed the old word pop-up, as the lines moved
+      keepStoryPlace(applyReaderToggles); // in the story's dialog (2026-11-22), which stays open; it closed the old word pop-up, as the lines moved
     });
   });
 

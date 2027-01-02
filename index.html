@@ -365,6 +365,21 @@
         <div class="pop-text"><span class="pop-tr" id="word-modal-tr"></span><span class="pop-en" id="word-modal-en"></span></div>
         <button type="button" class="modal-close" id="word-modal-close" data-close aria-label="Close">✕</button>
       </div>
+      <!-- A story's buttons (showStoryPop), over what scrolls, so they stay put (2027-01-02, the user's request; they
+           scrolled away with its lines). Shown for a story alone (.word-modal.story). -->
+      <div class="story-top">
+        <div class="story-actions" id="story-actions"></div>
+        <div class="reader-tools">
+          <div class="reader-toggles" role="group" aria-label="Show under each line">
+            <span class="reader-show">Show</span>
+            <button type="button" class="reader-toggle" id="reader-translit" aria-pressed="false" aria-label="Transliteration (abc)" title="Transliteration"><span class="rt-full">Transliteration</span><span class="rt-short rt-tr">abc</span></button>
+            <button type="button" class="reader-toggle" id="reader-english" aria-pressed="false">English</button>
+          </div>
+          <!-- Spacing changes the Thai line itself, so it isn't one of the "Show" options. -->
+          <button type="button" class="reader-toggle reader-spaces" id="reader-spaces" aria-pressed="false"
+            aria-label="Word gaps (ก ข): spaces between words" title="Spaces between words"><span class="rt-full">Word gaps</span><span class="rt-short" lang="th">ก ข</span></button>
+        </div>
+      </div>
       <div class="modal-body word-body" id="word-modal-body" tabindex="-1"></div>
     </div>
   </div>
@@ -522,23 +537,13 @@
     <section class="reading reading-only" id="reading-section" hidden>
       <div class="reading-library" id="reading-library">
         <div id="reading-list"></div>
-        <!-- Read: moved into the story dialog (showStoryPop), beside its bookmark. -->
+        <!-- Read: moved into the story dialog's buttons (showStoryPop), beside its bookmark. -->
         <button type="button" id="reading-read" class="ghost read-aloud" title="Play the open story, line by line" hidden><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path class="wave wave1" d="M15.5 8.5a5 5 0 0 1 0 7" /><path class="wave wave2" d="M18.5 5.5a9.5 9.5 0 0 1 0 13" /><path class="mute-x" d="M16 9l6 6M22 9l-6 6" /></svg>Read</button>
       </div>
       <!-- Listen and Build (2026-12-01): a story's lines, one at a time (renderStoryPractice). -->
       <div class="story-practice" id="story-practice" hidden></div>
       <!-- The story's reader: moved into the story dialog (showStoryPop; 2026-11-22, it was under its title in the list). -->
       <section class="reader" id="reader" hidden>
-        <div class="reader-tools">
-          <div class="reader-toggles" role="group" aria-label="Show under each line">
-            <span class="reader-show">Show</span>
-            <button type="button" class="reader-toggle" id="reader-translit" aria-pressed="false" aria-label="Transliteration (abc)" title="Transliteration"><span class="rt-full">Transliteration</span><span class="rt-short rt-tr">abc</span></button>
-            <button type="button" class="reader-toggle" id="reader-english" aria-pressed="false">English</button>
-          </div>
-          <!-- Spacing changes the Thai line itself, so it isn't one of the "Show" options. -->
-          <button type="button" class="reader-toggle reader-spaces" id="reader-spaces" aria-pressed="false"
-            aria-label="Word gaps (ก ข): spaces between words" title="Spaces between words"><span class="rt-full">Word gaps</span><span class="rt-short" lang="th">ก ข</span></button>
-        </div>
         <div class="reader-lines" id="reader-lines"></div>
       </section>
     </section>

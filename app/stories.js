@@ -336,14 +336,15 @@ export function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   loadWordTimings();
   renderReader(d);
   watchStoryEnd(d.id);
-  const actions = popEl('div', 'story-actions');
   els.readingRead.hidden = false;
   const fresh = storyNewButton(d);
-  actions.append(els.readingRead, ...(fresh ? [fresh] : []), storySaveButton(d));
+  els.storyActions.replaceChildren(els.readingRead, ...(fresh ? [fresh] : []), storySaveButton(d));
   // No Listen and Build buttons here (2026-12-21, the user's call: "user can navigate fine with submenu"; they were
   // under Read from 2026-12-01). Read | Listen | Build over the page does it; Home's Try next still opens one story's.
   els.reader.hidden = false;
-  els.wordModalBody.replaceChildren(...(d.description ? [popEl('p', 'story-desc', d.description)] : []), actions, els.reader);
+  // Its lines alone: no description since 2027-01-02 (the user's call; the lists of stories still have it), and the
+  // buttons are over what scrolls (.story-top).
+  els.wordModalBody.replaceChildren(els.reader);
   els.wordModal.classList.add('story');
   showWordModal();
   els.wordModalBody.scrollTop = 0;
@@ -575,6 +576,19 @@ function markStoryButtons() {
   else b.replaceChildren(speakerIcon(), 'Read');
   b.title = paused ? 'Paused: press to carry on' : playing ? 'Pause' : 'Play the story, line by line';
   paintStoryReadAll();
+}
+
+// A toggle pressed part-way down a story, as they can be since they stay put (2027-01-02): every line above grows or
+// shrinks, so the first whole line in view is held where it is. By hand, not left to the browser's scroll anchoring
+// (off here, styles.css), which Safari hasn't always had.
+export function keepStoryPlace(change) {
+  const body = els.wordModalBody;
+  const top = body.getBoundingClientRect().top;
+  const at = (row) => row.getBoundingClientRect().top;
+  const line = [...els.readerLines.children].find((row) => at(row) >= top - 1) || els.readerLines.lastElementChild;
+  const was = line && at(line);
+  change();
+  if (line) body.scrollTop += at(line) - was;
 }
 
 // Transliteration and English under each line, and spaces between the Thai words: off to start (the

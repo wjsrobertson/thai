@@ -431,6 +431,16 @@ def checks(ws, size):
       u['textH'] < 1.5 * u['line'] and u['btnH'] >= 44 and near(u['l'], 12) and near(u['r'], 12) and near(u['gap'], 12),
       f"text {u['textH']:.0f} tall, button {u['btnH']:.0f}, {u['l']:.0f} / {u['r']:.0f} in, {u['gap']:.0f} over the bar")
 
+    # ---- A story's buttons (2027-01-02) ----
+    open_page(ws, 'stories', readerTranslit=True, readerEnglish=True)  # every line in full, so it scrolls
+    tap(ws, '.reading-item', wait=1.0)
+    top = R(ws, '.story-top')
+    went = scrolled_by(ws, '#word-modal-body'); time.sleep(0.4)
+    top2, head, body = R(ws, '.story-top'), R(ws, '#word-modal .word-head'), R(ws, '#word-modal-body')
+    C("A story: its buttons stay put, under its title, as its lines scroll", went > 0 and same(top, top2) and near(head['b'], top['t']) and near(top['b'], body['t']), f"scrolled {went}px, {fmt(top)} → {fmt(top2)}")
+    snap('story-buttons')
+    tap(ws, '#word-modal-close')
+
     # ---- The Alphabet's Quiz (2026-12-19) ----
     # Not a request of the user's to line something up: nothing here covered the Quiz, and they asked for that to be
     # put right. Read's frame: the card and the answers where they are on every drill, before and after an answer;

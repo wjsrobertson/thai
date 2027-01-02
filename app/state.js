@@ -276,6 +276,7 @@ export const els = {
   wordModalTr: document.getElementById('word-modal-tr'),
   wordModalEn: document.getElementById('word-modal-en'),
   wordModalBody: document.getElementById('word-modal-body'),
+  storyActions: document.getElementById('story-actions'), // a story's Read, new words and bookmark, over its lines
   wordModalClose: document.getElementById('word-modal-close'),
   wordModalBack: document.getElementById('word-modal-back'),
   confirmTitle: document.getElementById('confirm-title'),

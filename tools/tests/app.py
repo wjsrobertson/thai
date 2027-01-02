@@ -673,6 +673,46 @@ def stories(open_app):
 
 
 @test
+def story_buttons(open_app):
+    """A story's dialog: no description, and its buttons stay put as its lines scroll, by hand or as Read goes down them; a word opened over it has none."""
+    at = "JSON.stringify(['.story-top', '#reading-read', '#reader-translit', '#reader-spaces', '#word-modal .story-save'].map((s) => document.querySelector(s).getBoundingClientRect().top))"
+    for size in ('390x664', '1280x800'):
+        with open_app(size=size) as a:
+            long = "state.decks.filter((d) => d.passage && d.description).sort((x, y) => y.passage.length - x.passage.length)[0]"
+            a.ev(f"goTo('stories'); showStoryPop(null, {long})")
+            a.until("document.getAnimations().every((x) => x.playState !== 'running')", 'the dialog to settle', raw=True)
+            a.ok(f'{size}: no description', a.ev(f"!els.wordModal.textContent.includes({long}.description)"))
+            was = a.js(at)
+            body = a.js("(() => { const b = document.getElementById('word-modal-body'); b.scrollTop = 300; return [b.scrollTop, b.getBoundingClientRect().top]; })()")
+            a.ok(f'{size}: the lines scroll, the buttons stay', body[0] > 100 and a.js(at) == was, [body, was, a.js(at)])
+            a.ok(f'{size}: the lines start under them', abs(a.js("document.querySelector('.story-top').getBoundingClientRect().bottom") - body[1]) < 1)
+            # English and the rest from there: the first whole line in view stays where it is.
+            first = "(() => { const t = document.getElementById('word-modal-body').getBoundingClientRect().top; const rows = [...document.querySelectorAll('.reader-line')]; const i = ROW; return [i, Math.round(rows[i].getBoundingClientRect().top)]; })()"
+            held = a.js(first.replace('ROW', 'rows.findIndex((r) => r.getBoundingClientRect().top >= t - 1)'))
+            for b in ('#reader-english', '#reader-translit', '#reader-spaces'):
+                a.tap(b)
+                now = a.js(first.replace('ROW', str(held[0])))
+                a.ok(f'{size}: {b} leaves your place', abs(now[1] - held[1]) <= 1, [held, now])
+            a.ok(f'{size}: English shown from there', a.shown('.reader-en'))
+            for b in ('#reader-english', '#reader-translit', '#reader-spaces'):
+                a.tap(b)
+            went = a.js("(() => { const b = document.getElementById('word-modal-body'); b.scrollTop = 1e5; return b.scrollTop; })()")  # its end, where a taller body would pull it up
+            # A word over it: no buttons of the story's; ✕ back to the story, as far down as it was, with them.
+            a.js("[...document.querySelectorAll('#reader-lines .rw')].find((e) => e.getBoundingClientRect().top > 300).click()")
+            a.ok(f'{size}: a word opened from it has none', not a.ev('storyShown()') and not a.shown('.story-top'))
+            a.tap('#word-modal-close')
+            a.ok(f'{size}: back with them', a.ev('storyShown()') and a.js(at) == was and abs(a.js("document.getElementById('word-modal-body').scrollTop") - went) <= 1, [a.js(at), was, a.js("document.getElementById('word-modal-body').scrollTop"), went])
+            # Read from the end back to the first line (Loop): the line it's on is never under the buttons.
+            a.js("document.getElementById('word-modal-body').scrollTop = 1e5")
+            a.js("document.querySelector('.reader-line').scrollIntoView({ block: 'nearest' })")
+            a.ok(f'{size}: a line scrolled to is clear of them', a.js("document.querySelector('.reader-line').getBoundingClientRect().top - document.querySelector('.story-top').getBoundingClientRect().bottom") >= -1)
+            a.key('Escape')
+            a.ok(f'{size}: closed', not a.shown('#word-modal'))
+            a.clean(f"a story's buttons {size}")
+    return a
+
+
+@test
 def story_new_words(open_app):
     """A story's new words from its dialog, as a list for now: the ones not marked known, in its order, to add to a list."""
     with open_app() as a:

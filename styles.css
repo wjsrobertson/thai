@@ -2311,9 +2311,13 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 }
 .reading-head { position: relative; }
 .reading-head .story-save { position: absolute; top: 50%; right: 42px; transform: translateY(-50%); }
-/* The story dialog (showStoryPop): its description, Read and the bookmark, then the reader, which is
-   no longer a card of its own. */
-.story-desc { margin: 2px 0 10px; color: var(--muted); font-size: calc(16px * var(--fs, 1)); line-height: 1.45; }
+/* The story dialog (showStoryPop): Read, its new words and the bookmark, and the toggles, in a band that stays put over the
+   lines (2027-01-02, the user's request); then the reader, which is no longer a card of its own. The title and the band read
+   as one, with one line under both. Over the scroller, not sticky in it: Read's scrollIntoView can't leave a line under it. */
+.story-top { display: none; }
+.word-modal.story .story-top { display: block; flex: none; padding: 2px 20px 0; border-bottom: 1px solid var(--border); }
+.word-modal.story .word-head { border-bottom-color: transparent; }
+.word-modal.story .word-body { padding-top: 4px; overflow-anchor: none; } /* keepStoryPlace holds your place */
 .story-actions { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .story-actions #reading-read { margin: 0; }
 .story-actions #reading-read[hidden] { display: none; }
@@ -2325,7 +2329,7 @@ button.write-slot { padding: 0; background: none; border: 0; color: inherit; fon
 .top-strip { display: none; } /* a phone's only (mobile.css) */
 .pop-tr:empty { display: none; } /* a story's head has its title only */
 .word-modal .reader { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
-.word-modal .reader-tools { padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.word-modal .reader-tools { margin: 0; padding-bottom: 8px; }
 @media (hover: hover) { .story-save:hover { color: var(--accent); background: var(--panel-2); } } /* not on a touch screen, where a tap left it grey-ringed (2026-11-30) */
 .story-save.saved { color: var(--muted); } /* filled grey, not green (2026-11-27) */
 .story-save.saved .bookmark-icon { fill: currentColor; }

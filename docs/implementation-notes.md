@@ -1687,6 +1687,7 @@ user asked:
 - **The Alphabet's Quiz** (12-19; not a request to line something up: nothing covered the Quiz, and the user asked
   for that to be remedied): on each of the eight drills the card and the answers where Vowels' are, the answers 18
   over the tab bar, the page no taller than the screen, and answering moves neither.
+- **A story's buttons:** Read, its new words, the bookmark and the toggles under its title, staying put as its lines scroll (2027-01-02).
 - And no script errors, no sideways scroll.
 A new request of the kind gets a check here.
 
@@ -15284,3 +15285,15 @@ The user, with a screenshot of Words for 11 more stories on Cards: "this tempora
 - **Not these:** Start a topic (its List), Carry on with one (its Cards) and Check *N* words you know (one by one) aren't lists for now.
 - A new link of this kind: pass `'wordlist'` if its words are new to the learner.
 - Checked by the `home-lists` test, which taps each of the eleven on Home, and `story-openers`.
+
+## A story's buttons stay put, and no description (2027-01-02)
+
+The user, with a screenshot of a story's dialog scrolled: "the description line(s) can be removed completely and the button section should stay at the top when scrolling".
+
+- **No description** in the dialog. The lists of stories, the picker's search, Listen and Build's list and One by one still have it.
+- **Read, the new words, the bookmark and the toggles are a band of their own** (`.story-top`, index.html) between the title and what scrolls, at every width. It was all in `#word-modal-body`, and went up with the lines.
+- **Not `position: sticky`:** Read brings each line into view with scrollIntoView, which would leave one under a sticky band when it goes back up (Loop, or a line above), and iOS has ignored scroll-padding before.
+- **One line under the title and the band together,** as the style guide has pinned rows; the title's own is only a story's that's gone. At 390 wide the band is 95 tall.
+- **The toggles hold your place** (`keepStoryPlace`): they can be pressed part-way down now, and English or abc on every line above moved the text by lines where the browser does no scroll anchoring. The first whole line in view stays where it is.
+- A word opened from the story has no band (`.word-modal.story`), and a close comes back to the story as far down as it was (`popEnter` reads how far before `.story` goes: with the band gone the body is taller, and a story near its end came back 95 short).
+- Checked by the `story-buttons` test at 390x664 and 1280x800, by eye at Largest and on E-ink, and by check_layout.py's new check, run by itself.

@@ -54,11 +54,12 @@ export function popInPlace(show) {
 // mark, the tone table; a word isn't one.
 export function popEnter(open, { home = false } = {}) {
   window.CSS?.highlights?.delete(HOVER_HIGHLIGHT); // a phrase's lit word (showPhrasePop)
+  const scroll = els.wordModalBody.scrollTop; // before .story goes: its buttons' room makes the body taller, and a story near its end would scroll up
   els.wordModal.classList.remove('story'); // a story's dialog (showStoryPop) sets it again
   vocabPopId = null; // a list's (showVocabPop) sets it again
   els.wordModalEn.classList.remove('now-playing'); // its title, while Read says it
   if (!wordPop) wordPop = { lastFocus: document.activeElement, here: null, hereHome: false, back: [] };
-  else if (!popReturning && wordPop.here) wordPop.back.push({ open: wordPop.here, scroll: els.wordModalBody.scrollTop, home: wordPop.hereHome });
+  else if (!popReturning && wordPop.here) wordPop.back.push({ open: wordPop.here, scroll, home: wordPop.hereHome });
   wordPop.here = open;
   wordPop.hereHome = home;
   els.wordModalBack.hidden = !wordPop.back.length;
