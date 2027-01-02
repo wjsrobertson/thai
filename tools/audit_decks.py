@@ -124,7 +124,7 @@ def audit(decks):
         for k in ('thai', 'translit', 'english'):
             if not c.get(k):
                 errors['card missing a field'].append(f'{where} ({k})')
-        fields = {'thai', 'translit', 'english', 'note', 'say', 'partners', 'words', 'suggest', 'tag'}
+        fields = {'thai', 'translit', 'english', 'note', 'say', 'partners', 'words', 'suggest', 'tag', 'noteHere'}
         if set(c) - fields:
             errors['unknown card field'].append(f'{where} {set(c) - fields}')
         # A phrase's words (2026-10-10): card keys that exist somewhere and spell the phrase. Spaces don't

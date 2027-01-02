@@ -240,9 +240,11 @@ export function cardNote(c) {
   // A Thai Script deck's note is for its lesson, in Tones or the Alphabet. Elsewhere, a list say, whose card is the
   // first topic's with the word, it's the note of an ordinary topic, or none (2026-12-24, the user's call, of เข้า: "Is
   // there a reason for the compare note?"). It hid 24 useful ones: ไม่'s "Goes before the verb or adjective".
+  // Nor one about the sounds its topic is on (`noteHere`), but in that topic: การ's "Doesn't rhyme with กัน" was in every list
+  // with it, over "การ + verb = noun" (2027-01-02, the user: "why is there a note about rhyme?").
   if (c.note && !['tones', 'alphabet'].includes(state.section)) {
     const e = state.cardIndex.get(cardKey(c));
-    if (e?.lessonNotes?.has(c.note)) return e.note || '';
+    if (e?.lessonNotes?.has(c.note) && e.lessonNotes.get(c.note) !== state.currentDeckId) return e.note || '';
   }
   return c.note || '';
 }

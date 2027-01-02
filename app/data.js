@@ -282,7 +282,8 @@ export function mergeProgressIntoCards(deckCards) {
 }
 
 // cardKey -> { card, deckIds, note, lessonNotes }: Today's review works across all decks. `note` is an ordinary topic's,
-// `lessonNotes` those of Thai Script's practice decks ("Falling tone. Compare เข่า (low) knee"): cardNote keeps them apart.
+// `lessonNotes` those for their own topic alone, each with its topic's id: Thai Script's practice decks' ("Falling tone. Compare
+// เข่า (low) knee") and a card's with `noteHere` (Rhyme & Alliteration's "Doesn't rhyme with กัน"): cardNote keeps them apart.
 export function buildCardIndex() {
   state.cardIndex = new Map();
   for (const d of state.decks) {
@@ -292,7 +293,7 @@ export function buildCardIndex() {
       const e = state.cardIndex.get(key);
       e.deckIds.push(d.id);
       if (!c.note || d.passage) continue; // a story's cards are its topics'
-      if (d.category === 'Thai Script') (e.lessonNotes ||= new Set()).add(c.note);
+      if (d.category === 'Thai Script' || c.noteHere) (e.lessonNotes ||= new Map()).set(c.note, d.id);
       else e.note ||= c.note;
     }
   }

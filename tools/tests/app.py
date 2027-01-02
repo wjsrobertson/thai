@@ -169,6 +169,12 @@ def notes(open_app):
         a.ev("setView('wordlist', { section: 'words' })")
         rows = a.js("[...document.querySelectorAll('#wordtable-body .col-note')].map((e) => e.textContent)")
         a.ok('the List: the same', sorted(rows) == sorted(n for n in want.values() if n), rows)
+        # One about its topic's sounds (noteHere) is in that topic alone.
+        kaan = a.ev("cardKey(state.decks.find((d) => d.id === 'script-rhyme').cards.find((c) => c.thai === 'การ'))")
+        note = f"(() => {{ selectDeck(ID); return [...document.querySelectorAll('#wordtable-body tr')].find((r) => r.dataset.key === {json.dumps(kaan)})?.querySelector('.col-note')?.textContent; }})()"
+        a.ok('a rhyme note in its topic', 'rhyme' in (a.ev(note.replace('ID', "'script-rhyme'")) or ''))
+        mine = a.ev(f"(() => {{ const l = createList('Rhymes'); setInTarget([{json.dumps(kaan)}], true); return listScopeId(l.id); }})()")
+        a.ok("and the word's own note in a list", a.ev(note.replace('ID', repr(mine))) == 'การ + verb = noun: การกิน = eating.', a.ev(note.replace('ID', repr(mine))))
         a.clean('notes')
         return a
 

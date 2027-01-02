@@ -15309,3 +15309,13 @@ The user: "Ideally we'd have a back button or way to get back to the source page
 - **A story opened from another story's new words** takes that list's place; ‹ gives each back in turn.
 - Offered and not built: a row's left swipe as Known on these lists, with Undo.
 - Checked by the `list-back` test.
+
+## Notes that said nothing, or belonged to one topic (2027-01-02)
+
+The user, of การ in a list ("Doesn't rhyme with กัน: a long aa against a short a."): "why is there a note about rhyme? please remove it and have a quick review for other non-useful notes".
+
+- **The cause:** it's Rhyme & Alliteration's note. The rule of 2026-12-24 (a practice deck's note stays in its lesson) goes by the category Thai Script, and that topic is in Talking About Language now. It hid "การ + verb = noun: การกิน = eating."
+- **`"noteHere": true` on a card:** its note is for its own topic alone; anywhere else the word has an ordinary topic's note, or none (`cardNote`, `lessonNotes`). On 38: all of Rhyme & Alliteration's, Homophones' "The same sound as …" and The 20 ใ Words' "Compare ไป (p)". What else ศาล, พัน and สาร's said is on their ordinary cards.
+- **Gone from ordinary topics:** tone comparisons (สื่อ, ไว, ตม, ซี้, ซื่อ, ใกล้), notes that repeat the English (ไฟป่า "forest fire": Lit. "forest fire") and filler (แพงไป: "Most useful opening line"): 18 notes, of 4,366 looked through by pattern, not read one by one.
+- **Left:** Commonly Misspelt Words' ("Not คลีนิค") and Reading Compounds' notes still show everywhere, as they're about the word.
+- Checked by the `notes` test.

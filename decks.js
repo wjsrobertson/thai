@@ -6,7 +6,7 @@
 //
 // Several topics can have one card with different notes: a story has the first one's, as the card index
 // does (buildCardIndex). What's about the topic rather than the word is left off: its sound-pair
-// partners, `suggest` (whether Vocabulary offers the phrase) and `tag` (how the Dictionary marks it).
+// partners, `suggest` (whether Vocabulary offers the phrase), `tag` (how the Dictionary marks it) and `noteHere` (a note for its topic alone).
 
 export function expandDecks(data) {
   const byKey = new Map();
@@ -15,7 +15,7 @@ export function expandDecks(data) {
     for (const c of d.cards) {
       const key = `${c.thai}::${c.english}`;
       if (byKey.has(key)) continue;
-      const { partners, suggest, tag, ...card } = c;
+      const { partners, suggest, tag, noteHere, ...card } = c;
       byKey.set(key, card);
     }
   }

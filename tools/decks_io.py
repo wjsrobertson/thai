@@ -14,7 +14,7 @@ DECKS = ROOT / 'data' / 'decks.json'
 
 
 # What a card says about its topic, not the word: left off a story's card.
-TOPIC_ONLY = ('partners', 'suggest', 'tag')
+TOPIC_ONLY = ('partners', 'suggest', 'tag', 'noteHere')
 
 
 def story_copy(card):
