@@ -40,6 +40,7 @@ import { goStudyLearn } from './study-learn.js';
 import { closeSync, syncOpen } from './sync-page.js';
 import { bindListDrag } from './list-folders.js';
 import { bindTileDrag } from './tile-drag.js';
+import { leaveTrySet } from './try-next.js';
 import {
   answerTime, bindTimeSwipe, goTimePage, nextTimeQuestion, renderTimeSection, stepTime, timeCard, timeKind, timePage, timeQuizDir,
 } from './time-page.js';
@@ -177,6 +178,7 @@ export function bindEvents() {
   // While adding words to a list (Add words), the topic button picks the next place to add from, so
   // the adding bar stays: a plain pick ended adding (the user's report, 2026-10-22). Done ends it.
   els.toneDeckButton.addEventListener('click', () => toggleToneDecks());
+  els.listBack.addEventListener('click', leaveTrySet);
   els.deckButton.addEventListener('click', () => (onTones() ? null : onGrammar() ? toggleGrammarMenu() : onAlphaQuiz() ? toggleAlphaQuizMenu() : state.view === 'typing' ? openDeckPicker({ typing: true }) : state.view === 'classifiers' || (state.view === 'flashcards' && state.section === 'classifiers') ? openClfPicker() : onAlphabet() ? openDeckPicker({ letters: true }) : openDeckPicker({ addTo: addingFrom() ? state.addingTo : null })));
   document.addEventListener('click', (e) => {
     if (!els.toneDeckMenu.hidden && !e.target.closest('#tone-deck-menu, #tone-deck-button')) toggleToneDecks(false);

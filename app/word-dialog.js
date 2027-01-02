@@ -188,8 +188,9 @@ export function bindSettingsSwipe() {
 const PAGE_BACKS = [
   ['#vocab-phrases-done', '#vocab-phrases'], ['#vocab-stories-done', '#vocab-stories'], ['#vocab-families-done', '#vocab-families'], ['#vocab-done', '#vocab-run'],
   ['#dict-back', '#dict-head, #dict-table'], ['.gr-run-back', '#grammar-quiz'],
+  ['#list-back', '.topic-row, .bar-rest, #wordlist-section, .card-wrap'], // a list for now
 ];
-const OWN_SWIPES = '#vocab-phrase-rows, #vocab-story-rows, #vocab-card, #dict-table tbody, .sp-tile[data-tile]:not(:disabled), input, textarea, select';
+const OWN_SWIPES = '#wordtable-body, .card-wrap, #vocab-phrase-rows, #vocab-story-rows, #vocab-card, #dict-table tbody, .sp-tile[data-tile]:not(:disabled), input, textarea, select';
 export function bindPageSwipe() {
   const root = document.documentElement;
   const pageBack = () => {

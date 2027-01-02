@@ -6,6 +6,7 @@ export const els = {
   tabs: document.querySelectorAll('.tab[data-view]'), // not the phone's More (tabMore)
   deckButton: document.getElementById('deck-button'),
   deckButtonLabel: document.getElementById('deck-button-label'),
+  listBack: document.getElementById('list-back'), // a list for now's ‹ (leaveTrySet)
   deckButtonIcon: document.querySelector('#deck-button .deck-button-icon'),
   deckPickerTitle: document.getElementById('deck-picker-title'),
   deckPicker: document.getElementById('deck-picker'),

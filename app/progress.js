@@ -34,7 +34,8 @@ import { familiesReady, familyName, familyOfDay, loadFamilies, openFamilyOfDay }
 const TRY_ROWS = 2; // the suggestions under the main one, before Show more
 const TRY_MORE = 3; // and how many each Show more adds
 let tryShown = TRY_ROWS; // kept while on Home (a redraw doesn't fold it); setView starts it again
-export const foldTryNext = () => { tryShown = TRY_ROWS; };
+export const foldTryNext = (rows = TRY_ROWS) => { tryShown = rows; };
+export const tryNextShown = () => tryShown;
 function progressTryNext(known) {
   const list = trySuggestions(known);
   if (!list.length) return null;

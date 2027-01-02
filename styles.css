@@ -477,6 +477,8 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .modal-back .back-icon { width: 24px; height: 24px; margin-left: -1px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .modal-back:hover { color: var(--accent); border-color: var(--accent); } }
 .modal-back[hidden] { display: none; }
+.list-back { align-self: center; margin: 0; } /* a list for now's, beside its name */
+.list-back:not([hidden]) + .deck-button { margin-right: auto; } /* the two together, on a wider screen's spread-out bar */
 /* Every search box: its ✕ inside it at the end, there once something's typed (2026-12-16, the user: "a little x icon inside
    the search to clear it, like some GUIs have. do this for all search boxes"). 44 to tap. The browser's own, which only some draw, off. */
 .search-box { position: relative; display: flex; min-width: 0; }

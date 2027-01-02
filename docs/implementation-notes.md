@@ -15297,3 +15297,15 @@ The user, with a screenshot of a story's dialog scrolled: "the description line(
 - **The toggles hold your place** (`keepStoryPlace`): they can be pressed part-way down now, and English or abc on every line above moved the text by lines where the browser does no scroll anchoring. The first whole line in view stays where it is.
 - A word opened from the story has no band (`.word-modal.story`), and a close comes back to the story as far down as it was (`popEnter` reads how far before `.story` goes: with the band gone the body is taller, and a story near its end came back 95 short).
 - Checked by the `story-buttons` test at 390x664 and 1280x800, by eye at Largest and on E-ink, and by check_layout.py's new check, run by itself.
+
+## ‹ on lists for now (2027-01-02)
+
+The user: "Ideally we'd have a back button or way to get back to the source page. swipe doesn't work because the list has conflicting actions. for example if in stories and you click on "1 new word" - you may want to add that to a list for later learning, mark it as known and then go back to the story". Of the ideas offered: "just the ‹ first then let me try it".
+
+- **A ‹ beside the list's name** (`#list-back`, `leaveTrySet` in try-next.js), on List and Cards, for every list for now (`openTrySet`): a story's new words, Try next's, the next most used, newest and slipping words. Vocabulary opens none. Not on Learn, which has no list name.
+- **Back to the page as it was:** how far down, Home's Show more still open, and the story over it, as far down, its new words counted again (`openTrySet`'s `reopen`). Words is on the topic it had before the list, its Cards too.
+- **A swipe from the screen's left edge** does it as well once installed, over a row too (`PAGE_BACKS`). From further in, a row's own swipe and the card keep theirs (`OWN_SWIPES`).
+- **Where it came from is kept for this visit** (`tryBacks`, not saved): the app opens on Home, and a list for now still there from last time goes back to Home, or a story's to Stories.
+- **A story opened from another story's new words** takes that list's place; ‹ gives each back in turn.
+- Offered and not built: a row's left swipe as Known on these lists, with Undo.
+- Checked by the `list-back` test.

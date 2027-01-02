@@ -1,15 +1,16 @@
 // Home's Try next: what it suggests.
 import * as Backup from '../backup.js';
 import { TYPING_ALL, TYPING_STAGES, keyStrength, onCircle } from '../typing.js';
-import { alphaSets, RARE_CONSONANTS, setAlphaSet } from './alphabet.js';
+import { alphaSets, ownSection, RARE_CONSONANTS, setAlphaSet } from './alphabet.js';
+import { startQuiet } from './cards.js';
 import { applyClfSet, CLF_EVERYDAY, clfData, goClfPage } from './classifiers.js';
 import { cardKey, listedTopic } from './data.js';
 import { progressDays, strengthOf } from './day-log.js';
 import { isScriptPiece, knownView, loadVocabFreq, VOCAB_ASIDE, VOCAB_MOST_USED, vocabFreq, vocabIndex, vocabSource, vocabWordCard } from './known.js';
 import { kindNoun } from './lists.js';
-import { goTo, sectionEngines, setView } from './nav.js';
+import { goTo, nudgeTopEdge, sectionEngines, setView } from './nav.js';
 import {
-  countOf, grammarProgress, nextMostUsed, openGrammar, pctOf, practiseSlips, RATE_DAYS, slipList, TONE_LABELS, toneRates,
+  countOf, foldTryNext, grammarProgress, nextMostUsed, openGrammar, pctOf, practiseSlips, RATE_DAYS, slipList, TONE_LABELS, toneRates, tryNextShown,
 } from './progress.js';
 import { dayKey, fsrsR, itemKeyOf, itemMisses } from './review.js';
 import { resolveScope, selectDeck } from './scopes.js';
@@ -43,8 +44,15 @@ import { isPhraseCard } from './word-dialog.js';
 // instead (2026-12-24, the headline's next words), with a topic's Select into list, Add all to list and Read all.
 // Which (2027-01-02, the user's call): words or phrases new to you open on List, to look through first; ones you've
 // studied (Refresh, Practise) on Cards.
-export function openTrySet(name, label, keys, kind = 'words', view = 'flashcards') {
+// `reopen`: what was over the page it's opened from (a story), to open again on ‹ (leaveTrySet).
+export function openTrySet(name, label, keys, kind = 'words', view = 'flashcards', reopen = null) {
   const from = state.kindScopes[kind];
+  const scope = ['wordlist', 'flashcards', 'reading'].includes(state.view) && !ownSection() ? state.currentDeckId : null;
+  tryBacks.set(name, {
+    view: state.view, section: state.section, scope, scroll: window.scrollY, shown: tryNextShown(), vocabFromHome: state.vocabFromHome, reopen,
+    // Opened from itself (a story from a word in the last story's new words): that list, which this one takes the place of.
+    was: scope === `try:${name}` ? { set: loadStore().trySets?.[name], back: tryBacks.get(name) } : null,
+  });
   if (from && !from.startsWith('try:')) setPreferences({ tryFrom: { ...getPreferences().tryFrom, [kind]: from } });
   const store = loadStore();
   (store.trySets ||= {})[name] = { label, keys: [...keys], kind };
@@ -53,6 +61,40 @@ export function openTrySet(name, label, keys, kind = 'words', view = 'flashcards
   state.flashScopeId = null; // the same set again, with new words: started afresh
   selectDeck(`try:${name}`);
   window.scrollTo(0, 0);
+}
+
+// A list for now's ‹ (2027-01-02, the user: "Ideally we'd have a back button or way to get back to the source page"): the page
+// it was opened from, as far down as it was, and the story that was over it. Words (or Phrases) goes back to the topic or
+// list it was on. Where each was opened from, by its set's name: this visit's, as the app opens on Home (so Home, or Stories for a story's).
+const tryBacks = new Map();
+export function leaveTrySet() {
+  const id = state.currentDeckId;
+  if (!id?.startsWith('try:')) return;
+  const name = id.slice(4);
+  const back = tryBacks.get(name);
+  tryBacks.delete(name);
+  if (back?.was) {
+    const store = loadStore();
+    store.trySets[name] = back.was.set;
+    saveStore(store);
+    if (back.was.back) tryBacks.set(name, back.was.back);
+    state.flashScopeId = null; // the same set's name, other words
+  }
+  // The topic or list to be on: the source page's own where it's this section's, or the one before the list. Chosen before
+  // leaving, as Cards keeps what it has for a section left (useSection); quietly, as it can draw a card.
+  const own = (back?.section === state.section && back.scope) || getPreferences().tryFrom?.[state.kind];
+  startQuiet();
+  if (own) selectDeck(own);
+  if (!back) {
+    goTo(name === 'story-new' ? 'stories' : 'home');
+    return;
+  }
+  foldTryNext(back.shown); // Home's Show more as it was
+  setView(back.view, { section: back.section });
+  if (back.view === 'vocab') state.vocabFromHome = back.vocabFromHome;
+  window.scrollTo(0, back.scroll);
+  nudgeTopEdge();
+  back.reopen?.();
 }
 
 // How well a letter is known, 0–3: its best card, on the Alphabet's Cards or in a Thai Script topic, either

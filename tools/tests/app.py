@@ -1586,6 +1586,68 @@ def home_lists(open_app):
 
 
 @test
+def list_back(open_app):
+    """A list for now's ‹: back to the story, or the place on Home, it was opened from, with Words on the topic it had; by a swipe from the edge too."""
+    with open_app(size='390x763') as a:
+        a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
+        installed, drag, gone = swiping(a)
+        a.ev(USED)
+        a.ev("goTo('words'); selectDeck('greetings')")
+        a.ok('a topic has none', not a.shown('#list-back'))
+        # Home: as far down as it was, Show more still open; from List, and from Cards.
+        for way in ('wordlist', 'flashcards'):
+            a.ev("goTo('home')")
+            a.tap('.pg-try-more')
+            a.js("window.scrollTo(0, 400)")
+            was = a.js("[window.scrollY, document.querySelectorAll('.pg-try-alt').length]")
+            a.js("[...document.querySelectorAll('#progress-section button')].find((x) => /more with the next/.test(x.innerText)).click()")
+            a.until("state.view === 'wordlist'", 'the list')
+            a.ok(f'{way}: ‹ beside its name, 44 square, level with it', a.js("(() => { const b = document.getElementById('list-back').getBoundingClientRect(), d = document.getElementById('deck-button').getBoundingClientRect(); return b.width === 44 && b.height === 44 && b.right <= d.left && Math.abs((b.top + b.bottom) - (d.top + d.bottom)) < 2; })()"))
+            a.clean(way)
+            if way == 'flashcards':
+                a.tap('[data-study-page=flashcards]')
+            a.tap('#list-back')
+            a.ok(f'{way}: back on Home, where it was', a.ev('state.view') == 'home' and a.js("[window.scrollY, document.querySelectorAll('.pg-try-alt').length]") == was, [was, a.js("[window.scrollY, document.querySelectorAll('.pg-try-alt').length]")])
+            a.ev("goTo('words')")
+            a.ok(f'{way}: Words on its topic again, Cards too', a.ev("[state.currentDeckId, state.flashScopeId]") == ['greetings', 'greetings'] and not a.shown('#list-back'), a.ev("[state.currentDeckId, state.flashScopeId]"))
+        # A story, over Stories: its dialog again, as far down; a word learnt meanwhile is off its count. ‹, then the edge.
+        pick = "state.decks.filter((d) => d.passage && storyWordsOf(d).length > 20).sort((x, y) => y.passage.length - x.passage.length)[0]"
+        for way in ('tap', 'edge'):
+            installed(way == 'edge')
+            a.ev(f"goTo('stories'); showStoryPop(null, {pick})")
+            n = int(a.text('.story-new').split()[0])
+            a.js("document.getElementById('word-modal-body').scrollTop = 120")
+            a.tap('.story-new')
+            a.until("state.view === 'wordlist'", "the story's new words")
+            a.ev("(() => { const c = currentScope().cards[0]; const st = loadStore(); markCards(st, c.thai, [c], true); saveStore(st); })()")
+            if way == 'tap':
+                a.tap('#list-back')
+            else:
+                y = a.js("(() => { const r = document.querySelector('#wordtable-body tr').getBoundingClientRect(); return r.top + r.height / 2; })()")
+                drag(8, y, 160)
+            a.until('storyShown()', f'{way}: the story again')
+            a.ok(f'{way}: over Stories, as far down', a.ev('[state.view, state.kind]') == ['reading', 'stories'] and a.js("document.getElementById('word-modal-body').scrollTop") == 120 and gone())
+            a.ok(f'{way}: one fewer new word', int(a.text('.story-new').split()[0]) == n - 1, [n, a.text('.story-new')])
+            a.ev('hideWordPop()')
+        # From itself: a story opened from a list of another story's new words, and its new words. Back is each in turn.
+        two = f"(() => {{ const ds = state.decks.filter((d) => d.passage && storyWordsOf(d).length > 20); return [ds[0], ds[1]]; }})()"
+        a.ev(f"goTo('stories'); showStoryPop(null, {two}[0])")
+        a.tap('.story-new')
+        names = [a.ev('currentScope().name')]
+        a.ev(f"showStoryPop(null, {two}[1])")
+        a.tap('.story-new')
+        names.append(a.ev('currentScope().name'))
+        a.tap('#list-back')
+        a.ok('the second story, over the first list', a.ev(f"storyShown() && state.readingId === {two}[1].id") and a.ev('currentScope().name') == names[0] != names[1], [names, a.ev('currentScope().name')])
+        a.ev('hideWordPop()')
+        a.tap('#list-back')
+        a.ok('then the first', a.ev(f"storyShown() && state.readingId === {two}[0].id && state.view === 'reading'"))
+        a.ev('hideWordPop()')
+        a.clean('back from a list for now')
+        return a
+
+
+@test
 def story_lines_known(open_app):
     """In stories puts the lines with the fewest other words you don't know first (lineNewWords), of as many one a story first."""
     order = "storyExamples(state.cardIndex.get(KEY).card).map((x) => ({ id: x.d.id, say: x.say, rank: x.rank, fresh: x.fresh, words: x.words.filter((w) => !w.label && w.w !== 'บ้าน').map((w) => w.w), own: x.d.cards.map((c) => c.thai) }))"

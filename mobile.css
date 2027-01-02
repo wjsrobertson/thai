@@ -482,6 +482,7 @@ html.settings-open .tab-settings { color: var(--accent); } /* Settings is lit wh
    under it (.topic-row), which scrolls away; Tones has no topic, so no such row, and no title: where
    you are shows in the tab bar. Till then the button took what the switch left beside it. */
 .topic-row { display: flex; position: relative; margin-bottom: 12px; } /* relative: Grammar's chapters' menu is placed in it (toggleGrammarMenu) */
+.topic-row .list-back { margin-right: 8px; }
 .topic-row .deck-button { min-height: 48px; } /* as tall as Tones' deck button (.tone-deck-button), the same row there */
 .stage:is([data-view="tones"], [data-section="tones"]) .topic-row { display: none; }
 /* No title either (the same call): the topic's name was a heading under the buttons too, which only

@@ -1,6 +1,6 @@
 // Scopes: what a page goes through, whether a topic, a group, a category or one of your lists.
 import { ALPHA_QUIZZES, alphaQuizNow, onAlphaQuiz } from './alphabet-quiz.js';
-import { ALPHA_SETS, alphaListNow, alphaScope, alphaSetNow, onAlphabet, onTones } from './alphabet.js';
+import { ALPHA_SETS, alphaListNow, alphaScope, alphaSetNow, onAlphabet, onTones, ownSection } from './alphabet.js';
 import { preloadDeckAudio, stopAudio } from './audio.js';
 import { bringEntry, buildFlashcardQueue, discardModes, renderCard, renderReviewOnly, resetRecognition } from './cards.js';
 import { clfFlashScope, clfSet, clfSetLabel } from './classifiers.js';
@@ -268,8 +268,12 @@ export function fitTopicName() {
   if (l.scrollWidth > l.clientWidth + 1) l.textContent = short;
 }
 
+// List or Cards on a list for now (openTrySet), which has a ‹ beside its name, back to where it was opened from.
+const onTrySet = () => ['wordlist', 'flashcards'].includes(state.view) && !ownSection() && !!state.currentDeckId?.startsWith('try:');
+
 // The topic button: what the page shows (Flashcards can be on Everything).
 export function renderDeckButton() {
+  els.listBack.hidden = !onTrySet();
   // Tones has nothing to choose: the button is the name, not to be tapped or tabbed to (styles.css).
   const nameOnly = onTones();
   els.deckButton.tabIndex = nameOnly ? -1 : 0;

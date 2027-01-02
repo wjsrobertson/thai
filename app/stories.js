@@ -381,8 +381,10 @@ function storyNewButton(d) {
   b.title = 'The words in it you haven’t marked known, as a list';
   b.append(lineIcon('page-icon list-action-icon', '0 0 24 24', PAGE_ICONS.topics), popEl('span', '', plural(fresh.length, 'new word')));
   b.addEventListener('click', () => {
+    const down = els.wordModalBody.scrollTop;
+    const again = () => { showStoryPop(null, d); els.wordModalBody.scrollTop = down; }; // the list's ‹
     hideWordPop();
-    openTrySet('story-new', `New in “${d.name}”`, [...new Set(fresh.map((w) => cardKey(storyNewCard(d, w))))], 'words', 'wordlist');
+    openTrySet('story-new', `New in “${d.name}”`, [...new Set(fresh.map((w) => cardKey(storyNewCard(d, w))))], 'words', 'wordlist', again);
   });
   return b;
 }
