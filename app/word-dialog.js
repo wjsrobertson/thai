@@ -1,7 +1,7 @@
 // The word and phrase dialog: ‹ and every way out of it, and the word in the stories.
 import { alphaSaveButton, alphaSets, playButton } from './alphabet.js';
 import { loadWordTimings, sampleFiles, sayingNow, speak, speakerPress, speakSpelling, spellingFor } from './audio.js';
-import { placeChanging, stepBack } from './back-forward.js';
+import { edgeWay, placeChanging, stepBack } from './back-forward.js';
 import { clfData, clfLink, clfPlay, clfThai, loadClf, preloadClf, showClfPop } from './classifiers.js';
 import { cardKey, cardSay, listedTopic } from './data.js';
 import { progressKnown } from './day-log.js';
@@ -92,10 +92,11 @@ export function popRestore(pages) {
 // It follows the finger, then closes or goes back past DIALOG_SWIPE px, or
 // springs back short of it. Not from the screen's left edge in a Safari tab, whose own back swipe starts there.
 // Touch events, not pointer ones: the body scrolls (pan-y), so a pointer's drag down is cancelled.
-const DIALOG_SWIPE = 80;
+export const DIALOG_SWIPE = 80;
 // A drag across it is its own: a slider, or a box being typed in (its cursor).
 const dragsAcross = (el) => !!el.closest('input[type=range]') || (el === document.activeElement && el.matches('input, textarea'));
-export const atEdge = (t) => t.clientX < 24; // the left edge of the screen
+export const EDGE = 24;
+export const atEdge = (t) => t.clientX < EDGE; // the left edge of the screen
 export function bindDialogSwipe() {
   const panel = els.wordModal.querySelector('.modal-panel');
   let g = null;
@@ -197,7 +198,7 @@ export function bindSettingsSwipe() {
 // A page with a ‹ swipes right to go back too (2026-12-31, the user's request: "if there is a back arrow on the page I
 // think swipe … should go back"): what the ‹ goes back from moves with the finger. From the screen's left edge it's always
 // back, over a row or a card with a swipe of its own (app/row-swipe.js, bindYesNoSwipe); from further in, those keep theirs.
-// In a Safari tab the edge is Safari's. Each ‹, and what moves; not the ‹ › of Cards, the clock and the calendar, which is "previous".
+// In a Safari tab the edge is Safari's; installed with Dev features on, it's every page's (bindEdgeSwipe, app/back-forward.js). Each ‹, and what moves; not the ‹ › of Cards, the clock and the calendar, which is "previous".
 const PAGE_BACKS = [
   ['#vocab-phrases-done', '#vocab-phrases'], ['#vocab-stories-done', '#vocab-stories'], ['#vocab-families-done', '#vocab-families'], ['#vocab-done', '#vocab-run'],
   ['#dict-back', '#dict-head, #dict-table'], ['.gr-run-back', '#grammar-quiz'],
@@ -237,6 +238,7 @@ export function bindPageSwipe() {
     g = null;
     if (e.touches.length !== 1) return;
     const t = e.touches[0];
+    if (edgeWay(t)) return; // back or forward, whatever the page
     const edge = edgeBack(t);
     if (edge) e.stopPropagation();
     else if (atEdge(t) || e.target.closest(OWN_SWIPES) || scrollsAcross(e.target)) return;

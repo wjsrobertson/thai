@@ -1676,6 +1676,190 @@ def back_forward_installed(open_app):
     return back_forward_way(open_app, 'installed')
 
 
+def edges(a, installed=True):
+    """For the edge swipes: start afresh as installed (or not); a quick drag; and a pause for the page to settle."""
+    a.ws.call('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=5)
+    if installed:
+        a.ws.call('Page.addScriptToEvaluateOnNewDocument', source="Object.defineProperty(navigator, 'standalone', { value: true, configurable: true })")
+        a.reload()
+    a.ev(USED)
+    a.ev("goTo('words'); goTo('home'); applyBackForward()")
+
+    def rest():
+        a.ev('new Promise((r) => setTimeout(r, 30))')
+        a.until('!nudgingTop', 'the page to settle')
+
+    def touch(kind, *points):
+        a.ws.call('Input.dispatchTouchEvent', type=kind, touchPoints=[{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(points)])
+
+    def drag(x, dx, y=400, dy=3, half=None):
+        touch('touchStart', (x, y))
+        for i in range(1, 5):
+            touch('touchMove', (x + dx * i / 4, y + dy * i / 4))
+            time.sleep(.005)
+        got = a.js(half) if half else None
+        touch('touchEnd')
+        rest()
+        return got
+
+    def go(how):  # as the tap it is
+        a.ev(f"(window.dispatchEvent(new Event('click')), (() => {{ {how} }})())")
+        rest()
+    return rest, touch, drag, go
+
+
+EDGE_AT = "JSON.stringify([placeAt(), state.view, state.section, pageNow(), Math.round(scrollY), !!wordPop, state.settingsOpen])"
+EDGE_LEFT = "[...document.querySelectorAll('.edge-arrow, .swiping, .dragging, .swipe-acts, [style*=translateX]')].filter((e) => e.checkVisibility()).length"
+
+
+def back_forward_edge(open_app, half):
+    """Installed, every page: a swipe in from the left edge is back, from the right edge forward, whatever's under it."""
+    with open_app(store={'settings': {'devFeatures': True}}) as a:
+        rest, touch, drag, go = edges(a)
+        for name, how in list(PAGES.items())[half::2]:
+            go("goTo('numbers')" if not name.startswith('Numbers') else "goTo('typing')")  # quicker to draw than Home
+            before = a.ev(EDGE_AT)
+            go(how)
+            a.js('window.scrollTo(0, 150)')
+            rest()
+            page = a.ev(EDGE_AT)
+            drag(6, 130)
+            back = a.ev(EDGE_AT)
+            drag(a.w - 6, -130)
+            again = a.ev(EDGE_AT)
+            a.ok(f'{name}: the left edge is back, the right forward', before != page and back == before and again == page, [before, page, back, again])
+            a.ok(f'{name}: nothing left behind', a.js(EDGE_LEFT) == 0, a.js(EDGE_LEFT))
+        a.clean('from the edges')
+        return a
+
+
+@test
+def back_forward_edges(open_app):
+    return back_forward_edge(open_app, 0)
+
+
+@test
+def back_forward_edges_2(open_app):
+    return back_forward_edge(open_app, 1)
+
+
+@test
+def back_forward_edge_ways(open_app):
+    """What an edge swipe leaves alone: a short or downward one, a card or row with nowhere to go that way, the writing pad, the tab bar;
+    over a dialog and Settings; and none of it in a tab, or with Dev features off."""
+    at = lambda a: a.ev('placeAt()')
+    with open_app(store={'settings': {'devFeatures': True}}) as a:
+        rest, touch, drag, go = edges(a)
+        right = a.w - 6
+        # A card and a row, with nowhere forward: theirs from the edge; then forward is, over the same.
+        go("setView('flashcards', { section: 'words' })")
+        card = "document.getElementById('card').innerText"
+        was, n = a.js(card), at(a)
+        drag(a.w - 14, -130)
+        time.sleep(.35)
+        a.ok('a card from the right edge, nowhere forward: the next card', at(a) == n and a.js(card) != was)
+        go("goTo('numbers')")
+        drag(6, 130)
+        time.sleep(.35)
+        was = a.js(card)
+        drag(a.w - 14, -130)
+        a.ok('and with somewhere, forward, the card as it was', at(a) == n + 1 and a.ev('pageNow()') == 'numbers', a.ev(EDGE_AT))
+        drag(6, 130)
+        time.sleep(.35)
+        a.ok('back to the card it was', a.js(card) == was)
+        drag(250, -130)
+        time.sleep(.35)
+        a.ok("the middle is still the card's", at(a) == n and a.js(card) != was)
+        # Short, down and a second finger: nothing, and the arrow fills only once far enough.
+        for what, dx, dy in (('short', 60, 3), ('down', 30, 200)):
+            drag(6, dx, 300, dy)
+            a.ok(f'{what}: stays, nothing left behind', at(a) == n and a.js(EDGE_LEFT) == 0)
+        shown = "JSON.stringify([...document.querySelectorAll('.edge-arrow')].map((e) => [e.classList.contains('ready'), Math.round(e.getBoundingClientRect().left)]))"
+        time.sleep(.35)
+        half = json.loads(drag(6, 50, half=shown))
+        full = json.loads(drag(6, -2, half=shown))
+        a.ok('half way, the arrow is part out and not filled', len(half) == 1 and not half[0][0] and -44 < half[0][1] < 12 and full == [], [half, full])
+        touch('touchStart', (6, 400))
+        for x in (40, 80, 120):
+            touch('touchMove', (x, 400))
+        a.ok('far enough, out and filled', json.loads(a.js(shown)) == [[True, 12]], a.js(shown))
+        touch('touchStart', (120, 400), (200, 500))
+        touch('touchEnd')
+        rest()
+        a.ok('a second finger calls it off', at(a) == n and a.js(EDGE_LEFT) == 0, a.ev(EDGE_AT))
+        # The writing pad is drawn on right up to its side; its margin is the edge.
+        go("goAlphaPage('write')")
+        a.until("!!document.querySelector('#write-canvas').getClientRects().length", 'the pad')
+        n = at(a)
+        box = json.loads(a.js("JSON.stringify((({ left, top, height }) => [left, top + height / 2])(document.querySelector('#write-canvas').getBoundingClientRect()))"))
+        drag(box[0] + 4, 130, box[1])
+        a.ok('drawing from its side draws', at(a) == n and box[0] + 4 < 24 and a.ev('write.strokes.length') == 1, [box, a.ev('write.strokes.length')])
+        drag(box[0] - 5, 130, box[1])
+        a.ok('beside it is back', at(a) == n - 1)
+        # A dialog: left is its own, a step back; right is forward, over it too. A press on the tab bar's edge still closes it.
+        go("setView('wordlist', { section: 'words' })")
+        n = at(a)
+        go('showWordPop(null, currentScope().cards[2])')
+        go('showWordPop(null, currentScope().cards[4])')
+        time.sleep(.3)
+        a.ok('two words deep', at(a) == n + 2)
+        for to in (n + 1, n):
+            drag(6, 130)
+            a.until(f'placeAt() === {to}', 'back from a word')
+            time.sleep(.3)
+        a.ok('left, twice: the list', not a.ev('!!wordPop'))
+        drag(right, -130)
+        a.ok('right: the first word', at(a) == n + 1 and a.ev('wordPop?.back.length') == 0)
+        drag(right, -130)
+        a.ok('right, over it: the second', at(a) == n + 2 and a.ev('wordPop?.back.length') == 1)
+        time.sleep(.35)
+        drag(6, 130)
+        time.sleep(.35)
+        a.tap('.tab[data-view=vocab]')
+        rest()
+        a.ok('the tab bar still leaves it', not a.ev('!!wordPop') and a.ev('pageNow()') == 'vocab')
+        # Settings and a section, and back.
+        n = at(a)
+        go('openSettings()')
+        go("document.querySelector('.settings-cat[data-cat=update] > summary').click()")
+        a.ok('a section of Settings', at(a) == n + 2)
+        for to in (n + 1, n):
+            drag(6, 130)
+            a.until(f'placeAt() === {to}', 'back in Settings')
+            time.sleep(.35)
+        drag(right, -130)
+        a.ok('right: Settings', at(a) == n + 1 and a.ev('state.settingsOpen'))
+        drag(right, -130)
+        a.ok('right: its section', at(a) == n + 2 and a.js("document.querySelector('#settings-modal').classList.contains('in-cat')"))
+        # The picker isn't a place: nothing moves under it.
+        go("closeSettings(); setView('wordlist', { section: 'words' })")
+        go("goTo('numbers')")
+        drag(6, 130)
+        n = at(a)
+        go('openDeckPicker()')
+        drag(right, -130)
+        a.ok('the picker open: the right edge does nothing', at(a) == n and a.ev('state.pickerOpen'))
+        drag(6, 130)
+        a.ok('the left closes it, and only that', at(a) == n and not a.ev('state.pickerOpen'))
+        time.sleep(.35)
+        # Off: as before, nothing on a page without a ‹.
+        a.ev("document.getElementById('setting-dev-features').click()")
+        was = a.ev('pageNow()')
+        drag(6, 130)
+        a.ok('Dev features off: nothing', a.ev('pageNow()') == was and a.ev('placeAt()') == -1 and a.js(EDGE_LEFT) == 0)
+        a.clean('the edges')
+    with open_app(store={'settings': {'devFeatures': True}}) as b:
+        rest, touch, drag, go = edges(b, installed=False)
+        go("goTo('numbers')")
+        n = at(b)
+        drag(6, 130)
+        b.ok("in a tab the edge is Safari's", at(b) == n and b.js(EDGE_LEFT) == 0)
+        b.clean('the edges, in a tab')
+        a.fails += b.fails
+        a.count += b.count
+    return a
+
+
 OWN_BACKS = '#list-back, .vocab-done, #dict-back, .gr-run-back'
 
 

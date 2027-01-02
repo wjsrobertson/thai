@@ -15352,6 +15352,16 @@ be a better place for it"; then "go ahead, under Dev features first". **Settings
   - What they also did: a swipe right on those pages still goes back (`bindPageSwipe`, `stepBack`); a list being gone through again ends by ←, as
     it did by ‹, and → takes it up; a Grammar section's quiz became a step. Two were the only way to a front page once you'd left and come
     back (a run, a Dictionary letter), so **a tab, or More's row, opens Vocabulary and the Dictionary at their front page** (`toFront`), and ← has the run.
+- **A swipe in from the screen's edge, once installed** (the user, the same day: "does left / right swipe for page back/forward work in most places?
+  where does it not and can it be made to", then "go ahead"): left edge back, right edge forward, on every page (`bindEdgeSwipe`, 24px as the other
+  edge swipes). Measured first: 40 of 48 pages had none, and nothing went forward. In a Safari tab the edges are Safari's own, which should do the
+  same by the browser's history.
+  - From further in, a swipe is what's under it (cards, rows, the clock…), too much of too many pages for one that went back on some.
+  - Only with somewhere to go that way; with none, a card or a row swiped from the edge has its own. → usually has none, so Next on Cards is rarely met.
+  - The page stays put, as its rows are fixed: an arrow comes out of the edge and fills once letting go will do it (80px). On E-ink it's out at once.
+  - Left alone: the bars, sliders, a Menu row's grip, and the writing pad itself (its margin is still the edge). A dialog and Settings go back by
+    their own swipe; → can start over them. With the picker or a question open, nothing.
+  - Found by its test: a place left by a swipe wasn't noted as left, so it came back at its top (`show` notes it now).
 - **Tests:** `back-forward`, `back-forward-browser`, `back-forward-installed` (24 places, all the way back and forward), `back-forward-ways`,
-  `back-forward-settings`. Not tried on a real iPhone.
+  `back-forward-settings`, `back-forward-edges` (and `-2`: every page, both edges), `back-forward-edge-ways`. Not tried on a real iPhone.
 - **When it comes out of Dev features:** take out the hidden ‹s' markup and styles, `leaveTrySet` with its `tryBacks`, and the `.trail-on` in the rules.

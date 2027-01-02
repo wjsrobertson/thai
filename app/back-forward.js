@@ -13,9 +13,9 @@ import { els, state } from './state.js';
 import { getPreferences, getSettings, setPreferences } from './store.js';
 import { onSoloStory } from './story-practice.js';
 import { putTrySet, trySetNow } from './try-next.js';
-import { lineIcon } from './ui.js';
+import { EINK, lineIcon, popEl, swallowClicks } from './ui.js';
 import { setVocabPass } from './vocab.js';
-import { backButtons, hideWordPop, popPlace, popRestore, wordPop } from './word-dialog.js';
+import { atEdge, backButtons, DIALOG_SWIPE, EDGE, hideWordPop, popPlace, popRestore, wordPop } from './word-dialog.js';
 import { renderWordlist } from './wordlist.js';
 
 // The user: "you know what would be ideal is back and forward buttons throughout the app", then "I feel like the top would be
@@ -31,7 +31,8 @@ import { renderWordlist } from './wordlist.js';
 // So a link that changes the section, then the topic, then opens a story is one step.
 //
 // In a browser each place is an entry in its history too, so its own back button, Alt+← and a Safari tab's edge swipe do the
-// same; till now Back left the app. Not once installed: there are no such buttons there, and iOS might add a swipe of its own.
+// same; till now Back left the app. Not once installed: there are no such buttons there, and iOS might add a swipe of its own. The
+// edges are ours there (bindEdgeSwipe).
 // Places are this visit's: ← starts with nowhere to go (`base`). After a reload the browser still has its entries, for its own
 // back button: those open the page, without what was over it.
 //
@@ -146,14 +147,21 @@ function settle() {
 // What the browser keeps of a place: plain data, for after a reload.
 const entry = (p) => ({ trail: at, place: { ...pick(p, ['page', 'view', 'section', 'kind', 'scope', 'prefs', 'dict']), scroll: 0, lessons: [], pop: null } });
 
-// Something over the page that isn't a place (the word dialog, Settings): Back closes that.
-const overlaid = () => !wordPop && (state.moreOpen || !els.grammarMenu.hidden || !els.toneDeckMenu.hidden || !!document.querySelector('.modal:not([hidden], #settings-modal)'));
+// Something open that isn't a place (the word dialog and Settings are): Back closes that.
+const over = () => state.moreOpen || !els.grammarMenu.hidden || !els.toneDeckMenu.hidden || !!document.querySelector('.modal:not([hidden], #settings-modal, #word-modal)');
+const overlaid = () => !wordPop && over();
+
+// The next place that way, past any that's gone; -1 with none.
+function placeThatWay(by) {
+  let i = at + by;
+  while (gone(trail[i])) i += by;
+  return i < base || i >= trail.length ? -1 : i;
+}
 
 function step(by) {
   if (timer) { clearTimeout(timer); settle(); }
-  let i = at + by;
-  while (gone(trail[i])) i += by;
-  if (i < base || i >= trail.length) return false;
+  const i = placeThatWay(by);
+  if (i < 0) return false;
   if (inBrowser()) history.go(i - at);
   else show(i, trail[i]);
   return true;
@@ -185,7 +193,6 @@ function onPop(e) {
   clearTimeout(timer);
   timer = 0;
   const now = placeNow();
-  if (same(now, trail[at])) trail[at] = now;
   const from = at;
   if (i < base) base = 0; // the browser's own button, to before the reload: on from there
   const old = trail[i] ? null : e.state.place; // from before it
@@ -199,6 +206,7 @@ function onPop(e) {
 // A place put back. Its choices first, then the page, then what was over it.
 function show(i, place) {
   const now = placeNow();
+  if (same(now, trail[at])) trail[at] = now; // as it's left: a swipe, or the browser's button, is no click to note it on (placeChanging)
   const back = i < at;
   moving = true;
   try {
@@ -297,6 +305,70 @@ function paint() {
   els.pageTopName.textContent = document.querySelector(`.tab[data-view="${page}"] .tab-label`)?.textContent || '';
 }
 
+// ---------- from the screen's edges ----------
+
+// Installed, a drag in from the left edge is ← and from the right edge →, on every page (the user, 2027-01-02: "does left / right swipe
+// for page back/forward work in most places? where does it not and can it be made to"), as Safari's own are in a tab. Further in, a
+// swipe is what's under it: a card's, a row's, the clock's. Only with somewhere to go that way: with none, it's theirs from the edge too.
+// The page stays put, its rows being fixed: an arrow comes out of the edge, and fills once letting go will do it.
+// Not from a bar (its taps close what's open, on the press), a slider, a Menu row's grip, or what's drawn on, whose margin still does.
+const NOT_FROM = '.tabs, .topbar, .section-bar, .dict-top, .time-top, .vocab-top, .page-top, #write-canvas, .menu-grip, input[type=range]';
+// -1 or 1 if a touch there is one's start, else 0. A dialog or Settings goes back by its own swipe, which moves it with the finger.
+export function edgeWay(touch) {
+  const by = atEdge(touch) ? -1 : touch.clientX > window.innerWidth - EDGE ? 1 : 0;
+  if (!by || at < 0 || inBrowser() || placeThatWay(by) < 0 || over() || touch.target.closest(NOT_FROM)) return 0;
+  if (document.documentElement.classList.contains('kb')) return 0; // a drag puts the keyboard away first (dragClosesKeyboard)
+  return by < 0 && (wordPop || state.settingsOpen) ? 0 : by;
+}
+
+function bindEdgeSwipe() {
+  const chip = popEl('div', 'edge-arrow');
+  chip.setAttribute('aria-hidden', 'true');
+  let g = null;
+  const stop = () => { g = null; chip.remove(); };
+  // Before the card or the row under it hears of it, as bindPageSwipe.
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && edgeWay(e)) e.stopPropagation(); }, { capture: true });
+  document.addEventListener('touchstart', (e) => {
+    stop(); // a second finger too
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const by = edgeWay(t);
+    if (!by) return;
+    e.stopPropagation();
+    g = { by, x: t.clientX, y: t.clientY, across: false, d: 0 };
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!g) return;
+    const t = e.touches[0];
+    const d = (g.x - t.clientX) * g.by;
+    if (!g.across) {
+      if (Math.hypot(d, t.clientY - g.y) < 10) return;
+      if (d <= Math.abs(t.clientY - g.y) || !e.cancelable) { g = null; return; } // it scrolls
+      g.across = true;
+      const back = g.by < 0;
+      chip.className = `edge-arrow ${back ? 'from-left' : 'from-right'}`;
+      chip.replaceChildren(lineIcon('page-icon', '0 0 24 24', ARROWS[back ? 'back' : 'forward'][2]));
+      chip.style.top = `${g.y}px`;
+      document.body.append(chip);
+    }
+    if (e.cancelable) e.preventDefault();
+    g.d = d;
+    chip.classList.toggle('ready', d >= DIALOG_SWIPE);
+    const out = EINK() ? 1 : Math.min(1, Math.max(0, d / DIALOG_SWIPE)); // E-ink: out at once, not redrawn at every step
+    chip.style.setProperty('--out', out.toFixed(3));
+  }, { passive: false });
+  const end = (e) => {
+    if (!g) return;
+    const { by, across, d } = g;
+    stop();
+    if (!across) return;
+    swallowClicks(300); // not a tap on what was under the finger
+    if (e.type === 'touchend' && d >= DIALOG_SWIPE) step(by);
+  };
+  document.addEventListener('touchend', end);
+  document.addEventListener('touchcancel', end);
+}
+
 // Dev features on or off: as the app starts, and from Settings.
 export function applyBackForward() {
   const on = getSettings().devFeatures === true;
@@ -316,6 +388,7 @@ export function applyBackForward() {
 }
 
 export function bindBackForward() {
+  bindEdgeSwipe();
   window.addEventListener('popstate', onPop);
   window.addEventListener('pointerdown', () => { covered = overlaid(); }, true); // a press on the row closes the picker, and that's all
   for (const type of ['click', 'keydown']) {

@@ -288,6 +288,13 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .trail-btn .page-icon { width: 24px; height: 24px; }
 .trail-btn:disabled { opacity: .35; }
 @media (hover: hover) { .trail-btn:not(:disabled):hover { color: var(--ink); } }
+/* A swipe in from the screen's edge (bindEdgeSwipe): the arrow comes out with the finger (--out, 0 to 1), filled when letting go will do it.
+   Over a dialog (100), which → can start on. */
+.edge-arrow { position: fixed; z-index: 106; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; border: 1px solid var(--control-border); border-radius: 50%; background: var(--panel); color: var(--ink); pointer-events: none; }
+.edge-arrow .page-icon { width: 24px; height: 24px; }
+.edge-arrow.from-left { left: 0; transform: translateX(calc(-44px + 56px * var(--out, 0))); }
+.edge-arrow.from-right { right: 0; transform: translateX(calc(44px - 56px * var(--out, 0))); }
+.edge-arrow.ready { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .trail-on .topbar h1 { display: flex; align-items: center; gap: 4px; }
 .trail-on .topbar .trail-btn { display: inline-flex; }
 .trail-on .topbar .home-link { margin-right: 4px; }
