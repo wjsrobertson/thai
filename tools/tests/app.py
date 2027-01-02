@@ -1485,7 +1485,7 @@ def story_openers(open_app):
         a.ev("goTo('home'); renderProgress()")
         a.ev(f"{offer}.go()")
         rows = a.ev('currentScope().cards.map(cardKey)')
-        a.ok('opens on Cards, those words', a.ev('[state.view, state.kind, currentScope().id]') == ['flashcards', 'words', 'try:story-openers'] and len(rows) == got['n'], rows)
+        a.ok('opens on List, those words', a.ev('[state.view, state.kind, currentScope().id]') == ['wordlist', 'words', 'try:story-openers'] and len(rows) == got['n'], rows)
         for k in rows:
             a.ev(f"showWordPop(null, state.cardIndex.get({json.dumps(k)}).card)")
             a.js("[...document.querySelectorAll('#word-modal button')].find((b) => b.textContent.includes('I know this word')).click()")
@@ -1495,6 +1495,53 @@ def story_openers(open_app):
         a.ev("(() => { const st = loadStore(); st.storiesRead = Object.fromEntries(state.decks.filter((d) => d.passage).map((d) => [d.id, Date.now()])); saveStore(st); })()")
         a.ok('all read: not offered', not a.ev(f"!!{offer}"))
         a.clean('words that open stories')
+        return a
+
+
+@test
+def home_lists(open_app):
+    """Home's links to lists for now, each tapped: words and phrases new to you open on List, ones you've studied on Cards (2027-01-02)."""
+    want = {  # the set's name: where its link opens, and for what kind
+        'new-words': ('wordlist', 'words'), 'ready-phrases': ('wordlist', 'phrases'), 'story-words': ('wordlist', 'words'), 'story-openers': ('wordlist', 'words'),
+        'fading': ('flashcards', 'words'), 'fading-phrases': ('flashcards', 'phrases'), 'slipping': ('flashcards', 'words'),
+    }
+    panels = {  # its links outside Try next: the button's text
+        'next-step': ('wordlist', 'words', r'common words? takes? you to'), 'next-most-used': ('wordlist', 'words', r'more with the next'),
+        'newest': ('flashcards', 'words', r'^Refresh your \\d+ newest'), 'slipping': ('flashcards', 'words', r'^Practise these'),
+    }
+    with open_app() as a:
+        # 600 of the most used known, one in twelve said not to be; words and phrases last answered a month ago, and words missed often.
+        a.ev("""(() => { const st = loadStore(); const now = Date.now(); st.known = {}; st.knownAt = {}; st.items ||= {};
+          vocabFreq.words.slice(0, 600).forEach((w, i) => { st.known[w] = i % 12 === 5 ? 0 : 1; st.knownAt[w] = now - i * 1000; });
+          const decks = state.decks.filter(listedTopic); const it = (o) => ({ due: now, last: now - 30 * 864e5, ...o });
+          const words = decks.filter((d) => !d.phrases).flatMap((d) => d.cards).filter((c) => !isPhraseCard(c) && st.known[c.thai] !== 0);
+          const phrases = decks.filter((d) => d.phrases).flatMap((d) => d.cards).filter(isPhraseCard);
+          [...words.slice(0, 10), ...phrases.slice(0, 8)].forEach((c) => { st.items[itemKeyOf(cardKey(c), 'th-en')] = it({ s: 5, d: 5, h: '1111', reps: 4, lapses: 0 }); });
+          words.slice(10, 14).forEach((c) => { st.items[itemKeyOf(cardKey(c), 'th-en')] = it({ s: 1, d: 8, h: '0101', reps: 6, lapses: 3 }); });
+          saveStore(st); reconcileKnownNow(); })()""")
+        home = "goTo('home'); renderProgress()"
+
+        def opened(name, view, kind, what):
+            a.until("state.view !== 'home'", f'{name} to open')
+            at = a.ev('[state.view, state.kind, currentScope().id, currentScope().cards.length]')
+            a.ok(f'{name} ({what}): on {view}', at[:3] == [view, kind, f'try:{name}'] and at[3] > 0, at)
+            a.ok(f'{name} ({what}): that page shown', a.shown('#wordlist-section tbody tr') if view == 'wordlist' else a.shown('#card') and not a.shown('#wordlist-section'))
+            a.clean(name)
+        for name, (view, kind) in want.items():
+            a.ev(home)
+            title = a.ev(f"trySuggestions(progressKnown()).find((s) => s.kind === '{name}')?.title")
+            if not a.ok(f'{name}: suggested', title):
+                continue
+            a.js("(() => { for (let b, n = 0; n < 30 && (b = document.querySelector('.pg-try-more')); n++) b.click(); })()")
+            a.ok(f'{name}: its button', a.js(f"""(() => {{ const t = {json.dumps(title)}; const p = document.querySelector('.pg-try');
+              const b = p.querySelector('.pg-try-title').textContent === t ? p.querySelector('.pg-fill') : [...p.querySelectorAll('.pg-try-alt')].find((x) => x.querySelector('.pg-try-alt-title').textContent === t);
+              b?.click(); return !!b; }})()"""), title)
+            opened(name, view, kind, title)
+        for name, (view, kind, text) in panels.items():
+            a.ev(home)
+            said = a.js(f"(() => {{ const b = [...document.querySelectorAll('#progress-section button')].find((x) => new RegExp('{text}').test(x.innerText.trim())); b?.click(); return b?.innerText; }})()")
+            if a.ok(f'{name}: its line on Home', said):
+                opened(name, view, kind, said)
         return a
 
 

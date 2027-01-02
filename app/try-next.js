@@ -41,6 +41,8 @@ import { isPhraseCard } from './word-dialog.js';
 // 2026-12-02: fading phrases). The topic or list it takes the place of is kept (prefs.tryFrom), for
 // "Carry on with" it (2026-12-13: a set started here used to hide that suggestion). `view` 'wordlist': on its List
 // instead (2026-12-24, the headline's next words), with a topic's Select into list, Add all to list and Read all.
+// Which (2027-01-02, the user's call): words or phrases new to you open on List, to look through first; ones you've
+// studied (Refresh, Practise) on Cards.
 export function openTrySet(name, label, keys, kind = 'words', view = 'flashcards') {
   const from = state.kindScopes[kind];
   if (from && !from.startsWith('try:')) setPreferences({ tryFrom: { ...getPreferences().tryFrom, [kind]: from } });
@@ -174,7 +176,7 @@ export function trySuggestions(known) {
     .filter((c) => c && !isPhraseCard(c) && state.cardIndex.has(cardKey(c)) && !started(cardKey(c))).slice(0, 10);
   if (fresh.length >= 5) add('new-words', 'cards', 62 - cardsToday, {
     title: `Learn ${fresh.length} new words`, why: `Common ones you’ve said you don’t know: ${names(fresh)}…`,
-    label: 'Learn them', go: () => openTrySet('new-words', 'New words', fresh.map(cardKey)),
+    label: 'Learn them', go: () => openTrySet('new-words', 'New words', fresh.map(cardKey), 'words', 'wordlist'),
   });
 
   // Phrases made only of words you know, not turned down in Vocabulary nor started: the shortest first.
@@ -183,7 +185,7 @@ export function trySuggestions(known) {
     .sort((a, b) => a.words.length - b.words.length || a.card.thai.length - b.card.thai.length).slice(0, 10);
   if (phrases.length >= 5) add('ready-phrases', 'cards', 61 - cardsToday, {
     title: `Learn ${phrases.length} phrases from your words`, why: `You know every word in them: ${phrases[0].card.thai}, “${phrases[0].card.english}”.`,
-    label: 'Learn them', go: () => openTrySet('ready-phrases', 'Phrases from your words', phrases.map((p) => cardKey(p.card)), 'phrases'),
+    label: 'Learn them', go: () => openTrySet('ready-phrases', 'Phrases from your words', phrases.map((p) => cardKey(p.card)), 'phrases', 'wordlist'),
   });
 
   // Words, and phrases, marked known in Vocabulary a while ago and never on Cards: nothing else asks about
@@ -210,7 +212,7 @@ export function trySuggestions(known) {
   const almost = sets.almost.find((x) => !readIds[x.story.id] && wanted(x.story) && x.missing.every((w) => storyNewCard(x.story, w)));
   if (almost) add('story-words', 'stories', 52, {
     title: `Learn ${plural(almost.missing.length, 'word')} for “${almost.story.name}”`, why: `${names(almost.missing.map((w) => storyNewCard(almost.story, w)))}: then you’ll know all its words.`,
-    label: 'Learn them', go: () => openTrySet('story-words', `Words for “${almost.story.name}”`, almost.missing.map((w) => cardKey(storyNewCard(almost.story, w)))),
+    label: 'Learn them', go: () => openTrySet('story-words', `Words for “${almost.story.name}”`, almost.missing.map((w) => cardKey(storyNewCard(almost.story, w))), 'words', 'wordlist'),
   });
 
   // Ten words at most that would make several more stories readable (2027-01-01, the user's OK, "from the home page only").
@@ -218,7 +220,7 @@ export function trySuggestions(known) {
   if (openers) add('story-openers', 'stories', 54, {
     title: `Learn ${plural(openers.cards.length, 'word')} to read ${openers.stories.length} more stories`,
     why: `${names(openers.cards)}${openers.cards.length > 3 ? '…' : ''}: then you’ll know all the words in each, or all but one.`,
-    label: 'Learn them', go: () => openTrySet('story-openers', `Words for ${openers.stories.length} more stories`, openers.cards.map(cardKey)),
+    label: 'Learn them', go: () => openTrySet('story-openers', `Words for ${openers.stories.length} more stories`, openers.cards.map(cardKey), 'words', 'wordlist'),
   });
 
   // A story you've read but not listened to (2026-12-01, with Stories' Listen); one read or heard but not

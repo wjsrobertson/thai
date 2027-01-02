@@ -1,6 +1,6 @@
 {
-  "version": "1.0.930",
-  "date": "2027-01-01T14:38:40Z",
+  "version": "1.0.931",
+  "date": "2027-01-02T07:35:07Z",
   "files": {
     "": "41420018982a1072",
     "index.html": "41420018982a1072",
@@ -8,7 +8,7 @@
     "backup.js": "f3b99e3f9f2d8b96",
     "sync.js": "5de0d55724d9f1df",
     "nostr.js": "3189085fb4dee541",
-    "version.js": "e565a1622a28d78a",
+    "version.js": "fbfed8402af3737d",
     "decks.js": "2758c483de8bc122",
     "spell.js": "741d0b51af8d41ad",
     "tones.js": "bda7230a91337418",
@@ -65,7 +65,7 @@
     "app/tone-view.js": "29f016fd5c88afaa",
     "app/tones-learn.js": "2099c8281b72adfa",
     "app/tones-page.js": "8d8780d0ccf6fa1e",
-    "app/try-next.js": "3b1f1cf0cbe83868",
+    "app/try-next.js": "bdc1329069bb468a",
     "app/type-mode.js": "2e4cf348235f3017",
     "app/typing-page.js": "d04be02a60eec912",
     "app/ui.js": "eb9fb71827c691a0",

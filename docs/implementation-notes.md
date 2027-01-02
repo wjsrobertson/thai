@@ -15261,7 +15261,7 @@ can be quite hard to learn words… only suggest if it would help with reading n
 - **A person's name is never new** (`isPersonName`, dictionary.js; asked in `wordKnown`): the 15 nicknames with cards and มาลี. By the meaning a story gives it, so นก the bird still is. Everywhere new words are counted: the dialog's "12 new words",
   Stories from your words, Home's, In stories' order; and `tools/story_score.py`. Readable at 2,000: 150 to 159; at 3,000: 251 to 267; under that, no different.
 - **"Learn 10 words to read 22 more stories"** (Try next, `story-openers`; `storyOpeners`, vocab-stories.js): at most ten words, all needed, that make two or more stories Ready (0 or 1 new). Only stories not read nor turned down count, so with none
-  to open it isn't offered. Words already started on Cards lead, so it keeps to the same ones till they're known. None that only a dialect's or slang's topics have. It opens them on Cards, as Try next's other sets.
+  to open it isn't offered. Words already started on Cards lead, so it keeps to the same ones till they're known. None that only a dialect's or slang's topics have. It opened them on Cards, as Try next's other sets did (List since 2027-01-02, below).
 - Checked by the `story-openers` test (its stories do come to Ready once the words are marked known) and by eye at 390x844.
 
 ## Sixty short stories, each for one common word (2027-01-01)
@@ -15273,3 +15273,14 @@ The user turned down series of linked stories ("nah, I don't think this is the w
   750 to 1,000 and 1,000 to 1,500. All Little Stories, of five to seven lines. A person's name isn't counted.
 - **Readable now:** 500: 22 to 46, 750: 44 to 88, 1,000: 70 to 130, 1,500: 118 to 178, 2,000: 159 to 219, 3,000: 267 to 327.
 - **Check ids before `add`:** three titles were already stories' (Grandpa's Old Car, Dad Can Fix It, Home Late), and `add` replaces a story with the same id. They were renamed.
+
+## Home's links to lists for now: new words on List, studied ones on Cards (2027-01-02)
+
+The user, with a screenshot of Words for 11 more stories on Cards: "this temporary list should open in list mode, not cards. Refresh type links should open in cards". They reviewed a table of all of Home's, then: "go ahead".
+
+- **On List** (`openTrySet`'s `view`, 'wordlist'), to look through first: Learn *N* words to read *M* more stories, Learn *N* words for "a story", Learn *N* new words, Learn *N* phrases from your words. These four were on Cards. The next *N* common
+  words and the next 25 most used were on List already, as is a story's new words.
+- **On Cards,** as before: Refresh *N* fading words, fading phrases, your newest words, and slipping words (Try next's and its own panel's).
+- **Not these:** Start a topic (its List), Carry on with one (its Cards) and Check *N* words you know (one by one) aren't lists for now.
+- A new link of this kind: pass `'wordlist'` if its words are new to the learner.
+- Checked by the `home-lists` test, which taps each of the eleven on Home, and `story-openers`.
