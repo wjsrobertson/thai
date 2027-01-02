@@ -331,7 +331,7 @@ export function showStoryPop(anchor, d, { word = null, markNew = false } = {}) {
   popFrom(anchor);
   els.wordModalTr.textContent = '';
   els.wordModalEn.textContent = d.name;
-  popEnter(() => showStoryPop(anchor, d, { markNew }), { home: true });
+  popEnter(() => showStoryPop(anchor, d, { markNew }), { home: true, id: `story ${d.id}` });
   state.readingId = d.id;
   loadWordTimings();
   renderReader(d);

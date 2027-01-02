@@ -15319,3 +15319,26 @@ The user, of การ in a list ("Doesn't rhyme with กัน: a long aa again
 - **Gone from ordinary topics:** tone comparisons (สื่อ, ไว, ตม, ซี้, ซื่อ, ใกล้), notes that repeat the English (ไฟป่า "forest fire": Lit. "forest fire") and filler (แพงไป: "Most useful opening line"): 18 notes, of 4,366 looked through by pattern, not read one by one.
 - **Left:** Commonly Misspelt Words' ("Not คลีนิค") and Reading Compounds' notes still show everywhere, as they're about the word.
 - Checked by the `notes` test.
+
+## Back and forward, behind Dev features (2027-01-02)
+
+The user: "you know what would be ideal is back and forward buttons throughout the app". Of a button in the tab bar: "I feel like the top would
+be a better place for it"; then "go ahead, under Dev features first". **Settings → Install & Update → Dev features** is back for it, off by default.
+
+- **← and →** are at the ends of a phone's top row, 44 wide, the section's pages sharing what's left (measured on every page at 390, normal and Largest
+  text: nothing cut off). Home and Vocabulary have no such row, so they get one with their name (`#page-top`). Wider, they're beside Home. Arrows with a
+  shaft, as ‹ › is Cards' previous and next. Faded with nowhere to go.
+- **A step** is a page, a topic (a list, an Alphabet set, a Grammar chapter, a Dictionary letter, one of Vocabulary's pages) or a story or word opened
+  over it. Learn | List | Cards isn't one, nor is a card, an answer or a setting. A place remembers which page it was on, how far down, a lesson's open
+  section, a quiz or run part-way, and what was open over it.
+- **Closing is a step back:** a dialog's ✕ or ‹, and a page's own ‹, so → opens it again. A story opened from Home sits over Stories; closed, Stories takes
+  its place, so ← is Home.
+- **`app/back-forward.js`** is all of it. Nothing tells it where it's going: `placeChanging()` (each click and key, and the start of `setView`, `selectDeck`,
+  `popEnter`, `hideWordPop` and `renderVocab`) notes the place as it's left, and `settle` compares once the move is over, so a link that does three things
+  is one step. A new kind of place (a new section's set, say) goes in `PREFS` and `SETS`, or `placeNow` and `pageId`.
+- **The browser's history** has the same places, so Firefox's back button and Alt+← work (Back used to leave the app), and a Safari tab's edge swipe should.
+  Not installed: no buttons there, and iOS might add a swipe of its own. Back over Settings or the picker closes that. After a reload the
+  entries before it still open their page, without what was over it. Alt or ⌘ with an arrow is no longer the clock's or the card's key.
+- **Left as they are till it's out of Dev features:** the ‹ on lists for now and on Vocabulary's pages, which ← would replace (two ways back, one over the
+  other, is what the user has disliked before).
+- **Tests:** `back-forward`, `back-forward-browser`, `back-forward-installed` (24 places, all the way back and forward), `back-forward-ways`. Not tried on a real iPhone.

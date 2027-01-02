@@ -6,6 +6,9 @@ export const els = {
   tabs: document.querySelectorAll('.tab[data-view]'), // not the phone's More (tabMore)
   deckButton: document.getElementById('deck-button'),
   deckButtonLabel: document.getElementById('deck-button-label'),
+  pageTop: document.getElementById('page-top'), // Home's and Vocabulary's top row on a phone, for back and forward (app/back-forward.js)
+  pageTopName: document.getElementById('page-top-name'),
+  setDevFeatures: document.getElementById('setting-dev-features'),
   listBack: document.getElementById('list-back'), // a list for now's ‹ (leaveTrySet)
   deckButtonIcon: document.querySelector('#deck-button .deck-button-icon'),
   deckPickerTitle: document.getElementById('deck-picker-title'),
@@ -496,8 +499,9 @@ export const DEFAULT_SETTINGS = {
   listOrder: 'newest',            // your lists' words: 'newest' | 'oldest' added first (Settings → List; resolveListScope)
   vocabPhraseOrder: 'topic',      // Vocabulary's Phrases and Compound words from your words: 'topic' | 'shortest' (Settings → Vocabulary)
   topicWordGaps: false,           // the Topics page: spaces between a phrase's words (Settings → List)
-  // devFeatures (Settings → Update → Dev features) isn't one of these while nothing is behind it: it went a third time
-  // 2026-12-31, when word families came out (the user's call). A store may still hold a true, which would turn it on again.
+  // devFeatures went 2026-12-03, 12-18 and 12-31, each time nothing was behind it, and came back 2027-01-02 (the user's call)
+  // for back and forward. A store's old true turns it on again.
+  devFeatures: false,             // Settings → Install & Update → Dev features: work in progress shows (app/back-forward.js)
   readStoryTitles: true,          // a story's Read says its English title first (Settings → Stories)
   readStoriesLoop: true,          // a story's Read starts again when it finishes (Settings → Stories)
   writeCheck: 'normal',           // Write → From memory: how sure the model must be, 'lenient' | 'normal' | 'strict' (WRITE_CHECK)

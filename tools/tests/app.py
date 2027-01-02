@@ -1654,6 +1654,268 @@ def list_back(open_app):
 
 
 @test
+def back_forward(open_app):
+    """← and → (app/back-forward.js) are Dev features': nothing of them while that's off."""
+    ends = "JSON.stringify(['.trail-back', '.trail-forward'].map((s) => !document.querySelector(s).disabled))"
+    with open_app() as a:
+        a.ok('off: no buttons, no history of ours', not a.shown('.trail-btn') and not a.shown('#page-top') and a.js('history.length + String(history.state)') == a.js("(document.querySelector('.tab[data-view=words]').click(), history.length + String(history.state))"))
+        a.ev("goTo('home'); openSettings()")
+        a.js("document.getElementById('setting-dev-features').click()")
+        a.ev('closeSettings()')
+        a.ok('on: both there, nowhere to go', a.shown('.trail-back') and a.js(ends) == '[false,false]')
+        return a
+
+
+@test
+def back_forward_browser(open_app):
+    return back_forward_way(open_app, 'browser')
+
+
+@test
+def back_forward_installed(open_app):
+    return back_forward_way(open_app, 'installed')
+
+
+@test
+def back_forward_ways(open_app):
+    """A page's own ‹ is a step back; a story's Listen, an open lesson, a list deleted, and presses faster than the browser's history."""
+    where = "JSON.stringify([placeAt(), pageNow(), vocabPart(pick(state, VOCAB)), state.dictLetter, storyPage(), state.readingId, getPreferences().grammarChapter || null])"
+    with open_app(store={'settings': {'devFeatures': True}}) as a:
+        a.ev(USED)
+        a.ev("goTo('words'); goTo('home')")
+
+        def rest():
+            a.ev('new Promise((r) => setTimeout(r, 120))')
+            a.until('!nudgingTop', 'the page to settle')
+
+        def do(how):  # as the tap it is
+            a.ev(f"(window.dispatchEvent(new Event('click')), (() => {{ {how} }})())")
+            rest()
+
+        def tap(sel):
+            a.tap(sel)
+            rest()
+
+        def there_and_back(what, out, way):
+            """Into it by `out`, out by its ‹, in again by →: where it was each time."""
+            before = a.ev(where)
+            a.js(out)
+            rest()
+            inside = a.ev(where)
+            tap(way)
+            a.ok(f'{what}: its ‹ is a step back', a.ev(where) == before != inside, [before, inside, a.ev(where)])
+            tap('.trail-forward')
+            a.ok(f'{what}: → has it again', a.ev(where) == inside, [inside, a.ev(where)])
+
+        rest()
+        do("goTo('vocab')")
+        a.until('!!compoundParts', 'the compounds')
+        row = "[...document.querySelectorAll('#vocab-home button')].find((b) => /%s/.test(b.innerText)).click()"
+        for name, way in (('Phrases', '#vocab-phrases-done'), ('Word families', '#vocab-families-done')):
+            there_and_back(name, row % name, way)
+            tap('.trail-back')
+        a.js("[...document.querySelectorAll('#vocab-home .vocab-go, #vocab-home button')].find((b) => /Continue|Start/.test(b.innerText)).click()")
+        rest()
+        tap('#vocab-done')
+        a.ok('a run ended by Done: the page, → to the run', a.shown('#vocab-home') and a.js("!document.querySelector('.trail-forward').disabled"))
+        do("goTo('dictionary')")
+        there_and_back('a letter', "document.querySelector('.dict-letter:not(:disabled)').click()", '#dict-back')
+        # A lesson's open section, over a change of chapter.
+        do("goGrammarPage('learn')")
+        a.js("document.querySelector('#grammar-section .lesson-head').click()")
+        rest()
+        do("document.getElementById('deck-button').click()")
+        a.js("document.querySelectorAll('#grammar-menu button')[2].click()")
+        rest()
+        tap('.trail-back')
+        a.ok('the chapter before, its section still open', a.js("[...document.querySelectorAll('#grammar-section .lesson-body')].filter((e) => e.checkVisibility()).length") == 1)
+        # Listen from a story: ← is the story, not the list.
+        do("goTo('stories'); showStoryPop(null, state.decks.filter((d) => d.passage)[5])")
+        story = a.ev('state.readingId')
+        do("practiseStory('listen', storyById(state.readingId))")
+        tap('.trail-back')
+        a.ok('← from its Listen is the story', a.ev('[state.readingId, storyPage(), !!wordPop]') == [story, 'read', True], a.ev('[state.readingId, storyPage(), !!wordPop]'))
+        a.ev('hideWordPop()')
+        rest()
+        # One closed and another opened while the browser's history is still moving; then ← four times at once.
+        ds = 'state.decks.filter((d) => d.passage)'
+        do(f'showStoryPop(null, {ds}[0])')
+        was = a.ev('placeAt()')
+        a.js("document.getElementById('word-modal-close').click()")
+        a.ev(f'new Promise((r) => setTimeout(r, 2)).then(() => showStoryPop(null, {ds}[1]))')
+        a.ev('new Promise((r) => setTimeout(r, 400))')
+        a.ok('the second story stays open, in the first one\'s place', a.ev('placeAt()') == was and a.ev(f'state.readingId === {ds}[1].id'), [was, a.ev(where)])
+        a.js("for (let i = 0; i < 4; i++) [...document.querySelectorAll('.trail-back')].find((e) => e.checkVisibility())?.click()")
+        a.until(f'placeAt() === {was - 4}', 'four quick steps back')
+        # A list deleted: from elsewhere it's passed over; while it's showing, what replaces it takes its place.
+        do("goTo('words')")
+        at = a.ev('placeAt()')
+        one = a.ev("createList('One').id")
+        do(f"selectDeck(listScopeId('{one}'))")
+        do("goTo('numbers')")
+        a.ev(f"deleteList('{one}', {{ ask: false }})")
+        rest()
+        tap('.trail-back')
+        a.ok('a deleted list is passed over', a.ev('placeAt()') == at and a.ev('pageNow()') == 'words', [at, a.ev(where)])
+        two = a.ev("createList('Two').id")
+        do(f"selectDeck(listScopeId('{two}'))")
+        do(f"deleteList('{two}', {{ ask: false }})")
+        a.ok("one deleted while it's showing isn't left behind", a.ev('placeAt()') == at + 1, [at, a.ev(where)])
+        a.clean('the other ways')
+        return a
+
+
+def back_forward_way(open_app, way):
+    """Every kind of place, back and forward through them all, each as it was left."""
+    at = "JSON.stringify([state.view, state.section, ['words', 'phrases', 'stories'].includes(pageNow()) && currentScope()?.name, Math.round(scrollY), wordPop && [wordPop.back.length, els.wordModalTitle?.textContent || '', els.wordModalBody.innerText.slice(0, 60), Math.round(els.wordModalBody.scrollTop)]])"
+    ends = "JSON.stringify(['.trail-back', '.trail-forward'].map((s) => !document.querySelector(s).disabled))"
+    with open_app(store={'settings': {'devFeatures': True}}) as a:
+        if way == 'installed':
+            a.ws.call('Page.addScriptToEvaluateOnNewDocument', source="const mm = window.matchMedia.bind(window); window.matchMedia = (q) => (/standalone/.test(q) ? { matches: true, addEventListener() {}, addListener() {} } : mm(q));")
+            a.reload()
+        a.ev(USED)
+        a.ev("goTo('words'); goTo('home'); applyBackForward()")
+        length = a.js('history.length')
+
+        def move(by):
+            was = a.ev('placeAt()')
+            a.tap('.trail-back' if by < 0 else '.trail-forward')
+            a.until(f'placeAt() === {was + by}', f'{way}: step {by}')
+            rest()
+
+        def rest():
+            a.ev('new Promise((r) => setTimeout(r, 30))')
+            a.until('!nudgingTop', 'the page to settle (nudgeTopEdge)')
+
+        places = []
+
+        def go(what, how, step=True, js=False):
+            """Somewhere by `how`; a step or not. What's noted is the place as it's left, by the next go."""
+            rest()
+            was = a.ev('placeAt()')
+            if places:
+                places[-1][1] = a.ev(at)
+            a.js(how) if js else a.ev(f"(window.dispatchEvent(new Event('click')), (() => {{ {how} }})())")  # as the tap it is
+            a.until(f'placeAt() === {was + step}', f'{way}: {what}, {"a" if step else "no"} step')
+            rest()
+            a.ok(f'{way}: {what}: {"one step" if step else "no step"}', a.ev('placeAt()') == was + step, [was, a.ev('placeAt()')])
+            if step:
+                places.append([what, None])
+
+        places.append(['Home', None])
+        a.until("!!document.querySelector('.pg-try-more')?.checkVisibility()", 'Home to draw')
+        a.tap('.pg-try-more')
+        a.js('window.scrollTo(0, 400)')
+        go('Words', "document.querySelector('.tab[data-view=words]').click()", js=True)
+        go('its Cards', "document.querySelector('[data-study-page=flashcards]').click()", step=False, js=True)
+        go('and List', "document.querySelector('[data-study-page=wordlist]').click()", step=False, js=True)
+        a.js('window.scrollTo(0, 300)')
+        go('another topic', "selectDeck(state.decks.filter((d) => listedTopic(d) && !d.phrases)[3].id)")
+        go('a word over it', "document.querySelector('#wordtable-body tr') && showWordPop(null, currentScope().cards[2])")
+        go('a letter of it', "showLetterPop(null, alphaSets.consonants.cards[0])")
+        a.ev("showWordPop(null, currentScope().cards[3])")
+        rest()
+        places.append(['a word from that', None])
+        a.ok(f'{way}: ✕ is back to the letter', (a.js("document.getElementById('word-modal-close').click()"), rest(), a.ev('wordPop.back.length'))[-1] == 1 and a.js(ends) == '[true,true]')
+        places.pop()
+        go('Stories', "document.querySelector('.tab[data-view=stories]').click()", js=True)
+        story = "state.decks.filter((d) => d.passage && storyWordsOf(d).length > 20).sort((x, y) => y.passage.length - x.passage.length)[0]"
+        go('a story', f'showStoryPop(null, {story})')
+        a.js("document.getElementById('word-modal-body').scrollTop = 120")
+        go('its new words', "document.querySelector('.story-new').click()", js=True)
+        go('another list for now', "openTrySet('story-new', 'Others', currentScope().cards.slice(0, 5).map(cardKey), 'words', 'wordlist')")
+        go('Phrases', "goTo('phrases')")
+        go('Alphabet', "goTo('alphabet'); setAlphaSet('consonants')")
+        go('its vowels', "setAlphaSet('vowels')")
+        go('Quiz there', "goAlphaPage('quiz')", step=False)
+        go('Tones', "goTo('tones')")
+        go('Grammar', "goGrammarPage('learn')")
+        go('Classifiers', "goClfPage('flashcards')")
+        go('another set', "applyClfSet('all')")
+        go('Time', "goTimePage('explore')")
+        go('Date', "document.querySelector('[data-time-kind=date]').click()", step=False, js=True)
+        go('Numbers', "goNumberPage('quiz')")
+        go('Typing', "goTo('typing')")
+        go('Dictionary', "goTo('dictionary')")
+        go('a letter in it', "document.querySelector('.dict-letter:not(:disabled)').click()", js=True)
+        a.js('window.scrollTo(0, 250)')
+        go('Vocabulary', "goTo('vocab')")
+        go('a run', "startVocabRun(VOCAB_MOST_USED)")
+        word = a.ev('state.vocabRun.thai')
+        go('Home again', "goTo('home')")
+        places[-1][1] = a.ev(at)
+        a.ok(f'{way}: → has nowhere to go', a.js(ends) == '[true,false]')
+        # All the way back, then forward: each as it was left.
+        n = len(places)
+        for i in range(n - 2, -1, -1):
+            move(-1)
+            a.ok(f'{way}: ← {places[i][0]}', a.ev(at) == places[i][1], [places[i][1], a.ev(at)])
+            if places[i][0] == 'a run':
+                a.ok(f'{way}: the run where it was', a.ev('state.vocabRun?.thai') == word)
+            if places[i][0] == 'Vocabulary':
+                a.ok(f'{way}: its page, not the run', a.shown('#vocab-home') and not a.shown('#vocab-run'))
+            if places[i][0] == 'its new words':
+                a.ok(f'{way}: the first list, not the second, its name reused', a.ev('currentScope().cards.length') > 5)
+        a.ok(f'{way}: Home, Show more still open, no further back', a.js(ends) == '[false,true]' and a.js("document.querySelectorAll('.pg-try-alt').length") > 2)
+        for i in range(1, n):
+            move(1)
+            if i < n - 1:  # the last was Home at its top, and its Show more is as that one had it
+                a.ok(f'{way}: → {places[i][0]}', a.ev(at) == places[i][1], [places[i][1], a.ev(at)])
+        a.ok(f'{way}: the browser history is {"kept in step" if way == "browser" else "left alone"}', (a.js('history.length') > length) == (way == 'browser'))
+        a.clean(f'{way}: back and forward')
+        # Back off a list for now: Words is on its topic again, as by its ‹. And its ‹ is a step back itself.
+        a.ev("goTo('home')")
+        rest()
+        a.ev("openTrySet('fading', 'Fading', currentScope() ? state.decks.find((d) => listedTopic(d) && !d.phrases).cards.slice(0, 6).map(cardKey) : [])")
+        rest()
+        was = a.ev('placeAt()')
+        move(-1)
+        a.ok(f'{way}: ← from a list for now gives Words its topic', not a.ev('state.kindScopes.words').startswith('try:'), a.ev('state.kindScopes.words'))
+        move(1)
+        a.ok(f'{way}: → the list', a.ev('state.currentDeckId') == 'try:fading')
+        a.tap('#list-back')
+        a.until(f'placeAt() === {was - 1}', f'{way}: ‹ is a step back')
+        a.ok(f'{way}: ‹: on Home, → has the list', a.ev('state.view') == 'home' and a.js(ends) == '[true,true]')
+        # A story from Home opens over Stories: closed, ← is Home, not the story again.
+        a.ev(f"goTo('stories'); showStoryPop(null, {story})")
+        rest()
+        a.key('Escape')
+        rest()
+        a.ok(f'{way}: closed to Stories', a.ev('state.view') == 'reading' and not a.ev('!!wordPop'))
+        move(-1)
+        a.ok(f'{way}: ← Home', a.ev('state.view') == 'home')
+        # The picker over the page: the press closes it, and that's all.
+        a.ev("goTo('words')")
+        rest()
+        a.ev('openDeckPicker()')
+        was, view = a.ev('placeAt()'), a.ev('state.view')
+        x, y = json.loads(a.js("(() => { const r = [...document.querySelectorAll('.trail-back')].find((e) => e.checkVisibility()).getBoundingClientRect(); return JSON.stringify([r.left + 22, r.top + 28]); })()"))
+        a.ws.call('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}])
+        a.ws.call('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+        a.until('!state.pickerOpen', f'{way}: the picker to close')
+        time.sleep(.4)
+        a.ok(f'{way}: ← over the picker only closes it', a.ev('placeAt()') == was and a.ev('state.view') == view, [was, a.ev('placeAt()'), a.ev('state.view')])
+        if way == 'browser':
+            a.ev('openSettings()')
+            a.js('history.back()')
+            a.until('!state.settingsOpen', "the browser's back to close Settings")
+            time.sleep(.2)
+            a.ok("browser: its back closes Settings, and that's all", a.ev('placeAt()') == was and a.ev('state.view') == view, [was, a.ev('placeAt()')])
+            a.ev("selectDeck(state.decks.filter((d) => listedTopic(d) && !d.phrases)[5].id)")
+            rest()
+            name = a.ev('currentScope().name')
+            a.ev("goTo('numbers')")
+            rest()
+            a.reload()
+            a.ok('reloaded: Home, with what came before still there', a.ev('state.view') == 'home' and a.js(ends) == '[true,false]')
+            a.js('history.back()')
+            a.until("pageNow() === 'words'", "the page before, from the browser's own entry")
+            a.ok('reloaded: on its topic', a.ev('currentScope().name') == name, [name, a.ev('currentScope().name')])
+        a.clean(f'{way}: the rest')
+    return a
+
+
+@test
 def story_lines_known(open_app):
     """In stories puts the lines with the fewest other words you don't know first (lineNewWords), of as many one a story first."""
     order = "storyExamples(state.cardIndex.get(KEY).card).map((x) => ({ id: x.d.id, say: x.say, rank: x.rank, fresh: x.fresh, words: x.words.filter((w) => !w.label && w.w !== 'บ้าน').map((w) => w.w), own: x.d.cards.map((c) => c.thai) }))"

@@ -1,5 +1,6 @@
 // Vocabulary: its page, a list's dialog, and going through one.
 import { queuePageAudio, sampleUrl, sayingNow, speak, speakerPress, speakSpelling, spellingFor, stopAudio } from './audio.js';
+import { placeChanging } from './back-forward.js';
 import { cardKey, cardSay, nameUnder } from './data.js';
 import {
   knownLook, knownMap, knownSenses, knownView, loadVocabFreq, markCards, VOCAB_BANDS, VOCAB_MOST_USED, VOCAB_PRELOAD, vocabFreq,
@@ -26,6 +27,7 @@ import { hideWordPop, popEnter, popFrom, setVocabPopId, showWordModal, showWordP
 import { bindVocabFamilies, leaveVocabFamilies, renderFamilyPanel, renderVocabFamilies } from './word-family.js';
 
 export function renderVocab() {
+  placeChanging(); // another of its pages, perhaps (app/back-forward.js)
   const run = state.vocabRun;
   const page = run && !run.dialog; // Check new words' run is in its dialog, over the stories' list
   const phrases = !page && !!state.vocabPhrases;

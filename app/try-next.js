@@ -67,6 +67,23 @@ export function openTrySet(name, label, keys, kind = 'words', view = 'flashcards
 // it was opened from, as far down as it was, and the story that was over it. Words (or Phrases) goes back to the topic or
 // list it was on. Where each was opened from, by its set's name: this visit's, as the app opens on Home (so Home, or Stories for a story's).
 const tryBacks = new Map();
+// The list for now that's showing, for back and forward (app/back-forward.js): its words, as another takes its name's place,
+// and its ‹'s way back. Put back, `true` if the name had other words meanwhile.
+export function trySetNow() {
+  if (!state.currentDeckId?.startsWith('try:')) return null;
+  const name = state.currentDeckId.slice(4);
+  return { name, set: loadStore().trySets?.[name], back: tryBacks.get(name) };
+}
+export function putTrySet({ name, set, back }) {
+  const store = loadStore();
+  const other = JSON.stringify(store.trySets?.[name]) !== JSON.stringify(set);
+  if (other) {
+    (store.trySets ||= {})[name] = set;
+    saveStore(store);
+  }
+  if (back) tryBacks.set(name, back);
+  return other;
+}
 export function leaveTrySet() {
   const id = state.currentDeckId;
   if (!id?.startsWith('try:')) return;

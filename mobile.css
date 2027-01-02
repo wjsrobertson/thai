@@ -185,6 +185,22 @@ html.kb .tabs { display: none; }
 :root:not([data-theme="eink"]) .page-switch .seg-btn[aria-checked="true"]::after { content: ""; position: absolute; bottom: -1px; left: 50%; width: 36px; height: 3px; margin-left: -18px; border-radius: 3px 3px 0 0; background: var(--accent); }
 .page-switch .seg-icon.seg-icon { width: 24px; height: 24px; }
 .page-switch .seg-icon.seg-glyph { font-size: 22px; line-height: 24px; } /* the Dictionary's ก and A */
+/* Back and forward at its ends (app/back-forward.js; 2027-01-02, with Dev features on), 44 wide and as tall as it, over the
+   switch's own bar, whose pages share what's left. Home and Vocabulary have no switch: a row the same with their name. */
+.trail-on .topbar h1 { display: none; } /* as without them: a phone has no top bar */
+.trail-on .stage .segmented.page-switch { padding-left: 44px; padding-right: 44px; }
+.trail-on .stage .trail-btn { display: flex; position: absolute; top: 4px; z-index: 1; width: 44px; height: 57px; }
+.trail-on .trail-back { left: 0; }
+.trail-on .trail-forward { right: 0; }
+.trail-on .stage:is([data-view="home"], [data-view="vocab"]) .page-top {
+  display: flex; align-items: center; justify-content: center; position: sticky; top: 0; z-index: 9;
+  height: var(--pinned-h); margin: 0 -12px 12px; padding-top: 4px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.trail-on .stage[data-view="home"] { padding-top: 0; }
+.trail-on .stage[data-view="home"]:has(#setup-section:not([hidden])) .page-top { display: none; } /* nowhere to go till it's done */
+.page-top-name { font-weight: 600; }
+.trail-on .vocab-top { top: var(--pinned-h); }
+html.trail-on:has(.stage[data-view="vocab"]) { scroll-padding-top: calc(var(--pinned-h) + 88px); }
 /* The Dictionary's Thai | English across the screen, the search the row under it, both pinned (2026-12-16,
    the user: "Time and Dictionary need the same treatment", then "keep the dictionary search pinned too";
    the two shared one row till then). */

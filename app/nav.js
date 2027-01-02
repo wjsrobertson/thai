@@ -2,6 +2,7 @@
 import { alphaPageNow } from './alphabet-learn.js';
 import { ownSection, renderAlphabet, SECTION_PREFS, sectionHasDirection, sectionHasMode } from './alphabet.js';
 import { stopAudio } from './audio.js';
+import { placeChanging } from './back-forward.js';
 import {
   advance, answeringMode, currentCard, fitCardText, ORDER_MODES, rebuildCurrentQueue, renderCard, renderReviewOnly, reviewOnlySignature,
   startQuiet,
@@ -246,6 +247,7 @@ function listOnShow() {
 // shown, if not given); or on Cards, the Alphabet's (its Cards page). Anywhere else the engine holds
 // the last kind's (useSection).
 export function setView(view, { section = state.kind } = {}) {
+  placeChanging(); // for back and forward, before anything moves (app/back-forward.js)
   if (setupPending() && view !== 'home') view = 'home'; // the setup first: nowhere else till it's done (2026-12-03)
   const leaving = state.view;
   const leavingSection = state.section;

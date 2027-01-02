@@ -17,7 +17,7 @@
 importScripts('audio-store.js'); // self.ClipStore
 
 // Bump if SHELL changes, so stale entries are dropped. v30 (2026-12-03): each file now kept with its hash.
-const SHELL_CACHE = 'learnthai-shell-v43';
+const SHELL_CACHE = 'learnthai-shell-v44';
 const OLD_AUDIO_CACHE = 'learnthai-audio'; // where clips were kept until 2026-10-07: deleted on activate
 // Not the app's files: the last install's failure, if it had one, for Settings → Updates to say
 // (2026-11-29). activate leaves it, as it doesn't start learnthai-shell-.
@@ -27,7 +27,7 @@ const NETWORK_TIMEOUT_MS = 4000;
 const SHELL = [
   '', 'index.html', 'app.js', 'backup.js', 'sync.js', 'nostr.js', 'version.js', 'decks.js', 'spell.js', 'tones.js', 'typing.js', 'time.js', 'numbers.js', 'date.js', 'grammar.js', 'speak.js', 'styles.css', 'mobile.css', 'app.webmanifest',
   // The app's modules (2026-12-24; tools/modules_check.mjs fails on one that's missing here).
-  'app/alphabet-learn.js', 'app/alphabet-quiz.js', 'app/alphabet.js', 'app/audio.js', 'app/backup-page.js',
+  'app/alphabet-learn.js', 'app/alphabet-quiz.js', 'app/alphabet.js', 'app/audio.js', 'app/back-forward.js', 'app/backup-page.js',
   'app/cards.js', 'app/classifiers.js', 'app/data.js', 'app/date-page.js', 'app/day-log.js', 'app/dictionary.js',
   'app/events.js', 'app/grammar-page.js', 'app/known.js', 'app/lessons.js', 'app/letter-dialogs.js', 'app/lists.js',
   'app/nav.js', 'app/numbers-page.js', 'app/offline.js', 'app/one-by-one.js', 'app/picker.js', 'app/progress.js',

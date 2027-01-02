@@ -3,6 +3,7 @@ import { goAlphaPage } from './alphabet-learn.js';
 import { alphaQuizTimer, handleAlphaQuizKey, nextAlphaQuestion, onAlphaQuiz, toggleAlphaQuizMenu } from './alphabet-quiz.js';
 import { alphaListNow, onAlphabet, onTones, openAddLetters, ownSection, setAlphaLayout } from './alphabet.js';
 import { pickVoices, speak, speakerPress, speakSpelling, stopAudio } from './audio.js';
+import { bindBackForward } from './back-forward.js';
 import {
   currentCard, fitCardText, flipCard, goNext, goPrev, goRandom, renderAutoBadges, setDirection, setOrderMode, setTypingFrom,
 } from './cards.js';
@@ -80,6 +81,7 @@ function bindTapToTop() {
 
 export function bindEvents() {
   bindTapToTop();
+  bindBackForward();
   bindVocab();
   bindClf();
   bindProgress();
@@ -232,7 +234,7 @@ export function bindEvents() {
   // A tap on the tab bar, left uncovered by the word dialog on a phone (the pinned row was too till 2027-01-01), closes it and
   // then does what it does (on pointerdown, before a tapped search box takes the focus). Time's row
   // too (2026-10-25, the user's report: Quiz tapped with Explore's time in the dialog left it open).
-  for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top')) {
+  for (const bar of document.querySelectorAll('.tabs, .section-bar, .dict-top, .time-top, .vocab-top, .page-top')) {
     bar.addEventListener('pointerdown', () => { if (wordPop) hideWordPop(); }, { capture: true });
     // Check new words' dialog likewise (2026-11-30): the tab bar or the stories' ‹ Done under it.
     bar.addEventListener('pointerdown', () => { if (state.vocabRun?.dialog) leaveVocabRun(); }, { capture: true });
@@ -623,6 +625,7 @@ export function bindEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
+    if ((e.altKey || e.metaKey) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return; // the browser's back and forward
     if (state.moving && state.confirm) { // the lists dialog over the confirm (its Change): Esc closes it first
       if (e.key === 'Escape') {
         e.preventDefault();

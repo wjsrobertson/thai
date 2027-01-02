@@ -281,6 +281,16 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 :root[data-layout="desktop"] .topbar { flex-wrap: wrap; }
 .home-link { display: flex; padding: 4px; }
 .home-link .page-icon { width: 26px; height: 26px; }
+/* Back and forward (app/back-forward.js; 2027-01-02, with Dev features on: html.trail-on): beside Home on a wider screen, at the
+   ends of a phone's top row (mobile.css). Arrows with a shaft, as ‹ › is Cards' previous and next. Nowhere to go: faded. */
+.trail-btn, .page-top { display: none; }
+.trail-btn { align-items: center; justify-content: center; width: 40px; height: 36px; padding: 0; background: none; border: 0; border-radius: 7px; color: var(--button-ink); }
+.trail-btn .page-icon { width: 24px; height: 24px; }
+.trail-btn:disabled { opacity: .35; }
+@media (hover: hover) { .trail-btn:not(:disabled):hover { color: var(--ink); } }
+.trail-on .topbar h1 { display: flex; align-items: center; gap: 4px; }
+.trail-on .topbar .trail-btn { display: inline-flex; }
+.trail-on .topbar .home-link { margin-right: 4px; }
 .tab[aria-selected="true"] {
   background: var(--panel-2);
   color: var(--ink);
@@ -4744,7 +4754,7 @@ html.dialog-kb .modal.confirm-modal {
 :root[data-theme="eink"] .topbar { border-bottom: 2px solid var(--ink); }
 :root[data-theme="eink"] :is(.modal-panel, .toast) { border: 2px solid var(--ink); }
 /* Controls: a 2px edge. */
-:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-show, .pg-slip, .pg-prac, .pg-try-alt, .ps-word, .home-link, [class*="close"]) { border-width: 2px; }
+:root[data-theme="eink"] :is(button, select, input, textarea):not(.tab, .tab-icon, .say, .pg-show, .pg-slip, .pg-prac, .pg-try-alt, .ps-word, .home-link, .trail-btn, [class*="close"]) { border-width: 2px; }
 /* Faded things (a used answer, an obsolete letter, a disabled button): a fade is a grey, which the
    fast modes drop; dotted instead, the text left readable. */
 :root[data-theme="eink"] :is(.learn-pill.dimmed, .dict-letter:disabled, .sp-next:disabled, .reading-entry.unsaved .reading-item-main, .wordtable tbody tr.row-removed td) { opacity: 1; color: var(--muted); border-style: dotted; }

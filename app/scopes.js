@@ -2,6 +2,7 @@
 import { ALPHA_QUIZZES, alphaQuizNow, onAlphaQuiz } from './alphabet-quiz.js';
 import { ALPHA_SETS, alphaListNow, alphaScope, alphaSetNow, onAlphabet, onTones, ownSection } from './alphabet.js';
 import { preloadDeckAudio, stopAudio } from './audio.js';
+import { placeChanging } from './back-forward.js';
 import { bringEntry, buildFlashcardQueue, discardModes, renderCard, renderReviewOnly, resetRecognition } from './cards.js';
 import { clfFlashScope, clfSet, clfSetLabel } from './classifiers.js';
 import { cardKey, mergeProgressIntoCards, nameUnder, topicIdOf } from './data.js';
@@ -326,6 +327,7 @@ export function renderDeckButton() {
 export function selectDeck(deckId) {
   const deck = resolveScope(deckId);
   if (!deck || deck.kind === 'all') return;
+  placeChanging();
   if (state.reading.active) stopReadAloud();
   if (storyRunOn()) stopReadStories();
   state.currentDeckId = deckId;

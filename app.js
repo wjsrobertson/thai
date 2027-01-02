@@ -10,6 +10,7 @@
 
 import { buildAlphabet } from './app/alphabet.js';
 import { useRecordings } from './app/audio.js';
+import { applyBackForward } from './app/back-forward.js';
 import { applyHeldParts } from './app/backup-page.js';
 import { ORDER_MODES } from './app/cards.js';
 import { buildCardIndex, followCardHistory, loadAudioManifest, loadCardHistory, loadDecks, useDecks } from './app/data.js';
@@ -97,6 +98,7 @@ async function init() {
     selectDeck(start);
   }
   renderToday(); // again, now the current deck is known
+  applyBackForward();
 
   registerServiceWorker();
   // A message carried over a reload (loading a backup reloads the app).

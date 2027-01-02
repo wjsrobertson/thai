@@ -385,6 +385,9 @@
   </div>
 
   <main class="stage" data-view="home" data-section="words">
+    <!-- Home's and Vocabulary's top row on a phone, which have no page switch to put back and forward in (app/back-forward.js;
+         2027-01-02, with Dev features on). -->
+    <div class="page-top" id="page-top"><span class="page-top-name" id="page-top-name"></span></div>
     <!-- First run (2026-11-28, the user's call): on a first visit, or after Start over, Home shows this
          in place of its cards till it's done: five steps (text size, theme, menu, voice, slang), each put on as it's picked (renderSetup). -->
     <section class="setup home-only" id="setup-section" hidden aria-labelledby="setup-title">
@@ -1122,6 +1125,14 @@
               <button type="button" id="update-reset" class="setting-action" data-icon="reset" hidden>Reset app files</button>
             </div>
           </div>
+          <!-- Dev features: back 2027-01-02 (the user's call) for back and forward; its history is in state.js. -->
+          <div class="setting-group" data-search="dev developer features experimental preview test back forward buttons history">
+            <label class="setting-row">
+              <span class="setting-label">Dev features</span>
+              <input type="checkbox" id="setting-dev-features" />
+              <span class="setting-help">Shows work in progress. Now: ← and → at the top, back and forward through the places you’ve been.</span>
+            </label>
+          </div>
         </div>
       </details>
 
@@ -1777,6 +1788,7 @@
   <link rel="modulepreload" href="app/alphabet-quiz.js" />
   <link rel="modulepreload" href="app/alphabet.js" />
   <link rel="modulepreload" href="app/audio.js" />
+  <link rel="modulepreload" href="app/back-forward.js" />
   <link rel="modulepreload" href="app/backup-page.js" />
   <link rel="modulepreload" href="app/cards.js" />
   <link rel="modulepreload" href="app/classifiers.js" />

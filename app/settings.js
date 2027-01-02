@@ -1,6 +1,7 @@
 // Settings: the dialog, each setting, the menu's order, and the resets.
 import { APP_VERSION } from '../version.js';
 import { audioSourceHelpText, preloadDeckAudio, recordingsText, renderSpelling, speak, stopAudio } from './audio.js';
+import { applyBackForward } from './back-forward.js';
 import { exportBackup, loadBackup, renderBackupRow, undoLastLoad } from './backup-page.js';
 import { answeringMode, currentCard, fitCardText, rebuildCurrentQueue, syncReviewOnly } from './cards.js';
 import { applyTopicsIfChanged, cardSay, renderTopicBoxes } from './data.js';
@@ -340,6 +341,7 @@ export function renderSettings() {
   els.setReadStoryTitles.checked = s.readStoryTitles !== false;
   els.setAutoNext.checked = autoNextOn();
   els.setReadStoriesLoop.checked = s.readStoriesLoop !== false;
+  els.setDevFeatures.checked = s.devFeatures === true;
   renderInstall();
   renderOffline();
   els.setReadRepeats.value = s.readRepeats;
@@ -462,6 +464,7 @@ export function bindSettings() {
   els.setReadStoryTitles.addEventListener('change', () => setSettings({ readStoryTitles: els.setReadStoryTitles.checked }));
   els.setAutoNext.addEventListener('change', () => setAutoNext(els.setAutoNext.checked));
   els.setReadStoriesLoop.addEventListener('change', () => setSettings({ readStoriesLoop: els.setReadStoriesLoop.checked }));
+  els.setDevFeatures.addEventListener('change', () => { setSettings({ devFeatures: els.setDevFeatures.checked }); applyBackForward(); });
   els.setTopicWordGaps.addEventListener('change', () => {
     setSettings({ topicWordGaps: els.setTopicWordGaps.checked });
     els.wordtable.classList.toggle('show-spaces', els.setTopicWordGaps.checked);
